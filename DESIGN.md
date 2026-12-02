@@ -297,10 +297,16 @@ There are two kinds of external effects in the model:
   the chunk list: `bytes fd h' = bytes fd h ++ written`. The chunking depends on buffering
   and on how many `write` calls the code makes, and a refactoring may change both. Only a
   boundary that declares write granularity observable (§9.3) states the chunks.
-* **Everything else**: files, processes, sockets, the clock. These are questions to `Env`
+* **Files, processes, the clock and similar.** These are questions to `Env`
   (`Env.answer k what args`, `Env.text k what arg`). The model numbers them with
   `Heap.asked`. It does not keep a log of which questions were asked, with which
   arguments, in which order.
+* **Sockets are different.** On the one-thread machine that every theorem is about
+  (`JVM.run`), reading, writing, accepting and waiting on a socket are `unsupported`
+  ("needs the machine with threads", `JVM/Native.lean`). Networking, HTTP and TLS run only on
+  the machine with threads (`JVM/Threads.lean`). There, bytes a program sends to another
+  machine are not questions to `Env` at all, and the reply is fixed when the connection is
+  made. So socket effects are neither in the heap nor in the question log.
 
 For the second kind, a contract states the effect as an **interaction tree**: a program
 over the questions the call is allowed to ask, the answers it gets, and the outcome it
@@ -330,6 +336,12 @@ theorem `(runT P n r).1 = run P n r`. This is a theorem *about* the model, in th
 spirit as `JVM/Steps.lean` (one step at a time, proved equal to `run`). It does not change
 the trusted base (gap G-6). Until it exists, nodes with external effects other than
 `stdout`/`stderr` cannot be proved, and are capped at `G2` (§8).
+
+`runT` covers only effects that are `Env` questions on the one-thread machine. Socket sends
+need a second stage: a trace of the native calls on the machine with threads, together with
+the proof support of G-9 to reason about that machine at all. Until both exist, a node whose
+boundary includes socket effects is graded from the harness only (G2), or G1 where the
+harness cannot observe them.
 
 ### 3.7 Environment dependence
 
@@ -603,7 +615,7 @@ When every node is a leaf, the old code is gone, and the process ends.
 | choosing the boundary `B` | it defines what "the system" is |
 | signing `roots.lock` | it decides what behaviour is required |
 | triaging unpinned observations and refuted claims (§9.1) | it decides whether old behaviour is a requirement or a bug |
-| relaxing a frozen statement (§6.3) | the project's rules say only a human may (this is a rule of the brief, not of jvm2lean's `TRUST.md`) |
+| relaxing or replacing a frozen statement (§6.3) | the project's rules say only a human may (this is a rule of the brief, not of jvm2lean's `TRUST.md`) |
 | accepting a grade downgrade (§8.3) | the same |
 | declaring a leak channel unobservable (§9.4) | it narrows what "observable" means |
 
@@ -660,6 +672,16 @@ human's signature (a signed commit). CI accepts a changed digest only with such 
 
 Strengthening a statement is not a relaxation. It is a new statement, and it is added
 through the harvest step, with its own evidence.
+
+A **replacement** is the third kind of change, and the only one with no proof behind it: a
+human decides that the system should behave *differently* on inputs a root pins (for
+example, adopting another team's rule, `ENTERPRISE_APIS.md` §4.2). The old root is dropped
+and a new one added, with the signed decision as its evidence. No implication proof exists,
+and the original program `Q₀` stops being a witness for the new root, so §14.1's first fact
+does not hold for it: its realizability has to be shown by a new witness before anything is
+frozen under it. CI reports every replacement separately from relaxations. Where possible,
+prefer the weaker alternative: *thin* the root so it no longer pins the disputed inputs,
+which is a true relaxation that both behaviours satisfy.
 
 ### 6.4 Re-decomposition
 
@@ -883,7 +905,8 @@ did not.
 
 **Design.** Effects are part of a contract as an interaction tree (§3.6), so their order is
 part of the frozen statement. Writes to `stdout`/`stderr` are already ordered in `Heap.out`.
-Other effects need the traced interpreter (gap G-6). The rule for refactoring: two effects
+Effects that are `Env` questions need the traced interpreter (gap G-6). Socket effects need
+more: a native-call trace on the machine with threads, and G-9 (§3.6). The rule for refactoring: two effects
 may be reordered only if the frozen statement already allows both orders (the tree branches
 on them). Otherwise reordering is a relaxation.
 
@@ -1371,12 +1394,12 @@ each line of work.
 | work | what is taken | where |
 |---|---|---|
 | Refinement calculus (Back, Morgan), Event-B (Abrial) | Stepwise refinement from an abstract specification. Proof obligations per refinement step. Every intermediate model is consistent. Event-B's split into consistency, refinement and witness obligations is the source of §5.3 to §5.4 | §5 |
-| Data refinement, simulation relations (Hoare 1972; de Roever and Engelhardt) | Abstraction relation, coupling invariant, forward simulation | §4 |
+| Data refinement, simulation relations (Hoare 1972; de Roever and Engelhardt, *Data Refinement*, 1998) | Abstraction relation, coupling invariant, forward simulation | §4 |
 | Rely-guarantee (Jones), assume-guarantee contracts (Benveniste et al.) | Contracts with assumptions on the environment and other components; composition rule | §9.6, N3 in §10.4 |
 | CertiKOS certified abstraction layers (Gu et al., POPL 2015) | Each layer is an interface, implemented against the layer below and proved by simulation. The hybrid with adapters is a stack of such layers | §4.2, §5.6 |
 | Regression verification (Godlin and Strichman), relational program logics (Benton; Barthe et al.) | Comparing two versions of a program, rather than each against a spec. Used for the `Q₀` vs `Q_k` comparison through boundary observers | §5.6, §10.6 |
 | JML and KeY | Java-level contract vocabulary: `requires`, `ensures`, `assignable` (frame), `signals` (exceptions), model fields defined by observers, `\fresh` | §3 |
-| Proof repair (Ringer et al., "QED at Large"; PUMPKIN PATCH) | Proofs change and statements do not. A new hybrid gets its proofs re-run, and repaired when they fail; the statements' digests stay | §2, §6.2 |
+| Proof repair (Ringer et al., "QED at Large" 2019; PUMPKIN Pi, Ringer et al. 2021) | Proofs change and statements do not. A new hybrid gets its proofs re-run, and repaired when they fail; the statements' digests stay | §2, §6.2 |
 | Interaction trees (Xia et al., POPL 2020) | Effects as a tree of questions and answers | §3.6 |
 | Parnas and Clements, "A rational design process: how and why to fake it" (1986); Twin Peaks (Nuseibeh 2001) | Top-down is the shape of the record, not the order of discovery; specification and architecture evolve together | §14 |
 | Dependency-directed backtracking (Stallman and Sussman 1977); CDCL, non-chronological backjumping and learned clauses (Marques-Silva and Sakallah, GRASP 1999) | Climb to the decision that caused a failure, not to the most recent one; record what was learned so it is not repeated | §14.3, §14.5 |
@@ -1386,7 +1409,7 @@ each line of work.
 | AND-OR search and AO\* (Nilsson 1971; Martelli and Montanari 1973) | Solution subtrees in a tree of alternative decompositions, each of which needs all its parts solved | §15 |
 | HTN planning (Erol, Hendler and Nau 1994) | Abstract tasks refined by methods into subtasks, with backtracking over methods | §15 |
 | HyperTree Proof Search (Lample et al., NeurIPS 2022) | Best-first search over goal/subgoal hypertrees, with a learned policy proposing expansions and a learned value guiding selection | §15.3 |
-| MCTS and UCT (Kocsis and Szepesvári 2006) | Selection that balances exploiting promising splits with exploring untried ones | §15.3 |
+| MCTS (Coulom 2006) and UCT (Kocsis and Szepesvári 2006) | Selection that balances exploiting promising splits with exploring untried ones | §15.3 |
 
 ---
 
@@ -1428,10 +1451,10 @@ Lean library, a script, or a mode of an existing harness.
 | G-3 | `BlockSim` certificates stated for any `Q` with `HasGlue Q`, not only `Gen.Prog` at its ids | §5.3, composition for all programs | M |
 | G-4 | Lemma: the `String` field decoder equals the `length`/`charAt` observer form, for the pinned JDK | §3.5; practical string contracts | M |
 | G-5 | Statement digests computed from elaborated terms; `roots.lock`, `tree.lock` | §6 | S |
-| G-6 | Traced interpreter `runT` with a proof that it equals `run` (logs environment questions) | §3.6, §9.3; effects other than stdout | L |
+| G-6 | Traced interpreter `runT` with a proof that it equals `run` (logs environment questions). Covers `Env` questions on the one-thread machine only; socket sends need a second stage, a native-call trace on the machine with threads, which depends on G-9 | §3.6, §9.3; effects other than stdout | L |
 | G-7 | Harness mode that compares two program versions through boundary observers, modulo unobservable channels | §5.6, §9.4 | M |
 | G-8 | Harness generators for aliased arguments and client histories (sequences of boundary calls) | §9.2, §3.3 | M |
-| G-9 | Proof support for rely-guarantee over `JVM/Threads.lean` (evaluate Iris in Lean as the base first) | §9.6 | L |
+| G-9 | Proof support for rely-guarantee over `JVM/Threads.lean` (evaluate Iris in Lean as the base first). Also the prerequisite for any proof about socket effects, which exist only on that machine | §9.6, §3.6 | L |
 | G-10 | commons-lang3 (or any second codebase) as a subject with lifting and `Specs`, not only differential | §10 | M |
 | G-11 | `tests2lean` for `String` literals, `assertSame`, `assertNull` | §5.1, §10.2 | S |
 | G-12 | `Client` and `bootHeap` in Lean (the start-up heap is replayed by `Boot.java`; tests use `{}` today) | §3.3 | M |
@@ -1517,7 +1540,9 @@ before anything is frozen (§5.1). So whatever is discovered later, there is a p
 satisfies every root theorem: the old one. For root *checks*, `Q₀` satisfies them at the
 grade they hold, and no more. A discovery at the bottom can show that a
 *decomposition* was wrong. It cannot show that the root theorems were impossible. (It can
-show that they were *incomplete*, which is §14.7.)
+show that they were *incomplete*, which is §14.7.) The one exception is a root a human has
+**replaced** (§6.3): `Q₀` does not witness it, and its realizability rests on the witness
+given when it was replaced.
 
 **Every frozen node is realizable, at its witness's grade.** No child contract is frozen
 without a witness (§5.4), usually an adapter around the old code. With a G4 witness the
@@ -1750,7 +1775,7 @@ The closest relatives are:
   learned value guiding which goal to expand. This is the nearest match, because here, too,
   an agent proposes the expansions.
 * **CDCL SAT solving**: backjumping and clause learning, as used in §14.
-* **MCTS / UCT** (Kocsis and Szepesvári): selection that balances trying more of what
+* **MCTS** (Coulom) and **UCT** (Kocsis and Szepesvári): selection that balances trying more of what
   looked good against trying what has not been tried.
 
 ### 15.2 Independence makes the AND nodes cheap
@@ -1940,7 +1965,8 @@ A record is data, not trust: the gates are re-run on it every time it is used.
 
 The orchestrator stops at the points of §5.8 and writes what it needs into `status`. The
 human answers with a signed commit that touches only the files declared for that kind of
-gate: a relaxation touches its relaxation file and `roots.lock`; a new root statement
+gate: a relaxation touches its relaxation file and `roots.lock`; a replacement (§6.3)
+touches its decision file, the new statement and `roots.lock`; a new root statement
 touches its statement, its evidence and `roots.lock`; a downgrade touches its entry in
 `grades.lock`; a triage touches its triage file; a boundary decision touches
 `boundary.json`. CI checks the signature and that the commit touches nothing outside the
