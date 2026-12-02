@@ -1576,17 +1576,25 @@ every check are plain code. Language-model agents are used only where something 
 invented, and even there they only produce files that deterministic gates accept or reject.
 Humans act through signed commits.
 
+**The main agent is a coding agent** (for example Claude Code). It drives architect: it runs
+the orchestrator's commands, and it does the creative work itself, by writing files. The
+orchestrator is not driven by a model, but it is the **referee**: it holds the state, says
+what the next legal action is, and accepts a change of state only through its own gates. The
+coding agent can choose *how* to do a step. It cannot choose *which* step comes next, skip a
+gate, or write state directly. §16.8 says how that is enforced.
+
 ### 16.1 Three kinds of actor
 
 | actor | does | never does |
 |---|---|---|
-| **Orchestrator** (code) | owns the loop of §5 and §14; picks the next node; assembles hybrids; runs the converter, Lean, the gates and the harness; updates the lock files; decides climbs; enforces lessons and budgets; commits | invent statements, contracts, code or proofs |
-| **Agents** (LLM, behind tools) | the four creative steps of §16.3 | decide control flow, write state, run arbitrary commands, accept their own output |
+| **Orchestrator** (code, the referee) | holds the state of §5 and §14; computes the next legal action; assembles hybrids; runs the converter, Lean, the gates and the harness; updates the lock files; decides climbs; enforces lessons and budgets; commits | invent statements, contracts, code or proofs |
+| **Main coding agent** (Claude Code) | runs the orchestrator's commands in the order it is told; does the four creative steps of §16.3 by writing files in a work directory; delegates independent siblings to subagents | choose the next step, write state files, edit frozen statements, accept its own output |
 | **Human** (signed commits) | the decisions of §5.8 | anything routine |
 
-Skills (Claude Code) are optional, thin wrappers so a person can drive the orchestrator's
-command line conversationally ("show the frontier", "why did N climb"). The flow itself must
-not live in a skill, because then a model would be deciding the control flow.
+Skills carry the **protocols** of the four creative steps (what jvm2lean keeps in
+`agent/PROTOCOL.md`): how to formalise evidence, how to propose a split, how to write a leaf,
+how to prove. They tell the coding agent how to do a step well. They do not hold the control
+flow: that stays in the orchestrator, so a model never decides which step comes next.
 
 ### 16.2 The orchestrator
 
@@ -1631,7 +1639,7 @@ pass, whether to climb and to where) is a **pure function of the repository stat
 seed stored in the repository. Ties are broken by node id. So two runs from the same state
 make the same decisions.
 
-### 16.3 Agents: the four creative points
+### 16.3 The four creative points
 
 | point | input | output (files only) | gate that accepts it |
 |---|---|---|---|
@@ -1640,11 +1648,16 @@ make the same decisions.
 | **implement** | a frozen contract | adapter, leaf code, loop invariants | compiles with `javac`; converts without new `unsupported`; harness agrees with HotSpot |
 | **prove** | a statement and the code | a Lean proof, or a repair of an old one | kernel, axiom audit, statement digest unchanged |
 
-Each agent runs the way jvm2lean's `agent/run.py` does today: a fixed protocol as its
-system prompt, a fixed set of custom tools executed locally (read sources, run the model,
-run HotSpot, write a file in its own directory, `submit`), no shell, no network. `submit`
-runs the gates and returns the first failure. An agent's work counts only when `submit`
-passes, and the orchestrator re-runs the same gates itself before accepting it.
+The coding agent does each of these in a work directory the orchestrator assigns
+(`nodes/<id>/work/`), following the skill for that step, and finishes with
+`architect submit <node> <step>`. `submit` runs the gates and returns the first failure, as
+jvm2lean's agent tool of the same name does. Work counts only when `submit` passes. On
+success the orchestrator copies the work into the node's record (§16.4) and advances the
+state. On failure the state does not change.
+
+jvm2lean's own agent (`agent/run.py`, custom tools, no shell) remains a valid alternative
+for a single step run unattended: the gate is the same, so the orchestrator does not care
+which agent produced the files.
 
 ### 16.4 Determinism through replay
 
@@ -1677,7 +1690,9 @@ human.
   the pinned JDK (macOS arm64 today, `scripts/subject.lock`), so they run where jvm2lean's
   full pipeline runs. The orchestrator treats this as a remote step and waits for its
   result file.
-* **Agents** run through the API, as jvm2lean's agent does, and only when no record exists.
+* **The coding agent** runs interactively (a person watching Claude Code), or headless
+  (`claude -p` in CI or on a schedule) for unattended runs. It is called only when no record
+  exists for the step.
 
 ### 16.7 What to build first
 
@@ -1686,7 +1701,50 @@ In the order of §12.3, the orchestrator's own first milestones are:
 1. the state files and the `status`, `freeze` and ratchet checks, with no agents at all,
    driven by hand-written contracts on the commons-lang3 example of §10;
 2. `check`, with the composition and witness gates, still with hand-written proposals;
-3. the record-and-replay layer and the first agent (`prove`), since proofs are the most
-   checkable output;
-4. `propose`, `implement` and `formalise`;
+3. `submit`, the record-and-replay layer, the hooks of §16.8, and the first skill
+   (`prove`), since proofs are the most checkable output;
+4. the skills for `propose`, `implement` and `formalise`;
 5. `next`, `climb` and `run`: the full search of §15.
+
+### 16.8 Keeping a coding agent on the rails
+
+A coding agent has a shell and can edit any file, so determinism cannot rely on it behaving.
+It is enforced in four layers, from strongest to weakest:
+
+1. **The gates and CI.** Whatever the agent does in its session, a change of state is
+   accepted only through `architect submit` / `freeze` / `climb`, and CI re-runs every gate
+   on every commit (digests, ratchet, lessons, kernel, audit). A hand-edited lock file or a
+   changed frozen statement fails CI. This layer alone is sufficient for soundness. The
+   other three only save wasted work.
+2. **The orchestrator refuses illegal moves.** Every command checks the state machine: a
+   `freeze` without a passed `check`, a `leaf` on a node that is not frozen, or work on any
+   node other than the one `architect next` named, is rejected with the legal next action.
+3. **Claude Code hooks and permissions** (committed in `.claude/settings.json`):
+   * a `PreToolUse` hook rejects edits to state files (`*.lock`, `tree.lock`, `lessons/`,
+     `budget.json`, `nodes/*/records/`) and to any frozen statement, and allows writes only
+     under the current node's `work/` directory;
+   * a `Stop` hook runs `architect status --check` so a session cannot end with state and
+     files out of step;
+   * the permission allowlist names the `architect` commands, the build and the read-only
+     tools the steps need.
+4. **`CLAUDE.md` and the skills** describe the loop: run `architect next`, do what it says
+   with the matching skill, `submit`, repeat; stop at a human gate.
+
+**Driving loop.** In a session the agent repeats:
+
+```
+architect next            # prints the one legal next action, e.g. "propose N3"
+<do the step, following the skill, inside nodes/N3/work/>
+architect submit N3 propose
+```
+
+until `next` reports a human gate or a budget stop. Headless runs use the same loop.
+
+**Subagents for siblings.** Children of a frozen split are independent (§15.2), so the
+main agent may hand each one to a subagent in its own git worktree. Each subagent works only
+on its node, and each one's result goes through `submit` like any other, so parallel work
+cannot bypass the gates. The orchestrator serialises the commits that change state.
+
+**Replay still holds.** A record stores the accepted files and the gate results, keyed by the
+step's inputs (§16.4). Which agent wrote them, and in how many attempts, does not matter.
+Re-running from a commit uses the records and needs no model.
