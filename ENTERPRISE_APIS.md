@@ -38,9 +38,13 @@ If you meant something narrower, for example only read-only reference-data APIs,
 4. The evidence that an API meets its contract is graded and ratcheted like everything
    else, with its own scale (contract tests, stateful fuzzing, differential checks against a
    sandbox, or a proof supplied by the owning team) (§6).
-5. jvm2lean already runs the JDK's HTTP client and TLS on the model, and models every remote
+5. Libraries and the JDK are bytecode and stay inside the proofs; native code, processes,
+   system packages and database servers are foreign nodes, like APIs (§8). When the
+   endpoint a function needs does not exist yet, the frozen contract becomes the
+   specification handed to the domain team (§9).
+6. jvm2lean already runs the JDK's HTTP client and TLS on the model, and models every remote
    peer as part of the environment. That is exactly the right shape for this design. What is
-   missing is listed as new gaps G-17 to G-23 (§8).
+   missing is listed as new gaps G-17 to G-25 (§10).
 
 ---
 
@@ -422,7 +426,106 @@ evidence grades dropped.**
 
 ---
 
-## 8. What jvm2lean supports today, and what is missing
+## 8. Dependencies that are not other teams' APIs
+
+The same question arises for everything else the monolith depends on: libraries, the JDK,
+native code, system packages and tools. The rule is one line: **if it is Java bytecode, it
+runs inside the model and is covered by the proofs; if it is not, it is a foreign node.**
+
+### 8.1 Java libraries and the JDK: inside the proof
+
+* **Third-party jars** (Guava, Jackson, a JDBC driver, ...) are more bytecode. jvm2lean
+  converts them with the program (`convert ... --lib dep.jar`) and runs them exactly like the
+  program's own classes; it already runs Apache Commons, Gson, Guava and Joda-Time method by
+  method against HotSpot (`scripts/other.lock`). Nothing about them is assumed.
+* **The JDK** is not modelled but executed: the model runs the bytecode of the pinned JDK
+  (Oracle JDK 25.0.2), and only its native methods, about 130, are written by hand from
+  their specifications.
+* **In the tree**, libraries are **fixed leaves**: proofs go through them, but the
+  decomposer never splits or rewrites them. Their behaviour can still be summarised as
+  lemmas (as `DESIGN.md` G-15 plans for `String.indexOf`), so proofs need not re-run their
+  code every time.
+* **Upgrades.** Each jar, and the JDK, is pinned by version and digest in a new
+  `deps.lock`. Upgrading a library produces a new program: every frozen root is re-checked
+  end to end (§5.6 of `DESIGN.md`) and the ratchet applies. A library upgrade that breaks a
+  root is caught as a failing obligation that names the root, which is a stronger check than
+  the usual "the build passes". A JDK upgrade also changes the model's hand-written natives,
+  so it is a larger, separate step, and the model's own differential and mutation tests must
+  pass for the new JDK first.
+
+### 8.2 Native code, processes, system packages: foreign nodes
+
+* **Native code** (JNI libraries, calls through `Linker` other than to the C library
+  functions the model has) is outside the model. A run that reaches it ends in an explicit
+  `unsupported` outcome, never an approximation, so such paths are G1 today.
+* **Processes** (a system package's command-line tool started with `ProcessBuilder`),
+  **database servers** reached through a JDBC driver, and **OS services** are questions to
+  the environment, whose answers are unconstrained.
+* All of these are handled exactly as an enterprise API (§3): hide the dependency behind one
+  interface in our code, state its contract as a foreign contract, sign it into
+  `assumptions.lock`, and grade the evidence (§6). For a JDBC database the boundary is
+  natural: the driver is bytecode and stays inside the model; the server behind its socket
+  is the foreign node, with the database's state as `σ` and other database users as `rely`
+  (§5.2).
+* Pinning applies here too: the foreign contract's provider pin names the package version
+  or the server version.
+
+---
+
+## 9. When the endpoint does not exist yet
+
+Often the vertical exists, but the particular function the monolith needs has no endpoint
+yet. Then the direction of §4 reverses: instead of checking an existing API against the
+monolith's needs, the process **produces the specification** the domain team builds to.
+
+### 9.1 The node's frozen contract is the endpoint's specification
+
+Decomposition (§4.4) isolates the function behind an interface `N` with a frozen contract
+`K_N`. That contract was harvested from the monolith's real behaviour and tests, and it is
+machine-checkable. Three refinements turn it into a good request:
+
+* **Ask for no more than the roots need.** `K_N` should be the weakest contract with which
+  the parent's composition proof still goes through, not everything the old code does. This
+  is the caller-sufficient contract of `RELATED_WORK.md` §2.4, and Charalambous et al. show
+  that a one-sided, partial contract is enough to establish that callers see no change
+  [Cha26]. It keeps the old code's accidents out of the new API.
+* **A human reviews it.** Which pinned behaviours are business rules, and which are
+  accidents of the old code, is the judgment of `DESIGN.md` §9.1, made once, here, before
+  another team builds on it.
+* **Translate it into the domain's model.** The contract is restated over the vertical's
+  canonical data model through the coupling of §4.3, so the request speaks the domain's
+  language, not the monolith's.
+
+### 9.2 Hand it over as a consumer-driven contract
+
+Consumer-driven contract testing is exactly this arrangement in industrial practice: the
+consumer states its expectations, and the provider runs them in its own build [Sch25].
+Here the expectations are **generated from the frozen contract** (its harvested cases plus
+generated ones, in the canonical model) rather than written by hand (new gap G-25). The
+foreign contract is then at grade A3 from the endpoint's first release.
+
+### 9.3 Keep going while it is being built
+
+* **The monolith's own code is the stand-in.** It stays behind `N` and already satisfies
+  `K_N`: it is `N`'s realizability witness in the sense of `DESIGN.md` §5.4. Everything
+  above `N` can be re-architected and proved now.
+* **A stub of the planned endpoint** can be written in Java and served on loopback inside
+  the model (G-23), so the gateway and adapter can be built and tested before the real
+  endpoint exists.
+* **When the endpoint ships**, it goes through the ordinary match of §4.2: exact, residual
+  or mismatch. If the domain team designed it differently, the differences appear per input,
+  and a human decides which rule wins.
+
+### 9.4 A stronger option: extract instead of wait
+
+The monolith's code for `N`, once proved against `K_N`, can itself be moved out to become
+the vertical's new endpoint. The endpoint then arrives with a proof, which is grade A4
+(§6), not only tests. Whether that is acceptable is an organisational decision: the domain
+team inherits code it did not write, and has to keep the proof up to date as it changes it.
+
+---
+
+## 10. What jvm2lean supports today, and what is missing
 
 **Supported now** (jvm2lean at `d84481a`):
 
@@ -451,16 +554,18 @@ proved today, only tested.
 | G-20 | A lens-law kit: statement templates and tactics for PutGet and GetPut over lifted mapping code | §4.3 | M |
 | G-21 | Lemmas for the JDK HTTP client at the plaintext message level, to allow thin assumptions | §3.3 | L |
 | G-22 | Harness mode that feeds `Env` from recorded API exchanges, so hybrids replay against real responses | §6, A2 | M |
-| G-23 | Executable API stubs served on loopback inside the model, and a check that the stub meets the foreign contract | §8, §4.1 | M |
+| G-23 | Executable API stubs served on loopback inside the model, and a check that the stub meets the foreign contract | §10, §4.1 | M |
+| G-24 | `deps.lock`: version and digest of every jar and of the JDK, with the end-to-end re-check on any change | §8.1 | S |
+| G-25 | Generate consumer-driven contract tests, in the domain's model, from a frozen node contract | §9.2 | M |
 
 S is days, M is a week or two, L is more. These are guesses, as in `DESIGN.md`. A sensible
 order: G-17 and G-18 first (they make conditional roots checkable with no new proof
-machinery), then G-20 and G-22 (adapters and evidence), then G-23, then G-19 and G-21 once
-G-6 exists.
+machinery), then G-20 and G-22 (adapters and evidence), then G-23,
+G-24 and G-25, then G-19 and G-21 once G-6 exists.
 
 ---
 
-## 9. Related work, and what is new
+## 11. Related work, and what is new
 
 | area | key work | what this design takes | what it adds |
 |---|---|---|---|
@@ -501,7 +606,7 @@ found, not a proof of absence.
 
 ---
 
-## 10. Open questions
+## 12. Open questions
 
 1. **Circular assumptions.** If the Customer API in turn calls the monolith (for example
    through events), each side assumes the other. Assume-guarantee reasoning with circular
@@ -526,7 +631,7 @@ found, not a proof of absence.
 ## References
 
 Peer-reviewed unless marked *preprint*. Keys not listed here ([Ben18], [Jon83], [Xia20],
-[Kal21], [Back98]) are in `RELATED_WORK.md` §5.
+[Kal21], [Back98], [Cha26]) are in `RELATED_WORK.md` §5.
 
 **Contracts and interface theories**
 
