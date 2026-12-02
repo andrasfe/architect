@@ -1614,7 +1614,9 @@ timestamps):
 | `grades.lock` | grade per obligation, with domain or sample (§8) |
 | `lessons/` | one file per node: its lessons (§14.5) |
 | `budget.json` | re-decomposition budget per node, and what is used |
-| `nodes/<id>/` | per node: contract (Lean), glue and adapter sources (Java), proofs (Lean), agent records (§16.4) |
+| `run.json` | run configuration: pinned input jars, seed, budgets, human-gate policy |
+| `capabilities.json` | a probe for each jvm2lean capability the gates rely on, and which gates need it (§16.9) |
+| `nodes/<id>/` | per node: `work/` (the agent's scratch area), `records/<key>/` (accepted work, §16.4), and the frozen files in `contract/`, `glue/`, `impl/`, `leaf/` |
 | `hybrids/<k>.json` | the class set of hybrid `k`, its jvm2lean digest, and the result of each gate |
 | `runlog.jsonl` | append-only log of every step (G-28) |
 
@@ -1622,17 +1624,21 @@ timestamps):
 step, writes the new state and commits:
 
 ```
-architect harvest            # §5.1  → roots.lock (unsigned until a human signs)
-architect next               # §15.3 pick the open node (deterministic, seeded)
-architect propose  <node>    # §5.2  agent: candidate splits      → nodes/<node>/proposals/
-architect check    <node>    # §5.3–5.4, §14.6 gates: syntax, lessons, concern scan,
-                             #        composition proof, witnesses, hybrid run
-architect freeze   <node>    # §5.5  → tree.lock, hybrids/<k+1>, end-to-end re-check (§5.6)
-architect leaf     <node>    # §5.7  agent: leaf code and proof; gates; replace adapter
-architect climb    <event>   # §14.3 compute target from the explanation; withdraw; record lesson
-architect run                # repeat next/propose/check/freeze/leaf until a human gate or budget stop
-architect status             # frontier, grades, open human decisions
+architect harvest               # §5.1  → roots.lock (unsigned until a human signs)
+architect next                  # §15.3 the one legal next action, e.g. "propose N3" (deterministic, seeded)
+architect check  <node> <step>  # dry run of submit's gates; changes nothing
+architect submit <node> <step>  # gates → record (§16.4) → freeze and advance, in one step.
+                                #   step = formalise | propose | implement | prove
+                                #   propose: syntax, lessons, concern scan, composition, witnesses,
+                                #            hybrid run (§5.2–5.4, §14.6), then freeze (§5.5) and
+                                #            the end-to-end re-check on hybrid k+1 (§5.6)
+                                #   implement/prove on a leaf: §5.7, then the adapter is replaced
+architect climb  <event>        # §14.3 compute target from the explanation; withdraw; record lesson
+architect status [--check]      # frontier, grades, open human decisions; --check is the CI gate
 ```
+
+There is no separate `freeze`: a successful `submit` is the only way a contract becomes
+frozen, so check, record and freeze cannot get out of step.
 
 Every decision the orchestrator makes (which node, which proposal wins among those that
 pass, whether to climb and to where) is a **pure function of the repository state** plus a
@@ -1698,7 +1704,7 @@ human.
 
 In the order of §12.3, the orchestrator's own first milestones are:
 
-1. the state files and the `status`, `freeze` and ratchet checks, with no agents at all,
+1. the state files and the `status --check` and ratchet checks, with no agents at all,
    driven by hand-written contracts on the commons-lang3 example of §10;
 2. `check`, with the composition and witness gates, still with hand-written proposals;
 3. `submit`, the record-and-replay layer, the hooks of §16.8, and the first skill
@@ -1712,19 +1718,20 @@ A coding agent has a shell and can edit any file, so determinism cannot rely on 
 It is enforced in four layers, from strongest to weakest:
 
 1. **The gates and CI.** Whatever the agent does in its session, a change of state is
-   accepted only through `architect submit` / `freeze` / `climb`, and CI re-runs every gate
+   accepted only through `architect submit` / `climb`, and CI (`architect status --check`)
+   re-runs every gate
    on every commit (digests, ratchet, lessons, kernel, audit). A hand-edited lock file or a
    changed frozen statement fails CI. This layer alone is sufficient for soundness. The
    other three only save wasted work.
 2. **The orchestrator refuses illegal moves.** Every command checks the state machine: a
-   `freeze` without a passed `check`, a `leaf` on a node that is not frozen, or work on any
+   `submit` of a leaf on a node that is not frozen, a `submit` for the wrong step, or work on any
    node other than the one `architect next` named, is rejected with the legal next action.
 3. **Claude Code hooks and permissions** (committed in `.claude/settings.json`):
    * a `PreToolUse` hook rejects edits to state files (`*.lock`, `tree.lock`, `lessons/`,
      `budget.json`, `nodes/*/records/`) and to any frozen statement, and allows writes only
      under the current node's `work/` directory;
-   * a `Stop` hook runs `architect status --check` so a session cannot end with state and
-     files out of step;
+   * a `Stop` hook runs `architect status --check`, the same command CI runs, so a session
+     cannot end with state and files out of step;
    * the permission allowlist names the `architect` commands, the build and the read-only
      tools the steps need.
 4. **`CLAUDE.md` and the skills** describe the loop: run `architect next`, do what it says
@@ -1748,3 +1755,27 @@ cannot bypass the gates. The orchestrator serialises the commits that change sta
 **Replay still holds.** A record stores the accepted files and the gate results, keyed by the
 step's inputs (§16.4). Which agent wrote them, and in how many attempts, does not matter.
 Re-running from a commit uses the records and needs no model.
+
+### 16.9 Choices made in the first implementation
+
+The first slice of the implementation (andrasfe/architect PR #2) settled some details this
+section left open. They are part of the design now.
+
+* **Interim statement digest.** Until the elaborated-term digest of §6.1 exists (gap G-5),
+  statements are pinned by `source-closure-v1`: SHA-256 of the statement's Lean source, the
+  source of every file it depends on, and the jvm2lean pin. It is stricter than §6.1 (any
+  edit to a dependency's text changes the digest, even a comment), so it can only cause
+  false alarms, never miss a change. Each digest records its scheme, so moving to §6.1 is an
+  explicit, one-time re-pinning that a human signs.
+* **Capabilities instead of assumptions.** `capabilities.json` lists, for each jvm2lean
+  capability a gate relies on (§12), a probe that checks whether the pinned jvm2lean has it.
+  If a probe fails, every gate that needs it reports **unavailable**, and the obligation is
+  graded G1 with a link to the corresponding gap. This is how the process runs today on a
+  jvm2lean that is still work in progress (§0): missing pieces show up as G1, never as a
+  silent pass.
+* **Oracles for each contract.** Each contract comes with an untrusted, executable Java
+  oracle, pinned by digest next to it. The harness uses the oracle to evaluate the contract
+  on generated inputs (the G2 grade of §8.1). The oracle has an `admits` precondition, and
+  inputs outside it are never run, because the contract says nothing there and the code may
+  not terminate. The harness also has a time-out per call. An oracle is evidence for G2
+  only: it is never part of a frozen statement and never trusted for G3 or G4.
