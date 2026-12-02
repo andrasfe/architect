@@ -22,7 +22,8 @@ import org.apache.commons.math3.fraction.Fraction;
  * range. An operation returns its exact value when that is representable, and may throw
  * MathArithmeticException otherwise. Where the original also throws on some representable
  * results, the statement allows exactly those (Spurious*, below, as in Fraction.lean); a
- * refactoring may throw there or return the exact value.
+ * refactoring may throw there or return the exact value, so such a case is FREE: it is not
+ * compared with the original.
  */
 public final class RootOracle implements Oracle {
     static final String F = "Lorg/apache/commons/math3/fraction/Fraction;";
@@ -152,17 +153,20 @@ public final class RootOracle implements Oracle {
     }
 
     /** The exact value w: returned when representable and `spurious` does not hold;
-     *  MathArithmeticException allowed when w is not representable or `spurious`. */
+     *  MathArithmeticException allowed when w is not representable or `spurious`. Where
+     *  `spurious` holds and w is representable, either is fine: FREE. */
     static String value(BigInteger[] w, Object result, Throwable thrown, boolean spurious) {
         boolean rep = fits(w[0]) && fits(w[1]);
         if (thrown != null) {
             if (!(thrown instanceof MathArithmeticException)) return "threw " + thrown.getClass().getName();
-            return !rep || spurious ? null : "threw although " + w[0] + "/" + w[1] + " is representable";
+            return !rep ? null : spurious ? FREE : "threw although " + w[0] + "/" + w[1] + " is representable";
         }
         if (!(result instanceof Fraction)) return "must return a Fraction";
         Fraction r = (Fraction) result;
         if (!rep) return "returned " + r.getNumerator() + "/" + r.getDenominator() + " for " + w[0] + "/" + w[1] + ", which is not representable";
-        return r.getNumerator() == w[0].intValue() && r.getDenominator() == w[1].intValue() ? null
-            : "expected " + w[0] + "/" + w[1] + ", got " + r.getNumerator() + "/" + r.getDenominator();
+        if (r.getNumerator() != w[0].intValue() || r.getDenominator() != w[1].intValue()) {
+            return "expected " + w[0] + "/" + w[1] + ", got " + r.getNumerator() + "/" + r.getDenominator();
+        }
+        return spurious ? FREE : null;
     }
 }

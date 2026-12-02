@@ -1,0 +1,123 @@
+{
+  "_doc": "Cases for N1 (Rationals.of) on HotSpot: longs around the int and long limits, and the products the glue forms from two ints.",
+  "domain": {
+    "longs": [
+      -9223372036854775808,
+      -9223372036854775807,
+      -4611686018427387904,
+      -6442450944,
+      -4294967296,
+      -2147483649,
+      -2147483648,
+      -1073741824,
+      -65536,
+      -12,
+      -7,
+      -6,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      12,
+      65536,
+      1073741824,
+      2147483647,
+      2147483648,
+      4294967296,
+      12884901882,
+      4611686014132420609,
+      4611686016279904256,
+      4611686018427387904,
+      4611686018427387906,
+      9223372036854775807
+    ]
+  },
+  "literal": [
+    {
+      "sig": "org.apache.commons.math3.fraction.Rationals.of(JJ)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "J0",
+        "J-1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Rationals.of(JJ)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "J1",
+        "J0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Rationals.of(JJ)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "J-9223372036854775808",
+        "J-9223372036854775808"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Rationals.of(JJ)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "J-9223372036854775808",
+        "J2"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Rationals.of(JJ)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "J4611686018427387904",
+        "J-2147483648"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Rationals.of(JJ)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "J-2147483648",
+        "J-1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Rationals.of(JJ)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "J-2147483648",
+        "J1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Rationals.of(JJ)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "J-2147483648",
+        "J-2"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Rationals.of(JJ)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "J4611686014132420609",
+        "J2147483647"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Rationals.of(JJ)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "J4611686018427387904",
+        "J4294967296"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "sig": "org.apache.commons.math3.fraction.Rationals.of(JJ)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "long",
+        "long"
+      ]
+    }
+  ],
+  "samples_per_entry": 600
+}
