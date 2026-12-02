@@ -702,6 +702,11 @@ def _check_split(run, ins, node, p, rel, res):
     # lessons: structured constraints recorded at this node or an ancestor (§14.5)
     for anc in _ancestors(tree, node):
         for l in lessons_of(run, tree, anc)["lessons"]:
+            if l.get("kind") == "ban-contract":
+                for cid in p["children"]:
+                    if contract_key(run, tree, cid) in l.get("contracts", []):
+                        raise Rejected("lessons", f"lesson at {anc}: {cid}'s contract was banned by a climb "
+                                                  f"({l.get('why', 'too weak for its parent')})")
             if l.get("kind") == "same-child":
                 owners = [cid for cid, c in p["children"].items() if set(l["members"]) & set(c.get("owns", []))]
                 if len(set(owners)) > 1:
@@ -1113,9 +1118,24 @@ def climb(run, node, explanation, lesson):
     target = climb_target(tree, node, explanation)
     if target is None:
         raise Rejected("climb", "no decomposed ancestor to withdraw")
+    lesson = dict(lesson)
+    if lesson.get("kind") == "ban-contract":
+        # a contract shown too weak (or wrong) for its parent: banned by content (§14.5), so
+        # no later split of the target may give any child that contract again, under any id
+        nodes = lesson.get("nodes") or []
+        for x in nodes:
+            if x not in tree["nodes"] or tree["nodes"][x]["contract"].get("kind") != "child":
+                raise Rejected("climb", f"ban-contract: {x} is not a child node with a contract")
+        lesson["contracts"] = sorted(contract_key(run, tree, x) for x in nodes)
     les = lessons_of(run, tree, target)
-    if any(l.get("kind") == lesson.get("kind") and l.get("members") == lesson.get("members")
-           for l in les["lessons"] if "carried_from" not in l):
+
+    def same(l):
+        if l.get("kind") != lesson.get("kind"):
+            return False
+        if lesson.get("kind") == "ban-contract":
+            return set(lesson["contracts"]) <= set(l.get("contracts", []))
+        return l.get("members") == lesson.get("members")
+    if any(same(l) for l in les["lessons"] if "carried_from" not in l):
         return {"result": "await-human", "why": f"lesson already recorded at {target}: a repeated climb (§14.5)"}
     key = contract_key(run, tree, target)
     tree, gl, hashes, e2e, gone, digest, carried = _withdraw(run, target, "climb")

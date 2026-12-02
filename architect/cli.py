@@ -207,10 +207,23 @@ def cmd_demo(args):
         say(f"\n$ {label}\n  " + _short({k: v for k, v in r.items() if k not in ("contract", "lessons", "interface")}, 700))
         return r
 
-    def work(node, name):
+    def work(node, name, ids=None, edit=None):
+        """Put a scripted step in a node's work directory; ids renames its children, edit
+        changes one file (for the variants of the climb demo)."""
         w = run.p("nodes", node, "work")
         shutil.rmtree(w, ignore_errors=True)
         shutil.copytree(os.path.join(scripted, name), w)
+        if ids:
+            pj = os.path.join(w, "proposal.json")
+            p = canon.load(pj)
+            p["children"] = {ids.get(k, k): v for k, v in p["children"].items()}
+            canon.dump(pj, p)
+        if edit:
+            f, old, new = edit
+            with open(os.path.join(w, f), encoding="utf-8") as fh:
+                text = fh.read()
+            with open(os.path.join(w, f), "w", encoding="utf-8") as fh:
+                fh.write(text.replace(old, new))
 
     do("architect run   (harvest R1-R6, decide them on the original)", lambda: machine.run_loop(run)[0][-1])
     do("architect next", lambda: machine.decide(run))
@@ -238,12 +251,20 @@ def cmd_demo(args):
         work("N2", "N2-implement-last-match")
         do("architect submit N2 implement   (returns the last match: meets N2's contract, breaks R3/R4)",
            lambda: machine.submit(run, "N2", "implement", "scripted"))
-        do("architect climb N2 --explanation N2 --lesson '{\"kind\": \"contract-too-weak\", ...}'",
-           lambda: machine.climb(run, "N2", ["N2"], {"kind": "contract-too-weak",
-                                                     "members": ["Matcher.find must return the first match"]}))
+        # the failing call goes N0's glue -> N3's Replacer -> N2's find: name every contract on it
+        do("architect climb N2 --explanation N2,N3 --lesson '{\"kind\": \"ban-contract\", \"nodes\": [\"N2\"], ...}'",
+           lambda: machine.climb(run, "N2", ["N2", "N3"], {"kind": "ban-contract", "nodes": ["N2"],
+                                                           "why": "Matcher.find must return the first match: "
+                                                                  "N3's replace loop skips what lies before it"}))
         do("architect next   (N0 is open again, with the lesson and the withdrawn split as a nogood)", lambda: machine.decide(run))
-        work("N0", "N0-propose-weak-ci")
-        do("architect submit N0 propose   (the withdrawn split again: a nogood)", lambda: machine.submit(run, "N0", "propose", "scripted"))
+        new_ids = {"N1": "N4", "N2": "N5", "N3": "N6"}
+        work("N0", "N0-propose-weak-ci", ids=new_ids)
+        do("architect submit N0 propose   (the withdrawn split again, under new ids: a nogood)",
+           lambda: machine.submit(run, "N0", "propose", "scripted"))
+        work("N0", "N0-propose-weak-ci", ids=new_ids,
+             edit=("contracts/ChildOracle.java", "Untrusted;", "Untrusted (second try);"))
+        do("architect submit N0 propose   (the same split, one comment changed: the banned contract)",
+           lambda: machine.submit(run, "N0", "propose", "scripted"))
         work("N0", "N0-repropose")
         do("architect submit N0 propose   (first-match contracts, new child ids N4-N6)",
            lambda: machine.submit(run, "N0", "propose", "scripted"))

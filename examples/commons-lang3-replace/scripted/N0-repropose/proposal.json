@@ -103,5 +103,5 @@
       "contracts/ChildOracle.java"
     ]
   },
-  "rationale": "After the climb from N5's leaf (the lesson at N0: find must return the first match): the split of DESIGN.md \u00a710.3 again, with the strong FindSpec for both matchers. Child ids are new; the withdrawn ones are not reused."
+  "rationale": "After the climb from N2's leaf (the lesson at N0 bans N2's some-match contract): the split of DESIGN.md \u00a710.3 again, with the first-match FindSpec for both matchers. Child ids are new; the withdrawn ones are not reused."
 }

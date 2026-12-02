@@ -1,4 +1,4 @@
-/- N2's contract: FindSomeSpec (any match, not the first; too weak, see scripted/README) for the case-insensitive policy (the JDK's, E8), on Matcher.IGNORE_CASE. SKETCH. -/
+/- N2's contract: FindSomeSpec (any match, not the first: too weak for N0's replace loop; the climb demo, README) for the case-insensitive policy (the JDK's, E8), on Matcher.IGNORE_CASE. SKETCH. -/
 import JVM
 import Architect.Find
 

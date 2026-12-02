@@ -59,9 +59,11 @@ A second path shows the bottom correcting the top (§14). In `N0-propose-weak-ci
 promises *some* match, not the first. Nothing can check that this contract is too weak for
 N0, because composition needs Lean. So the split is frozen. The leaf `N2-implement-last-match`
 meets that contract but breaks R3 and R4, and the end-to-end check rejects it. The driving
-agent then climbs. The split is withdrawn and the lesson is kept at N0. Proposing the same
-split again is refused as a nogood, and `N0-repropose` (first-match contracts, new child ids
-N4 to N6) finishes the run.
+agent then climbs, naming N2 and N3 (the call path) and a `ban-contract` lesson for N2's
+contract. The split is withdrawn and the lesson is kept at N0. The same split under new ids
+is refused as a nogood. With one comment changed, it escapes the nogood, but it is refused
+by the lesson, because N2's contract is banned by content. `N0-repropose` (first-match
+contracts, new child ids N4 to N6) finishes the run.
 
 ```sh
 python3 -m architect demo            # the example end to end in a scratch directory (~20 s)
@@ -85,7 +87,14 @@ Central once (the pinned jars are cached in `.cache/`, checked by SHA-256).
   the checks run on whatever JDK is installed. JDK evidence (E8) is only checked on the
   pinned JDK.
 * Climbs are driven by the agent's explanation (`--explanation`, `--lesson`). Nothing yet
-  derives the explanation from a failed proof or a counterexample automatically (§14.2). The concern scan works on bytecode with
+  derives the explanation from a failed proof or a counterexample automatically (§14.2), or
+  checks that the target's own contract allows the fix (§14.3 steps 2 and 3).
+* §14.4 subtree survival is not implemented: after a climb, a child contract proposed again
+  is implemented again, even when its leaf could have been kept (N1's leaf and N4's in the
+  climb demo).
+* Lessons are enforced only for the kinds `ban-contract` and `same-child`. A contract banned
+  by content escapes the ban if its Lean text is changed. The nogood has the same limit.
+  Both kinds of repeat are bounded by the budget. The concern scan works on bytecode with
   javap, not on jvm2lean's converted program, so it sees what the JDK compiles, not what the
   model can run. No unpinned-observation characterisation (§5.1 step 4) or performance
   budget (§9.7) yet. Selection is top-down by depth then node id; the value

@@ -53,12 +53,23 @@ shows which jvm2lean features this machine and pin have.
   committed). In DIR the subagent may write only under `nodes/<node>/work/` and iterates with
   `architect check <node>`. Back here, `architect submit <node> <step> --from DIR` takes the
   work and submits it. Submissions stay serial, in this checkout.
-* When your leaf meets its own contract but `submit` rejects it at **end-to-end**, the
-  contract above you was wrong (too weak, or a concern was split across siblings). Do not
-  bend the leaf to pass. Climb instead: `architect climb <node> --explanation <nodes whose
-  contracts the failure depends on> --lesson '{"kind": ..., "members": [...]}'`. architect
-  computes how far up to go and withdraws that split. The lesson is kept, the split becomes a
-  nogood, and one unit of budget is charged. A repeated lesson goes to a human.
+* A climb cannot be undone: it withdraws a split, makes it a nogood that only a human can
+  clear, and uses budget. Climb only when you have shown that the contract, not your leaf,
+  is wrong. If `submit` rejects your leaf at **end-to-end**, take the failing root call,
+  work out the call your node received in it, and run your contract's oracle on that call
+  and your leaf's result (a case in your work directory, then `architect check`). If the
+  oracle rejects the result, your leaf is wrong on an input the sample missed: fix the
+  leaf. If the oracle accepts it, the contract is too weak or wrong, so climb:
+  `architect climb <node> --explanation <every node on the failing call path> --lesson ...`.
+  Name every node whose contract the failing call passed through, including the one that
+  relies on yours. In the demo, the call went N0's glue, then N3's replace, then N2's find, so
+  the explanation is `N2,N3`. architect then withdraws the split of their lowest common
+  decomposed ancestor. It does not yet check §14.3's step "the ancestor's own contract
+  allows the fix"; if that fails, the repeat goes to a human.
+* Lessons: `{"kind": "ban-contract", "nodes": ["N2"], "why": "..."}` bans that contract, by
+  content, from every later split of the target. `{"kind": "same-child", "members": [...]}`
+  keeps the named concerns (as listed under `owns`) in one child. Both are checked
+  mechanically. Any other kind is recorded for people but not enforced, so prefer these.
   `architect demo --climb` shows the whole path.
 * `architect revisit <node> --why TEXT` withdraws a frozen split because another one looks
   cheaper. It records no lesson, but the split becomes a nogood and the contract's small
