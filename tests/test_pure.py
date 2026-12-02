@@ -305,5 +305,62 @@ class HumanGates(unittest.TestCase):
         self.assertEqual(gates.outside_gate(["roots.lock"], ".", "roots"), [])
 
 
+class Survival(unittest.TestCase):
+    """§14.4 on a synthetic tree: a new child with the contract of a withdrawn split inherits
+    that split's whole subtree, and the subtree's obligations come back."""
+    def tree(self):
+        def n(parent, status, **kw):
+            return dict({"parent": parent, "status": status, "interface": ["a.B.f()V"],
+                         "contract": {"kind": "child"}, "impl": {"kind": "adapter", "classes": []}}, **kw)
+        return {"hybrid": 3, "nodes": {
+            "N0": n(None, "frozen", contract={"kind": "root"}),
+            "N1": n("N0", "withdrawn", withdrawn_from="frozen", glue={"sources": [], "classes": []},
+                    split={"children": ["N11", "N12"]}),
+            "N11": n("N1", "withdrawn", withdrawn_from="leaf"),
+            "N12": n("N1", "withdrawn", withdrawn_from="frozen", glue={"sources": [], "classes": []},
+                     split={"children": ["N121"]}),
+            "N121": n("N12", "withdrawn", withdrawn_from="leaf"),
+            "N13": n("N1", "withdrawn", withdrawn_from="leaf"),       # an older, replaced child of N1
+            "N7": n("N0", "open"),
+            "N8": n("N0", "open"),
+        }}
+
+    def test_subtree_revives_under_the_new_child(self):
+        t = self.tree()
+        keys = {"N1": "k1", "N7": "k1", "N8": "k8", "N11": "k11", "N12": "k12", "N121": "k121", "N13": "k13"}
+        orig = machine.contract_key
+        machine.contract_key = lambda run, tree, nid: keys[nid]
+        try:
+            machine._survive(None, t, "N0", {"children": {"N7": {}, "N8": {}}})
+        finally:
+            machine.contract_key = orig
+        v = t["nodes"]
+        self.assertEqual((v["N7"]["status"], v["N7"]["survived_from"], v["N1"]["revived_as"]), ("frozen", "N1", "N7"))
+        self.assertEqual(v["N7"]["split"]["children"], ["N11", "N12"])
+        self.assertEqual({k: (v[k]["status"], v[k]["parent"]) for k in ("N11", "N12", "N121", "N13")},
+                         {"N11": ("leaf", "N7"), "N12": ("frozen", "N7"), "N121": ("leaf", "N12"),
+                          "N13": ("withdrawn", "N1")})
+        self.assertEqual(v["N8"]["status"], "open")
+        gl = {"obligations": {}, "retired": {
+            "composition:N1:abc": {"node": "N1", "kind": "composition", "grade": "G1"},
+            "contract:N11:x": {"node": "N11", "kind": "contract", "grade": "G2"},
+            "contract:N13:y": {"node": "N13", "kind": "contract", "grade": "G2"}}}
+        machine._revive_grades(t, gl)
+        self.assertEqual(sorted(gl["obligations"]), ["composition:N7:abc", "contract:N11:x"])
+        self.assertEqual(len(gl["retired"]), 3)                  # still listed as retired (the ratchet)
+        self.assertEqual(grades.ratchet({"obligations": {}, "retired": dict(gl["retired"])}, gl), [])
+
+    def test_fresh_opts_out(self):
+        t = self.tree()
+        orig = machine.contract_key
+        machine.contract_key = lambda run, tree, nid: "same"
+        try:
+            machine._survive(None, t, "N0", {"children": {"N7": {"fresh": True}, "N8": {}}})
+        finally:
+            machine.contract_key = orig
+        self.assertEqual(t["nodes"]["N7"]["status"], "open")
+        self.assertEqual(t["nodes"]["N8"].get("survived_from"), "N1")
+
+
 if __name__ == "__main__":
     unittest.main()

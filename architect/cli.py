@@ -266,10 +266,10 @@ def cmd_demo(args):
         do("architect submit N0 propose   (the same split, one comment changed: the banned contract)",
            lambda: machine.submit(run, "N0", "propose", "scripted"))
         work("N0", "N0-repropose")
-        do("architect submit N0 propose   (first-match contracts, new child ids N4-N6)",
+        do("architect submit N0 propose   (first-match contracts, new child ids N4-N6; N4 and N6 reuse N1's and "
+           "N3's contracts verbatim, so they keep N1's leaf and N3's code, §14.4)",
            lambda: machine.submit(run, "N0", "propose", "scripted"))
-        work("N4", "N1-implement")
-        do("architect submit N4 implement", lambda: machine.submit(run, "N4", "implement", "scripted"))
+        do("architect next   (only N5 is open: the work under the unchanged contracts survived)", lambda: machine.decide(run))
         work("N5", "N2-implement")
         do("architect submit N5 implement", lambda: machine.submit(run, "N5", "implement", "scripted"))
         do("architect next", lambda: machine.decide(run))

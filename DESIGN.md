@@ -2142,3 +2142,39 @@ The second slice (andrasfe/architect PR #6) settled these:
   git worktree whose run directory carries an assignment file. The hook and the legality
   check there allow only that node. The subagent never commits state. The main checkout
   takes its work with `submit --from`, so the commits that change state stay serial.
+
+The third slice (PR #8) added a worked climb (`architect demo --climb`) and one enforced
+lesson kind. A `ban-contract` lesson bans a child contract, by content, from every later
+split of the climb's target. The fourth slice settled how §14.4 is implemented:
+
+* **What "the same contract" means.** A new child inherits a withdrawn node's work when
+  three things hold:
+  - its contract key (§14.5: the Lean statement and its dependencies, by content, with node
+    ids blanked) equals the withdrawn node's;
+  - its interface is the same;
+  - the withdrawn node was a leaf or a frozen split when it was withdrawn.
+
+  The oracle and case spec are not part of the match. They are the new contract's own, and
+  the inherited code is checked against them. The lowest node id wins, and a withdrawn node
+  is inherited at most once.
+* **What survives.**
+  - **A leaf** keeps its code, which stays frozen where it is, pinned by its digests.
+  - **A frozen split** brings back its whole subtree: its glue and split, and every node of
+    that split down to the leaves, with their recorded statuses. The split's direct children
+    are re-parented under the new child. Only the subtree the node had when it was
+    withdrawn comes back, not older splits of it that were withdrawn before.
+* **What is re-checked.** Survival happens inside the proposed split, before its gates run.
+  The realizability check runs the new contract's oracle on the inherited code. A leaf also
+  gets the leaf-shape check. The concern scan and the end-to-end check run on the hybrid
+  with the inherited work in it. So nothing is trusted because it survived: it passes the
+  same gates as new work, or the split is rejected.
+* **Grades.** The inherited leaf or split gets a new obligation under the new child,
+  computed from this check and marked `survived_from`. The obligations of a revived
+  subtree return to the live set with the grades they had. They also stay listed as
+  retired, which the ratchet requires. The composition obligation of a revived split moves
+  to the new child.
+* **Telling the proposer.** `architect next` lists, for an open node, the withdrawn work
+  below it that a split could keep (`reusable`), with the contract files to reuse verbatim.
+  A child may set `"fresh": true` to refuse an inheritance. **Proof repair** (the "contract
+  changed" row of §14.4) needs Lean and is not implemented. A changed contract starts
+  fresh.
