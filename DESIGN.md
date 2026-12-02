@@ -26,6 +26,7 @@ The document covers:
 | What jvm2lean supports today and what is missing | §12 |
 | What happens when the bottom of the tree reveals something the top missed | §14 |
 | The process as an AND-OR tree search | §15 |
+| How architect itself is built: deterministic orchestrator, gated agents, human sign-offs | §16 |
 
 Lean in this document is a **sketch**. It is written against the names jvm2lean uses
 (`JVM.Program`, `JVM.Env`, `Heap`, `Outcome`, `Runs`, `Calls`, `AReaches`), but it has not
@@ -1565,3 +1566,127 @@ guarantees.
 |---|---|---|
 | G-27 | A search controller: frontier of open OR nodes, candidate splits per node, value estimates, selection policy, cost propagation | M |
 | G-28 | A run log in a form that a value model can later be trained on (node features, proposals, outcomes, climbs) | S |
+
+---
+
+## 16. Implementation architecture
+
+The principle: **as much deterministic flow as is practical.** Control flow, bookkeeping and
+every check are plain code. Language-model agents are used only where something has to be
+invented, and even there they only produce files that deterministic gates accept or reject.
+Humans act through signed commits.
+
+### 16.1 Three kinds of actor
+
+| actor | does | never does |
+|---|---|---|
+| **Orchestrator** (code) | owns the loop of §5 and §14; picks the next node; assembles hybrids; runs the converter, Lean, the gates and the harness; updates the lock files; decides climbs; enforces lessons and budgets; commits | invent statements, contracts, code or proofs |
+| **Agents** (LLM, behind tools) | the four creative steps of §16.3 | decide control flow, write state, run arbitrary commands, accept their own output |
+| **Human** (signed commits) | the decisions of §5.8 | anything routine |
+
+Skills (Claude Code) are optional, thin wrappers so a person can drive the orchestrator's
+command line conversationally ("show the frontier", "why did N climb"). The flow itself must
+not live in a skill, because then a model would be deciding the control flow.
+
+### 16.2 The orchestrator
+
+A command-line program in Python, in the style of jvm2lean's `scripts/`. It consumes
+jvm2lean as a pinned dependency (a commit hash in `architect.lock`) and calls its converter,
+its Lean build, its audit, its evidence gate and its harness as subprocesses. It does not
+change any of them.
+
+**State lives in the repository**, in files with canonical serialisation (sorted keys, no
+timestamps):
+
+| file | content |
+|---|---|
+| `boundary.json` | `B`: entries, boundary types, observers, effect channels and their observability (§9.4) |
+| `roots.lock` | digests of root statements and root checks; observation-completeness list (§7.2) |
+| `tree.lock` | nodes, their interfaces, contract digests, parent, chosen split, composition certificate name, status (open, frozen, leaf, withdrawn) |
+| `grades.lock` | grade per obligation, with domain or sample (§8) |
+| `lessons/` | one file per node: its lessons (§14.5) |
+| `budget.json` | re-decomposition budget per node, and what is used |
+| `nodes/<id>/` | per node: contract (Lean), glue and adapter sources (Java), proofs (Lean), agent records (§16.4) |
+| `hybrids/<k>.json` | the class set of hybrid `k`, its jvm2lean digest, and the result of each gate |
+| `runlog.jsonl` | append-only log of every step (G-28) |
+
+**The loop is a state machine** over these files. Each command reads the state, does one
+step, writes the new state and commits:
+
+```
+architect harvest            # §5.1  → roots.lock (unsigned until a human signs)
+architect next               # §15.3 pick the open node (deterministic, seeded)
+architect propose  <node>    # §5.2  agent: candidate splits      → nodes/<node>/proposals/
+architect check    <node>    # §5.3–5.4, §14.6 gates: syntax, lessons, concern scan,
+                             #        composition proof, witnesses, hybrid run
+architect freeze   <node>    # §5.5  → tree.lock, hybrids/<k+1>, end-to-end re-check (§5.6)
+architect leaf     <node>    # §5.7  agent: leaf code and proof; gates; replace adapter
+architect climb    <event>   # §14.3 compute target from the explanation; withdraw; record lesson
+architect run                # repeat next/propose/check/freeze/leaf until a human gate or budget stop
+architect status             # frontier, grades, open human decisions
+```
+
+Every decision the orchestrator makes (which node, which proposal wins among those that
+pass, whether to climb and to where) is a **pure function of the repository state** plus a
+seed stored in the repository. Ties are broken by node id. So two runs from the same state
+make the same decisions.
+
+### 16.3 Agents: the four creative points
+
+| point | input | output (files only) | gate that accepts it |
+|---|---|---|---|
+| **formalise** | one quoted piece of evidence, the entry | a Lean `Claim` and its registry entry | `check_evidence.py`, elaboration, vacuity check (§7.2) |
+| **propose** | a node, its contract, its lessons, the concern scan | one or more splits: children, contracts, glue | syntax and dependency checks (§5.2), lessons (§14.5), composition proof (§5.3), witnesses (§5.4) |
+| **implement** | a frozen contract | adapter, leaf code, loop invariants | compiles with `javac`; converts without new `unsupported`; harness agrees with HotSpot |
+| **prove** | a statement and the code | a Lean proof, or a repair of an old one | kernel, axiom audit, statement digest unchanged |
+
+Each agent runs the way jvm2lean's `agent/run.py` does today: a fixed protocol as its
+system prompt, a fixed set of custom tools executed locally (read sources, run the model,
+run HotSpot, write a file in its own directory, `submit`), no shell, no network. `submit`
+runs the gates and returns the first failure. An agent's work counts only when `submit`
+passes, and the orchestrator re-runs the same gates itself before accepting it.
+
+### 16.4 Determinism through replay
+
+Agents are not deterministic. The flow is made deterministic by **recording** their
+accepted output:
+
+* each agent call has a key: the hash of its inputs (the protocol version, the node's
+  contract digest, its lessons, the jvm2lean pin, the relevant sources);
+* the accepted output is stored under `nodes/<id>/records/<key>/`, together with the
+  model id and the gate results;
+* when the orchestrator needs that call again with the same key, it uses the record and
+  does not call the agent. A changed input means a new key and a new call.
+
+So re-running the whole process from any commit reproduces it exactly, without a model.
+A record is data, not trust: the gates are re-run on it every time it is used.
+
+### 16.5 Human gates
+
+The orchestrator stops at the points of §5.8 and writes what it needs into `status`. The
+human answers with a signed commit that touches one specific file (`roots.lock`,
+a relaxation file, a downgrade entry in `grades.lock`, a triage file, `boundary.json`).
+CI checks the signature and that the commit touches only that file. Nothing else needs a
+human.
+
+### 16.6 Where it runs
+
+* **Per step, in CI**: digests, lessons, the ratchet, the axiom audit on changed proofs,
+  and the portable gates jvm2lean already runs on Linux.
+* **Full re-checks**: conversion of a hybrid, the end-to-end proofs and the harness need
+  the pinned JDK (macOS arm64 today, `scripts/subject.lock`), so they run where jvm2lean's
+  full pipeline runs. The orchestrator treats this as a remote step and waits for its
+  result file.
+* **Agents** run through the API, as jvm2lean's agent does, and only when no record exists.
+
+### 16.7 What to build first
+
+In the order of §12.3, the orchestrator's own first milestones are:
+
+1. the state files and the `status`, `freeze` and ratchet checks, with no agents at all,
+   driven by hand-written contracts on the commons-lang3 example of §10;
+2. `check`, with the composition and witness gates, still with hand-written proposals;
+3. the record-and-replay layer and the first agent (`prove`), since proofs are the most
+   checkable output;
+4. `propose`, `implement` and `formalise`;
+5. `next`, `climb` and `run`: the full search of §15.
