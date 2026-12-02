@@ -1,0 +1,1247 @@
+# Top-down re-architecting under frozen theorems
+
+*Design document, draft 1 (2026-12-02). Java only. This is a design, not an implementation.*
+
+## 0. What this document is
+
+The goal is an automated, iterative process that re-architects a whole Java system from the
+top down. Theorems stated at the system boundary stay unchanged, and they are proved at
+every step. The process is built on [jvm2lean](https://github.com/andrasfe/jvm2lean), which
+is a given. jvm2lean is still work in progress, so this design takes it as it is today. Each
+thing the process needs that the tool does not yet have is listed as a gap in §12, and
+nothing in the design assumes a gap will be closed in a particular way.
+
+The document covers:
+
+| asked for | where |
+|---|---|
+| The form of a contract: heap effects, exceptions, environment dependence | §3 |
+| Representation change at a boundary; objects observed through their interface | §4 |
+| The process, step by step, and the hybrid programs between steps | §5 |
+| Freezing statements; detecting contracts that are too weak or impossible | §6, §7 |
+| Evidence grades and the rule that a grade never drops silently | §8 |
+| The hard parts, each one explicitly | §9 |
+| A worked example on paper (Apache commons-lang3) | §10 |
+| Prior work and what is taken from it | §11 |
+| What jvm2lean supports today and what is missing | §12 |
+
+Lean in this document is a **sketch**. It is written against the names jvm2lean uses
+(`JVM.Program`, `JVM.Env`, `Heap`, `Outcome`, `Runs`, `Calls`, `AReaches`), but it has not
+been elaborated. Where a sketch needs a definition that does not exist yet, §12 names it.
+
+### 0.1 What jvm2lean gives us (the parts this design leans on)
+
+These are taken from the jvm2lean repository at `d84481a`:
+
+* **A program is a value.** `JVM.Program` holds methods and classes by numeric id, and the
+  generated `Gen.Prog (env : Env) : Program` is the converted subject plus every JDK method
+  it can reach, as bytecode (`README.md`, "How it works").
+* **Outcomes are explicit.** `Outcome` is `returned v h | threw a h | unsupported what | stuck |
+  exited status h` (`JVM/Basic.lean`). `unsupported` claims nothing.
+* **Statements hold for every environment.** `JVM.Env` supplies the clock, identity hashes,
+  system properties, standard input, the file system, the frames of the caller, and so on.
+  Theorems quantify over all of it (`JVM/Native.lean`, `structure Env`).
+* **Statements are about runs.** `Runs P r o := ∃ n, run P n r = some o`, and
+  `Calls P c g args h o` is the static call case (`JVM/Exec.lean`). `Runs.unique` makes
+  outcomes deterministic for a fixed `env`.
+* **Lifting is generic in the program.** `lift_correct` (`JVM/Lift.lean`) needs only a
+  `BlockSim P m …` certificate. Calls out of a lifted method stay as `Runs P <callee>`
+  facts. That is the hook that lets a composition proof treat callees as abstract (§5.3):
+  `Specs/TheAlgorithms/GCD.lean` already proves `gcd` from a separately proved lemma about
+  `Math.abs` (`Specs/JDK.lean`) without unfolding it.
+* **Evidence is gated.** `scripts/check_evidence.py` checks that every claim quotes text that
+  is really at the cited file and line of the pinned commit, that every `Specs` theorem is
+  accounted for by a claim or a test assertion, and that every counterexample reproduces on
+  HotSpot. `scripts/tests2lean.py` turns literal unit-test assertions into theorems and never
+  drops a disagreement silently.
+* **There is a ratchet pattern already.** The mutation gate keeps a published list of what
+  no test catches (`scripts/mutation_gaps.json`), and that list may only shrink. §8 uses the
+  same pattern for grades.
+* **The trust rules hold.** `lake exe audit` rejects `sorry`, extra axioms and
+  `native_decide` at the kernel level, and unsupported features are reported as unverified.
+
+---
+
+## 1. Vocabulary
+
+| term | meaning |
+|---|---|
+| **program family** `Q : Env → Program` | What the converter produces for one version of the system. Every statement is a predicate on a program family. |
+| **boundary** `B` | The entry points (class, method name, descriptor), the boundary-visible types (the public API types and the JDK types that cross it), and the declared external effect channels. Fixed for the whole run. |
+| **root statement** | A `Prop` over `Q` that mentions only `B`. It is frozen at the start. |
+| **node** | A unit of the target architecture. It has an interface (a set of methods by name), a contract, an evidence grade, and either children or an implementation. The root node's interface is `B`. |
+| **contract** | A statement about a node's interface. It is frozen once the node is decomposed and its parent is proved (§6). |
+| **glue** | The code a node owns itself: the code that calls its children and does nothing else. |
+| **frontier** | The set of nodes whose contracts are frozen but whose implementation is still old code behind an adapter. |
+| **adapter** | New code that presents a child's interface and implements it by calling old code. |
+| **hybrid** | The program at an intermediate step: new glue above the frontier, adapters and old code below it. |
+| **witness** | A program fragment plus a proof that it satisfies a contract. It shows the contract is realizable (§7.1). |
+| **grade** | The strength of the evidence for an obligation: `G4` universal proof, `G3` bounded exhaustive, `G2` sampled differential, `G1` unverified (§8). |
+
+---
+
+## 2. The invariant, restated so it can be checked by a machine
+
+At every step `k` the repository holds:
+
+1. `roots.lock`: the digests of the root statements `R₁ … Rₙ` (§6.1). These never change
+   except by a signed human relaxation (§6.3).
+2. A hybrid program family `Q_k`, regenerated by the converter from the hybrid's class files.
+3. For each `Rᵢ`, a Lean term `proof_i : Rᵢ Q_k`, accepted by the kernel and the axiom audit.
+   This proof is **end to end**: it is about `Q_k` as a whole, not only about the tree of
+   contracts (§5.6).
+4. `tree.lock`: the node tree, with each frozen contract's digest, its parent, and its
+   composition certificate.
+5. `grades.lock`: the grade of every obligation. A grade can be lower than in the previous
+   step only if a signed downgrade entry exists (§8.3).
+
+CI rejects step `k + 1` if any of these fails. That is all "statements are frozen, proofs
+may change" means in practice: the digests in (1) and (4) are compared byte for byte, and the
+proof terms in (3) are rebuilt from scratch for every new hybrid.
+
+Root statements that cannot be proved universally for the original program cannot be root
+**theorems**. The harvest step (§5.1) puts them in a second tier, **root checks**, which are
+held at a lower grade, tracked in `grades.lock`, and promoted to theorems once proved. This
+keeps the brief's invariant literal ("proved at every step") for the root theorems, and it
+keeps the rest visible instead of dropping it.
+
+---
+
+## 3. The form of a contract
+
+### 3.1 Shape
+
+A contract is a predicate on a program family. Its body says: for every environment, for
+every pre-state a legitimate caller can produce, for every argument the caller can pass, the
+call terminates, and its outcome and effects satisfy a postcondition.
+
+```lean
+/-- A contract for one entry `e` of an interface. -/
+structure EntryContract where
+  entry : EntrySig                          -- "owner.name:descriptor", never a numeric id
+  pre   : Env → Heap → List Value → Prop    -- stated with boundary observers only (§3.5)
+  post  : Env → Heap → List Value → Outcome → Prop
+
+def EntryContract.Holds (k : EntryContract) (Q : Env → Program) : Prop :=
+  ∀ env h args,
+    Client Q env h →                        -- the most general client (§3.3)
+    WellTypedArgs Q h k.entry args →        -- what javac lets a caller pass
+    k.pre env h args →
+    ∃ o, RunsEntry (Q env) k.entry args h o ∧ k.post env h args o
+
+/-- A node contract is the conjunction of its entries' contracts, plus the interface-level
+    properties of §3.5 (purity of observers, frame). -/
+def NodeContract := (Env → Program) → Prop
+```
+
+`∃ o, Runs … o ∧ post o` gives total correctness (the run terminates), and with `Runs.unique`
+it also pins down the one outcome. A contract that wants partial correctness says so
+(`∀ o, Runs … o → post o`), and that is recorded as a weaker form in its grade (§8).
+
+`post` must reject `Outcome.unsupported _` and `Outcome.stuck`. This is a syntactic check on
+the contract (§7.3). It is what stops "the model gave up" from passing as "the method
+behaved".
+
+### 3.2 Naming code by name, not by id
+
+The numeric ids in a generated program (`Target.static 2251 9186`) change every time a class
+is added or removed, so a statement that mentions them could not stay frozen across
+re-architecting. Contracts refer to code only through `EntrySig`, the
+`owner.name:descriptor` string that `Method.name` already carries in the model
+(`JVM/Instr.lean`):
+
+```lean
+/-- `P` has exactly one method with this signature, at id `g` in class `c`. -/
+def Resolves (P : Program) (e : EntrySig) (c g : Nat) : Prop :=
+  (∃ cl, P.classes c = some cl ∧ cl.name = e.owner) ∧
+  (∃ m,  P.methods g = some m ∧ m.name = e.full) ∧
+  (∀ c' g', NameMatches P e c' g' → c' = c ∧ g' = g)
+
+def RunsEntry (P : Program) (e : EntrySig) (args : List Value) (h : Heap) (o : Outcome) : Prop :=
+  ∃ c g, Resolves P e c g ∧ Runs P (.invoke (target e c g) args h) o
+```
+
+`target e c g` is `.static c g` for a static entry and `.virtual g` (receiver first in
+`args`) for an instance entry. Today `Calls` covers only the static case (gap G-2).
+Uniqueness of a name needs a certificate per generated program, since the method table is
+a function, not a list. The converter already writes `Gen/ids.tsv`, so a generated lemma
+`resolves_e : Resolves (Prog env) e c g` per boundary entry is the natural form (gap G-1).
+
+### 3.3 Pre-states: the most general client
+
+A root statement cannot say "for every heap". Most heaps are not reachable, and the
+original program and a hybrid have different internal classes, so a heap described by
+internal fields would not even make sense for both. It also cannot say "in the empty heap"
+like `tests2lean` does today, because callers can call the boundary many times, and state
+carries over between calls.
+
+A pre-state is therefore whatever **a client that only uses the boundary** can produce:
+
+```lean
+inductive Client (Q : Env → Program) (env : Env) : Heap → Prop
+  | boot : Client Q env (bootHeap Q env)                          -- after JVM start-up
+  | jdk  : Client Q env h → ClientStep Q env h h' → Client Q env h'
+    -- the client allocates or mutates JDK objects (strings, arrays, collections)
+  | call : Client Q env h → WellTypedArgs Q h e args → e ∈ B.entries →
+           RunsEntry (Q env) e args h (.returned _ h') → Client Q env h'
+  | thrw : Client Q env h → … → RunsEntry (Q env) e args h (.threw _ h') → Client Q env h'
+```
+
+This is the "most general client" of modular verification. It is defined once, from `B`,
+for any `Q`. It makes facts such as "`java.lang.Math` is initialised" (`MathReady` in
+`Specs/JDK.lean`) provable lemmas instead of hypotheses, because they follow from
+`bootHeap` and the calls so far. It also makes facts about internal static state provable
+by induction over `Client` in each hybrid separately, which is exactly what a refactoring
+needs: the invariant about internal state can change, and the statement does not.
+
+Internal (child) contracts use a narrower pre-state: whatever the *parent's glue* can
+produce (§5.2). Stating that requires the parent's invariant, which is part of the
+parent's composition certificate, not of the child's statement.
+
+### 3.4 Outcomes and exceptions
+
+A post-condition classifies the outcome:
+
+| outcome | how a contract talks about it |
+|---|---|
+| `returned v h'` | `v` through boundary observers (§3.5); `h'` through the frame (§3.5) |
+| `threw a h'` | the exception's **type**, as an `instanceof` test against a boundary-visible class (`Throws IllegalArgumentException`). This matches `assertThrows`, which accepts subclasses. Optionally its **message**, through `getMessage()` as an observer, only where the evidence quotes it. Never its stack trace (§9.4). |
+| `exited s h'` | allowed only if the evidence says the entry may end the JVM |
+| `unsupported`, `stuck` | always rejected |
+| no outcome (divergence) | excluded by the `∃ o` form; a contract that allows divergence uses the partial form and is graded as such |
+
+JVM-raised exceptions (`NullPointerException`, `ArithmeticException`) are objects in the
+heap like any other (`SysExn` in the model), so the same `instanceof` observation works for
+them.
+
+### 3.5 Heap effects
+
+The model's heap (`structure Heap`) mixes things a caller can see (objects it holds, what
+was written to `stdout`) with things it cannot (static fields of internal classes, the
+intern table, which classes are initialised, the number of environment questions asked).
+A refactoring changes the second kind all the time. So a contract never says `h' = h`, as
+`gcd_correct` does today. It speaks about the heap through three relations, each defined
+from `B` alone:
+
+**Freshness.** Allocation appends (`Heap.alloc`), so an address `a ≥ h.size` is an object
+created during the call. "Returns a new object" is `fresh h a`. "Returns its argument" is
+`v = .ref (.addr a₀)`. Both are statements about identity that the caller can observe with
+`==`, and they are allowed exactly when the evidence pins them (§10.2 has a test that pins
+`assertSame`).
+
+**Observation.** A boundary observer is a method the contract may call on an object to
+look at it: `String.length`, `String.charAt`, `List.size`, `List.get`, a boundary type's
+own getters. The observable value of a reference is defined by running observers:
+
+```lean
+/-- `s` is what the client sees when it reads the `String` at `a` through its interface. -/
+def JStr (P : Program) (h : Heap) (a : Nat) (s : List UInt16) : Prop :=
+  RunsEntry P String.length [.ref (.addr a)] h (.returned (some (.int s.length)) h) ∧
+  ∀ i < s.length, RunsEntry P String.charAt [.ref (.addr a), .int i] h
+                    (.returned (some (.int s[i]!.toI32)) h)
+```
+
+For JDK types, the bytecode is pinned and never refactored, so a decoder that reads
+`String.value` and `String.coder` directly is a sound shortcut, **provided** a lemma proves
+it equal to the observer form above (gap G-4). That lemma is proved once per pinned JDK. For
+subject types, only the observer form is allowed. That is how "objects are observed through
+their interface, not their fields" is enforced (§4).
+
+**Frame.** A call may change only what its contract lists. Everything else the caller can
+observe stays the same:
+
+```lean
+/-- Every object the client could reach before the call, observed through every boundary
+    observer, looks the same afterwards, except the ones in `mods`. -/
+def Frame (Q) (env) (h h' : Heap) (roots : List Value) (mods : Set Nat) : Prop :=
+  ∀ a ∈ ReachableFrom h roots, a ∉ mods →
+    ∀ obs ∈ B.observers, ObsEq (Q env) obs h a h' a
+```
+
+`roots` is the arguments plus whatever the client already held (in a `Client` derivation,
+everything returned to it so far). `mods` is computed from the post-condition, not written
+separately. The default `mods` is empty. A contract that mutates an argument (for example
+an array it sorts) says how, through observers.
+
+Because the frame is stated through observers, it is insensitive to internal
+representation. It is also not affected by heap objects the call creates and drops. Those
+are fresh and unreachable from the roots.
+
+### 3.6 External effects and their order
+
+There are two kinds of external effects in the model:
+
+* **Writes to the standard streams.** These land in `Heap.out`, newest first, in program
+  order. The order is already in the heap, so a post-condition can state it:
+  `h'.out = written ++ h.out`.
+* **Everything else**: files, processes, sockets, the clock. These are questions to `Env`
+  (`Env.answer k what args`, `Env.text k what arg`). The model numbers them with
+  `Heap.asked`. It does not keep a log of which questions were asked, with which
+  arguments, in which order.
+
+For the second kind, a contract states the effect as an **interaction tree**: a program
+over the questions the call is allowed to ask, the answers it gets, and the outcome it
+produces from them.
+
+```lean
+inductive ITree (α : Type)
+  | ret  : α → ITree α
+  | ask  : (what : String) → (arg : List Nat) → (List Nat → ITree α) → ITree α
+```
+
+A contract with effect tree `t` says: for every environment, the call's sequence of
+*observable* questions, with their arguments and in order, is a path through `t`, and its
+outcome is what `t` returns on that path. "Observable" is declared per question kind, in
+`B`. A file write, process start or socket send is observable. A clock read, an identity
+hash, or the last bits of `Math.sin` are not: a contract that wants to say something about
+them quantifies over them through `env`, as now.
+
+This is the standard way to fix the order of effects. Two programs that perform the same
+observable dialogue in the same order satisfy the same contract. Reordering two writes is a
+contract change, and so needs a human.
+
+To prove such a contract, the run must expose its question log. The model does not, and it
+must not be changed. The design therefore needs an **untrusted, proved-equal traced
+interpreter**: a function `runT` that also returns the log, together with a kernel-checked
+theorem `(runT P n r).1 = run P n r`. This is a theorem *about* the model, in the same
+spirit as `JVM/Steps.lean` (one step at a time, proved equal to `run`). It does not change
+the trusted base (gap G-6). Until it exists, nodes with external effects other than
+`stdout`/`stderr` cannot be proved, and are capped at `G2` (§8).
+
+### 3.7 Environment dependence
+
+Every statement is `∀ env`. A behaviour that depends on the environment is stated as a
+function of it, or as a set:
+
+* "returns the same as `System.getProperty("line.separator")`" is a function of `env`;
+* "returns some permutation of the input" is a set;
+* "returns an `int` the caller cannot predict" is no constraint, and so is said by leaving
+  the value out.
+
+A contract may restrict the environment only with evidence ("in the `ROOT` locale"). That
+restriction is part of the frozen statement. A child contract may never restrict the
+environment more than its parent does, because the composition proof would then fail
+for the environments the child excludes. The composition proof catches this mechanically.
+
+The differential harness already marks a case as *environment-dependent* when the model's
+three test environments give different outcomes (`REPORT.md` §2). For the process this
+classification is useful as a check on contracts: a contract that pins a value which the
+harness reports as environment-dependent is too strong, and cannot be proved (§7.1).
+
+### 3.8 Root contracts and internal contracts
+
+Both have the form of §3.1. They differ only in what they may mention:
+
+| | root contract | internal contract of node `N` |
+|---|---|---|
+| entries | `B.entries` | `N`'s interface |
+| observers | `B.observers` | `B.observers` plus the observers `N`'s interface declares |
+| pre-state | `Client Q` | the parent's glue invariant (§5.2) |
+| may mention internal classes | never | only `N`'s own interface types; never a sibling's or a descendant's |
+| who changes it | only a human | nobody, once frozen; a re-decomposition of the parent replaces it (§6.4) |
+
+---
+
+## 4. Representation change at a boundary
+
+A re-architecture changes how data is represented: a `char[]` plus a count becomes a rope,
+one god class becomes three classes with private state. The contracts must survive that.
+Data refinement (§11) gives the recipe. jvm2lean already supports the parts it needs.
+
+### 4.1 Abstract state is defined by observers
+
+Each node interface that carries state declares:
+
+* an **abstract model type** `σ` (a Lean type: a list, a map, a record);
+* an **abstraction relation** `Abs Q env h r s : Prop`, which says that object `r` in heap
+  `h` represents abstract value `s`. It is **defined only by calling the interface's
+  observers** on `r`, never by reading fields;
+* the contract of each operation as a relation on abstract values: `s ↦ s'` plus the
+  outcome.
+
+```lean
+def Abs (Q) (env) (h : Heap) (r : Nat) (s : σ) : Prop :=
+  ∀ o ∈ N.observers, RunsEntry (Q env) o.sig (.ref (.addr r) :: o.args s) h
+                       (.returned (some (o.result s)) h)
+```
+
+Because `Abs` mentions methods and not fields, swapping the implementation class does not
+change `Abs`, and the contract keeps its digest. What changes is the proof: the new class
+must show that its observers and operations satisfy the same `Abs`.
+
+Observers must be **pure** (they return `h` unchanged) and **total** on objects in the
+abstract state. That is a contract obligation of the node, proved like any other. Without
+it, `Abs` itself would change the heap it describes.
+
+### 4.2 Coupling across the frontier
+
+In a hybrid, a new node above the frontier holds a new representation, and the old code
+below it expects the old one. The adapter between them is code, and its correctness is a
+**coupling invariant**: a relation `C h r_new r_old` between the new object and the old
+object it wraps.
+
+* **Forward simulation** is the proof obligation: every operation on the new side, run
+  from coupled states, ends in coupled states with the same boundary outcome.
+* The adapter's contract is the child contract (stated through `Abs`), and its proof goes
+  through `C`. The coupling relation appears only in the proof, never in a frozen
+  statement. It disappears when the adapter is replaced by a leaf.
+* For immutable values (Java `String`, records), coupling is equality of observations, and
+  the adapter is a conversion.
+
+This is the CertiKOS pattern (§11): each layer's interface is an abstract machine, and an
+implementation is certified against the layer below through a simulation relation.
+
+### 4.3 What observers cannot hide
+
+Some observations are not made through an interface method, and so cannot be hidden by one:
+
+* **identity**: `==`, `System.identityHashCode`, `synchronized (x)`;
+* **class**: `getClass()`, `instanceof` on an internal type, reflection;
+* **default `toString`**, which prints the class name and the identity hash.
+
+A boundary that returns an internal object exposes these. §9.4 says how they are
+classified. Here the rule is: a contract may state identity facts (fresh, same as an
+argument) only when the evidence pins them, and it may never state a fact about the class
+of an object, except that it is an instance of a boundary-visible type.
+
+---
+
+## 5. The process
+
+The loop below runs automatically. A human is involved only where the table in §5.8 says.
+
+### 5.1 Harvest the root
+
+Input: the original system, compiled; its tests; its documentation; the boundary `B`
+(chosen by a human, see §5.8).
+
+1. **Collect evidence** per entry, the way `agent/PROTOCOL.md` already does: Javadoc,
+   `<pre>` examples, unit-test assertions, API contracts of the JDK types it implements.
+   Each piece of evidence is a quote, a file and a line range at the pinned commit, gated by
+   `check_evidence.py`.
+2. **Formalise** each piece literally as a `Claim` over `Q`, in the form of §3.
+3. **Decide** it against the original program family `Q₀`:
+   * proved (G4): it becomes a **root theorem**;
+   * refuted with a counterexample that reproduces on HotSpot: it is reported as a
+     documentation bug, and is **not** frozen. A human decides whether the code or the text
+     is wrong (§9.1);
+   * neither: it becomes a **root check** at the grade reached (G3 or G2).
+4. **Characterise** what the evidence leaves open: generate inputs (the differential
+   harness's generators, plus aliasing and null cases), run them on HotSpot, and cluster the
+   observed behaviours that no claim constrains. These become **unpinned observations**,
+   listed for the human, not frozen (§9.1).
+5. **Bundle** the root theorems per entry, compute their digests (§6.1), and write
+   `roots.lock`. That file is signed by a human once, at the start.
+
+### 5.2 Decompose one node
+
+Input: a node `N` with a frozen contract, implemented by old code.
+
+The decomposer (an agent; nothing it writes is trusted) proposes:
+
+* children `N₁ … N_k`, each with an interface (method signatures and boundary-visible types)
+  and a contract in the form of §3;
+* the glue: the new code of `N`, which implements `N`'s interface by calling the children's
+  interfaces only;
+* the glue invariant `I_N`: what holds for the children's pre-states whenever the glue calls
+  them. It is the pre-state of the child contracts.
+
+A proposal is checked syntactically first: the glue must call nothing but the children's
+interfaces and the JDK; the children's contracts must mention nothing but their own
+interfaces and boundary observers. Both are checks on class files and Lean terms, so they
+are mechanical.
+
+### 5.3 Prove composition, with children abstract
+
+The composition certificate for `N` is a single theorem:
+
+```lean
+theorem compose_N :
+  ∀ Q : Env → Program,
+    HasGlue Q N.glue →              -- Q contains N's glue code, at whatever ids
+    (∀ i, Nᵢ.contract Q) →          -- any children that satisfy their contracts
+    N.contract Q
+```
+
+`HasGlue Q glue` says that the glue's methods resolve by name and have exactly the bytecode
+the converter produced for them. Because the children appear only as hypotheses about
+`Runs (Q env) <child entry> …`, the proof cannot depend on how they are implemented.
+"Children left abstract" is a property of the statement, not a convention.
+
+The lifting framework supports this already: `lift_correct` is generic in `P` given a
+`BlockSim` certificate, and lifted code keeps a call as `AStep.call target args …`, whose
+meaning is `Runs P (.invoke target args h) o`. The GCD proof is exactly this shape, with
+`Math.abs` as the abstract child. What is missing is that the `BlockSim` certificates are
+emitted for `Gen.Prog`, at its ids, rather than for any `Q` with `HasGlue Q` (gap G-3).
+Until that exists, the certificate is stated for the hybrid's own `Q_k` with the children's
+facts as hypotheses, and re-proved per hybrid. That is weaker (the abstraction holds per
+program, not for all programs), but it is still checked, and the proof script is the same.
+
+Virtual calls in the glue need one more hypothesis: that dispatch in `Q` from the call site
+selects a method satisfying the child's contract. This is the class-table part of
+`HasGlue`.
+
+### 5.4 Show realizability
+
+Before the child contracts are frozen, each needs a **witness**: a program fragment
+`W_i` and a proof `Nᵢ.contract (Q with W_i)`. The witness is one of:
+
+* an **adapter** around the old code (the usual case): new code with the child's interface
+  that calls the old implementation, proved through a coupling relation (§4.2);
+* a **direct implementation**, if the old code cannot be adapted to the contract as stated
+  (the worked example has one, §10.5);
+* the **old code itself**, if it already has the child's interface.
+
+The witness proves that the contract is not impossible (§7.1), and it is what goes below the
+frontier in the next hybrid. Its grade is the grade of the child's realizability
+obligation.
+
+### 5.5 Freeze and recurse
+
+Once composition and realizability are proved:
+
+* the child contracts' digests go into `tree.lock`;
+* the hybrid `Q_{k+1}` is assembled: `N`'s glue above, the witnesses below;
+* the root theorems are re-proved on `Q_{k+1}` end to end (§5.6);
+* each child becomes an independent node. Siblings never need to look at each other again,
+  because the composition certificate only uses their contracts. They can be worked on in
+  parallel, in any order.
+
+### 5.6 The end-to-end re-check on every hybrid
+
+The compositional argument says the root holds if all frozen contracts hold. The brief also
+requires the root theorems to be re-checked end to end on every hybrid, and there are good
+reasons to:
+
+* a gap in the composition machinery (gap G-3) or in the contracts' frame conditions would
+  otherwise go unnoticed;
+* the adapters' grades may be below G4, and then the compositional root is below G4 too,
+  while a direct proof may still reach G4;
+* what the end-to-end proof sees is the real hybrid program, including its class
+  initialisation, which the contracts abstract away.
+
+The end-to-end proof of `Rᵢ Q_k` is assembled from the composition certificates and the
+leaf/adapter proofs when they are all G4. Otherwise it is attempted directly on `Q_k`. In
+both cases the kernel checks a proof of the same frozen predicate on the whole program.
+The differential harness also runs on every hybrid: the hybrid and the original are both
+compared with HotSpot on the boundary entries, and with each other, through the boundary
+observers (§9.4 explains why field-by-field comparison does not work here).
+
+### 5.7 At a leaf
+
+A leaf is a node that will not be decomposed further. The process:
+
+1. write the code (agent);
+2. compile it with plain `javac`, convert it, lift it;
+3. prove its contract (agent; kernel checks);
+4. run the differential check on HotSpot: the leaf's entries on generated inputs, plus the
+   root entries on the hybrid with this leaf in place of its adapter;
+5. replace the adapter in the next hybrid, and re-run §5.6.
+
+When every node is a leaf, the old code is gone, and the process ends.
+
+### 5.8 Where a human is needed
+
+| decision | why it cannot be automated |
+|---|---|
+| choosing the boundary `B` | it defines what "the system" is |
+| signing `roots.lock` | it decides what behaviour is required |
+| triaging unpinned observations and refuted claims (§9.1) | it decides whether old behaviour is a requirement or a bug |
+| relaxing a frozen statement (§6.3) | the trust rules say only a human may |
+| accepting a grade downgrade (§8.3) | the same |
+| declaring a leak channel unobservable (§9.4) | it narrows what "observable" means |
+
+Everything else (decomposition, contracts, glue, proofs, witnesses, leaves) is proposed by
+agents and checked by the kernel, the evidence gate and the harness.
+
+---
+
+## 6. Freezing
+
+### 6.1 What is digested
+
+`Gen.digest` today pins the generated code. It does not pin statements. A statement's
+digest must be insensitive to proofs and stable under regeneration, so it is computed from
+the **elaborated type** of the statement, not from its source text:
+
+1. elaborate the declaration `def R : (Env → Program) → Prop := …`;
+2. collect `R`'s type and value, and the values of all definitions it depends on,
+   transitively, stopping at the trusted model (`JVM.*`) and at Lean's core library;
+3. reject the statement if anything collected depends on a generated constant (`Gen.*`):
+   a frozen statement may not mention a particular program;
+4. serialise the collected expressions in a canonical form (de Bruijn indices, names fully
+   qualified) and hash them with SHA-256.
+
+The trusted model is pinned separately by jvm2lean's own lock. A digest records the model
+version it was computed against, so a change of model (out of scope here, but possible
+upstream) invalidates every digest explicitly instead of silently.
+
+The audit executable already walks every constant of the project (`Audit/Main.lean`), so the
+digest is computed in the same pass (gap G-5).
+
+### 6.2 What is checked
+
+For each step, CI:
+
+* recomputes each frozen statement's digest and compares it with `roots.lock` and
+  `tree.lock`;
+* checks that each `proof_i` has exactly the type `Rᵢ Q_k`, where `Q_k` is the hybrid's own
+  program family;
+* runs the axiom audit on the proofs.
+
+A proof may change freely: a new hybrid gets new proofs (§11, proof repair).
+
+### 6.3 Relaxation
+
+Only a human may relax a frozen statement. A relaxation is a file in the repository with:
+the old digest, the new statement and its digest, a proof that the old statement implies the
+new one (so it really is a relaxation, not a different requirement), the reason, and the
+human's signature (a signed commit). CI accepts a changed digest only with such a file.
+
+Strengthening a statement is not a relaxation. It is a new statement, and it is added
+through the harvest step, with its own evidence.
+
+### 6.4 Re-decomposition
+
+A child contract that turns out to be wrong (it makes a leaf impossible, or it pins an
+accident of the old code) is not relaxed. Its parent's decomposition is withdrawn: the
+children's subtrees are discarded, the parent goes back to the frontier, and the
+decomposer proposes again. This is allowed automatically, because the parent's contract is
+unchanged and the root theorems never depended on the withdrawn children. It is recorded
+in the log, and the grade ratchet (§8) makes sure nothing proved is lost.
+
+---
+
+## 7. Contracts that are too weak or impossible
+
+### 7.1 Impossible
+
+A contract is impossible if no program satisfies it. It cannot be frozen, because every
+child contract needs a witness first (§5.4). A contract the old code cannot meet usually
+shows up as a **refuted claim** during realizability: the harness or the model finds an
+input where the old code violates it.
+
+Common causes, and the checks that catch them before any proof is attempted:
+
+| cause | check |
+|---|---|
+| pins a value the environment determines | the harness's environment-dependence classification (§3.7) |
+| pins identity or class where the old code differs | differential run on the old code |
+| precondition the parent's glue does not establish | the composition proof fails |
+| contradicts itself on some input | a solver run on concrete inputs (concrete runs of the contract's `post` are decidable for small inputs, by `decide +kernel`) |
+
+### 7.2 Too weak
+
+A contract is too weak if it admits behaviour that the system must not have. There are two
+kinds, and they need different checks.
+
+**A child contract too weak for its parent.** Composition does not go through. This is
+caught mechanically, and is not a risk.
+
+**A root statement too weak for the system's intent.** Nothing mechanical can know the
+intent, but several checks can show where the root is thin:
+
+* **Vacuity.** Each hypothesis of a root theorem must be satisfiable. For each one, the
+  harvest step must give one concrete input (and one concrete client history, for
+  `Client`) that meets it and leads to a non-trivial outcome.
+* **Mutant coverage of the specification.** Mutate the *subject's* bytecode (the same
+  operators `scripts/mutate.py` uses for the model). A mutant that HotSpot distinguishes from
+  the original on the harness's inputs, but that still satisfies every root statement
+  (decided at G3 on bounded inputs), shows behaviour the root does not pin. The list of such
+  mutants is published, and it may only shrink, just like `mutation_gaps.json` for the
+  model.
+* **Observation completeness.** For each entry, list the observation kinds of §3.4 to §3.6
+  (value, identity, exception type, exception message, frame, effects) and whether a root
+  statement constrains each. The list is part of `roots.lock`, so the human signs off on
+  what is deliberately left open.
+
+### 7.3 Too strong (over-specified children)
+
+A child contract that pins more than the parent needs makes later refactoring harder, and
+often pins an accident of the old code. Two checks:
+
+* **Needed conjuncts.** For each conjunct of a child contract, try the composition proof
+  without it. If it still goes through, the conjunct is unneeded. The decomposer must drop
+  it or justify it.
+* **Rejection of non-outcomes.** Every `post` must reject `unsupported` and `stuck` (§3.1).
+  This is a syntactic check.
+
+---
+
+## 8. Evidence grades
+
+### 8.1 The grades
+
+| grade | meaning | how it is obtained in jvm2lean |
+|---|---|---|
+| **G4** universal proof | kernel-checked proof of the statement for all inputs, all environments | lifted forms and a proof, as in `Specs/` |
+| **G3** bounded exhaustive | kernel-checked proof of the statement for every input in a stated finite domain | concrete runs through `calls_of_run n (by decide +kernel)`, one per input, or a proof by `decide` over the domain |
+| **G2** sampled differential | the model and HotSpot agree, and the statement holds, on a sample of generated inputs | the harness, with the statement evaluated on each run's outcome |
+| **G1** unverified | the path reaches `unsupported`, or nothing was attempted | the report's "unverified" |
+
+A G3 obligation records its domain (for example: strings up to length 3 over
+`{a, A, b, ß}`, `max ∈ {-5, -1, 0, 1, 2, 1000}`). A G2 obligation records the generator, the
+seed and the number of cases. Both are part of the grade, so "G3 on a smaller domain" is a
+drop.
+
+G3 has a real cost: each kernel replay of a run loads the whole program (about 2 GB, see
+`tests2lean.py`), so bounded domains have to be small.
+
+### 8.2 Which obligations have grades
+
+Every node has three obligations, and each has its own grade:
+
+* **contract**: the node's code (glue or leaf) satisfies its contract;
+* **composition**: the children's contracts imply the parent's (only for inner nodes);
+* **realizability**: the witness satisfies the contract (only while it is below the
+  frontier).
+
+The node's grade is the minimum of its obligations. A root theorem's compositional grade is
+the minimum over the tree. Its **effective** grade is the maximum of that and its end-to-end
+grade (§5.6). Root theorems must have an effective grade of G4. Root checks may have less.
+
+### 8.3 The ratchet
+
+`grades.lock` records, for every obligation, its grade and the domain or sample behind it.
+CI compares the new step with the previous one, and fails if any obligation's grade drops,
+unless there is a signed downgrade entry: obligation, old grade, new grade, reason. This is
+the same "list that may only shrink" pattern as `mutation_gaps.json`.
+
+What counts as the same obligation across steps:
+
+* a contract obligation is identified by the contract's digest;
+* when a node is replaced by a re-decomposition (§6.4), its old obligations are retired,
+  and each root statement's effective grade must not drop. That is the check that makes a
+  re-decomposition safe to do automatically.
+
+The ratchet is about evidence, not about the code. A leaf replacing an adapter can only
+keep or raise its node's grade. If a new leaf can be proved only at G2 where the adapter was
+G4, the replacement waits, or a human signs the downgrade.
+
+---
+
+## 9. The hard parts
+
+### 9.1 Thin root specifications, and old bugs pinned as required behaviour
+
+**Problem.** Tests and documentation cover a fraction of the behaviour, and some of what
+they cover is wrong. A root that is thin lets a refactoring change behaviour that users rely
+on. A root that pins everything the old code does pins its bugs.
+
+**Design.**
+
+* Root theorems come only from evidence (§5.1). Observed behaviour without evidence is not
+  frozen. It becomes an **unpinned observation**: a cluster of inputs with the behaviour
+  HotSpot showed, listed for the human.
+* The human triages each one into: **pin** (it becomes a root theorem, with the triage
+  record as its evidence), **free** (the refactoring may change it; recorded in the
+  observation-completeness list, §7.2), or **bug** (it becomes a tracked item outside this
+  process; the root says nothing, so a fix later is not a relaxation).
+* A refuted claim (the documentation says one thing, HotSpot does another) is never frozen
+  in either reading until the human decides.
+* A test that pins a behaviour that looks like a bug (§10.2 has one) is still evidence. It
+  is frozen as stated. Fixing it later is a relaxation, with the relaxation file of §6.3.
+
+**Residual risk.** Users rely on behaviour no one wrote down. The characterisation step
+reduces this, but it can only show what its generators reach.
+
+### 9.2 Aliasing and frame conditions
+
+**Problem.** Arguments may alias each other or objects the system holds. A refactored
+implementation may mutate where the old one copied, or keep a reference where the old one
+did not.
+
+**Design.**
+
+* `Client` (§3.3) generates aliased arguments, because it lets a client pass the same
+  reference twice, and pass back objects the boundary returned. So a root theorem quantifies
+  over aliasing by construction.
+* `Frame` (§3.5) says every object reachable from the client's roots looks the same through
+  every boundary observer after the call, except the ones the contract modifies. A
+  refactoring that starts mutating an argument fails this.
+* "Keeps a reference" (later mutation through a retained alias) shows up as a frame
+  violation of a *later* call in the same `Client` history, so the root theorems catch it as
+  long as they are proved over `Client`, not over a single call.
+* Freshness is an address comparison (`a ≥ h.size`). Allocation appends in the model, so it
+  needs no separation logic.
+* The differential harness must generate aliased inputs on purpose. It does not today
+  (gap G-8).
+
+### 9.3 The order of external effects
+
+**Design.** Effects are part of a contract as an interaction tree (§3.6), so their order is
+part of the frozen statement. Writes to `stdout`/`stderr` are already ordered in `Heap.out`.
+Other effects need the traced interpreter (gap G-6). The rule for refactoring: two effects
+may be reordered only if the frozen statement already allows both orders (the tree branches
+on them). Otherwise reordering is a relaxation.
+
+Buffered I/O needs care: a refactoring that changes buffering changes when bytes reach the
+environment, and that is visible if the environment is a pipe that the program also reads.
+The tree records flushes as effects when the boundary declares the stream observable at
+flush granularity.
+
+### 9.4 Architecture that leaks through reflection, stack traces and serialization
+
+**Problem.** Some channels expose internal structure directly: class names, method names,
+field layout, the call stack.
+
+| channel | what leaks | example |
+|---|---|---|
+| reflection | class and member names, modifiers | `getClass().getName()`, `getDeclaredFields()` |
+| stack traces | class and method names of every internal frame, line numbers | `Throwable.getStackTrace()`, logging that prints it |
+| exception messages | names of internal methods and locals | "helpful" `NullPointerException` messages (JEP 358): `Cannot invoke "String.length()" because "<local1>" is null` |
+| serialization | field names, types, `serialVersionUID`, class names | `ObjectOutputStream` of a boundary object |
+| default `toString`, `hashCode` | class name, identity hash | `Object.toString()` on an internal object |
+| class initialisation | the order and existence of static initialisers | a boundary call that now triggers a different `<clinit>` |
+
+**Design.** Each channel is declared in `B`, by a human, as one of:
+
+* **observable**: root statements may constrain it, and the observation-completeness list
+  says whether they do. For serialization of boundary classes, a refactoring keeps the
+  serialized form through a serialization proxy (`writeReplace`/`readResolve`) as the
+  adapter, and the root statement is about the bytes written, as an effect.
+* **unobservable**: root statements may not mention it. The declaration is part of
+  `roots.lock`.
+
+The default for stack traces, reflection on internal classes, helpful-NPE text and default
+`toString` of internal objects is **unobservable**, because no re-architecture can preserve
+them. The differential harness must then compare outcomes *modulo* the unobservable
+channels: exception messages are compared only where a contract constrains them, stack
+traces never (gap G-7). jvm2lean already runs programs that look at a stack trace on its
+second machine (`JVM/Threads.lean`), so a contract that does make a frame observable can
+still be checked.
+
+The harness today compares "down to the fields of every object involved". That is right for
+validating the model on one program. It is wrong for comparing a hybrid with the original,
+because a hybrid has different fields by design. The comparison between program versions
+must go through boundary observers.
+
+### 9.5 Loops that need invariants
+
+**Problem.** A universal proof of a method with a loop needs an invariant, and a
+refactoring writes new loops.
+
+**Design.**
+
+* The leaf prover (an agent) proposes the invariant, as in `Specs/TheAlgorithms/GCD.lean`,
+  where the loop is proved by strong induction over a measure with a lemma about the lifted
+  block states. The kernel checks it.
+* Leaves are written to make invariants easy: one loop per method, the loop's state in
+  locals (they become the lifted block's typed parameters), and a library of lemmas for
+  common shapes (scan to first match, fold, copy). The library grows with the process and is
+  untrusted.
+* The JDK's own loops (`String.indexOf`, `StringBuilder.append`) are proved once, in
+  `Specs/JDK`, and used as abstract children (`Math.abs` is the precedent).
+* When no invariant is found, the obligation is graded G3 on a bounded domain, and the
+  ratchet keeps it from silently dropping further. The root theorem it supports then needs
+  its end-to-end proof (§5.6) to reach G4 another way, or it is a root check.
+* The size limit on lifting (methods over a few thousand instructions are not lifted,
+  `REPORT.md` §1) is a reason to split methods in the new architecture, and it should be one
+  of the decomposer's criteria.
+
+### 9.6 Concurrency
+
+**Problem.** Theorems in jvm2lean are about one thread. The model has a second machine with
+several threads (`JVM/Threads.lean`: the environment schedules, so a statement for every
+`env` holds for every interleaving). It is trusted and tested against the JVM, and proved
+equal to `run` on one thread, but there are no subject theorems over it yet.
+
+**Design.**
+
+* Each node declares a **threading mode** in its interface: *confined* (callers never share
+  its objects across threads), *immutable* (all state is final after construction), or
+  *shared*.
+* Confined and immutable nodes use the contracts of §3, on one thread. Immutability is a
+  contract property, stated with the frame: no call changes any observation of the object.
+* Shared nodes use **rely-guarantee** contracts (§11): a rely (what other threads may do
+  to the shared state between this thread's steps) and a guarantee (what this thread's steps
+  do to it), stated over the multi-threaded machine. The composition rule is the standard
+  one: each child's guarantee implies the others' rely.
+* Today, shared nodes are capped at G2 (the harness, with schedules from the environment),
+  because the proof infrastructure over the multi-threaded machine does not exist (gap G-9).
+  A re-architecture that turns shared state into confined or immutable state raises the
+  grade, so the process prefers it.
+* Java's memory model (data races, visibility without `volatile`) is not modelled by a
+  sequentially consistent interleaving. A shared node with a data race cannot be proved at
+  all in this model. It is reported as unverified, never approximated.
+
+### 9.7 Performance
+
+Performance is outside the theorems, and this design does not try to prove anything about it.
+It still has to be watched, because a re-architecture can turn a linear algorithm into a
+quadratic one while every theorem stays proved. Adapters add calls and copies too.
+
+* Each boundary entry gets a benchmark (JMH), run on HotSpot on every hybrid.
+* Results go into a separate, unfrozen budget file. A regression beyond the budget fails a
+  **separate** CI job that a human can override without touching any frozen file.
+* The decomposer gets the benchmark results, so it can avoid architectures that need
+  expensive adapters.
+
+---
+
+## 10. Worked example: Apache commons-lang3 3.22.0
+
+### 10.1 Why this library, and which part
+
+commons-lang3 is a widely used library that needs refactoring. `StringUtils.java` is a
+9,467-line class with about 235 public static methods, 54 of them `@Deprecated`. In 3.18 the
+project started moving its case-sensitive and case-insensitive string operations into a
+new class `Strings`, with two singletons `Strings.CS` and `Strings.CI`. Most `StringUtils`
+methods in that area now just delegate (`StringUtils.replace` calls
+`Strings.CS.replace`). The library is half-way through a refactoring, which is the
+situation this process is for.
+
+jvm2lean already runs all of commons-lang3 3.22.0 against HotSpot: 3,381 methods, 12,035
+cases, 0 mismatches, 0 unsupported (`REPORT.md`, "Other codebases"). It does not yet convert
+it as a *subject* with proofs (gap G-10), so everything below is on paper.
+
+The example takes one slice of the boundary: the six **search-and-replace** entries.
+
+| entry | delegates today to |
+|---|---|
+| `StringUtils.replace(String, String, String)` | `Strings.CS.replace(…)` |
+| `StringUtils.replace(String, String, String, int)` | `Strings.CS.replace(…, max)` |
+| `StringUtils.replaceIgnoreCase(String, String, String)` | `Strings.CI.replace(…)` |
+| `StringUtils.replaceIgnoreCase(String, String, String, int)` | `Strings.CI.replace(…, max)` |
+| `StringUtils.replaceOnce(String, String, String)` | `Strings.CS.replaceOnce(…)` |
+| `StringUtils.replaceOnceIgnoreCase(String, String, String)` | `Strings.CI.replaceOnce(…)` |
+
+All six end up in one method, `Strings.replace(String, String, String, int)`, which calls the
+virtual `indexOf(CharSequence, CharSequence, int)`. For `CS` that is
+`CharSequenceUtils.indexOf`, which calls `String.indexOf(String, int)`. For `CI` it is a loop
+over `CharSequenceUtils.regionMatches(…, ignoreCase = true, …)`, which for two `String`s
+calls `String.regionMatches(true, …)`.
+
+The current shape mixes three concerns in one class hierarchy: matching policy (case),
+the replacement algorithm, and the public facade. The target architecture separates them.
+
+### 10.2 Harvest
+
+Citations are to the 3.22.0 sources and test sources from Maven Central
+(`commons-lang3-3.22.0-sources.jar`, `-test-sources.jar`).
+
+| id | kind | where | quote |
+|---|---|---|---|
+| E1 | javadoc | `StringUtils.java` 6280–6283 | "Replaces all occurrences of a String within another String. … A {@code null} reference passed to this method is a no-op." |
+| E2 | javadoc example | `StringUtils.java` 6287–6294 | `StringUtils.replace(null, *, *) = null` … `StringUtils.replace("aba", "a", "z") = "zbz"` |
+| E3 | javadoc | `StringUtils.java` 6334 | "@param max maximum number of values to replace, or {@code -1} if no maximum." |
+| E4 | test | `StringUtilsTest.java` 2085–2086 | `assertEquals("f", StringUtils.replace("oofoo", "o", "", -5));` `assertEquals("f", StringUtils.replace("oofoo", "o", "", 1000));` |
+| E5 | test | `StringUtilsTest.java` 2075–2076 | `final String str = new String(new char[]{'o', 'o', 'f', 'o', 'o'});` `assertSame(str, StringUtils.replace(str, "x", "", -1));` |
+| E6 | javadoc | `StringUtils.java` 6756 | "Case insensitively replaces all occurrences of a String within another String." |
+| E7 | test | `StringUtilsTest.java` 2233, 2242–2243 | the `assertSame` and `-5`/`1000` assertions again, for `replaceIgnoreCase` |
+| E8 | api-contract (JDK) | `java/lang/String.java`, `regionMatches(boolean, int, String, int, int)` | the JDK's definition of a case-insensitive character match |
+
+From these, the harvest produces root statements. Writing `S(a) = s` for "the reference
+`a` is a `String` that reads `s` through `length`/`charAt`" (`JStr`, §3.5), and
+`rep_eq(t, p, r, m)` for the mathematical left-to-right, non-overlapping replacement of the
+first `m` occurrences (all occurrences if `m < 0`) of `p` in `t` under the character
+equality `eq`:
+
+```lean
+/-- R1 (E1, E2, E3, E4): replace with a limit, case-sensitive. -/
+def R1 : (Env → Program) → Prop := fun Q =>
+  ∀ env h, Client Q env h → ∀ (t p r : Value) (m : I32), StrOrNull Q env h [t, p, r] →
+    ∃ o, RunsEntry (Q env) StringUtils.replace_4 [t, p, r, .int m] h o ∧
+    match o with
+    | .returned (some v) h' =>
+        FrameEmpty Q env h h' [t, p, r] ∧
+        (t = .ref .null → v = .ref .null) ∧
+        (∀ ts ps rs, S t = ts → S? p = ps → S? r = rs →
+          noop ts ps rs m → v = t) ∧                         -- E5: same reference
+        (∀ ts ps rs, S t = ts → S p = ps → S r = rs → ¬ noop ts ps rs m →
+          ∃ a, v = .ref (.addr a) ∧ fresh h a ∧ S' v = rep csEq ts ps rs m.toInt)
+    | _ => False
+```
+
+`noop ts ps rs m` is "`ts` is empty, or `ps` is null or empty, or `rs` is null, or `m = 0`,
+or `ps` does not occur in `ts`". That is the literal reading of E2's examples and of the
+code path that returns `text` itself. The other five entries are stated the same way: R2
+with `m = -1`, R3 and R4 with `ciEq`, R5 and R6 with `m = 1`.
+
+What the harvest reports to the human:
+
+* **Thin spec, made thick by tests.** E3 documents only `-1`. E4 pins `-5` and `1000`. The
+  frozen statement follows E4: every negative `max` means "no limit". This is a pinned
+  behaviour that the Javadoc does not promise. It is frozen because a test asserts it.
+* **Identity is pinned.** E5 is `assertSame`: when nothing is replaced, the *same* reference
+  comes back. A refactoring that always builds a new string would fail R1. That is what the
+  evidence says, so it is frozen. The observation-completeness list records that identity
+  of the result in the *replaced* case is **free**: E2 and the tests use `assertEquals`, so
+  `fresh h a` is a conservative choice the human may relax to "any string".
+* **The case-insensitive equality is the JDK's.** `ciEq` is defined by E8, not by
+  `Character.toLowerCase`. `CharSequenceUtils` also computes a static
+  `STRING_FOLDS_SUPPLEMENTARY_CASE` by probing the running JDK at class initialisation
+  (`CharSequenceUtils.java` 37–38), so that non-`String` `CharSequence`s match the way
+  `String` does. With the JDK pinned, this is a constant. For these six entries only
+  `String` arguments occur, so the root statement can be stated through
+  `String.regionMatches` directly, and the probe becomes an internal detail that the new
+  architecture is free to drop.
+* **Unpinned observations.** Characterisation on HotSpot finds, for example: what happens
+  for strings whose replaced result would exceed the maximum array length (an
+  `OutOfMemoryError` from `StringBuilder`, environment-dependent), and how `ciEq` treats
+  characters whose case mapping changes length (`ß`, which `regionMatches` does not match
+  against `SS`). The first is declared out of scope (it is about resources). The second is
+  already covered by E8, so nothing is left open there.
+
+Grades at the start: R1 to R6 are proved for the original program at G4 if the
+`String.indexOf` and `String.regionMatches` loops of the JDK are proved (§9.5). Until then
+they are root checks at G3 (strings up to length 4 over `{a, A, b, ß, İ}`, `max` in
+`{-5, -1, 0, 1, 2, 1000}`) and G2 (the harness's samples).
+
+### 10.3 Target architecture
+
+```
+ N0  ReplaceApi            the six StringUtils entries (frozen roots R1–R6)
+  │    glue: null/empty/max guards, picks a Matcher, calls the Replacer, keeps identity on no-op
+  │
+  ├── N1  Matcher.CASE_SENSITIVE      find(text, pattern, from) : int
+  ├── N2  Matcher.IGNORE_CASE         find(text, pattern, from) : int
+  └── N3  Replacer                    replace(text, pattern, replacement, max, Matcher) : String
+```
+
+`Matcher` is a new package-private interface with one method. `Replacer` is a final class
+with one static method. The deprecated `StringUtils` entries become one-line calls into
+`N0`'s glue, which lives in a new package-private class `ReplaceApi`. `Strings.CS.replace`
+and `Strings.CI.replace` are *outside* this slice's boundary, but they would be re-pointed at
+the same glue once the `Strings` API is in the boundary.
+
+### 10.4 Child contracts and the composition proof
+
+**N1 / N2: `Matcher.find`.** For `eq ∈ {csEq, ciEq}`:
+
+```lean
+def FindSpec (eq) (N : EntrySig) : (Env → Program) → Prop := fun Q =>
+  ∀ env h, GlueInv Q env h → ∀ t p (ts ps : List UInt16) (from : I32),
+    S t = ts → S p = ps → ps ≠ [] → 0 ≤ from.toInt → from.toInt ≤ ts.length →
+    RunsEntry (Q env) N [matcher, t, p, .int from] h
+      (.returned (some (.int (firstMatch eq ts ps from))) h)   -- heap unchanged: pure
+```
+
+`firstMatch` returns the least `i ≥ from` where `ps` matches `ts` at `i` under `eq`, or
+`-1`. The precondition `ps ≠ []` is established by the glue (an empty pattern is a no-op).
+That is the glue invariant at work: N1 does not have to handle the empty pattern, and its
+contract does not mention it. The heap is returned unchanged (`h`), which is stronger than
+`Frame` and is what makes the matcher usable inside a loop.
+
+**N3: `Replacer.replace`.** This contract is **higher-order**: it is stated for *any*
+matcher object that satisfies `FindSpec eq`, not for N1 and N2 only.
+
+```lean
+def ReplaceSpec : (Env → Program) → Prop := fun Q =>
+  ∀ env h eq mobj, GlueInv Q env h → SatisfiesFind Q env eq mobj →
+  ∀ t p r ts ps rs (m : I32), S t = ts → S p = ps → S r = rs → ps ≠ [] → m ≠ 0 →
+    firstMatch eq ts ps 0 ≠ -1 →
+    ∃ a h', RunsEntry (Q env) Replacer.replace [t, p, r, .int m, mobj] h (.returned (some (.ref (.addr a))) h') ∧
+      fresh h a ∧ JStr (Q env) h' a (rep eq ts ps rs m.toInt) ∧ FrameEmpty Q env h h' [t, p, r]
+```
+
+This is assume-guarantee in miniature: the replacer *relies* on the matcher being pure and
+returning first matches, and *guarantees* the replacement.
+
+**Composition.** `compose_N0 : HasGlue Q N0.glue → FindSpec csEq N1 Q → FindSpec ciEq N2 Q →
+ReplaceSpec Q → R1 Q ∧ … ∧ R6 Q`. The proof follows the glue's control flow:
+
+1. `text` null: the glue returns `text`. That gives `v = .ref .null`.
+2. `text` empty, `search` null or empty, `replacement` null, or `max = 0`: the glue returns
+   `text`. That is the `noop` case with `v = t`.
+3. Otherwise the glue calls `find(text, search, 0)` on the chosen matcher. If it returns
+   `-1`, the glue returns `text` (noop, `v = t`). This needs `FindSpec` to say the heap is
+   unchanged, or else "the same reference" would not mean "the same string".
+4. Otherwise the glue calls `Replacer.replace(…, matcher)`, and `ReplaceSpec` gives the
+   result. `rep eq ts ps rs m` agrees with `R1`'s `rep` because the matcher is the one for
+   the entry's `eq`.
+
+No step looks inside N1, N2 or N3. Every call is a `Runs` hypothesis. The glue has no loop,
+so its lifted form has a closed form (`JVM/Closed.lean`), and the proof is a case split per
+block, like `gcd_correct`'s entry blocks.
+
+The checks of §7 on this decomposition:
+
+* **Needed conjuncts.** Dropping "heap unchanged" from `FindSpec` breaks step 3. Dropping
+  `fresh` from `ReplaceSpec` does **not** break composition if R1's replaced case is relaxed
+  to "any string". So `fresh` stays only while R1 has it. It is recorded as a conjunct
+  carried for the root, not for the architecture.
+* **Vacuity.** Each precondition has an example input from E2.
+
+### 10.5 Realizability
+
+* **N1** has an adapter witness: `find(t, p, from) = CharSequenceUtils.indexOf(t, p, from)`,
+  which is the old code. The proof needs `String.indexOf(String, int)`'s contract, proved
+  once in `Specs/JDK` (a loop: §9.5). Until then, N1's realizability is G3.
+* **N2** has an adapter witness: `find(t, p, from) = Strings.CI.indexOf(t, p, from)`, the old
+  code. Its proof needs `String.regionMatches(true, …)`'s contract (E8), also once in
+  `Specs/JDK`.
+* **N3** has **no** adapter witness. The old algorithm lives in
+  `Strings.replace(String, String, String, int)`, which calls the virtual `this.indexOf`.
+  That makes it parametric over `Strings` subclasses, not over `Matcher`, and `Strings` has a
+  private constructor (`Strings.java` 351), so an adapter cannot make a `Strings` that
+  delegates to an arbitrary `Matcher`. The old code realizes `ReplaceSpec` only for the two
+  matchers it already has. That is weaker than the contract.
+
+  The choices are: weaken N3's contract to the two known matchers (closed-world), or give a
+  direct witness. The process takes the direct witness, because the contract as stated is
+  what keeps N3 independent of N1 and N2. The witness is a 15-line leaf with one loop.
+  That is the worked example of a contract the old code cannot realize. It is caught at
+  §5.4, before freezing, so no frozen statement had to change.
+
+### 10.6 The first hybrid
+
+`Q₁` contains:
+
+* `ReplaceApi` (N0's glue), new;
+* the six `StringUtils` entries, now calling `ReplaceApi`;
+* `CsMatcherAdapter` and `CiMatcherAdapter` (N1 and N2's witnesses), new, calling old code;
+* `Replacer` (N3's direct witness), new;
+* everything else in commons-lang3, unchanged. `Strings.replace` is no longer called by the
+  six entries, but it still exists for its own callers.
+
+What runs on `Q₁`:
+
+1. regenerate, lift, re-run the axiom audit;
+2. prove `R1 … R6` on `Q₁` end to end (§5.6). Here that is the composition certificate
+   applied to the three child proofs, which are G4 for N3 and G3 for N1 and N2 while the JDK
+   loop lemmas are missing. The effective grade of R1 to R6 is therefore G3, *the same as on
+   `Q₀`*, so the ratchet passes;
+3. the differential harness on `Q₁` against HotSpot, on the six entries;
+4. the regression comparison: `Q₀` and `Q₁` on the same inputs, through boundary observers
+   (the string's contents and the identity facts R1 pins). The comparison must not look at
+   fields, since `Q₁` has classes `Q₀` does not (gap G-7);
+5. the JMH budget for the six entries: `Replacer` allocates one `StringBuilder` like the old
+   code, so no regression is expected. The adapters add one virtual call per match.
+
+### 10.7 Recursion and leaves
+
+* N1 and N2 are leaves. `CsMatcher.find` is one call to `String.indexOf`. `CiMatcher.find`
+  is a loop over `String.regionMatches(true, i, p, 0, p.length())`. That loop has the
+  invariant "no match at any `j` with `from ≤ j < i`", and it uses the same lemma library as
+  `Replacer`. Both replace their adapters in `Q₂`.
+* N3 is already a leaf (its witness was new code).
+* When `String.indexOf` and `String.regionMatches` are proved in `Specs/JDK`, every
+  obligation in this slice reaches G4. R1 to R6 become root theorems, promoted from root
+  checks with no change to their digests, because the promotion changes only their grade.
+
+### 10.8 Grades through the example
+
+| obligation | `Q₀` | `Q₁` | `Q₂` | with JDK lemmas |
+|---|---|---|---|---|
+| R1–R6 (effective) | G3 | G3 | G3 | **G4** |
+| N0 composition | n/a | G4 | G4 | G4 |
+| N1 contract | n/a | G3 (adapter) | G3 (leaf) | G4 |
+| N2 contract | n/a | G3 (adapter) | G3 (leaf) | G4 |
+| N3 contract | n/a | G4 | G4 | G4 |
+
+No obligation drops at any step, so no human signature is needed after `roots.lock`.
+
+### 10.9 What the example shows
+
+* A frozen root can pin identity (E5) and odd but tested behaviour (E4) without stopping the
+  refactoring, as long as the glue keeps them.
+* A higher-order child contract (N3) is what makes siblings independent, and it is also what
+  the old code cannot realize. The process catches that before freezing.
+* The parts of the proof that are hard (JDK loops) are proved once and reused, and the grade
+  table shows exactly what waits on them.
+* The internal static probe `STRING_FOLDS_SUPPLEMENTARY_CASE` disappears from the new
+  architecture without any theorem noticing, because class initialisation of internal
+  classes is not observable at the boundary (§3.5).
+
+---
+
+## 11. Prior work, and what this design takes from it
+
+| work | what is taken | where |
+|---|---|---|
+| Refinement calculus (Back, Morgan), Event-B (Abrial) | Stepwise refinement from an abstract specification. Proof obligations per refinement step. Every intermediate model is consistent. Event-B's split into consistency, refinement and witness obligations is the source of §5.3 to §5.4 | §5 |
+| Data refinement, simulation relations (Hoare 1972; de Roever and Engelhardt) | Abstraction relation, coupling invariant, forward simulation | §4 |
+| Rely-guarantee (Jones), assume-guarantee contracts (Benveniste et al.) | Contracts with assumptions on the environment and other components; composition rule | §9.6, N3 in §10.4 |
+| CertiKOS certified abstraction layers (Gu et al., POPL 2015) | Each layer is an interface, implemented against the layer below and proved by simulation. The hybrid with adapters is a stack of such layers | §4.2, §5.6 |
+| Regression verification (Godlin and Strichman), relational program logics (Benton; Barthe et al.) | Comparing two versions of a program, rather than each against a spec. Used for the `Q₀` vs `Q_k` comparison through boundary observers | §5.6, §10.6 |
+| JML and KeY | Java-level contract vocabulary: `requires`, `ensures`, `assignable` (frame), `signals` (exceptions), model fields defined by observers, `\fresh` | §3 |
+| Proof repair (Ringer et al., "QED at Large"; PUMPKIN PATCH) | Proofs change and statements do not. A new hybrid gets its proofs re-run, and repaired when they fail; the statements' digests stay | §2, §6.2 |
+| Interaction trees (Xia et al., POPL 2020) | Effects as a tree of questions and answers | §3.6 |
+
+---
+
+## 12. What jvm2lean supports today, and what is missing
+
+"Today" is jvm2lean at `d84481a`. Since jvm2lean is still work in progress, some of these
+may change. Missing items are listed as gaps. None of them changes the JVM model or the
+converter (out of scope), and none relaxes a trust rule: every gap is either an untrusted
+Lean library, a script, or a mode of an existing harness.
+
+### 12.1 Supported
+
+| need | in jvm2lean |
+|---|---|
+| Convert compiled classes, with the JDK as bytecode | `tools/`, `scripts/convert.sh` |
+| Statements for every environment | `JVM.Env`, used in every `Specs` theorem |
+| Explicit outcomes, including `unsupported` | `JVM.Outcome` |
+| Lifting generic in the program, given a certificate | `JVM/Lift.lean`, `lift_correct` |
+| Calls as abstract facts inside a proof | `AStep.call`, `Runs`; the `Math.abs` use in `GCD.lean` |
+| Loop proofs by induction over lifted blocks | `Specs/TheAlgorithms/GCD.lean`, `loop` |
+| Closed forms for loop-free code | `JVM/Closed.lean` |
+| Concrete-run proofs (the G3 mechanism) | `calls_of_run`, `kernel_rfl`, `tests2lean.py` |
+| Evidence citations, checked | `check_evidence.py`, `registry.json` |
+| Test assertions to theorems, nothing dropped silently | `tests2lean.py` |
+| No `sorry`, axioms or `native_decide` | `lake exe audit`, `scripts/forbid.py` |
+| Differential testing against HotSpot | `Harness.java`, `scripts/subjecttest.sh`, `others.sh` |
+| A ratchet that only shrinks | `mutation_gaps.json` and its gate |
+| Standard stream output, in order | `Heap.out` |
+| A multi-threaded machine, tested | `JVM/Threads.lean` |
+| Stack traces of the program, modelled | the second machine; `Env.callers` |
+| Generated code pinned | `Gen.digest`, `gendigest.py` |
+
+### 12.2 Missing
+
+| id | gap | needed for | size |
+|---|---|---|---|
+| G-1 | Resolve entries by name, with a generated uniqueness lemma per program | §3.2; every frozen statement | S |
+| G-2 | `RunsEntry` for instance methods (receiver first), not only static `Calls` | §3.2; any object API | S |
+| G-3 | `BlockSim` certificates stated for any `Q` with `HasGlue Q`, not only `Gen.Prog` at its ids | §5.3, composition for all programs | M |
+| G-4 | Lemma: the `String` field decoder equals the `length`/`charAt` observer form, for the pinned JDK | §3.5; practical string contracts | M |
+| G-5 | Statement digests computed from elaborated terms; `roots.lock`, `tree.lock` | §6 | S |
+| G-6 | Traced interpreter `runT` with a proof that it equals `run` (logs environment questions) | §3.6, §9.3; effects other than stdout | L |
+| G-7 | Harness mode that compares two program versions through boundary observers, modulo unobservable channels | §5.6, §9.4 | M |
+| G-8 | Harness generators for aliased arguments and client histories (sequences of boundary calls) | §9.2, §3.3 | M |
+| G-9 | Proof support for rely-guarantee over `JVM/Threads.lean` | §9.6 | L |
+| G-10 | commons-lang3 (or any second codebase) as a subject with lifting and `Specs`, not only differential | §10 | M |
+| G-11 | `tests2lean` for `String` literals, `assertSame`, `assertNull` | §5.1, §10.2 | S |
+| G-12 | `Client` and `bootHeap` in Lean (the start-up heap is replayed by `Boot.java`; tests use `{}` today) | §3.3 | M |
+| G-13 | `grades.lock` and its gate (the ratchet of §8.3), on the `mutation_gaps.json` pattern | §8 | S |
+| G-14 | Spec-mutant coverage: mutate the subject's bytecode and check which mutants the roots still admit | §7.2 | M |
+| G-15 | JDK loop lemmas: `String.indexOf`, `String.regionMatches`, `StringBuilder.append` | §9.5, §10 | M each |
+| G-16 | Decomposer and leaf-prover agents, with protocols like `agent/PROTOCOL.md` | §5.2, §5.7 | L |
+
+S is days, M is a week or two, L is more, for one person who knows the code base. These are
+guesses.
+
+### 12.3 A suggested order
+
+1. G-1, G-2, G-5, G-13: frozen, name-based statements and the grade ratchet. With these the
+   invariant of §2 can be checked, even before any decomposition.
+2. G-10, G-11, G-12: a second subject, with its tests harvested and client pre-states.
+3. G-3, G-7: composition for all programs, and the version-to-version harness. These are
+   what make hybrids trustworthy.
+4. G-15, G-4: the JDK lemmas that most string-heavy code needs.
+5. G-16: the agents. They come last, because everything they produce is checked by the
+   pieces above.
+6. G-6, G-8, G-9, G-14: effects, aliasing generators, concurrency, spec coverage, as the
+   subjects need them.
+
+---
+
+## 13. Open questions
+
+* **How big is `B`?** For commons-lang3 the whole public API is about 4,000 methods. A root
+  with that many entries is a lot of harvesting. One option is to re-architect one slice at a
+  time (as in §10), with the rest of the library as an unchanged child. That is allowed by
+  the design, since an untouched part of the old code is just a frontier node with the old
+  code as its own witness.
+* **Root checks forever?** Some behaviour may never be proved universally (floating-point
+  formatting, for example). The design keeps such statements as root checks with a ratchet.
+  Whether that is acceptable for a given system is a human decision.
+* **Cost of the end-to-end re-check.** Every hybrid regenerates and re-lifts the whole
+  program. For TheAlgorithms that is hours with `LIFT=full`. An incremental mode (re-lift only
+  changed classes, keep certificates for unchanged ones) would help, and depends on G-3.
+* **JDK version.** Everything is pinned to one JDK (25.0.2 on macOS arm64). A system that
+  must run on several JDKs needs its root statements to hold on each, which means one
+  program family per JDK.
