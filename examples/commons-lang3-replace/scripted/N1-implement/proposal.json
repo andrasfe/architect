@@ -1,0 +1,10 @@
+{
+  "classes": [
+    "org.apache.commons.lang3.CsMatcher"
+  ],
+  "kind": "leaf",
+  "rationale": "DESIGN.md §10.7: one call to String.indexOf.",
+  "sources": [
+    "CsMatcher.java"
+  ]
+}

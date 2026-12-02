@@ -1,0 +1,61 @@
+"""Canonical serialisation and hashing.
+
+Every state file is written by `dump` (sorted keys, two-space indent, trailing newline, no
+timestamps), so two runs from the same state write byte-identical files (DESIGN.md §16.2).
+"""
+import hashlib
+import json
+import os
+
+
+def dumps(obj) -> str:
+    return json.dumps(obj, sort_keys=True, indent=2, ensure_ascii=False) + "\n"
+
+
+def dump(path, obj):
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+        f.write(dumps(obj))
+    os.replace(tmp, path)
+
+
+def load(path, default=None):
+    if not os.path.exists(path):
+        return default
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def sha256_bytes(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def sha256_text(s: str) -> str:
+    return sha256_bytes(s.encode("utf-8"))
+
+
+def sha256_file(path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def digest_obj(obj) -> str:
+    """Digest of a JSON value in canonical form."""
+    return sha256_text(json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False))
+
+
+def normalized_text(path) -> str:
+    """Line endings to LF, trailing whitespace stripped, one final newline.
+    Nothing else is normalised: a change to a comment is a change (conservative)."""
+    with open(path, encoding="utf-8") as f:
+        lines = f.read().replace("\r\n", "\n").split("\n")
+    return "\n".join(l.rstrip() for l in lines).rstrip("\n") + "\n"
+
+
+def read_text(path) -> str:
+    with open(path, encoding="utf-8") as f:
+        return f.read()

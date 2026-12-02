@@ -1,0 +1,111 @@
+{
+  "_doc": "The root statements to harvest: Lean statement, its dependencies, entries, evidence, and the executable mirror used for checks on HotSpot.",
+  "oracle_class": "examples.lang3.RootOracle",
+  "roots": {
+    "R1": {
+      "depends": [
+        "harvest/lean/Replace.lean"
+      ],
+      "entries": [
+        "org.apache.commons.lang3.StringUtils.replace(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;"
+      ],
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "lean": "harvest/statements/R1.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/lang3/RootOracle.java"
+      ]
+    },
+    "R2": {
+      "depends": [
+        "harvest/lean/Replace.lean"
+      ],
+      "entries": [
+        "org.apache.commons.lang3.StringUtils.replace(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+      ],
+      "evidence": [
+        "E1",
+        "E2",
+        "E5"
+      ],
+      "lean": "harvest/statements/R2.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/lang3/RootOracle.java"
+      ]
+    },
+    "R3": {
+      "depends": [
+        "harvest/lean/Replace.lean"
+      ],
+      "entries": [
+        "org.apache.commons.lang3.StringUtils.replaceIgnoreCase(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;"
+      ],
+      "evidence": [
+        "E6",
+        "E7",
+        "E8",
+        "E13"
+      ],
+      "lean": "harvest/statements/R3.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/lang3/RootOracle.java"
+      ]
+    },
+    "R4": {
+      "depends": [
+        "harvest/lean/Replace.lean"
+      ],
+      "entries": [
+        "org.apache.commons.lang3.StringUtils.replaceIgnoreCase(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+      ],
+      "evidence": [
+        "E6",
+        "E7",
+        "E8",
+        "E13"
+      ],
+      "lean": "harvest/statements/R4.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/lang3/RootOracle.java"
+      ]
+    },
+    "R5": {
+      "depends": [
+        "harvest/lean/Replace.lean"
+      ],
+      "entries": [
+        "org.apache.commons.lang3.StringUtils.replaceOnce(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+      ],
+      "evidence": [
+        "E9",
+        "E10"
+      ],
+      "lean": "harvest/statements/R5.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/lang3/RootOracle.java"
+      ]
+    },
+    "R6": {
+      "depends": [
+        "harvest/lean/Replace.lean"
+      ],
+      "entries": [
+        "org.apache.commons.lang3.StringUtils.replaceOnceIgnoreCase(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+      ],
+      "evidence": [
+        "E8",
+        "E11",
+        "E12"
+      ],
+      "lean": "harvest/statements/R6.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/lang3/RootOracle.java"
+      ]
+    }
+  }
+}

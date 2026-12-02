@@ -1,0 +1,74 @@
+{
+  "_doc": "What architect needs from jvm2lean, and how to tell whether the pinned checkout has it. A probe is checked at run time against the checkout named by ARCHITECT_JVM2LEAN at the commit in architect.lock. When an issue lands upstream, bump the pin and, if needed, the probe here; no code change. A gate whose capabilities are missing reports its obligation as unverified (G1), naming the issues.",
+  "capabilities": {
+    "lean": {
+      "what": "Lean toolchain (lake) on PATH",
+      "probe": {"kind": "tool", "name": "lake"}
+    },
+    "checkout": {
+      "what": "a jvm2lean checkout at the pinned commit (env ARCHITECT_JVM2LEAN)",
+      "probe": {"kind": "checkout"}
+    },
+    "pinned_jdk": {
+      "what": "the JDK the model is of (scripts/subject.lock: JDK_VERSION, JDK_PLATFORM)",
+      "probe": {"kind": "pinned_jdk"}
+    },
+    "jvmrun": {
+      "what": "the compiled model interpreter",
+      "probe": {"kind": "file", "path": ".lake/build/bin/jvmrun"}
+    },
+    "entry_by_name": {
+      "what": "resolve entry methods by name, with a uniqueness lemma per program",
+      "issue": 1,
+      "probe": {"kind": "lean_symbol", "dirs": ["JVM"], "regex": "def\\s+Resolves\\b"}
+    },
+    "entry_instance": {
+      "what": "RunsEntry for instance methods (receiver first)",
+      "issue": 2,
+      "probe": {"kind": "lean_symbol", "dirs": ["JVM"], "regex": "def\\s+RunsEntry\\b"}
+    },
+    "blocksim_any_program": {
+      "what": "BlockSim certificates for any program that contains the method (composition with children abstract, for all programs)",
+      "issue": 3,
+      "probe": {"kind": "lean_symbol", "dirs": ["JVM"], "regex": "def\\s+HasGlue\\b|BlockSimAny"}
+    },
+    "traced_run": {
+      "what": "traced interpreter runT, proved equal to run (effects other than stdout)",
+      "issue": 4,
+      "probe": {"kind": "lean_symbol", "dirs": ["JVM"], "regex": "def\\s+runT\\b"}
+    },
+    "version_compare": {
+      "what": "harness mode: compare two program versions through chosen observers, on given inputs",
+      "issue": 5,
+      "probe": {"kind": "grep", "dirs": ["tools/src", "scripts"], "regex": "compare-versions|compareVersions"}
+    },
+    "subject_commons_lang3": {
+      "what": "commons-lang3 as a subject with lifting and Specs, not only differential runs",
+      "issue": 6,
+      "probe": {"kind": "glob", "pattern": "Specs/CommonsLang*"}
+    },
+    "client_predicate": {
+      "what": "bootHeap and a Client predicate in Lean (pre-states a caller can reach)",
+      "issue": 8,
+      "probe": {"kind": "lean_symbol", "dirs": ["JVM"], "regex": "inductive\\s+Client\\b"}
+    },
+    "string_observers": {
+      "what": "lemma: the String field decoder equals the length/charAt observer form",
+      "issue": 9,
+      "probe": {"kind": "lean_symbol", "dirs": ["JVM", "Specs"], "regex": "JStr_iff|jstr_decoder"}
+    },
+    "jdk_loop_lemmas": {
+      "what": "JDK loop lemmas: String.indexOf, String.regionMatches, StringBuilder.append",
+      "issue": 10,
+      "probe": {"kind": "lean_symbol", "dirs": ["Specs"], "regex": "String_indexOf_spec|indexOf_correct"}
+    }
+  },
+  "gates": {
+    "elaborate_statement": ["lean", "checkout", "entry_by_name", "entry_instance", "client_predicate"],
+    "prove_on_original": ["lean", "checkout", "pinned_jdk", "subject_commons_lang3", "entry_by_name", "entry_instance", "client_predicate", "string_observers", "jdk_loop_lemmas"],
+    "composition": ["lean", "checkout", "pinned_jdk", "subject_commons_lang3", "entry_by_name", "entry_instance", "blocksim_any_program"],
+    "prove_contract": ["lean", "checkout", "pinned_jdk", "subject_commons_lang3", "entry_by_name", "entry_instance", "string_observers"],
+    "model_differential": ["checkout", "pinned_jdk", "jvmrun", "version_compare"],
+    "end_to_end_proof": ["lean", "checkout", "pinned_jdk", "subject_commons_lang3", "entry_by_name", "entry_instance", "client_predicate"]
+  }
+}

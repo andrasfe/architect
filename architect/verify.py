@@ -1,0 +1,196 @@
+"""`architect status --check`: the CI gate of DESIGN.md §16.8 layer 1. It recomputes what
+the state files claim and fails if anything was edited by hand or drifted:
+
+  * every frozen statement's digest (roots.lock, tree.lock) and its checker's digest, and
+    the digest of every frozen source file (glue, witnesses, leaves);
+  * the human gates: the approval of roots.lock covers the statements, the boundary and
+    run.json, and is a signed commit touching only roots.lock; the same for downgrades.json;
+    the test-only approval policy is refused;
+  * every grade, recomputed from the gate results recorded with it;
+  * the grade ratchet against a base revision;
+  * no forbidden construct in any Lean file of the run;
+  * with --full: the whole run replayed from its log and its records, in a scratch copy, on
+    HotSpot, and every state file compared byte for byte with the committed one. Nothing an
+    agent or a person wrote into a state file survives that.
+"""
+import os
+import shutil
+import subprocess
+import tempfile
+
+from architect import canon, gates, grades, jvm2lean, machine
+from architect.state import Run
+
+STATE = ("roots.lock", "tree.lock", "grades.lock", "budget.json", "runlog.jsonl")
+
+
+def _toplevel(run):
+    r = subprocess.run(["git", "-C", run.dir, "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+    return r.stdout.strip() or run.dir
+
+
+def _at(run, base, name):
+    rel = os.path.relpath(run.p(name), _toplevel(run))
+    r = subprocess.run(["git", "-C", run.dir, "show", f"{base}:{rel}"], capture_output=True, text=True)
+    return canon.json.loads(r.stdout) if r.returncode == 0 else None
+
+
+def verify(run, base=None, full=False):
+    problems, notes = [], []
+    pin = jvm2lean.pin()
+    roots = run.roots()
+    if roots is None:
+        return {"ok": True, "problems": [], "notes": ["no roots.lock yet: nothing is frozen"]}
+    if machine.test_policy(run) and os.environ.get("ARCHITECT_ALLOW_TEST_POLICY") != "1":
+        problems.append("run.json uses the test-only approval policy (unsigned-for-tests)")
+    if roots.get("jvm2lean") != pin["commit"]:
+        problems.append(f"roots.lock was made against jvm2lean {roots.get('jvm2lean')}, architect.lock pins {pin['commit']}: "
+                        "moving the pin re-digests every statement and needs a signed re-approval")
+    lean = []
+    for rid, st in sorted(roots["statements"].items()):
+        files = [st["lean"]] + st.get("depends", [])
+        lean += files
+        if gates.statement_digest(run.dir, files, pin) != st["digest"]:
+            problems.append(f"{rid}: statement changed (digest mismatch); only a signed relaxation may change it (§6.3)")
+        if gates.check_digest(run.dir, st["oracle_sources"] + ["harvest/cases.json"]) != st["check_digest"]:
+            problems.append(f"{rid}: its executable check (oracle or cases) changed")
+    ok, why = machine.roots_approved(run)
+    notes.append(f"roots.lock: {why}")
+    tree = run.tree() or {"nodes": {}, "hybrid": 0}
+    progressed = any(n["status"] != "open" for n in tree["nodes"].values()) or len(tree["nodes"]) > 1
+    if (roots.get("approval") or progressed) and not ok:
+        problems.append(f"roots.lock approval invalid or missing: {why}")
+    if os.path.exists(run.p("downgrades.json")) and not machine.test_policy(run):
+        dok, dwhy = gates.git_human_gate(run.dir, run.p("downgrades.json"))
+        if not dok:
+            problems.append(f"downgrades.json: {dwhy}")
+    for nid, n in sorted(tree["nodes"].items()):
+        if n["status"] == "withdrawn":
+            continue
+        c = n["contract"]
+        if c.get("kind") == "child":
+            files = [c["lean"]] + c.get("depends", [])
+            lean += files
+            if gates.statement_digest(run.dir, files, pin) != c.get("digest"):
+                problems.append(f"{nid}: frozen contract changed (digest mismatch)")
+            if gates.check_digest(run.dir, c["oracle_sources"] + [c["cases"]]) != c.get("check_digest"):
+                problems.append(f"{nid}: the executable check of its contract changed")
+        for part in ([n["glue"]] if n["status"] == "frozen" else []) + ([n["impl"]] if n["impl"]["kind"] != "old" else []):
+            want = part.get("source_digests", {})
+            if sorted(want) != sorted(part.get("sources", [])):
+                problems.append(f"{nid}: frozen sources are not all pinned")
+            for path, d in sorted(want.items()):
+                if not os.path.exists(run.p(path)):
+                    problems.append(f"{nid}: missing frozen source {path}")
+                elif canon.sha256_text(canon.normalized_text(run.p(path))) != d:
+                    problems.append(f"{nid}: frozen source {path} changed")
+        if n["status"] == "frozen" and not os.path.isdir(run.p(n["split"]["proposal"])):
+            problems.append(f"{nid}: the record of its split ({n['split']['proposal']}) is missing")
+        if n["parent"] and n["parent"] not in tree["nodes"]:
+            problems.append(f"{nid}: unknown parent {n['parent']}")
+    gl = run.grades()
+    for k, g in sorted(machine.regrade(gl).items()):
+        if gl["obligations"][k]["grade"] != g:
+            problems.append(f"{k}: grade {gl['obligations'][k]['grade']} does not follow from its recorded gates ({g})")
+    problems += gates.forbid(sorted({run.p(x) for x in lean}), run.dir)["violations"]
+    k = tree.get("hybrid", 0)
+    if run.hybrid(k) is None:
+        problems.append(f"tree.lock names hybrid {k}, but hybrids/{k}.json is missing")
+    if base:
+        old = _at(run, base, "grades.lock")
+        if old is None:
+            notes.append(f"no grades.lock on {base}: ratchet starts here")
+        else:
+            problems += [f"ratchet: {b}" for b in grades.ratchet(old, gl, machine.downgrades(run))]
+    if full:
+        p, n = replay_compare(run)
+        problems += p
+        notes += n
+    return {"ok": not problems, "problems": problems, "notes": notes}
+
+
+def _strip_state(d):
+    for f in STATE:
+        if os.path.exists(os.path.join(d, f)):
+            os.remove(os.path.join(d, f))
+    for sub in ("hybrids", "lessons"):
+        shutil.rmtree(os.path.join(d, sub), ignore_errors=True)
+    nodes = os.path.join(d, "nodes")
+    if os.path.isdir(nodes):
+        for n in os.listdir(nodes):
+            for sub in os.listdir(os.path.join(nodes, n)):
+                if sub != "records":
+                    shutil.rmtree(os.path.join(nodes, n, sub), ignore_errors=True)
+
+
+def _files(d):
+    out = {}
+    for dp, dns, fs in os.walk(d):
+        dns[:] = [x for x in dns if x not in (".cache", "work")]
+        for f in fs:
+            with open(os.path.join(dp, f), "rb") as fh:
+                out[os.path.relpath(os.path.join(dp, f), d)] = fh.read()
+    return out
+
+
+def replay_compare(run):
+    """Replay the run from its log, using only its inputs and the records of accepted work, and
+    compare every resulting file with the committed one (DESIGN.md §16.4)."""
+    problems, notes = [], []
+    tmp = tempfile.mkdtemp(prefix="architect-replay-")
+    try:
+        d = os.path.join(tmp, "run")
+        shutil.copytree(run.dir, d, ignore=shutil.ignore_patterns(".cache", "work"))
+        _strip_state(d)
+        r = Run(d)
+        r.cache = run.cache
+        r.replaying = True
+        approval = (run.roots() or {}).get("approval")
+        for e in run.log_entries():
+            cmd = e["cmd"]
+            try:
+                if cmd == "harvest":
+                    machine.harvest(r)
+                    if approval:
+                        roots = r.roots()
+                        roots["approval"], roots["status"] = approval, "approved"
+                        r.write("roots.lock", roots)
+                elif cmd in ("freeze", "leaf"):
+                    rec = r.p(e["record"])
+                    c = machine.check(r, e["node"], rec)
+                    if not c["passed"]:
+                        problems.append(f"replay step {e['step']}: the record {e['record']} no longer passes "
+                                        f"({c['rejected_by']}: {str(c['explanation'])[:300]})")
+                        break
+                    machine.apply(r, e["node"], rec, c)
+                elif cmd == "climb":
+                    machine.climb(r, e["event_at"], e["explanation"], e["lesson"])
+                else:
+                    problems.append(f"replay step {e['step']}: unknown command {cmd}")
+                    break
+            except machine.Rejected as x:
+                problems.append(f"replay step {e['step']} ({cmd}): rejected by {x.gate}: {str(x.detail)[:300]}")
+                break
+        if problems:
+            return problems, notes
+        a, b = _files(run.dir), _files(d)
+        for f in sorted(set(a) | set(b)):
+            if f not in b:
+                problems.append(f"replay: {f} is in the run but the replay does not produce it")
+            elif f not in a:
+                problems.append(f"replay: the replay produces {f}, which the run lacks")
+            elif a[f] != b[f]:
+                if f.startswith("hybrids/"):
+                    x, y = canon.json.loads(a[f]), canon.json.loads(b[f])
+                    if x.get("javac") != y.get("javac"):
+                        for h in (x, y):
+                            h.pop("classes", None)
+                            h.pop("javac", None)
+                        if x == y:
+                            notes.append(f"replay: {f}: same behaviour; class files not compared (built by {canon.json.loads(a[f]).get('javac')}, now {canon.json.loads(b[f]).get('javac')})")
+                            continue
+                problems.append(f"replay: {f} differs from what the run's log and records produce")
+        notes.append(f"replayed {len(run.log_entries())} logged step(s) from inputs and records")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return problems, notes
