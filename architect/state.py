@@ -1,0 +1,84 @@
+"""The run's state: files in the repository, nothing else (DESIGN.md §16.2).
+
+    run.json          configuration: pinned inputs, seed, sample sizes, budgets, policies
+    boundary.json     B: entries, boundary types, observers, channels and their observability
+    harvest/          the inputs of the harvest step (hand-written in this slice)
+    roots.lock        frozen root statements and root checks, with digests
+    tree.lock         nodes, interfaces, contract digests, splits, implementations, status
+    grades.lock       grade per obligation, retired obligations, signed downgrades
+    lessons/<id>.json what failed at a node, so it is not tried again
+    budget.json       attempts per node and the limit
+    nodes/<id>/       frozen contract, glue, implementation, proposals and their check results
+    hybrids/<k>.json  the class set of hybrid k and the result of every gate on it
+    runlog.jsonl      append-only log of every step
+    .cache/           downloads and build products (not committed; reproducible)
+"""
+import os
+
+from architect import canon
+
+ROOT_NODE = "N0"
+
+
+class Run:
+    def __init__(self, path):
+        self.dir = os.path.abspath(path)
+        if not os.path.exists(self.p("run.json")):
+            raise SystemExit(f"{self.dir}: no run.json here (is this a run directory?)")
+        self.config = canon.load(self.p("run.json"))
+        self.cache = os.environ.get("ARCHITECT_CACHE") or self.p(".cache")
+
+    def p(self, *parts):
+        return os.path.join(self.dir, *parts)
+
+    def rel(self, path):
+        return os.path.relpath(path, self.dir)
+
+    # ---- state files
+    def boundary(self):
+        return canon.load(self.p("boundary.json"))
+
+    def roots(self):
+        return canon.load(self.p("roots.lock"))
+
+    def tree(self):
+        return canon.load(self.p("tree.lock"))
+
+    def grades(self):
+        return canon.load(self.p("grades.lock"), {"obligations": {}, "retired": {}, "downgrades": []})
+
+    def budget(self):
+        return canon.load(self.p("budget.json"), {"limit": self.config.get("budget_per_node", 3), "used": {}})
+
+    def lessons(self, node):
+        return canon.load(self.p("lessons", f"{node}.json"), {"node": node, "lessons": []})
+
+    def hybrid(self, k):
+        return canon.load(self.p("hybrids", f"{k}.json"))
+
+    def write(self, name, obj):
+        canon.dump(self.p(name), obj)
+
+    # ---- the log: one canonical JSON object per line, no timestamps
+    def log(self, event):
+        steps = self.log_entries()
+        event = dict(event, step=len(steps) + 1)
+        with open(self.p("runlog.jsonl"), "a", encoding="utf-8", newline="\n") as f:
+            f.write(canon.json.dumps(event, sort_keys=True, ensure_ascii=False) + "\n")
+        return event["step"]
+
+    def log_entries(self):
+        if not os.path.exists(self.p("runlog.jsonl")):
+            return []
+        with open(self.p("runlog.jsonl"), encoding="utf-8") as f:
+            return [canon.json.loads(l) for l in f if l.strip()]
+
+    # ---- proposals (hand-written in this slice; agent records later, §16.4)
+    def proposals(self, node):
+        d = self.p("nodes", node, "proposals")
+        if not os.path.isdir(d):
+            return []
+        return sorted(n for n in os.listdir(d) if os.path.exists(os.path.join(d, n, "proposal.json")))
+
+    def proposal_dir(self, node, name):
+        return self.p("nodes", node, "proposals", name)

@@ -1,0 +1,196 @@
+{
+  "_doc": "Cases for the root checks on HotSpot: the literal examples of the evidence, then a seeded sample per entry over a small domain (DESIGN.md §10.2). Strings are generated over the alphabet; 'str' may be null.",
+  "domain": {
+    "alphabet": "aAbßİı",
+    "ints": [
+      -5,
+      -1,
+      0,
+      1,
+      2,
+      1000
+    ],
+    "max_len": 4,
+    "null": true,
+    "null_rate": 0.1
+  },
+  "entries": [
+    {
+      "args": [
+        "str",
+        "str",
+        "str",
+        "int"
+      ],
+      "sig": "org.apache.commons.lang3.StringUtils.replace(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;"
+    },
+    {
+      "args": [
+        "str",
+        "str",
+        "str"
+      ],
+      "sig": "org.apache.commons.lang3.StringUtils.replace(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+    },
+    {
+      "args": [
+        "str",
+        "str",
+        "str",
+        "int"
+      ],
+      "sig": "org.apache.commons.lang3.StringUtils.replaceIgnoreCase(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;"
+    },
+    {
+      "args": [
+        "str",
+        "str",
+        "str"
+      ],
+      "sig": "org.apache.commons.lang3.StringUtils.replaceIgnoreCase(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+    },
+    {
+      "args": [
+        "str",
+        "str",
+        "str"
+      ],
+      "sig": "org.apache.commons.lang3.StringUtils.replaceOnce(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+    },
+    {
+      "args": [
+        "str",
+        "str",
+        "str"
+      ],
+      "sig": "org.apache.commons.lang3.StringUtils.replaceOnceIgnoreCase(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+    }
+  ],
+  "literal": [
+    {
+      "args": [
+        "N",
+        "S0061",
+        "S007a"
+      ],
+      "sig": "org.apache.commons.lang3.StringUtils.replace(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+    },
+    {
+      "args": [
+        "S",
+        "S0061",
+        "S007a"
+      ],
+      "sig": "org.apache.commons.lang3.StringUtils.replace(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+    },
+    {
+      "args": [
+        "S0061006e0079",
+        "N",
+        "S007a"
+      ],
+      "sig": "org.apache.commons.lang3.StringUtils.replace(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+    },
+    {
+      "args": [
+        "S0061006e0079",
+        "S0061",
+        "N"
+      ],
+      "sig": "org.apache.commons.lang3.StringUtils.replace(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+    },
+    {
+      "args": [
+        "S0061006e0079",
+        "S",
+        "S007a"
+      ],
+      "sig": "org.apache.commons.lang3.StringUtils.replace(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+    },
+    {
+      "args": [
+        "S006100620061",
+        "S0061",
+        "N"
+      ],
+      "sig": "org.apache.commons.lang3.StringUtils.replace(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+    },
+    {
+      "args": [
+        "S006100620061",
+        "S0061",
+        "S"
+      ],
+      "sig": "org.apache.commons.lang3.StringUtils.replace(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+    },
+    {
+      "args": [
+        "S006100620061",
+        "S0061",
+        "S007a"
+      ],
+      "sig": "org.apache.commons.lang3.StringUtils.replace(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+    },
+    {
+      "args": [
+        "S006f006f0066006f006f",
+        "S006f",
+        "S",
+        "I-5"
+      ],
+      "sig": "org.apache.commons.lang3.StringUtils.replace(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;"
+    },
+    {
+      "args": [
+        "S006f006f0066006f006f",
+        "S006f",
+        "S",
+        "I1000"
+      ],
+      "sig": "org.apache.commons.lang3.StringUtils.replace(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;"
+    },
+    {
+      "args": [
+        "S006f006f0066006f006f",
+        "S0078",
+        "S",
+        "I-1"
+      ],
+      "sig": "org.apache.commons.lang3.StringUtils.replace(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;"
+    },
+    {
+      "args": [
+        "S006100620061",
+        "S0041",
+        "S007a"
+      ],
+      "sig": "org.apache.commons.lang3.StringUtils.replaceIgnoreCase(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+    },
+    {
+      "args": [
+        "S006f006f0066006f006f",
+        "S006f",
+        "S",
+        "I-5"
+      ],
+      "sig": "org.apache.commons.lang3.StringUtils.replaceIgnoreCase(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;"
+    },
+    {
+      "args": [
+        "S006100620061",
+        "S0061",
+        "S007a"
+      ],
+      "sig": "org.apache.commons.lang3.StringUtils.replaceOnce(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+    },
+    {
+      "args": [
+        "S0046006f004f0046006f006f0066006f006f",
+        "S0066006f006f",
+        "S"
+      ],
+      "sig": "org.apache.commons.lang3.StringUtils.replaceOnceIgnoreCase(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+    }
+  ],
+  "samples_per_entry": 400
+}

@@ -1,0 +1,30 @@
+{
+  "_doc": "Cases for FindSpec on HotSpot. Cases outside the precondition are counted as vacuous, not as passes.",
+  "domain": {
+    "alphabet": "aAbiIıİß1",
+    "ints": [
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "max_len": 4
+  },
+  "entries": [
+    {
+      "args": [
+        "str!",
+        "str!",
+        "int"
+      ],
+      "receivers": [
+        "Forg.apache.commons.lang3.Matcher#IGNORE_CASE"
+      ],
+      "sig": "org.apache.commons.lang3.Matcher.find(Ljava/lang/String;Ljava/lang/String;I)I"
+    }
+  ],
+  "samples_per_entry": 300
+}

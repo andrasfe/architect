@@ -1,0 +1,21 @@
+{
+  "_doc": "B for this slice (DESIGN.md §1, §10.1). Chosen by a human; changed only by a signed commit touching only this file.",
+  "channels": {
+    "class_initialisation": "unobservable",
+    "default_toString_of_internal_objects": "unobservable",
+    "exception_messages": "unobservable",
+    "reflection_on_internal_classes": "unobservable",
+    "serialization": "unobservable",
+    "stack_traces": "unobservable"
+  },
+  "entries": [
+    "org.apache.commons.lang3.StringUtils.replace(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "org.apache.commons.lang3.StringUtils.replace(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;",
+    "org.apache.commons.lang3.StringUtils.replaceIgnoreCase(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "org.apache.commons.lang3.StringUtils.replaceIgnoreCase(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;",
+    "org.apache.commons.lang3.StringUtils.replaceOnce(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "org.apache.commons.lang3.StringUtils.replaceOnceIgnoreCase(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+  ],
+  "observers": ["java.lang.String.length()I", "java.lang.String.charAt(I)C"],
+  "types": ["java.lang.String", "org.apache.commons.lang3.StringUtils"]
+}

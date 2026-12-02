@@ -1,0 +1,328 @@
+"""Everything that runs on HotSpot: pinned inputs, compiling a hybrid, running cases.
+
+HotSpot is the reference for observable behaviour. Running a contract's oracle on HotSpot
+is evidence, but on its own it does not reach G2: G2 also needs the jvm2lean model to agree
+on the same sample (grades.py). Results here are recorded either way.
+"""
+import os
+import random
+import re
+import shutil
+import subprocess
+import time
+import urllib.request
+import zipfile
+
+from architect import canon
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+HARNESS_SRC = os.path.join(os.path.dirname(HERE), "harness", "src")
+
+
+class GateError(Exception):
+    """A gate could not run (as opposed to: it ran and said no)."""
+
+
+def _run(cmd, cwd=None, timeout=1800):
+    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
+    return r.returncode, r.stdout + r.stderr
+
+
+def java_version():
+    rc, out = _run(["javac", "-version"])
+    return out.strip().splitlines()[-1] if rc == 0 else None
+
+
+# ---------------------------------------------------------------- pinned inputs
+
+def fetch(cache, item):
+    """Download a pinned input once; refuse it unless its SHA-256 matches."""
+    path = os.path.join(cache, "inputs", item["sha256"][:16], os.path.basename(item["url"]))
+    if not os.path.exists(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        tmp = path + ".part"
+        for attempt in range(5):
+            try:
+                req = urllib.request.Request(item["url"], headers={"User-Agent": "architect"})
+                with urllib.request.urlopen(req, timeout=300) as r, open(tmp, "wb") as f:
+                    shutil.copyfileobj(r, f)
+                break
+            except OSError:
+                if attempt == 4:
+                    raise
+                time.sleep(2 ** attempt)
+        os.replace(tmp, path)
+    got = canon.sha256_file(path)
+    if got != item["sha256"]:
+        raise GateError(f"{item['url']}: sha256 {got} does not match the pin {item['sha256']}")
+    return path
+
+
+def unpack(cache, jar):
+    d = os.path.join(cache, "unpacked", canon.sha256_file(jar)[:16])
+    if not os.path.isdir(d):
+        tmp = d + ".part"
+        shutil.rmtree(tmp, ignore_errors=True)
+        with zipfile.ZipFile(jar) as z:
+            z.extractall(tmp)
+        os.replace(tmp, d)
+    return d
+
+
+# ---------------------------------------------------------------- compiling
+
+def compile_harness(cache):
+    out = os.path.join(cache, "harness")
+    srcs = sorted(os.path.join(dp, f) for dp, _, fs in os.walk(HARNESS_SRC) for f in fs if f.endswith(".java"))
+    stamp = canon.digest_obj([canon.sha256_file(s) for s in srcs] + [java_version()])
+    if canon.load(os.path.join(out, ".stamp.json"), {}).get("digest") != stamp:
+        shutil.rmtree(out, ignore_errors=True)
+        os.makedirs(out)
+        rc, log = _run(["javac", "-nowarn", "-encoding", "UTF-8", "-d", out] + srcs)
+        if rc:
+            raise GateError("harness does not compile:\n" + log)
+        canon.dump(os.path.join(out, ".stamp.json"), {"digest": stamp})
+    return out
+
+
+def rewrite_methods(source, methods):
+    """Replace the bodies of methods given by their exact header line (up to and including the
+    opening brace's line). Each header must occur exactly once. Deterministic text surgery."""
+    for header, body in sorted(methods.items()):
+        n = source.count(header)
+        if n != 1:
+            raise GateError(f"method header occurs {n} times, need exactly 1: {header}")
+        start = source.index(header) + len(header)
+        brace = source.index("{", start)
+        depth, i = 1, brace + 1
+        while depth:
+            c = source[i]
+            depth += (c == "{") - (c == "}")
+            i += 1
+        indent = " " * 8
+        source = source[:brace + 1] + "\n" + "".join(indent + l + "\n" for l in body.split("\n")) + "    " + source[i - 1:]
+    return source
+
+
+def compile_hybrid(cache, base_jar, sources_dir, plan):
+    """Compile the new and rewritten classes of a hybrid.
+
+    plan = {"sources": [abs paths of .java], "rewrites": {"pkg.Class": {header: body}}}
+    Returns (classes_dir, {class name: sha256 of its class file}). The directory is keyed by
+    the digest of everything that went in, so the same plan is compiled once.
+    """
+    ins = {"jar": canon.sha256_file(base_jar), "javac": java_version(),
+           "sources": {os.path.basename(s): canon.sha256_file(s) for s in plan["sources"]},
+           "rewrites": plan["rewrites"]}
+    key = canon.digest_obj(ins)[:20]
+    out = os.path.join(cache, "hybrids", key)
+    classes = os.path.join(out, "classes")
+    if not os.path.isdir(classes):
+        work = out + ".part"
+        shutil.rmtree(work, ignore_errors=True)
+        os.makedirs(os.path.join(work, "classes"))
+        srcs = list(plan["sources"])
+        for cls, methods in sorted(plan["rewrites"].items()):
+            rel = cls.replace(".", "/") + ".java"
+            with open(os.path.join(sources_dir, rel), encoding="utf-8") as f:
+                text = f.read()
+            dst = os.path.join(work, "src", rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            with open(dst, "w", encoding="utf-8") as f:
+                f.write(rewrite_methods(text, methods))
+            srcs.append(dst)
+        if srcs:
+            rc, log = _run(["javac", "-nowarn", "-encoding", "UTF-8", "--release", "8", "-Xlint:-options",
+                            "-cp", base_jar, "-d", os.path.join(work, "classes")] + sorted(srcs))
+            if rc:
+                shutil.rmtree(work, ignore_errors=True)
+                raise GateError("hybrid does not compile:\n" + log[-4000:])
+        os.replace(work, out)
+    hashes = {}
+    for dp, _, fs in os.walk(classes):
+        for f in fs:
+            if f.endswith(".class"):
+                p = os.path.join(dp, f)
+                hashes[os.path.relpath(p, classes)[:-6].replace(os.sep, ".")] = canon.sha256_file(p)
+    return classes, dict(sorted(hashes.items()))
+
+
+def compile_oracles(cache, oracle_srcs, classpath):
+    if not oracle_srcs:
+        return None
+    classpath = [compile_harness(cache)] + list(classpath)
+    key = canon.digest_obj([canon.sha256_file(s) for s in oracle_srcs] + classpath)[:20]
+    out = os.path.join(cache, "oracles", key)
+    if not os.path.isdir(out):
+        work = out + ".part"
+        shutil.rmtree(work, ignore_errors=True)
+        os.makedirs(work)
+        rc, log = _run(["javac", "-nowarn", "-encoding", "UTF-8", "-cp", os.pathsep.join(classpath), "-d", work]
+                       + sorted(oracle_srcs))
+        if rc:
+            shutil.rmtree(work, ignore_errors=True)
+            raise GateError("oracle does not compile:\n" + log[-4000:])
+        os.replace(work, out)
+    return out
+
+
+# ---------------------------------------------------------------- invoking members (javap)
+
+_INVOKE = re.compile(r"\b(invoke\w+|getstatic|putstatic|getfield|putfield|new|anewarray|checkcast|instanceof)\s+#\d+(?:,\s*\d+)?\s+//\s+(\w+)\s+(\S+)")
+
+
+def references(classes_dir, cls, methods=None):
+    """The classes a class's bytecode refers to through invocations, field accesses and `new`,
+    as {(method, referenced owner)}. If `methods` is given (names with descriptors,
+    'name(desc)ret'), only those methods are looked at."""
+    path = os.path.join(classes_dir, cls.replace(".", os.sep) + ".class")
+    rc, out = _run(["javap", "-c", "-p", "-s", path])
+    if rc:
+        raise GateError(f"javap failed on {cls}:\n{out}")
+    refs, current, sig_next = set(), None, False
+    for line in out.splitlines():
+        s = line.strip()
+        if sig_next and s.startswith("descriptor:"):
+            current = (current or "") + s.split(":", 1)[1].strip()
+            sig_next = False
+            continue
+        if line.startswith("  ") and not line.startswith("    ") and s.endswith(";"):
+            m = re.search(r"(\w+|<\w+>)\(", s)
+            current = (m.group(1) if m else s)
+            if "static {}" in s:
+                current = "<clinit>"
+            sig_next = True
+            continue
+        m = _INVOKE.search(s)
+        if m and current is not None:
+            if methods is not None and current not in methods:
+                continue
+            kind, target = m.group(2), m.group(3)
+            if kind == "InvokeDynamic":
+                refs.add((current, "java.lang.invoke.<indy>"))
+                continue
+            if kind == "class":
+                owner = target
+            else:
+                name_part = target.split(":")[0]
+                owner = name_part.rsplit(".", 1)[0] if "." in name_part else cls.replace(".", "/")
+            owner = owner.strip('"')
+            if owner.startswith("["):
+                owner = owner.lstrip("[")
+                if not owner.startswith("L"):
+                    continue
+                owner = owner[1:].rstrip(";")
+            refs.add((current, owner.replace("/", ".")))
+    return refs
+
+
+# ---------------------------------------------------------------- cases
+
+def enc_str(s):
+    return "S" + "".join(f"{ord(c):04x}" for c in s) if s is not None else "N"
+
+
+def dec_value(v):
+    if v == "N":
+        return None
+    if v.startswith("I"):
+        return int(v[1:])
+    if v.startswith("S"):
+        h = v[1:]
+        return "".join(chr(int(h[i:i + 4], 16)) for i in range(0, len(h), 4))
+    return v
+
+
+def _strings(alphabet, max_len, rnd):
+    n = rnd.randint(0, max_len)
+    return "".join(rnd.choice(alphabet) for _ in range(n))
+
+
+def generate(spec, seed):
+    """Cases from a spec (see examples/*/harvest/cases.json). A pure function of (spec, seed)."""
+    rnd = random.Random(f"{seed}:{canon.digest_obj(spec)}")
+    dom = spec["domain"]
+    cases = []
+    for lit in spec.get("literal", []):
+        cases.append([lit["sig"]] + list(lit["args"]))
+    for e in spec["entries"]:
+        recvs = e.get("receivers", [None])
+        for i in range(spec["samples_per_entry"]):
+            row = [e["sig"]]
+            r = recvs[i % len(recvs)]
+            if r is not None:
+                row.append(r)
+            for kind in e["args"]:
+                if isinstance(kind, dict):
+                    row.append(rnd.choice(kind["one_of"]))
+                elif kind in ("str", "str!"):
+                    if kind == "str" and dom.get("null") and rnd.random() < dom.get("null_rate", 0.1):
+                        row.append("N")
+                    else:
+                        row.append(enc_str(_strings(dom["alphabet"], dom["max_len"], rnd)))
+                elif kind == "int":
+                    row.append("I" + str(rnd.choice(dom["ints"])))
+                else:
+                    raise GateError(f"unknown argument kind {kind}")
+            cases.append(row)
+    return [[f"c{i}"] + row for i, row in enumerate(cases)]
+
+
+def run_cases(cache, classpath, cases, oracle_class=None, tag="run"):
+    """Run cases on HotSpot; returns {case id: (outcome, value, identity, verdict)}."""
+    harness = compile_harness(cache)
+    key = canon.digest_obj([classpath, cases, oracle_class])[:20]
+    d = os.path.join(cache, "runs", f"{tag}-{key}")
+    os.makedirs(d, exist_ok=True)
+    cf, of = os.path.join(d, "cases.tsv"), os.path.join(d, "out.tsv")
+    if not os.path.exists(of):
+        with open(cf, "w", encoding="utf-8") as f:
+            for c in cases:
+                f.write("\t".join(c) + "\n")
+        cp = os.pathsep.join([harness] + classpath)
+        rc, log = _run(["java", "-Xss8m", "-XX:-OmitStackTraceInFastThrow", "-cp", cp, "architect.harness.Main",
+                        cf, of + ".part", oracle_class or "-"])
+        if rc not in (0, 3):
+            raise GateError("harness failed:\n" + log[-4000:])
+        os.replace(of + ".part", of)
+    res = {}
+    for line in canon.read_text(of).splitlines():
+        f = line.rstrip("\n").split("\t")
+        res[f[0]] = tuple(f[1:5])
+    for c in cases:       # after a call that did not terminate, the rest were not run
+        res.setdefault(c[0], ("-", "-", "-", "FAIL:not run (an earlier case did not terminate)"))
+    return res
+
+
+def summarize(cases, results, seed, generator):
+    """Counts of an oracle run, and up to five failures as counterexamples."""
+    fails, ok, pre = [], 0, 0
+    by_id = {c[0]: c for c in cases}
+    for cid, (outcome, value, ident, verdict) in sorted(results.items(), key=lambda kv: int(kv[0][1:])):
+        if verdict == "ok":
+            ok += 1
+        elif verdict == "pre":
+            pre += 1
+        elif verdict.startswith("FAIL"):
+            c = by_id[cid]
+            fails.append({"entry": c[1], "args": [str(dec_value(a)) if a[0] in "SNI" else a for a in c[2:]],
+                          "outcome": outcome, "value": str(dec_value(value)), "identity": ident, "reason": verdict[5:]})
+    sample = {"generator": generator, "seed": seed, "cases": len(cases), "satisfied_pre": ok + len(fails)}
+    return {"status": "refuted" if fails else "pass", "sample": sample, "ok": ok, "vacuous": pre,
+            "counterexamples": fails[:5], "failures": len(fails)}
+
+
+def compare(cases, a, b, observable_messages=False):
+    """Compare two program versions case by case, through observers only: outcome, returned
+    value by content, identity relation to the arguments, exception class. Exception messages
+    and stack traces are not compared (unobservable by default, DESIGN.md §9.4)."""
+    diffs = []
+    by_id = {c[0]: c for c in cases}
+    for cid in sorted(a, key=lambda k: int(k[1:])):
+        x, y = a[cid][:3], b.get(cid, ("?", "?", "?"))[:3]
+        if x != y:
+            c = by_id[cid]
+            diffs.append({"entry": c[1], "args": [str(dec_value(v)) if v[0] in "SNI" else v for v in c[2:]],
+                          "before": [str(dec_value(x[1])), x[0], x[2]], "after": [str(dec_value(y[1])), y[0], y[2]]})
+    return {"status": "differ" if diffs else "same", "cases": len(a), "differences": len(diffs),
+            "examples": diffs[:5]}

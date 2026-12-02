@@ -1,0 +1,263 @@
+"""architect: the orchestrator's command line (DESIGN.md §16).
+
+Built to be driven by a coding agent (e.g. Claude Code) or a person. Every command prints a
+short human summary, or one JSON object with --json, and exits with a stable code:
+
+    0   ok (a step was done, or nothing is left to do)
+    10  waiting for the driving agent: a creative step (propose / implement) at a node
+    11  waiting for a human: a signed commit (approval, relaxation, downgrade, triage)
+    12  a node's budget is spent: a human decides
+    20  a submission or a step was rejected by a gate (state unchanged; reasons printed)
+    1   error (bad usage, a broken state file, a tool that is missing)
+
+Typical loop (CLAUDE.md):  architect next  ->  do the step  ->  architect submit  -> repeat.
+"""
+import argparse
+import os
+import shutil
+import sys
+import tempfile
+
+from architect import canon, jvm2lean, machine, verify
+from architect.state import Run
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EXAMPLE = os.path.join(REPO, "examples", "commons-lang3-replace")
+
+
+def _out(args, obj, human, code):
+    if args.json:
+        print(canon.json.dumps(dict(obj, exit=code), ensure_ascii=False, sort_keys=True))
+    else:
+        print(human)
+    return code
+
+
+def _short(x, n=600):
+    s = x if isinstance(x, str) else canon.json.dumps(x, ensure_ascii=False)
+    return s if len(s) <= n else s[:n] + " …"
+
+
+def _human_action(a):
+    act = a.get("action") or a.get("result")
+    if act == "work":
+        return (f"next: a creative step at {a['node']} (open: {', '.join(a['open'])}).\n"
+                f"  write {a['workdir']}proposal.json and its files, then `architect submit {a['node']} propose` "
+                f"(a split) or `architect submit {a['node']} implement` (a leaf). See AGENTS.md.")
+    if act == "await-human":
+        return f"waiting for a human: {a['why']}\n  {a['how']}"
+    if act == "replay":
+        return f"next: replay the record {a['record']} ({a['step']} at {a['node']}); `architect run` does it"
+    if act == "harvest":
+        return "next: `architect harvest` (or `architect run`)"
+    if act == "done":
+        return "done: " + a["why"]
+    if act == "budget":
+        return f"stopped: the budget of {', '.join(a['nodes'])} is spent; a human decides"
+    return _short(a)
+
+
+def cmd_next(run, args):
+    a = machine.decide(run)
+    code = machine.EXIT[{"work": "await-proposal"}.get(a["action"], a["action"]) if a["action"] in
+                        ("work", "await-human", "budget", "done") else "ok"]
+    return _out(args, a, _human_action(a), code)
+
+
+def cmd_status(run, args):
+    if args.check:
+        v = verify.verify(run, base=args.base, full=args.full)
+        human = ("state is consistent" if v["ok"] else "STATE CHECK FAILED:\n  " + "\n  ".join(v["problems"])) + \
+            ("\n  " + "\n  ".join(v["notes"]) if v["notes"] else "")
+        return _out(args, v, human, 0 if v["ok"] else 20)
+    tree, gl = run.tree(), run.grades()
+    a = machine.decide(run)
+    st = {"next": a, "nodes": {}, "grades": {k: o["grade"] for k, o in sorted(gl["obligations"].items())},
+          "hybrid": tree["hybrid"] if tree else None, "budget": run.budget()}
+    lines = []
+    if tree:
+        ng = machine.grades.node_grades(gl)
+        for nid, n in sorted(tree["nodes"].items()):
+            st["nodes"][nid] = {"status": n["status"], "parent": n["parent"], "impl": n["impl"]["kind"], "grade": ng.get(nid)}
+            lines.append(f"  {nid:4} {n['status']:9} impl={n['impl']['kind']:8} grade={ng.get(nid, '-')}  parent={n['parent'] or '-'}")
+    roots = run.roots()
+    human = (f"roots: {', '.join(f'{r}={g}' for r, g in st['grades'].items() if r.startswith('root:'))}\n"
+             f"hybrid: {st['hybrid']}\nnodes:\n" + "\n".join(lines) + "\n" + _human_action(a)) if roots else _human_action(a)
+    return _out(args, st, human, 0)
+
+
+def cmd_harvest(run, args):
+    r, key = machine.step(run) if machine.decide(run)["action"] == "harvest" else ({"result": "rejected", "gate": "state", "explanation": "roots.lock exists already"}, "rejected")
+    return _out(args, r, _short(r, 2000), machine.EXIT[key])
+
+
+def cmd_approve(run, args):
+    a = machine.approve_roots(run, args.by)
+    msg = (f"roots.lock approved by {args.by} (statements digest {a['statements_digest'][:12]}).\n"
+           f"Now commit only this file, signed:  git add {run.rel(run.p('roots.lock'))} && git commit -S -m 'approve roots'")
+    return _out(args, {"result": "approved", "approval": a}, msg, 0)
+
+
+def cmd_check(run, args):
+    d = os.path.abspath(args.dir) if args.dir else run.p("nodes", args.node, "work")
+    c = machine.check(run, args.node, d)
+    human = "PASS: all gates" if c["passed"] else f"REJECTED by {c['rejected_by']}: {_short(c['explanation'], 3000)}"
+    return _out(args, c, human, 0 if c["passed"] else 20)
+
+
+def cmd_submit(run, args):
+    r = machine.submit(run, args.node, args.step, author=args.author)
+    if r["result"] in ("frozen", "leaf"):
+        _commit(run, args, f"architect: {args.step} {args.node} accepted ({r['result']}, hybrid {r['hybrid']})")
+        return _out(args, r, f"accepted: {r['result']} at {r['node']}; hybrid {r['hybrid']}\n" + _human_action(machine.decide(run)), 0)
+    if r["result"] == "unavailable":
+        return _out(args, r, f"{args.step}: unavailable here: {r['why']}\n  " + "\n  ".join(r["issues"]), 20)
+    return _out(args, r, f"REJECTED by {r.get('gate')}: {_short(r.get('explanation'), 3000)}\n(state unchanged; see nodes/{args.node}/work/check.json)", 20)
+
+
+def cmd_climb(run, args):
+    lesson = canon.json.loads(args.lesson)
+    r = machine.climb(run, args.node, [x for x in args.explanation.split(",") if x], lesson)
+    if r["result"] == "climbed":
+        _commit(run, args, f"architect: climb from {args.node} to {r['target']}")
+        return _out(args, r, f"withdrew the split of {r['target']} ({', '.join(r['withdrawn'])}); hybrid {r['hybrid']}", 0)
+    return _out(args, r, r["why"], 11)
+
+
+def cmd_run(run, args):
+    def show(r):
+        if not args.json:
+            print("·", _short({k: v for k, v in r.items() if k not in ("contract", "lessons", "interface", "impl")}, 300))
+    results, key = machine.run_loop(run, args.max_steps, show)
+    if any(r.get("result") in ("harvested", "frozen", "leaf") for r in results):
+        _commit(run, args, f"architect run: {len(results)} step(s)")
+    last = results[-1] if results else {}
+    return _out(args, {"steps": results, "stopped": key}, _human_action(last) if "action" in last else f"stopped: {key}", machine.EXIT[key])
+
+
+def cmd_capabilities(run, args):
+    caps = jvm2lean.capabilities()
+    gates_ = {g: jvm2lean.gate_status(g) for g in jvm2lean.manifest()["gates"]}
+    lines = [f"jvm2lean pin {jvm2lean.pin()['commit'][:12]}  checkout: {jvm2lean.checkout_dir() or '(ARCHITECT_JVM2LEAN not set)'}"]
+    for n, c in caps.items():
+        iss = f"  {jvm2lean.ISSUES}{c['issue']}" if c["issue"] else ""
+        lines.append(f"  {'yes' if c['ok'] else 'no ':3} {n:22} {c['why']}{iss}")
+    lines.append("gates:")
+    for g, (ok, missing) in gates_.items():
+        lines.append(f"  {'available' if ok else 'unverified':10} {g}" + (f"  (missing: {', '.join(missing)})" if missing else ""))
+    return _out(args, {"capabilities": caps, "gates": {g: {"available": ok, "missing": m} for g, (ok, m) in gates_.items()}},
+                "\n".join(lines), 0)
+
+
+def _commit(run, args, msg):
+    if not getattr(args, "commit", False):
+        return
+    import subprocess
+    subprocess.run(["git", "-C", run.dir, "add", "-A", "."], check=True)
+    subprocess.run(["git", "-C", run.dir, "commit", "-q", "-m", msg], check=False)
+
+
+def cmd_demo(args):
+    """The worked example end to end, in a scratch copy, with the scripted creative steps
+    standing in for the driving agent and a test-only approval standing in for the human."""
+    d = args.dir or tempfile.mkdtemp(prefix="architect-demo-")
+    target = os.path.join(d, "commons-lang3-replace")
+    if os.path.exists(target):
+        shutil.rmtree(target)
+    shutil.copytree(EXAMPLE, target, ignore=shutil.ignore_patterns(".cache", "scripted"))
+    cfg = canon.load(os.path.join(target, "run.json"))
+    cfg["human_gate"] = "unsigned-for-tests"
+    canon.dump(os.path.join(target, "run.json"), cfg)
+    scripted = os.path.join(EXAMPLE, "scripted")
+    os.environ.setdefault("ARCHITECT_CACHE", os.path.join(EXAMPLE, ".cache"))
+    run = Run(target)
+    say = (lambda *a: None) if args.json else print
+    transcript = []
+
+    def do(label, fn):
+        r = fn()
+        transcript.append({"step": label, "result": r})
+        say(f"\n$ {label}\n  " + _short({k: v for k, v in r.items() if k not in ("contract", "lessons", "interface")}, 700))
+        return r
+
+    def work(node, name):
+        w = run.p("nodes", node, "work")
+        shutil.rmtree(w, ignore_errors=True)
+        shutil.copytree(os.path.join(scripted, name), w)
+
+    do("architect run   (harvest R1-R6, decide them on the original)", lambda: machine.run_loop(run)[0][-1])
+    do("architect next", lambda: machine.decide(run))
+    do("architect approve roots --by demo   (test policy: NOT a human signature)", lambda: {"approval": machine.approve_roots(run, "demo")})
+    do("architect next", lambda: machine.decide(run))
+    work("N0", "N0-propose-closed-world")
+    do("architect submit N0 propose   (closed-world N3 adapter)", lambda: machine.submit(run, "N0", "propose", "scripted"))
+    work("N0", "N0-propose")
+    do("architect submit N0 propose   (direct witness for N3)", lambda: machine.submit(run, "N0", "propose", "scripted"))
+    do("architect next", lambda: machine.decide(run))
+    work("N1", "N1-implement")
+    do("architect submit N1 implement", lambda: machine.submit(run, "N1", "implement", "scripted"))
+    work("N2", "N2-implement")
+    do("architect submit N2 implement", lambda: machine.submit(run, "N2", "implement", "scripted"))
+    do("architect next", lambda: machine.decide(run))
+    do("architect submit N1 prove", lambda: machine.submit(run, "N1", "prove"))
+    do("architect status --check --full", lambda: verify.verify(run, full=True))
+    final = {"dir": target, "grades": {k: o["grade"] for k, o in sorted(run.grades()["obligations"].items())},
+             "tree": {n: v["status"] for n, v in sorted(run.tree()["nodes"].items())}}
+    say(f"\nfinal state in {target}\n  grades: {final['grades']}\n  nodes: {final['tree']}")
+    if args.json:
+        print(canon.json.dumps({"transcript": transcript, "final": final}, ensure_ascii=False, sort_keys=True))
+    return 0 if machine.decide(run)["action"] == "done" else 1
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="architect", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--run", default=os.environ.get("ARCHITECT_RUN", "."), help="the run directory (default: .)")
+    ap.add_argument("--json", action="store_true", help="print one JSON object")
+    ap.add_argument("--commit", action="store_true", help="commit the run directory after a step that changed state")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("next", help="the one legal next action")
+    s = sub.add_parser("status", help="nodes, grades, next action; --check verifies the state (CI gate)")
+    s.add_argument("--check", action="store_true")
+    s.add_argument("--full", action="store_true", help="with --check: re-run the end-to-end check on HotSpot")
+    s.add_argument("--base", help="with --check: git revision whose grades.lock the ratchet compares with")
+    sub.add_parser("harvest", help="§5.1: gate the harvest inputs, decide R* on the original, write roots.lock")
+    s = sub.add_parser("approve", help="record a human approval in the state file (then commit it signed)")
+    s.add_argument("what", choices=["roots"])
+    s.add_argument("--by", required=True)
+    s = sub.add_parser("check", help="dry-run every gate on a node's work directory (changes nothing)")
+    s.add_argument("node")
+    s.add_argument("--dir", help="check this directory instead of nodes/<node>/work")
+    s = sub.add_parser("submit", help="the submit gate of a creative step; on success the state advances")
+    s.add_argument("node")
+    s.add_argument("step", choices=["propose", "implement", "prove", "formalise"])
+    s.add_argument("--author", help="who wrote the work (recorded; e.g. the model id)")
+    s = sub.add_parser("climb", help="§14.3: withdraw the split an explanation points at and record a lesson")
+    s.add_argument("node")
+    s.add_argument("--explanation", default="", help="comma-separated nodes whose contracts the failure depends on")
+    s.add_argument("--lesson", required=True, help='JSON, e.g. {"kind": "same-child", "members": ["X.cache"]}')
+    s = sub.add_parser("run", help="do every step the orchestrator can do alone (harvest, replay), until one needs someone")
+    s.add_argument("--max-steps", type=int, default=100)
+    sub.add_parser("capabilities", help="what the pinned jvm2lean can do here, and which gates are unverified")
+    s = sub.add_parser("demo", help="the commons-lang3 example end to end, in a scratch directory")
+    s.add_argument("--dir")
+    argv = list(sys.argv[1:] if argv is None else argv)
+    flags = [f for f in ("--json", "--commit") if f in argv]     # accepted anywhere on the line
+    argv = flags + [a for a in argv if a not in flags]
+    args = ap.parse_args(argv)
+    try:
+        if args.cmd == "demo":
+            return cmd_demo(args)
+        run = Run(args.run) if args.cmd != "capabilities" or os.path.exists(os.path.join(args.run, "run.json")) else None
+        return {"next": cmd_next, "status": cmd_status, "harvest": cmd_harvest, "approve": cmd_approve,
+                "check": cmd_check, "submit": cmd_submit, "climb": cmd_climb, "run": cmd_run,
+                "capabilities": cmd_capabilities}[args.cmd](run, args)
+    except machine.Rejected as e:
+        return _out(args, {"result": "rejected", "gate": e.gate, "explanation": e.detail}, f"REJECTED by {e.gate}: {_short(e.detail, 3000)}", 20)
+    except SystemExit:
+        raise
+    except Exception as e:      # an error, not a verdict
+        return _out(args, {"result": "error", "error": f"{type(e).__name__}: {e}"}, f"error: {type(e).__name__}: {e}", 1)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

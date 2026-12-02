@@ -1,0 +1,83 @@
+# The creative steps: what to write, and what the gates check
+
+Each step is done in `nodes/<id>/work/` of the node `architect next` names, and finished with
+`architect submit <id> <step>`. On success the work becomes a record under
+`nodes/<id>/records/<key>/` (the key hashes everything the step was given), and the state
+advances. A record is replayed on later runs instead of asking again; the gates are re-run
+on it every time. The examples in `examples/commons-lang3-replace/scripted/` are complete
+instances of each step.
+
+## propose: split an open node (`proposal.json` with `"kind": "split"`)
+
+```json
+{
+  "kind": "split",
+  "rationale": "why this cut",
+  "glue": {
+    "sources": ["glue/ReplaceApi.java", "glue/Matcher.java"],
+    "classes": ["org.apache.commons.lang3.ReplaceApi", "org.apache.commons.lang3.Matcher"],
+    "rewrites": {"org.apache.commons.lang3.StringUtils": {"<exact method header>": "<new body>"}}
+  },
+  "children": {
+    "N1": {
+      "interface": ["owner.method(descriptor)ret"],
+      "owns": ["concerns this child owns (checked against lessons)"],
+      "contract": {"lean": "contracts/FindCS.lean", "depends": ["contracts/Find.lean", "harvest/lean/Replace.lean"],
+                   "cases": "contracts/find_cs.cases.json"},
+      "witness": {"kind": "adapter | direct | old", "sources": ["witness/CsMatcher.java"],
+                  "classes": ["org.apache.commons.lang3.CsMatcher"]}
+    }
+  },
+  "oracle": {"sources": ["contracts/ChildOracle.java"], "class": "org.apache.commons.lang3.ChildOracle"}
+}
+```
+
+Gates, in order (the first failure is reported):
+
+1. **lessons**: no split already withdrawn at this node; `same-child` lessons respected.
+2. **syntax**: child ids are new; each child contract mentions no old internal class
+   (only boundary types and the types of its own interface, DESIGN.md §3.8).
+3. **forbid**: no `sorry`, `axiom`, `native_decide` or relatives in any Lean file.
+4. **build**: the hybrid this split produces (glue + witnesses + the rest of the old code)
+   compiles with `javac`.
+5. **glue**: the glue's bytecode refers only to the JDK, its own classes, and its children's
+   interface types and classes. No old code (DESIGN.md §5.2).
+6. **composition**: a Lean proof that the child contracts imply this node's contract,
+   children abstract (§5.3). Unavailable until jvm2lean has the capabilities; then G1.
+7. **realizability**: each witness meets its child contract on HotSpot, on the cases its
+   case spec generates, through the oracle (§5.4). Every entry needs at least one case that
+   meets the precondition (vacuity, §7.2). A `direct` witness must also pass the leaf shape
+   check (no old code).
+8. **end-to-end**: on the new hybrid, every root check holds on HotSpot and every boundary
+   call behaves as in the original, compared through observers only (§5.6).
+
+## implement: a leaf for an open node (`proposal.json` with `"kind": "leaf"`)
+
+```json
+{"kind": "leaf", "rationale": "...", "sources": ["CsMatcher.java"], "classes": ["org.apache.commons.lang3.CsMatcher"]}
+```
+
+The classes replace the node's witness under the same names. Gates: **build**,
+**leaf-shape** (only the JDK, its own classes and its interface types: calling old code
+makes it an adapter, not a leaf), **contract** (the node's frozen oracle on HotSpot),
+**end-to-end** (as above), and the **ratchet** (the node's grade may not drop).
+
+## prove, formalise
+
+Both need Lean and jvm2lean features that are not there yet (`architect capabilities`).
+`submit` reports them as unavailable with the jvm2lean issues that would supply them. The
+root statements of the example were formalised by hand (`harvest/`), with evidence that the
+harvest gate checks quote by quote.
+
+## Writing contracts and oracles
+
+* A contract is a Lean statement (DESIGN.md §3) and an executable mirror of it: a Java
+  `architect.harness.Oracle`. The oracle's `admits` is the precondition: a case it does not
+  admit is not run, because a contract promises nothing outside it, not even termination.
+  `check` returns null when the observed outcome satisfies the postcondition.
+* The case spec (`*.cases.json`) gives the domain: an alphabet and maximum length for
+  strings (`str` may be null, `str!` may not), a list of ints, receivers for instance
+  entries (`F<class>#<static field>`), and `{"one_of": [...]}` for a choice such as
+  `X<name>`, an object the oracle provides (for a higher-order contract, a matcher the old
+  code never saw).
+* Both the Lean statement and the oracle are digest-pinned when the split is frozen.

@@ -1,0 +1,189 @@
+package architect.harness;
+
+import java.io.BufferedReader;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.io.PrintWriter;
+import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Runs boundary (or node) entries on HotSpot and prints what a client can observe.
+ *
+ *   java -cp harness:oracles:hybrid:base.jar architect.harness.Main CASES OUT [ORACLE-CLASS]
+ *
+ * CASES has one case per line: id TAB entry TAB arg TAB arg ... where entry is
+ * owner.name(descriptor) and an argument is
+ *   N           null
+ *   S<hex>      a String, four hex digits per UTF-16 unit
+ *   I<int>      an int
+ *   F<cls>#<f>  the value of a static field (a receiver such as Matcher.CASE_SENSITIVE)
+ *   X<name>     an object the oracle provides
+ * For an instance entry the first argument is the receiver.
+ *
+ * OUT gets one line per case: id TAB outcome TAB value TAB identity TAB verdict
+ *   outcome   R (returned) or T (threw)
+ *   value     for R the encoded value; for T the exception's class name
+ *   identity  for a returned reference: "arg<i>" if it is (==) argument i, "fresh" if it is
+ *             none of them, "-" otherwise
+ *   verdict   "-" without an oracle; "ok", "pre" or "FAIL:<reason>"
+ * Only observers are used: values are compared by content, never by field layout, so two
+ * program versions with different internal classes can be compared (DESIGN.md §5.6, §9.4).
+ */
+public final class Main {
+    static final long TIMEOUT_MS = Long.getLong("architect.timeout", 10000);
+
+    static final class Diverged extends RuntimeException {
+        Diverged() { super(null, null, false, false); }
+    }
+
+    public static void main(String[] a) throws Exception {
+        Oracle oracle = null;
+        if (a.length > 2 && !a[2].equals("-")) {
+            oracle = (Oracle) Class.forName(a[2]).getDeclaredConstructor().newInstance();
+        }
+        try (BufferedReader in = new BufferedReader(new InputStreamReader(new FileInputStream(a[0]), StandardCharsets.UTF_8));
+             PrintWriter out = new PrintWriter(new OutputStreamWriter(new FileOutputStream(a[1]), StandardCharsets.UTF_8))) {
+            String line;
+            while ((line = in.readLine()) != null) {
+                if (line.isEmpty()) continue;
+                String[] f = line.split("\t", -1);
+                try {
+                    out.println(f[0] + "\t" + runCase(f, oracle));
+                } catch (Diverged d) {
+                    out.println(f[0] + "\tD\t-\t-\tFAIL:did not terminate within " + TIMEOUT_MS + " ms");
+                    out.flush();
+                    System.exit(3);   // the stuck thread cannot be stopped; the caller marks the rest as not run
+                }
+            }
+        }
+    }
+
+    static String runCase(String[] f, Oracle oracle) throws Exception {
+        String entry = f[1];
+        Object[] args = new Object[f.length - 2];
+        for (int i = 2; i < f.length; i++) args[i - 2] = decode(f[i], oracle);
+        Method m = resolve(entry);
+        if (oracle != null && !oracle.admits(entry, args)) {
+            return "-\t-\t-\tpre";
+        }
+        Object[] box = new Object[2];
+        Thread t = new Thread(null, () -> {
+            try {
+                if (Modifier.isStatic(m.getModifiers())) {
+                    box[0] = m.invoke(null, args);
+                } else {
+                    Object[] rest = new Object[args.length - 1];
+                    System.arraycopy(args, 1, rest, 0, rest.length);
+                    box[0] = m.invoke(args[0], rest);
+                }
+            } catch (InvocationTargetException e) {
+                box[1] = e.getCause();
+            } catch (ReflectiveOperationException e) {
+                box[1] = e;
+            }
+        }, "case", 64L << 20);
+        t.setDaemon(true);
+        t.start();
+        t.join(TIMEOUT_MS);
+        if (t.isAlive()) {
+            throw new Diverged();
+        }
+        Object result = box[0];
+        Throwable thrown = (Throwable) box[1];
+        String verdict = "-";
+        if (oracle != null) {
+            String r;
+            try {
+                r = oracle.check(entry, args, result, thrown);
+            } catch (RuntimeException e) {
+                r = "oracle threw " + e;
+            }
+            verdict = r == null ? "ok" : r.equals(Oracle.PRE) ? "pre" : "FAIL:" + r.replace('\t', ' ').replace('\n', ' ');
+        }
+        if (thrown != null) {
+            return "T\t" + thrown.getClass().getName() + "\t-\t" + verdict;
+        }
+        String identity = "-";
+        if (result != null && !(result instanceof Number) && !(result instanceof Boolean) && !(result instanceof Character)) {
+            identity = "fresh";
+            for (int i = 0; i < args.length; i++) {
+                if (args[i] == result) { identity = "arg" + i; break; }
+            }
+        }
+        return "R\t" + encode(result) + "\t" + identity + "\t" + verdict;
+    }
+
+    static Method resolve(String entry) throws Exception {
+        int paren = entry.indexOf('(');
+        int dot = entry.lastIndexOf('.', paren);
+        String owner = entry.substring(0, dot), name = entry.substring(dot + 1, paren), desc = entry.substring(paren);
+        Class<?> c = Class.forName(owner);
+        List<Class<?>> params = new ArrayList<>();
+        int i = 1;
+        while (desc.charAt(i) != ')') {
+            int start = i;
+            while (desc.charAt(i) == '[') i++;
+            if (desc.charAt(i) == 'L') i = desc.indexOf(';', i);
+            i++;
+            params.add(type(desc.substring(start, i)));
+        }
+        Method m = c.getDeclaredMethod(name, params.toArray(new Class<?>[0]));
+        m.setAccessible(true);
+        return m;
+    }
+
+    static Class<?> type(String d) throws ClassNotFoundException {
+        switch (d.charAt(0)) {
+            case 'I': return int.class;
+            case 'J': return long.class;
+            case 'Z': return boolean.class;
+            case 'C': return char.class;
+            case 'L': return Class.forName(d.substring(1, d.length() - 1).replace('/', '.'));
+            case '[': return Class.forName(d.replace('/', '.'));
+            default: throw new IllegalArgumentException("descriptor " + d);
+        }
+    }
+
+    static Object decode(String s, Oracle oracle) throws Exception {
+        switch (s.charAt(0)) {
+            case 'N': return null;
+            case 'I': return Integer.parseInt(s.substring(1));
+            case 'S': {
+                char[] cs = new char[(s.length() - 1) / 4];
+                for (int i = 0; i < cs.length; i++) cs[i] = (char) Integer.parseInt(s.substring(1 + 4 * i, 5 + 4 * i), 16);
+                return new String(cs);   // a new object per argument: no accidental sharing
+            }
+            case 'F': {
+                int h = s.indexOf('#');
+                Field f = Class.forName(s.substring(1, h)).getDeclaredField(s.substring(h + 1));
+                f.setAccessible(true);
+                return f.get(null);
+            }
+            case 'X': {
+                Object o = oracle == null ? null : oracle.object(s.substring(1));
+                if (o == null) throw new IllegalArgumentException("no oracle object " + s);
+                return o;
+            }
+            default: throw new IllegalArgumentException("argument " + s);
+        }
+    }
+
+    static String encode(Object v) {
+        if (v == null) return "N";
+        if (v instanceof Integer) return "I" + v;
+        if (v instanceof String) {
+            StringBuilder b = new StringBuilder("S");
+            for (char c : ((String) v).toCharArray()) b.append(String.format("%04x", (int) c));
+            return b.toString();
+        }
+        return "?" + v.getClass().getName();
+    }
+}

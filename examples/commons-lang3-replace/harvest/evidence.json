@@ -1,0 +1,31 @@
+{
+  "_doc": "Evidence for the root statements (DESIGN.md §10.2). Each quote is checked against the pinned sources: main = commons-lang3-3.22.0-sources.jar, test = -test-sources.jar, jdk = the src.zip of the JDK the model is of (checked only on that JDK; elsewhere 'unavailable'). ' … ' separates quoted fragments inside the cited lines.",
+  "evidence": [
+    {"id": "E1", "kind": "javadoc", "source": "main", "file": "org/apache/commons/lang3/StringUtils.java", "lines": [6280, 6283],
+     "quote": "Replaces all occurrences of a String within another String. … A {@code null} reference passed to this method is a no-op."},
+    {"id": "E2", "kind": "javadoc-example", "source": "main", "file": "org/apache/commons/lang3/StringUtils.java", "lines": [6287, 6294],
+     "quote": "StringUtils.replace(null, *, *)        = null … StringUtils.replace(\"aba\", \"a\", \"z\")   = \"zbz\""},
+    {"id": "E3", "kind": "javadoc", "source": "main", "file": "org/apache/commons/lang3/StringUtils.java", "lines": [6334, 6334],
+     "quote": "@param max          maximum number of values to replace, or {@code -1} if no maximum."},
+    {"id": "E4", "kind": "test", "source": "test", "file": "org/apache/commons/lang3/StringUtilsTest.java", "lines": [2085, 2086],
+     "quote": "assertEquals(\"f\", StringUtils.replace(\"oofoo\", \"o\", \"\", -5)); assertEquals(\"f\", StringUtils.replace(\"oofoo\", \"o\", \"\", 1000));"},
+    {"id": "E5", "kind": "test", "source": "test", "file": "org/apache/commons/lang3/StringUtilsTest.java", "lines": [2075, 2076],
+     "quote": "final String str = new String(new char[]{'o', 'o', 'f', 'o', 'o'}); assertSame(str, StringUtils.replace(str, \"x\", \"\", -1));"},
+    {"id": "E6", "kind": "javadoc", "source": "main", "file": "org/apache/commons/lang3/StringUtils.java", "lines": [6756, 6756],
+     "quote": "Case insensitively replaces all occurrences of a String within another String."},
+    {"id": "E7", "kind": "test", "source": "test", "file": "org/apache/commons/lang3/StringUtilsTest.java", "lines": [2232, 2243],
+     "quote": "assertSame(str, StringUtils.replaceIgnoreCase(str, \"x\", \"\", -1)); … assertEquals(\"f\", StringUtils.replaceIgnoreCase(\"oofoo\", \"o\", \"\", -5)); assertEquals(\"f\", StringUtils.replaceIgnoreCase(\"oofoo\", \"o\", \"\", 1000));"},
+    {"id": "E8", "kind": "api-contract", "source": "jdk", "file": "java.base/java/lang/String.java", "lines": null,
+     "quote": "@param   ignoreCase   if {@code true}, ignore case when comparing characters."},
+    {"id": "E9", "kind": "javadoc", "source": "main", "file": "org/apache/commons/lang3/StringUtils.java", "lines": [6822, 6822],
+     "quote": "Replaces a String with another String inside a larger String, once."},
+    {"id": "E10", "kind": "javadoc-example", "source": "main", "file": "org/apache/commons/lang3/StringUtils.java", "lines": [6836, 6836],
+     "quote": "StringUtils.replaceOnce(\"aba\", \"a\", \"z\")   = \"zba\""},
+    {"id": "E11", "kind": "javadoc", "source": "main", "file": "org/apache/commons/lang3/StringUtils.java", "lines": [6852, 6852],
+     "quote": "Case insensitively replaces a String with another String inside a larger String, once."},
+    {"id": "E12", "kind": "javadoc-example", "source": "main", "file": "org/apache/commons/lang3/StringUtils.java", "lines": [6867, 6867],
+     "quote": "StringUtils.replaceOnceIgnoreCase(\"FoOFoofoo\", \"foo\", \"\") = \"Foofoo\""},
+    {"id": "E13", "kind": "javadoc-example", "source": "main", "file": "org/apache/commons/lang3/StringUtils.java", "lines": [6770, 6770],
+     "quote": "StringUtils.replaceIgnoreCase(\"aba\", \"A\", \"z\")   = \"zbz\""}
+  ]
+}

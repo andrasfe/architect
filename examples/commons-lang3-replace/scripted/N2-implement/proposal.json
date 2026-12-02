@@ -1,0 +1,10 @@
+{
+  "classes": [
+    "org.apache.commons.lang3.CiMatcher"
+  ],
+  "kind": "leaf",
+  "rationale": "DESIGN.md §10.7: one loop over String.regionMatches(true, ...); invariant: no match at any j with from <= j < i.",
+  "sources": [
+    "CiMatcher.java"
+  ]
+}

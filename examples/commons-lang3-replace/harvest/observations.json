@@ -1,0 +1,13 @@
+{
+  "_doc": "Observation completeness (DESIGN.md §7.2): per observation kind, whether a root statement pins it (pinned) or the refactoring may change it (free). Signed with roots.lock.",
+  "all six entries": {
+    "OutOfMemoryError for huge results": "free (resources are out of scope)",
+    "effects": "none (no external effect channels)",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned: no exception for String or null arguments",
+    "frame": "pinned: arguments unchanged (Strings are immutable)",
+    "identity: no-op returns the argument": "pinned (E5)",
+    "identity: replaced result is fresh": "pinned (conservative, see §10.2; the human may relax to free)",
+    "value": "pinned"
+  }
+}
