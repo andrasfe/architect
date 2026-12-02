@@ -45,7 +45,7 @@ class Run:
         return canon.load(self.p("tree.lock"))
 
     def grades(self):
-        return canon.load(self.p("grades.lock"), {"obligations": {}, "retired": {}, "downgrades": []})
+        return canon.load(self.p("grades.lock"), {"obligations": {}, "retired": {}})
 
     def budget(self):
         return canon.load(self.p("budget.json"), {"limit": self.config.get("budget_per_node", 3), "used": {}})

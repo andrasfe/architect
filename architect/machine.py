@@ -7,6 +7,7 @@ a proposal (the creative steps, done by the driving coding agent or a person), a
 decision (a signed commit), or the budget is spent.
 """
 import os
+import re
 import shutil
 
 from architect import canon, gates, grades, hotspot, jvm2lean
@@ -112,6 +113,8 @@ def end_to_end(run, ins, tree, classes):
 def _e2e_rejects(e2e):
     bad = [f"{r}: {s['failures']} counterexample(s), e.g. {s['counterexamples'][:1]}"
            for r, s in e2e["roots_on_hotspot"].items() if s["status"] != "pass"]
+    if e2e["compare_with_original"].get("unencodable"):
+        bad.append(f"values of a type the harness cannot observe: {e2e['compare_with_original']['unencodable'][:3]}")
     if e2e["compare_with_original"]["status"] != "same":
         c = e2e["compare_with_original"]
         bad.append(f"differs from the original on {c['differences']} case(s), e.g. {c['examples'][:1]}")
@@ -179,14 +182,46 @@ def record_key(run, node, step):
 STEPS = {"propose": "split", "implement": "leaf"}
 
 
+def approved_digest(run, roots):
+    """What an approval of roots.lock covers: the statements and their checks, the boundary,
+    and the run's configuration (pinned inputs, seed, budget), all but the approval itself."""
+    cfg = {k: v for k, v in run.config.items() if k != "human_gate"}
+    return canon.digest_obj({"statements": roots["statements"], "oracle_class": roots["oracle_class"],
+                             "observation_completeness": roots.get("observation_completeness"),
+                             "boundary": run.boundary(), "run": cfg})
+
+
+def test_policy(run):
+    return run.config.get("human_gate") == "unsigned-for-tests"
+
+
 def roots_approved(run):
     roots = run.roots()
     a = roots.get("approval")
-    if not a or a.get("statements_digest") != canon.digest_obj(roots["statements"]):
-        return False, "roots.lock is not approved (or was changed after approval)"
-    if run.config.get("human_gate") == "unsigned-for-tests":
+    if not a or a.get("digest") != approved_digest(run, roots):
+        return False, "roots.lock is not approved (or the statements, boundary or run.json changed after approval)"
+    if getattr(run, "replaying", False):
+        return True, "approved (replay of an approved run)"
+    if test_policy(run):
         return True, "approved (unsigned: test policy, not a human signature)"
     return gates.git_human_gate(run.dir, run.p("roots.lock"))
+
+
+def legal(run, node):
+    """Work may be checked or submitted only at an open node, once the roots are approved,
+    and while the node has budget (DESIGN.md §16.8 layer 2)."""
+    if not os.path.exists(run.p("roots.lock")):
+        return "no roots.lock yet: run `architect harvest` first"
+    ok, why = roots_approved(run)
+    if not ok:
+        return why
+    n = run.tree()["nodes"].get(node)
+    if n is None or n["status"] != "open":
+        return f"{node} is not an open node"
+    b = run.budget()
+    if b["used"].get(node, 0) >= b["limit"]:
+        return f"the budget of {node} is spent; a human decides"
+    return None
 
 
 def decide(run):
@@ -289,7 +324,7 @@ def harvest(run):
     write_hybrid(run, 0, hashes, e2e, "the original program")
     gl = {"obligations": {f"root:{r}": {"node": ROOT_NODE, "kind": "root", "grade": g,
                                          "basis": {}, "gates": _gate_states(e2e, r)} for r, g in rg.items()},
-          "retired": {}, "downgrades": []}
+          "retired": {}}
     run.write("grades.lock", gl)
     run.write("budget.json", run.budget())
     return run.log({"cmd": "harvest", "roots": sorted(statements), "grades": rg, "hybrid": 0})
@@ -297,13 +332,27 @@ def harvest(run):
 
 def _gate_states(e2e, rid):
     return {"hotspot": e2e["roots_on_hotspot"][rid]["status"],
-            "model_differential": e2e["model_differential"]["status"],
-            "end_to_end_proof": e2e["end_to_end_proof"]["status"]}
+            "model": e2e["model_differential"]["status"],
+            "lean": e2e["end_to_end_proof"]["status"]}
+
+
+def regrade(gl):
+    """Every grade recomputed from the gate results recorded with it (what CI checks): a
+    grade is a function of evidence, never a number someone wrote. Root grades are the better
+    of their end-to-end grade and the minimum of the tree's other live obligations."""
+    def g(o):
+        st = o.get("gates", {})
+        return grades.grade_of({"hotspot": {"status": st.get("hotspot")}, "model": {"status": st.get("model")},
+                                "lean_universal": {"status": st.get("lean")}})
+    live = [o for o in gl["obligations"].values() if o["kind"] != "root"]
+    compositional = grades.min_grade(g(o) for o in live) if live else "G1"
+    return {k: (grades.max_grade([g(o), compositional]) if o["kind"] == "root" else g(o))
+            for k, o in gl["obligations"].items()}
 
 
 def approve_roots(run, by):
     roots = run.roots()
-    roots["approval"] = {"by": by, "statements_digest": canon.digest_obj(roots["statements"])}
+    roots["approval"] = {"by": by, "digest": approved_digest(run, roots)}
     roots["status"] = "approved"
     run.write("roots.lock", roots)
     return roots["approval"]
@@ -341,10 +390,15 @@ def _candidate_tree(run, node, p, rel):
     return tree
 
 
+_FROZEN = re.compile(r"^(harvest/|nodes/[^/]+/contract/)")
+
+
 def _runrel(rel, x):
     """A path in a proposal: relative to the proposal, unless it names an already frozen file
-    of the run (harvest/... or nodes/...)."""
-    return x if x.startswith(("harvest/", "nodes/")) else f"{rel}/{x}"
+    of the run (harvest/... or nodes/<id>/contract/...). Nothing may climb out with '..'."""
+    if ".." in x.split("/") or x.startswith("/"):
+        raise Rejected("syntax", f"path {x} leaves the proposal")
+    return x if _FROZEN.match(x) else f"{rel}/{x}"
 
 
 def _contract_files(c):
@@ -370,33 +424,48 @@ def _check_contract_on_hotspot(run, ins, tree, nid, classes):
     return {"status": "fail" if vac and status == "pass" else status, "per_entry": out, "vacuous": vac}
 
 
-def _glue_gate(tree, nid, classes):
+def _glue_gate(run, ins, tree, nid, classes):
+    """Glue calls nothing but its children (their interfaces, and their classes to instantiate
+    them) and the JDK. Checked on every class its sources produce, and on every method of a
+    rewritten class whose bytecode changed; a changed method must be an entry of the node's
+    interface (DESIGN.md §5.2)."""
     n = tree["nodes"][nid]
-    allowed = set(n["glue"]["classes"])
+    v = []
+    produced = hotspot.compile_alone(run.cache, ins["jar"], [classes], [run.p(x) for x in n["glue"]["sources"]]) \
+        if n["glue"]["sources"] else []
+    v += gates.classes_match(produced, n["glue"]["classes"])["violations"]
+    allowed = set(produced) | set(n["glue"]["classes"]) | set(n["glue"].get("rewrites", {}))
     for cid in n["split"]["children"]:
-        allowed |= set(tree["nodes"][cid]["impl"]["classes"])      # to instantiate a child
+        allowed |= set(tree["nodes"][cid]["impl"]["classes"])
         for sig in tree["nodes"][cid]["interface"]:
             allowed |= gates.types_in(sig)
-    glue_classes = [c for c in n["glue"]["classes"] if os.path.exists(os.path.join(classes, c.replace(".", "/") + ".class"))]
-    r1 = gates.references_only(classes, glue_classes, allowed, what="glue")
-    sigs = {}
+    v += gates.references_only(run.cache, classes, produced, allowed, what="glue")["violations"]
+    entries = {}
     for sig in n["interface"]:
         owner, m = gates.method_key(sig)
-        if owner in n["glue"].get("rewrites", {}):
-            sigs.setdefault(owner, set()).add(m)
-    r2 = gates.references_only(classes, sorted(sigs), allowed, methods=sigs, what="glue") if sigs else {"status": "pass", "violations": []}
-    v = r1["violations"] + r2["violations"]
+        entries.setdefault(owner, set()).add(m)
+    for cls in sorted(n["glue"].get("rewrites", {})):
+        base, _ = hotspot.compile_hybrid(run.cache, ins["jar"], ins["sources"], {"sources": [], "rewrites": {cls: {}}})
+        before, after = hotspot.methods_code(base, cls), hotspot.methods_code(classes, cls)
+        changed = sorted(m for m in set(before) | set(after) if before.get(m) != after.get(m))
+        outside = [m for m in changed if m not in entries.get(cls, set())]
+        v += [f"{cls}.{m}: rewritten, but not an entry of {nid}'s interface" for m in outside]
+        if changed:
+            v += gates.references_only(run.cache, classes, [cls], allowed, methods={cls: set(changed)}, what="glue")["violations"]
     return {"status": "fail" if v else "pass", "violations": v}
 
 
-def _leaf_gate(tree, nid, classes):
-    """A leaf may use the JDK, its own classes and the types in its interface. Anything else
-    would be old code, which makes it an adapter, not a leaf."""
+def _leaf_gate(run, ins, tree, nid, classes):
+    """A leaf may use the JDK, its own classes (nested ones included) and the types in its
+    interface. Anything else would be old code, which makes it an adapter, not a leaf."""
     n = tree["nodes"][nid]
-    allowed = set(n["impl"]["classes"])
+    produced = hotspot.compile_alone(run.cache, ins["jar"], [classes], [run.p(x) for x in n["impl"]["sources"]])
+    v = gates.classes_match(produced, n["impl"]["classes"])["violations"]
+    allowed = set(produced)
     for sig in n["interface"]:
         allowed |= gates.types_in(sig)
-    return gates.references_only(classes, n["impl"]["classes"], allowed, what="a leaf")
+    v += gates.references_only(run.cache, classes, produced, allowed, what="a leaf")["violations"]
+    return {"status": "fail" if v else "pass", "violations": v}
 
 
 def _contract_mentions(run, ins, tree, nid):
@@ -415,10 +484,10 @@ def check(run, node, d, step=None):
     try:
         p, d, rel = _load_proposal(run, d)
         res["kind"] = p["kind"]
-        tree = run.tree()
-        if node not in tree["nodes"] or tree["nodes"][node]["status"] != "open":
-            legal = decide(run)
-            raise Rejected("state", f"{node} is not an open node; the legal next action is {legal.get('action')} {legal.get('node', '')}")
+        why = legal(run, node)
+        if why:
+            nxt = decide(run)
+            raise Rejected("state", f"{why}; the legal next action is {nxt.get('action')} {nxt.get('node', '')}".rstrip())
         if step and STEPS.get(step) != p["kind"]:
             raise Rejected("syntax", f"step {step} needs a proposal of kind {STEPS.get(step)}, this one is {p['kind']}")
         if p["kind"] == "split":
@@ -454,7 +523,11 @@ def _check_split(run, ins, node, p, rel, res):
     # Lean shape of the child contracts: forbidden constructs, allowed mentions
     lean = []
     for cid in p["children"]:
-        lean += [run.p(f) for f in _contract_files(tree["nodes"][cid]["contract"])]
+        k = tree["nodes"][cid]["contract"]
+        _, imp = gates.statement_files(run.dir, {"lean": k["lean"], "depends": k["depends"]})
+        if imp:
+            raise Rejected("syntax", imp)
+        lean += [run.p(f) for f in _contract_files(k)]
         m = _contract_mentions(run, ins, tree, cid)
         if m["status"] != "pass":
             raise Rejected("syntax", m["violations"])
@@ -466,7 +539,7 @@ def _check_split(run, ins, node, p, rel, res):
         classes, hashes = build(run, ins, tree)
     except hotspot.GateError as e:
         raise Rejected("build", str(e))
-    g["glue"] = _glue_gate(tree, node, classes)
+    g["glue"] = _glue_gate(run, ins, tree, node, classes)
     if g["glue"]["status"] != "pass":
         raise Rejected("glue", g["glue"]["violations"])
     # composition with children abstract (§5.3): a Lean proof, when jvm2lean can check one
@@ -480,7 +553,7 @@ def _check_split(run, ins, node, p, rel, res):
             raise Rejected("realizability", {cid: r["vacuous"] if r["status"] == "fail" else
                                              {e: s["counterexamples"] for e, s in r["per_entry"].items() if s["status"] != "pass"}})
         if tree["nodes"][cid]["impl"]["kind"] == "direct":
-            lg = _leaf_gate(tree, cid, classes)
+            lg = _leaf_gate(run, ins, tree, cid, classes)
             if lg["status"] != "pass":
                 raise Rejected("leaf-shape", {cid: lg["violations"]})
     # the end-to-end re-check on the candidate hybrid (§5.6)
@@ -502,7 +575,7 @@ def _check_leaf(run, ins, node, p, rel, res):
         classes, hashes = build(run, ins, tree)
     except hotspot.GateError as e:
         raise Rejected("build", str(e))
-    g["leaf_shape"] = _leaf_gate(tree, node, classes)
+    g["leaf_shape"] = _leaf_gate(run, ins, tree, node, classes)
     if g["leaf_shape"]["status"] != "pass":
         raise Rejected("leaf-shape", g["leaf_shape"]["violations"])
     r = _check_contract_on_hotspot(run, ins, tree, node, classes)
@@ -527,19 +600,37 @@ def _ancestors(tree, nid):
 
 # ================================================================ freeze / leaf (§5.5, §5.7)
 
-def _copy(run, rel_paths, dest):
-    """Copy proposal files into the node's frozen directory; return their new relative paths."""
+def _copy(run, rel_paths, dest, src_root, fresh=None):
+    """Copy files of a record into a node's frozen directory, keeping their paths relative to
+    the record; return the new run-relative paths. A destination is never written twice."""
     out = []
-    os.makedirs(run.p(dest), exist_ok=True)
+    if fresh is not None and dest not in fresh:
+        shutil.rmtree(run.p(dest), ignore_errors=True)
+        fresh.add(dest)
     for s in rel_paths:
-        dst = f"{dest}/{os.path.basename(s)}"
+        if _FROZEN.match(s) and "/records/" not in s:
+            out.append(s)                  # already frozen elsewhere: refer to it
+            continue
+        dst = f"{dest}/{os.path.relpath(s, src_root)}"
+        if os.path.exists(run.p(dst)):
+            raise Rejected("syntax", f"two files would be frozen at {dst}")
+        os.makedirs(os.path.dirname(run.p(dst)), exist_ok=True)
         shutil.copyfile(run.p(s), run.p(dst))
         out.append(dst)
     return out
 
 
+def _digests(run, paths):
+    return {x: canon.sha256_text(canon.normalized_text(run.p(x))) for x in sorted(paths)}
+
+
+def downgrades(run):
+    """Signed downgrade entries: a human file (DESIGN.md §8.3, §16.5), checked by CI."""
+    return canon.load(run.p("downgrades.json"), {"downgrades": []})["downgrades"]
+
+
 def _ratchet_or_reject(run, new_grades):
-    bad = grades.ratchet(run.grades(), new_grades)
+    bad = grades.ratchet(run.grades(), new_grades, downgrades(run))
     if bad:
         raise Rejected("ratchet", bad)
 
@@ -553,20 +644,22 @@ def freeze(run, node, d, c):
     pin = jvm2lean.pin()
     # move the accepted files under nodes/ and pin the child contracts' digests
     n = cand["nodes"][node]
-    n["glue"]["sources"] = _copy(run, n["glue"]["sources"], f"nodes/{node}/glue")
+    fresh = set()
+    n["glue"]["sources"] = _copy(run, n["glue"]["sources"], f"nodes/{node}/glue", rel, fresh)
+    n["glue"]["source_digests"] = _digests(run, n["glue"]["sources"])
     n["split"]["proposal"] = name
     n["split"]["digest"] = c["digest"]
     for cid in n["split"]["children"]:
         ch = cand["nodes"][cid]
         k = ch["contract"]
-        k["lean"] = _copy(run, [k["lean"]], f"nodes/{cid}/contract")[0]
-        k["depends"] = [d if d.startswith(("harvest/", "nodes/")) and "/records/" not in d else
-                        _copy(run, [d], f"nodes/{cid}/contract")[0] for d in k["depends"]]
-        k["cases"] = _copy(run, [k["cases"]], f"nodes/{cid}/contract")[0]
-        k["oracle_sources"] = _copy(run, k["oracle_sources"], f"nodes/{cid}/contract")
+        k["lean"] = _copy(run, [k["lean"]], f"nodes/{cid}/contract", rel, fresh)[0]
+        k["depends"] = _copy(run, k["depends"], f"nodes/{cid}/contract", rel, fresh)
+        k["cases"] = _copy(run, [k["cases"]], f"nodes/{cid}/contract", rel, fresh)[0]
+        k["oracle_sources"] = _copy(run, k["oracle_sources"], f"nodes/{cid}/contract", rel, fresh)
         k["digest"] = gates.statement_digest(run.dir, _contract_files(k), pin)
         k["check_digest"] = gates.check_digest(run.dir, k["oracle_sources"] + [k["cases"]])
-        ch["impl"]["sources"] = _copy(run, ch["impl"]["sources"], f"nodes/{cid}/impl")
+        ch["impl"]["sources"] = _copy(run, ch["impl"]["sources"], f"nodes/{cid}/impl", rel, fresh)
+        ch["impl"]["source_digests"] = _digests(run, ch["impl"]["sources"])
         if ch["impl"]["kind"] == "direct":
             ch["status"] = "leaf"       # new code that passed the leaf shape check: nothing old below it
     k_new = tree["hybrid"] + 1
@@ -590,13 +683,14 @@ def freeze(run, node, d, c):
         kind = "contract" if ch["status"] == "leaf" else "realizability"
         gl["obligations"][f"{kind}:{cid}:{canon.digest_obj(ch['impl'])[:12]}"] = {
             "node": cid, "kind": kind, "grade": g, "basis": grades.basis_of(g, {"hotspot": hs}),
-            "gates": {"hotspot": hs["status"], "lean": c["gates"]["realizability"][cid]["lean"]["status"]}}
+            "gates": {"hotspot": hs["status"], "model": gates.lean_gate("model_differential")["status"],
+                      "lean": c["gates"]["realizability"][cid]["lean"]["status"]}}
     _update_roots(run, gl, e2e, cand)
     _ratchet_or_reject(run, gl)
     run.write("tree.lock", cand)
     run.write("grades.lock", gl)
     write_hybrid(run, k_new, hashes, e2e, f"split of {node} ({name})")
-    step = run.log({"cmd": "freeze", "node": node, "proposal": name, "children": n["split"]["children"],
+    step = run.log({"cmd": "freeze", "node": node, "proposal": name, "record": name, "children": n["split"]["children"],
                     "hybrid": k_new, "grades": {k: v["grade"] for k, v in sorted(gl["obligations"].items())}})
     return {"result": "frozen", "node": node, "proposal": name, "children": n["split"]["children"], "hybrid": k_new, "step": step}
 
@@ -617,7 +711,8 @@ def leaf(run, node, d, c):
     n = tree["nodes"][node]
     old_key = next((k for k, o in run.grades()["obligations"].items() if o["node"] == node and o["kind"] in ("realizability", "contract")), None)
     n["impl"] = {"kind": "leaf", "sources": [f"{rel}/{s}" for s in p["sources"]], "classes": p["classes"]}
-    n["impl"]["sources"] = _copy(run, n["impl"]["sources"], f"nodes/{node}/leaf")
+    n["impl"]["sources"] = _copy(run, n["impl"]["sources"], f"nodes/{node}/leaf", rel, set())
+    n["impl"]["source_digests"] = _digests(run, n["impl"]["sources"])
     n["impl"]["proposal"] = name
     n["status"] = "leaf"
     tree["hybrid"] += 1
@@ -634,13 +729,14 @@ def leaf(run, node, d, c):
                          "lean_universal": c["gates"]["contract"]["lean"]})
     gl["obligations"][f"contract:{node}:{canon.digest_obj(n['impl'])[:12]}"] = {
         "node": node, "kind": "contract", "grade": g, "basis": grades.basis_of(g, {"hotspot": hs}),
-        "gates": {"hotspot": hs["status"], "lean": c["gates"]["contract"]["lean"]["status"]}}
+        "gates": {"hotspot": hs["status"], "model": gates.lean_gate("model_differential")["status"],
+                  "lean": c["gates"]["contract"]["lean"]["status"]}}
     _update_roots(run, gl, e2e, tree)
     _ratchet_or_reject(run, gl)
     run.write("tree.lock", tree)
     run.write("grades.lock", gl)
     write_hybrid(run, tree["hybrid"], hashes, e2e, f"leaf for {node} ({name})")
-    step = run.log({"cmd": "leaf", "node": node, "proposal": name, "hybrid": tree["hybrid"], "grade": g})
+    step = run.log({"cmd": "leaf", "node": node, "proposal": name, "record": name, "hybrid": tree["hybrid"], "grade": g})
     return {"result": "leaf", "node": node, "proposal": name, "hybrid": tree["hybrid"], "step": step}
 
 
@@ -765,7 +861,8 @@ def climb(run, node, explanation, lesson):
     run.write("tree.lock", tree)
     run.write("grades.lock", gl)
     write_hybrid(run, tree["hybrid"], hashes, e2e, f"climb to {target} from {node}")
-    step = run.log({"cmd": "climb", "event_at": node, "target": target, "withdrawn": gone, "hybrid": tree["hybrid"]})
+    step = run.log({"cmd": "climb", "event_at": node, "target": target, "withdrawn": gone, "hybrid": tree["hybrid"],
+                    "explanation": sorted(explanation), "lesson": lesson})
     return {"result": "climbed", "target": target, "withdrawn": gone, "hybrid": tree["hybrid"], "step": step}
 
 

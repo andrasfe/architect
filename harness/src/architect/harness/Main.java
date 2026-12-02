@@ -176,13 +176,30 @@ public final class Main {
         }
     }
 
+    /** A value by content, so two program versions can be compared through observers. A type
+     *  the harness cannot observe is printed as ?<class>, which the gates treat as a failure. */
     static String encode(Object v) {
         if (v == null) return "N";
         if (v instanceof Integer) return "I" + v;
+        if (v instanceof Long) return "J" + v;
+        if (v instanceof Short) return "H" + v;
+        if (v instanceof Byte) return "B" + v;
+        if (v instanceof Boolean) return "Z" + ((Boolean) v ? 1 : 0);
+        if (v instanceof Character) return "C" + String.format("%04x", (int) (Character) v);
+        if (v instanceof Double) return "D" + Long.toHexString(Double.doubleToRawLongBits((Double) v));
+        if (v instanceof Float) return "F" + Integer.toHexString(Float.floatToRawIntBits((Float) v));
         if (v instanceof String) {
             StringBuilder b = new StringBuilder("S");
             for (char c : ((String) v).toCharArray()) b.append(String.format("%04x", (int) c));
             return b.toString();
+        }
+        if (v.getClass().isArray() && !v.getClass().getComponentType().isPrimitive() || v instanceof int[]
+                || v instanceof long[] || v instanceof char[] || v instanceof byte[] || v instanceof boolean[]
+                || v instanceof short[] || v instanceof double[] || v instanceof float[]) {
+            int n = java.lang.reflect.Array.getLength(v);
+            StringBuilder b = new StringBuilder("A" + n + "[");
+            for (int i = 0; i < n; i++) b.append(i == 0 ? "" : ",").append(encode(java.lang.reflect.Array.get(v, i)));
+            return b.append("]").toString();
         }
         return "?" + v.getClass().getName();
     }

@@ -169,6 +169,7 @@ def cmd_demo(args):
     cfg["human_gate"] = "unsigned-for-tests"
     canon.dump(os.path.join(target, "run.json"), cfg)
     scripted = os.path.join(EXAMPLE, "scripted")
+    os.environ["ARCHITECT_ALLOW_TEST_POLICY"] = "1"      # this scratch run, and only it, uses the test approval
     os.environ.setdefault("ARCHITECT_CACHE", os.path.join(EXAMPLE, ".cache"))
     run = Run(target)
     say = (lambda *a: None) if args.json else print

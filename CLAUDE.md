@@ -35,7 +35,7 @@ shows which jvm2lean features this machine and pin have.
 * Write only under `nodes/<id>/work/` of the node you are working on. Everything else in a
   run directory is state (`*.lock`, `budget.json`, `lessons/`, `hybrids/`, `runlog.jsonl`,
   `nodes/*/records/`, frozen `nodes/*/{contract,glue,impl,leaf}/`) or a human's file
-  (`run.json`, `boundary.json`, `harvest/` once `roots.lock` exists). A hook blocks edits to
+  (`run.json`, `boundary.json`, `downgrades.json`, `harvest/` once `roots.lock` exists). A hook blocks edits to
   them, and CI (`architect status --check`) rejects any change that did not come through
   `architect`.
 * Never weaken a check to get a pass: no editing oracles, case specs or statements of
@@ -44,7 +44,9 @@ shows which jvm2lean features this machine and pin have.
   says `unavailable` with issue links), report that; do not approximate it.
 * Human gates (approving `roots.lock`, relaxing a statement, a grade downgrade, triage) are
   a person's signed commit touching only that file. `architect approve roots --by NAME`
-  only prepares the file; the person commits it with `git commit -S`.
+  only prepares the file; the person commits it with `git commit -S`. A grade may only drop
+  through an entry in `downgrades.json`, which is itself a human file. The unsigned test
+  policy (`ARCHITECT_ALLOW_TEST_POLICY=1`) is for the demo and tests only; CI refuses it.
 * Siblings of a frozen split are independent: you may hand each open child to a subagent
   in its own worktree. Each one still goes through `submit`.
 

@@ -70,11 +70,9 @@ def _smaller(old, new):
     return False
 
 
-def _downgraded(new_lock, key, old_grade, new_grade):
-    for d in new_lock.get("downgrades", []):
-        if d.get("obligation") == key and d.get("from") == old_grade and d.get("to") == new_grade:
-            return True
-    return False
+def _downgraded(downgrades, key, old_grade, new_grade):
+    return any(d.get("obligation") == key and d.get("from") == old_grade and d.get("to") == new_grade
+               for d in downgrades)
 
 
 def node_grades(lock):
@@ -84,15 +82,20 @@ def node_grades(lock):
     return {n: min_grade(gs) for n, gs in per.items()}
 
 
-def ratchet(old_lock, new_lock):
+def ratchet(old_lock, new_lock, downgrades=()):
     """Violations of 'a grade never drops silently'. Empty list = the ratchet passes.
 
+    `downgrades` are the entries of downgrades.json, a human file: CI accepts a change to it
+    only in a signed commit that touches nothing else (verify.py). Nothing the orchestrator
+    or an agent writes into grades.lock can excuse a drop.
+
     1. An obligation present in both may not drop in grade, nor keep its grade on a weaker
-       basis, unless new_lock.downgrades has a matching entry (a human-signed record).
+       basis, unless a downgrade entry matches.
     2. An obligation may not disappear: it must be listed under `retired`.
     3. A node's grade (minimum of its live obligations) may not drop, unless a downgrade
-       entry names `node:<id>`.
-    4. Downgrade entries may only be added, never removed.
+       entry names `node:<id>`. A node whose obligations are all retired has been withdrawn
+       (a climb); what it supported is still guarded by rule 1 on the root obligations.
+    4. A retired obligation stays retired, with the grade it had.
     """
     bad = []
     old_ob, new_ob = old_lock.get("obligations", {}), new_lock.get("obligations", {})
@@ -102,24 +105,21 @@ def ratchet(old_lock, new_lock):
         if n is None:
             if key not in retired:
                 bad.append(f"{key}: obligation disappeared without being retired")
+            elif retired[key].get("grade") != o["grade"]:
+                bad.append(f"{key}: retired with another grade than it had")
             continue
         if not ge(n["grade"], o["grade"]):
-            if not _downgraded(new_lock, key, o["grade"], n["grade"]):
+            if not _downgraded(downgrades, key, o["grade"], n["grade"]):
                 bad.append(f"{key}: grade dropped {o['grade']} -> {n['grade']} without a signed downgrade")
         elif n["grade"] == o["grade"] and _smaller(o.get("basis", {}), n.get("basis", {})):
-            if not _downgraded(new_lock, key, o["grade"], n["grade"]):
+            if not _downgraded(downgrades, key, o["grade"], n["grade"]):
                 bad.append(f"{key}: same grade {o['grade']} on a weaker basis without a signed downgrade")
-    for key in sorted(old_lock.get("retired", {})):
-        if key not in retired:
-            bad.append(f"{key}: a retired obligation was removed from the record")
+    for key, o in sorted(old_lock.get("retired", {}).items()):
+        if retired.get(key) != o:
+            bad.append(f"{key}: a retired obligation was removed or changed")
     old_nodes, new_nodes = node_grades(old_lock), node_grades(new_lock)
     for node, g in sorted(old_nodes.items()):
         if node in new_nodes and not ge(new_nodes[node], g):
-            if not _downgraded(new_lock, f"node:{node}", g, new_nodes[node]):
+            if not _downgraded(downgrades, f"node:{node}", g, new_nodes[node]):
                 bad.append(f"node {node}: grade dropped {g} -> {new_nodes[node]} without a signed downgrade")
-    old_d = [repr(sorted(d.items())) for d in old_lock.get("downgrades", [])]
-    new_d = [repr(sorted(d.items())) for d in new_lock.get("downgrades", [])]
-    for d in old_d:
-        if d not in new_d:
-            bad.append(f"a downgrade entry was removed: {d}")
     return bad

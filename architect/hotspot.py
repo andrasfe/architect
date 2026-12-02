@@ -112,7 +112,7 @@ def compile_hybrid(cache, base_jar, sources_dir, plan):
     the digest of everything that went in, so the same plan is compiled once.
     """
     ins = {"jar": canon.sha256_file(base_jar), "javac": java_version(),
-           "sources": {os.path.basename(s): canon.sha256_file(s) for s in plan["sources"]},
+           "sources": sorted([os.path.basename(s), canon.sha256_file(s)] for s in plan["sources"]),
            "rewrites": plan["rewrites"]}
     key = canon.digest_obj(ins)[:20]
     out = os.path.join(cache, "hybrids", key)
@@ -168,17 +168,44 @@ def compile_oracles(cache, oracle_srcs, classpath):
 
 # ---------------------------------------------------------------- invoking members (javap)
 
-_INVOKE = re.compile(r"\b(invoke\w+|getstatic|putstatic|getfield|putfield|new|anewarray|checkcast|instanceof)\s+#\d+(?:,\s*\d+)?\s+//\s+(\w+)\s+(\S+)")
+_INVOKE = re.compile(r"\b(invoke\w+|getstatic|putstatic|getfield|putfield|new|anewarray|multianewarray|checkcast|instanceof|ldc_w|ldc2_w|ldc)\s+#\d+(?:,\s*\d+)?\s+//\s+(\w+)\s+(\S+)")
+
+
+def _javap(path):
+    rc, out = _run(["javap", "-c", "-p", "-s", path])
+    if rc:
+        raise GateError(f"javap failed on {path}:\n{out}")
+    return out
+
+
+def methods_code(classes_dir, cls):
+    """{method 'name(desc)ret': its bytecode listing with constant-pool indices removed}, to
+    tell which methods of a rewritten class really changed."""
+    out = _javap(os.path.join(classes_dir, cls.replace(".", os.sep) + ".class"))
+    code, current, sig_next = {}, None, False
+    for line in out.splitlines():
+        s = line.strip()
+        if sig_next and s.startswith("descriptor:"):
+            current = current + s.split(":", 1)[1].strip()
+            code[current] = []
+            sig_next = False
+            continue
+        if line.startswith("  ") and not line.startswith("    ") and s.endswith(";"):
+            m = re.search(r"(\w+|<\w+>)\(", s)
+            current = "<clinit>" if "static {}" in s else (m.group(1) if m else s)
+            sig_next = True
+            continue
+        if current in code:
+            code[current].append(re.sub(r"#\d+", "#", s))
+    return {k: "\n".join(v) for k, v in code.items()}
 
 
 def references(classes_dir, cls, methods=None):
-    """The classes a class's bytecode refers to through invocations, field accesses and `new`,
-    as {(method, referenced owner)}. If `methods` is given (names with descriptors,
-    'name(desc)ret'), only those methods are looked at."""
-    path = os.path.join(classes_dir, cls.replace(".", os.sep) + ".class")
-    rc, out = _run(["javap", "-c", "-p", "-s", path])
-    if rc:
-        raise GateError(f"javap failed on {cls}:\n{out}")
+    """What a class's bytecode refers to, as {(method, owner, member)}: invocations, field
+    accesses, `new`, casts, instanceof and class constants (ldc). `member` is the method or
+    field name ("" for a class reference). With `methods` (names with descriptors,
+    'name(desc)ret') only those methods are looked at."""
+    out = _javap(os.path.join(classes_dir, cls.replace(".", os.sep) + ".class"))
     refs, current, sig_next = set(), None, False
     for line in out.splitlines():
         s = line.strip()
@@ -188,32 +215,75 @@ def references(classes_dir, cls, methods=None):
             continue
         if line.startswith("  ") and not line.startswith("    ") and s.endswith(";"):
             m = re.search(r"(\w+|<\w+>)\(", s)
-            current = (m.group(1) if m else s)
-            if "static {}" in s:
-                current = "<clinit>"
+            current = "<clinit>" if "static {}" in s else (m.group(1) if m else s)
             sig_next = True
             continue
         m = _INVOKE.search(s)
-        if m and current is not None:
-            if methods is not None and current not in methods:
-                continue
-            kind, target = m.group(2), m.group(3)
-            if kind == "InvokeDynamic":
-                refs.add((current, "java.lang.invoke.<indy>"))
-                continue
-            if kind == "class":
-                owner = target
+        if not m or current is None:
+            continue
+        if methods is not None and current not in methods:
+            continue
+        op, kind, target = m.groups()
+        if kind == "InvokeDynamic":
+            refs.add((current, "java.lang.invoke.<indy>", ""))
+            continue
+        if op.startswith("ldc") and kind != "class":
+            continue                     # a string or number constant
+        member = ""
+        if kind == "class":
+            owner = target
+        else:
+            name_part = target.split(":")[0]
+            if "." in name_part:
+                owner, member = name_part.rsplit(".", 1)
             else:
-                name_part = target.split(":")[0]
-                owner = name_part.rsplit(".", 1)[0] if "." in name_part else cls.replace(".", "/")
-            owner = owner.strip('"')
-            if owner.startswith("["):
-                owner = owner.lstrip("[")
-                if not owner.startswith("L"):
-                    continue
-                owner = owner[1:].rstrip(";")
-            refs.add((current, owner.replace("/", ".")))
+                owner, member = cls.replace(".", "/"), name_part
+        owner = owner.strip('"')
+        member = member.strip('"')
+        if owner.startswith("["):
+            owner = owner.lstrip("[")
+            if not owner.startswith("L"):
+                continue
+            owner = owner[1:].rstrip(";")
+        refs.add((current, owner.replace("/", "."), member))
     return refs
+
+
+def jdk_classes(cache, names):
+    """Which of these class names the JDK's own loaders define (the runtime image), asked of
+    the JVM itself, not guessed from a package prefix."""
+    names = sorted(set(names))
+    if not names:
+        return set()
+    harness = compile_harness(cache)
+    r = subprocess.run(["java", "-cp", harness, "architect.harness.JdkClasses"], input="\n".join(names) + "\n",
+                       capture_output=True, text=True, timeout=300)
+    if r.returncode:
+        raise GateError("JdkClasses failed:\n" + r.stderr[-2000:])
+    return {l.strip() for l in r.stdout.splitlines() if l.strip()}
+
+
+def compile_alone(cache, base_jar, classpath, sources):
+    """Compile only these sources (against the hybrid) and return the class names they
+    produce, so a gate can see every class a node really adds, inner classes included."""
+    key = canon.digest_obj([canon.sha256_file(s) for s in sorted(sources)] + list(classpath) + [java_version()])[:20]
+    out = os.path.join(cache, "alone", key)
+    if not os.path.isdir(out):
+        work = out + ".part"
+        shutil.rmtree(work, ignore_errors=True)
+        os.makedirs(work)
+        rc, log = _run(["javac", "-nowarn", "-encoding", "UTF-8", "--release", "8", "-Xlint:-options",
+                        "-cp", os.pathsep.join(list(classpath) + [base_jar]), "-d", work] + sorted(sources))
+        if rc:
+            shutil.rmtree(work, ignore_errors=True)
+            raise GateError("does not compile on its own:\n" + log[-4000:])
+        os.replace(work, out)
+    names = []
+    for dp, _, fs in os.walk(out):
+        for f in fs:
+            if f.endswith(".class"):
+                names.append(os.path.relpath(os.path.join(dp, f), out)[:-6].replace(os.sep, "."))
+    return sorted(names)
 
 
 # ---------------------------------------------------------------- cases
@@ -271,7 +341,8 @@ def generate(spec, seed):
 def run_cases(cache, classpath, cases, oracle_class=None, tag="run"):
     """Run cases on HotSpot; returns {case id: (outcome, value, identity, verdict)}."""
     harness = compile_harness(cache)
-    key = canon.digest_obj([classpath, cases, oracle_class])[:20]
+    stamp = canon.load(os.path.join(harness, ".stamp.json"))["digest"]
+    key = canon.digest_obj([stamp, classpath, cases, oracle_class])[:20]
     d = os.path.join(cache, "runs", f"{tag}-{key}")
     os.makedirs(d, exist_ok=True)
     cf, of = os.path.join(d, "cases.tsv"), os.path.join(d, "out.tsv")
@@ -316,7 +387,7 @@ def compare(cases, a, b, observable_messages=False):
     """Compare two program versions case by case, through observers only: outcome, returned
     value by content, identity relation to the arguments, exception class. Exception messages
     and stack traces are not compared (unobservable by default, DESIGN.md §9.4)."""
-    diffs = []
+    diffs, unencodable = [], sorted({v[1] for v in list(a.values()) + list(b.values()) if v[1].startswith("?")})
     by_id = {c[0]: c for c in cases}
     for cid in sorted(a, key=lambda k: int(k[1:])):
         x, y = a[cid][:3], b.get(cid, ("?", "?", "?"))[:3]
@@ -325,4 +396,4 @@ def compare(cases, a, b, observable_messages=False):
             diffs.append({"entry": c[1], "args": [str(dec_value(v)) if v[0] in "SNI" else v for v in c[2:]],
                           "before": [str(dec_value(x[1])), x[0], x[2]], "after": [str(dec_value(y[1])), y[0], y[2]]})
     return {"status": "differ" if diffs else "same", "cases": len(a), "differences": len(diffs),
-            "examples": diffs[:5]}
+            "examples": diffs[:5], "unencodable": unencodable}

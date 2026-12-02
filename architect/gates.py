@@ -14,9 +14,12 @@ from architect import canon, hotspot, jvm2lean
 # ---------------------------------------------------------------- forbidden constructs
 # The textual half of jvm2lean's trust rule, the same list as its scripts/forbid.py (the
 # kernel-level half, `lake exe audit`, runs with the Lean gates when they are available).
-FORBIDDEN = ["sorry", "admit", "axiom", "native_decide", "bv_decide", "ofReduceBool", "trustCompiler",
-             "implemented_by", "extern", "csimp", "unsafe", "opaque"]
-_FORBID = re.compile(r"(?<![\w.'])(" + "|".join(FORBIDDEN) + r")(?![\w'])")
+FORBIDDEN = ["sorry", "sorryAx", "admit", "axiom", "native_decide", "bv_decide", "ofReduceBool", "trustCompiler",
+             "implemented_by", "extern", "csimp", "unsafe", "opaque",
+             # metaprogramming: a statement or proof file has no use for it, and it can hide the above
+             "elab", "elab_rules", "macro", "macro_rules", "syntax", "run_cmd", "run_elab", "run_meta",
+             "initialize", "builtin_initialize", "skipKernelTC"]
+_FORBID = re.compile(r"(?<![\w'])(" + "|".join(FORBIDDEN) + r")(?![\w'])")
 
 
 def strip_lean(text):
@@ -65,22 +68,33 @@ def forbid(paths, base):
 _IMPORT = re.compile(r"^\s*import\s+(\S+)", re.M)
 
 
+def module_of(path):
+    """The Lean module name of an architect statement file: Architect.<file stem>."""
+    return "Architect." + os.path.splitext(os.path.basename(path))[0]
+
+
 def statement_files(base, stmt):
     """The statement's Lean file and the architect Lean files it depends on. Every import must
-    be either jvm2lean's trusted model (JVM.*), Lean's own library, or a listed dependency.
-    A statement may not import generated code (Gen.*): it may not mention one program."""
+    be jvm2lean's trusted model (JVM.*) or exactly the module of a listed dependency, so the
+    digest covers everything the statement means. Generated code (Gen.*) is refused: a frozen
+    statement may not mention a particular program. Lean's own libraries are refused too: a
+    statement needs no metaprogramming."""
     files = [stmt["lean"]] + list(stmt.get("depends", []))
     problems = []
-    allowed_modules = {os.path.splitext(d)[0].replace("/", ".").split("lean.", 1)[-1] for d in stmt.get("depends", [])}
+    modules = {}
+    for d in stmt.get("depends", []):
+        if module_of(d) in modules:
+            problems.append(f"two dependencies are both module {module_of(d)}")
+        modules[module_of(d)] = d
     for f in files:
         for mod in _IMPORT.findall(canon.read_text(os.path.join(base, f))):
             top = mod.split(".")[0]
             if top == "Gen":
                 problems.append(f"{f}: imports generated code {mod}: a frozen statement may not mention a particular program")
-            elif top in ("JVM", "Init", "Std", "Lean"):
+            elif top == "JVM" or mod == "Init":
                 continue
-            elif not any(mod.endswith(a.split(".")[-1]) for a in allowed_modules):
-                problems.append(f"{f}: imports {mod}, which is not a listed dependency")
+            elif mod not in modules:
+                problems.append(f"{f}: imports {mod}, which is not exactly the module of a listed dependency")
     return files, problems
 
 
@@ -158,33 +172,65 @@ def evidence(entries, roots_for):
             window = "\n".join(text.split("\n")[a - 1:b])
         else:
             a, b, window = 1, text.count("\n") + 1, text    # a JDK quote: the whole file of the pinned JDK
-        parts = [q for q in e["quote"].split(" … ")]
-        if all(_norm(q) in _norm(window) for q in parts):
+        parts = [_norm(q) for q in e["quote"].split(" … ")]
+        if not all(parts):
+            bad.append(f"{e['id']}: empty quote or quote fragment")
+            continue
+        hay, at, ok = _norm(window), 0, True
+        for q in parts:                   # the fragments, in this order
+            i = hay.find(q, at)
+            if i < 0:
+                ok = False
+                break
+            at = i + len(q)
+        if ok:
             results[e["id"]] = "ok"
         else:
-            bad.append(f"{e['id']}: quote not found at {e['file']}:{a}-{b}")
+            bad.append(f"{e['id']}: quote not found (in order) at {e['file']}:{a}-{b}")
     return {"status": "fail" if bad else "pass", "entries": results, "violations": bad, "unavailable": unavailable}
 
 
 # ---------------------------------------------------------------- bytecode shape
 
-def _is_jdk(owner):
-    return owner.startswith(("java.", "javax.", "jdk.", "sun."))
+# Reflection and dynamic loading would let code reach classes no bytecode reference names.
+REFLECTIVE = {
+    ("java.lang.Class", m) for m in ("forName", "getMethod", "getMethods", "getDeclaredMethod", "getDeclaredMethods",
+                                     "getField", "getFields", "getDeclaredField", "getDeclaredFields",
+                                     "getConstructor", "getConstructors", "getDeclaredConstructor",
+                                     "getDeclaredConstructors", "newInstance", "getClassLoader")
+}
+REFLECTIVE_OWNERS = ("java.lang.reflect.", "java.lang.invoke.", "java.lang.ClassLoader", "java.net.URLClassLoader",
+                     "sun.misc.Unsafe", "jdk.internal.")
 
 
-def references_only(classes_dir, classes, allowed, methods=None, what="code"):
-    """Every class `classes` (or the given methods of them) refers to is a JDK class, or in
-    `allowed`. This is how 'glue calls nothing but its children's interfaces' and 'a leaf does
-    not call old code' are checked: on class files, mechanically (DESIGN.md §5.2)."""
-    bad = []
+def references_only(cache, classes_dir, classes, allowed, methods=None, what="code"):
+    """Every class `classes` (or the given methods of them) refers to is a JDK class (one the
+    JDK's own loaders define) or in `allowed`, and no reflection or dynamic loading is used.
+    This is how 'glue calls nothing but its children's interfaces' and 'a leaf does not call
+    old code' are checked: on class files, mechanically (DESIGN.md §5.2)."""
+    refs = []
     for cls in sorted(classes):
         ms = None if methods is None else methods.get(cls)
-        for method, owner in sorted(hotspot.references(classes_dir, cls, ms)):
-            if owner == "java.lang.invoke.<indy>":
-                bad.append(f"{cls}.{method}: invokedynamic is not allowed in {what} in this slice")
-            elif not _is_jdk(owner) and owner not in allowed and owner.split("$")[0] not in allowed:
-                bad.append(f"{cls}.{method}: refers to {owner}, which {what} may not use")
-    return {"status": "fail" if bad else "pass", "violations": bad}
+        refs += [(cls,) + r for r in sorted(hotspot.references(classes_dir, cls, ms))]
+    owners = {o for _, _, o, _ in refs if o not in allowed and o != "java.lang.invoke.<indy>"}
+    jdk = hotspot.jdk_classes(cache, owners)
+    bad = []
+    for cls, method, owner, member in refs:
+        if owner == "java.lang.invoke.<indy>":
+            bad.append(f"{cls}.{method}: invokedynamic is not allowed in {what} in this slice")
+        elif (owner, member) in REFLECTIVE or owner.startswith(REFLECTIVE_OWNERS):
+            bad.append(f"{cls}.{method}: uses {owner}.{member} (reflection or dynamic loading), which {what} may not use")
+        elif owner not in allowed and owner not in jdk:
+            bad.append(f"{cls}.{method}: refers to {owner}, which {what} may not use")
+    return {"status": "fail" if bad else "pass", "violations": sorted(set(bad))}
+
+
+def classes_match(produced, declared):
+    """A node's sources may produce only its declared classes and their nested classes."""
+    extra = [c for c in produced if c not in declared and c.split("$")[0] not in declared]
+    missing = [c for c in declared if c not in produced]
+    v = [f"{c} is produced but not declared" for c in extra] + [f"{c} is declared but not produced" for c in missing]
+    return {"status": "fail" if v else "pass", "violations": v}
 
 
 def method_key(header_sig):
@@ -221,8 +267,9 @@ def git_human_gate(repo_dir, path):
     if r.returncode or not r.stdout.strip():
         return False, f"{path} is not committed"
     sha, sig = r.stdout.split()
-    if sig not in ("G", "U"):
-        return False, f"commit {sha[:12]} that last changed {os.path.basename(path)} is not signed (git %G? = {sig})"
+    if sig != "G":
+        return False, (f"commit {sha[:12]} that last changed {os.path.basename(path)} has no good signature from a "
+                       f"trusted key (git %G? = {sig}; trust comes from the git/gpg configuration of the checker)")
     files = subprocess.run(["git", "-C", repo_dir, "show", "--name-only", "--format=", sha],
                            capture_output=True, text=True).stdout.split()
     top = subprocess.run(["git", "-C", repo_dir, "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip()

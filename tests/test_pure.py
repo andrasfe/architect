@@ -24,9 +24,12 @@ class Ratchet(unittest.TestCase):
         old = {"obligations": {"a": ob("N1", "G3")}}
         new = {"obligations": {"a": ob("N1", "G2")}}
         self.assertTrue(grades.ratchet(old, new))
-        new["downgrades"] = [{"obligation": "a", "from": "G3", "to": "G2", "reason": "x"},
-                             {"obligation": "node:N1", "from": "G3", "to": "G2", "reason": "x"}]
-        self.assertEqual(grades.ratchet(old, new), [])
+        # an entry written into grades.lock itself excuses nothing
+        new["downgrades"] = [{"obligation": "a", "from": "G3", "to": "G2"}]
+        self.assertTrue(grades.ratchet(old, new))
+        signed = [{"obligation": "a", "from": "G3", "to": "G2", "reason": "x"},
+                  {"obligation": "node:N1", "from": "G3", "to": "G2", "reason": "x"}]
+        self.assertEqual(grades.ratchet(old, new, signed), [])
 
     def test_raise_is_fine(self):
         self.assertEqual(grades.ratchet({"obligations": {"a": ob("N1", "G1")}}, {"obligations": {"a": ob("N1", "G4")}}), [])
@@ -53,9 +56,10 @@ class Ratchet(unittest.TestCase):
         old = {"obligations": {"a": ob("N1", "G3", basis=d([0, 1, 2]))}}
         self.assertTrue(grades.ratchet(old, {"obligations": {"a": ob("N1", "G3", basis=d([0, 1]))}}))
 
-    def test_downgrade_entries_only_grow(self):
-        d = [{"obligation": "a", "from": "G3", "to": "G2"}]
-        self.assertTrue(grades.ratchet({"downgrades": d}, {"downgrades": []}))
+    def test_retired_record_is_kept(self):
+        r = {"a": ob("N1", "G2")}
+        self.assertTrue(grades.ratchet({"retired": r}, {"retired": {}}))
+        self.assertTrue(grades.ratchet({"obligations": r}, {"retired": {"a": ob("N1", "G4")}}))
 
 
 class Text(unittest.TestCase):
@@ -72,6 +76,31 @@ class Text(unittest.TestCase):
         bad = self.tmp("theorem t : True := by sorry\n")
         self.assertEqual(gates.forbid([bad], "/")["status"], "fail")
         self.assertEqual(gates.forbid([self.tmp("axiom a : False\n")], "/")["status"], "fail")
+        self.assertEqual(gates.forbid([self.tmp("theorem t : False := sorryAx False false\n")], "/")["status"], "fail")
+        self.assertEqual(gates.forbid([self.tmp("elab \"x\" : tactic => pure ()\n")], "/")["status"], "fail")
+
+    def test_imports_are_exact(self):
+        d = tempfile.mkdtemp()
+        self.addCleanup(lambda: __import__("shutil").rmtree(d))
+        with open(os.path.join(d, "Replace.lean"), "w") as f:
+            f.write("import JVM\n")
+        for imp, ok in (("Architect.Replace", True), ("Architect.Evil.Replace", False), ("Lean", False), ("Gen.Prog", False)):
+            with open(os.path.join(d, "R.lean"), "w") as f:
+                f.write(f"import JVM\nimport {imp}\n")
+            _, problems = gates.statement_files(d, {"lean": "R.lean", "depends": ["Replace.lean"]})
+            self.assertEqual(not problems, ok, imp)
+
+    def test_evidence_quotes_in_order_and_non_empty(self):
+        d = tempfile.mkdtemp()
+        self.addCleanup(lambda: __import__("shutil").rmtree(d))
+        with open(os.path.join(d, "A.java"), "w") as f:
+            f.write("/** first part.\n * second part. */\n")
+        e = lambda q: {"id": "E", "file": "A.java", "lines": [1, 2], "quote": q}
+        check = lambda q: gates.evidence([e(q)], lambda s: d)["status"]
+        self.assertEqual(check("first part. … second part."), "pass")
+        self.assertEqual(check("second part. … first part."), "fail")
+        self.assertEqual(check(""), "fail")
+        self.assertEqual(check("nowhere"), "fail")
 
     def test_digest_sees_every_change(self):
         p = self.tmp("def R : Prop := True\n")
