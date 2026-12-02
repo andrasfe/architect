@@ -752,7 +752,8 @@ Root theorems must have an effective grade of G4. Root checks may have less.
 
 A **realizability** obligation is only as strong as its witness's grade. A child contract
 frozen with a G3 or G2 witness is marked **provisional**: it is believed satisfiable but not
-proved so, and §14.1's argument holds for it only at that grade.
+proved so, and §14.1's argument holds for it only at that grade. It stays provisional until
+some witness of it, adapter or leaf, reaches G4.
 
 ### 8.3 The ratchet
 
@@ -1001,14 +1002,14 @@ code point across a surrogate pair as a whole (the comment at `CharSequenceUtils
 /-- R1 (E1–E5): replace with a limit, case-sensitive. -/
 def R1 : (Env → Program) → Prop := fun Q =>
   ∀ env h, Client Q env h → ∀ (t p r : Value) (m : I32), StrOrNull Q env h [t, p, r] →
-    ResultFits Q env h t p r m →                    -- result length ≤ 2³¹ − 9 (see below)
+    ResultFits Q env h t p r m →                    -- result length < 2³⁰ (see below)
     ∃ o, RunsEntry (Q env) StringUtils.replace_4 [t, p, r, .int m] h o ∧
     match o with
     | .returned (some v) h' =>
-        FrameEmpty Q env h h' [t, p, r] ∧
+        (∀ ρ, Roots Q env h [t, p, r] ρ → FrameEmpty Q env h h' ρ) ∧   -- all the client holds
         (t = .ref .null → v = .ref .null) ∧
         (∀ ts, S t = ts → S' h' v = repOrSame csM ts (S? p) (S? r) m.toInt) ∧   -- value
-        (∀ ts ps, S t = ts → S p = ps → ps ≠ [] → r ≠ .ref .null →
+        (∀ ts ps, S t = ts → S p = ps → ts ≠ [] → ps ≠ [] → r ≠ .ref .null → m ≠ 0 →
            NoMatch csM ts ps → v = t)                -- E5, generalised: same reference
     | _ => False
 ```
@@ -1018,10 +1019,18 @@ or empty, `r` is null or `m = 0`: the literal reading of E2's examples. The othe
 entries are stated the same way: R2 with `m = -1`, R3 and R4 with `ciM`, R5 and R6 with
 `m = 1`.
 
-`ResultFits` bounds the length of the replaced result by `2³¹ − 9`
-(`ArrayUtils.SAFE_MAX_ARRAY_LENGTH`). Above that, the JDK's own `StringBuilder` bytecode
-throws deterministically (`ArraysSupport.newLength`), and the model, which runs that
-bytecode, would too. That case is not "about resources", so it is not silently left out:
+`Roots Q env h args ρ` says that `ρ` is a set of values the client holds in `h` (by §3.3,
+everything returned to it so far, plus whatever it allocated) and that it contains `args`.
+Quantifying the frame over every such `ρ` is §3.5's frame with "everything the caller
+holds" made explicit.
+
+`ResultFits` bounds the length of the replaced result below `2³⁰`. The JDK's own
+`StringBuilder` and `String` bytecode throws deterministically above a length that depends
+on the string's internal coder: `2³¹ − 9` (`ArrayUtils.SAFE_MAX_ARRAY_LENGTH`,
+`ArraysSupport.newLength`) for Latin-1 contents, and about `2³⁰` for UTF-16 contents, which
+take two bytes per character (`StringUTF16.newBytesFor`). The model runs that bytecode, so
+it would throw too. A statement may not mention the coder (it is JDK-internal
+representation), so the bound is the smaller of the two, for every result. That case is not "about resources", so it is not silently left out:
 it is excluded by this precondition, and the observation-completeness list records it as
 **free**. Whether the model reproduces a HotSpot `OutOfMemoryError` for large but legal
 sizes is not claimed; G2 samples stay well below such sizes.
@@ -1092,12 +1101,14 @@ the same glue once the `Strings` API is in the boundary.
 in a program family `Q` if every call of `find` on it behaves as follows:
 
 ```lean
-def FindsBy (M) (Q : Env → Program) (env : Env) (r : Value) : Prop :=
-  ∀ h, ClientOf Q env Matcher h → ∀ t p (ts ps : List UInt16) (from : I32),
+/-- `r` was obtained in heap `h₀`; from then on, every call of `find` on it behaves so. -/
+def FindsBy (M) (Q : Env → Program) (env : Env) (r : Value) (h₀ : Heap) : Prop :=
+  ∀ h, ClientOf Q env Matcher h₀ h → ∀ t p (ts ps : List UInt16) (from : I32) ρ,
     S t = ts → S p = ps → ps ≠ [] → 0 ≤ from.toInt → from.toInt ≤ ts.length →
+    Roots Q env h [r, t, p] ρ →
     ∃ h', RunsEntry (Q env) Matcher.find [r, t, p, .int from] h
             (.returned (some (.int (firstMatch M ts ps from))) h') ∧
-          FrameEmpty Q env h h' [t, p]
+          FrameEmpty Q env h h' ρ
 ```
 
 `firstMatch` returns the least `i ≥ from` where `M ts i ps` holds, or `-1`. The heap may
@@ -1106,17 +1117,26 @@ whose `<clinit>` allocates two strings and sets a static), but nothing the calle
 observe does: that is `FrameEmpty`. "Heap unchanged" would be too strong here, and no
 adapter over the old code could meet it.
 
-`ClientOf Q env Matcher` is the pre-state: the **most general client of the `Matcher`
-interface**, defined like `Client` (§3.3) but over this interface, with a rely condition
-that other code does not touch the matcher's private state. The rely is discharged by
+`ClientOf Q env Matcher h₀ h` is the pre-state: `h` is reachable from `h₀`, the heap in which
+`r` was obtained, by the **most general client of the `Matcher` interface** (calls of
+`find` on `r`, and any other code), with a rely condition that other code does not touch
+the matcher's private state. Starting from `h₀` matters: a statement about `r` in heaps from
+before `r` existed could not be proved. The frame is over `ρ`, everything the caller holds,
+not only the arguments: the replacer's loop holds its `StringBuilder` and the replacement
+string across each `find`, and both must be untouched. The rely is discharged by
 encapsulation (private fields, no reflection on them, checked by the concern scan of
 §14.6). This pre-state holds wherever `find` is called: in N0's glue, and in N3's loop,
 whose intermediate heaps a single-heap `GlueInv` would not describe. It is also what lets a
 stateful child prove its own internal invariant without its parent mentioning it (gap G-34).
 
-**N1 / N2.** N1's contract: `Matcher.cs()` returns, from any `Client` state, an object that
-finds by `csM`, with an empty frame. N2's: `Matcher.ci()` returns an object that finds by
-`ciM`. The precondition `ps ≠ []` is established by the glue (an empty pattern is a no-op),
+**N1 / N2.** N1's contract, under its own pre-state `ClientOf Q env N1` (§3.8): a call of
+`Matcher.cs()` in heap `h₀` returns, with an empty frame, an object `r` with
+`FindsBy csM Q env r h₀`. N2's is the same with `Matcher.ci()` and `ciM`. Because the
+glue calls these from root states, composition needs a **bridging lemma**,
+`Client Q env h → ClientOf Q env Nᵢ h` for each child: a client of the boundary is a client
+of each child's interface, given that only the child's own code touches its private state.
+That lemma is one of N0's composition obligations; it follows from the rely and the concern
+scan. The precondition `ps ≠ []` is established by the glue (an empty pattern is a no-op),
 so neither child handles the empty pattern.
 
 **N3: `Replacer.replace`.** This contract is **higher-order**: it is stated for *any*
@@ -1124,22 +1144,27 @@ so neither child handles the empty pattern.
 
 ```lean
 def ReplaceSpec : (Env → Program) → Prop := fun Q =>
-  ∀ env h M mobj, ClientOf Q env Matcher h → FindsBy M Q env mobj →
-  ∀ t p r ts ps rs (m : I32), S t = ts → S p = ps → S r = rs → ps ≠ [] → m ≠ 0 →
-    firstMatch M ts ps 0 ≠ -1 → ResultFitsS ts ps rs m →
+  ∀ env h₀ h M mobj, ClientOf Q env Matcher h₀ h → FindsBy M Q env mobj h₀ →
+  ∀ t p r ts ps rs (m : I32) ρ, S t = ts → S p = ps → S r = rs → ps ≠ [] → m ≠ 0 →
+    firstMatch M ts ps 0 ≠ -1 → ResultFitsS ts ps rs m → Roots Q env h [t, p, r, mobj] ρ →
     ∃ v h', RunsEntry (Q env) Replacer.replace [t, p, r, .int m, mobj] h (.returned (some v) h') ∧
-      S' h' v = rep M ts ps rs m.toInt ∧ FrameEmpty Q env h h' [t, p, r]
+      S' h' v = rep M ts ps rs m.toInt ∧ FrameEmpty Q env h h' ρ
 ```
 
-This is assume-guarantee in miniature: the replacer *relies* on the matcher being pure and
-returning first matches, and *guarantees* the replacement.
+`ResultFitsS` is `ResultFits` stated on the abstract strings: the result is shorter than
+`2³⁰`.
+
+This is assume-guarantee in miniature: the replacer *relies* on the matcher preserving the frame
+and returning first matches, and *guarantees* the replacement.
 
 **Composition.** `compose_N0 : HasGlue Q N0.glue → N1.contract Q → N2.contract Q →
 ReplaceSpec Q → R1 Q ∧ … ∧ R6 Q`. The proof follows the glue's control flow:
 
 1. `text` null: the glue returns `text`. That gives `v = .ref .null`.
 2. `text` empty, `search` null or empty, `replacement` null, or `max = 0`: the glue returns
-   `text`. That is the `noop` case with `v = t`.
+   `text`. That gives R1's value conjunct, since `repOrSame` returns `ts` in these cases.
+   (It also gives `v = t`, which R1 does not ask for here: identity in these cases is
+   unpinned, §10.2.)
 3. Otherwise the glue obtains the matcher (`Matcher.cs()` or `Matcher.ci()`) and calls
    `find(text, search, 0)`. If it returns `-1`, the glue returns `text` (`v = t`). This
    needs `FindsBy`'s empty frame, so that `t` still reads `ts` afterwards and "the same
@@ -1229,9 +1254,12 @@ What runs on `Q₁`:
 |---|---|---|---|---|
 | R1–R6 (effective, direct re-check) | G3 | G3 | G3 | **G4** |
 | N0 composition | n/a | G4 | G4 | G4 |
-| N1 contract | n/a | G3 (adapter, provisional) | G3 (leaf) | G4 |
-| N2 contract | n/a | G3 (adapter, provisional) | G3 (leaf) | G4 |
-| N3 contract | n/a | G3 (leaf, provisional) | G3 | G4 |
+| N1 contract | n/a | G3 (adapter, provisional) | G3 (leaf, provisional) | G4 |
+| N2 contract | n/a | G3 (adapter, provisional) | G3 (leaf, provisional) | G4 |
+| N3 contract | n/a | G3 (leaf, provisional) | G3 (leaf, provisional) | G4 |
+
+A contract stays provisional until some witness of it, adapter or leaf, reaches G4; the
+leaf replacing the adapter does not end it by itself.
 
 Each G3 entry is over its own recorded domain. The ratchet compares each obligation with
 itself across steps, never across domains.
