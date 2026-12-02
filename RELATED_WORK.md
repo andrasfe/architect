@@ -5,28 +5,36 @@ Companion to [`DESIGN.md`](DESIGN.md). Section numbers like §4.2 refer to that 
 
 ## 0. Summary
 
-The design in `DESIGN.md` sits where four lines of research meet:
+The design in `DESIGN.md` sits where four main lines of research meet. Two more supply
+individual parts: assume-guarantee reasoning (§2.4 below) and search with backtracking
+(§2.15 below).
 
 1. **Stepwise refinement** (refinement calculus, Event-B, certified abstraction layers): build a
    system top-down, with a proof obligation per step.
 2. **Relational verification** (regression verification, product programs, translation
    validation): prove that a new program behaves like an old one, instead of proving each
-   against a full specification.
+   against a full specification. The design borrows its techniques but not its statement
+   form: old and new are each proved against the same frozen statement, not against each
+   other.
 3. **Java contracts** (JML, KeY): the vocabulary for heap effects, exceptions and frames.
 4. **LLM agents that write code, specifications and proofs** (2023 to 2026): the part that
    makes it plausible to automate the loop at all.
 
 Each line has mature results. What none of the work below does, as far as this survey found,
-is all of the following at once:
+is all of the following at once. **The comparison is between published systems and a
+design.** Nothing in `DESIGN.md` has been demonstrated beyond a worked paper example; each
+item below is something the design is meant to do, not something it has done.
 
-* re-architect a **whole existing system top-down**, not migrate it function by function;
+* re-architect an existing system **top-down, as a whole**, not migrate it function by
+  function (designed for a whole system; not yet run on one);
 * keep the **system-boundary statements frozen by digest** while internal contracts are
   invented, frozen and sometimes withdrawn;
 * re-prove those statements **end to end on every hybrid program** (new structure above a
   frontier, old code behind adapters below it), not only compositionally;
 * do this over **compiled Java bytecode** with a **production JVM (HotSpot) as the reference
-  for observable behaviour**;
-* carry an **evidence grade per obligation** with a ratchet that forbids silent drops.
+  for observable behaviour** (this is a property of jvm2lean, which the design inherits);
+* carry an **evidence grade per obligation** with a machine-enforced ratchet that forbids
+  silent drops.
 
 The nearest neighbours, and what each lacks relative to this project:
 
@@ -43,9 +51,9 @@ The nearest neighbours, and what each lacks relative to this project:
 So the novelty is not any single technique. It is the **combination**, and in particular three
 things that this survey did not find elsewhere: (a) the hybrid program as a first-class,
 end-to-end-verified state of a top-down re-architecture; (b) contracts that are invented and
-frozen mid-run, with automatic withdrawal (§6.4) under an unchanged root; (c) a grade ratchet
-that spans universal proofs, bounded exhaustive proofs and differential testing against a
-production JVM. §3 below states these claims more carefully.
+frozen mid-run, with automatic withdrawal (§6.4) under an unchanged root; (c) a
+machine-enforced grade ratchet that spans universal proofs, bounded exhaustive proofs and
+differential testing against a production JVM. §3 below states these claims more carefully.
 
 ## 1. How this survey was done
 
@@ -289,8 +297,9 @@ weakness certificate in DafnyCert's sense, with HotSpot as the distinguisher. Tw
 missing:
 
 * a **strength certificate** for root statements on deterministic entries: a proof that `post`
-  admits at most one outcome per input and environment (DafnyCert's harness, in Lean, using
-  `Runs.unique`). Where it holds, the root fully pins the entry; where it fails, the human
+  admits at most one outcome, up to the boundary observers (§3.5), per input and environment
+  (DafnyCert's harness, in Lean). It is a property of `post` alone; no program appears in
+  it. Where it holds, the root fully pins the entry; where it fails, the human
   signs off on what is left open (§7.2's "observation completeness");
 * reporting **surface (B) and (C)** next to the grade. The grade (G1 to G4) measures how well a
   statement is proved, not how much it says. `grades.lock` could carry a second column:
@@ -406,14 +415,20 @@ rather than "nobody has".
    did not find a process that keeps legacy code below a moving frontier and re-proves fixed
    boundary theorems **end to end** on each intermediate program.
 2. **Frozen roots, invented internal contracts.** Refinement methods fix the abstract model and
-   refine it; regression verification compares two given programs. Here the internal contracts
-   are **proposed by an agent, proved realizable, frozen, and withdrawable** (§6.4) while the
-   root digests never change. We did not find this lifecycle formalised elsewhere.
+   refine it, and the nearest of them is Event-B with Rodin [Abr10], where a person
+   introduces intermediate models and the tool tracks which proofs each change invalidates.
+   Regression verification compares two given programs. Here the internal contracts are
+   **proposed by an agent, proved realizable, frozen, and withdrawable** (§6.4), while a
+   root changes only through a signed relaxation (§6.3). What we did not find is this
+   lifecycle in its agent-driven, digest-checked form. The underlying idea, intermediate
+   specifications under a fixed top one, is classical refinement.
 3. **One grade scale across proof, bounded proof and differential testing against a
-   production runtime, with a ratchet.** Cedar combines proofs and differential testing;
-   Vero and Hickey gate on axioms and vacuity. We did not find a per-obligation grade that
-   mixes these kinds of evidence with a "never drops silently" rule.
-4. **Bytecode-level, JDK-included, HotSpot-referenced.** Prior agent-driven verification in Lean
+   production runtime, with a machine-enforced ratchet.** Cedar combines proofs and
+   differential testing; Vero and Hickey gate on axioms and vacuity; assurance cases and
+   safety standards grade evidence by hand. We did not find a per-obligation grade that
+   mixes these kinds of evidence with a "never drops silently" rule checked in CI.
+4. **Bytecode-level, JDK-included, HotSpot-referenced.** This is jvm2lean's property, not a
+   contribution of the design, which inherits it. Prior agent-driven verification in Lean
    works on source translated to Lean functions. Here statements are about runs of the real
    class files and the JDK's own bytecode, and HotSpot arbitrates observable behaviour.
 
@@ -432,7 +447,7 @@ change. None touches the JVM model or the converter.
 | # | section | change | source |
 |---|---|---|---|
 | 1 | §4.1, §9.4 | Name **confinement** as the side condition under which observer-defined `Abs` is sound; present §9.4's leak channels as confinement (full-abstraction) failures | [Ban05], [Pat19] |
-| 2 | §7.2, §8.3 | Add a **strength certificate** per deterministic root entry (at most one outcome per input and env) and a `strength` column in `grades.lock` next to the grade | [Sil26], [Vem26] |
+| 2 | §7.2, §8.3 | Add a **strength certificate** per deterministic root entry (at most one outcome, up to the boundary observers, per input and env; a property of `post` alone) and a `strength` column in `grades.lock` next to the grade | [Sil26], [Vem26] |
 | 3 | §7.3 | Restate "needed conjuncts" as **caller-sufficient** child contracts, and note that a one-sided contract enforced against the old code is sound for the regression check | [Cha26] |
 | 4 | §5.3 | Cite **abstract execution** as prior art for composition with abstract children | [Ste19] |
 | 5 | §5.4 | Note that realizability witnesses also rule out the vacuous-equivalence failure seen in Lean benchmarks | [Sos26] |

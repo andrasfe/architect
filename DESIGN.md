@@ -721,7 +721,7 @@ intent, but several checks can show where the root is thin:
   what is deliberately left open.
 * **Strength certificate.** For each root entry that is meant to be deterministic, try to
   prove that its `post` admits at most one outcome, up to the boundary observers, per input
-  and environment. With `Runs.unique` this is a proof about the statement alone. Where it
+  and environment. This is a property of `post` alone, with no program in it. Where it
   succeeds, the root pins the entry completely (**certified strong**). Where it fails, a
   second program that also satisfies the root, together with an input on which HotSpot tells
   the two apart, shows concretely what is left open (**certified weak**); the surviving
