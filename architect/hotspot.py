@@ -338,11 +338,14 @@ def generate(spec, seed):
     return [[f"c{i}"] + row for i, row in enumerate(cases)]
 
 
-def run_cases(cache, classpath, cases, oracle_class=None, tag="run"):
-    """Run cases on HotSpot; returns {case id: (outcome, value, identity, verdict)}."""
+def run_cases(cache, classpath, cases, oracle_class=None, tag="run", observers=()):
+    """Run cases on HotSpot; returns {case id: (outcome, value, identity, verdict)}. A returned
+    object of a type with `observers` (no-argument methods, owner.name(descriptor)) is
+    encoded through them, so versions with different internals compare (DESIGN.md §5.6)."""
     harness = compile_harness(cache)
     stamp = canon.load(os.path.join(harness, ".stamp.json"))["digest"]
-    key = canon.digest_obj([stamp, classpath, cases, oracle_class])[:20]
+    observers = [o for o in observers if "()" in o]      # in the boundary's order
+    key = canon.digest_obj([stamp, classpath, cases, oracle_class] + ([observers] if observers else []))[:20]
     d = os.path.join(cache, "runs", f"{tag}-{key}")
     os.makedirs(d, exist_ok=True)
     cf, of = os.path.join(d, "cases.tsv"), os.path.join(d, "out.tsv")
@@ -351,7 +354,13 @@ def run_cases(cache, classpath, cases, oracle_class=None, tag="run"):
             for c in cases:
                 f.write("\t".join(c) + "\n")
         cp = os.pathsep.join([harness] + classpath)
-        rc, log = _run(["java", "-Xss8m", "-XX:-OmitStackTraceInFastThrow", "-cp", cp, "architect.harness.Main",
+        obs = []
+        if observers:
+            obf = os.path.join(d, "observers.txt")
+            with open(obf, "w", encoding="utf-8") as f:
+                f.write("\n".join(observers) + "\n")
+            obs = [f"-Darchitect.observers={obf}"]
+        rc, log = _run(["java", "-Xss8m", "-XX:-OmitStackTraceInFastThrow"] + obs + ["-cp", cp, "architect.harness.Main",
                         cf, of + ".part", oracle_class or "-"])
         if rc not in (0, 3):
             raise GateError("harness failed:\n" + log[-4000:])

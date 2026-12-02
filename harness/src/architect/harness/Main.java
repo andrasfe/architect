@@ -201,6 +201,50 @@ public final class Main {
             for (int i = 0; i < n; i++) b.append(i == 0 ? "" : ",").append(encode(java.lang.reflect.Array.get(v, i)));
             return b.append("]").toString();
         }
-        return "?" + v.getClass().getName();
+        String seen = observe(v);
+        return seen != null ? seen : "?" + v.getClass().getName();
+    }
+
+    /** The boundary's observers (-Darchitect.observers=FILE: one owner.name(descriptor) per
+     *  line, no arguments). An object of an observed type is written O<type>{v1,v2,...}: the
+     *  observers' results in the file's order, so two versions with different fields compare
+     *  equal when every observer agrees. Null if no observer applies. */
+    static List<Method> OBSERVERS;
+
+    static String observe(Object v) {
+        if (OBSERVERS == null) {
+            OBSERVERS = new ArrayList<>();
+            String f = System.getProperty("architect.observers");
+            if (f != null) {
+                try {
+                    for (String line : java.nio.file.Files.readAllLines(java.nio.file.Path.of(f), StandardCharsets.UTF_8)) {
+                        if (!line.isBlank()) OBSERVERS.add(resolve(line.trim()));
+                    }
+                } catch (Exception e) {
+                    throw new IllegalStateException("observers: " + e, e);
+                }
+            }
+        }
+        Class<?> owner = null;
+        StringBuilder b = null;
+        for (Method m : OBSERVERS) {
+            if (Modifier.isStatic(m.getModifiers()) || m.getParameterCount() != 0 || !m.getDeclaringClass().isInstance(v)) continue;
+            if (owner == null) {
+                owner = m.getDeclaringClass();
+                b = new StringBuilder("O" + owner.getName() + "{");
+            } else if (m.getDeclaringClass() != owner) {
+                continue;            // the observers of the first type that applies
+            } else {
+                b.append(',');
+            }
+            try {
+                b.append(encode(m.invoke(v)));
+            } catch (InvocationTargetException e) {
+                b.append("T").append(e.getCause().getClass().getName());
+            } catch (ReflectiveOperationException e) {
+                return null;
+            }
+        }
+        return b == null ? null : b.append('}').toString();
     }
 }

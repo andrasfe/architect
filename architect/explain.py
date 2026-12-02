@@ -65,8 +65,8 @@ def _failing(run, ins, classes):
     from the original. Lowest case ids first."""
     cases, _ = machine._root_cases(run)
     odir, ocls = machine._root_oracle(run, ins)
-    now = hotspot.run_cases(run.cache, [odir, classes, ins["jar"]], cases, ocls, "roots")
-    q0 = hotspot.run_cases(run.cache, [odir, ins["jar"]], cases, ocls, "roots")
+    now = hotspot.run_cases(run.cache, [odir, classes, ins["jar"]], cases, ocls, "roots", machine.observers(run))
+    q0 = hotspot.run_cases(run.cache, [odir, ins["jar"]], cases, ocls, "roots", machine.observers(run))
     bad = []
     for c in cases:
         a, b = now[c[0]], q0.get(c[0])
@@ -110,7 +110,8 @@ def _verdicts(run, ins, tree, classes, calls):
         k = tree["nodes"][nid]["contract"]
         odir = hotspot.compile_oracles(run.cache, [run.p(s) for s in k["oracle_sources"]], [classes, ins["jar"]])
         rows = [[f"c{c['index']}", c["entry"]] + c["args"] for c in cs]
-        res = hotspot.run_cases(run.cache, [odir, classes, ins["jar"]], rows, k["oracle_class"], f"explain-{nid}")
+        res = hotspot.run_cases(run.cache, [odir, classes, ins["jar"]], rows, k["oracle_class"], f"explain-{nid}",
+                                   machine.observers(run))
         for c in cs:
             v = res[f"c{c['index']}"][3]
             out[c["index"]] = "unknown:no verdict" if v == "-" else v
