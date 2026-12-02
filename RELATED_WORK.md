@@ -389,9 +389,12 @@ execution, CertiKOS), that observer-defined abstraction is new (JML model fields
 refinement, R2C2's common abstractions), or that LLM-proposed, kernel-checked proofs are new
 (Baldur onward).
 
-## 4. Suggested changes to `DESIGN.md`
+## 4. Changes made to `DESIGN.md` as a result
 
-Ordered by how much they change. None touches the JVM model or the converter.
+All eleven have been applied to `DESIGN.md`, with one difference: for #11 the prior-work
+table was kept, because it also records sources for §14 to §16 that this survey covers only
+briefly (§2.15), and a pointer to this file was added above it. Ordered by how much they
+change. None touches the JVM model or the converter.
 
 | # | section | change | source |
 |---|---|---|---|

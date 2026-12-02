@@ -351,6 +351,10 @@ three test environments give different outcomes (`REPORT.md` §2). For the proce
 classification is useful as a check on contracts: a contract that pins a value which the
 harness reports as environment-dependent is too strong, and cannot be proved (§7.1).
 
+When part of the environment is a component that someone else owns and runs (another team's
+API, a database server, a native library), the restriction is an explicit, signed assumption
+about that component, with its own evidence. `ENTERPRISE_APIS.md` treats that case.
+
 ### 3.8 Root contracts and internal contracts
 
 Both have the form of §3.1. They differ only in what they may mention:
@@ -396,6 +400,13 @@ Observers must be **pure** (they return `h` unchanged) and **total** on objects 
 abstract state. That is a contract obligation of the node, proved like any other. Without
 it, `Abs` itself would change the heap it describes.
 
+**Side condition: confinement.** Defining `Abs` by observers is sound only when the node's
+internal representation is **confined**: no reference to an internal object reaches a client
+except through the interface. Banerjee and Naumann proved, for a Java-like language, that
+under confinement two implementations related by a simulation cannot be told apart by any
+client [Ban05]. That theorem is what justifies this section. §4.3 lists the ways Java lets a
+representation escape, and §9.4 treats each as a confinement failure.
+
 ### 4.2 Coupling across the frontier
 
 In a hybrid, a new node above the frontier holds a new representation, and the old code
@@ -405,6 +416,11 @@ object it wraps.
 
 * **Forward simulation** is the proof obligation: every operation on the new side, run
   from coupled states, ends in coupled states with the same boundary outcome.
+  Forward simulation is enough as long as the new side never resolves a choice *later* than
+  the contract does [Aba91, Lyn95]. For the outcome of a deterministic, sequential run with
+  a fixed `env`, that always holds. It can fail for external effects whose order the contract
+  leaves open (§3.6, §9.3) and for concurrency (§9.6). Those cases need a backward simulation
+  or a prophecy variable, and the design does not provide either yet.
 * The adapter's contract is the child contract (stated through `Abs`), and its proof goes
   through `C`. The coupling relation appears only in the proof, never in a frozen
   statement. It disappears when the adapter is replaced by a leaf.
@@ -441,7 +457,9 @@ Input: the original system, compiled; its tests; its documentation; the boundary
 1. **Collect evidence** per entry, the way `agent/PROTOCOL.md` already does: Javadoc,
    `<pre>` examples, unit-test assertions, API contracts of the JDK types it implements.
    Each piece of evidence is a quote, a file and a line range at the pinned commit, gated by
-   `check_evidence.py`.
+   `check_evidence.py`. For the Javadoc part, Jdoctor [Bla18], which translates Javadoc
+   comments into executable pre-, post- and exceptional conditions, is the closest prior
+   tool and the baseline to measure this step against.
 2. **Formalise** each piece literally as a `Claim` over `Q`, in the form of §3.
 3. **Decide** it against the original program family `Q₀`:
    * proved (G4): it becomes a **root theorem**;
@@ -474,6 +492,10 @@ interfaces and the JDK; the children's contracts must mention nothing but their 
 interfaces and boundary observers. Both are checks on class files and Lean terms, so they
 are mechanical.
 
+As a starting heuristic for where to cut, the decomposer can cluster the old classes by the
+call traces of the harvested tests, as Mono2Micro does for monolithic Java applications
+[Kal21]. A cluster is only a proposal. It is checked like any other.
+
 ### 5.3 Prove composition, with children abstract
 
 The composition certificate for `N` is a single theorem:
@@ -504,6 +526,11 @@ Virtual calls in the glue need one more hypothesis: that dispatch in `Q` from th
 selects a method satisfying the child's contract. This is the class-table part of
 `HasGlue`.
 
+The closest prior art is **abstract execution** in KeY [Ste19]: it proves program
+transformations with the changed parts left as abstract statements, constrained only by
+their frames and contracts. It does this for refactoring *rules*. The composition
+certificate does it for one concrete glue program.
+
 ### 5.4 Show realizability
 
 Before the child contracts are frozen, each needs a **witness**: a program fragment
@@ -518,6 +545,12 @@ Before the child contracts are frozen, each needs a **witness**: a program fragm
 The witness proves that the contract is not impossible (§7.1), and it is what goes below the
 frontier in the next hybrid. Its grade is the grade of the child's realizability
 obligation.
+
+The witness also closes a hole that has been found in Lean verification benchmarks: a proof
+that relates two specifications holds vacuously when neither can be satisfied, and a
+composition proof from unsatisfiable child contracts is vacuous in the same way. A witness
+implementation certified against each specification is the fix that audit recommends
+[Sos26].
 
 ### 5.5 Freeze and recurse
 
@@ -686,15 +719,27 @@ intent, but several checks can show where the root is thin:
   (value, identity, exception type, exception message, frame, effects) and whether a root
   statement constrains each. The list is part of `roots.lock`, so the human signs off on
   what is deliberately left open.
+* **Strength certificate.** For each root entry that is meant to be deterministic, try to
+  prove that its `post` admits at most one outcome, up to the boundary observers, per input
+  and environment. With `Runs.unique` this is a proof about the statement alone. Where it
+  succeeds, the root pins the entry completely (**certified strong**). Where it fails, a
+  second program that also satisfies the root, together with an input on which HotSpot tells
+  the two apart, shows concretely what is left open (**certified weak**); the surviving
+  mutants above are such programs. This is DafnyCert's notion of a checkable strength
+  certificate [Sil26]. The result is recorded next to the grade (§8.3).
 
 ### 7.3 Too strong (over-specified children)
 
 A child contract that pins more than the parent needs makes later refactoring harder, and
 often pins an accident of the old code. Two checks:
 
-* **Needed conjuncts.** For each conjunct of a child contract, try the composition proof
-  without it. If it still goes through, the conjunct is unneeded. The decomposer must drop
-  it or justify it.
+* **Caller-sufficient contracts (needed conjuncts).** A child contract should say what its
+  caller, the parent's glue, relies on, and no more. For each conjunct of a child contract,
+  try the composition proof without it. If it still goes through, the conjunct is unneeded.
+  The decomposer must drop it or justify it. Charalambous et al. prove that such a one-sided,
+  partial contract is enough to show that callers see no change, provided the contract is
+  enforced against the old code and not merely assumed [Cha26]. Here that enforcement is the
+  realizability witness (§5.4).
 * **Rejection of non-outcomes.** Every `post` must reject `unsupported` and `stuck` (§3.1).
   This is a syntactic check.
 
@@ -775,6 +820,13 @@ The ratchet is about evidence, not about the code. A leaf replacing an adapter c
 keep or raise its node's grade. If a new leaf can be proved only at G2 where the adapter was
 G4, the replacement waits, or a human signs the downgrade.
 
+A grade says how well a statement is proved. It does not say how much the statement says: a
+verifier can accept a proof of a statement that binds almost nothing [Vem26]. So
+`grades.lock` carries a second column for each root statement,
+`strength = certified-strong | certified-weak(witness) | unknown`, filled by the strength
+certificate of §7.2. Strength is a property of the statement, and the statement is frozen,
+so the value can only move from `unknown` to one of the certified values.
+
 ---
 
 ## 9. The hard parts
@@ -822,7 +874,10 @@ did not.
 * Freshness is an address comparison (`a ≥ h.size`). Allocation appends in the model, so it
   needs no separation logic.
 * The differential harness must generate aliased inputs on purpose. It does not today
-  (gap G-8).
+  (gap G-8). Korat-style generation [Boy02], which enumerates every structurally valid input
+  up to a size bound from a validity predicate, would give all small client heaps with
+  aliasing instead of hand-picked cases. The same enumeration gives G3 domains for
+  heap-shaped inputs.
 
 ### 9.3 The order of external effects
 
@@ -840,7 +895,10 @@ flush granularity.
 ### 9.4 Architecture that leaks through reflection, stack traces and serialization
 
 **Problem.** Some channels expose internal structure directly: class names, method names,
-field layout, the call stack.
+field layout, the call stack. Each one is a failure of the confinement that §4.1 relies on.
+In the programming-languages literature this is the question of **full abstraction**:
+whether two programs that no ordinary client can tell apart stay indistinguishable to a
+more powerful observer [Pat19].
 
 | channel | what leaks | example |
 |---|---|---|
@@ -858,7 +916,8 @@ field layout, the call stack.
   serialized form through a serialization proxy (`writeReplace`/`readResolve`) as the
   adapter, and the root statement is about the bytes written, as an effect.
 * **unobservable**: root statements may not mention it. The declaration is part of
-  `roots.lock`.
+  `roots.lock`. In the terms of [Pat19], this chooses a weaker class of observers for the
+  equivalence between the original and a hybrid: clients that do not use that channel.
 
 The default for stack traces, reflection on internal classes, helpful-NPE text and default
 `toString` of internal objects is **unobservable**, because no re-architecture can preserve
@@ -914,6 +973,13 @@ equal to `run` on one thread, but there are no subject theorems over it yet.
   to the shared state between this thread's steps) and a guarantee (what this thread's steps
   do to it), stated over the multi-threaded machine. The composition rule is the standard
   one: each child's guarantee implies the others' rely.
+* For a shared object that crosses the boundary, the root statement should be
+  **linearizability** [Her90]: every concurrent history of boundary calls is linearizable
+  with respect to the sequential root contract. That keeps the sequential root theorems
+  usable for concurrent clients.
+* Before building its own rely-guarantee library, G-9 should evaluate the port of Iris
+  [Jun18] to Lean [IrisL26]. That port is a 2026 preprint, so its maturity is unknown. It
+  would be an untrusted Lean library, so it fits the trust rules.
 * Today, shared nodes are capped at G2 (the harness, with schedules from the environment),
   because the proof infrastructure over the multi-threaded machine does not exist (gap G-9).
   A re-architecture that turns shared state into confined or immutable state raises the
@@ -1295,6 +1361,13 @@ No obligation drops at any step, so no human signature is needed after `roots.lo
 
 ## 11. Prior work, and what this design takes from it
 
+The full survey is `RELATED_WORK.md`: more than 60 works with links, what each one does, the
+nearest neighbours of this design, and what is new here. Bracketed keys in this document,
+such as [Ban05], refer to its reference list (§5 there). `ENTERPRISE_APIS.md` has the prior
+work on assume-guarantee contracts for services, specification matching and migration toward
+existing APIs. The table below is only the short record of what this design takes from
+each line of work.
+
 | work | what is taken | where |
 |---|---|---|
 | Refinement calculus (Back, Morgan), Event-B (Abrial) | Stepwise refinement from an abstract specification. Proof obligations per refinement step. Every intermediate model is consistent. Event-B's split into consistency, refinement and witness obligations is the source of §5.3 to §5.4 | §5 |
@@ -1358,7 +1431,7 @@ Lean library, a script, or a mode of an existing harness.
 | G-6 | Traced interpreter `runT` with a proof that it equals `run` (logs environment questions) | §3.6, §9.3; effects other than stdout | L |
 | G-7 | Harness mode that compares two program versions through boundary observers, modulo unobservable channels | §5.6, §9.4 | M |
 | G-8 | Harness generators for aliased arguments and client histories (sequences of boundary calls) | §9.2, §3.3 | M |
-| G-9 | Proof support for rely-guarantee over `JVM/Threads.lean` | §9.6 | L |
+| G-9 | Proof support for rely-guarantee over `JVM/Threads.lean` (evaluate Iris in Lean as the base first) | §9.6 | L |
 | G-10 | commons-lang3 (or any second codebase) as a subject with lifting and `Specs`, not only differential | §10 | M |
 | G-11 | `tests2lean` for `String` literals, `assertSame`, `assertNull` | §5.1, §10.2 | S |
 | G-12 | `Client` and `bootHeap` in Lean (the start-up heap is replayed by `Boot.java`; tests use `{}` today) | §3.3 | M |
@@ -1370,14 +1443,21 @@ Lean library, a script, or a mode of an existing harness.
 S is days, M is a week or two, L is more, for one person who knows the code base. These are
 guesses.
 
+Gaps G-17 to G-26 concern services, libraries and other dependencies outside the program.
+They are defined in `ENTERPRISE_APIS.md` §11.
+
 ### 12.3 A suggested order
 
 1. G-1, G-2, G-5, G-13: frozen, name-based statements and the grade ratchet. With these the
    invariant of §2 can be checked, even before any decomposition.
-2. G-10, G-11, G-12: a second subject, with its tests harvested and client pre-states.
-3. G-3, G-7: composition for all programs, and the version-to-version harness. These are
+2. G-15, G-4: the JDK lemmas that most string-heavy code needs. They come early because
+   they are shared infrastructure for every later proof. On Vero, a benchmark of
+   repository-scale verified Lean projects, agents passed most individual specifications but
+   failed whole repositories for lack of shared invariants and reusable lemma libraries, not
+   for lack of local proof skill [Ye26a].
+3. G-10, G-11, G-12: a second subject, with its tests harvested and client pre-states.
+4. G-3, G-7: composition for all programs, and the version-to-version harness. These are
    what make hybrids trustworthy.
-4. G-15, G-4: the JDK lemmas that most string-heavy code needs.
 5. G-16: the agents. They come last, because everything they produce is checked by the
    pieces above.
 6. G-6, G-8, G-9, G-14: effects, aliasing generators, concurrency, spec coverage, as the

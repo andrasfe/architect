@@ -42,9 +42,12 @@ If you meant something narrower, for example only read-only reference-data APIs,
    system packages and database servers are foreign nodes, like APIs (§8). When the
    endpoint a function needs does not exist yet, the frozen contract becomes the
    specification handed to the domain team (§9).
-6. jvm2lean already runs the JDK's HTTP client and TLS on the model, and models every remote
+6. When the system is spread over several repositories and services, only the outer edge of
+   the whole system is frozen. The contracts between our own services stay internal, so
+   functionality can be moved between services as an ordinary re-decomposition (§10).
+7. jvm2lean already runs the JDK's HTTP client and TLS on the model, and models every remote
    peer as part of the environment. That is exactly the right shape for this design. What is
-   missing is listed as new gaps G-17 to G-25 (§10).
+   missing is listed as new gaps G-17 to G-26 (§11).
 
 ---
 
@@ -525,7 +528,120 @@ team inherits code it did not write, and has to keep the proof up to date as it 
 
 ---
 
-## 10. What jvm2lean supports today, and what is missing
+## 10. Several repositories, and moving code between services
+
+Real systems are rarely one repository. Two cases need to be kept apart, because the design
+treats them differently.
+
+### 10.1 Two cases
+
+**Several repositories that build into one program** (shared modules, all running in one
+JVM). The repositories are a storage detail.
+
+* A lock file pins each repository at a commit, like `deps.lock` for jars (§8.1).
+* jvm2lean converts the built classes together into one program, as it already does for
+  extra jars (`--lib`). Proofs are about the assembled program, so a contract may span
+  repositories.
+* Each node in `tree.lock` records which repository owns its code. A change to that node's
+  code goes through that repository's team. The contract stays frozen centrally.
+* A new commit in any repository is a new program, so the frozen roots are re-checked end
+  to end.
+
+**Repositories that are separate services**, talking over the network. Each is its own
+program, and from each side the others are part of the environment.
+
+* A call from service A to service B is a foreign node in A's tree (§3), so A's theorems
+  are conditional on B's contract.
+* Unlike another team's API, we own both sides. B's repository can *prove* the contract
+  that A assumes, which is evidence grade A4 (§6) instead of tests.
+* If A and B depend on each other, each assuming the other is sound only under conditions
+  (§13, question 1).
+
+### 10.2 Do not freeze today's service boundaries
+
+The current split into services is an accident of history, and the best design may
+distribute the functionality differently. If each service's API were frozen as a root, the
+current split would be locked in. So:
+
+* **Roots are stated only at the outer edge of the whole system:** what users and outside
+  systems observe from the set of services together. This is the boundary `B` of
+  `DESIGN.md` §1, drawn around all the services.
+* **Contracts between our own services are internal contracts.** `DESIGN.md` §6.4 already
+  lets an internal contract be withdrawn and its parent re-decomposed automatically, as long
+  as every root still holds.
+* **What the pieces are is separate from where they run.** There is one logical tree over
+  all the repositories, with a contract per function or domain piece. Which service and
+  which repository a piece lives in is a label on the node: its **placement**. A contract
+  names code by name (`DESIGN.md` §3.2), not by repository, so a piece's contract and its
+  proof travel with it when the label changes.
+
+### 10.3 What a move changes
+
+Moving a piece changes the *calls* that cross a service boundary, not the piece.
+
+| the call was | and becomes | consequence |
+|---|---|---|
+| local | remote | new failure outcomes (§3.5); a transaction may be split (§5.3); the callee's data may get other writers (§5.2). These are relaxations, so a human signs them |
+| remote | local | the failure outcomes and the split disappear. The new statement is stronger, so no signature is needed |
+| remote | remote, to a different service | the channel changes (§3.4); nothing else |
+
+### 10.4 Choosing the split
+
+Because the tree is logical, a candidate split is just a different placement labelling,
+and its cost can be listed before anything is moved:
+
+* the roots that would need a relaxation (new failure outcomes, lost atomicity);
+* the transactions that would be split, and the anomalies that follow, found at design
+  time by an analysis such as Romão et al.'s [Rom25];
+* the data that would get a second owner (§5.1);
+* how well each service lines up with one domain vertical (§4.4).
+
+"Optimal" then has a meaning that can be measured: the placement that follows the verticals
+with the fewest signed relaxations. The search over placements can use the same machinery
+as the search over decompositions (`DESIGN.md` §15).
+
+### 10.5 Moving in small steps
+
+To move a function `f` from service A to service B, every root holding after each step:
+
+1. **Add.** B gains `f`, with its contract and its proof (the same leaf proof, if the code
+   moves unchanged).
+2. **Forward.** A's `f` becomes an adapter that calls B's. This is the substitution step of
+   §4.1 with B as the provider.
+3. **Switch.** Callers of A's `f` call B's directly.
+4. **Remove.** A drops its copy.
+
+This is the strangler pattern [Fow04] applied between two services we own. The hybrids of
+`DESIGN.md` §5.6 are the intermediate states.
+
+### 10.6 Where the contracts live
+
+A shared **contracts repository** holds the frozen roots, the logical tree with its
+placement labels, and `assumptions.lock`. Each code repository pins the versions of the
+contracts it implements and the ones it relies on. Each repository's CI checks its own
+side: the provider proves or tests the contracts it offers; the consumer checks that the
+contract it assumes is the version the provider publishes. A signature comes from the team
+that owns the repository concerned.
+
+### 10.7 What jvm2lean can do for this today
+
+* It proves one program per run, on one pinned JDK. Each service can be proved against its
+  contract, and the step that combines contracts is ordinary Lean reasoning over them. What
+  is not formal is the link between "A's request goes out" and "B receives it" across two
+  programs. Closing it needs a theorem about the model, outside the trusted base, and it
+  needs the traced interpreter first (new gap G-26, after G-6). The model itself does not
+  have to change.
+* Until then the two sides meet at the contract: A is proved assuming B's contract at its
+  gateway (the thick assumption of §3.3), and B is proved to meet it at its handler. The
+  layer in between (serialisation and transport) is generic and is covered by tests.
+* For small cases, two services can be started in one program and talk over loopback, which
+  the model keeps inside itself (G-23). This has not been tried with real services.
+* Each run loads the whole converted program, so assembling many repositories into one
+  program (the first case of §10.1) makes runs heavier.
+
+---
+
+## 11. What jvm2lean supports today, and what is missing
 
 **Supported now** (jvm2lean at `d84481a`):
 
@@ -554,18 +670,23 @@ proved today, only tested.
 | G-20 | A lens-law kit: statement templates and tactics for PutGet and GetPut over lifted mapping code | §4.3 | M |
 | G-21 | Lemmas for the JDK HTTP client at the plaintext message level, to allow thin assumptions | §3.3 | L |
 | G-22 | Harness mode that feeds `Env` from recorded API exchanges, so hybrids replay against real responses | §6, A2 | M |
-| G-23 | Executable API stubs served on loopback inside the model, and a check that the stub meets the foreign contract | §10, §4.1 | M |
+| G-23 | Executable API stubs served on loopback inside the model, and a check that the stub meets the foreign contract | §11, §4.1 | M |
 | G-24 | `deps.lock`: version and digest of every jar and of the JDK, with the end-to-end re-check on any change | §8.1 | S |
 | G-25 | Generate consumer-driven contract tests, in the domain's model, from a frozen node contract | §9.2 | M |
+| G-26 | Connect two programs: a proved link between one program's outgoing request and another's incoming one, under a stated transport assumption | §10.7 | L (after G-6) |
 
 S is days, M is a week or two, L is more. These are guesses, as in `DESIGN.md`. A sensible
 order: G-17 and G-18 first (they make conditional roots checkable with no new proof
 machinery), then G-20 and G-22 (adapters and evidence), then G-23,
-G-24 and G-25, then G-19 and G-21 once G-6 exists.
+G-24 and G-25, then G-19, G-21 and G-26 once G-6 exists.
+
+The gaps that need a change in jvm2lean itself have issues there: G-21 is jvm2lean#16, G-22
+is #12, G-23 is #13 and G-26 is #17. The others (G-17 to G-20, G-24, G-25) are process
+tooling and belong to the orchestrator.
 
 ---
 
-## 11. Related work, and what is new
+## 12. Related work, and what is new
 
 | area | key work | what this design takes | what it adds |
 |---|---|---|---|
@@ -606,7 +727,7 @@ found, not a proof of absence.
 
 ---
 
-## 12. Open questions
+## 13. Open questions
 
 1. **Circular assumptions.** If the Customer API in turn calls the monolith (for example
    through events), each side assumes the other. Assume-guarantee reasoning with circular
