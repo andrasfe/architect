@@ -2155,8 +2155,10 @@ split of the climb's target. The fourth slice settled how §14.4 is implemented:
   - the withdrawn node was a leaf or a frozen split when it was withdrawn.
 
   The oracle and case spec are not part of the match. They are the new contract's own, and
-  the inherited code is checked against them. The lowest node id wins, and a withdrawn node
-  is inherited at most once.
+  the inherited code is checked against them. Only withdrawn work below the node being split
+  is a candidate, never work from another branch. A withdrawn split that is a nogood at that
+  contract is skipped. The lowest node id (in numeric order) wins, and a withdrawn node is
+  inherited at most once.
 * **What survives.**
   - **A leaf** keeps its code, which stays frozen where it is, pinned by its digests.
   - **A frozen split** brings back its whole subtree: its glue and split, and every node of
@@ -2167,12 +2169,24 @@ split of the climb's target. The fourth slice settled how §14.4 is implemented:
   The realizability check runs the new contract's oracle on the inherited code. A leaf also
   gets the leaf-shape check. The concern scan and the end-to-end check run on the hybrid
   with the inherited work in it. So nothing is trusted because it survived: it passes the
-  same gates as new work, or the split is rejected.
+  same gates as new work, or the split is rejected. Every split that comes back (the
+  inherited one and each one below it) is also held to the nogoods and structured lessons
+  at its new place, as if it were proposed there now. A revived split that is a nogood, or
+  that a `ban-contract` or `same-child` lesson at it or above it forbids, rejects the
+  proposal, and the message says to mark the child `"fresh": true`. Without this, a lesson
+  could be undone by reusing a contract.
 * **Grades.** The inherited leaf or split gets a new obligation under the new child,
-  computed from this check and marked `survived_from`. The obligations of a revived
-  subtree return to the live set with the grades they had. They also stay listed as
-  retired, which the ratchet requires. The composition obligation of a revived split moves
-  to the new child.
+  computed from this check and marked `survived_from`. Each withdrawal records, on every
+  node it withdraws, the obligations it retired there (`retired_obligations`). When a
+  freeze revives a node, exactly those obligations return to the live set, with the grades
+  they had. They also stay listed as retired, which the ratchet requires. Obligations that
+  were retired earlier for another reason (the witness a leaf replaced, the composition of
+  an older split of the same node) stay retired. The composition obligation of an inherited
+  split moves to the new child. Only the freeze that revives a node does this; later
+  freezes compare the tree before and after and bring nothing back.
+* **Concerns of a revived split.** The concern scan of a frozen node starts from its glue,
+  the glue of every frozen node below it, the code of every leaf and witness below it, and
+  the methods its glue rewrites.
 * **Telling the proposer.** `architect next` lists, for an open node, the withdrawn work
   below it that a split could keep (`reusable`), with the contract files to reuse verbatim.
   A child may set `"fresh": true` to refuse an inheritance. **Proof repair** (the "contract

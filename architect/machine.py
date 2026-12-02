@@ -235,15 +235,20 @@ def node_scan(run, ins, tree, nid, classes=None):
     n = tree["nodes"][nid]
     ix = dict(concerns.index(run.cache, ins["classes"]))
     if n["status"] == "frozen":          # a split (a revived one too): its glue and everything below
-        own = list(n["glue"]["classes"])
-        for d in subtree(tree, nid)[1:]:
-            if tree["nodes"][d]["impl"]["kind"] != "old" and tree["nodes"][d]["status"] != "frozen":
-                own += tree["nodes"][d]["impl"].get("classes", [])
+        own, rewritten = list(n["glue"]["classes"]), set()
+        for d in subtree(tree, nid):
+            v = tree["nodes"][d]
+            if v["status"] == "frozen":       # glue classes, and the old methods its rewrites replace
+                own += v["glue"]["classes"] if d != nid else []
+                if v["glue"].get("rewrites"):
+                    rewritten |= set(v["interface"])
+            elif v["impl"]["kind"] != "old":
+                own += v["impl"].get("classes", [])
         if classes is None:
             classes, _ = build(run, ins, tree)
         ix.update(concerns.index(run.cache, classes))
         live = concerns.with_nested(ix, own)
-        starts = concerns.starts_of(ix, own)
+        starts = concerns.starts_of(ix, own) | rewritten
     elif n["impl"]["kind"] != "old" and n["impl"].get("classes"):
         if classes is None:
             classes, _ = build(run, ins, tree)
@@ -584,9 +589,14 @@ def _candidate_tree(run, node, p, rel, reuse_ok=False, survive=True):
     return tree
 
 
-def reusable(tree, nid):
-    """Finished work below nid that a split of nid can keep (§14.4): withdrawn leaves and
-    splits, with the contract files a child must reuse verbatim to inherit them."""
+def _idkey(nid):
+    """Node ids in numeric order (N2 before N10)."""
+    m = re.fullmatch(r"(\D*)(\d+)", nid)
+    return (m.group(1), int(m.group(2))) if m else (nid, -1)
+
+
+def _under(tree, nid):
+    """The nodes whose parent chain (as it stands, withdrawn ones included) passes nid."""
     under = set()
     for w, v in tree["nodes"].items():
         x = v["parent"]
@@ -594,17 +604,28 @@ def reusable(tree, nid):
             x = tree["nodes"][x]["parent"]
         if x == nid:
             under.add(w)
+    return under
+
+
+def _revivable(tree, under):
+    return [w for w in sorted(under, key=_idkey)
+            if tree["nodes"][w]["status"] == "withdrawn" and tree["nodes"][w].get("withdrawn_from") in ("leaf", "frozen")
+            and not tree["nodes"][w].get("revived_as") and tree["nodes"][w]["contract"].get("kind") == "child"]
+
+
+def reusable(tree, nid):
+    """Finished work below nid that a split of nid can keep (§14.4): withdrawn leaves and
+    splits, with the contract files a child must reuse verbatim to inherit them."""
     return [{"node": w, "was": v["withdrawn_from"], "interface": v["interface"],
              "contract": [v["contract"]["lean"]] + v["contract"].get("depends", [])}
-            for w, v in sorted(tree["nodes"].items())
-            if w in under and v["status"] == "withdrawn" and v.get("withdrawn_from") in ("leaf", "frozen")
-            and not v.get("revived_as") and v["contract"].get("kind") == "child"]
+            for w in _revivable(tree, _under(tree, nid)) for v in [tree["nodes"][w]]]
 
 
-def survivor(run, tree, cid, taken=()):
-    """The withdrawn node whose work a new child inherits (§14.4): one with the same
-    contract (by content, ids blanked) and the same interface, that was a leaf or a frozen
-    split when it was withdrawn. The lowest id wins; none if the child asks to start fresh."""
+def survivor(run, tree, node, cid, taken=()):
+    """The withdrawn node below `node` whose work a new child `cid` inherits (§14.4): one with
+    the same contract (by content, ids blanked) and the same interface, that was a leaf or a
+    frozen split when it was withdrawn, and whose split is not a nogood at that contract. The
+    lowest id (numerically) wins; none if the child asks to start fresh."""
     c = tree["nodes"][cid]
     if c.get("fresh"):
         return None
@@ -612,9 +633,12 @@ def survivor(run, tree, cid, taken=()):
         key = contract_key(run, tree, cid)
     except OSError:
         return None
-    for w, v in sorted(tree["nodes"].items()):
-        if w == cid or w in taken or v["status"] != "withdrawn" or v.get("withdrawn_from") not in ("leaf", "frozen") \
-                or v.get("revived_as") or v["contract"].get("kind") != "child" or sorted(v["interface"]) != sorted(c["interface"]):
+    bad = {g["digest"] for g in run.lessons(key)["nogoods"]}
+    for w in _revivable(tree, _under(tree, node)):
+        v = tree["nodes"][w]
+        if w == cid or w in taken or sorted(v["interface"]) != sorted(c["interface"]):
+            continue
+        if v["withdrawn_from"] == "frozen" and v.get("split", {}).get("digest") in bad:
             continue
         if contract_key(run, tree, w) == key:
             return w
@@ -624,13 +648,14 @@ def survivor(run, tree, cid, taken=()):
 def _survive(run, tree, node, p):
     """Give each new child the work of a withdrawn node with the same contract: its leaf, or
     its whole frozen subtree, which is revived under the new child (§14.4). The gates of the
-    split then run on the hybrid with that work in it, as on any other."""
+    split then run on the hybrid with that work in it, as on any other, and every revived
+    split is checked against the nogoods and lessons again (`_revived_lessons`)."""
     taken = set()
-    for cid in sorted(p["children"]):
+    for cid in sorted(p["children"], key=_idkey):
         if p["children"][cid].get("fresh"):
             tree["nodes"][cid]["fresh"] = True
             continue
-        w = survivor(run, tree, cid, taken)
+        w = survivor(run, tree, node, cid, taken)
         if w is None:
             continue
         taken.add(w)
@@ -652,21 +677,35 @@ def _survive(run, tree, node, p):
                 v["parent"] = cid
 
 
-def _revive_grades(tree, gl):
-    """§14.4: the obligations of a revived subtree come back with their grades (they stay
-    listed as retired too, which the ratchet requires). The split of a withdrawn node that
-    a new child inherited is now that child's: its composition obligation moves over."""
-    for cid, c in sorted(tree["nodes"].items()):
-        w = c.get("survived_from")
-        if not w or c["status"] != "frozen":
+def _revived(before, after):
+    """What a candidate tree revives relative to the tree it was built from: {new child:
+    withdrawn node it inherits} and the withdrawn nodes that come back below them."""
+    inherited = {c: v["survived_from"] for c, v in after["nodes"].items()
+                 if v.get("survived_from") and before["nodes"].get(c, {}).get("survived_from") != v["survived_from"]}
+    back = {d for d, v in after["nodes"].items() if d in before["nodes"]
+            and before["nodes"][d]["status"] == "withdrawn" and v["status"] != "withdrawn"}
+    return inherited, back
+
+
+def _revive_grades(before, after, gl):
+    """§14.4: the obligations a withdrawal retired from the nodes this freeze revives come
+    back with the grades they had (they stay listed as retired too, which the ratchet
+    requires). Only those: each withdrawn node lists what its withdrawal retired, so an
+    obligation retired earlier (a witness a leaf replaced, the composition of an older split)
+    stays retired. The split of a withdrawn node that a new child inherits is now that
+    child's: its composition obligation moves over."""
+    inherited, back = _revived(before, after)
+    for cid, w in sorted(inherited.items()):
+        if after["nodes"][cid]["status"] != "frozen":
             continue
-        for k, o in sorted(gl["retired"].items()):
-            if o["node"] == w and o["kind"] == "composition":
+        for k in before["nodes"][w].get("retired_obligations", []):
+            o = gl["retired"].get(k)
+            if o and o["kind"] == "composition" and o["node"] == w:
                 gl["obligations"][f"composition:{cid}:{k.rsplit(':', 1)[1]}"] = dict(o, node=cid, survived_from=k)
-    revived = {n for n, v in tree["nodes"].items() if v.get("revived") and v["status"] != "withdrawn"}
-    for k, o in sorted(gl["retired"].items()):
-        if o["node"] in revived and k not in gl["obligations"]:
-            gl["obligations"][k] = dict(o)
+    for d in sorted(back):
+        for k in before["nodes"][d].get("retired_obligations", []):
+            if k in gl["retired"] and k not in gl["obligations"]:
+                gl["obligations"][k] = dict(gl["retired"][k])
 
 
 def subtree_withdrawn(tree, nid):
@@ -805,21 +844,43 @@ def check(run, node, d, step=None):
     return res
 
 
-def _check_split(run, ins, node, p, rel, res):
-    g = res["gates"]
-    tree = _candidate_tree(run, node, p, rel)
-    # lessons: structured constraints recorded at this node or an ancestor (§14.5)
+def _split_lessons(run, tree, node, owns):
+    """The structured lessons at node and its ancestors against a split of node whose
+    children (ids in `owns`) own the given concerns (§14.5)."""
     for anc in _ancestors(tree, node):
         for l in lessons_of(run, tree, anc)["lessons"]:
             if l.get("kind") == "ban-contract":
-                for cid in p["children"]:
+                for cid in sorted(owns, key=_idkey):
                     if contract_key(run, tree, cid) in l.get("contracts", []):
                         raise Rejected("lessons", f"lesson at {anc}: {cid}'s contract was banned by a climb "
                                                   f"({l.get('why', 'too weak for its parent')})")
             if l.get("kind") == "same-child":
-                owners = [cid for cid, c in p["children"].items() if set(l["members"]) & set(c.get("owns", []))]
+                owners = [cid for cid, o in owns.items() if set(l["members"]) & set(o)]
                 if len(set(owners)) > 1:
-                    raise Rejected("lessons", f"lesson at {anc}: {l['members']} must be in one child, proposal splits them over {owners}")
+                    raise Rejected("lessons", f"lesson at {anc}: {l['members']} must be in one child, the split puts them in {owners}")
+
+
+def _check_split(run, ins, node, p, rel, res):
+    g = res["gates"]
+    tree = _candidate_tree(run, node, p, rel)
+    # lessons: structured constraints recorded at this node or an ancestor (§14.5)
+    _split_lessons(run, tree, node, {cid: c.get("owns", []) for cid, c in p["children"].items()})
+    # a revived split is held to the same nogoods and lessons as a new one, at its new place
+    _, back = _revived(run.tree(), tree)
+    for d in sorted([c for c in p["children"] if tree["nodes"][c].get("survived_from")] + sorted(back), key=_idkey):
+        v = tree["nodes"][d]
+        if v["status"] != "frozen":
+            continue
+        why = f"{d} would inherit {v['survived_from']}'s split; mark it \"fresh\": true to start over" \
+            if v.get("survived_from") else f"{d} would come back with its split"
+        if v["split"].get("digest") in nogoods(run, d, tree):
+            raise Rejected("lessons", f"{why}, but that split is a nogood at {d}'s contract (§14.5)")
+        rec = canon.load(run.p(v["split"]["proposal"], "proposal.json"), {}) if v["split"].get("proposal") else {}
+        owns = {cid: (rec.get("children", {}).get(cid) or {}).get("owns", []) for cid in v["split"]["children"]}
+        try:
+            _split_lessons(run, tree, d, owns)
+        except Rejected as e:
+            raise Rejected("lessons", f"{why}, but: {e.detail}")
     # Lean shape of the child contracts: forbidden constructs, allowed mentions
     lean = []
     for cid in p["children"]:
@@ -1004,7 +1065,7 @@ def freeze(run, node, d, c):
         raise Rejected("end-to-end", _e2e_rejects(e2e))
     # grades
     gl = canon.json.loads(canon.json.dumps(run.grades()))
-    _revive_grades(cand, gl)
+    _revive_grades(tree, cand, gl)
     comp = grades.grade_of({"lean_universal": c["gates"]["composition"]})
     gl["obligations"][f"composition:{node}:{c['digest'][:12]}"] = {
         "node": node, "kind": "composition", "grade": comp, "basis": {},
@@ -1177,10 +1238,12 @@ def _withdraw(run, target, why):
     tree = run.tree()
     gone = subtree(tree, target)[1:]
     gl = canon.json.loads(canon.json.dumps(run.grades()))
+    retired = {}
     for k in sorted(gl["obligations"]):
         o = gl["obligations"][k]
         if o["node"] in gone or (o["node"] == target and o["kind"] == "composition"):
             gl["retired"][k] = gl["obligations"].pop(k)
+            retired.setdefault(o["node"], []).append(k)
     carried = []
     for g in gone:
         les = lessons_of(run, tree, g)
@@ -1189,6 +1252,8 @@ def _withdraw(run, target, why):
     for g in gone:
         tree["nodes"][g]["withdrawn_from"] = tree["nodes"][g]["status"]     # what §14.4 may revive
         tree["nodes"][g]["status"] = "withdrawn"
+        tree["nodes"][g]["retired_obligations"] = retired.get(g, [])     # and what comes back with it
+        tree["nodes"][g].pop("revived", None)
     t = tree["nodes"][target]
     digest = t.get("split", {}).get("digest")
     t["status"] = "open"

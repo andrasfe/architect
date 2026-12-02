@@ -67,7 +67,8 @@ Gates, in order (the first failure is reported):
 `reusable` the withdrawn leaves and splits below the node, with their contract files. A child
 whose contract reuses one of them verbatim (node ids in the text do not matter) and has the
 same interface inherits that work: its leaf, or its whole subtree. The inherited code still
-passes this split's gates. Set `"fresh": true` on a child to refuse the inheritance.
+passes this split's gates, and every split that comes back is checked against the nogoods
+and lessons at its new place; if one fails, the rejection says so. Set `"fresh": true` on a child to refuse the inheritance.
 
 ## implement: a leaf for an open node (`proposal.json` with `"kind": "leaf"`)
 
