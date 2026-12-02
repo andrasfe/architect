@@ -233,9 +233,11 @@ The enterprise strategy says: serve `N` with the Tax API. The step is:
 
 Step 2 is **specification matching** in the sense of Zaremski and Wing [ZW97]. Their
 "plug-in match" between a required specification `(pre_N, post_N)` and an offered one
-`(pre_A, post_A)` is: `pre_N ⇒ pre_A` (we only call it where it is defined) and
-`pre_N ∧ post_A ⇒ post_N` (what it promises is enough for us). That is the usual refinement
-condition [Back98] and exactly the composition obligation of §5.3. What is new here is only
+`(pre_A, post_A)` is `pre_N ⇒ pre_A` and `post_A ⇒ post_N`; their "guarded plug-in match"
+weakens the second part to `pre_A ∧ post_A ⇒ post_N`. The check used here is the slightly
+weaker refinement condition [Back98]: `pre_N ⇒ pre_A` (we only call it where it is defined)
+and `pre_N ∧ post_A ⇒ post_N` (what it promises is enough for us). That is the composition
+obligation of `DESIGN.md` §5.3. What is new here is only
 that the offered specification is someone else's, and that representation changes in
 between (§4.3).
 
@@ -306,9 +308,11 @@ interface that can then be matched against that vertical's API. Inputs to the de
 
 The decomposer may propose a split; it is still checked like any other (§5.3), and a split
 that turns out to be wrong is withdrawn (§6.4). Industrial LLM work points the same way:
-LegacyTranslate (ING, about 2.5 million lines of PL/SQL to Java) found that without
-explicit grounding in the bank's internal APIs, essentially no generated code compiled, and
-with it, about a third passed the tests [Mot26]. A frozen contract tree adds what that
+LegacyTranslate, from a European financial institution migrating about 2.5 million lines of
+PL/SQL to Java onto shared internal APIs, reports on 68 sampled snippets that a plain LLM
+produced no code that compiled in the target framework. Retrieved in-house examples raised
+that to 45.6% compiling and 30.9% passing the tests, and an API-grounding and a refinement
+agent raised it to 52.9% and 33.8% [Mot26]. A frozen contract tree adds what that
 pipeline lacks: an acceptance criterion stronger than "compiles and passes the tests we
 had" [Zha26].
 
@@ -489,7 +493,7 @@ machine-checkable. Three refinements turn it into a good request:
 
 * **Ask for no more than the roots need.** `K_N` should be the weakest contract with which
   the parent's composition proof still goes through, not everything the old code does. This
-  is the caller-sufficient contract of `RELATED_WORK.md` §2.4, and Charalambous et al. show
+  is the caller-sufficient contract of `RELATED_WORK.md` §2.5, and Charalambous et al. show
   that a one-sided, partial contract is enough to establish that callers see no change
   [Cha26]. It keeps the old code's accidents out of the new API.
 * **A human reviews it.** Which pinned behaviours are business rules, and which are
@@ -692,7 +696,7 @@ tooling and belong to the orchestrator.
 |---|---|---|---|
 | Assume-guarantee contracts | [Ben18], [Aba95], [Jon83] | conditional statements; rely conditions for other writers | assumptions as signed, digested, graded entries in a lock file |
 | Interface theories | [dAH01], [Xia20] | API dialogue as a protocol; hiding of internal actions | sanctioned channels tied to frozen effect trees |
-| Component retrieval | [ZW97], [Zho10] | plug-in match as the substitution test | the match is against harvested, frozen contracts and checked in Lean |
+| Component retrieval | [ZW97], [Zho10] | plug-in-style match (refinement) as the substitution test | the match is against harvested, frozen contracts and checked in Lean |
 | Bidirectional transformations, data exchange | [Fos07], [Fag05] | lens laws for adapters; meaning of schema mappings | lens laws as proof obligations on lifted JVM bytecode |
 | DDD and integration patterns | [Eva03], [HW03], [KZ20] | bounded contexts, anticorruption layer, canonical model | these become checkable objects: interfaces with contracts and couplings |
 | Legacy-to-service migration | [Kha13], [RL15], [Fri19], [Abd21], [Kal21], [Fow04] | process knowledge, identification techniques, strangler fig | correctness criterion stronger than tests at each step |
@@ -721,7 +725,7 @@ microservice refactoring [Fri19, Abd21] describe process and identification tech
 treat correctness as testing. The formal work on contracts and interface theories [Ben18,
 dAH01] gives the reasoning principles, but is not applied to legacy migration toward
 existing services. A recent survey of LLM-assisted migration [Zha26] finds that most
-acceptance evidence is "builds and passes the supplied tests". We found no work that
+acceptance evidence is build success, the supplied tests, or proxies for them. We found no work that
 combines the three; that is the gap this note addresses. This is a statement about what we
 found, not a proof of absence.
 
@@ -762,7 +766,7 @@ Peer-reviewed unless marked *preprint*. Keys not listed here ([Ben18], [Jon83], 
   [doi](https://dx.doi.org/10.1145/503209.503226)
 * [ZW97] A. Moormann Zaremski, J. M. Wing. Specification matching of software components.
   *ACM TOSEM* 6(4), 1997.
-  [link](https://www.cs.cmu.edu/Groups/venari/tosem97.html)
+  [pdf](https://www.cs.columbia.edu/~wing/publications/ZaremskiWing97.pdf)
 
 **Mappings between representations**
 
@@ -799,10 +803,10 @@ Peer-reviewed unless marked *preprint*. Keys not listed here ([Ben18], [Jon83], 
   [link](https://www.igi-global.com/chapter/content/72212)
 * [RL15] M. Razavian, P. Lago. A systematic literature review on SOA migration. *Journal of
   Software: Evolution and Process* 27(5), 2015.
-  [catalogue](https://eld.bl.uk/catalog/100025886098_0x000001)
+  [doi](https://doi.org/10.1002/smr.1712)
 * [Fri19] J. Fritzsch, J. Bogner, A. Zimmermann, S. Wagner. From monolith to microservices:
-  a classification of refactoring approaches. *DEVOPS 2018*, LNCS 11350, 2019.
-  [arXiv](https://arxiv.org/abs/1807.10059)
+  a classification of refactoring approaches. *DEVOPS 2018*, LNCS 11350, pp. 128–141, 2019.
+  [doi](https://doi.org/10.1007/978-3-030-06019-0_10), [arXiv](https://arxiv.org/abs/1807.10059)
 * [Abd21] M. Abdellatif, A. Shatnawi, H. Mili, N. Moha, G. El Boussaidi, G. Hecht, J. Privat,
   Y.-G. Guéhéneuc. A taxonomy of service identification approaches for legacy software
   systems modernization. *Journal of Systems and Software* 173, 2021.
@@ -811,7 +815,7 @@ Peer-reviewed unless marked *preprint*. Keys not listed here ([Ben18], [Jon83], 
 **Data across services**
 
 * [GS87] H. Garcia-Molina, K. Salem. Sagas. *SIGMOD 1987*.
-  [link](https://bibtex.github.io/SIGMOD-1987-Garcia-MolinaS.html)
+  [doi](https://doi.org/10.1145/38713.38742)
 * [Lai21] R. Laigner, Y. Zhou, M. A. V. Salles, Y. Liu, M. Kalinowski. Data management in
   microservices: state of the practice, challenges, and research directions. *PVLDB* 14(13),
   2021. [arXiv](https://arxiv.org/abs/2103.00170)
@@ -826,8 +830,9 @@ Peer-reviewed unless marked *preprint*. Keys not listed here ([Ben18], [Jon83], 
   [link](https://www.microsoft.com/en-us/research/publication/restler-stateful-rest-api-fuzzing/)
 * [Arc19] A. Arcuri. RESTful API automated test case generation with EvoMaster. *ACM TOSEM*
   28(1), 2019. [arXiv](https://arxiv.org/abs/1901.01538)
-* [Sch25] G. Schwarz et al. Ensuring syntactic interoperability using consumer-driven
-  contract testing. *Software Testing, Verification and Reliability*, 2025, e70006.
+* [Sch25] G.-D. Schwarz, F. Quast, D. Riehle. Ensuring syntactic interoperability using
+  consumer-driven contract testing. *Software Testing, Verification and Reliability* 35(5),
+  2025, e70006.
   [link](https://cris.fau.de/publications/347187489)
 
 **LLM-driven migration**

@@ -36,9 +36,9 @@ The nearest neighbours, and what each lacks relative to this project:
 | ENCRUST [Sim26] | a "live scaffold": the program compiles and passes tests at every step; wrappers keep old callers working | evidence is tests only; function-by-function translation, not re-architecture |
 | R2C2 [Kim26] | AI agents write refinement proofs, the prover checks them; a "common abstraction" relates two data representations | proves one function translation at a time; C to Rust via LLVM IR, not Java |
 | Partial Contracts Suffice [Cha26] | LLM-inferred contracts, enforced against the old version, used to prove a change preserves what callers see | regression check of one patch; C with a model checker; no hierarchy |
-| Agentic verified optimization [Ye26b] | the old implementation is the specification; agent proves the new one equal, in Lean | pure functions only (no I/O, no heap objects); no change of architecture |
+| Agentic verified optimization [Ye26b] | the old implementation is the specification; agent proves the new one equal, in Lean | Lean functions only (no I/O or foreign calls, no JVM-style heap objects); no change of architecture |
 | Abstract execution [Ste19] | proves program transformations with the changed parts left abstract | rule-level proofs in KeY; no automated pipeline over a whole system |
-| Vero [Ye26a] | repository-scale code-and-proof in Lean 4, with frozen specs and anti-cheating checks | specifications are written by curators; no legacy code; no refactoring |
+| Vero [Ye26a] | repository-scale code-and-proof in Lean 4, with frozen specs and anti-cheating checks | specifications come from existing verified projects or are drafted and curated by the benchmark's authors; no legacy code; no refactoring |
 
 So the novelty is not any single technique. It is the **combination**, and in particular three
 things that this survey did not find elsewhere: (a) the hybrid program as a first-class,
@@ -52,8 +52,9 @@ production JVM. §3 below states these claims more carefully.
 * Every work cited here was looked up and its existence confirmed (publisher page, DBLP-style
   record, author page or arXiv) before it was cited. Links are in §5.
 * For the recent arXiv preprints (2026), the claims summarised here were read from the paper
-  itself, not from the abstract alone. **They are preprints and have not been peer reviewed**
-  unless marked otherwise. Treat their numbers as the authors' claims.
+  itself, not from the abstract alone, and were then checked a second time by an independent
+  reviewer, whose corrections are included. **They are preprints and have not been peer
+  reviewed** unless marked otherwise. Treat their numbers as the authors' claims.
 * Classic works are summarised from their well-known content. Where `DESIGN.md` §11 already
   covers a classic, this survey adds only what it changes in the design.
 * The survey ties each finding to what jvm2lean supports today (at `d84481a`, per `DESIGN.md`
@@ -81,7 +82,7 @@ outcomes. It can arise for **external effects** whose order the abstract contrac
 (§3.6, §9.3), and for concurrency (§9.6). Worth one sentence in §4.2.
 
 **Recent.** "Refactoring-as-Propositions" [Pre26] turns refactorings of hybrid (cyber-physical)
-systems into proved refinements in differential refinement logic, inside KeYmaera X's small
+systems into proved refinements in differential refinement logic, on top of KeYmaera X's small
 kernel, and shows that a local change can be proved locally while the system-level property
 transfers automatically. It is the closest recent formal statement of "a refactoring is a
 refinement the kernel checks", though for a very different domain. Its notion of a *ghost
@@ -106,8 +107,9 @@ confinement as the side condition of §4.1 and cite [Ban05] as the theorem that 
 **Recent.** R2C2 [Kim26] relates C and Rust data through a *common abstraction*: a list, a
 string, a record, a file state, with a representation predicate per language and library
 specifications stated over the abstract value. This is the same move as §4.1, made in 2026 for
-translation validation, and it worked on 486 of 519 benchmark translations. It is good evidence
-that observer-defined (or abstraction-defined) state scales to agent-written proofs.
+translation validation, and it worked on 486 of 519 benchmark translations. The programs are
+small (13 lines on average, one public function each), so this is evidence that
+abstraction-defined state works for agent-written proofs, not yet that it scales.
 
 ### 2.3 Layered verified systems
 
@@ -168,12 +170,6 @@ in §5.6.
     caller-sufficiency barely changed tightness) suggest that is a good stopping point;
   * its depth-bounded closure (precise contracts near the change, "havoc everything"
     contracts at the boundary) is a lightweight version of the frontier.
-* **Whiel** [Com26] is a neurosymbolic relational verifier whose answers are **Lean-checked
-  certificates** for validity or invalidity, with an LLM only proposing loop invariants. Its
-  architecture (untrusted proposer, symbolic checker, LLM-free Lean certifier) is the same
-  trust split the design uses, and its ablation (direct Lean proofs by the LLM solved 23% of
-  tasks; the harnessed loop solved 85%) argues for giving agents structured obligations
-  rather than raw Lean goals.
 
 ### 2.6 Verifying refactorings and incremental migration
 
@@ -239,9 +235,10 @@ all small client heaps with aliasing, rather than hand-picked cases.
 ### 2.9 External effects
 
 **Interaction trees** [Xia20] represent effectful programs as trees of questions to the
-environment and answers. `DESIGN.md` §3.6 already cites them. R2C2 [Kim26] uses them for file
-I/O in its refinement proofs, which is evidence that the representation works for refinement
-between two programs with effects, the situation of §5.6.
+environment and answers. `DESIGN.md` §3.6 already cites them. R2C2 [Kim26] builds on an
+interaction-tree semantics of LLVM IR and models file operations as events in one case study
+(its authors do not claim full I/O support). That is early evidence that the representation
+works for refinement between two programs with effects, the situation of §5.6.
 
 ### 2.10 Architecture that leaks: full abstraction
 
@@ -281,8 +278,9 @@ mutants. The test-oracle survey [Bar15] frames the general problem.
   each specification**.
 * **DafnyCert** [Sil26] produces checkable certificates of specification strength: *weak* =
   a second implementation that also verifies plus an input where the two differ; *strong* = a
-  verified harness showing at most one output per input. On two benchmarks, 70% of single-
-  method specifications labelled "strong" were certified weak.
+  verified harness showing at most one output per input. On VeriEquivBench, whose labels were
+  assigned by an LLM, 70.2% (252 of 359) of single-method specifications labelled "strong"
+  were certified weak; on the human-labelled Dafny-Synthesis set, 19 of 218 were.
 
 **For this design.** The design already has most of the defences, which is worth saying in the
 paper: realizability witnesses (§5.4) are [Sos26]'s recommended fix; `post` must reject
@@ -309,7 +307,7 @@ messages (Isabelle). Lean Copilot [Son24] puts LLM suggestions inside Lean. Auto
 generates proofs for Rust code in Verus. Benchmarks moved from single functions (VERINA
 [Ye25], DafnyBench [Lou24]) to repositories.
 
-**Repository scale.** **Vero** [Ye26a] is the first benchmark for joint code-and-proof
+**Repository scale.** **Vero** [Ye26a] describes itself as the first benchmark for joint code-and-proof
 synthesis across multi-module Lean 4 repositories (43 instances, 2,705 specifications).
 Findings that matter here:
 
@@ -319,8 +317,8 @@ Findings that matter here:
 * agents with freedom to change the implementation sometimes chose simpler, more provable code
   that met the same specifications;
 * Vero's grader **re-renders all frozen content** from the pristine copy (only marked slots
-  are taken from the agent), enforces an **axiom allowlist**, and rejected hundreds of proofs
-  that used `native_decide`. That is independent evidence for jvm2lean's trust rules and for
+  are taken from the agent), enforces an **axiom allowlist**, and rejected 368 specification
+  outcomes at that gate, most of them for `native_decide`. That is independent evidence for jvm2lean's trust rules and for
   checking frozen statements by digest rather than trusting the agent's files.
 
 **Using the old code as the specification.** *Agentic verified optimization* [Ye26b] asks an
@@ -331,8 +329,18 @@ testing against the original, which is the same split as converter plus harness 
 exclude I/O and opaque effects, and their equivalence is plain function equality, so heap
 objects and representation change across a boundary are out of their scope.
 
+**Certificates instead of trust.** **Whiel** [Com26] verifies imperative programs over
+relational databases: Hoare triples whose states are database instances, with many tasks
+encoding query equivalence. ("Relational" here means relational data, not the two-program
+logics of §2.5.) Its answers are **Lean-checked certificates** of validity or invalidity; an
+LLM only proposes invariant clauses or candidate counterexamples. Its architecture (untrusted
+proposer, symbolic checker, LLM-free Lean certifier) is the same trust split the design uses,
+and its baseline comparison (direct Lean proofs by the same LLM solved 23% of 86 tasks; the
+harnessed loop solved 85%) argues for giving agents structured obligations rather than raw
+Lean goals.
+
 **Spec-first engineering.** Hickey [Hic26] argues that once agents write code and proofs, the
-specification becomes the only artifact humans review, and proposes CI gates (no axioms,
+specification becomes the primary artifact humans write and review, and proposes CI gates (no axioms,
 vacuity witness, mutation of the implementation must break the proof, litmus vectors). The
 proposal is architectural (several parts are marked as not yet built), but its gate list is
 close to `DESIGN.md` §6 to §8, which is useful for positioning.
@@ -355,12 +363,37 @@ observers precisely so they survive.
 ### 2.14 Program verification in Lean
 
 Aeneas [Ho22] translates safe Rust into pure functional code in Lean (and other provers);
-2026 reports describe scaling it to production cryptographic Rust. Cedar [Dis24] keeps its
+a 2026 technical report describes scaling it to production cryptographic Rust (Microsoft's
+SymCrypt), with agents writing proofs that the Lean kernel checks [Ho26]. Cedar [Dis24] keeps its
 model and proofs in Lean. Iris in Lean [IrisL26] and Whiel [Com26] are 2026 additions. The
 2026 Lean ecosystem also includes agentic provers built for real code [Easy26]. jvm2lean's
 position is distinct: it does not translate source into idiomatic Lean functions; it converts
 **bytecode into terms over a small JVM model** and proves facts about runs. That keeps the
 trusted base to the model plus the kernel, at the price of harder proofs (lifting, §0.1).
+
+### 2.15 Backtracking and search over decompositions
+
+`DESIGN.md` §14 (what to do when a lower level reveals a problem with a higher one) and §15
+(the process as a search) draw on older work that the sections above do not cover. It is
+listed here so that every source the design names has a checked reference. `DESIGN.md` §11
+says what is taken from each.
+
+* **Top-down as the record, not the order of discovery.** Parnas and Clements [Par86] argue
+  that a design is never derived top-down in practice, but should be documented as if it
+  had been. Nuseibeh's Twin Peaks [Nus01] develops requirements and architecture together.
+  Boehm's spiral model [Boe88] spends effort first on the riskiest unknowns.
+* **Feasibility.** Morgan [Mor90] treats a specification that no program can meet (a
+  "miracle") as something to detect before building on it, which is what the realizability
+  witness does.
+* **Climbing to the cause.** Dependency-directed backtracking [Sta77] returns to the
+  decision that caused a failure, not the most recent one. GRASP [Mar99] made this standard
+  in SAT solving, with non-chronological backjumping and learned clauses. CEGAR [Cla00]
+  uses a failure at the concrete level to refine the abstraction above it.
+* **Search over alternative decompositions.** AND/OR graph search goes back to Nilsson
+  [Nil71] and to Martelli and Montanari [Mar73]. HTN planning [Ero94] refines abstract tasks
+  into subtasks by alternative methods. HyperTree Proof Search [Lam22] runs a learned
+  best-first search over goal and subgoal hypertrees. UCT [Koc06] is the standard rule for
+  balancing promising choices against untried ones.
 
 ## 3. Novelty, stated carefully
 
@@ -454,8 +487,9 @@ or arXiv.
   [link](https://cgi.cse.unsw.edu.au/~kleing/papers/sosp09.html)
 * [Man05] J. Manson, W. Pugh, S. Adve. The Java memory model. *POPL* 2005.
   [doi](https://www.doi.org/10.1145/1040305.1040336)
-* [IrisL26] Iris in Lean. 2026, *preprint* (authors from NYU, Aarhus, ETH Zürich, ENS
-  Paris-Saclay, ISTA, Chalmers). [arXiv](https://arxiv.org/abs/2609.24252)
+* [IrisL26] M. de Medeiros, S. Stepanenko, Z. Liu, O. Soeser, F. Leal, A. Tang, M. Vistrup,
+  R. Jung, M. Carneiro, J. Tassarotti, M. Sammler, L. Birkedal. Iris in Lean. 2026,
+  *preprint*. [arXiv](https://arxiv.org/abs/2609.24252)
 
 **Regression verification, relational logics, translation validation**
 
@@ -526,7 +560,7 @@ or arXiv.
 **Specifications: harvesting and strength**
 
 * [Bar15] E. Barr et al. The oracle problem in software testing: a survey. *IEEE TSE* 41(5),
-  2015. [link](https://discovery-pp.ucl.ac.uk/id/eprint/1471263)
+  2015. [dblp](https://dblp.org/rec/journals/tse/BarrHMSY15.html)
 * [Bla18] A. Blasi et al. Translating code comments to procedure specifications (Jdoctor).
   *ISSTA* 2018. [link](https://homes.cs.washington.edu/~mernst/pubs/comments-specs-issta2018-abstract.html)
 * [End24] M. Endres et al. Can large language models transform natural language intent into
@@ -544,16 +578,19 @@ or arXiv.
 
 **LLM-assisted proof and verified code generation**
 
-* [Easy26] EasyProver: scaling Lean theorem proving for real-world code verification. 2026,
-  *preprint* (AWS, Case Western Reserve). [arXiv](https://arxiv.org/abs/2610.38174)
+* [Easy26] D. Ganguly, D. Raghunathan, D. Jovanović, V. Singh, S. Kong, A. Tomb, A. Goel,
+  F. Erata, S. Bayless. Scaling Lean theorem proving for real-world code verification
+  (EasyProver). 2026, *preprint*. [arXiv](https://arxiv.org/abs/2610.38174)
 * [Fir23] E. First, M. Rabe, T. Ringer, Y. Brun. Baldur: whole-proof generation and repair with
   large language models. *ESEC/FSE* 2023. [arXiv](https://arxiv.org/abs/2303.04910)
 * [Hic26] J. Hickey. Modern software engineering with verification agents: a spec-first
-  architecture. 2026, *preprint*. [arXiv](https://arxiv.org/abs/2611.02285)
-* [Lou24] C. Loughridge et al. DafnyBench: a benchmark for formal software verification. 2024.
+  architecture for autonomous synthesis, verification IRs, and organizational scale. 2026,
+  *preprint*. [arXiv](https://arxiv.org/abs/2611.02285)
+* [Lou24] C. Loughridge et al. DafnyBench: a benchmark for formal software verification. 2024,
+  *preprint*.
   [arXiv](https://arxiv.org/abs/2406.08467)
 * [Son24] P. Song, K. Yang, A. Anandkumar. Lean Copilot: large language models as copilots for
-  theorem proving in Lean. 2024. [arXiv](https://arxiv.org/abs/2404.12534)
+  theorem proving in Lean. 2024, *preprint*. [arXiv](https://arxiv.org/abs/2404.12534)
 * [Yan24] C. Yang et al. AutoVerus: automated proof generation for Rust code. *OOPSLA* 2025.
   [arXiv](https://arxiv.org/abs/2409.13082)
 * [Ye25] Z. Ye et al. VERINA: benchmarking verifiable code generation. *ICLR* 2026.
@@ -570,7 +607,42 @@ or arXiv.
 * [Rin21] T. Ringer et al. Proof repair across type equivalences (PUMPKIN Pi). *PLDI* 2021.
   [arXiv](https://arxiv.org/abs/2010.00774)
 
+**Backtracking and search**
+
+* [Boe88] B. W. Boehm. A spiral model of software development and enhancement. *IEEE
+  Computer* 21(5), 1988. [doi](https://doi.org/10.1109/2.59)
+* [Cla00] E. Clarke, O. Grumberg, S. Jha, Y. Lu, H. Veith. Counterexample-guided abstraction
+  refinement. *CAV* 2000. [doi](https://doi.org/10.1007/10722167_15)
+* [Ero94] K. Erol, J. Hendler, D. S. Nau. HTN planning: complexity and expressivity. *AAAI*
+  1994. [pdf](https://cdn.aaai.org/AAAI/1994/AAAI94-173.pdf)
+* [Koc06] L. Kocsis, C. Szepesvári. Bandit based Monte-Carlo planning. *ECML* 2006.
+  [doi](https://doi.org/10.1007/11871842_29)
+* [Lam22] G. Lample, T. Lacroix, M.-A. Lachaux, A. Rodriguez, A. Hayat, T. Lavril, G. Ebner,
+  X. Martinet. HyperTree proof search for neural theorem proving. *NeurIPS* 2022.
+  [arXiv](https://arxiv.org/abs/2205.11491)
+* [Mar73] A. Martelli, U. Montanari. Additive AND/OR graphs. *IJCAI* 1973.
+  [link](https://ijcai.org/proceedings/1973/1)
+* [Mar99] J. P. Marques-Silva, K. A. Sakallah. GRASP: a search algorithm for propositional
+  satisfiability. *IEEE Transactions on Computers* 48(5), 1999.
+  [dblp](https://dblp1.uni-trier.de/rec/journals/tc/Marques-SilvaS99.html)
+* [Mor90] C. Morgan. *Programming from Specifications.* Prentice Hall, 1990. (Book.)
+  [link](https://www.cs.ox.ac.uk/publications/books/PfS/)
+* [Nil71] N. J. Nilsson. *Problem-Solving Methods in Artificial Intelligence.* McGraw-Hill,
+  1971. (Book; no link.)
+* [Nus01] B. Nuseibeh. Weaving together requirements and architectures. *IEEE Computer*
+  34(3), 2001. [doi](https://doi.org/10.1109/2.910904)
+* [Par86] D. L. Parnas, P. C. Clements. A rational design process: how and why to fake it.
+  *IEEE Transactions on Software Engineering* SE-12(2), 1986.
+  [doi](https://doi.org/10.1109/TSE.1986.6312940)
+* [Sta77] R. M. Stallman, G. J. Sussman. Forward reasoning and dependency-directed
+  backtracking in a system for computer-aided circuit analysis. *Artificial Intelligence*
+  9(2), 1977. [MIT memo](https://dspace.mit.edu/handle/1721.1/6255)
+
 **Lean program verification**
 
 * [Ho22] S. Ho, J. Protzenko. Aeneas: Rust verification by functional translation. *ICFP* 2022.
   [arXiv](https://arxiv.org/abs/2206.07185)
+* [Ho26] S. Ho, C. Fournet, J. Protzenko, M. Naehrig, J. Clune, P. Longa, G. Boisseau,
+  F. Leal Sánchez, A. Fromherz, A. Delignat-Lavaud. Scaling verification of cryptographic
+  software with Aeneas, Rust, and Lean. 2026, *preprint* (draft technical report).
+  [arXiv](https://arxiv.org/abs/2609.15648)
