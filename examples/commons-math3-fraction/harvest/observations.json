@@ -1,0 +1,18 @@
+{
+  "_doc": "Observation completeness (DESIGN.md §7.2): per observation kind, whether a root statement pins it (pinned) or the refactoring may change it (free). Signed with roots.lock.",
+  "all fifteen entries": {
+    "effects": "none (no external effect channels)",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned: MathArithmeticException where a statement allows a throw, no other exception for non-null arguments",
+    "null arguments": "free (outside every statement; the old code throws NullArgumentException or NullPointerException)",
+    "frame": "pinned: Fraction is immutable, receivers and arguments unchanged",
+    "identity of returned fractions": "free (only getNumerator() and getDenominator() are observed; the old code returns this, or shared constants such as Fraction.ZERO, for some inputs)",
+    "value": "pinned through getNumerator() and getDenominator(), in lowest terms with a positive denominator"
+  },
+  "add(int), subtract(int)": {
+    "value beyond int range": "free: the old code wraps silently when numerator ± i·denominator leaves int range (a latent bug, see R6, R7); a refactoring may fix it by throwing or by returning the exact value"
+  },
+  "doubleValue()": {
+    "value": "pinned: (double) numerator / (double) denominator, bit for bit"
+  }
+}
