@@ -510,5 +510,31 @@ class Explain(unittest.TestCase):
         self.assertFalse([x for x in got if x[0] == "N3"])
 
 
+class Capabilities(unittest.TestCase):
+    """capabilities.json is well formed: every probe can run, every gate names known ones."""
+    def test_manifest(self):
+        import re
+        from architect import jvm2lean
+        m = jvm2lean.manifest()
+        for name, cap in m["capabilities"].items():
+            p = cap["probe"]
+            self.assertIn(p["kind"], ("tool", "checkout", "pinned_jdk", "file", "glob", "lean_symbol", "grep"), name)
+            if "regex" in p:
+                re.compile(p["regex"])
+        for gate, need in m["gates"].items():
+            self.assertTrue(set(need) <= set(m["capabilities"]), gate)
+
+    def test_probes_on_a_fake_checkout(self):
+        import tempfile
+        from architect import jvm2lean
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, "JVM"))
+        with open(os.path.join(d, "JVM", "Facts.lean"), "w") as f:
+            f.write("structure HasGlue (Q : Program) : Prop where\n")
+        caps = jvm2lean.capabilities(d)
+        self.assertTrue(caps["blocksim_any_program"]["ok"])
+        self.assertFalse(caps["traced_run"]["ok"])
+
+
 if __name__ == "__main__":
     unittest.main()

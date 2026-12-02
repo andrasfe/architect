@@ -1515,6 +1515,35 @@ They are defined in `ENTERPRISE_APIS.md` §11.
 6. G-6, G-8, G-9, G-14: effects, aliasing generators, concurrency, spec coverage, as the
    subjects need them.
 
+### 12.3a Status at the m12 cycle (2026-12-02)
+
+architect's pin moved to jvm2lean `7db7ed4` (branch `m12`, which merges into `main` with the
+next pipeline cycle). There, these gaps are closed upstream. Each is detected at run time by
+a probe in `capabilities.json`, not assumed:
+
+| gap | issue | what landed | probe |
+|---|---|---|---|
+| G-1 | #1 | `JVM/Entry.lean`: `Resolves`, entries by name, `Resolves.unique` | `def Resolves` |
+| G-2 | #2 | `RunsEntry` for instance methods, receiver first | `def RunsEntry` |
+| G-3 | #3 | `JVM.HasGlue Q c g m h`, `calls_iff_of` for any `Q` (static methods) | `structure HasGlue` |
+| G-4 | #9 | `Specs/JDKString.lean`: `strUnits_iff_observed` (field form iff observer form) | that theorem |
+| G-7 | #5 | `jvm2lean compare`: two versions through observers, unobservable channels named | `case "compare"` |
+| G-8 | #11 | aliased-argument and sequence cases (`-Djvm2lean.extra`) | `jvm2lean.extra` |
+| G-10 | #6 | Apache Commons Lang as a lifted subject with `Specs/CommonsLang` | `Specs/CommonsLang*` |
+| G-11 | #7 | `tests2lean` for `String` literals, `assertSame`, `assertNull` | (no gate needs it yet) |
+| G-14 | #15 | `jvm2lean speccover` and the `spec_gaps.json` ratchet | `case "speccover"` |
+| G-15 | #10 | `indexOf_units`, `regionMatches_runs`, `StringBuilder` lemmas, on stated domains | those theorems |
+| (G-6 part) | #12 | record a method's network exchanges on HotSpot, replay them in `Env` | `case "record"` |
+| (G-9 part) | #13 | client and HTTP server over loopback, run on the threaded machine; proofs still need G-9 | (documentation) |
+
+Still open: G-6 (`runT`, #4), G-12 (`Client`, `bootHeap`, #8), G-9 (rely-guarantee, #14),
+and the HTTP-level lemmas (#16, #17). Two limits that matter for architect: the JDK lemmas
+hold on stated domains only (for example `regionMatches` up to 7 bytes, Latin-1), so a proof
+that uses them is graded on those domains (§8.1); and `calls_iff_of` covers static methods
+only, so composition through an instance method still waits. Nothing in the cloud container
+runs Lean, so every Lean-backed gate still reports "unavailable" there; the probes say which
+gates would run on a machine with Lean and the pinned JDK.
+
 ### 12.4 Gaps found in review
 
 | id | gap | needed for | size |

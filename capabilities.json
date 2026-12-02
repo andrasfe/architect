@@ -30,7 +30,7 @@
     "blocksim_any_program": {
       "what": "BlockSim certificates for any program that contains the method (composition with children abstract, for all programs)",
       "issue": 3,
-      "probe": {"kind": "lean_symbol", "dirs": ["JVM"], "regex": "def\\s+HasGlue\\b|BlockSimAny"}
+      "probe": {"kind": "lean_symbol", "dirs": ["JVM"], "regex": "structure\\s+HasGlue\\b"}
     },
     "traced_run": {
       "what": "traced interpreter runT, proved equal to run (effects other than stdout)",
@@ -40,7 +40,7 @@
     "version_compare": {
       "what": "harness mode: compare two program versions through chosen observers, on given inputs",
       "issue": 5,
-      "probe": {"kind": "grep", "dirs": ["tools/src", "scripts"], "regex": "compare-versions|compareVersions"}
+      "probe": {"kind": "grep", "dirs": ["tools/src"], "regex": "case\\s+\"compare\""}
     },
     "subject_commons_lang3": {
       "what": "commons-lang3 as a subject with lifting and Specs, not only differential runs",
@@ -55,12 +55,27 @@
     "string_observers": {
       "what": "lemma: the String field decoder equals the length/charAt observer form",
       "issue": 9,
-      "probe": {"kind": "lean_symbol", "dirs": ["JVM", "Specs"], "regex": "JStr_iff|jstr_decoder"}
+      "probe": {"kind": "lean_symbol", "dirs": ["Specs"], "regex": "theorem\\s+strUnits_iff_observed\\b"}
     },
     "jdk_loop_lemmas": {
       "what": "JDK loop lemmas: String.indexOf, String.regionMatches, StringBuilder.append",
       "issue": 10,
-      "probe": {"kind": "lean_symbol", "dirs": ["Specs"], "regex": "String_indexOf_spec|indexOf_correct"}
+      "probe": {"kind": "lean_symbol", "dirs": ["Specs"], "regex": "theorem\\s+(indexOf_units|regionMatches_runs)\\b"}
+    },
+    "aliased_and_sequence_cases": {
+      "what": "harness cases with aliased arguments and sequences of calls (-Djvm2lean.extra)",
+      "issue": 11,
+      "probe": {"kind": "grep", "dirs": ["tools/src"], "regex": "jvm2lean\\.extra"}
+    },
+    "recorded_network": {
+      "what": "record a method's network exchanges on HotSpot and replay them in the model (Env)",
+      "issue": 12,
+      "probe": {"kind": "grep", "dirs": ["tools/src"], "regex": "case\\s+\"record\""}
+    },
+    "spec_coverage": {
+      "what": "mutate the subject's bytecode and list the mutants the specs still admit",
+      "issue": 15,
+      "probe": {"kind": "grep", "dirs": ["tools/src"], "regex": "case\\s+\"speccover\""}
     }
   },
   "gates": {
