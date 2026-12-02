@@ -25,6 +25,7 @@ The document covers:
 | Prior work and what is taken from it | §11 |
 | What jvm2lean supports today and what is missing | §12 |
 | What happens when the bottom of the tree reveals something the top missed | §14 |
+| The process as an AND-OR tree search | §15 |
 
 Lean in this document is a **sketch**. It is written against the names jvm2lean uses
 (`JVM.Program`, `JVM.Env`, `Heap`, `Outcome`, `Runs`, `Calls`, `AReaches`), but it has not
@@ -1168,6 +1169,10 @@ No obligation drops at any step, so no human signature is needed after `roots.lo
 | CEGAR (Clarke et al., CAV 2000) | A failure at the concrete level yields a counterexample that refines the abstraction above it | §14.2 |
 | Morgan, *Programming from Specifications* (feasibility, miracles) | A specification no program meets must be detected before anything is built on it | §14.1 |
 | Boehm's spiral model (1988) | Spend effort early on the riskiest unknowns, with prototypes | §14.4 |
+| AND-OR search and AO\* (Nilsson 1971; Martelli and Montanari 1973) | Solution subtrees in a tree of alternative decompositions, each of which needs all its parts solved | §15 |
+| HTN planning (Erol, Hendler and Nau 1994) | Abstract tasks refined by methods into subtasks, with backtracking over methods | §15 |
+| HyperTree Proof Search (Lample et al., NeurIPS 2022) | Best-first search over goal/subgoal hypertrees, with a learned policy proposing expansions and a learned value guiding selection | §15.3 |
+| MCTS and UCT (Kocsis and Szepesvári 2006) | Selection that balances exploiting promising splits with exploring untried ones | §15.3 |
 
 ---
 
@@ -1457,3 +1462,106 @@ New gaps this section adds to §12:
 | G-26 | Lesson store per node, and a checker that rejects proposals that violate a lesson | S |
 
 (G-17 to G-23 are taken by `ENTERPRISE_APIS.md`.)
+
+---
+
+## 15. The process as an AND-OR tree search
+
+The loop of §5, with the backtracking of §14, is a search over a tree of design decisions.
+It has the shape of an **AND-OR tree search**, the same shape as goal-directed proof search.
+Seeing it that way gives the process a name for each of its moving parts, and it borrows
+decades of work on making such searches efficient.
+
+### 15.1 The mapping
+
+| search concept | in this design |
+|---|---|
+| **OR node**: a choice among alternatives | a node with a frozen contract, and the candidate splits the decomposer proposes for it. One alternative is enough |
+| **AND node**: all parts must succeed | one proposed split: its glue and its children. Every child must be realized |
+| **expansion** | the decomposer proposes a split (§5.2) |
+| **edge cost / check** | composition proof (§5.3) and realizability witnesses (§5.4). A split whose check fails is pruned before it enters the tree |
+| **terminal node** | a leaf whose code is proved and diff-tested (§5.7) |
+| **solution subtree** | one chosen split at every OR node, down to leaves everywhere: the finished architecture |
+| **partial solution** | the current hybrid. The frontier is the set of open OR nodes |
+| **backtracking** | withdrawing a split (§6.4) |
+| **backjumping** | climbing to the ancestor the failure's explanation names (§14.3) |
+| **learned clause / nogood** | a lesson recorded at a node (§14.5) |
+| **cheap rollout** | spike leaves and tracer paths (§14.6) |
+
+The closest relatives are:
+
+* **AO\*** (Nilsson; Martelli and Montanari): best-first search for a minimum-cost solution
+  subtree in an AND-OR graph, propagating cost estimates from children to parents.
+* **HTN planning** (Erol, Hendler and Nau): abstract tasks are refined by "methods" into
+  subtasks, down to primitive actions, and the planner backtracks over methods. Contracts
+  play the role of a method's preconditions and effects. Leaves are primitive actions.
+* **HyperTree Proof Search** (Lample et al. 2022): best-first search over the hypertree of
+  goals and subgoals that tactics produce, with a learned policy proposing tactics and a
+  learned value guiding which goal to expand. This is the nearest match, because here, too,
+  an agent proposes the expansions.
+* **CDCL SAT solving**: backjumping and clause learning, as used in §14.
+* **MCTS / UCT** (Kocsis and Szepesvári): selection that balances trying more of what
+  looked good against trying what has not been tried.
+
+### 15.2 Independence makes the AND nodes cheap
+
+In a general AND-OR search, solving one child of an AND node can change what the others need.
+Here it cannot. Once a split is frozen, each child's contract is all its siblings and its
+parent depend on (§5.5). So the children of an AND node are solved independently, in
+parallel, and in any order. A failure in one child either stays inside that child, or
+climbs above the AND node (§14.3). It never moves sideways to a sibling.
+
+This is the property that keeps the search tractable. Without it the cost of an AND node
+would be the product of its children's costs, not their sum.
+
+### 15.3 Which node to work on next
+
+The search needs a selection policy: which open OR node to expand next, and which of its
+candidate splits to try. The design does not fix one, but suggests the following, in the
+order of HTPS and AO\*.
+
+**Value of a node.** An estimate of the remaining cost to turn it into proved leaves. It is
+built from signals the process already produces:
+
+* the size and shape of the old code under the node (methods, loops, call depth);
+* the concern scan (§14.6): shared statics, reflection, effects and threads under the node
+  raise its estimated cost, because they raise the chance of a climb;
+* the grades the node's adapter reached (§8): an adapter proved only at G2 signals a hard
+  contract;
+* the outcome of spike leaves and tracer paths (§14.6), which act as rollouts;
+* later, a learned estimate from the history of earlier runs, as in HTPS.
+
+**Selection.** Expand the open node where the estimate is most *uncertain* and most
+*expensive*, first. That is the riskiest-first rule of §14.6, stated as a search policy. A
+UCT-style rule fits when one node has several untried splits: it trades off the split that
+looks best against splits that have not been tried yet.
+
+**Costs propagate up.** As in AO\*, a node's estimate is updated from its children's when
+they change, and the parent's choice among its candidate splits is revisited when another
+alternative becomes cheaper. Revisiting a choice is just a withdrawal (§6.4), with the same
+guarantees.
+
+### 15.4 Where this search differs from the textbook ones
+
+* **The space is generated, not given.** The candidate splits do not exist in advance. An
+  agent invents them, as the policy network does in HTPS. So completeness in the textbook
+  sense (find a solution if one exists) is not claimed. What is claimed is soundness: every
+  solution the search returns is proved.
+* **It is anytime, with a valid answer at every moment.** A textbook search has no answer
+  until it reaches a goal. Here every open OR node already has a realized witness (the
+  adapter over the old code), so the current hybrid is a proved program at every step. The
+  search can be stopped at any time, and it returns the last good hybrid. More search only
+  replaces old code with new.
+* **Nodes cannot be revisited from scratch.** A withdrawn split leaves lessons behind
+  (§14.5). So the search never returns to an identical state, and the lessons bound how
+  many times any node is re-expanded.
+* **The goal test is a proof.** A leaf is "solved" only when the kernel accepts its proof
+  and the differential harness agrees with HotSpot. Grades below G4 are partial successes,
+  which the ratchet (§8.3) keeps from being lost.
+
+### 15.5 What this adds to the gaps
+
+| id | gap | size |
+|---|---|---|
+| G-27 | A search controller: frontier of open OR nodes, candidate splits per node, value estimates, selection policy, cost propagation | M |
+| G-28 | A run log in a form that a value model can later be trained on (node features, proposals, outcomes, climbs) | S |
