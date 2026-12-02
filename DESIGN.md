@@ -24,6 +24,7 @@ The document covers:
 | A worked example on paper (Apache commons-lang3) | §10 |
 | Prior work and what is taken from it | §11 |
 | What jvm2lean supports today and what is missing | §12 |
+| What happens when the bottom of the tree reveals something the top missed | §14 |
 
 Lean in this document is a **sketch**. It is written against the names jvm2lean uses
 (`JVM.Program`, `JVM.Env`, `Heap`, `Outcome`, `Runs`, `Calls`, `AReaches`), but it has not
@@ -610,6 +611,10 @@ decomposer proposes again. This is allowed automatically, because the parent's c
 unchanged and the root theorems never depended on the withdrawn children. It is recorded
 in the log, and the grade ratchet (§8) makes sure nothing proved is lost.
 
+The withdrawn split need not be the parent's. When the right fix lies higher up the tree,
+the process climbs to an ancestor. §14 says how far it climbs, what survives, and why it
+cannot oscillate.
+
 ---
 
 ## 7. Contracts that are too weak or impossible
@@ -1158,6 +1163,11 @@ No obligation drops at any step, so no human signature is needed after `roots.lo
 | JML and KeY | Java-level contract vocabulary: `requires`, `ensures`, `assignable` (frame), `signals` (exceptions), model fields defined by observers, `\fresh` | §3 |
 | Proof repair (Ringer et al., "QED at Large"; PUMPKIN PATCH) | Proofs change and statements do not. A new hybrid gets its proofs re-run, and repaired when they fail; the statements' digests stay | §2, §6.2 |
 | Interaction trees (Xia et al., POPL 2020) | Effects as a tree of questions and answers | §3.6 |
+| Parnas and Clements, "A rational design process: how and why to fake it" (1986); Twin Peaks (Nuseibeh 2001) | Top-down is the shape of the record, not the order of discovery; specification and architecture evolve together | §14 |
+| Dependency-directed backtracking (Stallman and Sussman 1977); CDCL, non-chronological backjumping and learned clauses (Marques-Silva and Sakallah, GRASP 1999) | Climb to the decision that caused a failure, not to the most recent one; record what was learned so it is not repeated | §14.3, §14.5 |
+| CEGAR (Clarke et al., CAV 2000) | A failure at the concrete level yields a counterexample that refines the abstraction above it | §14.2 |
+| Morgan, *Programming from Specifications* (feasibility, miracles) | A specification no program meets must be detected before anything is built on it | §14.1 |
+| Boehm's spiral model (1988) | Spend effort early on the riskiest unknowns, with prototypes | §14.4 |
 
 ---
 
@@ -1245,3 +1255,205 @@ guesses.
 * **JDK version.** Everything is pinned to one JDK (25.0.2 on macOS arm64). A system that
   must run on several JDKs needs its root statements to hold on each, which means one
   program family per JDK.
+
+---
+
+## 14. When the bottom reveals what the top missed
+
+A top-down split is made with what is known at the top. Some facts only show up near the
+bottom: a static cache that two siblings both depend on, a reflective lookup by class name,
+an effect order that crosses a boundary the split drew, a loop no one can prove at the
+contract the parent chose. And the right fix may belong near the top of the tree, not where
+the problem showed up.
+
+This section says what the process does then. In short: it does iterate, and the fix can be
+made at any level up to the first split under the root. But the iteration is bounded and
+cannot oscillate, and it never touches the root theorems or the last good hybrid.
+
+Parnas and Clements put the attitude well: a rational top-down design process is something
+to *fake*. The final record (the tree, the contracts, the proofs) has the shape of a
+top-down derivation, even though the discoveries that shaped it came in any order. Twin
+Peaks (Nuseibeh 2001) says the same about requirements and architecture, which evolve
+together. The process below makes the faking mechanical and safe.
+
+### 14.1 Two facts that limit the damage
+
+**The root is always realizable.** Root theorems are proved on the original program `Q₀`
+before anything is frozen (§5.1). So whatever is discovered later, there is a program that
+satisfies every root theorem: the old one. A discovery at the bottom can show that a
+*decomposition* was wrong. It cannot show that the root theorems were impossible. (It can
+show that they were *incomplete*, which is §14.6.)
+
+**Every frozen node is always realizable.** No child contract is frozen without a witness
+(§5.4), usually an adapter around the old code. So every hybrid in the history is a valid
+program in which every root theorem is proved, and the most recent one, the **last good
+hybrid**, stays the system's state while any rework goes on. A failed leaf or a withdrawn
+split never leaves the system without a proved version.
+
+Together these turn a bottom-level surprise from "the design is broken" into "a part of the
+tree must be redone". The rest of this section is about which part, and at what cost.
+
+### 14.2 What a discovery is
+
+A discovery is one of these events, at some node `n`:
+
+| event | example |
+|---|---|
+| **leaf infeasible**: no leaf code for `n` meets its contract, although the adapter did | the adapter met the contract only because the old code shared a static cache with a sibling's old code |
+| **sibling coupling**: proving `n` needs a fact about a sibling's internals | two siblings both read and write one piece of mutable state that the split put on both sides |
+| **effect order**: `n`'s effects interleave with a sibling's in an order no single contract fixes | a log line in one child that must come before a file write in another |
+| **leak**: `n` depends on a channel §9.4 declared unobservable, or exposes one | old code looks up a class by name with `Class.forName`, and the name changes |
+| **proof wall**: the contract is true but too hard to prove at the grade it needs | a loop invariant that only holds with a fact the parent's contract does not provide |
+| **root gap**: a behaviour users depend on, not covered by any root statement | found by the differential harness on a hybrid, or reported by a user |
+
+Each event comes with an **explanation**: the set of frozen contracts its failure depends on.
+For a failed proof, that is the contracts it uses as hypotheses. For a counterexample, it is
+the contracts of the nodes on the call path of the failing run. This is the same move as in
+CEGAR (Clarke et al. 2000): a failure at the concrete level is analysed for which
+abstractions above it caused it, and those are what get refined.
+
+### 14.3 How far to climb
+
+The fix belongs at the **lowest ancestor whose own contract can express it**. Formally, for
+an event at `n` with explanation `E`:
+
+1. Let `A` be the lowest common ancestor of `n` and every node whose contract is in `E`.
+   No split below `A` can fix the event, because every split below `A` sees only part of what
+   went wrong.
+2. Check that `A`'s **own** contract allows the fix: is there a decomposition of `A`, with
+   the lesson of §14.5 built in, that meets `A`'s frozen contract? The realizability check of
+   §5.4 decides this: propose the new split of `A` and look for witnesses.
+3. If `A`'s contract forbids the fix (for example, it fixed the order of two effects that the
+   fix needs to swap), move to `A`'s parent and repeat.
+4. The climb stops at the latest at the **first split under the root**, the decomposition of
+   the root node itself. That split can always be redone, because the root theorems are
+   realizable by `Q₀` (§14.1). Only if the fix needs a different *root statement* does it go
+   to a human, as a relaxation (§6.3) or a new statement (§14.6).
+
+This is dependency-directed backtracking (Stallman and Sussman 1977), also called
+non-chronological backjumping in SAT solvers (GRASP, Marques-Silva and Sakallah 1999): go
+back to the decision that caused the conflict, not to the most recent decision. It is what
+makes "the fix may have to be implemented closer to the top" a normal operation: the climb
+goes directly to the level the explanation names, without trying each level in between.
+
+Event-B practice is similar. When a refinement's proof obligations cannot be discharged,
+Abrial's method is to go back and change the more abstract model, and the Rodin platform
+reuses every proof whose obligation did not change. §14.4 is the equivalent here.
+
+### 14.4 What survives a climb
+
+When the split of `A` is withdrawn and re-proposed, nothing outside `A`'s subtree is
+touched, because the composition certificates above `A` mention only `A`'s contract, which
+is unchanged. Inside the subtree, every node is classified by comparing digests:
+
+| node in the old subtree | in the new decomposition | what happens |
+|---|---|---|
+| contract digest reappears unchanged | a child (or deeper node) with the same contract | its whole subtree **survives**: code, proofs, grades. Only the composition certificate it plugs into is new |
+| contract changed | a node whose contract is close to an old one | **proof repair**: the old leaf code and proofs are the starting point. The obligation is new, so it starts at G1 and is re-graded, and the root's effective grade must not drop (§8.3) |
+| no counterpart | | **retired**: its code goes back behind an adapter, or is deleted. Its grades are retired with it |
+
+The decomposer is told to reuse old contracts verbatim wherever it can, because each reuse
+saves a subtree. The cost of a climb is therefore not the size of `A`'s subtree but the size
+of the part whose contracts actually change. Proof repair (Ringer et al. 2019) is the tool
+for that part. Proofs stated through observers (§4.1) carry over a representation change
+much better than proofs that read fields, which is one more reason for that rule.
+
+The hybrid that results is checked like any other (§5.6). Until it passes, the last good
+hybrid remains the state of the system.
+
+### 14.5 Why it cannot oscillate
+
+A naive process could climb to `A`, re-split it, descend, hit the same problem, climb again,
+and so on. Three rules prevent that.
+
+**Lessons are kept.** Every climb records a **lesson** at `A`: a constraint on all future
+decompositions of `A`, derived from the explanation. Examples: "the cache in `X` and its
+readers must be in one child", "the log line and the write must be ordered in one contract",
+"`Class.forName("…Foo")` pins the name `Foo`". A lesson is a learned clause, in SAT terms:
+it says what not to do again. The decomposer must respect all lessons at `A` and at its
+ancestors, and a mechanical check rejects a proposal that violates one. Lessons are never
+deleted automatically.
+
+**Lessons are finite.** Each lesson names a concern in the old code (a static field, an
+effect pair, a reflective name, a shared object). The set of such concerns is finite, and
+the concern scan of §14.6 lists most of them up front. A climb that would record a lesson
+already recorded at `A` is not a new climb. It is a bug in the decomposer, and it goes to a
+human. So the number of climbs to any node is bounded by the number of concerns under it.
+
+**Climbs only go up from where the evidence points.** The climb target is computed from
+the explanation (§14.3), not chosen by an agent. Descending again happens only through new
+proposals that respect the lessons. A pair of levels can therefore not alternate forever:
+each return to the upper level adds a lesson there, and lessons only grow.
+
+On top of that, a hard budget: a node may be re-decomposed at most `k` times (say 3). After
+that, the process stops on that subtree, keeps the last good hybrid, and asks a human, with
+the lessons so far as the explanation. The total work before a human is involved is
+therefore at most `k` re-decompositions per node, on the path from the discovery to the
+first split under the root.
+
+### 14.6 Finding it early instead
+
+Late discoveries are expensive in proportion to how high they climb. The process spends
+effort early on the riskiest unknowns, as in Boehm's spiral model, with these probes. All of
+them run **before** a split is frozen. None of them is trusted, and none needs a proof.
+
+* **Witnesses first.** Realizability (§5.4) is already a bottom-up probe: building an
+  adapter for each child over the old code shows early whether the old code fits the
+  proposed contracts. A split whose adapters need to reach into each other is rejected
+  before it is frozen.
+* **A concern scan of the old code.** For each proposed child, scan everything the old code
+  under it can reach (the converter's program has the full call graph): static mutable
+  fields, `Class.forName` and other reflection, serialization, `synchronized` and threads,
+  native calls, environment questions and other external effects, and paths that end in
+  `unsupported`. A concern reachable from two children is either assigned to one child, or
+  stated in both contracts, or the split is rejected. This catches most sibling-coupling
+  and leak events before they happen.
+* **Run the next hybrid before freezing.** Assemble the hybrid the split would produce (glue
+  plus adapters) and run the differential harness on the root entries. This costs one
+  conversion and catches effect-order and class-initialisation problems at the top instead
+  of the bottom.
+* **A tracer path.** Before splitting every node at a level, take one path from the node
+  down to a leaf and implement that leaf. This is the cheapest way to find proof walls and
+  leaf infeasibility while the tree above is still small.
+* **Spike leaves.** For each proposed child, have the leaf agent write a throwaway
+  implementation and run it through the harness at G2. A child no one can implement
+  cheaply is a sign that its contract was drawn in the wrong place.
+
+These probes do not make late discoveries impossible. They move most of them to the moment
+before the freeze, when withdrawing a split costs nothing.
+
+### 14.7 When the root itself was incomplete
+
+A discovery may show a gap in the root, not in the tree: users depend on a behaviour that
+no root statement covers (§9.1). The fix is a **new** root statement, through the harvest
+step, with evidence and a human signature. It must then be proved on the current hybrid:
+
+* if it holds on the current hybrid, nothing else changes;
+* if it fails, the explanation of the failure gives the climb target as in §14.3, and the
+  usual rules apply. The new statement also holds on `Q₀` (that is required for adding it),
+  so it is realizable, and §14.1 still holds.
+
+Relaxing a root statement (a pinned old bug, §9.1) never forces a climb, because a weaker
+statement is implied by every proof the current hybrid already has.
+
+### 14.8 Summary
+
+| question | answer |
+|---|---|
+| Does the process iterate? | Yes, as often as discoveries require, at any level. |
+| How high can a fix go? | Up to the first split under the root. Changing a root statement needs a human. |
+| How is the level chosen? | The lowest ancestor whose own contract can express the fix, computed from the failure's explanation. |
+| What survives? | Everything outside that ancestor's subtree. Inside it, every node whose contract is reused unchanged. The rest goes through proof repair or is retired. |
+| What is the worst case? | Re-deciding the first split under the root, with the last good hybrid still in place and every root theorem still proved. |
+| Why can't it loop? | Lessons only grow, they are finite, and each node has a re-decomposition budget. |
+| How are late surprises made rarer? | Witnesses, a concern scan, a hybrid run, a tracer path and spike leaves, all before freezing. |
+
+New gaps this section adds to §12:
+
+| id | gap | size |
+|---|---|---|
+| G-24 | Explanations: the frozen contracts a failed proof uses, and the contracts on a counterexample's call path | M |
+| G-25 | Concern scan over the converted program's call graph (statics, reflection, serialization, threads, natives, effects, `unsupported`) | M |
+| G-26 | Lesson store per node, and a checker that rejects proposals that violate a lesson | S |
+
+(G-17 to G-23 are taken by `ENTERPRISE_APIS.md`.)
