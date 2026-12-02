@@ -178,10 +178,29 @@ def _javap(path):
     return out
 
 
+def is_throwable(classes_dir, cls):
+    """Whether `cls` (in the unpacked subject `classes_dir`, or the JDK) extends Throwable,
+    read from the class files' superclass chain with javap."""
+    seen = set()
+    while cls and cls not in seen:
+        if cls == "java.lang.Throwable":
+            return True
+        if cls == "java.lang.Object":
+            return False
+        seen.add(cls)
+        f = os.path.join(classes_dir, cls.replace(".", os.sep) + ".class")
+        rc, out = _run(["javap", f if os.path.exists(f) else cls])
+        if rc:
+            return False
+        m = re.search(r"\bclass\s+[\w.$]+(?:<[^{]*?>)?\s+extends\s+([\w.$]+)", out)
+        cls = m.group(1) if m else "java.lang.Object"
+    return False
+
+
 def _strip_pool(line):
     """A javap instruction without its constant-pool indices, and without the padding javap
     adds after them to align the comments (it depends on the indices' width)."""
-    return re.sub(r"#\d+(,\d+)?\s*", "# ", line).rstrip()
+    return re.sub(r"#\d+(,\s*\d+)?\s*", "# ", line).rstrip()
 
 
 def methods_code(classes_dir, cls):

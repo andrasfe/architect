@@ -585,6 +585,8 @@ class PoolIndices(unittest.TestCase):
         b = "8: getstatic     #1234               // Field X.F:I"
         self.assertEqual(hotspot._strip_pool(a), hotspot._strip_pool(b))
         self.assertNotEqual(hotspot._strip_pool(a), hotspot._strip_pool("8: getstatic     #9 // Field X.G:I"))
+        self.assertEqual(hotspot._strip_pool("3: invokeinterface #7,  1            // InterfaceMethod I.m:()V"),
+                         hotspot._strip_pool("3: invokeinterface #1234,  1         // InterfaceMethod I.m:()V"))
 
 
 class LongArguments(unittest.TestCase):

@@ -10,7 +10,7 @@ import sys
 import tempfile
 import unittest
 
-from architect import cli, explain, machine, verify
+from architect import cli, explain, hotspot, machine, verify
 from architect.state import Run
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -493,6 +493,9 @@ class CommonsMathHarvest(unittest.TestCase):
         self.assertEqual(e2e["compare_with_original"]["status"], "same")
         v = verify.verify(run, full=True)
         self.assertTrue(v["ok"], v["problems"])
+        ins = machine.inputs(run)
+        self.assertTrue(hotspot.is_throwable(ins["classes"], "org.apache.commons.math3.exception.MathArithmeticException"))
+        self.assertFalse(hotspot.is_throwable(ins["classes"], "org.apache.commons.math3.fraction.Fraction"))
 
 
 if __name__ == "__main__":

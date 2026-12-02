@@ -465,6 +465,8 @@ def harvest(run):
     statements, problems = {}, list(results["evidence"]["violations"])
     problems += [f"boundary.json: exception type {e} is not one of its types" for e in boundary.get("exceptions", [])
                  if e not in boundary["types"]]
+    problems += [f"boundary.json: exception type {e} is not a Throwable" for e in boundary.get("exceptions", [])
+                 if not hotspot.is_throwable(ins["classes"], e)]
     lean_files = []
     for rid, st in sorted(h["roots"].items()):
         files, imp = gates.statement_files(run.dir, st)
