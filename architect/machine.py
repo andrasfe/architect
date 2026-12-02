@@ -78,6 +78,12 @@ def build(run, ins, tree):
     return classes, hashes
 
 
+def observers(run):
+    """The boundary's observer methods (boundary.json): how a returned object of a boundary
+    type is seen, by its observations and never by its fields (§5.6, §9.4)."""
+    return run.boundary().get("observers", [])
+
+
 def _root_cases(run):
     spec = canon.load(run.p("harvest", "cases.json"))
     return hotspot.generate(spec, run.config["seed"]), spec
@@ -95,8 +101,8 @@ def end_to_end(run, ins, tree, classes):
     cases, spec = _root_cases(run)
     odir, ocls = _root_oracle(run, ins)
     gen = "harvest/cases.json@" + canon.digest_obj(spec)[:12]
-    now = hotspot.run_cases(run.cache, [odir, classes, ins["jar"]], cases, ocls, "roots")
-    q0 = hotspot.run_cases(run.cache, [odir, ins["jar"]], cases, ocls, "roots")
+    now = hotspot.run_cases(run.cache, [odir, classes, ins["jar"]], cases, ocls, "roots", observers(run))
+    q0 = hotspot.run_cases(run.cache, [odir, ins["jar"]], cases, ocls, "roots", observers(run))
     per_root = {}
     for rid, st in sorted(run.roots()["statements"].items()):
         mine = [c for c in cases if c[1] in st["entries"]]
@@ -743,7 +749,7 @@ def _check_contract_on_hotspot(run, ins, tree, nid, classes):
     spec = canon.load(run.p(c["cases"]))
     cases = hotspot.generate(spec, run.config["seed"])
     odir = hotspot.compile_oracles(run.cache, [run.p(s) for s in c["oracle_sources"]], [classes, ins["jar"]])
-    res = hotspot.run_cases(run.cache, [odir, classes, ins["jar"]], cases, c["oracle_class"], f"node-{nid}")
+    res = hotspot.run_cases(run.cache, [odir, classes, ins["jar"]], cases, c["oracle_class"], f"node-{nid}", observers(run))
     out = {}
     for e in sorted({x[1] for x in cases}):
         mine = [x for x in cases if x[1] == e]

@@ -1,6 +1,7 @@
 """Tests of the pure parts: grades and the ratchet, digests, the forbidden-construct scan,
 text surgery, case generation, and the climb target."""
 import os
+import shutil
 import tempfile
 import unittest
 
@@ -508,6 +509,37 @@ class Explain(unittest.TestCase):
         self.assertIn(("N0", "split", "p.S", "r()V", "p.S.r()V"), got)
         self.assertIn(("-", "owner", "p.M", "-", "-"), got)
         self.assertFalse([x for x in got if x[0] == "N3"])
+
+
+class Observers(unittest.TestCase):
+    """A returned object of a boundary type is seen through the boundary's observers, so two
+    versions with different fields compare equal when every observation agrees (§5.6)."""
+    def test_two_representations_observed_alike(self):
+        import subprocess
+        import tempfile
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, True)
+        outs = []
+        for name, body in (("a", "final int n, m; Frac(int n, int m) { this.n = n; this.m = m; }"
+                                  " public int num() { return n; } public int den() { return m; }"),
+                           ("b", "final long packed; Frac(int n, int m) { packed = ((long) n << 32) | (m & 0xffffffffL); }"
+                                  " public int num() { return (int) (packed >> 32); } public int den() { return (int) packed; }")):
+            src = os.path.join(d, name, "src", "q")
+            os.makedirs(src)
+            with open(os.path.join(src, "Frac.java"), "w") as f:
+                f.write("package q; public final class Frac { " + body +
+                        " public static Frac half(int k) { return new Frac(k, 2 * k); } }")
+            out = os.path.join(d, name, "out")
+            subprocess.run(["javac", "-d", out, os.path.join(src, "Frac.java")], check=True, capture_output=True)
+            outs.append(out)
+        cache = os.path.join(d, "cache")
+        cases = [["c0", "q.Frac.half(I)Lq/Frac;", "I3"]]
+        obs = ["q.Frac.num()I", "q.Frac.den()I"]
+        a = hotspot.run_cases(cache, [outs[0]], cases, observers=obs)
+        b = hotspot.run_cases(cache, [outs[1]], cases, observers=obs)
+        self.assertEqual(a["c0"][1], "Oq.Frac{I3,I6}")
+        self.assertEqual(hotspot.compare(cases, a, b)["status"], "same")
+        self.assertTrue(hotspot.run_cases(cache, [outs[0]], cases)["c0"][1].startswith("?"))   # unobserved: unencodable
 
 
 class Capabilities(unittest.TestCase):

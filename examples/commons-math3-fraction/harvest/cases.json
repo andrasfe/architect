@@ -1,0 +1,738 @@
+{
+  "_doc": "Cases for the root checks on HotSpot: the literal examples of the evidence (FractionTest), then a seeded sample per entry. Fractions are objects the root oracle makes with new Fraction(n, d) (f:n/d), chosen around the int limits where the old code's overflow handling lives. The literals end with the edges where the original throws although the result is representable, or wraps around.",
+  "domain": {
+    "ints": [
+      -2147483648,
+      -2147483647,
+      -65536,
+      -7,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      12,
+      65536,
+      2147483647
+    ],
+    "alphabet": "a",
+    "max_len": 0
+  },
+  "literal": [
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "I6",
+        "I8"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "I0",
+        "I-1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "I1",
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "I2",
+        "I-2147483648"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "I1",
+        "I-1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.toString()Ljava/lang/String;",
+      "args": [
+        "Xf:0/3"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.toString()Ljava/lang/String;",
+      "args": [
+        "Xf:6/2"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.toString()Ljava/lang/String;",
+      "args": [
+        "Xf:18/27"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.add(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "Xf:2147483646/1",
+        "Xf:1/1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.add(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "Xf:-2147483648/3",
+        "Xf:1/3"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.add(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "Xf:2147483647/1",
+        "Xf:1/1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.negate()Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "Xf:-2147483648/1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.reciprocal()Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "Xf:0/3"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.divide(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "Xf:1/2",
+        "Xf:0/1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.add(I)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "Xf:2147483647/1",
+        "I1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "I-2147483648",
+        "I-2"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "I-2147483648",
+        "I-2147483648"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "I-2147483648",
+        "I3"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.divide(I)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "Xf:0/1",
+        "I-2147483648"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.divide(I)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "Xf:2147483647/1",
+        "I4"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.divide(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "Xf:2/1",
+        "Xf:-2147483648/1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.multiply(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "Xf:1/2147483647",
+        "Xf:2147483647/2"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.add(I)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "Xf:2147483646/2147483647",
+        "I-2"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.subtract(I)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "Xf:-2147483648/1",
+        "I1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.add(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "Xf:2147483647/2",
+        "Xf:1/3"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.add(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "Xf:1073741824/3",
+        "Xf:1073741823/2"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.subtract(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "Xf:1/6",
+        "Xf:1/4"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/Fraction;",
+      "args": [
+        "int",
+        "int"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.add(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;",
+      "receivers": [
+        "Xf:0/1",
+        "Xf:1/1",
+        "Xf:-1/1",
+        "Xf:1/2",
+        "Xf:-3/4",
+        "Xf:2/3",
+        "Xf:5/1",
+        "Xf:7/-3",
+        "Xf:3/7",
+        "Xf:-1/6",
+        "Xf:4/9",
+        "Xf:2147483647/1",
+        "Xf:-2147483648/1",
+        "Xf:1/2147483647",
+        "Xf:2147483646/2147483647",
+        "Xf:-2147483648/3",
+        "Xf:-2147483647/2",
+        "Xf:2147483647/2",
+        "Xf:65536/1",
+        "Xf:1/65536",
+        "Xf:46341/46342"
+      ],
+      "args": [
+        {
+          "one_of": [
+            "Xf:0/1",
+            "Xf:1/1",
+            "Xf:-1/1",
+            "Xf:1/2",
+            "Xf:-3/4",
+            "Xf:2/3",
+            "Xf:5/1",
+            "Xf:7/-3",
+            "Xf:3/7",
+            "Xf:-1/6",
+            "Xf:4/9",
+            "Xf:2147483647/1",
+            "Xf:-2147483648/1",
+            "Xf:1/2147483647",
+            "Xf:2147483646/2147483647",
+            "Xf:-2147483648/3",
+            "Xf:-2147483647/2",
+            "Xf:2147483647/2",
+            "Xf:65536/1",
+            "Xf:1/65536",
+            "Xf:46341/46342"
+          ]
+        }
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.subtract(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;",
+      "receivers": [
+        "Xf:0/1",
+        "Xf:1/1",
+        "Xf:-1/1",
+        "Xf:1/2",
+        "Xf:-3/4",
+        "Xf:2/3",
+        "Xf:5/1",
+        "Xf:7/-3",
+        "Xf:3/7",
+        "Xf:-1/6",
+        "Xf:4/9",
+        "Xf:2147483647/1",
+        "Xf:-2147483648/1",
+        "Xf:1/2147483647",
+        "Xf:2147483646/2147483647",
+        "Xf:-2147483648/3",
+        "Xf:-2147483647/2",
+        "Xf:2147483647/2",
+        "Xf:65536/1",
+        "Xf:1/65536",
+        "Xf:46341/46342"
+      ],
+      "args": [
+        {
+          "one_of": [
+            "Xf:0/1",
+            "Xf:1/1",
+            "Xf:-1/1",
+            "Xf:1/2",
+            "Xf:-3/4",
+            "Xf:2/3",
+            "Xf:5/1",
+            "Xf:7/-3",
+            "Xf:3/7",
+            "Xf:-1/6",
+            "Xf:4/9",
+            "Xf:2147483647/1",
+            "Xf:-2147483648/1",
+            "Xf:1/2147483647",
+            "Xf:2147483646/2147483647",
+            "Xf:-2147483648/3",
+            "Xf:-2147483647/2",
+            "Xf:2147483647/2",
+            "Xf:65536/1",
+            "Xf:1/65536",
+            "Xf:46341/46342"
+          ]
+        }
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.multiply(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;",
+      "receivers": [
+        "Xf:0/1",
+        "Xf:1/1",
+        "Xf:-1/1",
+        "Xf:1/2",
+        "Xf:-3/4",
+        "Xf:2/3",
+        "Xf:5/1",
+        "Xf:7/-3",
+        "Xf:3/7",
+        "Xf:-1/6",
+        "Xf:4/9",
+        "Xf:2147483647/1",
+        "Xf:-2147483648/1",
+        "Xf:1/2147483647",
+        "Xf:2147483646/2147483647",
+        "Xf:-2147483648/3",
+        "Xf:-2147483647/2",
+        "Xf:2147483647/2",
+        "Xf:65536/1",
+        "Xf:1/65536",
+        "Xf:46341/46342"
+      ],
+      "args": [
+        {
+          "one_of": [
+            "Xf:0/1",
+            "Xf:1/1",
+            "Xf:-1/1",
+            "Xf:1/2",
+            "Xf:-3/4",
+            "Xf:2/3",
+            "Xf:5/1",
+            "Xf:7/-3",
+            "Xf:3/7",
+            "Xf:-1/6",
+            "Xf:4/9",
+            "Xf:2147483647/1",
+            "Xf:-2147483648/1",
+            "Xf:1/2147483647",
+            "Xf:2147483646/2147483647",
+            "Xf:-2147483648/3",
+            "Xf:-2147483647/2",
+            "Xf:2147483647/2",
+            "Xf:65536/1",
+            "Xf:1/65536",
+            "Xf:46341/46342"
+          ]
+        }
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.divide(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;",
+      "receivers": [
+        "Xf:0/1",
+        "Xf:1/1",
+        "Xf:-1/1",
+        "Xf:1/2",
+        "Xf:-3/4",
+        "Xf:2/3",
+        "Xf:5/1",
+        "Xf:7/-3",
+        "Xf:3/7",
+        "Xf:-1/6",
+        "Xf:4/9",
+        "Xf:2147483647/1",
+        "Xf:-2147483648/1",
+        "Xf:1/2147483647",
+        "Xf:2147483646/2147483647",
+        "Xf:-2147483648/3",
+        "Xf:-2147483647/2",
+        "Xf:2147483647/2",
+        "Xf:65536/1",
+        "Xf:1/65536",
+        "Xf:46341/46342"
+      ],
+      "args": [
+        {
+          "one_of": [
+            "Xf:0/1",
+            "Xf:1/1",
+            "Xf:-1/1",
+            "Xf:1/2",
+            "Xf:-3/4",
+            "Xf:2/3",
+            "Xf:5/1",
+            "Xf:7/-3",
+            "Xf:3/7",
+            "Xf:-1/6",
+            "Xf:4/9",
+            "Xf:2147483647/1",
+            "Xf:-2147483648/1",
+            "Xf:1/2147483647",
+            "Xf:2147483646/2147483647",
+            "Xf:-2147483648/3",
+            "Xf:-2147483647/2",
+            "Xf:2147483647/2",
+            "Xf:65536/1",
+            "Xf:1/65536",
+            "Xf:46341/46342"
+          ]
+        }
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.add(I)Lorg/apache/commons/math3/fraction/Fraction;",
+      "receivers": [
+        "Xf:0/1",
+        "Xf:1/1",
+        "Xf:-1/1",
+        "Xf:1/2",
+        "Xf:-3/4",
+        "Xf:2/3",
+        "Xf:5/1",
+        "Xf:7/-3",
+        "Xf:3/7",
+        "Xf:-1/6",
+        "Xf:4/9",
+        "Xf:2147483647/1",
+        "Xf:-2147483648/1",
+        "Xf:1/2147483647",
+        "Xf:2147483646/2147483647",
+        "Xf:-2147483648/3",
+        "Xf:-2147483647/2",
+        "Xf:2147483647/2",
+        "Xf:65536/1",
+        "Xf:1/65536",
+        "Xf:46341/46342"
+      ],
+      "args": [
+        "int"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.subtract(I)Lorg/apache/commons/math3/fraction/Fraction;",
+      "receivers": [
+        "Xf:0/1",
+        "Xf:1/1",
+        "Xf:-1/1",
+        "Xf:1/2",
+        "Xf:-3/4",
+        "Xf:2/3",
+        "Xf:5/1",
+        "Xf:7/-3",
+        "Xf:3/7",
+        "Xf:-1/6",
+        "Xf:4/9",
+        "Xf:2147483647/1",
+        "Xf:-2147483648/1",
+        "Xf:1/2147483647",
+        "Xf:2147483646/2147483647",
+        "Xf:-2147483648/3",
+        "Xf:-2147483647/2",
+        "Xf:2147483647/2",
+        "Xf:65536/1",
+        "Xf:1/65536",
+        "Xf:46341/46342"
+      ],
+      "args": [
+        "int"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.multiply(I)Lorg/apache/commons/math3/fraction/Fraction;",
+      "receivers": [
+        "Xf:0/1",
+        "Xf:1/1",
+        "Xf:-1/1",
+        "Xf:1/2",
+        "Xf:-3/4",
+        "Xf:2/3",
+        "Xf:5/1",
+        "Xf:7/-3",
+        "Xf:3/7",
+        "Xf:-1/6",
+        "Xf:4/9",
+        "Xf:2147483647/1",
+        "Xf:-2147483648/1",
+        "Xf:1/2147483647",
+        "Xf:2147483646/2147483647",
+        "Xf:-2147483648/3",
+        "Xf:-2147483647/2",
+        "Xf:2147483647/2",
+        "Xf:65536/1",
+        "Xf:1/65536",
+        "Xf:46341/46342"
+      ],
+      "args": [
+        "int"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.divide(I)Lorg/apache/commons/math3/fraction/Fraction;",
+      "receivers": [
+        "Xf:0/1",
+        "Xf:1/1",
+        "Xf:-1/1",
+        "Xf:1/2",
+        "Xf:-3/4",
+        "Xf:2/3",
+        "Xf:5/1",
+        "Xf:7/-3",
+        "Xf:3/7",
+        "Xf:-1/6",
+        "Xf:4/9",
+        "Xf:2147483647/1",
+        "Xf:-2147483648/1",
+        "Xf:1/2147483647",
+        "Xf:2147483646/2147483647",
+        "Xf:-2147483648/3",
+        "Xf:-2147483647/2",
+        "Xf:2147483647/2",
+        "Xf:65536/1",
+        "Xf:1/65536",
+        "Xf:46341/46342"
+      ],
+      "args": [
+        "int"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.negate()Lorg/apache/commons/math3/fraction/Fraction;",
+      "receivers": [
+        "Xf:0/1",
+        "Xf:1/1",
+        "Xf:-1/1",
+        "Xf:1/2",
+        "Xf:-3/4",
+        "Xf:2/3",
+        "Xf:5/1",
+        "Xf:7/-3",
+        "Xf:3/7",
+        "Xf:-1/6",
+        "Xf:4/9",
+        "Xf:2147483647/1",
+        "Xf:-2147483648/1",
+        "Xf:1/2147483647",
+        "Xf:2147483646/2147483647",
+        "Xf:-2147483648/3",
+        "Xf:-2147483647/2",
+        "Xf:2147483647/2",
+        "Xf:65536/1",
+        "Xf:1/65536",
+        "Xf:46341/46342"
+      ],
+      "args": []
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.abs()Lorg/apache/commons/math3/fraction/Fraction;",
+      "receivers": [
+        "Xf:0/1",
+        "Xf:1/1",
+        "Xf:-1/1",
+        "Xf:1/2",
+        "Xf:-3/4",
+        "Xf:2/3",
+        "Xf:5/1",
+        "Xf:7/-3",
+        "Xf:3/7",
+        "Xf:-1/6",
+        "Xf:4/9",
+        "Xf:2147483647/1",
+        "Xf:-2147483648/1",
+        "Xf:1/2147483647",
+        "Xf:2147483646/2147483647",
+        "Xf:-2147483648/3",
+        "Xf:-2147483647/2",
+        "Xf:2147483647/2",
+        "Xf:65536/1",
+        "Xf:1/65536",
+        "Xf:46341/46342"
+      ],
+      "args": []
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.reciprocal()Lorg/apache/commons/math3/fraction/Fraction;",
+      "receivers": [
+        "Xf:0/1",
+        "Xf:1/1",
+        "Xf:-1/1",
+        "Xf:1/2",
+        "Xf:-3/4",
+        "Xf:2/3",
+        "Xf:5/1",
+        "Xf:7/-3",
+        "Xf:3/7",
+        "Xf:-1/6",
+        "Xf:4/9",
+        "Xf:2147483647/1",
+        "Xf:-2147483648/1",
+        "Xf:1/2147483647",
+        "Xf:2147483646/2147483647",
+        "Xf:-2147483648/3",
+        "Xf:-2147483647/2",
+        "Xf:2147483647/2",
+        "Xf:65536/1",
+        "Xf:1/65536",
+        "Xf:46341/46342"
+      ],
+      "args": []
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.compareTo(Lorg/apache/commons/math3/fraction/Fraction;)I",
+      "receivers": [
+        "Xf:0/1",
+        "Xf:1/1",
+        "Xf:-1/1",
+        "Xf:1/2",
+        "Xf:-3/4",
+        "Xf:2/3",
+        "Xf:5/1",
+        "Xf:7/-3",
+        "Xf:3/7",
+        "Xf:-1/6",
+        "Xf:4/9",
+        "Xf:2147483647/1",
+        "Xf:-2147483648/1",
+        "Xf:1/2147483647",
+        "Xf:2147483646/2147483647",
+        "Xf:-2147483648/3",
+        "Xf:-2147483647/2",
+        "Xf:2147483647/2",
+        "Xf:65536/1",
+        "Xf:1/65536",
+        "Xf:46341/46342"
+      ],
+      "args": [
+        {
+          "one_of": [
+            "Xf:0/1",
+            "Xf:1/1",
+            "Xf:-1/1",
+            "Xf:1/2",
+            "Xf:-3/4",
+            "Xf:2/3",
+            "Xf:5/1",
+            "Xf:7/-3",
+            "Xf:3/7",
+            "Xf:-1/6",
+            "Xf:4/9",
+            "Xf:2147483647/1",
+            "Xf:-2147483648/1",
+            "Xf:1/2147483647",
+            "Xf:2147483646/2147483647",
+            "Xf:-2147483648/3",
+            "Xf:-2147483647/2",
+            "Xf:2147483647/2",
+            "Xf:65536/1",
+            "Xf:1/65536",
+            "Xf:46341/46342"
+          ]
+        }
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.doubleValue()D",
+      "receivers": [
+        "Xf:0/1",
+        "Xf:1/1",
+        "Xf:-1/1",
+        "Xf:1/2",
+        "Xf:-3/4",
+        "Xf:2/3",
+        "Xf:5/1",
+        "Xf:7/-3",
+        "Xf:3/7",
+        "Xf:-1/6",
+        "Xf:4/9",
+        "Xf:2147483647/1",
+        "Xf:-2147483648/1",
+        "Xf:1/2147483647",
+        "Xf:2147483646/2147483647",
+        "Xf:-2147483648/3",
+        "Xf:-2147483647/2",
+        "Xf:2147483647/2",
+        "Xf:65536/1",
+        "Xf:1/65536",
+        "Xf:46341/46342"
+      ],
+      "args": []
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.Fraction.toString()Ljava/lang/String;",
+      "receivers": [
+        "Xf:0/1",
+        "Xf:1/1",
+        "Xf:-1/1",
+        "Xf:1/2",
+        "Xf:-3/4",
+        "Xf:2/3",
+        "Xf:5/1",
+        "Xf:7/-3",
+        "Xf:3/7",
+        "Xf:-1/6",
+        "Xf:4/9",
+        "Xf:2147483647/1",
+        "Xf:-2147483648/1",
+        "Xf:1/2147483647",
+        "Xf:2147483646/2147483647",
+        "Xf:-2147483648/3",
+        "Xf:-2147483647/2",
+        "Xf:2147483647/2",
+        "Xf:65536/1",
+        "Xf:1/65536",
+        "Xf:46341/46342"
+      ],
+      "args": []
+    }
+  ],
+  "samples_per_entry": 60
+}

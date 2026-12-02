@@ -33,7 +33,8 @@ import java.util.List;
  *   value     for R the encoded value; for T the exception's class name
  *   identity  for a returned reference: "arg<i>" if it is (==) argument i, "fresh" if it is
  *             none of them, "-" otherwise
- *   verdict   "-" without an oracle; "ok", "pre" or "FAIL:<reason>"
+ *   verdict   "-" without an oracle; "ok", "pre", "free" or "FAIL:<reason>" ("free": the
+ *             contract leaves this outcome open, so it is not compared with the original)
  * Only observers are used: values are compared by content, never by field layout, so two
  * program versions with different internal classes can be compared (DESIGN.md §5.6, §9.4).
  */
@@ -71,11 +72,24 @@ public final class Main {
         Object[] args = new Object[f.length - 2];
         for (int i = 2; i < f.length; i++) args[i - 2] = decode(f[i], oracle);
         Method m = resolve(entry);
-        if (oracle != null && !oracle.admits(entry, args)) {
-            return "-\t-\t-\tpre";
-        }
-        Object[] box = new Object[2];
+        Object[] box = new Object[4];
+        Oracle o = oracle;
+        // the oracle's admits, the call, its check and the encoding through observers all run
+        // under the timeout: a rewritten observer is subject code too, and may loop or throw
         Thread t = new Thread(null, () -> {
+            if (o != null) {
+                boolean in;
+                try {
+                    in = o.admits(entry, args);
+                } catch (Throwable e) {
+                    box[2] = "-\t-\t-\tFAIL:" + ("oracle admits threw " + e).replace('\t', ' ').replace('\n', ' ');
+                    return;
+                }
+                if (!in) {
+                    box[2] = "-\t-\t-\tpre";
+                    return;
+                }
+            }
             try {
                 if (Modifier.isStatic(m.getModifiers())) {
                     box[0] = m.invoke(null, args);
@@ -89,6 +103,11 @@ public final class Main {
             } catch (ReflectiveOperationException e) {
                 box[1] = e;
             }
+            try {
+                box[2] = finish(entry, args, box[0], (Throwable) box[1], o);
+            } catch (Throwable e) {
+                box[3] = e;
+            }
         }, "case", 64L << 20);
         t.setDaemon(true);
         t.start();
@@ -96,17 +115,23 @@ public final class Main {
         if (t.isAlive()) {
             throw new Diverged();
         }
-        Object result = box[0];
-        Throwable thrown = (Throwable) box[1];
+        if (box[3] != null) {
+            throw new IllegalStateException("encoding the outcome: " + box[3], (Throwable) box[3]);
+        }
+        return (String) box[2];
+    }
+
+    static String finish(String entry, Object[] args, Object result, Throwable thrown, Oracle oracle) {
         String verdict = "-";
         if (oracle != null) {
             String r;
             try {
                 r = oracle.check(entry, args, result, thrown);
-            } catch (RuntimeException e) {
+            } catch (Throwable e) {
                 r = "oracle threw " + e;
             }
-            verdict = r == null ? "ok" : r.equals(Oracle.PRE) ? "pre" : "FAIL:" + r.replace('\t', ' ').replace('\n', ' ');
+            verdict = r == null ? "ok" : r.equals(Oracle.PRE) ? "pre" : r.equals(Oracle.FREE) ? "free"
+                    : "FAIL:" + r.replace('\t', ' ').replace('\n', ' ');
         }
         if (thrown != null) {
             return "T\t" + thrown.getClass().getName() + "\t-\t" + verdict;
@@ -135,7 +160,12 @@ public final class Main {
             i++;
             params.add(type(desc.substring(start, i)));
         }
-        Method m = c.getDeclaredMethod(name, params.toArray(new Class<?>[0]));
+        Method m;
+        try {
+            m = c.getDeclaredMethod(name, params.toArray(new Class<?>[0]));
+        } catch (NoSuchMethodException e) {
+            m = c.getMethod(name, params.toArray(new Class<?>[0]));   // inherited, e.g. after a refactoring moved it up
+        }
         m.setAccessible(true);
         return m;
     }
@@ -178,7 +208,13 @@ public final class Main {
 
     /** A value by content, so two program versions can be compared through observers. A type
      *  the harness cannot observe is printed as ?<class>, which the gates treat as a failure. */
+    static final int MAX_DEPTH = 8;
+
     static String encode(Object v) {
+        return encode(v, 0);
+    }
+
+    static String encode(Object v, int depth) {
         if (v == null) return "N";
         if (v instanceof Integer) return "I" + v;
         if (v instanceof Long) return "J" + v;
@@ -198,9 +234,67 @@ public final class Main {
                 || v instanceof short[] || v instanceof double[] || v instanceof float[]) {
             int n = java.lang.reflect.Array.getLength(v);
             StringBuilder b = new StringBuilder("A" + n + "[");
-            for (int i = 0; i < n; i++) b.append(i == 0 ? "" : ",").append(encode(java.lang.reflect.Array.get(v, i)));
+            for (int i = 0; i < n; i++) b.append(i == 0 ? "" : ",").append(encode(java.lang.reflect.Array.get(v, i), depth + 1));
             return b.append("]").toString();
         }
-        return "?" + v.getClass().getName();
+        if (depth >= MAX_DEPTH) return "?depth:" + v.getClass().getName();   // an observer that returns its own type
+        String seen = observe(v, depth);
+        return seen != null ? seen : "?" + v.getClass().getName();
+    }
+
+    /** The boundary's observers (-Darchitect.observers=FILE: one owner.name(descriptor) per
+     *  line, no arguments). An object of an observed type is written O<type>{v1,v2,...}: the
+     *  observers' results in the file's order, so two versions with different fields compare
+     *  equal when every observer agrees. Null if no observer applies. */
+    static List<Method> OBSERVERS;
+    static List<Class<?>> OBSERVED;      // the owner each observer is named under in the boundary
+
+    static synchronized void loadObservers() {
+        if (OBSERVERS == null) {
+            List<Method> ms = new ArrayList<>();
+            List<Class<?>> os = new ArrayList<>();
+            String f = System.getProperty("architect.observers");
+            if (f != null) {
+                try {
+                    for (String line : java.nio.file.Files.readAllLines(java.nio.file.Path.of(f), StandardCharsets.UTF_8)) {
+                        if (line.isBlank()) continue;
+                        String sig = line.trim();
+                        ms.add(resolve(sig));
+                        os.add(Class.forName(sig.substring(0, sig.lastIndexOf('.', sig.indexOf('(')))));
+                    }
+                } catch (Exception e) {
+                    throw new IllegalStateException("observers: " + e, e);
+                }
+            }
+            OBSERVED = os;
+            OBSERVERS = ms;
+        }
+    }
+
+    static String observe(Object v, int depth) {
+        loadObservers();
+        Class<?> owner = null;
+        StringBuilder b = null;
+        for (int k = 0; k < OBSERVERS.size(); k++) {
+            Method m = OBSERVERS.get(k);
+            Class<?> named = OBSERVED.get(k);
+            if (Modifier.isStatic(m.getModifiers()) || m.getParameterCount() != 0 || !named.isInstance(v)) continue;
+            if (owner == null) {
+                owner = named;
+                b = new StringBuilder("O" + owner.getName() + "{");
+            } else if (named != owner) {
+                continue;            // the observers of the first type that applies
+            } else {
+                b.append(',');
+            }
+            try {
+                b.append(encode(m.invoke(v), depth + 1));
+            } catch (InvocationTargetException e) {
+                b.append("T").append(e.getCause().getClass().getName());
+            } catch (ReflectiveOperationException e) {
+                return null;
+            }
+        }
+        return b == null ? null : b.append('}').toString();
     }
 }

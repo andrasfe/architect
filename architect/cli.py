@@ -96,7 +96,7 @@ def cmd_harvest(run, args):
 
 def cmd_approve(run, args):
     a = machine.approve_roots(run, args.by)
-    msg = (f"roots.lock approved by {args.by} (statements digest {a['statements_digest'][:12]}).\n"
+    msg = (f"roots.lock approved by {args.by} (statements digest {a['digest'][:12]}).\n"
            f"Now commit only this file, signed:  git add {run.rel(run.p('roots.lock'))} && git commit -S -m 'approve roots'")
     return _out(args, {"result": "approved", "approval": a}, msg, 0)
 

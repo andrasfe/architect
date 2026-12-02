@@ -1,0 +1,37 @@
+{
+  "_doc": "B for the first slice of the Commons Math 3.6.1 refactoring (DESIGN.md §1, §10.1): the arithmetic, comparison and formatting entries of Fraction. Chosen by a human; changed only by a signed commit touching only this file.",
+  "channels": {
+    "class_initialisation": "unobservable",
+    "default_toString_of_internal_objects": "unobservable",
+    "exception_messages": "unobservable",
+    "reflection_on_internal_classes": "unobservable",
+    "serialization": "unobservable",
+    "stack_traces": "unobservable"
+  },
+  "entries": [
+    "org.apache.commons.math3.fraction.Fraction.abs()Lorg/apache/commons/math3/fraction/Fraction;",
+    "org.apache.commons.math3.fraction.Fraction.add(I)Lorg/apache/commons/math3/fraction/Fraction;",
+    "org.apache.commons.math3.fraction.Fraction.add(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;",
+    "org.apache.commons.math3.fraction.Fraction.compareTo(Lorg/apache/commons/math3/fraction/Fraction;)I",
+    "org.apache.commons.math3.fraction.Fraction.divide(I)Lorg/apache/commons/math3/fraction/Fraction;",
+    "org.apache.commons.math3.fraction.Fraction.divide(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;",
+    "org.apache.commons.math3.fraction.Fraction.doubleValue()D",
+    "org.apache.commons.math3.fraction.Fraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/Fraction;",
+    "org.apache.commons.math3.fraction.Fraction.multiply(I)Lorg/apache/commons/math3/fraction/Fraction;",
+    "org.apache.commons.math3.fraction.Fraction.multiply(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;",
+    "org.apache.commons.math3.fraction.Fraction.negate()Lorg/apache/commons/math3/fraction/Fraction;",
+    "org.apache.commons.math3.fraction.Fraction.reciprocal()Lorg/apache/commons/math3/fraction/Fraction;",
+    "org.apache.commons.math3.fraction.Fraction.subtract(I)Lorg/apache/commons/math3/fraction/Fraction;",
+    "org.apache.commons.math3.fraction.Fraction.subtract(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;",
+    "org.apache.commons.math3.fraction.Fraction.toString()Ljava/lang/String;"
+  ],
+  "observers": [
+    "org.apache.commons.math3.fraction.Fraction.getNumerator()I",
+    "org.apache.commons.math3.fraction.Fraction.getDenominator()I"
+  ],
+  "types": [
+    "java.lang.String",
+    "org.apache.commons.math3.exception.MathArithmeticException",
+    "org.apache.commons.math3.fraction.Fraction"
+  ]
+}

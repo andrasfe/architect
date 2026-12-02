@@ -1,0 +1,236 @@
+{
+ "_doc": "Evidence for the root statements (DESIGN.md §10.2). Each quote is checked against the pinned sources: main = commons-math3-3.6.1-sources.jar, test = -test-sources.jar. ' … ' separates quoted fragments inside the cited lines.",
+ "evidence": [
+  {
+   "id": "E1",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/fraction/Fraction.java",
+   "lines": [
+    608,
+    616
+   ],
+   "quote": "Creates a {@code Fraction} instance with the 2 parts … Any negative signs are resolved to be on the numerator. … @return a new fraction instance, with the numerator and denominator reduced … @throws MathArithmeticException if the denominator is {@code zero}"
+  },
+  {
+   "id": "E2",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/math3/fraction/FractionTest.java",
+   "lines": [
+    594,
+    607
+   ],
+   "quote": "Assert.assertTrue(threeFourths.equals(Fraction.getReducedFraction(6, 8))); … Fraction.getReducedFraction(1, 0); Assert.fail(\"expecting MathArithmeticException\"); … (2, Integer.MIN_VALUE).getNumerator(),-1);"
+  },
+  {
+   "id": "E3",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/fraction/Fraction.java",
+   "lines": [
+    428,
+    435
+   ],
+   "quote": "Adds the value of this fraction to another, returning the result in reduced form. … @throws MathArithmeticException if the resulting numerator or denominator exceeds {@code Integer.MAX_VALUE}"
+  },
+  {
+   "id": "E4",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/fraction/Fraction.java",
+   "lines": [
+    451,
+    458
+   ],
+   "quote": "Subtracts the value of another fraction from the value of this one, returning the result in reduced form. … @throws MathArithmeticException if the resulting numerator or denominator cannot be represented in an {@code int}."
+  },
+  {
+   "id": "E5",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/math3/fraction/FractionTest.java",
+   "lines": [
+    334,
+    394
+   ],
+   "quote": "assertFraction(7, 6, a.add(b)); … f = f.add(Fraction.ONE); // should overflow Assert.fail(\"expecting MathArithmeticException but got: \" + f.toString());"
+  },
+  {
+   "id": "E6",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/fraction/Fraction.java",
+   "lines": [
+    531,
+    538
+   ],
+   "quote": "Multiplies the value of this fraction by another, returning the result in reduced form. … @throws MathArithmeticException if the resulting numerator or denominator exceeds {@code Integer.MAX_VALUE}"
+  },
+  {
+   "id": "E7",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/fraction/Fraction.java",
+   "lines": [
+    566,
+    573
+   ],
+   "quote": "Divide the value of this fraction by another. … @throws MathArithmeticException if the fraction to divide by is zero @throws MathArithmeticException if the resulting numerator or denominator exceeds {@code Integer.MAX_VALUE}"
+  },
+  {
+   "id": "E8",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/math3/fraction/FractionTest.java",
+   "lines": [
+    417,
+    430
+   ],
+   "quote": "assertFraction(3, 4, a.divide(b)); … f1.divide(f2); Assert.fail(\"expecting MathArithmeticException\");"
+  },
+  {
+   "id": "E9",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/fraction/Fraction.java",
+   "lines": [
+    442,
+    445
+   ],
+   "quote": "Add an integer to the fraction. @param i the {@code integer} to add. @return this + i"
+  },
+  {
+   "id": "E10",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/fraction/Fraction.java",
+   "lines": [
+    465,
+    468
+   ],
+   "quote": "Subtract an integer from the fraction. @param i the {@code integer} to subtract. @return this - i"
+  },
+  {
+   "id": "E11",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/fraction/Fraction.java",
+   "lines": [
+    557,
+    560
+   ],
+   "quote": "Multiply the fraction by an integer. @param i the {@code integer} to multiply by. @return this * i"
+  },
+  {
+   "id": "E12",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/fraction/Fraction.java",
+   "lines": [
+    587,
+    590
+   ],
+   "quote": "Divide the fraction by an integer. @param i the {@code integer} to divide by."
+  },
+  {
+   "id": "E13",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/fraction/Fraction.java",
+   "lines": [
+    409,
+    410
+   ],
+   "quote": "Return the additive inverse of this fraction. @return the negation of this fraction."
+  },
+  {
+   "id": "E14",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/math3/fraction/FractionTest.java",
+   "lines": [
+    307,
+    330
+   ],
+   "quote": "f = new Fraction(50, 75); f = f.negate(); Assert.assertEquals(-2, f.getNumerator()); … f = new Fraction(Integer.MIN_VALUE, 1); try { f = f.negate(); Assert.fail(\"expecting MathArithmeticException\");"
+  },
+  {
+   "id": "E15",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/fraction/Fraction.java",
+   "lines": [
+    294,
+    295
+   ],
+   "quote": "Returns the absolute value of this fraction. @return the absolute value."
+  },
+  {
+   "id": "E16",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/fraction/Fraction.java",
+   "lines": [
+    420,
+    421
+   ],
+   "quote": "Return the multiplicative inverse of this fraction. @return the reciprocal fraction"
+  },
+  {
+   "id": "E17",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/fraction/Fraction.java",
+   "lines": [
+    308,
+    311
+   ],
+   "quote": "Compares this object to another based on size. @param object the object to compare to @return -1 if this is less than {@code object}, +1 if this is greater than {@code object}, 0 if they are equal."
+  },
+  {
+   "id": "E18",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/math3/fraction/FractionTest.java",
+   "lines": [
+    168,
+    177
+   ],
+   "quote": "Assert.assertEquals(0, first.compareTo(first)); … Assert.assertEquals(-1, second.compareTo(first));"
+  },
+  {
+   "id": "E19",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/fraction/Fraction.java",
+   "lines": [
+    320,
+    321
+   ],
+   "quote": "Gets the fraction as a {@code double}. This calculates the fraction as the numerator divided by denominator."
+  },
+  {
+   "id": "E20",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/fraction/Fraction.java",
+   "lines": [
+    648,
+    649
+   ],
+   "quote": "Returns the {@code String} representing this fraction, ie \"num / dem\" or just \"num\" if the denominator is one."
+  },
+  {
+   "id": "E21",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/math3/fraction/FractionTest.java",
+   "lines": [
+    611,
+    615
+   ],
+   "quote": "Assert.assertEquals(\"0\", new Fraction(0, 3).toString()); Assert.assertEquals(\"3\", new Fraction(6, 2).toString()); Assert.assertEquals(\"2 / 3\", new Fraction(18, 27).toString());"
+  }
+ ]
+}

@@ -2298,3 +2298,21 @@ node's work directory, the same input as `check`:
   contracts it uses as hypotheses) needs Lean. §14.3 steps 2 and 3 (does the target's own
   contract allow the fix) are not checked. A verdict depends on the contract oracles, which
   are executable mirrors of the Lean contracts and are trusted only at G1 to G2.
+
+Objects returned through the boundary are compared through the boundary's observers
+(`boundary.json` `observers`, the no-argument ones). The harness writes a returned object of
+an observed type as `O<type>{...}`, the observers' results in the boundary's order, so two
+versions with different fields (a fraction kept as two ints or as one packed long) compare
+equal exactly when every observation agrees. An object of a type with no observer is
+unencodable, and the end-to-end check rejects it, as before. This is what makes an object
+API checkable at all: before, only primitives, strings and arrays could be compared.
+The observers run under the same per-call time limit as the call, since a rewritten observer
+is subject code too, and an observer that returns its own type is cut off at a fixed depth.
+
+Behaviour a root deliberately leaves open (listed as free in `observations.json`) must really
+be free, or the comparison with the original pins it after all. A root oracle therefore has
+a third answer besides "satisfied" and "violated": `Oracle.FREE`, "satisfied, and left open".
+Such a case counts as satisfied, and it is not compared with the original. In the Commons
+Math example, `Fraction.add(int)` wraps around silently when `numerator + i·denominator`
+leaves int range. The roots leave that value open, so a split may fix the bug by throwing or
+by returning the exact value.

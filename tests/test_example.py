@@ -435,5 +435,47 @@ final class CiMatcher implements Matcher {
         self.assertTrue(v["ok"], v["problems"])
 
 
+MATH3 = os.path.join(HERE, "examples", "commons-math3-fraction")
+
+
+class CommonsMathHarvest(unittest.TestCase):
+    """The first slice of the real refactoring: Fraction of Commons Math 3.6.1. Every root
+    statement holds on the original program, none is vacuous, and the run waits for the
+    split of N0. The approval is the test policy's, standing in for Andras's signed commit."""
+
+    def test_roots_hold_on_the_original(self):
+        was = os.environ.get("ARCHITECT_ALLOW_TEST_POLICY")
+        os.environ["ARCHITECT_ALLOW_TEST_POLICY"] = "1"
+        self.addCleanup(lambda: os.environ.__setitem__("ARCHITECT_ALLOW_TEST_POLICY", was) if was is not None
+                        else os.environ.pop("ARCHITECT_ALLOW_TEST_POLICY", None))
+        tmp = tempfile.mkdtemp(prefix="architect-math3-")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        d = os.path.join(tmp, "run")
+        shutil.copytree(MATH3, d, ignore=shutil.ignore_patterns(".cache"))
+        cfg = json.loads(read(os.path.join(d, "run.json")))
+        cfg["human_gate"] = "unsigned-for-tests"
+        write(os.path.join(d, "run.json"), json.dumps(cfg, indent=2) + "\n")
+        old = os.environ.get("ARCHITECT_CACHE")
+        os.environ["ARCHITECT_CACHE"] = old or os.path.join(MATH3, ".cache")
+        self.addCleanup(lambda: os.environ.pop("ARCHITECT_CACHE", None) if old is None else None)
+        run = Run(d)
+        _, key = machine.run_loop(run)
+        self.assertEqual(key, "await-human")
+        machine.approve_roots(run, "test")
+        _, key = machine.run_loop(run)
+        self.assertEqual(key, "await-proposal")
+        e2e = json.loads(read(run.p("hybrids", "0.json")))["gates"]
+        on = e2e["roots_on_hotspot"]
+        self.assertEqual(sorted(on), sorted(f"R{i}" for i in range(1, 11)))
+        for rid, s in on.items():
+            self.assertEqual((rid, s["status"], s["vacuous"]), (rid, "pass", 0))
+        self.assertEqual(sum(s["sample"]["cases"] for s in on.values()), 927)
+        # the wraparound of add(int) / subtract(int) is left open: those cases are "free"
+        self.assertGreater(on["R6"]["free"] + on["R7"]["free"], 0)
+        self.assertEqual(e2e["compare_with_original"]["status"], "same")
+        self.assertEqual(e2e["compare_with_original"]["free"], on["R6"]["free"] + on["R7"]["free"])
+        self.assertEqual(sorted(run.roots()["harvest_gates"]["evidence"].values()), ["ok"] * 21)
+
+
 if __name__ == "__main__":
     unittest.main()
