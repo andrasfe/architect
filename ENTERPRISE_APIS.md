@@ -51,7 +51,7 @@ gets simpler.
    functionality can be moved between services as an ordinary re-decomposition (§10).
 7. **What jvm2lean allows today is narrower than what it can execute.** It runs the JDK's
    HTTP client and TLS, but only on its second machine, the one with threads. The machine
-   that proofs are about treats every socket read and write as `unsupported`. So today a
+   that proofs are about treats every read and write on a stream (TCP) socket as `unsupported`. So today a
    hybrid that calls an API can be executed and tested in the model, and its roots can be
    proved with the gateway replaced by a stub; nothing can be proved about a run that
    performs the network call until there is proof support over the threads machine (gap
@@ -104,9 +104,12 @@ does not depend on them (`JVM/Native.lean`, the "Sockets" block and `Heap.sockTo
 
 The JDK's own `HttpURLConnection`, `java.net.http.HttpClient`, and TLS 1.3 and 1.2 do run as
 bytecode, but on the model's **second machine**, the one with threads (`JVM/Threads.lean`).
-On `JVM.run`, the one-thread machine that `Runs` and every theorem are about, a socket read,
-write, accept or poll ends the run as `unsupported` (`TRUST.md`, "Threads"). There are no
-subject theorems over the threads machine yet (D§9.6, gap G-9).
+On `JVM.run`, the one-thread machine that `Runs` and every theorem are about, a read,
+write, accept or poll on a stream (TCP) socket ends the run as `unsupported` (`TRUST.md`,
+"Threads"). There are no subject theorems over the threads machine yet (D§9.6, gap G-9).
+Socket state and the connection question do exist on the one-thread machine, and a
+datagram (UDP) send runs there; a datagram receive does not. HTTP uses stream sockets, so
+this does not help an API call.
 
 Two consequences. First, a hybrid that calls the Tax API can be executed and tested in the
 model today, but no statement about a run that performs the call can be proved until G-9
@@ -242,7 +245,8 @@ The Tax API is reached through our own gateway code: build JSON, send it over HT
   connection to this address is a response that `F` allows for the request that was sent".
   The gateway code is then a normal node with a normal proof obligation: it must derive
   `K_gw F` from the thin assumption. Three things this needs are missing today:
-  * proof support over the threads machine (G-9), because that is where sockets run;
+  * proof support over the threads machine (G-9), because that is where stream sockets
+    run;
   * a trace of what the program sent. The model drops sent bytes and its reply is fixed
     when the connection is made, so the thin assumption is a relation between the traced
     request and the environment's "peer bytes" answer, not a predicate on the environment
@@ -796,7 +800,7 @@ that owns the repository concerned.
   is not formal is the link between "A's request goes out" and "B receives it" across two
   programs. Closing it needs a theorem about the model, outside the trusted base. It needs
   a trace of what each program sends, and it needs proofs on the threads machine, because
-  that is where sockets run (new gap G-26, after G-6 and G-9). The model's semantics does
+  that is where stream sockets run (new gap G-26, after G-6 and G-9). The model's semantics does
   not have to change.
 * Until then the two sides meet at the contract: A is proved assuming B's contract at its
   gateway (the thick assumption of §3.3), and B is proved to meet it at its handler. The
@@ -827,8 +831,9 @@ that owns the repository concerned.
 
 **Limits to keep in mind:**
 
-* **No proof can involve a socket today.** Every theorem is about the one-thread machine
-  `JVM.run`, on which socket reads, writes, accepts and polls are `unsupported`. Proofs
+* **No proof can involve traffic on a stream (TCP) socket today.** Every theorem is about
+  the one-thread machine `JVM.run`, on which stream-socket reads, writes, accepts and polls
+  are `unsupported` (§2.1). Proofs
   about code that does network I/O need proof support for the threads machine (G-9). Until
   then such code is tested, and sits inside a thick assumption (§3.3).
 * Environment questions are not logged (G-6), and sent bytes are not recorded at all. So
@@ -857,8 +862,8 @@ machinery), then G-20 and G-22 (adapters and evidence), then G-23, G-24 and G-25
 G-19, G-21 and G-26 once G-6 and G-9 exist.
 
 **G-9 matters more here than in `DESIGN.md`.** There it is the gap for concurrent programs.
-Here it is also the gap for every proof about code that touches a socket, because sockets
-exist only on the threads machine. With the thick assumption (§3.3) the process does not
+Here it is also the gap for every proof about code that reads or writes a stream socket,
+because that traffic runs only on the threads machine. With the thick assumption (§3.3) the process does not
 wait for it: the gateway is tested and everything behind the gateway interface is proved.
 
 The gaps that need a change in jvm2lean itself have issues there: G-21 is jvm2lean#16, G-22
