@@ -169,7 +169,7 @@ PROTOCOL = "architect-steps-0.1"   # bump when a step's protocol (AGENTS.md / sk
 
 def dir_digest(d):
     files = sorted(os.path.relpath(os.path.join(dp, f), d) for dp, _, fs in os.walk(d) for f in fs
-                   if f not in ("check.json", "meta.json"))
+                   if f not in ("check.json", "meta.json", TAKEN))
     return canon.digest_obj({f: canon.sha256_text(canon.normalized_text(os.path.join(d, f))) for f in files})
 
 
@@ -180,7 +180,7 @@ def contract_key(run, tree, nid):
     n = tree["nodes"][nid]
     c = n["contract"]
     if c.get("kind") == "child":
-        full = gates.content_digest(run.dir, _contract_files(c), jvm2lean.pin())
+        full = gates.content_digest(run.dir, c["lean"], c.get("depends", []), jvm2lean.pin(), ids=_ids(tree, nid))
     else:
         full = canon.digest_obj({r: run.roots()["statements"][r]["digest"] for r in c.get("statements", [])})
     return full[:16]
@@ -197,17 +197,30 @@ def nogoods(run, node, tree=None):
     return {g["digest"] for g in les["nogoods"]}
 
 
+def _ids(tree, nid):
+    """The node ids a contract at nid may name and that are fixed once it exists: its own,
+    its ancestors' and its siblings'. They are blanked in content digests."""
+    par = tree["nodes"][nid]["parent"]
+    sib = [c for c, v in tree["nodes"].items() if par and v["parent"] == par and v["status"] != "withdrawn"]
+    return sorted(set(_ancestors(tree, nid)) | set(sib))
+
+
 def split_digest(run, tree, node):
     """What a nogood names (§14.5): a split by its content, not by its child ids or file
-    names, so the same split proposed again under new ids is still the same split."""
+    names, so the same split proposed again under new ids is still the same split. Node ids
+    in the text (a namespace, a comment) are blanked first."""
+    n = tree["nodes"][node]
+    ids = sorted(set(_ancestors(tree, node)) | set(n["split"]["children"]))
+
     def content(paths):
-        return sorted(canon.sha256_text(canon.normalized_text(run.p(x))) for x in paths)
+        return sorted(canon.sha256_text(gates.id_free(canon.normalized_text(run.p(x)), ids)) for x in paths)
     n = tree["nodes"][node]
     kids = []
     for cid in n["split"]["children"]:
         ch = tree["nodes"][cid]
         k = ch["contract"]
-        kids.append([gates.content_digest(run.dir, _contract_files(k), jvm2lean.pin()), sorted(ch["interface"]),
+        kids.append([gates.content_digest(run.dir, k["lean"], k.get("depends", []), jvm2lean.pin(), ids=_ids(tree, cid)),
+                     sorted(ch["interface"]),
                      ch["impl"]["kind"], content(ch["impl"]["sources"]), content([k["cases"]]),
                      content(k["oracle_sources"])])
     return canon.digest_obj({"glue": content(n["glue"]["sources"]), "rewrites": n["glue"].get("rewrites", {}),
@@ -233,7 +246,7 @@ def node_scan(run, ins, tree, nid, classes=None):
             ix.update(concerns.index(run.cache, classes))
         live, starts = [], set(n["interface"])
     try:
-        return concerns.scan(ix, starts, live)
+        return concerns.scan(ix, starts, live, outside=run.boundary().get("types", []))
     except concerns.ScanError as e:
         raise Rejected("concerns", str(e))
 
@@ -289,6 +302,7 @@ def legal(run, node):
     ok, why = roots_approved(run)
     if not ok:
         return why
+    check_format(run.tree())
     n = run.tree()["nodes"].get(node)
     if n is None or n["status"] != "open":
         return f"{node} is not an open node"
@@ -349,6 +363,7 @@ def decide(run):
 # ================================================================ worktrees for siblings (§16.8)
 
 ASSIGNMENT = ".architect-assigned.json"     # in a worktree's run directory; never committed
+TAKEN = ".taken-from.json"                  # in a work directory filled by `submit --from`
 
 
 def assigned(run):
@@ -402,10 +417,13 @@ def take_work(run, node, src):
     dst = run.p("nodes", node, "work")
     if os.path.realpath(w) != os.path.realpath(dst):
         if os.path.isdir(dst) and os.listdir(dst) and dir_digest(dst) != dir_digest(w):
-            raise Rejected("state", f"nodes/{node}/work/ here already holds other work; move it away first "
-                                    f"(it is not overwritten)")
+            taken = canon.load(os.path.join(dst, TAKEN))
+            if not (taken and taken["from"] == os.path.realpath(w) and taken["digest"] == dir_digest(dst)):
+                raise Rejected("state", f"nodes/{node}/work/ here holds work that did not come from {w}; "
+                                        f"move it away first (it is not overwritten)")
         shutil.rmtree(dst, ignore_errors=True)
-        shutil.copytree(w, dst, ignore=shutil.ignore_patterns("check.json"))
+        shutil.copytree(w, dst, ignore=shutil.ignore_patterns("check.json", TAKEN))
+        canon.dump(os.path.join(dst, TAKEN), {"from": os.path.realpath(w), "digest": dir_digest(dst)})
     return dst
 
 
@@ -519,8 +537,19 @@ def _load_proposal(run, d):
     return p, d, run.rel(d)
 
 
-def _candidate_tree(run, node, p, rel):
+def _inside(x):
+    if not isinstance(x, str) or ".." in x.split("/") or x.startswith("/") or not x:
+        raise Rejected("syntax", f"path {x!r} leaves the proposal")
+    return x
+
+
+def _candidate_tree(run, node, p, rel, reuse_ok=False):
     """The tree as it would be after freezing this split, with paths into the proposal."""
+    for x in p["glue"]["sources"] + p["oracle"]["sources"]:
+        _inside(x)
+    for c in p["children"].values():
+        for x in [c["contract"]["lean"], c["contract"]["cases"]] + c["witness"]["sources"]:
+            _inside(x)
     tree = canon.json.loads(canon.json.dumps(run.tree()))
     n = tree["nodes"][node]
     n["status"] = "frozen"
@@ -528,7 +557,7 @@ def _candidate_tree(run, node, p, rel):
                  "rewrites": p["glue"].get("rewrites", {})}
     n["split"] = {"children": sorted(p["children"])}
     for cid, c in sorted(p["children"].items()):
-        if cid in tree["nodes"]:
+        if cid in tree["nodes"] and not reuse_ok:
             raise Rejected("syntax", f"child id {cid} is already used")
         tree["nodes"][cid] = {
             "parent": node, "interface": c["interface"], "status": "open",
@@ -643,7 +672,10 @@ def check(run, node, d, step=None):
         if step and STEPS.get(step) != p["kind"]:
             raise Rejected("syntax", f"step {step} needs a proposal of kind {STEPS.get(step)}, this one is {p['kind']}")
         if p["kind"] == "split":
-            res["split_digest"] = split_digest(run, _candidate_tree(run, node, p, rel), node)
+            try:
+                res["split_digest"] = split_digest(run, _candidate_tree(run, node, p, rel, reuse_ok=True), node)
+            except (OSError, KeyError, TypeError) as e:
+                raise Rejected("syntax", f"the proposal names a file or field that is not there: {e}")
             if res["split_digest"] in nogoods(run, node):
                 raise Rejected("lessons", "this split (by content, whatever its child ids) was withdrawn at this "
                                           "contract before: it is a nogood (§14.5)")
@@ -736,7 +768,7 @@ def _concern_gate(run, ins, tree, p, classes):
         for c in sc["concerns"]:
             reached.setdefault(c, []).append(cid)
     for c, cids in sorted(reached.items()):
-        if len(cids) < 2:
+        if len(cids) < 2 or not c.startswith(concerns.SHARED):
             continue
         silent = [cid for cid in cids if c not in p["children"][cid].get("concerns", [])]
         if silent:
@@ -960,7 +992,7 @@ def submit(run, node, step, author=None):
     rec = run.p("nodes", node, "records", key)
     if os.path.exists(rec):
         shutil.rmtree(rec)
-    shutil.copytree(work, rec)
+    shutil.copytree(work, rec, ignore=shutil.ignore_patterns(TAKEN))
     canon.dump(os.path.join(rec, "meta.json"), {"key": key, "step": step, "node": node, "protocol": PROTOCOL,
                                                 "author": author or os.environ.get("ARCHITECT_AUTHOR", "unknown")})
     try:
@@ -1059,6 +1091,7 @@ def _add_lessons(les, new):
 
 
 def _not_in_worktree(run):
+    check_format(run.tree())
     mine = assigned(run)
     if mine:
         raise Rejected("state", f"this is a worktree assigned to {mine}: only `check` here; submit from the main "

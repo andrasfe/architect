@@ -111,11 +111,26 @@ def statement_digest(base, files, pin):
     })
 
 
-def content_digest(base, files, pin):
-    """A digest of what files say, not where they are: sorted content hashes plus the pin.
-    Lessons, nogoods and budgets are keyed by it (DESIGN.md §14.5)."""
-    return canon.digest_obj({"kind": "content-v1", "jvm2lean": pin["commit"],
-                             "files": sorted(canon.sha256_text(canon.normalized_text(os.path.join(base, f))) for f in files)})
+def id_free(text, ids):
+    """Text with node ids blanked, so a contract that names its node (a namespace, a comment)
+    has the same content under new ids. Blanked is every word made of a prefix the given ids
+    use followed by digits (N1, N27 for ids N0, N1, ...), and every given id, so ids of
+    withdrawn or not yet created nodes are blanked too."""
+    if not ids:
+        return text
+    pre = sorted({m.group(1) for m in (re.match(r"^([A-Za-z_]+)\d+$", i) for i in ids) if m})
+    alts = [re.escape(i) for i in sorted(ids, key=len, reverse=True)] + [re.escape(p) + r"\d+" for p in pre]
+    return re.sub(r"\b(" + "|".join(alts) + r")\b", "\u00a7id", text)
+
+
+def content_digest(base, lean, depends, pin, ids=()):
+    """A digest of what a contract says, not where it is or which node carries it: the
+    statement's content, its dependencies' contents (sorted), and the pin, with node ids
+    blanked. Lessons, nogoods and budgets are keyed by it (DESIGN.md §14.5)."""
+    def h(f):
+        return canon.sha256_text(id_free(canon.normalized_text(os.path.join(base, f)), ids))
+    return canon.digest_obj({"kind": "content-v2", "jvm2lean": pin["commit"], "lean": h(lean),
+                             "depends": sorted(h(f) for f in depends)})
 
 
 def check_digest(base, files):
@@ -293,17 +308,19 @@ def git_human_gate(repo_dir, path, kind="roots"):
     §16.5). Returns (ok, why)."""
     repo_dir = os.path.realpath(repo_dir)
     path = os.path.realpath(path)
-    r = subprocess.run(["git", "-C", repo_dir, "log", "-1", "--format=%H %G? %P", "--", path],
+    git = ["git", "-c", "log.showSignature=false", "-C", repo_dir]
+    r = subprocess.run(git + ["log", "-1", "--no-show-signature", "--format=%H%x00%G?%x00%P", "--", path],
                        capture_output=True, text=True)
     if r.returncode or not r.stdout.strip():
         return False, f"{path} is not committed"
-    sha, sig, *parents = r.stdout.split()
+    sha, sig, par = r.stdout.strip().split("\0")
+    parents = par.split()
     if len(parents) > 1:
         return False, f"commit {sha[:12]} that last changed {os.path.basename(path)} is a merge; a human gate is one plain commit"
     if sig != "G":
         return False, (f"commit {sha[:12]} that last changed {os.path.basename(path)} has no good signature from a "
                        f"trusted key (git %G? = {sig}; trust comes from the git/gpg configuration of the checker)")
-    out = subprocess.run(["git", "-C", repo_dir, "show", "--name-only", "--no-renames", "-z", "--format=", sha],
+    out = subprocess.run(git + ["show", "--no-show-signature", "--name-only", "--no-renames", "-z", "--format=", sha],
                          capture_output=True, text=True).stdout
     files = [f for f in out.split("\0") if f.strip("\n")]
     files = [f.lstrip("\n") for f in files]

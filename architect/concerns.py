@@ -10,8 +10,9 @@ other reads one). The methods that touch it are kept as evidence.
                                      builder, atomic, lock object)
     sync:<lock>                      a lock: a static field, a class, or this-of-a-class
     reflection:<owner>.<member>      Class.forName, java.lang.reflect, method handles, loaders
-    thread:<owner>                   threads, executors, java.util.concurrent, ThreadLocal
-    native:<method>                  a native method of the scanned code
+                                     (reported, but not a coupling by itself: see SHARED)
+    thread:spawn | thread:locals     starting threads, executors, timers; ThreadLocal
+    native:<method>                  a native method of the scanned code (reported only)
     env:<resource>                   system-properties, environment, clock, default-locale,
                                      default-timezone, randomness, runtime
     io:<resource>                    filesystem, stdout, stderr, stdin
@@ -39,7 +40,7 @@ import subprocess
 
 from architect import canon
 
-VERSION = "concern-scan-2"
+VERSION = "concern-scan-3"
 
 # Network I/O does not run on jvm2lean's proof machine (JVM.run): every socket read and write
 # is `unsupported` there, HTTP and TLS run only on the threads machine. A child that reaches
@@ -87,10 +88,18 @@ _STREAMS = {("java.lang.System", "out"): "stdout", ("java.lang.System", "err"): 
             ("java.lang.System", "setOut"): "stdout", ("java.lang.System", "setErr"): "stderr", ("java.lang.System", "setIn"): "stdin",
             ("java.lang.System", "console"): "stdout"}
 # static final fields of these types hold state that can change behind `final`
-_MUTABLE_TYPES = re.compile(r"^(\[|Ljava/util/(?!Optional|regex/Pattern|function/)[\w/$]*;|Ljava/util/concurrent/[\w/$]*;"
-                            r"|Ljava/lang/(StringBuilder|StringBuffer|Object|ThreadLocal|InheritableThreadLocal);"
-                            r"|Ljava/io/|Ljava/nio/)")
+_MUTABLE_TYPES = re.compile(
+    r"^(\[|Ljava/util/(List|Map|Set|Collection|Deque|Queue|ArrayList|LinkedList|HashMap|LinkedHashMap|TreeMap|"
+    r"HashSet|LinkedHashSet|TreeSet|Properties|Hashtable|Vector|Stack|ArrayDeque|PriorityQueue|IdentityHashMap|"
+    r"WeakHashMap|EnumMap|EnumSet|BitSet|Random|SortedMap|SortedSet|NavigableMap|NavigableSet|Calendar|Date|"
+    r"Iterator|ListIterator|Timer);|Ljava/util/concurrent/[\w/$]*;"
+    r"|Ljava/lang/(StringBuilder|StringBuffer|Object|ThreadLocal|InheritableThreadLocal|Thread);"
+    r"|Ljava/io/|Ljava/nio/)")
+# concern kinds that couple two children when both reach the same one; the others (reflection,
+# native) are reported as evidence for a person and for lessons, but are not a shared resource
+SHARED = ("static:", "sync:", "env:", "io:", "process:", "network:", "serialization:", "thread:")
 
+_ANY = re.compile(r"^\d+:\s+(\w+)(?:\s+(\S+))?(?:.*//\s+(\w+)\s+(.+))?$")
 _INSN = re.compile(r"^\d+:\s+(invoke\w+|getstatic|putstatic|getfield|putfield|new|monitorenter)\b"
                    r"(?:\s+#\d+(?:,\s*\d+)?\s+//\s+(\w+)\s+(.+))?$")
 _HANDLE = re.compile(r"REF_(\w+)\s+(\S+)")
@@ -105,7 +114,7 @@ def _javap(paths):
 
 def javap_version():
     r = subprocess.run(["javap", "-version"], capture_output=True, text=True)
-    return (r.stdout + r.stderr).strip().splitlines()[-1] if (r.stdout + r.stderr).strip() else "unknown"
+    return r.stdout.strip() or "unknown"     # stderr carries JVM banners ("Picked up ..."), not the version
 
 
 def strip_generics(s):
@@ -198,18 +207,23 @@ def parse(text):
                 else:
                     current = name + desc
                     classes[cls]["methods"][current] = {"flags": flags, "insns": []}
+                    raw = []
                 continue
             if current is None:
                 continue
+            ra = _ANY.match(s)
+            if ra:
+                raw.append(ra.groups())
             m = _INSN.match(s)
             if not m:
                 continue
             op, kind, t = m.groups()
             insns = classes[cls]["methods"][current]["insns"]
+            if op == "putstatic" and current == "<clinit>()V" and len(raw) >= 3 and \
+                    raw[-2][0] in ("newarray", "anewarray") and raw[-3][0] == "iconst_0":
+                classes[cls].setdefault("empty_arrays", []).append(_owner_member(cls, t)[1])
             if op == "monitorenter":
-                prev = insns[-1] if insns else None
-                lock = f"static:{prev[1]}.{prev[2]}" if prev and prev[0] == "getstatic" else f"instance:{cls}"
-                insns.append(["monitorenter", lock, "", ""])
+                insns.append(["monitorenter", _lock(cls, current, classes[cls]["methods"][current]["flags"], raw), "", ""])
             elif op == "invokedynamic" and kind == "InvokeDynamic":
                 bsm = int(t.split(":")[0].lstrip("#"))
                 insns.append(["indy", str(bsm), "", ""])
@@ -220,6 +234,23 @@ def parse(text):
             continue
         # after the members: attributes and the bootstrap table, read by _finish
     return classes
+
+
+def _lock(cls, method, flags, raw):
+    """Which monitor a monitorenter takes, from the instruction that pushed it (javac emits
+    `<push>; dup; astore; monitorenter`). Unknown pushers give one conservative name."""
+    ops = [r for r in raw[:-1] if not (r[0] == "dup" or r[0].startswith("astore"))]
+    if not ops:
+        return "unknown"
+    op, arg, kind, t = ops[-1]
+    if op == "getstatic" and kind == "Field":
+        o, n, _ = _owner_member(cls, t)
+        return f"static:{o}.{n}"
+    if op in ("ldc", "ldc_w") and kind == "class":
+        return f"class:{t.strip().strip(chr(34)).replace('/', '.')}"
+    if op == "aload_0" and "static" not in flags:
+        return f"instance:{cls}"
+    return "unknown"
 
 
 def _finish(classes, text):
@@ -338,21 +369,21 @@ def _initialisers(ix, c):
 
 
 def _callbacks(ix, c):
-    """Instance methods of an instantiated class that JDK code may call: those that override
-    no scanned class's method, when the class has a JDK supertype other than Object."""
+    """Instance methods JDK code may call on an object of class c (toString in a string
+    concatenation, compareTo in a sort, run on an executor, ...): when c has a JDK supertype
+    other than Object, or declares one of Object's callbacks, every instance method that c
+    runs for a signature declared in c or a scanned supertype."""
     sups = _supers(ix, c)
-    if not any(s not in ix and s != "java.lang.Object" for s in sups) and \
-            not any(n.split("(")[0] in ("toString", "equals", "hashCode", "compareTo", "finalize", "close")
-                    for n in ix[c]["methods"]):
+    sigs = set()
+    for x in [c] + [s for s in sups if s in ix]:
+        for sig, m in ix[x]["methods"].items():
+            if "static" not in m["flags"] and not sig.startswith("<"):
+                sigs.add(sig)
+    jdk_super = any(s not in ix and s != "java.lang.Object" for s in sups)
+    if not jdk_super and not any(sig.split("(")[0] in ("toString", "equals", "hashCode", "compareTo", "finalize", "close")
+                                 for sig in sigs):
         return []
-    out = []
-    for sig, m in ix[c]["methods"].items():
-        if "static" in m["flags"] or "abstract" in m["flags"] or sig.startswith("<"):
-            continue
-        if any(sig in ix.get(s, {}).get("methods", {}) for s in sups if s in ix):
-            continue       # overrides a scanned method: reached through calls to that one
-        out.append(f"{c}.{sig}")
-    return out
+    return sorted({t for t in (_lookup(ix, c, sig) for sig in sigs) if t})
 
 
 def split_mid(mid):
@@ -410,12 +441,16 @@ def concerns_of(ix, mid):
             flags, fdesc = fl
             if in_clinit and decl == cls:
                 continue          # a class initialising its own fields shares nothing yet
+            if "final" in flags and name in ix[decl].get("empty_arrays", []):
+                continue          # a final empty array cannot hold anything
             if "final" not in flags or _MUTABLE_TYPES.match(fdesc or ""):
                 out.add(f"static:{decl}.{name}")
         elif op.startswith("invoke") or op in ("new", "handle"):
             member = name or "<init>"
             if owner.startswith(_NETWORK):
                 out.add(f"network:{owner}.{member}")
+            elif owner == "java.lang.reflect.Array" and member in ("getLength", "get", "newInstance"):
+                pass              # plain array access
             elif owner.startswith(_REFLECT) or (owner == "java.lang.Class" and member in _REFLECT_CLASS):
                 out.add(f"reflection:{owner}.{member}")
             elif owner in ("java.io.ObjectOutputStream", "java.io.ObjectInputStream"):
@@ -426,10 +461,17 @@ def concerns_of(ix, mid):
                 out.add(f"env:{_env(owner, member)}")
             elif (owner, member) in _STREAMS:
                 out.add(f"io:{_STREAMS[(owner, member)]}")
-            elif owner in ("java.lang.Thread", "java.lang.ThreadLocal", "java.lang.InheritableThreadLocal",
-                           "java.util.Timer") or owner.startswith("java.util.concurrent."):
-                if member not in ("currentThread", "interrupted", "isInterrupted", "onSpinWait"):
-                    out.add(f"thread:{owner}")
+            elif owner in ("java.lang.ThreadLocal", "java.lang.InheritableThreadLocal"):
+                out.add("thread:locals")
+            elif (owner == "java.lang.Thread" and member in ("start", "<init>", "ofPlatform", "ofVirtual",
+                                                             "startVirtualThread")) \
+                    or owner in ("java.util.Timer", "java.util.concurrent.Executors", "java.util.concurrent.ForkJoinPool",
+                                 "java.util.concurrent.ThreadPoolExecutor",
+                                 "java.util.concurrent.ScheduledThreadPoolExecutor") \
+                    or (owner == "java.util.concurrent.CompletableFuture" and member.endswith("Async")) \
+                    or (owner in ("java.util.concurrent.Executor", "java.util.concurrent.ExecutorService")
+                        and member in ("execute", "submit", "invokeAll", "invokeAny")):
+                out.add("thread:spawn")
             elif owner.startswith(("java.io.File", "java.nio.file.", "java.nio.channels.", "java.io.RandomAccessFile",
                                    "java.util.zip.ZipFile", "java.util.jar.JarFile")):
                 out.add("io:filesystem")
@@ -450,11 +492,17 @@ def _field(ix, owner, name):
 
 # ---------------------------------------------------------------- reachability
 
-def reach(ix, starts, live=()):
-    """Methods of the scanned code reachable from `starts` (method ids), by rapid type
-    analysis. `live` are classes instantiated outside the scanned code (the start classes)."""
+def reach(ix, starts, live=(), outside=()):
+    """Methods of the scanned code reachable from `starts` (method ids).
+
+    A call whose owner is a scanned type reaches the target in every scanned subtype (class
+    hierarchy analysis): the receiver may have been made anywhere, also outside the scan or
+    inside a container. A call whose owner is a JDK type (Object.toString, Runnable.run,
+    List.get) reaches only the classes known to be instantiated (rapid type analysis):
+    classes made with `new` in reachable code, the `live` classes (new code's own classes),
+    and every scanned subtype of an `outside` type (the boundary types callers may pass in)."""
     seen, todo = set(), []
-    live_set, vcalls = set(), set()
+    live_set, jdk_calls = set(), set()
 
     def add(mid):
         if mid and mid not in seen:
@@ -466,26 +514,33 @@ def reach(ix, starts, live=()):
         live_set.add(c)
         for i in _initialisers(ix, c):
             add(i)
-        for owner, sig in sorted(vcalls):
+        for owner, sig in sorted(jdk_calls):
             if _is_subtype(ix, c, owner):
                 add(_lookup(ix, c, sig))
         for cb in _callbacks(ix, c):
             add(cb)
 
-    for s in sorted(starts):
-        for r in resolve_start(ix, s):
+    def virtual(owner, sig):
+        if owner in ix:
+            for c in sorted(ix):
+                if ix[c]["kind"] != "interface" and _is_subtype(ix, c, owner):
+                    add(_lookup(ix, c, sig))
+            add(_lookup(ix, owner, sig) if ix[owner]["kind"] != "interface" else None)
+        elif (owner, sig) not in jdk_calls:
+            jdk_calls.add((owner, sig))
+            for c in sorted(live_set):
+                if _is_subtype(ix, c, owner):
+                    add(_lookup(ix, c, sig))
+
+    for s_ in sorted(starts):
+        for r in resolve_start(ix, s_):
             add(r)
-        # objects handed in by callers outside the scan: any scanned subtype of a parameter
-        # type may arrive (and so may the receiver's, for an instance method)
-        cls, sig = split_mid(s)
-        types = {t.replace("/", ".") for t in re.findall(r"L([^;]+);", sig.split(")")[0])}
-        types.add(cls)
-        for c in sorted(ix):
-            if ix[c]["kind"] != "interface" and any(_is_subtype(ix, c, t) for t in types) \
-                    and not (c == cls and "static" in ix[cls]["methods"].get(sig, {}).get("flags", ["static"])):
-                make_live(c)
     for c in sorted(live):
         make_live(c)
+    for t in sorted(outside):
+        for c in sorted(ix):
+            if ix[c]["kind"] != "interface" and _is_subtype(ix, c, t):
+                make_live(c)
     while todo:
         mid = todo.pop()
         if mid in seen:
@@ -505,12 +560,7 @@ def reach(ix, starts, live=()):
                 for i in _initialisers(ix, owner) if op == "invokestatic" else ():
                     add(i)
             elif op in ("invokevirtual", "invokeinterface"):
-                k = (owner, name + desc)
-                if k not in vcalls:
-                    vcalls.add(k)
-                    for c in sorted(live_set):
-                        if _is_subtype(ix, c, owner):
-                            add(_lookup(ix, c, name + desc))
+                virtual(owner, name + desc)
             elif op == "handle":
                 if name == "<init>":
                     make_live(owner)
@@ -519,19 +569,14 @@ def reach(ix, starts, live=()):
                     d = _declared(ix, owner, name + desc)
                     add(d)
                     if d and "static" not in ix[split_mid(d)[0]]["methods"][name + desc]["flags"]:
-                        k = (owner, name + desc)
-                        if k not in vcalls:
-                            vcalls.add(k)
-                            for c in sorted(live_set):
-                                if _is_subtype(ix, c, owner):
-                                    add(_lookup(ix, c, name + desc))
+                        virtual(owner, name + desc)
     return seen
 
 
-def scan(ix, starts, live=()):
+def scan(ix, starts, live=(), outside=()):
     """{"methods": n, "concerns": {concern: [first methods that have it]}} for the code
     reachable from starts."""
-    ms = reach(ix, starts, live)
+    ms = reach(ix, starts, live, outside)
     out = {}
     for mid in sorted(ms):
         for c in concerns_of(ix, mid):

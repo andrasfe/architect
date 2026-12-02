@@ -2042,29 +2042,37 @@ section left open. They are part of the design now.
 
 The second slice (andrasfe/architect PR #6) settled these:
 
-* **Concern scan, version 2.** Until the converter's call graph can be queried (§14.6 asks
-  for it), the scan reads bytecode with `javap -v`. Reachability is rapid type analysis:
-  - A static or special call reaches its declaration, whether inherited or a default method.
-  - A virtual call reaches the override in every class instantiated in reachable code, in
-    the start classes, or that may arrive as an argument from outside.
+* **Concern scan, version 3.** Until the converter's call graph can be queried (§14.6 asks
+  for it), the scan reads bytecode with `javap -v`. Reachability works as follows:
+  - A static or special call reaches its declaration, whether inherited or a default
+    method.
+  - A virtual call on a scanned type reaches the override in every scanned subtype (class
+    hierarchy analysis). The receiver may have been made anywhere, including inside a
+    container.
+  - A virtual call on a JDK type (`Object.toString`, `Runnable.run`, `List.get`) reaches
+    only instantiated classes (rapid type analysis). Instantiated classes are those made in
+    reachable code, the new code's own classes and their nested classes, and the scanned
+    subtypes of the boundary types, which callers may pass in.
+  - Methods that JDK code calls back (`toString` in a concatenation, `compareTo` in a sort)
+    are reached for every instantiated class.
   - Lambdas and method references reach their targets.
   - Static initialisers, including superclasses', run on first use.
-  - Methods that JDK code may call back (`run`, `toString`, `compare`, ...) are reached for
-    every instantiated class with a JDK supertype.
-  - New code is scanned from every method of its classes and their nested classes.
 
   Concerns name a resource, not an API member, so that a reader and a writer of the same
   thing collide. Examples are `env:system-properties`, `io:filesystem`, a static field, and
-  a lock. A `static final` field that holds a mutable object (array, collection, builder,
-  lock) counts as shared state. "Stated in both contracts" is checked as the concern being
-  listed by every child that reaches it. Whether the Lean contract really says it is left to
-  review until contracts can be elaborated. The scan's version is part of every record key.
+  a lock named by its monitor. A `static final` field counts as shared state when it holds a
+  mutable object: a non-empty array, a collection, a builder, or a lock. Reflection and
+  native code are reported for people and lessons, but they are not a shared resource by
+  themselves. "Stated in both contracts" is checked as the concern being listed by every
+  child that reaches it. Whether the Lean contract really says it is left to review until
+  contracts can be elaborated. The scan's version is part of every record key.
 * **Lessons, nogoods and budgets are keyed by content.** A contract's key digests the
-  content of its Lean files and the pin, not their paths or the node id. A nogood digests a
-  split's content (glue, and each child's contract, interface, witness, cases and oracle),
-  not its child ids. So the same contract or split proposed again under new ids is
-  recognised. A textual change to a split's files makes it a different split. That is the
-  limit of a content digest, and it is why lessons, not nogoods, carry what was learned.
+  content of its Lean files and the pin. A nogood digests a split's content: its glue, and
+  for each child the contract, interface, witness, cases and oracle. Node ids written in
+  that text (a namespace, a comment) are blanked first, so the same contract or split
+  proposed again under new ids is recognised. Any other textual change makes it a different
+  split. That is the limit of a content digest, and it is why lessons, not nogoods, carry
+  what was learned.
 * **Network I/O is unverified.** A node whose reachable code does socket I/O is graded G1
   with gap G-9 and jvm2lean#14, whatever its other gates say. jvm2lean's proof machine treats
   socket I/O as `unsupported`; HTTP and TLS run only on the threads machine.

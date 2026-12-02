@@ -177,6 +177,7 @@ class Concerns(unittest.TestCase):
         "B.java": "package p; public class B { public static void b() throws Exception { Net.ping(); } }",
         "C.java": "package p; public class C { static { Shared.bump(); } public static void c() {} }",
         "D.java": "package p; public class D { public static synchronized int d() { return Shared.k(); } }",
+        "More.java": 'package q;\nimport java.util.*;\nabstract class B2 implements Comparable<B2> { public String toString() { return "b"; } }\nfinal class S2 extends B2 { static int hits; public String toString() { hits++; return "s"; }\n  public int compareTo(B2 o) { System.setProperty("k", "v"); return 0; } }\nclass Foo { static int fh; void bar() { fh++; } }\nclass Foo2 extends Foo { void bar() { fh += 2; } }\nclass Inh { static int ih; public void run() { hook(); } void hook() {} }\nclass InhSub extends Inh { void hook() { ih++; } }\npublic class More {\n  static final Object LOCK = new Object();\n  static final String[] EMPTY = new String[0];\n  static final int[] TABLE = new int[4];\n  static String show() { return "x" + new S2(); }\n  static void sort() { List<B2> l = new ArrayList<>(); l.add(new S2()); Collections.sort(l); }\n  static void viaList(List<Foo> l) { l.get(0).bar(); }\n  static void m1() { Object o = LOCK; synchronized (More.class) { } }\n  static synchronized void m2() { }\n  static void m3() { synchronized (LOCK) { } }\n  static int empty() { return EMPTY.length + java.lang.reflect.Array.getLength(EMPTY); }\n  static int table() { return TABLE[0]; }\n}\n',
         "All.java": 'package q;\nimport java.util.*;\nclass Base { public void hook() {} }\nclass Gen<T extends Comparable<T>> extends Base implements java.util.function.Supplier<List<T>> {\n  static int counter; public void hook() { counter++; } public List<T> get() { return null; } }\nclass Task implements Runnable { static int ran; public void run() { ran++; } public String toString() { Shared.bump(); return ""; } }\nclass Shared { static int counter; static final int K = 1; static final Map<String,Integer> CACHE = new HashMap<>();\n  static final Object LOCK = new Object(); static final String NAME = "x";\n  public static void bump() { counter++; } public static int k() { return K + NAME.length(); }\n  static void put() { CACHE.put("a", 1); } static void lock() { synchronized (LOCK) { } } }\ninterface Ifc { default void d() { Shared.bump(); } }\nclass Impl implements Ifc {}\nabstract class Abs { abstract void go(); }\nclass Conc extends Abs { void go() { Shared.bump(); } }\nclass Sup { static int s; static { s = 1; Shared.bump(); } }\nclass Sub2 extends Sup { static void m() {} }\npublic class All {\n  static void viaGenBase(Base b) { b.hook(); }\n  static void makeGen() { new Gen<String>(); }\n  static void viaRunnable() { Runnable r = new Task(); r.run(); }\n  static void viaObject() { Object o = new Task(); o.toString(); }\n  static void viaLambda() { Runnable r = () -> Shared.bump(); r.run(); }\n  static void viaRef() { Runnable r = Shared::bump; r.run(); }\n  static void nio() throws Exception { java.nio.channels.SocketChannel.open(); }\n  static void proc() throws Exception { new ProcessBuilder("ls").start(); }\n  static void tl() { new ThreadLocal<String>(); }\n  static void cache() { Shared.put(); }\n  static void lk() { Shared.lock(); }\n  static void k() { Shared.k(); }\n  static void dflt() { new Impl().d(); }\n  static void sup() { Sub2.m(); }\n  static void anon() { new Runnable() { public void run() { try { new java.net.Socket("h", 1).close(); } catch (Exception e) {} } }.run(); }\n  static void props() { System.getProperty("a"); }\n  static void props2() { System.setProperty("a", "b"); }\n}\n',
     }
 
@@ -233,7 +234,7 @@ class Concerns(unittest.TestCase):
     def test_more_effects(self):
         self.assertEqual(concerns.network(self.q("nio()V")), ["network:java.nio.channels.SocketChannel.open"])
         self.assertEqual(self.q("proc()V"), {"process:spawn"})
-        self.assertEqual(self.q("tl()V"), {"thread:java.lang.ThreadLocal"})
+        self.assertEqual(self.q("tl()V"), {"thread:locals"})
 
     def test_mutable_state_behind_final(self):
         self.assertEqual(self.q("cache()V"), {"static:q.Shared.CACHE"})
@@ -250,6 +251,29 @@ class Concerns(unittest.TestCase):
         with self.assertRaises(concerns.ScanError):
             concerns.scan(self.ix, {"q.All.nope()V"})
 
+    def m(self, m, **kw):
+        return set(concerns.scan(self.ix, {"q.More." + m}, **kw)["concerns"])
+
+    def test_jdk_callbacks_to_overriding_methods(self):
+        self.assertIn("static:q.S2.hits", self.m("show()Ljava/lang/String;"))      # toString in a concatenation
+        self.assertIn("env:system-properties", self.m("sort()V"))                   # compareTo in a sort
+
+    def test_objects_from_containers(self):
+        c = self.m("viaList(Ljava/util/List;)V")
+        self.assertIn("static:q.Foo.fh", c)
+
+    def test_inherited_start_reaches_overrides(self):
+        self.assertIn("static:q.Inh.ih", set(concerns.scan(self.ix, {"q.InhSub.run()V"})["concerns"]))
+
+    def test_locks_are_named_by_monitor(self):
+        self.assertEqual(self.m("m1()V"), {"sync:class:q.More", "static:q.More.LOCK"})
+        self.assertEqual(self.m("m2()V"), {"sync:class:q.More"})
+        self.assertEqual(self.m("m3()V"), {"sync:static:q.More.LOCK", "static:q.More.LOCK"})
+
+    def test_empty_arrays_and_array_reads_are_not_state(self):
+        self.assertEqual(self.m("empty()I"), set())
+        self.assertEqual(self.m("table()I"), {"static:q.More.TABLE"})
+
     def test_gate_needs_shared_concerns_stated(self):
         scans = {"N1": {"methods": 3, "concerns": {"static:p.Shared.counter": ["p.A.a"], "env:x": ["p.A.a"]}},
                  "N2": {"methods": 2, "concerns": {"static:p.Shared.counter": ["p.C.c"]}}}
@@ -263,6 +287,9 @@ class Concerns(unittest.TestCase):
             p = {"children": {"N1": {"concerns": ["static:p.Shared.counter"]}, "N2": {}}}
             self.assertIn("['N2'] do not state it", machine._concern_gate(None, None, None, p, None)["violations"][0])
             p = {"children": {"N1": {"concerns": ["static:p.Shared.counter"]}, "N2": {"concerns": ["static:p.Shared.counter"]}}}
+            self.assertEqual(machine._concern_gate(None, None, None, p, None)["status"], "pass")
+            scans["N1"]["concerns"]["reflection:java.lang.Class.forName"] = ["x"]       # reported, not shared
+            scans["N2"]["concerns"]["reflection:java.lang.Class.forName"] = ["y"]
             self.assertEqual(machine._concern_gate(None, None, None, p, None)["status"], "pass")
         finally:
             machine.node_scan = orig

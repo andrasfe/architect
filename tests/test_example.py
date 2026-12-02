@@ -371,6 +371,12 @@ final class CiMatcher implements Matcher {
         with self.assertRaises(machine.Rejected):
             machine.take_work(run, "N1", wt)
         shutil.rmtree(run.p("nodes", "N1", "work"))
+        # a retry after fixing the work in the worktree replaces what was taken from it before
+        machine.take_work(run, "N1", wt)
+        f = sub.p("nodes", "N1", "work", "proposal.json")
+        write(f, read(f).replace('"rationale": "', '"rationale": "retry: '))
+        machine.take_work(run, "N1", wt)
+        self.assertIn("retry: ", read(run.p("nodes", "N1", "work", "proposal.json")))
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             code = cli.main(["--run", run.dir, "--json", "submit", "N1", "implement", "--from", wt])
