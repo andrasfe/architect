@@ -1,0 +1,10 @@
+{
+  "classes": [
+    "org.apache.commons.lang3.CiMatcher"
+  ],
+  "kind": "leaf",
+  "rationale": "Scan from the end; any match satisfies N2's (weak) contract.",
+  "sources": [
+    "CiMatcher.java"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "_doc": "Cases for ReplaceSpec on HotSpot, with three matchers: the two of N4/N5 and a third one the oracle provides (digits alike), because the contract is higher-order.",
+  "domain": {
+    "alphabet": "ab12",
+    "ints": [
+      -5,
+      -1,
+      1,
+      2,
+      3
+    ],
+    "max_len": 5
+  },
+  "entries": [
+    {
+      "args": [
+        "str!",
+        "str!",
+        "str!",
+        "int",
+        {
+          "one_of": [
+            "Forg.apache.commons.lang3.Matcher#CASE_SENSITIVE",
+            "Forg.apache.commons.lang3.Matcher#IGNORE_CASE",
+            "Xalike"
+          ]
+        }
+      ],
+      "sig": "org.apache.commons.lang3.Replacer.replace(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILorg/apache/commons/lang3/Matcher;)Ljava/lang/String;"
+    }
+  ],
+  "samples_per_entry": 600
+}
