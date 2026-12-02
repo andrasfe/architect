@@ -510,5 +510,41 @@ class Explain(unittest.TestCase):
         self.assertFalse([x for x in got if x[0] == "N3"])
 
 
+class Capabilities(unittest.TestCase):
+    """capabilities.json is well formed: every probe can run, every gate names known ones."""
+    def test_manifest(self):
+        import re
+        from architect import jvm2lean
+        m = jvm2lean.manifest()
+        for name, cap in m["capabilities"].items():
+            p = cap["probe"]
+            self.assertIn(p["kind"], ("tool", "checkout", "pinned_jdk", "file", "glob", "lean_symbol", "grep", "missing"), name)
+            for rx in p.get("all", [p["regex"]] if "regex" in p else []):
+                re.compile(rx)
+        for gate, need in m["gates"].items():
+            self.assertTrue(set(need) <= set(m["capabilities"]), gate)
+
+    def test_probes_on_a_fake_checkout(self):
+        import tempfile
+        from architect import jvm2lean
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, "JVM"))
+        with open(os.path.join(d, "JVM", "Facts.lean"), "w") as f:
+            f.write("structure HasGlue (Q : Program) : Prop where\n")
+        caps = jvm2lean.capabilities(d)
+        self.assertTrue(caps["blocksim_any_program"]["ok"])
+        self.assertFalse(caps["traced_run"]["ok"])
+        self.assertFalse(caps["composition_instance_methods"]["ok"])      # not delivered yet
+        os.makedirs(os.path.join(d, "Specs"))
+        with open(os.path.join(d, "Specs", "S.lean"), "w") as f:
+            f.write("theorem indexOf_units : True := trivial\n")
+        jvm2lean.capabilities.cache_clear()
+        self.assertFalse(jvm2lean.capabilities(d)["jdk_loop_lemmas"]["ok"])    # every lemma must be there
+        with open(os.path.join(d, "Specs", "S.lean"), "a") as f:
+            f.write("theorem regionMatches_runs : True := trivial\ntheorem sb_append : True := trivial\n")
+        jvm2lean.capabilities.cache_clear()
+        self.assertTrue(jvm2lean.capabilities(d)["jdk_loop_lemmas"]["ok"])
+
+
 if __name__ == "__main__":
     unittest.main()

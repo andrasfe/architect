@@ -30,7 +30,7 @@
     "blocksim_any_program": {
       "what": "BlockSim certificates for any program that contains the method (composition with children abstract, for all programs)",
       "issue": 3,
-      "probe": {"kind": "lean_symbol", "dirs": ["JVM"], "regex": "def\\s+HasGlue\\b|BlockSimAny"}
+      "probe": {"kind": "lean_symbol", "dirs": ["JVM"], "regex": "structure\\s+HasGlue\\b"}
     },
     "traced_run": {
       "what": "traced interpreter runT, proved equal to run (effects other than stdout)",
@@ -40,7 +40,7 @@
     "version_compare": {
       "what": "harness mode: compare two program versions through chosen observers, on given inputs",
       "issue": 5,
-      "probe": {"kind": "grep", "dirs": ["tools/src", "scripts"], "regex": "compare-versions|compareVersions"}
+      "probe": {"kind": "grep", "dirs": ["tools/src"], "regex": "case\\s+\"compare\":\\s*System\\.exit\\(Compare\\.run"}
     },
     "subject_commons_lang3": {
       "what": "commons-lang3 as a subject with lifting and Specs, not only differential runs",
@@ -55,19 +55,39 @@
     "string_observers": {
       "what": "lemma: the String field decoder equals the length/charAt observer form",
       "issue": 9,
-      "probe": {"kind": "lean_symbol", "dirs": ["JVM", "Specs"], "regex": "JStr_iff|jstr_decoder"}
+      "probe": {"kind": "lean_symbol", "dirs": ["Specs"], "regex": "theorem\\s+strUnits_iff_observed\\b"}
     },
     "jdk_loop_lemmas": {
       "what": "JDK loop lemmas: String.indexOf, String.regionMatches, StringBuilder.append",
       "issue": 10,
-      "probe": {"kind": "lean_symbol", "dirs": ["Specs"], "regex": "String_indexOf_spec|indexOf_correct"}
+      "probe": {"kind": "lean_symbol", "dirs": ["Specs"], "all": ["theorem\\s+indexOf_units\\b", "theorem\\s+regionMatches_runs\\b", "theorem\\s+sb_append\\b"]}
+    },
+    "composition_instance_methods": {
+      "what": "calls_iff_of for instance (virtual) methods, so composition covers children called through an object",
+      "issue": 3,
+      "probe": {"kind": "missing", "why": "#3 covers static methods only (\"non-static methods get no calls_iff_of yet\"); set a probe when it lands"}
+    },
+    "aliased_and_sequence_cases": {
+      "what": "harness cases with aliased arguments and sequences of calls (-Djvm2lean.extra)",
+      "issue": 11,
+      "probe": {"kind": "grep", "dirs": ["tools/src"], "regex": "Integer\\.getInteger\\(\"jvm2lean\\.extra\""}
+    },
+    "recorded_network": {
+      "what": "record a method's network exchanges on HotSpot and replay them in the model (Env)",
+      "issue": 12,
+      "probe": {"kind": "grep", "dirs": ["tools/src"], "regex": "case\\s+\"record\":\\s*Recording\\.main"}
+    },
+    "spec_coverage": {
+      "what": "mutate the subject's bytecode and list the mutants the specs still admit",
+      "issue": 15,
+      "probe": {"kind": "grep", "dirs": ["tools/src"], "regex": "case\\s+\"speccover\":\\s*SpecCover\\.main"}
     }
   },
   "gates": {
     "elaborate_statement": ["lean", "checkout", "entry_by_name", "entry_instance", "client_predicate"],
     "prove_on_original": ["lean", "checkout", "pinned_jdk", "subject_commons_lang3", "entry_by_name", "entry_instance", "client_predicate", "string_observers", "jdk_loop_lemmas"],
-    "composition": ["lean", "checkout", "pinned_jdk", "subject_commons_lang3", "entry_by_name", "entry_instance", "blocksim_any_program"],
-    "prove_contract": ["lean", "checkout", "pinned_jdk", "subject_commons_lang3", "entry_by_name", "entry_instance", "string_observers"],
+    "composition": ["lean", "checkout", "pinned_jdk", "subject_commons_lang3", "entry_by_name", "entry_instance", "blocksim_any_program", "composition_instance_methods"],
+    "prove_contract": ["lean", "checkout", "pinned_jdk", "subject_commons_lang3", "entry_by_name", "entry_instance", "string_observers", "jdk_loop_lemmas"],
     "model_differential": ["checkout", "pinned_jdk", "jvmrun", "version_compare"],
     "end_to_end_proof": ["lean", "checkout", "pinned_jdk", "subject_commons_lang3", "entry_by_name", "entry_instance", "client_predicate"]
   }

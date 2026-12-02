@@ -1,6 +1,8 @@
 {
   "jvm2lean": {
-    "commit": "d84481a48d156eb81417e8e3a6ae30a9eee2a92d",
-    "repo": "https://github.com/andrasfe/jvm2lean"
+    "commit": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+    "repo": "https://github.com/andrasfe/jvm2lean",
+    "branch": "m12",
+    "note": "head of jvm2lean's m12 cycle branch, where issues #1-3, 5-7, 9-13 and 15 were closed; m12 has diverged from main (it lacks main's newest commits). Re-pin to the commit that merges m12 into main once it lands, and check that the pinned commit is still reachable before each pin move."
   }
 }
