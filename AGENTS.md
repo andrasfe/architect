@@ -37,7 +37,7 @@ instances of each step.
 Gates, in order (the first failure is reported):
 
 1. **lessons**: no split already withdrawn at this contract (a nogood, from a climb or a
-   revisit); `same-child` lessons of this contract and its ancestors respected.
+   revisit, recognised by content even under new child ids); `same-child` lessons of this contract and its ancestors respected.
 2. **syntax**: child ids are new; each child contract mentions no old internal class
    (only boundary types and the types of its own interface, DESIGN.md §3.8).
 3. **forbid**: no `sorry`, `axiom`, `native_decide` or relatives in any Lean file.
@@ -46,8 +46,10 @@ Gates, in order (the first failure is reported):
 5. **glue**: the glue's bytecode refers only to the JDK, its own classes, and its children's
    interface types and classes. No old code (DESIGN.md §5.2).
 6. **concerns**: the concern scan (§14.6) of the old code each child's witness reaches:
-   static fields that are not final, reflection, `synchronized` and threads, native code,
-   environment and clock, files, network, serialization. A concern two or more children reach
+   shared static state (non-final fields, and final ones holding a mutable object), locks,
+   reflection, threads, native code, environment (system properties, clock, default locale
+   and time zone, randomness), files and standard streams, processes, network, serialization.
+   Concerns name the resource, so a reader and a writer of the same one collide. A concern two or more children reach
    must be listed under `"concerns"` by every one of them (and said in their contracts), or
    the split is rejected. A child that reaches network code is graded G1 (unverified):
    jvm2lean cannot prove socket I/O today (gap G-9, jvm2lean#14).

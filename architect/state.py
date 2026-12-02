@@ -22,7 +22,7 @@ ROOT_NODE = "N0"
 
 class Run:
     def __init__(self, path):
-        self.dir = os.path.abspath(path)
+        self.dir = os.path.realpath(path)      # real path: git reports real paths too
         if not os.path.exists(self.p("run.json")):
             raise SystemExit(f"{self.dir}: no run.json here (is this a run directory?)")
         self.config = canon.load(self.p("run.json"))

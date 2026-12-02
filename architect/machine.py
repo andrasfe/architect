@@ -154,6 +154,16 @@ def depth(tree, nid):
     return d
 
 
+STATE_FORMAT = 2     # 2: lessons, nogoods and budgets keyed by contract content (§14.5)
+
+
+def check_format(tree):
+    if tree is not None and tree.get("format", 1) != STATE_FORMAT:
+        raise SystemExit(f"this run's state has format {tree.get('format', 1)}; this architect reads format "
+                         f"{STATE_FORMAT} (lessons and budgets moved from node ids to contract digests). "
+                         f"Re-run it from `architect harvest` with its records, or use an older architect.")
+
+
 PROTOCOL = "architect-steps-0.1"   # bump when a step's protocol (AGENTS.md / skills) changes
 
 
@@ -164,11 +174,15 @@ def dir_digest(d):
 
 
 def contract_key(run, tree, nid):
-    """What lessons, nogoods and budgets are keyed by (§14.5): the node's contract digest, so
-    they survive a withdrawal and follow the contract to whichever node carries it next."""
+    """What lessons, nogoods and budgets are keyed by (§14.5): a digest of the contract's
+    content (not its paths or node id), so they survive a withdrawal and follow the contract
+    to whichever node carries it next."""
     n = tree["nodes"][nid]
-    full = n["contract"].get("digest") or canon.digest_obj(
-        {r: run.roots()["statements"][r]["digest"] for r in n["contract"].get("statements", [])})
+    c = n["contract"]
+    if c.get("kind") == "child":
+        full = gates.content_digest(run.dir, _contract_files(c), jvm2lean.pin())
+    else:
+        full = canon.digest_obj({r: run.roots()["statements"][r]["digest"] for r in c.get("statements", [])})
     return full[:16]
 
 
@@ -183,19 +197,45 @@ def nogoods(run, node, tree=None):
     return {g["digest"] for g in les["nogoods"]}
 
 
+def split_digest(run, tree, node):
+    """What a nogood names (§14.5): a split by its content, not by its child ids or file
+    names, so the same split proposed again under new ids is still the same split."""
+    def content(paths):
+        return sorted(canon.sha256_text(canon.normalized_text(run.p(x))) for x in paths)
+    n = tree["nodes"][node]
+    kids = []
+    for cid in n["split"]["children"]:
+        ch = tree["nodes"][cid]
+        k = ch["contract"]
+        kids.append([gates.content_digest(run.dir, _contract_files(k), jvm2lean.pin()), sorted(ch["interface"]),
+                     ch["impl"]["kind"], content(ch["impl"]["sources"]), content([k["cases"]]),
+                     content(k["oracle_sources"])])
+    return canon.digest_obj({"glue": content(n["glue"]["sources"]), "rewrites": n["glue"].get("rewrites", {}),
+                             "children": sorted(kids)})
+
+
 def node_scan(run, ins, tree, nid, classes=None):
-    """The concern scan of the old code under a node (§14.6): from its witness when it has new
-    code over the old (an adapter), else from the old methods of its interface."""
+    """The concern scan of the code under a node (§14.6). A node with new code (an adapter, a
+    direct witness, a leaf) is scanned from every method of its classes and their nested
+    classes, which are also live (instantiated); the old code they call is reached from
+    there. A node still implemented by the old code is scanned from its interface."""
     n = tree["nodes"][nid]
     ix = dict(concerns.index(run.cache, ins["classes"]))
-    starts = set()
     if n["impl"]["kind"] != "old" and n["impl"].get("classes"):
         if classes is None:
             classes, _ = build(run, ins, tree)
         ix.update(concerns.index(run.cache, classes))
+        live = concerns.with_nested(ix, n["impl"]["classes"])
         starts = concerns.starts_of(ix, n["impl"]["classes"])
-    starts |= set(n["interface"])
-    return concerns.scan(ix, starts)
+    else:
+        if classes is not None or tree["hybrid"]:
+            classes = classes or build(run, ins, tree)[0]
+            ix.update(concerns.index(run.cache, classes))
+        live, starts = [], set(n["interface"])
+    try:
+        return concerns.scan(ix, starts, live)
+    except concerns.ScanError as e:
+        raise Rejected("concerns", str(e))
 
 
 def record_key(run, node, step, ins=None):
@@ -271,7 +311,9 @@ def decide(run):
         return {"action": "await-human", "file": "roots.lock", "why": why,
                 "how": "review roots.lock, then `architect approve roots --by NAME` and commit only roots.lock with `git commit -S`"}
     tree, budget = run.tree(), run.budget()
-    open_nodes = sorted((n for n, v in tree["nodes"].items() if v["status"] == "open"),
+    check_format(tree)
+    mine = assigned(run)
+    open_nodes = sorted((n for n, v in tree["nodes"].items() if v["status"] == "open" and (not mine or n == mine)),
                         key=lambda n: (depth(tree, n), n))
     if not open_nodes:
         return {"action": "done", "why": "every node is a leaf or decomposed: no old code is left behind the boundary slice"}
@@ -326,10 +368,11 @@ def assign(run, node, worktree):
     """A git worktree at the run's committed state, for one open node. The hook and `legal`
     there allow work on that node only. Its result comes back with `submit --from`, so the
     commits that change state stay serial, in this checkout."""
+    _not_in_worktree(run)
     why = legal(run, node)
     if why:
         raise Rejected("state", why)
-    top = _git(run.dir, "rev-parse", "--show-toplevel")
+    top = os.path.realpath(_git(run.dir, "rev-parse", "--show-toplevel"))
     if _git(run.dir, "status", "--porcelain", "--", ".", ":!nodes/*/work"):
         raise Rejected("state", "the run directory has uncommitted changes: commit the state before assigning work")
     wt = os.path.abspath(worktree)
@@ -346,7 +389,7 @@ def take_work(run, node, src):
     src = os.path.abspath(src)
     cands = [src, os.path.join(src, "nodes", node, "work")]
     try:
-        top = _git(run.dir, "rev-parse", "--show-toplevel")
+        top = os.path.realpath(_git(run.dir, "rev-parse", "--show-toplevel"))
         cands.append(os.path.join(src, os.path.relpath(run.dir, top), "nodes", node, "work"))
     except Rejected:
         pass
@@ -357,7 +400,10 @@ def take_work(run, node, src):
     if a and a["node"] != node:
         raise Rejected("state", f"that worktree is assigned to {a['node']}, not {node}")
     dst = run.p("nodes", node, "work")
-    if os.path.abspath(w) != dst:
+    if os.path.realpath(w) != os.path.realpath(dst):
+        if os.path.isdir(dst) and os.listdir(dst) and dir_digest(dst) != dir_digest(w):
+            raise Rejected("state", f"nodes/{node}/work/ here already holds other work; move it away first "
+                                    f"(it is not overwritten)")
         shutil.rmtree(dst, ignore_errors=True)
         shutil.copytree(w, dst, ignore=shutil.ignore_patterns("check.json"))
     return dst
@@ -407,7 +453,7 @@ def harvest(run):
                                "elaborate_statement": gates.lean_gate("elaborate_statement")}}
     run.write("roots.lock", roots)
     # decide each statement against the original program Q0 (§5.1 step 3)
-    tree = {"seed": run.config["seed"], "hybrid": 0, "nodes": {ROOT_NODE: {
+    tree = {"format": STATE_FORMAT, "seed": run.config["seed"], "hybrid": 0, "nodes": {ROOT_NODE: {
         "parent": None, "interface": boundary["entries"], "status": "open",
         "contract": {"kind": "root", "statements": sorted(statements)},
         "impl": {"kind": "old", "sources": [], "classes": []}}}}
@@ -597,8 +643,10 @@ def check(run, node, d, step=None):
         if step and STEPS.get(step) != p["kind"]:
             raise Rejected("syntax", f"step {step} needs a proposal of kind {STEPS.get(step)}, this one is {p['kind']}")
         if p["kind"] == "split":
-            if res["digest"] in nogoods(run, node):
-                raise Rejected("lessons", "this exact split was withdrawn at this node before")
+            res["split_digest"] = split_digest(run, _candidate_tree(run, node, p, rel), node)
+            if res["split_digest"] in nogoods(run, node):
+                raise Rejected("lessons", "this split (by content, whatever its child ids) was withdrawn at this "
+                                          "contract before: it is a nogood (§14.5)")
             _check_split(run, ins, node, p, rel, res)
         elif p["kind"] == "leaf":
             _check_leaf(run, ins, node, p, rel, res)
@@ -785,7 +833,7 @@ def freeze(run, node, d, c):
     n["glue"]["sources"] = _copy(run, n["glue"]["sources"], f"nodes/{node}/glue", rel, fresh)
     n["glue"]["source_digests"] = _digests(run, n["glue"]["sources"])
     n["split"]["proposal"] = name
-    n["split"]["digest"] = c["digest"]
+    n["split"]["digest"] = c["split_digest"]
     for cid in n["split"]["children"]:
         ch = cand["nodes"][cid]
         k = ch["contract"]
@@ -897,6 +945,10 @@ def submit(run, node, step, author=None):
                            else "not wired in this slice",
                     "issues": jvm2lean.issue_links(g["issues"])}
         raise SystemExit(f"unknown step {step}")
+    try:
+        _not_in_worktree(run)
+    except Rejected as e:
+        return {"result": "rejected", "gate": e.gate, "explanation": e.detail}
     work = run.p("nodes", node, "work")
     if not os.path.isdir(work):
         return {"result": "rejected", "gate": "syntax", "explanation": f"no work directory nodes/{node}/work/"}
@@ -1006,16 +1058,25 @@ def _add_lessons(les, new):
             les["lessons"].append(l)
 
 
+def _not_in_worktree(run):
+    mine = assigned(run)
+    if mine:
+        raise Rejected("state", f"this is a worktree assigned to {mine}: only `check` here; submit from the main "
+                                f"checkout with `architect submit {mine} <step> --from <this worktree>`")
+
+
 def climb(run, node, explanation, lesson):
     """Withdraw the split the explanation points at (§14.3, §14.4) and record a lesson there.
     The lesson and the withdrawn split's digest (a nogood) are kept under the target's
     contract digest; one use of that contract's re-decomposition budget is charged."""
+    _not_in_worktree(run)
     tree = run.tree()
     target = climb_target(tree, node, explanation)
     if target is None:
         raise Rejected("climb", "no decomposed ancestor to withdraw")
     les = lessons_of(run, tree, target)
-    if any(l.get("kind") == lesson.get("kind") and l.get("members") == lesson.get("members") for l in les["lessons"]):
+    if any(l.get("kind") == lesson.get("kind") and l.get("members") == lesson.get("members")
+           for l in les["lessons"] if "carried_from" not in l):
         return {"result": "await-human", "why": f"lesson already recorded at {target}: a repeated climb (§14.5)"}
     key = contract_key(run, tree, target)
     tree, gl, hashes, e2e, gone, digest, carried = _withdraw(run, target, "climb")
@@ -1040,6 +1101,7 @@ def revisit(run, node, why):
     lesson is recorded, but the split becomes a nogood at its contract, so it is not proposed
     again, and the withdrawal is charged to the contract's small revisit budget, not to the
     budget meant for discoveries."""
+    _not_in_worktree(run)
     tree = run.tree()
     n = tree["nodes"].get(node)
     if n is None or n["status"] != "frozen":

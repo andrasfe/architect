@@ -123,6 +123,21 @@ class Example(unittest.TestCase):
         self.assertTrue(v["ok"], v["problems"])
         g = run.p("grades.lock")
         orig = read(g)
+        try:                                         # an unverified mark must match the record's scan
+            gl = json.loads(orig)
+            k = next(k for k, o in gl["obligations"].items() if o["kind"] == "contract")
+            gl["obligations"][k]["unverified"] = {"network": ["x"]}
+            write(g, json.dumps(gl, indent=2, sort_keys=True) + "\n")
+            self.assertTrue(any("marks it unverified" in p for p in verify.verify(run)["problems"]))
+        finally:
+            write(g, orig)
+        t = run.p("tree.lock")
+        orig_t = read(t)
+        try:                                         # an older state format is refused, not misread
+            write(t, orig_t.replace('"format": 2,', '"format": 1,'))
+            self.assertTrue(any("state format" in p for p in verify.verify(run)["problems"]))
+        finally:
+            write(t, orig_t)
         try:
             gl = json.loads(orig)
             for o in gl["obligations"].values():
@@ -313,10 +328,14 @@ final class CiMatcher implements Matcher {
         # the record of the withdrawn split is not replayed: its key changed with the nogood
         self.assertNotEqual(machine.record_key(run, "N0", "propose"), rec_before)
         self.assertEqual(machine.decide(run)["action"], "work")
-        # and the same split is refused
-        put_work(run, "N0", os.path.join(SCRIPTED, "N0-propose"))
+        # and the same split is refused, also under new child ids
+        w = os.path.join(self.tmp, "renamed")
+        shutil.copytree(os.path.join(SCRIPTED, "N0-propose"), w)
+        pj = os.path.join(w, "proposal.json")
+        write(pj, read(pj).replace('"N1"', '"N4"').replace('"N2"', '"N5"').replace('"N3"', '"N6"'))
+        put_work(run, "N0", w)
         r = machine.submit(run, "N0", "propose")
-        self.assertEqual((r["result"], r["gate"]), ("rejected", "lessons"))
+        self.assertEqual((r["result"], r["gate"]), ("rejected", "lessons"), r)
         with self.assertRaises(machine.Rejected):
             machine.revisit(run, "N0", "again")                  # N0 is open now: nothing to withdraw
         shutil.rmtree(run.p("nodes", "N0", "work"))
@@ -344,6 +363,14 @@ final class CiMatcher implements Matcher {
         self.assertEqual(hook(run.p("nodes", "N2", "work", "proposal.json")), 0)   # the main checkout is not scoped
         put_work(sub, "N1", os.path.join(SCRIPTED, "N1-implement"))
         self.assertTrue(machine.check(sub, "N1", sub.p("nodes", "N1", "work"))["passed"])
+        # state changes are refused inside the worktree, and next there names only its node
+        self.assertEqual(machine.submit(sub, "N1", "implement")["gate"], "state")
+        self.assertEqual([x["node"] for x in machine.decide(sub)["actions"]], ["N1"])
+        # other work already in the main checkout is not overwritten
+        put_work(run, "N1", os.path.join(SCRIPTED, "N2-implement"))
+        with self.assertRaises(machine.Rejected):
+            machine.take_work(run, "N1", wt)
+        shutil.rmtree(run.p("nodes", "N1", "work"))
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             code = cli.main(["--run", run.dir, "--json", "submit", "N1", "implement", "--from", wt])

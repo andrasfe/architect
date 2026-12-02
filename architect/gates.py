@@ -111,6 +111,13 @@ def statement_digest(base, files, pin):
     })
 
 
+def content_digest(base, files, pin):
+    """A digest of what files say, not where they are: sorted content hashes plus the pin.
+    Lessons, nogoods and budgets are keyed by it (DESIGN.md §14.5)."""
+    return canon.digest_obj({"kind": "content-v1", "jvm2lean": pin["commit"],
+                             "files": sorted(canon.sha256_text(canon.normalized_text(os.path.join(base, f))) for f in files)})
+
+
 def check_digest(base, files):
     """Digest of an executable mirror (oracle sources, case spec). Changing how a frozen
     statement is checked is a change too, so it is pinned next to the statement."""
@@ -271,27 +278,41 @@ HUMAN_GATES = {
 
 
 def outside_gate(files, run_rel, kind):
-    """The files of a commit (paths from the repository root) that a `kind` gate may not touch."""
+    """The files of a commit (paths from the repository root) that a `kind` gate may not
+    touch; an empty commit counts as touching nothing allowed."""
     import fnmatch
-    allowed = [os.path.normpath(os.path.join(run_rel, x)) for x in HUMAN_GATES[kind]]
-    return [f for f in files if not any(fnmatch.fnmatch(f, a) for a in allowed)]
+    import glob
+    base = glob.escape(os.path.normpath(run_rel)) if run_rel not in ("", ".") else ""
+    allowed = [os.path.normpath(os.path.join(base, x)) if base else x for x in HUMAN_GATES[kind]]
+    return [f for f in files if not any(fnmatch.fnmatchcase(f, a) for a in allowed)]
 
 
 def git_human_gate(repo_dir, path, kind="roots"):
-    """The last commit that changed `path` must have a good signature (git %G? = G) and touch
-    only files declared for this kind of gate (DESIGN.md §16.5). Returns (ok, why)."""
-    r = subprocess.run(["git", "-C", repo_dir, "log", "-1", "--format=%H %G?", "--", path],
+    """The last commit that changed `path` must have a good signature (git %G? = G), not be
+    a merge, include `path`, and touch only files declared for this kind of gate (DESIGN.md
+    §16.5). Returns (ok, why)."""
+    repo_dir = os.path.realpath(repo_dir)
+    path = os.path.realpath(path)
+    r = subprocess.run(["git", "-C", repo_dir, "log", "-1", "--format=%H %G? %P", "--", path],
                        capture_output=True, text=True)
     if r.returncode or not r.stdout.strip():
         return False, f"{path} is not committed"
-    sha, sig = r.stdout.split()
+    sha, sig, *parents = r.stdout.split()
+    if len(parents) > 1:
+        return False, f"commit {sha[:12]} that last changed {os.path.basename(path)} is a merge; a human gate is one plain commit"
     if sig != "G":
         return False, (f"commit {sha[:12]} that last changed {os.path.basename(path)} has no good signature from a "
                        f"trusted key (git %G? = {sig}; trust comes from the git/gpg configuration of the checker)")
-    files = subprocess.run(["git", "-C", repo_dir, "show", "--name-only", "--format=", sha],
-                           capture_output=True, text=True).stdout.split()
-    top = subprocess.run(["git", "-C", repo_dir, "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip()
-    outside = outside_gate(files, os.path.relpath(os.path.abspath(repo_dir), top), kind)
+    out = subprocess.run(["git", "-C", repo_dir, "show", "--name-only", "--no-renames", "-z", "--format=", sha],
+                         capture_output=True, text=True).stdout
+    files = [f for f in out.split("\0") if f.strip("\n")]
+    files = [f.lstrip("\n") for f in files]
+    top = os.path.realpath(subprocess.run(["git", "-C", repo_dir, "rev-parse", "--show-toplevel"],
+                                          capture_output=True, text=True).stdout.strip())
+    want = os.path.relpath(path, top)
+    if want not in files:
+        return False, f"commit {sha[:12]} does not touch {want}"
+    outside = outside_gate(files, os.path.relpath(repo_dir, top), kind)
     if outside:
         return False, (f"commit {sha[:12]} touches {outside}, outside what a {kind} gate may touch "
                        f"({', '.join(HUMAN_GATES[kind])})")

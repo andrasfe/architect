@@ -177,6 +177,7 @@ class Concerns(unittest.TestCase):
         "B.java": "package p; public class B { public static void b() throws Exception { Net.ping(); } }",
         "C.java": "package p; public class C { static { Shared.bump(); } public static void c() {} }",
         "D.java": "package p; public class D { public static synchronized int d() { return Shared.k(); } }",
+        "All.java": 'package q;\nimport java.util.*;\nclass Base { public void hook() {} }\nclass Gen<T extends Comparable<T>> extends Base implements java.util.function.Supplier<List<T>> {\n  static int counter; public void hook() { counter++; } public List<T> get() { return null; } }\nclass Task implements Runnable { static int ran; public void run() { ran++; } public String toString() { Shared.bump(); return ""; } }\nclass Shared { static int counter; static final int K = 1; static final Map<String,Integer> CACHE = new HashMap<>();\n  static final Object LOCK = new Object(); static final String NAME = "x";\n  public static void bump() { counter++; } public static int k() { return K + NAME.length(); }\n  static void put() { CACHE.put("a", 1); } static void lock() { synchronized (LOCK) { } } }\ninterface Ifc { default void d() { Shared.bump(); } }\nclass Impl implements Ifc {}\nabstract class Abs { abstract void go(); }\nclass Conc extends Abs { void go() { Shared.bump(); } }\nclass Sup { static int s; static { s = 1; Shared.bump(); } }\nclass Sub2 extends Sup { static void m() {} }\npublic class All {\n  static void viaGenBase(Base b) { b.hook(); }\n  static void makeGen() { new Gen<String>(); }\n  static void viaRunnable() { Runnable r = new Task(); r.run(); }\n  static void viaObject() { Object o = new Task(); o.toString(); }\n  static void viaLambda() { Runnable r = () -> Shared.bump(); r.run(); }\n  static void viaRef() { Runnable r = Shared::bump; r.run(); }\n  static void nio() throws Exception { java.nio.channels.SocketChannel.open(); }\n  static void proc() throws Exception { new ProcessBuilder("ls").start(); }\n  static void tl() { new ThreadLocal<String>(); }\n  static void cache() { Shared.put(); }\n  static void lk() { Shared.lock(); }\n  static void k() { Shared.k(); }\n  static void dflt() { new Impl().d(); }\n  static void sup() { Sub2.m(); }\n  static void anon() { new Runnable() { public void run() { try { new java.net.Socket("h", 1).close(); } catch (Exception e) {} } }.run(); }\n  static void props() { System.getProperty("a"); }\n  static void props2() { System.setProperty("a", "b"); }\n}\n',
     }
 
     @classmethod
@@ -205,7 +206,49 @@ class Concerns(unittest.TestCase):
         self.assertIn("static:p.Shared.counter", self.scan("p.C.c()V"))
 
     def test_final_constants_are_not_concerns_but_sync_is(self):
-        self.assertEqual(self.scan("p.D.d()I"), {"sync:p.D.d()I"})
+        self.assertEqual(self.scan("p.D.d()I"), {"sync:class:p.D"})
+
+    def q(self, m, **kw):
+        return set(concerns.scan(self.ix, {"q.All." + m}, **kw)["concerns"])
+
+    def test_generic_headers(self):
+        self.assertEqual((self.ix["q.Gen"]["super"], self.ix["q.Gen"]["interfaces"]), ("q.Base", ["java.util.function.Supplier"]))
+        # a Base argument may be a Gen made by the caller: its override is reached
+        self.assertIn("static:q.Gen.counter", self.q("viaGenBase(Lq/Base;)V"))
+
+    def test_jdk_typed_calls_reach_overrides(self):
+        self.assertIn("static:q.Task.ran", self.q("viaRunnable()V"))
+        self.assertIn("static:q.Shared.counter", self.q("viaObject()V"))      # Task.toString
+
+    def test_lambdas_and_method_references(self):
+        self.assertIn("static:q.Shared.counter", self.q("viaLambda()V"))
+        self.assertIn("static:q.Shared.counter", self.q("viaRef()V"))
+
+    def test_nested_classes_of_new_code_are_scanned(self):
+        live = concerns.with_nested(self.ix, ["q.All"])
+        self.assertIn("q.All$1", live)
+        c = concerns.scan(self.ix, concerns.starts_of(self.ix, ["q.All"]), live)["concerns"]
+        self.assertIn("network:java.net.Socket.<init>", c)
+
+    def test_more_effects(self):
+        self.assertEqual(concerns.network(self.q("nio()V")), ["network:java.nio.channels.SocketChannel.open"])
+        self.assertEqual(self.q("proc()V"), {"process:spawn"})
+        self.assertEqual(self.q("tl()V"), {"thread:java.lang.ThreadLocal"})
+
+    def test_mutable_state_behind_final(self):
+        self.assertEqual(self.q("cache()V"), {"static:q.Shared.CACHE"})
+        self.assertEqual(self.q("lk()V"), {"static:q.Shared.LOCK", "sync:static:q.Shared.LOCK"})
+        self.assertEqual(self.q("k()V"), set())                 # final int and final String are not state
+
+    def test_resources_not_members(self):
+        self.assertEqual(self.q("props()V"), self.q("props2()V"))   # get and set of system properties collide
+
+    def test_default_methods_superclass_initialisers_abstract_starts(self):
+        self.assertIn("static:q.Shared.counter", self.q("dflt()V"))
+        self.assertIn("static:q.Shared.counter", self.q("sup()V"))
+        self.assertIn("static:q.Shared.counter", set(concerns.scan(self.ix, {"q.Abs.go()V"})["concerns"]))
+        with self.assertRaises(concerns.ScanError):
+            concerns.scan(self.ix, {"q.All.nope()V"})
 
     def test_gate_needs_shared_concerns_stated(self):
         scans = {"N1": {"methods": 3, "concerns": {"static:p.Shared.counter": ["p.A.a"], "env:x": ["p.A.a"]}},
@@ -231,6 +274,8 @@ class HumanGates(unittest.TestCase):
         self.assertEqual(gates.outside_gate(["ex/roots.lock", "ex/tree.lock"], "ex", "roots"), ["ex/tree.lock"])
         self.assertEqual(gates.outside_gate(["ex/roots.lock", "ex/relaxations/R2.json"], "ex", "relaxation"), [])
         self.assertEqual(gates.outside_gate(["ex/downgrades.json", "ex/grades.lock"], "ex", "downgrade"), ["ex/grades.lock"])
+        self.assertEqual(gates.outside_gate(["a[1]/roots.lock"], "a[1]", "roots"), [])      # metacharacters in the path
+        self.assertEqual(gates.outside_gate(["roots.lock"], ".", "roots"), [])
 
 
 if __name__ == "__main__":

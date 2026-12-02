@@ -2040,17 +2040,31 @@ section left open. They are part of the design now.
   not terminate. The harness also has a time-out per call. An oracle is evidence for G2
   only: it is never part of a frozen statement and never trusted for G3 or G4.
 
-The second slice (andrasfe/architect PR #5) settled these:
+The second slice (andrasfe/architect PR #6) settled these:
 
-* **Concern scan, version 1.** Until the converter's call graph can be queried (§14.6 asks
-  for it), the scan reads the old jar's bytecode with `javap`. A call reaches the declared
-  or inherited method and every override in a subclass of the jar, and a method reaches its
-  class's static initialiser. Calls into the JDK are not followed; they are classified. The
-  concern kinds are: static fields that are not final, reflection, `synchronized`, threads,
-  native methods, environment and clock, files and standard streams, network, and
-  serialization. "Stated in both contracts" is checked as the concern being listed by every
-  child that reaches it. Whether the Lean contract really says it is left to review until
-  contracts can be elaborated. The scan's version is part of every record key.
+* **Concern scan, version 2.** Until the converter's call graph can be queried (§14.6 asks
+  for it), the scan reads bytecode with `javap -v`. Reachability is rapid type analysis:
+  - A static or special call reaches its declaration, whether inherited or a default method.
+  - A virtual call reaches the override in every class instantiated in reachable code, in
+    the start classes, or that may arrive as an argument from outside.
+  - Lambdas and method references reach their targets.
+  - Static initialisers, including superclasses', run on first use.
+  - Methods that JDK code may call back (`run`, `toString`, `compare`, ...) are reached for
+    every instantiated class with a JDK supertype.
+  - New code is scanned from every method of its classes and their nested classes.
+
+  Concerns name a resource, not an API member, so that a reader and a writer of the same
+  thing collide. Examples are `env:system-properties`, `io:filesystem`, a static field, and
+  a lock. A `static final` field that holds a mutable object (array, collection, builder,
+  lock) counts as shared state. "Stated in both contracts" is checked as the concern being
+  listed by every child that reaches it. Whether the Lean contract really says it is left to
+  review until contracts can be elaborated. The scan's version is part of every record key.
+* **Lessons, nogoods and budgets are keyed by content.** A contract's key digests the
+  content of its Lean files and the pin, not their paths or the node id. A nogood digests a
+  split's content (glue, and each child's contract, interface, witness, cases and oracle),
+  not its child ids. So the same contract or split proposed again under new ids is
+  recognised. A textual change to a split's files makes it a different split. That is the
+  limit of a content digest, and it is why lessons, not nogoods, carry what was learned.
 * **Network I/O is unverified.** A node whose reachable code does socket I/O is graded G1
   with gap G-9 and jvm2lean#14, whatever its other gates say. jvm2lean's proof machine treats
   socket I/O as `unsupported`; HTTP and TLS run only on the threads machine.
