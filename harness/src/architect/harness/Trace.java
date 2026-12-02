@@ -108,10 +108,10 @@ public final class Trace {
                     List<Target> ts = lookup(targets, m.declaringType().name(), m.name() + m.signature());
                     if (ts == null) continue;
                     if (m.isStatic()) {
-                        // a static glue helper with an interface method's name is not its implementation
+                        // a static helper with an interface method's name is not its implementation
                         List<Target> keep = new ArrayList<>();
                         for (Target t : ts) {
-                            if (!t.role().equals("split") || t.entry().startsWith(m.declaringType().name() + ".")) keep.add(t);
+                            if (t.entry().startsWith(m.declaringType().name() + ".")) keep.add(t);
                         }
                         ts = keep;
                         if (ts.isEmpty()) continue;

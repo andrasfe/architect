@@ -2245,7 +2245,10 @@ node's work directory, the same input as `check`:
   from the first node it names. Findings that name the proposal's own new children are
   reported as "revise the proposal": there is nothing frozen to climb. `climb --explanation
   auto` runs the same analysis and refuses to climb unless it ends in a contract verdict.
-  A trace is kept (cached) only if the traced call ran to its end. Under the debugger the
+  A root call that did not terminate is not traced (under the debugger it would run for
+  the whole time limit); it is reported as unknown, and so is a call the tracer could not
+  finish, without stopping the others. A trace is kept (cached) only if the traced call ran
+  to its end. Under the debugger the
   call runs interpreted, so the harness's per-call time limit is raised to 600 s there.
 * **Limits.** This covers counterexamples on HotSpot. The explanation of a failed proof (the
   contracts it uses as hypotheses) needs Lean. §14.3 steps 2 and 3 (does the target's own

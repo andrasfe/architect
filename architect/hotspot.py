@@ -429,7 +429,8 @@ def trace(cache, classpath, case, targets, oracle_class=None):
             raise GateError("tracer failed:\n" + log[-4000:])
         ran = canon.read_text(of + ".part.run").split("\t") if os.path.exists(of + ".part.run") else []
         if len(ran) < 2 or ran[1] == "D":       # a trace is kept only if the call ran to its end
-            raise GateError("the traced call did not run to its end (it diverged, or the harness stopped)")
+            raise GateError("the traced call did not run to its end (" +
+                            ("it did not terminate" if len(ran) >= 2 else "the harness stopped on it") + ")")
         os.replace(of + ".part", of)
     calls = []
     for line in canon.read_text(of).splitlines():

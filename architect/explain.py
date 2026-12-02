@@ -70,10 +70,12 @@ def _failing(run, ins, classes):
     bad = []
     for c in cases:
         a, b = now[c[0]], q0.get(c[0])
-        if a[3].startswith("FAIL"):
-            bad.append((c, a[3][5:]))
+        if a[1] == "D":
+            bad.append((c, "did not terminate", True))
+        elif a[3].startswith("FAIL"):
+            bad.append((c, a[3][5:], False))
         elif b and a[:3] != b[:3]:
-            bad.append((c, f"differs from the original: {hotspot.dec_value(b[1])!r} before, {hotspot.dec_value(a[1])!r} now"))
+            bad.append((c, f"differs from the original: {hotspot.dec_value(b[1])!r} before, {hotspot.dec_value(a[1])!r} now", False))
     return bad, odir, ocls
 
 
@@ -135,7 +137,7 @@ def findings(tree, calls, verdicts, work=()):
         return verdicts[c["index"]]
 
     def call(c, why):
-        return {"node": c["node"], "entry": c["entry"], "args": _show(c["args"]), "why": why}
+        return {"node": c["node"], "role": c["role"], "entry": c["entry"], "args": _show(c["args"]), "why": why}
 
     def ids(xs):
         return sorted(set(xs), key=machine._idkey)
@@ -203,10 +205,20 @@ def explain(run, node, d=None, limit=LIMIT):
         res["advice"] = "the root calls all pass on this hybrid: nothing to explain"
         return res
     tg = targets(tree)
-    for case, why in bad[:limit]:
-        calls = _merge(hotspot.trace(run.cache, [odir, classes, ins["jar"]], case, tg, ocls))
+    for case, why, diverged in bad[:limit]:
+        root = {"entry": case[1], "args": _show(case[2:]), "why": why}
+        if diverged:        # under the debugger it would run interpreted for the whole time limit
+            res["traced"].append({"root_call": root, "path": [], "findings": [
+                {"kind": "unknown", "nodes": [], "why": "the root call does not terminate: not traced"}]})
+            continue
+        try:
+            calls = _merge(hotspot.trace(run.cache, [odir, classes, ins["jar"]], case, tg, ocls))
+        except hotspot.GateError as e:
+            res["traced"].append({"root_call": root, "path": [], "findings": [
+                {"kind": "unknown", "nodes": [], "why": f"could not be traced: {str(e)[:300]}"}]})
+            continue
         v = _verdicts(run, ins, tree, classes, calls)
-        res["traced"].append({"root_call": {"entry": case[1], "args": _show(case[2:]), "why": why},
+        res["traced"].append({"root_call": root,
                               "path": [{"node": c["node"], "role": c["role"], "entry": c["entry"], "args": _show(c["args"]),
                                         "parent": c["parent"], "index": c["index"], "verdict": v[c["index"]]}
                                        for c in calls],
@@ -225,8 +237,12 @@ def explain(run, node, d=None, limit=LIMIT):
     if theirs:
         res["verdict"] = "implementation"
         res["nodes"] = sorted({f["nodes"][0] for f in theirs}, key=machine._idkey)
-        res["advice"] = (f"accepted code at {', '.join(res['nodes'])} breaks its own contract on an input its sample "
-                         "missed; it is frozen, so a human must decide (no climb from here)")
+        old_code = sorted({f["nodes"][0] for f in theirs if f["call"].get("role") == "old"}, key=machine._idkey)
+        res["advice"] = (f"code already in place at {', '.join(res['nodes'])} breaks its own contract on a call the "
+                         "root makes, with nothing below it to blame: " +
+                         (f"the old code at {', '.join(old_code)} does not meet the contract it was given, so that "
+                          "contract is wrong for it; " if old_code else "") +
+                         "this is not the work's fault, and nothing can be climbed on it: a human decides")
         return res
     contract = [f for f in every if f["kind"] == "contract"]
     if not contract:
