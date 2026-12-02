@@ -815,7 +815,7 @@ that owns the repository concerned.
 
 ## 11. What jvm2lean supports today, and what is missing
 
-**Supported now** (jvm2lean at `d84481a`):
+**Supported now** (jvm2lean at `d84481a`, the design baseline; DESIGN.md §12.3a has the current pin):
 
 * the JDK's `HttpURLConnection`, `HttpServer` and `java.net.http.HttpClient` run on the
   **threads machine**, and so do TLS 1.2 and 1.3, against a server in the same program on

@@ -78,16 +78,24 @@ def _probe(probe, root):
         ok = bool(glob.glob(os.path.join(root, probe["pattern"])))
         return ok, f"{probe['pattern']} {'matches' if ok else 'matches nothing'}"
     if kind in ("lean_symbol", "grep"):
-        rx = re.compile(probe["regex"])
+        # one regex, or several that must all match (each somewhere under dirs)
         exts = (".lean",) if kind == "lean_symbol" else (".java", ".py", ".sh", ".lean")
-        for d in probe["dirs"]:
-            for dp, _, fs in os.walk(os.path.join(root, d)):
-                for fn in fs:
-                    if fn.endswith(exts):
-                        with open(os.path.join(dp, fn), encoding="utf-8", errors="replace") as f:
-                            if rx.search(f.read()):
-                                return True, f"found in {os.path.relpath(os.path.join(dp, fn), root)}"
-        return False, f"/{probe['regex']}/ not found under {', '.join(probe['dirs'])}"
+        found = []
+        for pat in probe.get("all", [probe.get("regex")]):
+            rx, hit = re.compile(pat), None
+            for d in probe["dirs"]:
+                for dp, _, fs in sorted(os.walk(os.path.join(root, d))):
+                    for fn in sorted(fs):
+                        if hit is None and fn.endswith(exts):
+                            with open(os.path.join(dp, fn), encoding="utf-8", errors="replace") as f:
+                                if rx.search(f.read()):
+                                    hit = os.path.relpath(os.path.join(dp, fn), root)
+            if hit is None:
+                return False, f"/{pat}/ not found under {', '.join(probe['dirs'])}"
+            found.append(hit)
+        return True, "found in " + ", ".join(sorted(set(found)))
+    if kind == "missing":
+        return False, probe["why"]
     raise ValueError(f"unknown probe kind {kind}")
 
 

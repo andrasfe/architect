@@ -34,7 +34,7 @@ been elaborated. Where a sketch needs a definition that does not exist yet, §12
 
 ### 0.1 What jvm2lean gives us (the parts this design leans on)
 
-These are taken from the jvm2lean repository at `d84481a`:
+These are taken from the jvm2lean repository at `d84481a` (the design's baseline; §12.3a has the current pin):
 
 * **A program is a value.** `JVM.Program` holds methods and classes by numeric id, and the
   generated `Gen.Prog (env : Env) : Program` is the converted subject plus every JDK method
@@ -1444,7 +1444,7 @@ each line of work.
 
 ## 12. What jvm2lean supports today, and what is missing
 
-"Today" is jvm2lean at `d84481a`. Since jvm2lean is still work in progress, some of these
+"Today" is jvm2lean at `d84481a`, the baseline this design was written against; §12.3a gives the current pin. Since jvm2lean is still work in progress, some of these
 may change. Missing items are listed as gaps. None of them changes the JVM model or the
 converter (out of scope), and none relaxes a trust rule: every gap is either an untrusted
 Lean library, a script, or a mode of an existing harness.
@@ -1536,13 +1536,28 @@ a probe in `capabilities.json`, not assumed:
 | (G-6 part) | #12 | record a method's network exchanges on HotSpot, replay them in `Env` | `case "record"` |
 | (G-9 part) | #13 | client and HTTP server over loopback, run on the threaded machine; proofs still need G-9 | (documentation) |
 
-Still open: G-6 (`runT`, #4), G-12 (`Client`, `bootHeap`, #8), G-9 (rely-guarantee, #14),
-and the HTTP-level lemmas (#16, #17). Two limits that matter for architect: the JDK lemmas
-hold on stated domains only (for example `regionMatches` up to 7 bytes, Latin-1), so a proof
-that uses them is graded on those domains (§8.1); and `calls_iff_of` covers static methods
-only, so composition through an instance method still waits. Nothing in the cloud container
-runs Lean, so every Lean-backed gate still reports "unavailable" there; the probes say which
-gates would run on a machine with Lean and the pinned JDK.
+Still open: G-6 (`runT`, #4), G-12 (`Client`, `bootHeap`, #8), G-9 (rely-guarantee, #14;
+its first stage has landed), and the HTTP-level lemmas (#16, #17).
+
+What the probes do and do not establish:
+
+* **They are textual.** A probe finds a definition or theorem in the checkout's sources; it
+  does not build them. The comments on #9 and #10 say the proofs were checked in scratch and
+  that the repository build needs the next conversion, and the pinned commit has no CI
+  result. So on a machine with Lean, a gate whose probes pass can still fail because the
+  pin does not build. Such a failure is reported as the tool's, not as the agent's work.
+* **Composition stays unavailable.** `HasGlue` and the generated `calls_iff_of` (written into
+  `Gen/`, which is not committed, so no probe can see it) cover static methods only. A
+  capability `composition_instance_methods` (#3, not delivered) is required by the
+  composition gate, because children are usually called through an object, as in the demo.
+* **The JDK lemmas hold on stated domains.** `indexOf_units` for `String.indexOf(int)`;
+  `regionMatches_runs` for Latin-1 strings, offsets 0 and regions of at most 7 bytes; the
+  `StringBuilder` lemmas for Latin-1, a builder within its first 16 bytes and `toString` of
+  a non-empty builder. A proof that uses them is graded on those domains (§8.1). The probe
+  requires all three lemma families.
+
+Nothing in the cloud container runs Lean, so every Lean-backed gate still reports
+"unavailable" there.
 
 ### 12.4 Gaps found in review
 

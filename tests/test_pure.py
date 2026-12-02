@@ -518,9 +518,9 @@ class Capabilities(unittest.TestCase):
         m = jvm2lean.manifest()
         for name, cap in m["capabilities"].items():
             p = cap["probe"]
-            self.assertIn(p["kind"], ("tool", "checkout", "pinned_jdk", "file", "glob", "lean_symbol", "grep"), name)
-            if "regex" in p:
-                re.compile(p["regex"])
+            self.assertIn(p["kind"], ("tool", "checkout", "pinned_jdk", "file", "glob", "lean_symbol", "grep", "missing"), name)
+            for rx in p.get("all", [p["regex"]] if "regex" in p else []):
+                re.compile(rx)
         for gate, need in m["gates"].items():
             self.assertTrue(set(need) <= set(m["capabilities"]), gate)
 
@@ -534,6 +534,16 @@ class Capabilities(unittest.TestCase):
         caps = jvm2lean.capabilities(d)
         self.assertTrue(caps["blocksim_any_program"]["ok"])
         self.assertFalse(caps["traced_run"]["ok"])
+        self.assertFalse(caps["composition_instance_methods"]["ok"])      # not delivered yet
+        os.makedirs(os.path.join(d, "Specs"))
+        with open(os.path.join(d, "Specs", "S.lean"), "w") as f:
+            f.write("theorem indexOf_units : True := trivial\n")
+        jvm2lean.capabilities.cache_clear()
+        self.assertFalse(jvm2lean.capabilities(d)["jdk_loop_lemmas"]["ok"])    # every lemma must be there
+        with open(os.path.join(d, "Specs", "S.lean"), "a") as f:
+            f.write("theorem regionMatches_runs : True := trivial\ntheorem sb_append : True := trivial\n")
+        jvm2lean.capabilities.cache_clear()
+        self.assertTrue(jvm2lean.capabilities(d)["jdk_loop_lemmas"]["ok"])
 
 
 if __name__ == "__main__":

@@ -66,7 +66,7 @@ differential testing against a production JVM. §3 below states these claims mor
 * Classic works are summarised from their well-known content. Where `DESIGN.md` §11 already
   covers a classic, this survey adds only what it changes in the design.
 * The survey ties each finding to what jvm2lean supports today (at `d84481a`, per `DESIGN.md`
-  §0.1 and §12), because jvm2lean is still work in progress.
+  §0.1 and §12; §12.3a has the current pin), because jvm2lean is still work in progress.
 
 ## 2. Themes
 
