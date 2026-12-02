@@ -205,8 +205,10 @@ by induction over `Client` in each hybrid separately, which is exactly what a re
 needs: the invariant about internal state can change, and the statement does not.
 
 Internal (child) contracts use a pre-state of the same kind, one level down:
-`ClientOf N`, the **most general client of the child's own interface** (gap G-34). It is
-defined like `Client`, over `N`'s interface instead of `B`, with a rely condition that
+`ClientOf Q env I h₀ h`, the **most general client of an interface `I`** (gap G-34): `h` is
+reachable from `h₀` by calls of `I`'s methods and by any other code. `ClientOf N` is short
+for the case where `I` is `N`'s own interface. It is defined like `Client`, over `I` instead
+of `B`, with a rely condition that
 other code does not touch `N`'s private state, discharged by encapsulation. It is conjoined
 with what the parent's glue guarantees at its call sites (§5.2), which is part of the
 parent's composition certificate, not of the child's statement. A single-heap glue
@@ -1002,7 +1004,7 @@ code point across a surrogate pair as a whole (the comment at `CharSequenceUtils
 /-- R1 (E1–E5): replace with a limit, case-sensitive. -/
 def R1 : (Env → Program) → Prop := fun Q =>
   ∀ env h, Client Q env h → ∀ (t p r : Value) (m : I32), StrOrNull Q env h [t, p, r] →
-    ResultFits Q env h t p r m →                    -- result length < 2³⁰ (see below)
+    ResultFits Q env h t p r m →                    -- sizes below 2³⁰ (see below)
     ∃ o, RunsEntry (Q env) StringUtils.replace_4 [t, p, r, .int m] h o ∧
     match o with
     | .returned (some v) h' =>
@@ -1030,7 +1032,15 @@ on the string's internal coder: `2³¹ − 9` (`ArrayUtils.SAFE_MAX_ARRAY_LENGTH
 `ArraysSupport.newLength`) for Latin-1 contents, and about `2³⁰` for UTF-16 contents, which
 take two bytes per character (`StringUTF16.newBytesFor`). The model runs that bytecode, so
 it would throw too. A statement may not mention the coder (it is JDK-internal
-representation), so the bound is the smaller of the two, for every result. That case is not "about resources", so it is not silently left out:
+representation), so the bound is the smaller of the two, for every result.
+
+The bound must also cover the old code's *buffer estimate*, not only the result. `Strings`
+sizes its `StringBuilder` with `initialCapacity` (`Strings.java` 329–333), up to
+`|t| + 64·(|r| − |p|)`, and the first non-Latin-1 append inflates that buffer, which throws
+once the estimate passes about `2³⁰` even if the result would be shorter. So `ResultFits` is:
+the result is shorter than `2³⁰`, **and** `|t| + 64·|r| < 2³⁰`. Inputs outside it are
+**free**: R1 says nothing about them, so the new code may behave better there. This is a
+precondition chosen to make the root true of `Q₀`, and it is part of what the human signs. That case is not "about resources", so it is not silently left out:
 it is excluded by this precondition, and the observation-completeness list records it as
 **free**. Whether the model reproduces a HotSpot `OutOfMemoryError` for large but legal
 sizes is not claimed; G2 samples stay well below such sizes.
@@ -1129,14 +1139,17 @@ encapsulation (private fields, no reflection on them, checked by the concern sca
 whose intermediate heaps a single-heap `GlueInv` would not describe. It is also what lets a
 stateful child prove its own internal invariant without its parent mentioning it (gap G-34).
 
-**N1 / N2.** N1's contract, under its own pre-state `ClientOf Q env N1` (§3.8): a call of
-`Matcher.cs()` in heap `h₀` returns, with an empty frame, an object `r` with
-`FindsBy csM Q env r h₀`. N2's is the same with `Matcher.ci()` and `ciM`. Because the
-glue calls these from root states, composition needs a **bridging lemma**,
-`Client Q env h → ClientOf Q env Nᵢ h` for each child: a client of the boundary is a client
-of each child's interface, given that only the child's own code touches its private state.
+**N1 / N2.** N1's contract, under its own pre-state `ClientOf N1` (§3.8): a call of
+`Matcher.cs()` returns `.returned (some r) h₁`, with an empty frame, and
+`FindsBy csM Q env r h₁`. The anchor is `h₁`, the heap *after* the call, where `r` exists.
+N2's is the same with `Matcher.ci()` and `ciM`. Because the glue works from root states,
+composition needs a **bridging lemma** for each interface the glue relies on: N1's, N2's,
+and `Matcher`. For each such `I`: if `Client Q env h₀`, then every heap `h` the glue reaches
+from `h₀` satisfies `ClientOf Q env I h₀ h`. A client of the boundary is a client of each
+interface it reaches, given that only the interface's own code touches its private state.
 That lemma is one of N0's composition obligations; it follows from the rely and the concern
-scan. The precondition `ps ≠ []` is established by the glue (an empty pattern is a no-op),
+scan. For `Matcher` it is what supplies `ReplaceSpec`'s pre-state, with `h₀` the heap
+`cs()` or `ci()` returned. The precondition `ps ≠ []` is established by the glue (an empty pattern is a no-op),
 so neither child handles the empty pattern.
 
 **N3: `Replacer.replace`.** This contract is **higher-order**: it is stated for *any*
