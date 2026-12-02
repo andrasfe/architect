@@ -27,10 +27,10 @@ def write(p, text):
         f.write(text)
 
 
-def demo(d):
+def demo(d, *extra):
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
-        code = cli.main(["demo", "--dir", d, "--json"])
+        code = cli.main(["demo", "--dir", d, "--json", *extra])
     return code, json.loads(buf.getvalue().strip().splitlines()[-1])
 
 
@@ -382,6 +382,30 @@ final class CiMatcher implements Matcher {
             code = cli.main(["--run", run.dir, "--json", "submit", "N1", "implement", "--from", wt])
         self.assertEqual(code, 0, buf.getvalue())
         self.assertEqual(run.tree()["nodes"]["N1"]["status"], "leaf")
+
+
+    def test_9_climb_after_a_too_weak_contract(self):
+        """DESIGN.md §14: a leaf that meets a too-weak contract fails the end-to-end check; the
+        climb withdraws the split, the same split is then a nogood, and a stronger one under
+        new ids reaches done. Replay reproduces it all byte for byte."""
+        code, out = demo(os.path.join(self.tmp, "climb"), "--climb")
+        self.assertEqual(code, 0)
+        steps = [s["result"] for s in out["transcript"]]
+        last = next(r for s, r in zip(out["transcript"], steps) if "last match" in s["step"])
+        self.assertEqual((last["result"], last["gate"]), ("rejected", "end-to-end"))
+        climbed = next(r for r in steps if r.get("result") == "climbed")
+        self.assertEqual((climbed["target"], climbed["withdrawn"]), ("N0", ["N1", "N2", "N3"]))
+        again = next(r for s, r in zip(out["transcript"], steps) if "the withdrawn split again" in s["step"])
+        self.assertEqual((again["result"], again["gate"]), ("rejected", "lessons"))
+        self.assertEqual(out["final"]["tree"], {"N0": "frozen", "N1": "withdrawn", "N2": "withdrawn", "N3": "withdrawn",
+                                                "N4": "leaf", "N5": "leaf", "N6": "leaf"})
+        run = Run(out["final"]["dir"])
+        self.assertEqual(list(run.budget()["used"].values()), [1])
+        les = run.lessons(machine.contract_key(run, run.tree(), "N0"))
+        self.assertEqual([l["kind"] for l in les["lessons"]], ["contract-too-weak"])
+        self.assertEqual([g["kind"] for g in les["nogoods"]], ["discovery"])
+        v = verify.verify(run, full=True)
+        self.assertTrue(v["ok"], v["problems"])
 
 
 if __name__ == "__main__":

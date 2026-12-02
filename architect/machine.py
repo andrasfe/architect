@@ -1103,7 +1103,13 @@ def climb(run, node, explanation, lesson):
     The lesson and the withdrawn split's digest (a nogood) are kept under the target's
     contract digest; one use of that contract's re-decomposition budget is charged."""
     _not_in_worktree(run)
+    ok, w = roots_approved(run)
+    if not ok:
+        raise Rejected("state", w)
     tree = run.tree()
+    for x in [node] + list(explanation):
+        if x not in tree["nodes"] or tree["nodes"][x]["status"] == "withdrawn":
+            raise Rejected("climb", f"{x} is not a live node of the tree")
     target = climb_target(tree, node, explanation)
     if target is None:
         raise Rejected("climb", "no decomposed ancestor to withdraw")

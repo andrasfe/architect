@@ -1,0 +1,107 @@
+{
+  "children": {
+    "N4": {
+      "contract": {
+        "cases": "contracts/find_cs.cases.json",
+        "depends": [
+          "contracts/Find.lean",
+          "harvest/lean/Replace.lean"
+        ],
+        "lean": "contracts/FindCS.lean"
+      },
+      "interface": [
+        "org.apache.commons.lang3.Matcher.find(Ljava/lang/String;Ljava/lang/String;I)I"
+      ],
+      "owns": [
+        "case-sensitive matching"
+      ],
+      "witness": {
+        "classes": [
+          "org.apache.commons.lang3.CsMatcher"
+        ],
+        "kind": "adapter",
+        "sources": [
+          "witness/CsMatcher.java"
+        ]
+      }
+    },
+    "N5": {
+      "contract": {
+        "cases": "contracts/find_ci.cases.json",
+        "depends": [
+          "contracts/Find.lean",
+          "harvest/lean/Replace.lean"
+        ],
+        "lean": "contracts/FindCI.lean"
+      },
+      "interface": [
+        "org.apache.commons.lang3.Matcher.find(Ljava/lang/String;Ljava/lang/String;I)I"
+      ],
+      "owns": [
+        "case-insensitive matching"
+      ],
+      "witness": {
+        "classes": [
+          "org.apache.commons.lang3.CiMatcher"
+        ],
+        "kind": "adapter",
+        "sources": [
+          "witness/CiMatcher.java"
+        ]
+      }
+    },
+    "N6": {
+      "contract": {
+        "cases": "contracts/replace.cases.json",
+        "depends": [
+          "contracts/Find.lean",
+          "harvest/lean/Replace.lean"
+        ],
+        "lean": "contracts/ReplaceSpec.lean"
+      },
+      "interface": [
+        "org.apache.commons.lang3.Replacer.replace(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILorg/apache/commons/lang3/Matcher;)Ljava/lang/String;"
+      ],
+      "owns": [
+        "replacement algorithm"
+      ],
+      "witness": {
+        "classes": [
+          "org.apache.commons.lang3.Replacer"
+        ],
+        "kind": "direct",
+        "sources": [
+          "witness/Replacer.java"
+        ]
+      }
+    }
+  },
+  "glue": {
+    "classes": [
+      "org.apache.commons.lang3.ReplaceApi",
+      "org.apache.commons.lang3.Matcher"
+    ],
+    "rewrites": {
+      "org.apache.commons.lang3.StringUtils": {
+        "public static String replace(final String text, final String searchString, final String replacement)": "return ReplaceApi.replace(text, searchString, replacement, -1, Matcher.CASE_SENSITIVE);",
+        "public static String replace(final String text, final String searchString, final String replacement, final int max)": "return ReplaceApi.replace(text, searchString, replacement, max, Matcher.CASE_SENSITIVE);",
+        "public static String replaceIgnoreCase(final String text, final String searchString, final String replacement)": "return ReplaceApi.replace(text, searchString, replacement, -1, Matcher.IGNORE_CASE);",
+        "public static String replaceIgnoreCase(final String text, final String searchString, final String replacement, final int max)": "return ReplaceApi.replace(text, searchString, replacement, max, Matcher.IGNORE_CASE);",
+        "public static String replaceOnce(final String text, final String searchString, final String replacement)": "return ReplaceApi.replace(text, searchString, replacement, 1, Matcher.CASE_SENSITIVE);",
+        "public static String replaceOnceIgnoreCase(final String text, final String searchString, final String replacement)": "return ReplaceApi.replace(text, searchString, replacement, 1, Matcher.IGNORE_CASE);"
+      }
+    },
+    "sources": [
+      "glue/ReplaceApi.java",
+      "glue/Matcher.java"
+    ]
+  },
+  "kind": "split",
+  "oracle": {
+    "class": "org.apache.commons.lang3.ChildOracle",
+    "sources": [
+      "contracts/ChildOracle.java"
+    ]
+  },
+  "rationale": "After the climb from N5's leaf (the lesson at N0: find must return the first match): the split of DESIGN.md \u00a710.3 again, with the strong FindSpec for both matchers. Child ids are new; the withdrawn ones are not reused."
+}

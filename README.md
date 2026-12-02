@@ -55,8 +55,17 @@ statements R1 to R6 and their oracle) and, under `scripted/`, the creative steps
 hand: a split of N0 into N1 to N3 with a direct witness for N3, a variant with a closed-world
 adapter for N3 that the realizability gate rejects (§10.5), and the leaves for N1 and N2.
 
+A second path shows the bottom correcting the top (§14). In `N0-propose-weak-ci`, N2 only
+promises *some* match, not the first. Nothing can check that this contract is too weak for
+N0, because composition needs Lean. So the split is frozen. The leaf `N2-implement-last-match`
+meets that contract but breaks R3 and R4, and the end-to-end check rejects it. The driving
+agent then climbs. The split is withdrawn and the lesson is kept at N0. Proposing the same
+split again is refused as a nogood, and `N0-repropose` (first-match contracts, new child ids
+N4 to N6) finishes the run.
+
 ```sh
 python3 -m architect demo            # the example end to end in a scratch directory (~20 s)
+python3 -m architect demo --climb    # the variant with a too-weak contract and a climb (~60 s)
 python3 -m architect capabilities    # what the pinned jvm2lean provides here
 python3 -m unittest discover -s tests
 ```
@@ -75,8 +84,8 @@ Central once (the pinned jars are cached in `.cache/`, checked by SHA-256).
 * **HotSpot here is not the pinned JDK.** jvm2lean's model is of JDK 25.0.2 on macOS arm64;
   the checks run on whatever JDK is installed. JDK evidence (E8) is only checked on the
   pinned JDK.
-* `climb` and lessons are implemented and unit-tested on trees, but no example exercises a
-  climb yet; `revisit` is exercised on the example. The concern scan works on bytecode with
+* Climbs are driven by the agent's explanation (`--explanation`, `--lesson`). Nothing yet
+  derives the explanation from a failed proof or a counterexample automatically (§14.2). The concern scan works on bytecode with
   javap, not on jvm2lean's converted program, so it sees what the JDK compiles, not what the
   model can run. No unpinned-observation characterisation (§5.1 step 4) or performance
   budget (§9.7) yet. Selection is top-down by depth then node id; the value

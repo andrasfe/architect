@@ -53,6 +53,13 @@ shows which jvm2lean features this machine and pin have.
   committed). In DIR the subagent may write only under `nodes/<node>/work/` and iterates with
   `architect check <node>`. Back here, `architect submit <node> <step> --from DIR` takes the
   work and submits it. Submissions stay serial, in this checkout.
+* When your leaf meets its own contract but `submit` rejects it at **end-to-end**, the
+  contract above you was wrong (too weak, or a concern was split across siblings). Do not
+  bend the leaf to pass. Climb instead: `architect climb <node> --explanation <nodes whose
+  contracts the failure depends on> --lesson '{"kind": ..., "members": [...]}'`. architect
+  computes how far up to go and withdraws that split. The lesson is kept, the split becomes a
+  nogood, and one unit of budget is charged. A repeated lesson goes to a human.
+  `architect demo --climb` shows the whole path.
 * `architect revisit <node> --why TEXT` withdraws a frozen split because another one looks
   cheaper. It records no lesson, but the split becomes a nogood and the contract's small
   revisit budget is charged. Use it only when you have a concrete cheaper alternative.

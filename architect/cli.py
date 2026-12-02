@@ -187,7 +187,7 @@ def cmd_demo(args):
     """The worked example end to end, in a scratch copy, with the scripted creative steps
     standing in for the driving agent and a test-only approval standing in for the human."""
     d = args.dir or tempfile.mkdtemp(prefix="architect-demo-")
-    target = os.path.join(d, "commons-lang3-replace")
+    target = os.path.join(d, "commons-lang3-replace" + ("-climb" if args.climb else ""))
     if os.path.exists(target):
         shutil.rmtree(target)
     shutil.copytree(EXAMPLE, target, ignore=shutil.ignore_patterns(".cache", "scripted"))
@@ -216,17 +216,42 @@ def cmd_demo(args):
     do("architect next", lambda: machine.decide(run))
     do("architect approve roots --by demo   (test policy: NOT a human signature)", lambda: {"approval": machine.approve_roots(run, "demo")})
     do("architect next", lambda: machine.decide(run))
-    work("N0", "N0-propose-closed-world")
-    do("architect submit N0 propose   (closed-world N3 adapter)", lambda: machine.submit(run, "N0", "propose", "scripted"))
-    work("N0", "N0-propose")
-    do("architect submit N0 propose   (direct witness for N3)", lambda: machine.submit(run, "N0", "propose", "scripted"))
-    do("architect next", lambda: machine.decide(run))
-    work("N1", "N1-implement")
-    do("architect submit N1 implement", lambda: machine.submit(run, "N1", "implement", "scripted"))
-    work("N2", "N2-implement")
-    do("architect submit N2 implement", lambda: machine.submit(run, "N2", "implement", "scripted"))
-    do("architect next", lambda: machine.decide(run))
-    do("architect submit N1 prove", lambda: machine.submit(run, "N1", "prove"))
+    if not args.climb:
+        work("N0", "N0-propose-closed-world")
+        do("architect submit N0 propose   (closed-world N3 adapter)", lambda: machine.submit(run, "N0", "propose", "scripted"))
+        work("N0", "N0-propose")
+        do("architect submit N0 propose   (direct witness for N3)", lambda: machine.submit(run, "N0", "propose", "scripted"))
+        do("architect next", lambda: machine.decide(run))
+        work("N1", "N1-implement")
+        do("architect submit N1 implement", lambda: machine.submit(run, "N1", "implement", "scripted"))
+        work("N2", "N2-implement")
+        do("architect submit N2 implement", lambda: machine.submit(run, "N2", "implement", "scripted"))
+        do("architect next", lambda: machine.decide(run))
+        do("architect submit N1 prove", lambda: machine.submit(run, "N1", "prove"))
+    else:
+        # DESIGN.md §14: a contract that was too weak, found at the bottom, fixed by a climb
+        work("N0", "N0-propose-weak-ci")
+        do("architect submit N0 propose   (N2 only promises *some* match; nothing can check composition here)",
+           lambda: machine.submit(run, "N0", "propose", "scripted"))
+        work("N1", "N1-implement")
+        do("architect submit N1 implement", lambda: machine.submit(run, "N1", "implement", "scripted"))
+        work("N2", "N2-implement-last-match")
+        do("architect submit N2 implement   (returns the last match: meets N2's contract, breaks R3/R4)",
+           lambda: machine.submit(run, "N2", "implement", "scripted"))
+        do("architect climb N2 --explanation N2 --lesson '{\"kind\": \"contract-too-weak\", ...}'",
+           lambda: machine.climb(run, "N2", ["N2"], {"kind": "contract-too-weak",
+                                                     "members": ["Matcher.find must return the first match"]}))
+        do("architect next   (N0 is open again, with the lesson and the withdrawn split as a nogood)", lambda: machine.decide(run))
+        work("N0", "N0-propose-weak-ci")
+        do("architect submit N0 propose   (the withdrawn split again: a nogood)", lambda: machine.submit(run, "N0", "propose", "scripted"))
+        work("N0", "N0-repropose")
+        do("architect submit N0 propose   (first-match contracts, new child ids N4-N6)",
+           lambda: machine.submit(run, "N0", "propose", "scripted"))
+        work("N4", "N1-implement")
+        do("architect submit N4 implement", lambda: machine.submit(run, "N4", "implement", "scripted"))
+        work("N5", "N2-implement")
+        do("architect submit N5 implement", lambda: machine.submit(run, "N5", "implement", "scripted"))
+        do("architect next", lambda: machine.decide(run))
     do("architect status --check --full", lambda: verify.verify(run, full=True))
     final = {"dir": target, "grades": {k: o["grade"] for k, o in sorted(run.grades()["obligations"].items())},
              "tree": {n: v["status"] for n, v in sorted(run.tree()["nodes"].items())}}
@@ -275,6 +300,7 @@ def main(argv=None):
     s.add_argument("--max-steps", type=int, default=100)
     sub.add_parser("capabilities", help="what the pinned jvm2lean can do here, and which gates are unverified")
     s = sub.add_parser("demo", help="the commons-lang3 example end to end, in a scratch directory")
+    s.add_argument("--climb", action="store_true", help="the variant where a too-weak contract is found at a leaf and climbed")
     s.add_argument("--dir")
     argv = list(sys.argv[1:] if argv is None else argv)
     flags = [f for f in ("--json", "--commit") if f in argv]     # accepted anywhere on the line
