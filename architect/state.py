@@ -6,8 +6,8 @@
     roots.lock        frozen root statements and root checks, with digests
     tree.lock         nodes, interfaces, contract digests, splits, implementations, status
     grades.lock       grade per obligation, retired obligations, signed downgrades
-    lessons/<id>.json what failed at a node, so it is not tried again
-    budget.json       attempts per node and the limit
+    lessons/<c>.json  lessons and nogoods of a contract (by digest), so they are not tried again
+    budget.json       re-decompositions and revisits per contract, and the limit
     nodes/<id>/       frozen contract, glue, implementation, proposals and their check results
     hybrids/<k>.json  the class set of hybrid k and the result of every gate on it
     runlog.jsonl      append-only log of every step
@@ -22,7 +22,7 @@ ROOT_NODE = "N0"
 
 class Run:
     def __init__(self, path):
-        self.dir = os.path.abspath(path)
+        self.dir = os.path.realpath(path)      # real path: git reports real paths too
         if not os.path.exists(self.p("run.json")):
             raise SystemExit(f"{self.dir}: no run.json here (is this a run directory?)")
         self.config = canon.load(self.p("run.json"))
@@ -50,8 +50,9 @@ class Run:
     def budget(self):
         return canon.load(self.p("budget.json"), {"limit": self.config.get("budget_per_node", 3), "used": {}})
 
-    def lessons(self, node):
-        return canon.load(self.p("lessons", f"{node}.json"), {"node": node, "lessons": []})
+    def lessons(self, contract):
+        """Lessons and nogoods of a contract, keyed by its digest (DESIGN.md §14.5)."""
+        return canon.load(self.p("lessons", f"{contract}.json"), {"contract": contract, "lessons": [], "nogoods": []})
 
     def hybrid(self, k):
         return canon.load(self.p("hybrids", f"{k}.json"))

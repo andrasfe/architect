@@ -4,10 +4,11 @@ Top-down re-architecting of Java systems under frozen theorems, built on
 [jvm2lean](https://github.com/andrasfe/jvm2lean). The design is in [`DESIGN.md`](DESIGN.md);
 §16 is the implementation architecture this code follows.
 
-## What is here (first slice)
+## What is here
 
-The deterministic orchestrator of DESIGN.md §16, milestones 1 and 2 of §16.7, plus the
-submit gate and record/replay of milestone 3:
+The deterministic orchestrator of DESIGN.md §16: milestones 1 and 2 of §16.7, the submit
+gate, record/replay and hooks of milestone 3, and the bookkeeping of milestone 5 (lessons,
+nogoods, budgets, climb, revisit, the set of legal actions):
 
 * **State in files** (`roots.lock`, `tree.lock`, `grades.lock`, `lessons/`, `budget.json`,
   `nodes/<id>/`, `hybrids/<k>.json`, `runlog.jsonl`), canonical JSON, no timestamps.
@@ -27,6 +28,20 @@ submit gate and record/replay of milestone 3:
   the creative steps as files in `nodes/<id>/work/`; `architect submit` gates them; accepted
   work is recorded and replayed. JSON output and stable exit codes; Claude Code hooks in
   `.claude/settings.json`.
+* **The concern scan** (§14.6): a conservative call graph over the old jar from each child's
+  witness lists shared mutable state, reflection, synchronisation, threads, native code,
+  environment, files, network and serialization. A concern two children reach must be
+  stated by both, or the split is rejected before it is frozen. Network I/O caps a node at
+  G1, because jvm2lean cannot prove socket code today (jvm2lean#14).
+* **Lessons, nogoods and budgets by contract digest** (§14.5): they survive a withdrawal and
+  are carried up to the node whose split was withdrawn. `revisit` withdraws a split for cost
+  and leaves a nogood, on its own small budget. Record keys hash every input of a step,
+  including the lessons and nogoods of every ancestor and the concern scan (§16.4).
+* **Parallel siblings** (§16.8): `next` lists every independent open node; `assign` makes a
+  git worktree per node, where the hook allows writes to that node's work only, and
+  `submit --from` brings the result back so state changes stay serial.
+* **Human gates by declared file set** (§16.5): a gate commit must be signed and touch only
+  the files declared for its kind (`roots.lock`; `downgrades.json`; relaxations; triage).
 * **jvm2lean as a pinned, probed dependency** (`architect.lock`, `capabilities.json`):
   architect never changes jvm2lean. It probes the pinned checkout for each capability it
   needs; a gate whose capability is missing reports its obligation as unverified (G1) with
@@ -61,6 +76,8 @@ Central once (the pinned jars are cached in `.cache/`, checked by SHA-256).
   the checks run on whatever JDK is installed. JDK evidence (E8) is only checked on the
   pinned JDK.
 * `climb` and lessons are implemented and unit-tested on trees, but no example exercises a
-  climb yet. No concern scan (§14.6), unpinned-observation characterisation (§5.1 step 4),
-  or performance budget (§9.7) yet. Selection is top-down by depth then node id; the value
+  climb yet; `revisit` is exercised on the example. The concern scan works on bytecode with
+  javap, not on jvm2lean's converted program, so it sees what the JDK compiles, not what the
+  model can run. No unpinned-observation characterisation (§5.1 step 4) or performance
+  budget (§9.7) yet. Selection is top-down by depth then node id; the value
   estimates of §15.3 come later.

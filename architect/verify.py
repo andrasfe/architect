@@ -56,12 +56,15 @@ def verify(run, base=None, full=False):
             problems.append(f"{rid}: its executable check (oracle or cases) changed")
     ok, why = machine.roots_approved(run)
     notes.append(f"roots.lock: {why}")
-    tree = run.tree() or {"nodes": {}, "hybrid": 0}
+    tree = run.tree() or {"nodes": {}, "hybrid": 0, "format": machine.STATE_FORMAT}
+    if tree.get("format", 1) != machine.STATE_FORMAT:
+        problems.append(f"tree.lock has state format {tree.get('format', 1)}, this architect reads {machine.STATE_FORMAT}")
+        return {"ok": False, "problems": problems, "notes": notes}
     progressed = any(n["status"] != "open" for n in tree["nodes"].values()) or len(tree["nodes"]) > 1
     if (roots.get("approval") or progressed) and not ok:
         problems.append(f"roots.lock approval invalid or missing: {why}")
     if os.path.exists(run.p("downgrades.json")) and not machine.test_policy(run):
-        dok, dwhy = gates.git_human_gate(run.dir, run.p("downgrades.json"))
+        dok, dwhy = gates.git_human_gate(run.dir, run.p("downgrades.json"), "downgrade")
         if not dok:
             problems.append(f"downgrades.json: {dwhy}")
     for nid, n in sorted(tree["nodes"].items()):
@@ -92,6 +95,7 @@ def verify(run, base=None, full=False):
     for k, g in sorted(machine.regrade(gl).items()):
         if gl["obligations"][k]["grade"] != g:
             problems.append(f"{k}: grade {gl['obligations'][k]['grade']} does not follow from its recorded gates ({g})")
+    problems += _network_marks(run, tree, gl)
     problems += gates.forbid(sorted({run.p(x) for x in lean}), run.dir)["violations"]
     k = tree.get("hybrid", 0)
     if run.hybrid(k) is None:
@@ -107,6 +111,30 @@ def verify(run, base=None, full=False):
         problems += p
         notes += n
     return {"ok": not problems, "problems": problems, "notes": notes}
+
+
+def _network_marks(run, tree, gl):
+    """An obligation whose accepted record found network code must say it is unverified (it
+    caps the grade at G1, §16.9); the mark cannot be removed by editing grades.lock."""
+    out = []
+    for k, o in sorted(gl["obligations"].items()):
+        n = tree["nodes"].get(o["node"])
+        if n is None or o["kind"] not in ("contract", "realizability"):
+            continue
+        net = None
+        if n["impl"].get("proposal"):                       # a leaf: its own record
+            c = canon.load(run.p(n["impl"]["proposal"], "check.json")) or {}
+            net = c.get("gates", {}).get("concerns", {}).get("network")
+        elif n["parent"]:                                   # a witness: its parent's split record
+            sp = tree["nodes"][n["parent"]].get("split", {}).get("proposal")
+            c = canon.load(run.p(sp, "check.json")) if sp else None
+            net = ((c or {}).get("gates", {}).get("concerns", {}).get("children", {}).get(o["node"], {}) or {}).get("network")
+        if net is None:
+            out.append(f"{k}: the record it was accepted from has no concern scan")
+        elif bool(net) != bool(o.get("unverified")):
+            out.append(f"{k}: its record found network code {net}, but grades.lock "
+                       f"{'does not mark' if net else 'marks'} it unverified")
+    return out
 
 
 def _strip_state(d):
@@ -128,6 +156,8 @@ def _files(d):
     for dp, dns, fs in os.walk(d):
         dns[:] = [x for x in dns if x not in (".cache", "work")]
         for f in fs:
+            if f == machine.ASSIGNMENT:
+                continue
             with open(os.path.join(dp, f), "rb") as fh:
                 out[os.path.relpath(os.path.join(dp, f), d)] = fh.read()
     return out
@@ -140,7 +170,7 @@ def replay_compare(run):
     tmp = tempfile.mkdtemp(prefix="architect-replay-")
     try:
         d = os.path.join(tmp, "run")
-        shutil.copytree(run.dir, d, ignore=shutil.ignore_patterns(".cache", "work"))
+        shutil.copytree(run.dir, d, ignore=shutil.ignore_patterns(".cache", "work", machine.ASSIGNMENT))
         _strip_state(d)
         r = Run(d)
         r.cache = run.cache
@@ -165,6 +195,8 @@ def replay_compare(run):
                     machine.apply(r, e["node"], rec, c)
                 elif cmd == "climb":
                     machine.climb(r, e["event_at"], e["explanation"], e["lesson"])
+                elif cmd == "revisit":
+                    machine.revisit(r, e["node"], e["why"])
                 else:
                     problems.append(f"replay step {e['step']}: unknown command {cmd}")
                     break

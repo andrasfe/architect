@@ -8,8 +8,9 @@ everything whoever edited it; a shell command can get past a hook, never past CI
 
 pre-tool-use blocks edits inside a run directory (a directory with run.json) once the run
 has started (roots.lock exists), except under nodes/<id>/work/, where the creative steps
-happen. State files change only through `architect` commands; human files only through a
-person's signed commit.
+happen. In a worktree made by `architect assign <node>`, only nodes/<node>/work/ is writable.
+State files change only through `architect` commands; human files only through a person's
+signed commit.
 """
 import json
 import os
@@ -26,6 +27,15 @@ def _run_dir(path):
     return None
 
 
+def _assigned(run):
+    """The node a worktree was assigned to by `architect assign` (§16.8), if any."""
+    try:
+        with open(os.path.join(run, ".architect-assigned.json"), encoding="utf-8") as f:
+            return json.load(f)["node"]
+    except (OSError, ValueError, KeyError):
+        return None
+
+
 def pre_tool_use():
     ev = json.load(sys.stdin)
     inp = ev.get("tool_input", {})
@@ -37,7 +47,11 @@ def pre_tool_use():
         return 0
     rel = os.path.relpath(os.path.abspath(path), run).split(os.sep)
     if len(rel) >= 4 and rel[0] == "nodes" and rel[2] == "work":
-        return 0
+        mine = _assigned(run)
+        if mine is None or rel[1] == mine:
+            return 0
+        print(f"architect: this worktree is assigned to {mine}; write only under nodes/{mine}/work/.", file=sys.stderr)
+        return 2
     print(f"architect: {'/'.join(rel)} is run state or a frozen/human file. Write only under nodes/<id>/work/ "
           f"and change state with `architect submit|climb`; see CLAUDE.md.", file=sys.stderr)
     return 2

@@ -5,6 +5,8 @@ import io
 import json
 import os
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -50,7 +52,29 @@ def state_files(d):
     return out
 
 
+def git(d, *a):
+    return subprocess.run(["git", "-C", d, "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                           "-c", "commit.gpgsign=false", *a], check=True, capture_output=True, text=True).stdout
+
+
 class Example(unittest.TestCase):
+    def after_split(self, name):
+        """A copy of the demo's run, replayed up to the frozen split of N0 (N1, N2 open)."""
+        d = os.path.join(self.tmp, name)
+        shutil.copytree(self.dir, d)
+        run = Run(d)
+        for n in ("N1", "N2"):
+            shutil.rmtree(run.p("nodes", n))
+        for f in ("tree.lock", "grades.lock", "budget.json", "runlog.jsonl", "roots.lock"):
+            os.remove(run.p(f))
+        shutil.rmtree(run.p("hybrids"))
+        shutil.rmtree(run.p("lessons"), ignore_errors=True)
+        machine.run_loop(run)
+        machine.approve_roots(run, "demo")
+        _, key = machine.run_loop(run)
+        self.assertEqual(key, "await-proposal")
+        return run
+
     @classmethod
     def setUpClass(cls):
         os.environ["ARCHITECT_ALLOW_TEST_POLICY"] = "1"
@@ -99,6 +123,21 @@ class Example(unittest.TestCase):
         self.assertTrue(v["ok"], v["problems"])
         g = run.p("grades.lock")
         orig = read(g)
+        try:                                         # an unverified mark must match the record's scan
+            gl = json.loads(orig)
+            k = next(k for k, o in gl["obligations"].items() if o["kind"] == "contract")
+            gl["obligations"][k]["unverified"] = {"network": ["x"]}
+            write(g, json.dumps(gl, indent=2, sort_keys=True) + "\n")
+            self.assertTrue(any("marks it unverified" in p for p in verify.verify(run)["problems"]))
+        finally:
+            write(g, orig)
+        t = run.p("tree.lock")
+        orig_t = read(t)
+        try:                                         # an older state format is refused, not misread
+            write(t, orig_t.replace('"format": 2,', '"format": 1,'))
+            self.assertTrue(any("state format" in p for p in verify.verify(run)["problems"]))
+        finally:
+            write(t, orig_t)
         try:
             gl = json.loads(orig)
             for o in gl["obligations"].values():
@@ -260,11 +299,89 @@ final class CiMatcher implements Matcher {
         self.assertEqual((r["result"], r["gate"]), ("rejected", "syntax"))
         # budget spent: no more submissions at that node
         b = run.budget()
-        b["used"]["N0"] = b["limit"]
+        b["used"][machine.contract_key(run, run.tree(), "N0")] = b["limit"]
         run.write("budget.json", b)
         put_work(run, "N0", os.path.join(SCRIPTED, "N0-propose"))
         r = machine.submit(run, "N0", "propose")
         self.assertEqual((r["result"], r["gate"]), ("rejected", "state"))
+
+
+    def test_6_next_lists_every_independent_node(self):
+        run = self.after_split("parallel")
+        a = machine.decide(run)
+        self.assertEqual(a["action"], "work")
+        self.assertEqual([x["node"] for x in a["actions"]], ["N1", "N2"])
+        self.assertTrue(all("concerns" in x and "nogoods" in x for x in a["actions"]))
+        # the old code under each adapter was scanned; this path of commons-lang3 has no concerns
+        self.assertEqual({x["node"]: x["concerns"] for x in a["actions"]}, {"N1": {}, "N2": {}})
+
+    def test_7_revisit_leaves_a_nogood(self):
+        run = self.after_split("revisit")
+        key = machine.contract_key(run, run.tree(), "N0")
+        rec_before = machine.record_key(run, "N0", "propose")
+        r = machine.revisit(run, "N0", "a cheaper split looks possible")
+        self.assertEqual((r["result"], sorted(r["withdrawn"])), ("revisited", ["N1", "N2", "N3"]))
+        les = run.lessons(key)
+        self.assertEqual([g["kind"] for g in les["nogoods"]], ["cost"])
+        self.assertEqual(run.budget()["revisits"], {key: 1})
+        self.assertEqual(run.budget()["used"], {})               # not charged to the discovery budget
+        # the record of the withdrawn split is not replayed: its key changed with the nogood
+        self.assertNotEqual(machine.record_key(run, "N0", "propose"), rec_before)
+        self.assertEqual(machine.decide(run)["action"], "work")
+        # and the same split is refused, also under new child ids
+        w = os.path.join(self.tmp, "renamed")
+        shutil.copytree(os.path.join(SCRIPTED, "N0-propose"), w)
+        pj = os.path.join(w, "proposal.json")
+        write(pj, read(pj).replace('"N1"', '"N4"').replace('"N2"', '"N5"').replace('"N3"', '"N6"'))
+        put_work(run, "N0", w)
+        r = machine.submit(run, "N0", "propose")
+        self.assertEqual((r["result"], r["gate"]), ("rejected", "lessons"), r)
+        with self.assertRaises(machine.Rejected):
+            machine.revisit(run, "N0", "again")                  # N0 is open now: nothing to withdraw
+        shutil.rmtree(run.p("nodes", "N0", "work"))
+        v = verify.verify(run, full=True)                       # the revisit replays from the log
+        self.assertTrue(v["ok"], v["problems"])
+
+    def test_8_worktree_per_node(self):
+        run = self.after_split("worktrees")
+        repo = run.dir
+        git(repo, "init", "-q")
+        git(repo, "add", "-A")
+        git(repo, "commit", "-q", "-m", "state after the split")
+        wt = os.path.join(self.tmp, "wt-N1")
+        a = machine.assign(run, "N1", wt)
+        sub = Run(a["run"])
+        self.assertIn("assigned to N1", machine.legal(sub, "N2"))
+        self.assertIsNone(machine.legal(sub, "N1"))
+
+        def hook(path):
+            ev = json.dumps({"tool_input": {"file_path": path}})
+            return subprocess.run([sys.executable, "-m", "architect.hooks", "pre-tool-use"], input=ev, text=True,
+                                  capture_output=True, cwd=HERE).returncode
+        self.assertEqual(hook(sub.p("nodes", "N1", "work", "proposal.json")), 0)
+        self.assertEqual(hook(sub.p("nodes", "N2", "work", "proposal.json")), 2)
+        self.assertEqual(hook(run.p("nodes", "N2", "work", "proposal.json")), 0)   # the main checkout is not scoped
+        put_work(sub, "N1", os.path.join(SCRIPTED, "N1-implement"))
+        self.assertTrue(machine.check(sub, "N1", sub.p("nodes", "N1", "work"))["passed"])
+        # state changes are refused inside the worktree, and next there names only its node
+        self.assertEqual(machine.submit(sub, "N1", "implement")["gate"], "state")
+        self.assertEqual([x["node"] for x in machine.decide(sub)["actions"]], ["N1"])
+        # other work already in the main checkout is not overwritten
+        put_work(run, "N1", os.path.join(SCRIPTED, "N2-implement"))
+        with self.assertRaises(machine.Rejected):
+            machine.take_work(run, "N1", wt)
+        shutil.rmtree(run.p("nodes", "N1", "work"))
+        # a retry after fixing the work in the worktree replaces what was taken from it before
+        machine.take_work(run, "N1", wt)
+        f = sub.p("nodes", "N1", "work", "proposal.json")
+        write(f, read(f).replace('"rationale": "', '"rationale": "retry: '))
+        machine.take_work(run, "N1", wt)
+        self.assertIn("retry: ", read(run.p("nodes", "N1", "work", "proposal.json")))
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = cli.main(["--run", run.dir, "--json", "submit", "N1", "implement", "--from", wt])
+        self.assertEqual(code, 0, buf.getvalue())
+        self.assertEqual(run.tree()["nodes"]["N1"]["status"], "leaf")
 
 
 if __name__ == "__main__":

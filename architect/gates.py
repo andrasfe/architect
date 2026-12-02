@@ -111,6 +111,28 @@ def statement_digest(base, files, pin):
     })
 
 
+def id_free(text, ids):
+    """Text with node ids blanked, so a contract that names its node (a namespace, a comment)
+    has the same content under new ids. Blanked is every word made of a prefix the given ids
+    use followed by digits (N1, N27 for ids N0, N1, ...), and every given id, so ids of
+    withdrawn or not yet created nodes are blanked too."""
+    if not ids:
+        return text
+    pre = sorted({m.group(1) for m in (re.match(r"^([A-Za-z_]+)\d+$", i) for i in ids) if m})
+    alts = [re.escape(i) for i in sorted(ids, key=len, reverse=True)] + [re.escape(p) + r"\d+" for p in pre]
+    return re.sub(r"\b(" + "|".join(alts) + r")\b", "\u00a7id", text)
+
+
+def content_digest(base, lean, depends, pin, ids=()):
+    """A digest of what a contract says, not where it is or which node carries it: the
+    statement's content, its dependencies' contents (sorted), and the pin, with node ids
+    blanked. Lessons, nogoods and budgets are keyed by it (DESIGN.md §14.5)."""
+    def h(f):
+        return canon.sha256_text(id_free(canon.normalized_text(os.path.join(base, f)), ids))
+    return canon.digest_obj({"kind": "content-v2", "jvm2lean": pin["commit"], "lean": h(lean),
+                             "depends": sorted(h(f) for f in depends)})
+
+
 def check_digest(base, files):
     """Digest of an executable mirror (oracle sources, case spec). Changing how a frozen
     statement is checked is a change too, so it is pinned next to the statement."""
@@ -259,21 +281,56 @@ def lean_gate(gate):
     return r
 
 
-def git_human_gate(repo_dir, path):
-    """The last commit that changed `path` must be signed (git %G? = G or U) and touch only that
-    file (DESIGN.md §16.5). Returns (ok, why)."""
-    r = subprocess.run(["git", "-C", repo_dir, "log", "-1", "--format=%H %G?", "--", path],
+# The files a human-gate commit may touch, per kind of gate (DESIGN.md §16.5), relative to the
+# run directory. A commit for that gate must touch the gate's own file and nothing outside its set.
+HUMAN_GATES = {
+    "roots": ["roots.lock"],
+    "downgrade": ["downgrades.json"],
+    "relaxation": ["roots.lock", "relaxations/*"],
+    "new-root": ["roots.lock", "harvest/statements/*", "harvest/evidence.json", "harvest/statements.json"],
+    "triage": ["triage/*"],
+}
+
+
+def outside_gate(files, run_rel, kind):
+    """The files of a commit (paths from the repository root) that a `kind` gate may not
+    touch; an empty commit counts as touching nothing allowed."""
+    import fnmatch
+    import glob
+    base = glob.escape(os.path.normpath(run_rel)) if run_rel not in ("", ".") else ""
+    allowed = [os.path.normpath(os.path.join(base, x)) if base else x for x in HUMAN_GATES[kind]]
+    return [f for f in files if not any(fnmatch.fnmatchcase(f, a) for a in allowed)]
+
+
+def git_human_gate(repo_dir, path, kind="roots"):
+    """The last commit that changed `path` must have a good signature (git %G? = G), not be
+    a merge, include `path`, and touch only files declared for this kind of gate (DESIGN.md
+    §16.5). Returns (ok, why)."""
+    repo_dir = os.path.realpath(repo_dir)
+    path = os.path.realpath(path)
+    git = ["git", "-c", "log.showSignature=false", "-C", repo_dir]
+    r = subprocess.run(git + ["log", "-1", "--no-show-signature", "--format=%H%x00%G?%x00%P", "--", path],
                        capture_output=True, text=True)
     if r.returncode or not r.stdout.strip():
         return False, f"{path} is not committed"
-    sha, sig = r.stdout.split()
+    sha, sig, par = r.stdout.strip().split("\0")
+    parents = par.split()
+    if len(parents) > 1:
+        return False, f"commit {sha[:12]} that last changed {os.path.basename(path)} is a merge; a human gate is one plain commit"
     if sig != "G":
         return False, (f"commit {sha[:12]} that last changed {os.path.basename(path)} has no good signature from a "
                        f"trusted key (git %G? = {sig}; trust comes from the git/gpg configuration of the checker)")
-    files = subprocess.run(["git", "-C", repo_dir, "show", "--name-only", "--format=", sha],
-                           capture_output=True, text=True).stdout.split()
-    top = subprocess.run(["git", "-C", repo_dir, "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip()
-    want = os.path.relpath(os.path.abspath(path), top)
-    if files != [want]:
-        return False, f"commit {sha[:12]} touches {files}, a human gate commit must touch only {want}"
+    out = subprocess.run(git + ["show", "--no-show-signature", "--name-only", "--no-renames", "-z", "--format=", sha],
+                         capture_output=True, text=True).stdout
+    files = [f for f in out.split("\0") if f.strip("\n")]
+    files = [f.lstrip("\n") for f in files]
+    top = os.path.realpath(subprocess.run(["git", "-C", repo_dir, "rev-parse", "--show-toplevel"],
+                                          capture_output=True, text=True).stdout.strip())
+    want = os.path.relpath(path, top)
+    if want not in files:
+        return False, f"commit {sha[:12]} does not touch {want}"
+    outside = outside_gate(files, os.path.relpath(repo_dir, top), kind)
+    if outside:
+        return False, (f"commit {sha[:12]} touches {outside}, outside what a {kind} gate may touch "
+                       f"({', '.join(HUMAN_GATES[kind])})")
     return True, f"signed commit {sha[:12]}"
