@@ -1,0 +1,231 @@
+{
+  "base_jar": "1e56d7b058d28b65abd256b8458e3885b674c1d588fa43cd7d1cbb9c7ef2b308",
+  "capabilities": {
+    "aliased_and_sequence_cases": false,
+    "blocksim_any_program": false,
+    "checkout": false,
+    "client_predicate": false,
+    "composition_instance_methods": false,
+    "entry_by_name": false,
+    "entry_instance": false,
+    "jdk_loop_lemmas": false,
+    "jvmrun": false,
+    "lean": false,
+    "pinned_jdk": false,
+    "recorded_network": false,
+    "spec_coverage": false,
+    "string_observers": false,
+    "subject_commons_lang3": false,
+    "traced_run": false,
+    "version_compare": false
+  },
+  "classes": {},
+  "gates": {
+    "compare_with_original": {
+      "cases": 927,
+      "differences": 0,
+      "examples": [],
+      "free": 36,
+      "status": "same",
+      "unencodable": []
+    },
+    "end_to_end_proof": {
+      "issues": [
+        1,
+        2,
+        6,
+        8
+      ],
+      "missing": [
+        "lean",
+        "checkout",
+        "pinned_jdk",
+        "subject_commons_lang3",
+        "entry_by_name",
+        "entry_instance",
+        "client_predicate"
+      ],
+      "status": "unavailable"
+    },
+    "model_differential": {
+      "issues": [
+        5
+      ],
+      "missing": [
+        "checkout",
+        "pinned_jdk",
+        "jvmrun",
+        "version_compare"
+      ],
+      "status": "unavailable"
+    },
+    "prove_on_original": {
+      "issues": [
+        1,
+        2,
+        6,
+        8,
+        9,
+        10
+      ],
+      "missing": [
+        "lean",
+        "checkout",
+        "pinned_jdk",
+        "subject_commons_lang3",
+        "entry_by_name",
+        "entry_instance",
+        "client_predicate",
+        "string_observers",
+        "jdk_loop_lemmas"
+      ],
+      "status": "unavailable"
+    },
+    "roots_on_hotspot": {
+      "R1": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 68,
+        "sample": {
+          "cases": 68,
+          "generator": "harvest/cases.json@371d0a8a1684",
+          "satisfied_pre": 68,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R10": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 183,
+        "sample": {
+          "cases": 183,
+          "generator": "harvest/cases.json@371d0a8a1684",
+          "satisfied_pre": 183,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R2": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 65,
+        "sample": {
+          "cases": 65,
+          "generator": "harvest/cases.json@371d0a8a1684",
+          "satisfied_pre": 65,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R3": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 61,
+        "sample": {
+          "cases": 61,
+          "generator": "harvest/cases.json@371d0a8a1684",
+          "satisfied_pre": 61,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R4": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 61,
+        "sample": {
+          "cases": 61,
+          "generator": "harvest/cases.json@371d0a8a1684",
+          "satisfied_pre": 61,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R5": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 62,
+        "sample": {
+          "cases": 62,
+          "generator": "harvest/cases.json@371d0a8a1684",
+          "satisfied_pre": 62,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R6": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 17,
+        "ok": 45,
+        "sample": {
+          "cases": 62,
+          "generator": "harvest/cases.json@371d0a8a1684",
+          "satisfied_pre": 62,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R7": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 19,
+        "ok": 42,
+        "sample": {
+          "cases": 61,
+          "generator": "harvest/cases.json@371d0a8a1684",
+          "satisfied_pre": 61,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R8": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 122,
+        "sample": {
+          "cases": 122,
+          "generator": "harvest/cases.json@371d0a8a1684",
+          "satisfied_pre": 122,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R9": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 182,
+        "sample": {
+          "cases": 182,
+          "generator": "harvest/cases.json@371d0a8a1684",
+          "satisfied_pre": 182,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      }
+    }
+  },
+  "javac": "Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock",
+  "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+  "k": 0,
+  "why": "the original program"
+}

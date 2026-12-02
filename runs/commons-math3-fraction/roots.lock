@@ -1,0 +1,275 @@
+{
+  "channels": {
+    "class_initialisation": "unobservable",
+    "default_toString_of_internal_objects": "unobservable",
+    "exception_messages": "unobservable",
+    "reflection_on_internal_classes": "unobservable",
+    "serialization": "unobservable",
+    "stack_traces": "unobservable"
+  },
+  "digest_kind": "source-closure-v1",
+  "harvest_gates": {
+    "elaborate_statement": {
+      "issues": [
+        1,
+        2,
+        8
+      ],
+      "missing": [
+        "lean",
+        "checkout",
+        "entry_by_name",
+        "entry_instance",
+        "client_predicate"
+      ],
+      "status": "unavailable"
+    },
+    "evidence": {
+      "E1": "ok",
+      "E10": "ok",
+      "E11": "ok",
+      "E12": "ok",
+      "E13": "ok",
+      "E14": "ok",
+      "E15": "ok",
+      "E16": "ok",
+      "E17": "ok",
+      "E18": "ok",
+      "E19": "ok",
+      "E2": "ok",
+      "E20": "ok",
+      "E21": "ok",
+      "E3": "ok",
+      "E4": "ok",
+      "E5": "ok",
+      "E6": "ok",
+      "E7": "ok",
+      "E8": "ok",
+      "E9": "ok"
+    },
+    "forbid": "pass"
+  },
+  "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+  "observation_completeness": {
+    "_doc": "Observation completeness (DESIGN.md §7.2): per observation kind, whether a root statement pins it (pinned) or the refactoring may change it (free). Signed with roots.lock.",
+    "add(int), subtract(int)": {
+      "value beyond int range": "free (oracle verdict free, not compared with the original): the old code wraps silently when numerator ± i·denominator leaves int range (a latent bug); a refactoring may fix it by throwing MathArithmeticException or by returning the exact value, but must return a Fraction or throw that exception"
+    },
+    "all fifteen entries": {
+      "effects": "none (no external effect channels)",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned: MathArithmeticException where a statement allows a throw, no other exception for non-null arguments",
+      "frame": "pinned: receivers and arguments read the same through the observers after the call (FrameKept; the oracle compares them before and after)",
+      "identity of returned fractions": "free (only getNumerator() and getDenominator() are observed; the old code returns this, or shared constants such as Fraction.ZERO, for some inputs; Fraction is a Number, whose identity the harness does not compare)",
+      "null arguments": "free (outside every statement; the old code throws NullArgumentException or NullPointerException)",
+      "spurious overflow": "free where the original throws although the result is representable (R1 MIN_VALUE/negative, R2 R3 the 32-bit branch, R5 R8 dividing by a MIN_VALUE numerator): a refactoring may throw there or return the exact value",
+      "value": "pinned through getNumerator() and getDenominator(), in lowest terms with a positive denominator"
+    },
+    "doubleValue()": {
+      "value": "pinned: (double) numerator / (double) denominator, bit for bit"
+    },
+    "outside this slice": {
+      "constructors, equals, hashCode, intValue, longValue, floatValue, the constants, the other entries of the package": "not in boundary.json, so no root pins them; the oracle makes its operands with new Fraction(n, d), so a split must keep that constructor working, and a later slice should bring these in"
+    }
+  },
+  "oracle_class": "examples.math3.RootOracle",
+  "statements": {
+    "R1": {
+      "check_digest": "fc12ff7b07259ccc518fb9d583f956ce1271a515be0776bd554c94742640f1e9",
+      "depends": [
+        "harvest/lean/Fraction.lean"
+      ],
+      "digest": "ff617f231805e05862a4d4a9341f42489881f325f26252c2c6bbc2178a179933",
+      "entries": [
+        "org.apache.commons.math3.fraction.Fraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/Fraction;"
+      ],
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "lean": "harvest/statements/R1.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/math3/RootOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R10": {
+      "check_digest": "fc12ff7b07259ccc518fb9d583f956ce1271a515be0776bd554c94742640f1e9",
+      "depends": [
+        "harvest/lean/Fraction.lean"
+      ],
+      "digest": "85ad1a209ba3097fea33ebca3960d7835de4f227bb21da5aa40336c5fa7744cc",
+      "entries": [
+        "org.apache.commons.math3.fraction.Fraction.compareTo(Lorg/apache/commons/math3/fraction/Fraction;)I",
+        "org.apache.commons.math3.fraction.Fraction.doubleValue()D",
+        "org.apache.commons.math3.fraction.Fraction.toString()Ljava/lang/String;"
+      ],
+      "evidence": [
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21"
+      ],
+      "lean": "harvest/statements/R10.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/math3/RootOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R2": {
+      "check_digest": "fc12ff7b07259ccc518fb9d583f956ce1271a515be0776bd554c94742640f1e9",
+      "depends": [
+        "harvest/lean/Fraction.lean"
+      ],
+      "digest": "eca213a525d01553a402eb196e24c6b73a8dc519bd47cb91eccbb833407d6260",
+      "entries": [
+        "org.apache.commons.math3.fraction.Fraction.add(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;"
+      ],
+      "evidence": [
+        "E3",
+        "E5"
+      ],
+      "lean": "harvest/statements/R2.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/math3/RootOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R3": {
+      "check_digest": "fc12ff7b07259ccc518fb9d583f956ce1271a515be0776bd554c94742640f1e9",
+      "depends": [
+        "harvest/lean/Fraction.lean"
+      ],
+      "digest": "9bb0ca1c0fe45f8426b017eecd1a0a6d71e9e1cd3cb6ee6bac1196d2fece5307",
+      "entries": [
+        "org.apache.commons.math3.fraction.Fraction.subtract(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;"
+      ],
+      "evidence": [
+        "E4"
+      ],
+      "lean": "harvest/statements/R3.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/math3/RootOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R4": {
+      "check_digest": "fc12ff7b07259ccc518fb9d583f956ce1271a515be0776bd554c94742640f1e9",
+      "depends": [
+        "harvest/lean/Fraction.lean"
+      ],
+      "digest": "529789e645a55e5cd3b1b616490e7f68262dbe19bc0e7e419e5ba549e401d7c3",
+      "entries": [
+        "org.apache.commons.math3.fraction.Fraction.multiply(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;"
+      ],
+      "evidence": [
+        "E6"
+      ],
+      "lean": "harvest/statements/R4.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/math3/RootOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R5": {
+      "check_digest": "fc12ff7b07259ccc518fb9d583f956ce1271a515be0776bd554c94742640f1e9",
+      "depends": [
+        "harvest/lean/Fraction.lean"
+      ],
+      "digest": "0530a77acfacb684a7d9394562db056745ec2af69d5d6a72fc4e6a72e57185ac",
+      "entries": [
+        "org.apache.commons.math3.fraction.Fraction.divide(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;"
+      ],
+      "evidence": [
+        "E7",
+        "E8"
+      ],
+      "lean": "harvest/statements/R5.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/math3/RootOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R6": {
+      "check_digest": "fc12ff7b07259ccc518fb9d583f956ce1271a515be0776bd554c94742640f1e9",
+      "depends": [
+        "harvest/lean/Fraction.lean"
+      ],
+      "digest": "422da01926d8e343b22c506005d95be3f8544964566a436e8b96578692eeeab6",
+      "entries": [
+        "org.apache.commons.math3.fraction.Fraction.add(I)Lorg/apache/commons/math3/fraction/Fraction;"
+      ],
+      "evidence": [
+        "E9"
+      ],
+      "lean": "harvest/statements/R6.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/math3/RootOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R7": {
+      "check_digest": "fc12ff7b07259ccc518fb9d583f956ce1271a515be0776bd554c94742640f1e9",
+      "depends": [
+        "harvest/lean/Fraction.lean"
+      ],
+      "digest": "b620583d64cc1f5ae2144fe44d7850f848149298f775decbeffa8e60c7d2d054",
+      "entries": [
+        "org.apache.commons.math3.fraction.Fraction.subtract(I)Lorg/apache/commons/math3/fraction/Fraction;"
+      ],
+      "evidence": [
+        "E10"
+      ],
+      "lean": "harvest/statements/R7.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/math3/RootOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R8": {
+      "check_digest": "fc12ff7b07259ccc518fb9d583f956ce1271a515be0776bd554c94742640f1e9",
+      "depends": [
+        "harvest/lean/Fraction.lean"
+      ],
+      "digest": "95a5166e765d32fc59124fee30c10418373a3a39690d60a34004b51eec7420f3",
+      "entries": [
+        "org.apache.commons.math3.fraction.Fraction.multiply(I)Lorg/apache/commons/math3/fraction/Fraction;",
+        "org.apache.commons.math3.fraction.Fraction.divide(I)Lorg/apache/commons/math3/fraction/Fraction;"
+      ],
+      "evidence": [
+        "E11",
+        "E12"
+      ],
+      "lean": "harvest/statements/R8.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/math3/RootOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R9": {
+      "check_digest": "fc12ff7b07259ccc518fb9d583f956ce1271a515be0776bd554c94742640f1e9",
+      "depends": [
+        "harvest/lean/Fraction.lean"
+      ],
+      "digest": "4a209ad24d34707417e88eae89d3a6d81657308693b4b3857988ae9ac6051f09",
+      "entries": [
+        "org.apache.commons.math3.fraction.Fraction.negate()Lorg/apache/commons/math3/fraction/Fraction;",
+        "org.apache.commons.math3.fraction.Fraction.abs()Lorg/apache/commons/math3/fraction/Fraction;",
+        "org.apache.commons.math3.fraction.Fraction.reciprocal()Lorg/apache/commons/math3/fraction/Fraction;"
+      ],
+      "evidence": [
+        "E13",
+        "E14",
+        "E15",
+        "E16"
+      ],
+      "lean": "harvest/statements/R9.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/math3/RootOracle.java"
+      ],
+      "tier": "check"
+    }
+  },
+  "status": "unapproved"
+}
