@@ -102,7 +102,9 @@ public final class RootOracle implements Oracle {
             BigInteger t = op.equals("add") ? u[0].add(v[0].multiply(u[1])) : u[0].subtract(v[0].multiply(u[1]));
             if (fits(t)) return value(q(t, u[1]), result, thrown, false);
             if (thrown != null) return thrown instanceof MathArithmeticException ? FREE : "threw " + thrown.getClass().getName();
-            return result instanceof Fraction ? FREE : "must return a Fraction";
+            if (!(result instanceof Fraction)) return "must return a Fraction";
+            parts((Fraction) result);               // its observers answer (SomeFraction)
+            return FREE;
         }
         switch (op) {
             case "add":

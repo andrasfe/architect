@@ -394,10 +394,10 @@ def summarize(cases, results, seed, generator):
             "counterexamples": fails[:5], "failures": len(fails)}
 
 
-def free(*runs):
-    """Whether an oracle said the contract leaves this case's outcome open, in any of the
-    runs given (one result tuple each, or None)."""
-    return any(r is not None and len(r) > 3 and r[3] == "free" for r in runs)
+def free(original, now):
+    """Whether the case's outcome is left open by the contract: the oracle says so on the
+    original and on the new version. Free on one side only is itself a difference."""
+    return all(r is not None and len(r) > 3 and r[3] == "free" for r in (original, now))
 
 
 def compare(cases, a, b, observable_messages=False):
@@ -409,7 +409,7 @@ def compare(cases, a, b, observable_messages=False):
     by_id = {c[0]: c for c in cases}
     skipped = 0
     for cid in sorted(a, key=lambda k: int(k[1:])):
-        if free(a[cid], b.get(cid)):
+        if free(a[cid], b.get(cid)):        # a is the original
             skipped += 1
             continue
         x, y = a[cid][:3], b.get(cid, ("?", "?", "?"))[:3]

@@ -72,14 +72,24 @@ public final class Main {
         Object[] args = new Object[f.length - 2];
         for (int i = 2; i < f.length; i++) args[i - 2] = decode(f[i], oracle);
         Method m = resolve(entry);
-        if (oracle != null && !oracle.admits(entry, args)) {
-            return "-\t-\t-\tpre";
-        }
         Object[] box = new Object[4];
         Oracle o = oracle;
-        // the call, the oracle's check and the encoding through observers all run under the
-        // timeout: a rewritten observer is subject code too, and may loop
+        // the oracle's admits, the call, its check and the encoding through observers all run
+        // under the timeout: a rewritten observer is subject code too, and may loop or throw
         Thread t = new Thread(null, () -> {
+            if (o != null) {
+                boolean in;
+                try {
+                    in = o.admits(entry, args);
+                } catch (Throwable e) {
+                    box[2] = "-\t-\t-\tFAIL:" + ("oracle admits threw " + e).replace('\t', ' ').replace('\n', ' ');
+                    return;
+                }
+                if (!in) {
+                    box[2] = "-\t-\t-\tpre";
+                    return;
+                }
+            }
             try {
                 if (Modifier.isStatic(m.getModifiers())) {
                     box[0] = m.invoke(null, args);
@@ -117,7 +127,7 @@ public final class Main {
             String r;
             try {
                 r = oracle.check(entry, args, result, thrown);
-            } catch (RuntimeException | StackOverflowError e) {
+            } catch (Throwable e) {
                 r = "oracle threw " + e;
             }
             verdict = r == null ? "ok" : r.equals(Oracle.PRE) ? "pre" : r.equals(Oracle.FREE) ? "free"
