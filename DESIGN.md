@@ -2315,4 +2315,10 @@ a third answer besides "satisfied" and "violated": `Oracle.FREE`, "satisfied, an
 Such a case counts as satisfied, and it is not compared with the original. In the Commons
 Math example, `Fraction.add(int)` wraps around silently when `numerator + i·denominator`
 leaves int range. The roots leave that value open, so a split may fix the bug by throwing or
-by returning the exact value.
+by returning the exact value. The same holds where the original throws
+`MathArithmeticException` although the result fits in an int (for example its 32-bit branch
+of `add`).
+
+A boundary may also list `exceptions`: the exception types among its types. They are part of
+what a client observes, so glue and leaves may construct and throw them without counting as
+calls into old code.

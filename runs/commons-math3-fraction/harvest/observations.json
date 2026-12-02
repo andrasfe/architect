@@ -8,7 +8,7 @@
     "frame": "pinned: receivers and arguments read the same through the observers after the call (FrameKept; the oracle compares them before and after)",
     "identity of returned fractions": "free (only getNumerator() and getDenominator() are observed; the old code returns this, or shared constants such as Fraction.ZERO, for some inputs; Fraction is a Number, whose identity the harness does not compare)",
     "value": "pinned through getNumerator() and getDenominator(), in lowest terms with a positive denominator",
-    "spurious overflow": "free where the original throws although the result is representable (R1 MIN_VALUE/negative, R2 R3 the 32-bit branch, R5 R8 dividing by a MIN_VALUE numerator): a refactoring may throw there or return the exact value"
+    "spurious overflow": "free (oracle verdict free, not compared with the original) where the original throws although the result is representable (R1 MIN_VALUE/negative, R2 R3 the 32-bit branch, R5 R8 dividing by a MIN_VALUE numerator): a refactoring may throw there or return the exact value"
   },
   "add(int), subtract(int)": {
     "value beyond int range": "free (oracle verdict free, not compared with the original): the old code wraps silently when numerator ± i·denominator leaves int range (a latent bug); a refactoring may fix it by throwing MathArithmeticException or by returning the exact value, but must return a Fraction or throw that exception"

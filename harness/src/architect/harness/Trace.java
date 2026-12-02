@@ -3,6 +3,7 @@ package architect.harness;
 import com.sun.jdi.Bootstrap;
 import com.sun.jdi.Field;
 import com.sun.jdi.IntegerValue;
+import com.sun.jdi.LongValue;
 import com.sun.jdi.Method;
 import com.sun.jdi.ObjectReference;
 import com.sun.jdi.ReferenceType;
@@ -149,6 +150,7 @@ public final class Trace {
     static String encode(VirtualMachine vm, Set<String> owners, Value v) {
         if (v == null) return "N";
         if (v instanceof IntegerValue i) return "I" + i.value();
+        if (v instanceof LongValue l) return "J" + l.value();
         if (v instanceof StringReference s) {
             StringBuilder b = new StringBuilder("S");
             for (char c : s.value().toCharArray()) b.append(String.format("%04x", (int) c));

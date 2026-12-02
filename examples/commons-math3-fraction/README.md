@@ -29,3 +29,22 @@ Its overflow handling is spread over hand-written checks in `addSub`, `multiply`
 All ten roots hold on the original program (`tests/test_example.py`, `CommonsMathHarvest`).
 The real `roots.lock` needs a person's signed commit; the test approves it under the test
 policy only.
+
+## The first split (`scripted/N0-propose/`)
+
+Every operation on two int fractions has an exact result whose numerator and denominator
+are sums of products of ints, which always fit in a `long`. So the glue rewrites the 13
+arithmetic entries of `Fraction` to compute their result exactly in `long` arithmetic, and
+hands it to one child, N1: `Rationals.of(long n, long d)`, which reduces it and throws
+`MathArithmeticException` exactly when it does not fit. N1 is the single place for the
+overflow policy, where the original had a hand-written check in each method.
+
+The split freezes, N1's witness is a direct leaf, and the run is done. All ten roots hold, and
+the program behaves as the original wherever the roots pin the outcome. Where they leave it
+free, the behaviour changes on purpose. `add(int)` / `subtract(int)` now throw instead of
+wrapping around. The operations where the original threw although the result fits now
+return it.
+
+Left for later slices: `doubleValue` and `toString` keep their old bodies (they need no
+overflow policy), and N1 builds its result with the old `Fraction(int, int)` constructor,
+which is not in this boundary.

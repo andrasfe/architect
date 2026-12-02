@@ -463,6 +463,8 @@ def harvest(run):
     subject = gates.subject_class_names(ins["classes"])
     allowed = {t.split(".")[-1] for t in boundary["types"]}
     statements, problems = {}, list(results["evidence"]["violations"])
+    problems += [f"boundary.json: exception type {e} is not one of its types" for e in boundary.get("exceptions", [])
+                 if e not in boundary["types"]]
     lean_files = []
     for rid, st in sorted(h["roots"].items()):
         files, imp = gates.statement_files(run.dir, st)
@@ -761,6 +763,12 @@ def _check_contract_on_hotspot(run, ins, tree, nid, classes):
     return {"status": "fail" if vac and status == "pass" else status, "per_entry": out, "vacuous": vac}
 
 
+def _thrown(run):
+    """The boundary's exception types (`boundary.json` `exceptions`): part of what a client
+    observes, so any node may construct and throw them (DESIGN.md §5.2)."""
+    return set(run.boundary().get("exceptions", []))
+
+
 def _glue_gate(run, ins, tree, nid, classes):
     """Glue calls nothing but its children (their interfaces, and their classes to instantiate
     them) and the JDK. Checked on every class its sources produce, and on every method of a
@@ -771,7 +779,7 @@ def _glue_gate(run, ins, tree, nid, classes):
     produced = hotspot.compile_alone(run.cache, ins["jar"], [classes], [run.p(x) for x in n["glue"]["sources"]]) \
         if n["glue"]["sources"] else []
     v += gates.classes_match(produced, n["glue"]["classes"])["violations"]
-    allowed = set(produced) | set(n["glue"]["classes"]) | set(n["glue"].get("rewrites", {}))
+    allowed = set(produced) | set(n["glue"]["classes"]) | set(n["glue"].get("rewrites", {})) | _thrown(run)
     for cid in n["split"]["children"]:
         allowed |= set(tree["nodes"][cid]["impl"]["classes"])
         for sig in tree["nodes"][cid]["interface"]:
@@ -798,7 +806,7 @@ def _leaf_gate(run, ins, tree, nid, classes):
     n = tree["nodes"][nid]
     produced = hotspot.compile_alone(run.cache, ins["jar"], [classes], [run.p(x) for x in n["impl"]["sources"]])
     v = gates.classes_match(produced, n["impl"]["classes"])["violations"]
-    allowed = set(produced)
+    allowed = set(produced) | _thrown(run)
     for sig in n["interface"]:
         allowed |= gates.types_in(sig)
     v += gates.references_only(run.cache, classes, produced, allowed, what="a leaf")["violations"]

@@ -578,5 +578,26 @@ class Capabilities(unittest.TestCase):
         self.assertTrue(jvm2lean.capabilities(d)["jdk_loop_lemmas"]["ok"])
 
 
+class PoolIndices(unittest.TestCase):
+    def test_padding_after_pool_indices_is_ignored(self):
+        from architect import hotspot
+        a = "8: getstatic     #99                 // Field X.F:I"
+        b = "8: getstatic     #1234               // Field X.F:I"
+        self.assertEqual(hotspot._strip_pool(a), hotspot._strip_pool(b))
+        self.assertNotEqual(hotspot._strip_pool(a), hotspot._strip_pool("8: getstatic     #9 // Field X.G:I"))
+
+
+class LongArguments(unittest.TestCase):
+    def test_long_cases_generate_and_decode(self):
+        from architect import hotspot
+        spec = {"domain": {"longs": [-(2 ** 63), 0, 2 ** 62]}, "samples_per_entry": 5,
+                "entries": [{"sig": "p.C.of(JJ)Lp/F;", "args": ["long", "long"]}]}
+        cases = hotspot.generate(spec, 1)
+        self.assertEqual(len(cases), 5)
+        for c in cases:
+            self.assertTrue(all(a.startswith("J") for a in c[2:]))
+            self.assertIn(hotspot.dec_value(c[2]), spec["domain"]["longs"])
+
+
 if __name__ == "__main__":
     unittest.main()

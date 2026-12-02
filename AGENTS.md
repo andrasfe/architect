@@ -44,8 +44,9 @@ Gates, in order (the first failure is reported):
 3. **forbid**: no `sorry`, `axiom`, `native_decide` or relatives in any Lean file.
 4. **build**: the hybrid this split produces (glue + witnesses + the rest of the old code)
    compiles with `javac`.
-5. **glue**: the glue's bytecode refers only to the JDK, its own classes, and its children's
-   interface types and classes. No old code (DESIGN.md §5.2).
+5. **glue**: the glue's bytecode refers only to the JDK, its own classes, its children's
+   interface types and classes, and the boundary's exception types (`boundary.json`
+   `exceptions`, which any node may throw). No old code (DESIGN.md §5.2).
 6. **concerns**: the concern scan (§14.6) of the old code each child's witness reaches:
    shared static state (non-final fields, and final ones holding a mutable object), locks,
    reflection, threads, native code, environment (system properties, clock, default locale
@@ -77,8 +78,8 @@ and lessons at its new place; if one fails, the rejection says so. Set `"fresh":
 ```
 
 The classes replace the node's witness under the same names. Gates: **build**,
-**leaf-shape** (only the JDK, its own classes and its interface types: calling old code
-makes it an adapter, not a leaf), **contract** (the node's frozen oracle on HotSpot),
+**leaf-shape** (only the JDK, its own classes, its interface types and the boundary's
+exception types: calling old code makes it an adapter, not a leaf), **contract** (the node's frozen oracle on HotSpot),
 **end-to-end** (as above), and the **ratchet** (the node's grade may not drop).
 
 ## prove, formalise
@@ -95,7 +96,8 @@ harvest gate checks quote by quote.
   admit is not run, because a contract promises nothing outside it, not even termination.
   `check` returns null when the observed outcome satisfies the postcondition.
 * The case spec (`*.cases.json`) gives the domain: an alphabet and maximum length for
-  strings (`str` may be null, `str!` may not), a list of ints, receivers for instance
+  strings (`str` may be null, `str!` may not), a list of ints (`int`) and of longs
+  (`long`, domain `longs`), receivers for instance
   entries (`F<class>#<static field>`), and `{"one_of": [...]}` for a choice such as
   `X<name>`, an object the oracle provides (for a higher-order contract, a matcher the old
   code never saw).

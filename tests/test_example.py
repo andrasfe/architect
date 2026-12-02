@@ -451,7 +451,7 @@ class CommonsMathHarvest(unittest.TestCase):
         tmp = tempfile.mkdtemp(prefix="architect-math3-")
         self.addCleanup(shutil.rmtree, tmp, True)
         d = os.path.join(tmp, "run")
-        shutil.copytree(MATH3, d, ignore=shutil.ignore_patterns(".cache"))
+        shutil.copytree(MATH3, d, ignore=shutil.ignore_patterns(".cache", "scripted", "README.md"))
         cfg = json.loads(read(os.path.join(d, "run.json")))
         cfg["human_gate"] = "unsigned-for-tests"
         write(os.path.join(d, "run.json"), json.dumps(cfg, indent=2) + "\n")
@@ -470,11 +470,29 @@ class CommonsMathHarvest(unittest.TestCase):
         for rid, s in on.items():
             self.assertEqual((rid, s["status"], s["vacuous"]), (rid, "pass", 0))
         self.assertEqual(sum(s["sample"]["cases"] for s in on.values()), 927)
-        # the wraparound of add(int) / subtract(int) is left open: those cases are "free"
+        # the wraparound of add(int) / subtract(int), and the original's spurious overflow
+        # throws, are left open: those cases are "free", and not compared with the original
         self.assertGreater(on["R6"]["free"] + on["R7"]["free"], 0)
+        for rid in ("R1", "R2", "R5", "R8"):
+            self.assertGreater(on[rid]["free"], 0, rid)
+        self.assertEqual(on["R4"]["free"], 0)
         self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        self.assertEqual(e2e["compare_with_original"]["free"], on["R6"]["free"] + on["R7"]["free"])
+        self.assertEqual(e2e["compare_with_original"]["free"], sum(s["free"] for s in on.values()))
         self.assertEqual(sorted(run.roots()["harvest_gates"]["evidence"].values()), ["ok"] * 21)
+        # the first split: exact long arithmetic in the glue, the overflow policy in N1
+        put_work(run, "N0", os.path.join(MATH3, "scripted", "N0-propose"))
+        r = machine.submit(run, "N0", "propose")
+        self.assertEqual(r["result"], "frozen", r)
+        _, key = machine.run_loop(run)
+        self.assertEqual(key, "done")
+        self.assertEqual({k: v["status"] for k, v in run.tree()["nodes"].items()}, {"N0": "frozen", "N1": "leaf"})
+        e2e = json.loads(read(run.p("hybrids", "1.json")))["gates"]
+        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
+        # same as the original wherever the roots pin the outcome; the wraparound and the
+        # spurious overflow throws are free, and the split changes them
+        self.assertEqual(e2e["compare_with_original"]["status"], "same")
+        v = verify.verify(run, full=True)
+        self.assertTrue(v["ok"], v["problems"])
 
 
 if __name__ == "__main__":

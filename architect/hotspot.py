@@ -178,6 +178,12 @@ def _javap(path):
     return out
 
 
+def _strip_pool(line):
+    """A javap instruction without its constant-pool indices, and without the padding javap
+    adds after them to align the comments (it depends on the indices' width)."""
+    return re.sub(r"#\d+(,\d+)?\s*", "# ", line).rstrip()
+
+
 def methods_code(classes_dir, cls):
     """{method 'name(desc)ret': its bytecode listing with constant-pool indices removed}, to
     tell which methods of a rewritten class really changed."""
@@ -196,7 +202,7 @@ def methods_code(classes_dir, cls):
             sig_next = True
             continue
         if current in code:
-            code[current].append(re.sub(r"#\d+", "#", s))
+            code[current].append(_strip_pool(s))
     return {k: "\n".join(v) for k, v in code.items()}
 
 
@@ -295,7 +301,7 @@ def enc_str(s):
 def dec_value(v):
     if v == "N":
         return None
-    if v.startswith("I"):
+    if v.startswith("I") or v.startswith("J"):
         return int(v[1:])
     if v.startswith("S"):
         h = v[1:]
@@ -332,6 +338,8 @@ def generate(spec, seed):
                         row.append(enc_str(_strings(dom["alphabet"], dom["max_len"], rnd)))
                 elif kind == "int":
                     row.append("I" + str(rnd.choice(dom["ints"])))
+                elif kind == "long":
+                    row.append("J" + str(rnd.choice(dom["longs"])))
                 else:
                     raise GateError(f"unknown argument kind {kind}")
             cases.append(row)
@@ -387,7 +395,7 @@ def summarize(cases, results, seed, generator):
             pre += 1
         elif verdict.startswith("FAIL"):
             c = by_id[cid]
-            fails.append({"entry": c[1], "args": [str(dec_value(a)) if a[0] in "SNI" else a for a in c[2:]],
+            fails.append({"entry": c[1], "args": [str(dec_value(a)) if a[0] in "SNIJ" else a for a in c[2:]],
                           "outcome": outcome, "value": str(dec_value(value)), "identity": ident, "reason": verdict[5:]})
     sample = {"generator": generator, "seed": seed, "cases": len(cases), "satisfied_pre": ok + free + len(fails)}
     return {"status": "refuted" if fails else "pass", "sample": sample, "ok": ok, "free": free, "vacuous": pre,
@@ -415,7 +423,7 @@ def compare(cases, a, b, observable_messages=False):
         x, y = a[cid][:3], b.get(cid, ("?", "?", "?"))[:3]
         if x != y:
             c = by_id[cid]
-            diffs.append({"entry": c[1], "args": [str(dec_value(v)) if v[0] in "SNI" else v for v in c[2:]],
+            diffs.append({"entry": c[1], "args": [str(dec_value(v)) if v[0] in "SNIJ" else v for v in c[2:]],
                           "before": [str(dec_value(x[1])), x[0], x[2]], "after": [str(dec_value(y[1])), y[0], y[2]]})
     return {"status": "differ" if diffs else "same", "cases": len(a), "free": skipped, "differences": len(diffs),
             "examples": diffs[:5], "unencodable": unencodable}

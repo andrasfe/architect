@@ -24,6 +24,7 @@ import java.util.List;
  *   N           null
  *   S<hex>      a String, four hex digits per UTF-16 unit
  *   I<int>      an int
+ *   J<long>     a long
  *   F<cls>#<f>  the value of a static field (a receiver such as Matcher.CASE_SENSITIVE)
  *   X<name>     an object the oracle provides
  * For an instance entry the first argument is the receiver.
@@ -186,6 +187,7 @@ public final class Main {
         switch (s.charAt(0)) {
             case 'N': return null;
             case 'I': return Integer.parseInt(s.substring(1));
+            case 'J': return Long.parseLong(s.substring(1));
             case 'S': {
                 char[] cs = new char[(s.length() - 1) / 4];
                 for (int i = 0; i < cs.length; i++) cs[i] = (char) Integer.parseInt(s.substring(1 + 4 * i, 5 + 4 * i), 16);

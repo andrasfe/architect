@@ -25,7 +25,7 @@
       "cases": 927,
       "differences": 0,
       "examples": [],
-      "free": 36,
+      "free": 44,
       "status": "same",
       "unencodable": []
     },
@@ -85,8 +85,8 @@
       "R1": {
         "counterexamples": [],
         "failures": 0,
-        "free": 0,
-        "ok": 68,
+        "free": 1,
+        "ok": 67,
         "sample": {
           "cases": 68,
           "generator": "harvest/cases.json@371d0a8a1684",
@@ -113,8 +113,8 @@
       "R2": {
         "counterexamples": [],
         "failures": 0,
-        "free": 0,
-        "ok": 65,
+        "free": 2,
+        "ok": 63,
         "sample": {
           "cases": 65,
           "generator": "harvest/cases.json@371d0a8a1684",
@@ -127,8 +127,8 @@
       "R3": {
         "counterexamples": [],
         "failures": 0,
-        "free": 0,
-        "ok": 61,
+        "free": 1,
+        "ok": 60,
         "sample": {
           "cases": 61,
           "generator": "harvest/cases.json@371d0a8a1684",
@@ -155,8 +155,8 @@
       "R5": {
         "counterexamples": [],
         "failures": 0,
-        "free": 0,
-        "ok": 62,
+        "free": 2,
+        "ok": 60,
         "sample": {
           "cases": 62,
           "generator": "harvest/cases.json@371d0a8a1684",
@@ -197,8 +197,8 @@
       "R8": {
         "counterexamples": [],
         "failures": 0,
-        "free": 0,
-        "ok": 122,
+        "free": 2,
+        "ok": 120,
         "sample": {
           "cases": 122,
           "generator": "harvest/cases.json@371d0a8a1684",

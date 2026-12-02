@@ -62,7 +62,7 @@
       "frame": "pinned: receivers and arguments read the same through the observers after the call (FrameKept; the oracle compares them before and after)",
       "identity of returned fractions": "free (only getNumerator() and getDenominator() are observed; the old code returns this, or shared constants such as Fraction.ZERO, for some inputs; Fraction is a Number, whose identity the harness does not compare)",
       "null arguments": "free (outside every statement; the old code throws NullArgumentException or NullPointerException)",
-      "spurious overflow": "free where the original throws although the result is representable (R1 MIN_VALUE/negative, R2 R3 the 32-bit branch, R5 R8 dividing by a MIN_VALUE numerator): a refactoring may throw there or return the exact value",
+      "spurious overflow": "free (oracle verdict free, not compared with the original) where the original throws although the result is representable (R1 MIN_VALUE/negative, R2 R3 the 32-bit branch, R5 R8 dividing by a MIN_VALUE numerator): a refactoring may throw there or return the exact value",
       "value": "pinned through getNumerator() and getDenominator(), in lowest terms with a positive denominator"
     },
     "doubleValue()": {
@@ -75,7 +75,7 @@
   "oracle_class": "examples.math3.RootOracle",
   "statements": {
     "R1": {
-      "check_digest": "fc12ff7b07259ccc518fb9d583f956ce1271a515be0776bd554c94742640f1e9",
+      "check_digest": "059fb28fc92f5ec8dce6ef498c5750cd13bad5f6e4e97539464eb0512acdd0cf",
       "depends": [
         "harvest/lean/Fraction.lean"
       ],
@@ -94,7 +94,7 @@
       "tier": "check"
     },
     "R10": {
-      "check_digest": "fc12ff7b07259ccc518fb9d583f956ce1271a515be0776bd554c94742640f1e9",
+      "check_digest": "059fb28fc92f5ec8dce6ef498c5750cd13bad5f6e4e97539464eb0512acdd0cf",
       "depends": [
         "harvest/lean/Fraction.lean"
       ],
@@ -118,7 +118,7 @@
       "tier": "check"
     },
     "R2": {
-      "check_digest": "fc12ff7b07259ccc518fb9d583f956ce1271a515be0776bd554c94742640f1e9",
+      "check_digest": "059fb28fc92f5ec8dce6ef498c5750cd13bad5f6e4e97539464eb0512acdd0cf",
       "depends": [
         "harvest/lean/Fraction.lean"
       ],
@@ -137,7 +137,7 @@
       "tier": "check"
     },
     "R3": {
-      "check_digest": "fc12ff7b07259ccc518fb9d583f956ce1271a515be0776bd554c94742640f1e9",
+      "check_digest": "059fb28fc92f5ec8dce6ef498c5750cd13bad5f6e4e97539464eb0512acdd0cf",
       "depends": [
         "harvest/lean/Fraction.lean"
       ],
@@ -155,7 +155,7 @@
       "tier": "check"
     },
     "R4": {
-      "check_digest": "fc12ff7b07259ccc518fb9d583f956ce1271a515be0776bd554c94742640f1e9",
+      "check_digest": "059fb28fc92f5ec8dce6ef498c5750cd13bad5f6e4e97539464eb0512acdd0cf",
       "depends": [
         "harvest/lean/Fraction.lean"
       ],
@@ -173,7 +173,7 @@
       "tier": "check"
     },
     "R5": {
-      "check_digest": "fc12ff7b07259ccc518fb9d583f956ce1271a515be0776bd554c94742640f1e9",
+      "check_digest": "059fb28fc92f5ec8dce6ef498c5750cd13bad5f6e4e97539464eb0512acdd0cf",
       "depends": [
         "harvest/lean/Fraction.lean"
       ],
@@ -192,7 +192,7 @@
       "tier": "check"
     },
     "R6": {
-      "check_digest": "fc12ff7b07259ccc518fb9d583f956ce1271a515be0776bd554c94742640f1e9",
+      "check_digest": "059fb28fc92f5ec8dce6ef498c5750cd13bad5f6e4e97539464eb0512acdd0cf",
       "depends": [
         "harvest/lean/Fraction.lean"
       ],
@@ -210,7 +210,7 @@
       "tier": "check"
     },
     "R7": {
-      "check_digest": "fc12ff7b07259ccc518fb9d583f956ce1271a515be0776bd554c94742640f1e9",
+      "check_digest": "059fb28fc92f5ec8dce6ef498c5750cd13bad5f6e4e97539464eb0512acdd0cf",
       "depends": [
         "harvest/lean/Fraction.lean"
       ],
@@ -228,7 +228,7 @@
       "tier": "check"
     },
     "R8": {
-      "check_digest": "fc12ff7b07259ccc518fb9d583f956ce1271a515be0776bd554c94742640f1e9",
+      "check_digest": "059fb28fc92f5ec8dce6ef498c5750cd13bad5f6e4e97539464eb0512acdd0cf",
       "depends": [
         "harvest/lean/Fraction.lean"
       ],
@@ -248,7 +248,7 @@
       "tier": "check"
     },
     "R9": {
-      "check_digest": "fc12ff7b07259ccc518fb9d583f956ce1271a515be0776bd554c94742640f1e9",
+      "check_digest": "059fb28fc92f5ec8dce6ef498c5750cd13bad5f6e4e97539464eb0512acdd0cf",
       "depends": [
         "harvest/lean/Fraction.lean"
       ],
