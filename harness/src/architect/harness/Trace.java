@@ -81,7 +81,7 @@ public final class Trace {
         }
         LaunchingConnector lc = Bootstrap.virtualMachineManager().defaultConnector();
         Map<String, Connector.Argument> args = lc.defaultArguments();
-        args.get("options").setValue("-Xss8m -XX:-OmitStackTraceInFastThrow -cp \"" + a[3] + "\"");
+        args.get("options").setValue("-Xss8m -XX:-OmitStackTraceInFastThrow -Darchitect.timeout=600000 -cp \"" + a[3] + "\"");
         String oracle = a.length > 4 ? a[4] : "-";
         args.get("main").setValue("architect.harness.Main \"" + a[0] + "\" \"" + a[2] + ".run\" " + oracle);
         VirtualMachine vm = lc.launch(args);
@@ -107,6 +107,15 @@ public final class Trace {
                     Method m = me.method();
                     List<Target> ts = lookup(targets, m.declaringType().name(), m.name() + m.signature());
                     if (ts == null) continue;
+                    if (m.isStatic()) {
+                        // a static glue helper with an interface method's name is not its implementation
+                        List<Target> keep = new ArrayList<>();
+                        for (Target t : ts) {
+                            if (!t.role().equals("split") || t.entry().startsWith(m.declaringType().name() + ".")) keep.add(t);
+                        }
+                        ts = keep;
+                        if (ts.isEmpty()) continue;
+                    }
                     ThreadReference th = me.thread();
                     StackFrame fr = th.frame(0);
                     int depth = th.frameCount();

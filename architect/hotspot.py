@@ -401,6 +401,8 @@ def compare(cases, a, b, observable_messages=False):
 
 # ---------------------------------------------------------------- tracing (§14.2)
 
+TRACE_TIMEOUT_S = 600      # under the debugger the call runs interpreted and stops at every event
+
 def trace(cache, classpath, case, targets, oracle_class=None):
     """The calls one case makes at the targets (Trace.java), as a list of
     {index, parent, node, role, entry, args}. Pure function of its inputs, cached."""
@@ -418,10 +420,16 @@ def trace(cache, classpath, case, targets, oracle_class=None):
             for t in targets:
                 f.write("\t".join(t) + "\n")
         cp = os.pathsep.join([harness] + list(classpath))
-        rc, log = _run(["java", "-cp", harness, "architect.harness.Trace", cf, tf, of + ".part", cp]
-                       + ([oracle_class] if oracle_class else []), timeout=600)
+        try:
+            rc, log = _run(["java", "-cp", harness, "architect.harness.Trace", cf, tf, of + ".part", cp]
+                           + ([oracle_class] if oracle_class else []), timeout=TRACE_TIMEOUT_S + 60)
+        except subprocess.TimeoutExpired:
+            raise GateError(f"the traced call did not finish within {TRACE_TIMEOUT_S} s")
         if rc:
             raise GateError("tracer failed:\n" + log[-4000:])
+        ran = canon.read_text(of + ".part.run").split("\t") if os.path.exists(of + ".part.run") else []
+        if len(ran) < 2 or ran[1] == "D":       # a trace is kept only if the call ran to its end
+            raise GateError("the traced call did not run to its end (it diverged, or the harness stopped)")
         os.replace(of + ".part", of)
     calls = []
     for line in canon.read_text(of).splitlines():

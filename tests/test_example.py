@@ -10,7 +10,7 @@ import sys
 import tempfile
 import unittest
 
-from architect import cli, machine, verify
+from architect import cli, explain, machine, verify
 from architect.state import Run
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -383,6 +383,18 @@ final class CiMatcher implements Matcher {
         self.assertEqual(code, 0, buf.getvalue())
         self.assertEqual(run.tree()["nodes"]["N1"]["status"], "leaf")
 
+
+    def test_10_explain_blames_a_wrong_leaf_not_a_contract(self):
+        """§14.2: a leaf that breaks its own contract on a call the root makes is reported as
+        the leaf's fault, so no climb is suggested."""
+        run = self.after_split("explain-leaf")
+        self.assertEqual(run.tree()["nodes"]["N0"]["status"], "frozen")
+        w = put_work(run, "N1", os.path.join(SCRIPTED, "N1-implement"))
+        src = os.path.join(w, "CsMatcher.java")
+        write(src, read(src).replace("text.indexOf(pattern, from)", "text.indexOf(pattern, from + 1)"))
+        r = explain.explain(run, "N1")
+        self.assertEqual((r["verdict"], r["nodes"]), ("implementation", ["N1"]), r["advice"])
+        self.assertNotIn("climb", r)
 
     def test_9_climb_after_a_too_weak_contract(self):
         """DESIGN.md §14: a leaf that meets a too-weak contract fails the end-to-end check; the

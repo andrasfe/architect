@@ -443,19 +443,39 @@ class Explain(unittest.TestCase):
         return [{"index": i, "parent": p, "node": n, "role": "-", "entry": "a.B.f()V", "args": []}
                 for i, p, n in rows]
 
-    def kinds(self, rows, verdicts):
-        calls = self.calls(*rows)
-        v = {(c["index"], c["node"]): verdicts[c["index"]] for c in calls}
-        return [(f["kind"], f["nodes"]) for f in self.ex.findings(self.TREE, calls, v)]
+    def kinds(self, rows, verdicts, work=()):
+        calls = self.ex._merge(self.calls(*rows))
+        v = {c["index"]: verdicts[c["index"]] for c in calls}
+        return [(f["kind"], f["nodes"]) for f in self.ex.findings(self.TREE, calls, v, set(work))]
 
     def test_a_leaf_that_breaks_its_own_contract(self):
         self.assertEqual(self.kinds([(0, -1, "N0"), (1, 0, "N1"), (2, 0, "N3")], ["root", "FAIL:x", "ok"]),
                          [("implementation", ["N1"])])
 
     def test_relying_on_more_than_a_sibling_promises(self):
-        # N3 calls into N1 (a matcher passed to it); N1 meets its contract, N3 breaks its own
-        self.assertEqual(self.kinds([(0, -1, "N0"), (1, 0, "N3"), (2, 1, "N1")], ["root", "FAIL:x", "ok"]),
+        # N3 (accepted code) calls into N1 (a matcher passed to it); N1 meets its contract,
+        # N3 breaks its own: N3 relied on more than N1 promises
+        self.assertEqual(self.kinds([(0, -1, "N0"), (1, 0, "N3"), (2, 1, "N1")], ["root", "FAIL:x", "ok"], work=["N1"]),
                          [("contract", ["N1", "N3"])])
+
+    def test_the_work_is_held_to_its_own_contract(self):
+        # the same shape, but N3 is the leaf being explained: it must not rely on more than
+        # N1 promises, so it is its code that is wrong
+        self.assertEqual(self.kinds([(0, -1, "N0"), (1, 0, "N3"), (2, 1, "N1")], ["root", "FAIL:x", "ok"], work=["N3"]),
+                         [("implementation", ["N3"])])
+
+    def test_an_unchecked_callee_decides_nothing(self):
+        self.assertEqual(self.kinds([(0, -1, "N0"), (1, 0, "N3"), (2, 1, "N1")], ["root", "FAIL:x", "unknown:?"]),
+                         [("unknown", ["N1", "N3"])])
+
+    def test_a_call_at_two_nodes_is_not_attributed(self):
+        rows = [(0, -1, "N0"), (1, 0, "N3"), (2, 1, "N1"), (2, 1, "N21")]
+        calls = self.ex._merge(self.calls(*rows))
+        self.assertEqual([c["nodes"] for c in calls], [["N0"], ["N3"], ["N1", "N21"]])
+        self.assertEqual(self.kinds(rows, ["root", "FAIL:x", "unknown:two"]), [("unknown", ["N1", "N3", "N21"])])
+
+    def test_nothing_recorded(self):
+        self.assertEqual(self.kinds([(0, -1, "N0")], ["root"]), [("unknown", [])])
 
     def test_the_deepest_broken_contract_is_the_event(self):
         self.assertEqual(self.kinds([(0, -1, "N0"), (1, 0, "N2"), (2, 1, "N21")], ["root", "FAIL:x", "FAIL:y"]),

@@ -138,6 +138,7 @@ def cmd_climb(run, args):
             return _out(args, {"result": "rejected", "gate": "explain", "explanation": e["advice"], "explain": e},
                         f"no climb: {e['advice']}", 20)
         args.explanation = ",".join(e["climb"]["explanation"])
+        args.node = e["climb"]["from"]
     r = machine.climb(run, args.node, [x for x in args.explanation.split(",") if x], lesson)
     if r["result"] == "climbed":
         _commit(run, args, f"architect: climb from {args.node} to {r['target']}")

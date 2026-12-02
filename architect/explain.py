@@ -6,12 +6,15 @@ and checks each recorded call against the contract of the node it was made at, b
 that node's contract oracle on the same call. Then, for each call that broke its own
 contract, deepest first:
 
-* if nothing below it ran at another node, the code at that node is wrong
-  ("implementation"): fix it there, no climb;
-* if calls below it ran at other nodes and all of those met their own contracts, the node
-  relied on more than those contracts promise ("contract"): the explanation of §14.2 is that
-  node and those nodes, and the climb target is their lowest common decomposed ancestor
-  (§14.3 step 1).
+* if it is the work being explained, or nothing below it ran at another node, the code at
+  that node is wrong ("implementation"): the work must meet its contract using only what
+  the contracts below it promise, so fix it there, no climb;
+* if it is accepted code, calls below it ran at other nodes, and all of those met their own
+  contracts, the node relied on more than those contracts promise ("contract"): the
+  explanation of §14.2 is that node and those nodes, and the climb target is their lowest
+  common decomposed ancestor (§14.3 step 1);
+* if a call below it could not be checked (or cannot be attributed to one node), the
+  finding is "unknown", and nothing is climbed on it.
 
 A call made outside its callee's precondition is the caller's fault in the same way: the
 explanation is the callee and the node that called it. If no call at any node failed, the
@@ -74,18 +77,31 @@ def _failing(run, ins, classes):
     return bad, odir, ocls
 
 
+def _merge(calls):
+    """One record per call: a call that the targets map to several nodes (two old nodes with
+    the same interface method) keeps all of them, and is not attributed to either."""
+    out = {}
+    for c in calls:
+        r = out.setdefault(c["index"], dict(c, nodes=[]))
+        r["nodes"].append(c["node"])
+    for r in out.values():
+        r["nodes"] = sorted(set(r["nodes"]), key=machine._idkey)
+        r["node"] = r["nodes"][0] if len(r["nodes"]) == 1 else "|".join(r["nodes"])
+    return [out[i] for i in sorted(out)]
+
+
 def _verdicts(run, ins, tree, classes, calls):
     """Each recorded call at a node with a child contract, run again with that node's oracle.
-    Returns {(index, node): "ok" | "pre" | "FAIL:<why>" | "unknown:<why>" | "root"}."""
+    Returns {index: "ok" | "pre" | "FAIL:<why>" | "unknown:<why>" | "root"}."""
     out, by_node = {}, {}
     for c in calls:
-        k = (c["index"], c["node"])
-        n = tree["nodes"][c["node"]]
-        if n["contract"].get("kind") != "child":
-            out[k] = "root"
+        if len(c["nodes"]) > 1:
+            out[c["index"]] = f"unknown:the call is at one of {', '.join(c['nodes'])}"
+        elif tree["nodes"][c["node"]]["contract"].get("kind") != "child":
+            out[c["index"]] = "root"
         elif any(a.startswith("?") for a in c["args"]):
-            out[k] = "unknown:an argument the harness cannot rebuild (" + \
-                     ", ".join(a[1:] for a in c["args"] if a.startswith("?")) + ")"
+            out[c["index"]] = "unknown:an argument the harness cannot rebuild (" + \
+                ", ".join(a[1:] for a in c["args"] if a.startswith("?")) + ")"
         else:
             by_node.setdefault(c["node"], []).append(c)
     for nid, cs in sorted(by_node.items()):
@@ -95,7 +111,7 @@ def _verdicts(run, ins, tree, classes, calls):
         res = hotspot.run_cases(run.cache, [odir, classes, ins["jar"]], rows, k["oracle_class"], f"explain-{nid}")
         for c in cs:
             v = res[f"c{c['index']}"][3]
-            out[(c["index"], nid)] = "unknown:no verdict" if v == "-" else v
+            out[c["index"]] = "unknown:no verdict" if v == "-" else v
     return out
 
 
@@ -111,41 +127,57 @@ def _below(calls, i):
     return out
 
 
-def findings(tree, calls, verdicts):
-    """The events one failing root call shows (see the module text). Pure."""
-    def bad(c):
-        return verdicts[(c["index"], c["node"])].startswith("FAIL")
+def findings(tree, calls, verdicts, work=()):
+    """The events one failing root call shows (see the module text). `calls` are merged
+    records (one per index, with `nodes`), `verdicts` is keyed by index, and `work` names the
+    nodes whose code is the work being explained. Pure."""
+    def v(c):
+        return verdicts[c["index"]]
+
+    def call(c, why):
+        return {"node": c["node"], "entry": c["entry"], "args": _show(c["args"]), "why": why}
+
+    def ids(xs):
+        return sorted(set(xs), key=machine._idkey)
     out = []
-    failing = [c for c in calls if bad(c)]
-    for c in failing:
+    for c in calls:
+        if not v(c).startswith("FAIL"):
+            continue
         below = _below(calls, c["index"])
-        if any(bad(x) for x in below):
+        if any(v(x).startswith("FAIL") for x in below):
             continue                    # a deeper call broke its contract: that one is the event
-        others = sorted({x["node"] for x in below} - {c["node"]}, key=machine._idkey)
-        f = {"call": {"node": c["node"], "entry": c["entry"], "args": _show(c["args"]),
-                      "why": verdicts[(c["index"], c["node"])][5:]}}
-        if not others:
+        others = ids(n for x in below for n in x["nodes"] if n != c["node"])
+        unk = ids(n for x in below if v(x).startswith("unknown") for n in x["nodes"])
+        f = {"call": call(c, v(c)[5:])}
+        if unk:
+            out.append(dict(f, kind="unknown", nodes=ids([c["node"], *others]), unchecked=unk))
+        elif c["node"] in work or not others:
+            # the work must meet its contract using only what the contracts below it promise;
+            # accepted code that breaks its contract with nothing below it is wrong by itself
             out.append(dict(f, kind="implementation", nodes=[c["node"]]))
         else:
-            unk = sorted({x["node"] for x in below if verdicts[(x["index"], x["node"])].startswith("unknown")},
-                         key=machine._idkey)
-            out.append(dict(f, kind="contract", nodes=sorted({c["node"], *others}, key=machine._idkey),
-                            relied_on=others, **({"unchecked": unk} if unk else {})))
+            out.append(dict(f, kind="contract", nodes=ids([c["node"], *others]), relied_on=others))
     by_index = {c["index"]: c for c in calls}
     for c in calls:
-        if verdicts[(c["index"], c["node"])] == "pre" and c["parent"] in by_index:
-            caller = by_index[c["parent"]]["node"]
-            out.append({"kind": "contract", "nodes": sorted({caller, c["node"]}, key=machine._idkey),
-                        "call": {"node": c["node"], "entry": c["entry"], "args": _show(c["args"]),
-                                 "why": f"called by {caller} outside {c['node']}'s precondition"}})
+        if v(c) == "pre" and c["parent"] in by_index:
+            caller = by_index[c["parent"]]
+            f = {"call": call(c, f"called by {caller['node']} outside {c['node']}'s precondition")}
+            if len(caller["nodes"]) > 1:
+                out.append(dict(f, kind="unknown", nodes=ids([*caller["nodes"], c["node"]]), unchecked=caller["nodes"]))
+            elif caller["node"] in work:
+                out.append(dict(f, kind="implementation", nodes=[caller["node"]]))
+            else:
+                out.append(dict(f, kind="contract", nodes=ids([caller["node"], c["node"]])))
     if not out:
-        path = sorted({c["node"] for c in calls if verdicts[(c["index"], c["node"])] != "root"}, key=machine._idkey)
-        unk = sorted({c["node"] for c in calls if verdicts[(c["index"], c["node"])].startswith("unknown")},
-                     key=machine._idkey)
-        out.append({"kind": "contract" if not unk else "unknown", "nodes": path,
-                    "why": "every call at a node met its contract, so the composition above them is what broke"
-                    if not unk else "some calls could not be checked against their contracts",
-                    **({"unchecked": unk} if unk else {})})
+        path = ids(n for c in calls if v(c) != "root" for n in c["nodes"])
+        unk = ids(n for c in calls if v(c).startswith("unknown") for n in c["nodes"])
+        if not path or unk:
+            out.append({"kind": "unknown", "nodes": path, "unchecked": unk,
+                        "why": "no call at a node was recorded" if not path
+                        else "some calls could not be checked against their contracts"})
+        else:
+            out.append({"kind": "contract", "nodes": path,
+                        "why": "every call at a node met its contract, so the composition above them is what broke"})
     return out
 
 
@@ -159,7 +191,10 @@ def explain(run, node, d=None, limit=LIMIT):
     ins = machine.inputs(run)
     d = d or run.p("nodes", node, "work")
     p, d, rel = machine._load_proposal(run, d)
-    tree = machine._leaf_tree(run, node, p, rel) if p["kind"] == "leaf" else machine._candidate_tree(run, node, p, rel)
+    if p["kind"] == "leaf":
+        tree, work = machine._leaf_tree(run, node, p, rel), {node}
+    else:
+        tree, work = machine._candidate_tree(run, node, p, rel), {node, *p["children"]}
     classes, _ = machine.build(run, ins, tree)
     bad, odir, ocls = _failing(run, ins, classes)
     res = {"node": node, "failing_calls": len(bad), "traced": []}
@@ -169,21 +204,29 @@ def explain(run, node, d=None, limit=LIMIT):
         return res
     tg = targets(tree)
     for case, why in bad[:limit]:
-        calls = hotspot.trace(run.cache, [odir, classes, ins["jar"]], case, tg, ocls)
+        calls = _merge(hotspot.trace(run.cache, [odir, classes, ins["jar"]], case, tg, ocls))
         v = _verdicts(run, ins, tree, classes, calls)
         res["traced"].append({"root_call": {"entry": case[1], "args": _show(case[2:]), "why": why},
                               "path": [{"node": c["node"], "role": c["role"], "entry": c["entry"], "args": _show(c["args"]),
-                                        "parent": c["parent"], "index": c["index"],
-                                        "verdict": v[(c["index"], c["node"])]} for c in calls],
-                              "findings": findings(tree, calls, v)})
+                                        "parent": c["parent"], "index": c["index"], "verdict": v[c["index"]]}
+                                       for c in calls],
+                              "findings": findings(tree, calls, v, work)})
     every = [f for t in res["traced"] for f in t["findings"]]
-    impl = [f for f in every if f["kind"] == "implementation"]
-    live = run.tree()
-    if impl:
+    mine = [f for f in every if f["kind"] == "implementation" and f["nodes"][0] in work]
+    theirs = [f for f in every if f["kind"] == "implementation" and f["nodes"][0] not in work]
+    if mine:
         res["verdict"] = "implementation"
-        res["nodes"] = sorted({f["nodes"][0] for f in impl}, key=machine._idkey)
-        res["advice"] = (f"the code at {', '.join(res['nodes'])} breaks its own contract on a call the root makes: "
-                         "fix it there (no climb)")
+        res["nodes"] = sorted({f["nodes"][0] for f in mine}, key=machine._idkey)
+        res["advice"] = (f"the work at {', '.join(res['nodes'])} breaks its own contract on a call the root makes, "
+                         "although every contract below it held: fix it there (no climb)" if p["kind"] == "leaf" else
+                         f"in this proposal, {', '.join(res['nodes'])} breaks its own contract on a call the root "
+                         "makes: revise the proposal (its contract or its witness)")
+        return res
+    if theirs:
+        res["verdict"] = "implementation"
+        res["nodes"] = sorted({f["nodes"][0] for f in theirs}, key=machine._idkey)
+        res["advice"] = (f"accepted code at {', '.join(res['nodes'])} breaks its own contract on an input its sample "
+                         "missed; it is frozen, so a human must decide (no climb from here)")
         return res
     contract = [f for f in every if f["kind"] == "contract"]
     if not contract:
@@ -193,14 +236,16 @@ def explain(run, node, d=None, limit=LIMIT):
     first = contract[0]
     res["verdict"] = "contract"
     res["explanation"] = first["nodes"]
-    new = [x for x in first["nodes"] if x not in live["nodes"] or live["nodes"][x]["status"] == "withdrawn"]
+    live = run.tree()
+    new = [x for x in first["nodes"] if x in work - {node} or x not in live["nodes"]
+           or live["nodes"][x]["status"] == "withdrawn"]
     if new:
         res["advice"] = (f"the proposal's own contracts ({', '.join(new)}) are too weak for what the code relies on: "
                          "revise the proposal (nothing frozen to climb)")
         return res
-    target = machine.climb_target(live, node, first["nodes"])
-    res["climb"] = {"target": target, "explanation": first["nodes"],
-                    "command": f"architect climb {node} --explanation {','.join(first['nodes'])} --lesson '...'"}
-    res["advice"] = (f"{first['nodes'][0] if len(first['nodes']) == 1 else ', '.join(first['nodes'])}: the contracts "
-                     f"on the failing path are too weak or wrong; climb to {target}")
+    origin = node if node in first["nodes"] else first["nodes"][0]
+    target = machine.climb_target(live, origin, first["nodes"])
+    res["climb"] = {"from": origin, "target": target, "explanation": first["nodes"],
+                    "command": f"architect climb {origin} --explanation {','.join(first['nodes'])} --lesson '...'"}
+    res["advice"] = f"{', '.join(first['nodes'])}: the contracts on the failing path are too weak or wrong; climb to {target}"
     return res
