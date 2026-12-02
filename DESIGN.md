@@ -697,7 +697,9 @@ inputs, so the new root fails on it, and the §2 invariant would reject the step
 replacement therefore lands in two parts:
 
 1. the signed commit (decision file, new statement, `roots.lock`) adds the new root as a
-   **root check at G1**, not as a root theorem, and retires the old root's obligations;
+   **root check**, not as a root theorem. The orchestrator then records it at G1 and
+   retires the old root's obligations in `grades.lock`, in its own follow-up commit (state
+   files are written only by the orchestrator, §16.5);
 2. the orchestrator then forces a climb to the first split under the root (§14.3): the
    frozen descendants pin the old behaviour, so the split is redone with the new root, a new
    witness is given for it, and the new hybrid is proved. Only then is the new root promoted
