@@ -2039,3 +2039,25 @@ section left open. They are part of the design now.
   inputs outside it are never run, because the contract says nothing there and the code may
   not terminate. The harness also has a time-out per call. An oracle is evidence for G2
   only: it is never part of a frozen statement and never trusted for G3 or G4.
+
+The second slice (andrasfe/architect PR #5) settled these:
+
+* **Concern scan, version 1.** Until the converter's call graph can be queried (§14.6 asks
+  for it), the scan reads the old jar's bytecode with `javap`. A call reaches the declared
+  or inherited method and every override in a subclass of the jar, and a method reaches its
+  class's static initialiser. Calls into the JDK are not followed; they are classified. The
+  concern kinds are: static fields that are not final, reflection, `synchronized`, threads,
+  native methods, environment and clock, files and standard streams, network, and
+  serialization. "Stated in both contracts" is checked as the concern being listed by every
+  child that reaches it. Whether the Lean contract really says it is left to review until
+  contracts can be elaborated. The scan's version is part of every record key.
+* **Network I/O is unverified.** A node whose reachable code does socket I/O is graded G1
+  with gap G-9 and jvm2lean#14, whatever its other gates say. jvm2lean's proof machine treats
+  socket I/O as `unsupported`; HTTP and TLS run only on the threads machine.
+* **Downgrades live in `downgrades.json`**, a human file, not in entries of `grades.lock`.
+  `grades.lock` stays pure state that CI recomputes. A downgrade commit may touch only
+  `downgrades.json`.
+* **Worktrees are assigned, results are pulled back.** `architect assign <node>` makes a
+  git worktree whose run directory carries an assignment file. The hook and the legality
+  check there allow only that node. The subagent never commits state. The main checkout
+  takes its work with `submit --from`, so the commits that change state stay serial.

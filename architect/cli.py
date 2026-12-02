@@ -41,9 +41,12 @@ def _short(x, n=600):
 def _human_action(a):
     act = a.get("action") or a.get("result")
     if act == "work":
-        return (f"next: a creative step at {a['node']} (open: {', '.join(a['open'])}).\n"
+        par = (f"\n  the open nodes {', '.join(a['open'])} are independent: you may `architect assign <node> "
+               f"--worktree DIR` each to a subagent, then `architect submit <node> <step> --from DIR`") \
+            if len(a.get("open", [])) > 1 else ""
+        return (f"next: a creative step at {a['node']} (legal now: {', '.join(a['open'])}).\n"
                 f"  write {a['workdir']}proposal.json and its files, then `architect submit {a['node']} propose` "
-                f"(a split) or `architect submit {a['node']} implement` (a leaf). See AGENTS.md.")
+                f"(a split) or `architect submit {a['node']} implement` (a leaf). See AGENTS.md." + par)
     if act == "await-human":
         return f"waiting for a human: {a['why']}\n  {a['how']}"
     if act == "replay":
@@ -106,6 +109,8 @@ def cmd_check(run, args):
 
 
 def cmd_submit(run, args):
+    if args.from_:
+        machine.take_work(run, args.node, args.from_)
     r = machine.submit(run, args.node, args.step, author=args.author)
     if r["result"] in ("frozen", "leaf"):
         _commit(run, args, f"architect: {args.step} {args.node} accepted ({r['result']}, hybrid {r['hybrid']})")
@@ -122,6 +127,27 @@ def cmd_climb(run, args):
         _commit(run, args, f"architect: climb from {args.node} to {r['target']}")
         return _out(args, r, f"withdrew the split of {r['target']} ({', '.join(r['withdrawn'])}); hybrid {r['hybrid']}", 0)
     return _out(args, r, r["why"], 11)
+
+
+def cmd_revisit(run, args):
+    r = machine.revisit(run, args.node, args.why)
+    _commit(run, args, f"architect: revisit {args.node} for cost")
+    return _out(args, r, f"withdrew the split of {args.node} ({', '.join(r['withdrawn']) or 'no children'}) for cost; "
+                         f"it is a nogood there now; hybrid {r['hybrid']}", 0)
+
+
+def cmd_scan(run, args):
+    r = machine.node_scan(run, machine.inputs(run), run.tree(), args.node)
+    lines = [f"{c}  (e.g. {ms[0]})" for c, ms in r["concerns"].items()]
+    return _out(args, r, f"{args.node}: {r['methods']} reachable old methods, {len(lines)} concern(s)\n  " +
+                "\n  ".join(lines), 0)
+
+
+def cmd_assign(run, args):
+    r = machine.assign(run, args.node, args.worktree)
+    return _out(args, r, f"{args.node} is assigned to the worktree {r['worktree']}; its run is {r['run']}.\n"
+                         f"  there, write only under nodes/{args.node}/work/ and iterate with `architect check {args.node}`;\n"
+                         f"  then, here: `architect submit {args.node} <step> --from {r['worktree']}`", 0)
 
 
 def cmd_run(run, args):
@@ -232,6 +258,15 @@ def main(argv=None):
     s.add_argument("node")
     s.add_argument("step", choices=["propose", "implement", "prove", "formalise"])
     s.add_argument("--author", help="who wrote the work (recorded; e.g. the model id)")
+    s.add_argument("--from", dest="from_", help="take the node's work from this worktree (see `assign`) first")
+    s = sub.add_parser("revisit", help="§14.5: withdraw a frozen split for cost; it becomes a nogood (revisit budget)")
+    s.add_argument("node")
+    s.add_argument("--why", required=True)
+    s = sub.add_parser("scan", help="§14.6: the concern scan of the old code under a node")
+    s.add_argument("node")
+    s = sub.add_parser("assign", help="§16.8: a git worktree for one open node, for a subagent")
+    s.add_argument("node")
+    s.add_argument("--worktree", required=True)
     s = sub.add_parser("climb", help="§14.3: withdraw the split an explanation points at and record a lesson")
     s.add_argument("node")
     s.add_argument("--explanation", default="", help="comma-separated nodes whose contracts the failure depends on")
@@ -251,6 +286,7 @@ def main(argv=None):
         run = Run(args.run) if args.cmd != "capabilities" or os.path.exists(os.path.join(args.run, "run.json")) else None
         return {"next": cmd_next, "status": cmd_status, "harvest": cmd_harvest, "approve": cmd_approve,
                 "check": cmd_check, "submit": cmd_submit, "climb": cmd_climb, "run": cmd_run,
+                "revisit": cmd_revisit, "scan": cmd_scan, "assign": cmd_assign,
                 "capabilities": cmd_capabilities}[args.cmd](run, args)
     except machine.Rejected as e:
         return _out(args, {"result": "rejected", "gate": e.gate, "explanation": e.detail}, f"REJECTED by {e.gate}: {_short(e.detail, 3000)}", 20)

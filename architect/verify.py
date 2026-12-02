@@ -61,7 +61,7 @@ def verify(run, base=None, full=False):
     if (roots.get("approval") or progressed) and not ok:
         problems.append(f"roots.lock approval invalid or missing: {why}")
     if os.path.exists(run.p("downgrades.json")) and not machine.test_policy(run):
-        dok, dwhy = gates.git_human_gate(run.dir, run.p("downgrades.json"))
+        dok, dwhy = gates.git_human_gate(run.dir, run.p("downgrades.json"), "downgrade")
         if not dok:
             problems.append(f"downgrades.json: {dwhy}")
     for nid, n in sorted(tree["nodes"].items()):
@@ -128,6 +128,8 @@ def _files(d):
     for dp, dns, fs in os.walk(d):
         dns[:] = [x for x in dns if x not in (".cache", "work")]
         for f in fs:
+            if f == machine.ASSIGNMENT:
+                continue
             with open(os.path.join(dp, f), "rb") as fh:
                 out[os.path.relpath(os.path.join(dp, f), d)] = fh.read()
     return out
@@ -140,7 +142,7 @@ def replay_compare(run):
     tmp = tempfile.mkdtemp(prefix="architect-replay-")
     try:
         d = os.path.join(tmp, "run")
-        shutil.copytree(run.dir, d, ignore=shutil.ignore_patterns(".cache", "work"))
+        shutil.copytree(run.dir, d, ignore=shutil.ignore_patterns(".cache", "work", machine.ASSIGNMENT))
         _strip_state(d)
         r = Run(d)
         r.cache = run.cache
@@ -165,6 +167,8 @@ def replay_compare(run):
                     machine.apply(r, e["node"], rec, c)
                 elif cmd == "climb":
                     machine.climb(r, e["event_at"], e["explanation"], e["lesson"])
+                elif cmd == "revisit":
+                    machine.revisit(r, e["node"], e["why"])
                 else:
                     problems.append(f"replay step {e['step']}: unknown command {cmd}")
                     break

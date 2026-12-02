@@ -259,9 +259,27 @@ def lean_gate(gate):
     return r
 
 
-def git_human_gate(repo_dir, path):
-    """The last commit that changed `path` must be signed (git %G? = G or U) and touch only that
-    file (DESIGN.md §16.5). Returns (ok, why)."""
+# The files a human-gate commit may touch, per kind of gate (DESIGN.md §16.5), relative to the
+# run directory. A commit for that gate must touch the gate's own file and nothing outside its set.
+HUMAN_GATES = {
+    "roots": ["roots.lock"],
+    "downgrade": ["downgrades.json"],
+    "relaxation": ["roots.lock", "relaxations/*"],
+    "new-root": ["roots.lock", "harvest/statements/*", "harvest/evidence.json", "harvest/statements.json"],
+    "triage": ["triage/*"],
+}
+
+
+def outside_gate(files, run_rel, kind):
+    """The files of a commit (paths from the repository root) that a `kind` gate may not touch."""
+    import fnmatch
+    allowed = [os.path.normpath(os.path.join(run_rel, x)) for x in HUMAN_GATES[kind]]
+    return [f for f in files if not any(fnmatch.fnmatch(f, a) for a in allowed)]
+
+
+def git_human_gate(repo_dir, path, kind="roots"):
+    """The last commit that changed `path` must have a good signature (git %G? = G) and touch
+    only files declared for this kind of gate (DESIGN.md §16.5). Returns (ok, why)."""
     r = subprocess.run(["git", "-C", repo_dir, "log", "-1", "--format=%H %G?", "--", path],
                        capture_output=True, text=True)
     if r.returncode or not r.stdout.strip():
@@ -273,7 +291,8 @@ def git_human_gate(repo_dir, path):
     files = subprocess.run(["git", "-C", repo_dir, "show", "--name-only", "--format=", sha],
                            capture_output=True, text=True).stdout.split()
     top = subprocess.run(["git", "-C", repo_dir, "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip()
-    want = os.path.relpath(os.path.abspath(path), top)
-    if files != [want]:
-        return False, f"commit {sha[:12]} touches {files}, a human gate commit must touch only {want}"
+    outside = outside_gate(files, os.path.relpath(os.path.abspath(repo_dir), top), kind)
+    if outside:
+        return False, (f"commit {sha[:12]} touches {outside}, outside what a {kind} gate may touch "
+                       f"({', '.join(HUMAN_GATES[kind])})")
     return True, f"signed commit {sha[:12]}"

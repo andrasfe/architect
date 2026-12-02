@@ -27,7 +27,8 @@ Repeat until `next` says `done`, a human gate, or a budget stop. Read the exit c
 | 1 | an error (tool missing, broken file) | report it; do not work around it |
 
 `architect check <node>` runs the same gates as `submit` without changing anything: use it
-while you iterate. `architect status` shows the tree and grades; `architect capabilities`
+while you iterate. `architect scan <node>` lists the concerns in the old code under a node
+(shared state, reflection, effects, network) that a split has to account for. `architect status` shows the tree and grades; `architect capabilities`
 shows which jvm2lean features this machine and pin have.
 
 ## Rules
@@ -47,8 +48,14 @@ shows which jvm2lean features this machine and pin have.
   only prepares the file; the person commits it with `git commit -S`. A grade may only drop
   through an entry in `downgrades.json`, which is itself a human file. The unsigned test
   policy (`ARCHITECT_ALLOW_TEST_POLICY=1`) is for the demo and tests only; CI refuses it.
-* Siblings of a frozen split are independent: you may hand each open child to a subagent
-  in its own worktree. Each one still goes through `submit`.
+* Siblings of a frozen split are independent, and `next` lists all of them under `actions`.
+  To hand one to a subagent: `architect assign <node> --worktree DIR` (the state must be
+  committed). In DIR the subagent may write only under `nodes/<node>/work/` and iterates with
+  `architect check <node>`. Back here, `architect submit <node> <step> --from DIR` takes the
+  work and submits it. Submissions stay serial, in this checkout.
+* `architect revisit <node> --why TEXT` withdraws a frozen split because another one looks
+  cheaper. It records no lesson, but the split becomes a nogood and the contract's small
+  revisit budget is charged. Use it only when you have a concrete cheaper alternative.
 
 ## Developing architect itself
 

@@ -4,7 +4,9 @@ import os
 import tempfile
 import unittest
 
-from architect import canon, gates, grades, hotspot, machine
+import subprocess
+
+from architect import canon, concerns, gates, grades, hotspot, machine
 
 
 def ob(node, grade, kind="contract", basis=None):
@@ -161,6 +163,74 @@ class Climb(unittest.TestCase):
 
     def test_subtree(self):
         self.assertEqual(machine.subtree(self.tree, "N1"), ["N1", "N11", "N12"])
+
+
+class Concerns(unittest.TestCase):
+    """The concern scan (§14.6) on small classes compiled here."""
+    SRC = {
+        "Shared.java": "package p; public class Shared { static int counter; static final int K = 1; "
+                       "public static void bump() { counter++; } public static int k() { return K; } }",
+        "Net.java": "package p; public class Net { public static void ping() throws Exception { new java.net.Socket(\"h\", 1).close(); } }",
+        "Base.java": "package p; public class Base { public void go() {} }",
+        "Sub.java": "package p; public class Sub extends Base { public void go() { Shared.bump(); } }",
+        "A.java": "package p; public class A { public static void a(Base b) { b.go(); } }",
+        "B.java": "package p; public class B { public static void b() throws Exception { Net.ping(); } }",
+        "C.java": "package p; public class C { static { Shared.bump(); } public static void c() {} }",
+        "D.java": "package p; public class D { public static synchronized int d() { return Shared.k(); } }",
+    }
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.mkdtemp(prefix="architect-concerns-")
+        src = os.path.join(cls.tmp, "src")
+        os.makedirs(src)
+        for n, t in cls.SRC.items():
+            with open(os.path.join(src, n), "w") as f:
+                f.write(t)
+        out = os.path.join(cls.tmp, "classes")
+        subprocess.run(["javac", "-d", out] + [os.path.join(src, n) for n in cls.SRC], check=True)
+        cls.ix = concerns.index(os.path.join(cls.tmp, "cache"), out)
+
+    def scan(self, mid):
+        return set(concerns.scan(self.ix, {mid})["concerns"])
+
+    def test_virtual_call_reaches_overrides(self):
+        self.assertIn("static:p.Shared.counter", self.scan("p.A.a(Lp/Base;)V"))
+
+    def test_network(self):
+        c = self.scan("p.B.b()V")
+        self.assertEqual(concerns.network(c), ["network:java.net.Socket.<init>", "network:java.net.Socket.close"])
+
+    def test_class_initialisation_is_reached(self):
+        self.assertIn("static:p.Shared.counter", self.scan("p.C.c()V"))
+
+    def test_final_constants_are_not_concerns_but_sync_is(self):
+        self.assertEqual(self.scan("p.D.d()I"), {"sync:p.D.d()I"})
+
+    def test_gate_needs_shared_concerns_stated(self):
+        scans = {"N1": {"methods": 3, "concerns": {"static:p.Shared.counter": ["p.A.a"], "env:x": ["p.A.a"]}},
+                 "N2": {"methods": 2, "concerns": {"static:p.Shared.counter": ["p.C.c"]}}}
+        orig = machine.node_scan
+        machine.node_scan = lambda run, ins, tree, cid, classes=None: scans[cid]
+        try:
+            p = {"children": {"N1": {}, "N2": {}}}
+            g = machine._concern_gate(None, None, None, p, None)
+            self.assertEqual(g["status"], "fail")
+            self.assertIn("['N1', 'N2'] do not state it", g["violations"][0])
+            p = {"children": {"N1": {"concerns": ["static:p.Shared.counter"]}, "N2": {}}}
+            self.assertIn("['N2'] do not state it", machine._concern_gate(None, None, None, p, None)["violations"][0])
+            p = {"children": {"N1": {"concerns": ["static:p.Shared.counter"]}, "N2": {"concerns": ["static:p.Shared.counter"]}}}
+            self.assertEqual(machine._concern_gate(None, None, None, p, None)["status"], "pass")
+        finally:
+            machine.node_scan = orig
+
+
+class HumanGates(unittest.TestCase):
+    def test_declared_file_sets(self):
+        self.assertEqual(gates.outside_gate(["ex/roots.lock"], "ex", "roots"), [])
+        self.assertEqual(gates.outside_gate(["ex/roots.lock", "ex/tree.lock"], "ex", "roots"), ["ex/tree.lock"])
+        self.assertEqual(gates.outside_gate(["ex/roots.lock", "ex/relaxations/R2.json"], "ex", "relaxation"), [])
+        self.assertEqual(gates.outside_gate(["ex/downgrades.json", "ex/grades.lock"], "ex", "downgrade"), ["ex/grades.lock"])
 
 
 if __name__ == "__main__":
