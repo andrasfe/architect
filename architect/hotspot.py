@@ -397,3 +397,34 @@ def compare(cases, a, b, observable_messages=False):
                           "before": [str(dec_value(x[1])), x[0], x[2]], "after": [str(dec_value(y[1])), y[0], y[2]]})
     return {"status": "differ" if diffs else "same", "cases": len(a), "differences": len(diffs),
             "examples": diffs[:5], "unencodable": unencodable}
+
+
+# ---------------------------------------------------------------- tracing (§14.2)
+
+def trace(cache, classpath, case, targets, oracle_class=None):
+    """The calls one case makes at the targets (Trace.java), as a list of
+    {index, parent, node, role, entry, args}. Pure function of its inputs, cached."""
+    harness = compile_harness(cache)
+    stamp = canon.load(os.path.join(harness, ".stamp.json"))["digest"]
+    key = canon.digest_obj([stamp, classpath, case, targets, oracle_class])[:20]
+    d = os.path.join(cache, "traces", key)
+    os.makedirs(d, exist_ok=True)
+    of = os.path.join(d, "calls.tsv")
+    if not os.path.exists(of):
+        cf, tf = os.path.join(d, "case.tsv"), os.path.join(d, "targets.tsv")
+        with open(cf, "w", encoding="utf-8") as f:
+            f.write("\t".join(case) + "\n")
+        with open(tf, "w", encoding="utf-8") as f:
+            for t in targets:
+                f.write("\t".join(t) + "\n")
+        cp = os.pathsep.join([harness] + list(classpath))
+        rc, log = _run(["java", "-cp", harness, "architect.harness.Trace", cf, tf, of + ".part", cp]
+                       + ([oracle_class] if oracle_class else []), timeout=600)
+        if rc:
+            raise GateError("tracer failed:\n" + log[-4000:])
+        os.replace(of + ".part", of)
+    calls = []
+    for line in canon.read_text(of).splitlines():
+        f = line.split("\t")
+        calls.append({"index": int(f[0]), "parent": int(f[1]), "node": f[2], "role": f[3], "entry": f[4], "args": f[5:]})
+    return calls

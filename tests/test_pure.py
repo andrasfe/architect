@@ -428,5 +428,67 @@ class Survival(unittest.TestCase):
         self.assertEqual(sorted(["N10", "N2", "N1"], key=machine._idkey), ["N1", "N2", "N10"])
 
 
+class Explain(unittest.TestCase):
+    """§14.2 on recorded calls: which contract a failing root call points to."""
+    from architect import explain as ex
+    TREE = {"nodes": {
+        "N0": {"parent": None, "status": "frozen", "contract": {"kind": "root"}},
+        "N1": {"parent": "N0", "status": "leaf", "contract": {"kind": "child"}},
+        "N2": {"parent": "N0", "status": "frozen", "contract": {"kind": "child"}},
+        "N21": {"parent": "N2", "status": "leaf", "contract": {"kind": "child"}},
+        "N3": {"parent": "N0", "status": "leaf", "contract": {"kind": "child"}}}}
+
+    @staticmethod
+    def calls(*rows):
+        return [{"index": i, "parent": p, "node": n, "role": "-", "entry": "a.B.f()V", "args": []}
+                for i, p, n in rows]
+
+    def kinds(self, rows, verdicts):
+        calls = self.calls(*rows)
+        v = {(c["index"], c["node"]): verdicts[c["index"]] for c in calls}
+        return [(f["kind"], f["nodes"]) for f in self.ex.findings(self.TREE, calls, v)]
+
+    def test_a_leaf_that_breaks_its_own_contract(self):
+        self.assertEqual(self.kinds([(0, -1, "N0"), (1, 0, "N1"), (2, 0, "N3")], ["root", "FAIL:x", "ok"]),
+                         [("implementation", ["N1"])])
+
+    def test_relying_on_more_than_a_sibling_promises(self):
+        # N3 calls into N1 (a matcher passed to it); N1 meets its contract, N3 breaks its own
+        self.assertEqual(self.kinds([(0, -1, "N0"), (1, 0, "N3"), (2, 1, "N1")], ["root", "FAIL:x", "ok"]),
+                         [("contract", ["N1", "N3"])])
+
+    def test_the_deepest_broken_contract_is_the_event(self):
+        self.assertEqual(self.kinds([(0, -1, "N0"), (1, 0, "N2"), (2, 1, "N21")], ["root", "FAIL:x", "FAIL:y"]),
+                         [("implementation", ["N21"])])
+
+    def test_a_split_whose_children_keep_their_contracts(self):
+        self.assertEqual(self.kinds([(0, -1, "N0"), (1, 0, "N2"), (2, 1, "N21")], ["root", "FAIL:x", "ok"]),
+                         [("contract", ["N2", "N21"])])
+
+    def test_a_call_outside_the_callees_precondition(self):
+        self.assertEqual(self.kinds([(0, -1, "N0"), (1, 0, "N3"), (2, 1, "N1")], ["root", "ok", "pre"]),
+                         [("contract", ["N1", "N3"])])
+
+    def test_every_call_kept_its_contract(self):
+        self.assertEqual(self.kinds([(0, -1, "N0"), (1, 0, "N1"), (2, 0, "N3")], ["root", "ok", "ok"]),
+                         [("contract", ["N1", "N3"])])
+        self.assertEqual(self.kinds([(0, -1, "N0"), (1, 0, "N1"), (2, 0, "N3")], ["root", "ok", "unknown:?"]),
+                         [("unknown", ["N1", "N3"])])
+
+    def test_targets(self):
+        t = {"nodes": {
+            "N0": {"parent": None, "status": "frozen", "interface": ["p.S.r()V"], "impl": {"kind": "old"},
+                   "glue": {"classes": ["p.Api", "p.M"]}},
+            "N1": {"parent": "N0", "status": "leaf", "interface": ["p.M.find(I)I"], "impl": {"kind": "leaf", "classes": ["p.Cs"]}},
+            "N2": {"parent": "N0", "status": "open", "interface": ["p.R.go()V"], "impl": {"kind": "old"}},
+            "N3": {"parent": "N0", "status": "withdrawn", "interface": ["p.X.y()V"], "impl": {"kind": "old"}}}}
+        got = self.ex.targets(t)
+        self.assertIn(("N1", "leaf", "p.Cs", "find(I)I", "p.M.find(I)I"), got)
+        self.assertIn(("N2", "old", "p.R", "go()V", "p.R.go()V"), got)
+        self.assertIn(("N0", "split", "p.S", "r()V", "p.S.r()V"), got)
+        self.assertIn(("-", "owner", "p.M", "-", "-"), got)
+        self.assertFalse([x for x in got if x[0] == "N3"])
+
+
 if __name__ == "__main__":
     unittest.main()

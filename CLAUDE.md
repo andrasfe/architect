@@ -28,8 +28,10 @@ Repeat until `next` says `done`, a human gate, or a budget stop. Read the exit c
 
 `architect check <node>` runs the same gates as `submit` without changing anything: use it
 while you iterate. `architect scan <node>` lists the concerns in the old code under a node
-(shared state, reflection, effects, network) that a split has to account for. `architect status` shows the tree and grades; `architect capabilities`
-shows which jvm2lean features this machine and pin have.
+(shared state, reflection, effects, network) that a split has to account for.
+`architect explain <node>` locates the contract an end-to-end failure points to.
+`architect status` shows the tree and grades; `architect capabilities` shows which jvm2lean
+features this machine and pin have.
 
 ## Rules
 
@@ -55,16 +57,18 @@ shows which jvm2lean features this machine and pin have.
   work and submits it. Submissions stay serial, in this checkout.
 * A climb cannot be undone: it withdraws a split, makes it a nogood that only a human can
   clear, and uses budget. Climb only when you have shown that the contract, not your leaf,
-  is wrong. If `submit` rejects your leaf at **end-to-end**, take the failing root call,
-  work out the call your node received in it, and run your contract's oracle on that call
-  and your leaf's result (a case in your work directory, then `architect check`). If the
-  oracle rejects the result, your leaf is wrong on an input the sample missed: fix the
-  leaf. If the oracle accepts it, the contract is too weak or wrong, so climb:
-  `architect climb <node> --explanation <every node on the failing call path> --lesson ...`.
-  Name every node whose contract the failing call passed through, including the one that
-  relies on yours. In the demo, the call went N0's glue, then N3's replace, then N2's find, so
-  the explanation is `N2,N3`. architect then withdraws the split of their lowest common
-  decomposed ancestor. It does not yet check §14.3's step "the ancestor's own contract
+  is wrong. If `submit` rejects your work at **end-to-end**, run `architect explain <node>`.
+  It traces the failing root calls and checks every call made at a node against that
+  node's own contract. Verdict `implementation`: the code it names breaks its own contract,
+  so fix it there (an input the sample missed). Verdict `contract`: the code it names relied
+  on more than the contracts below it promise, so climb with
+  `architect climb <node> --explanation auto --lesson ...` (or the nodes it lists). In the
+  demo, N3's replace breaks its contract while every N2 find call meets N2's, so the
+  explanation is `N2,N3`. Verdict `unknown`: some calls could not be checked; then work it
+  out by hand: take the failing root call, the call your node received in it, and run your
+  contract's oracle on that call (a case in your work directory, then `architect check`),
+  and name every node whose contract the failing call passed through. architect then
+  withdraws the split of their lowest common decomposed ancestor. It does not yet check §14.3's step "the ancestor's own contract
   allows the fix"; if that fails, the repeat goes to a human.
 * Lessons: `{"kind": "ban-contract", "nodes": ["N2"], "why": "..."}` bans that contract, by
   content, from every later split of the target. `{"kind": "same-child", "members": [...]}`

@@ -58,8 +58,11 @@ adapter for N3 that the realizability gate rejects (§10.5), and the leaves for 
 A second path shows the bottom correcting the top (§14). In `N0-propose-weak-ci`, N2 only
 promises *some* match, not the first. Nothing can check that this contract is too weak for
 N0, because composition needs Lean. So the split is frozen. The leaf `N2-implement-last-match`
-meets that contract but breaks R3 and R4, and the end-to-end check rejects it. The driving
-agent then climbs, naming N2 and N3 (the call path) and a `ban-contract` lesson for N2's
+meets that contract but breaks R3 and R4, and the end-to-end check rejects it. `architect
+explain N2` traces the failing root calls and checks every call made at a node against
+that node's own contract: N3's replace breaks its contract while every find call meets N2's,
+so N3 relied on more than N2 promised, and the explanation is N2 and N3. The driving agent
+climbs with that explanation (`--explanation auto`) and a `ban-contract` lesson for N2's
 contract. The split is withdrawn and the lesson is kept at N0. The same split under new ids
 is refused as a nogood. With one comment changed, it escapes the nogood, but it is refused
 by the lesson, because N2's contract is banned by content. `N0-repropose` (first-match
@@ -87,9 +90,9 @@ Central once (the pinned jars are cached in `.cache/`, checked by SHA-256).
 * **HotSpot here is not the pinned JDK.** jvm2lean's model is of JDK 25.0.2 on macOS arm64;
   the checks run on whatever JDK is installed. JDK evidence (E8) is only checked on the
   pinned JDK.
-* Climbs are driven by the agent's explanation (`--explanation`, `--lesson`). Nothing yet
-  derives the explanation from a failed proof or a counterexample automatically (§14.2), or
-  checks that the target's own contract allows the fix (§14.3 steps 2 and 3).
+* The explanation of a counterexample is derived automatically (`architect explain`, §14.2),
+  on HotSpot. The explanation of a failed proof needs Lean and is not. Nothing checks that
+  the climb target's own contract allows the fix (§14.3 steps 2 and 3).
 * §14.4 survival keeps work only when a contract is reused verbatim (N4 keeps N1's leaf in
   the climb demo). Proof repair for a contract that changed needs Lean and is not there.
 * Lessons are enforced only for the kinds `ban-contract` and `same-child`. A contract banned

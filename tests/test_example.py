@@ -393,6 +393,9 @@ final class CiMatcher implements Matcher {
         steps = [s["result"] for s in out["transcript"]]
         last = next(r for s, r in zip(out["transcript"], steps) if "last match" in s["step"])
         self.assertEqual((last["result"], last["gate"]), ("rejected", "end-to-end"))
+        # §14.2: the explanation is found by tracing the failing root calls, not by hand
+        ex = next(r for s, r in zip(out["transcript"], steps) if s["step"].startswith("architect explain N2"))
+        self.assertEqual((ex["verdict"], ex["explanation"], ex["climb"]["target"]), ("contract", ["N2", "N3"], "N0"))
         climbed = next(r for r in steps if r.get("result") == "climbed")
         self.assertEqual((climbed["target"], climbed["withdrawn"]), ("N0", ["N1", "N2", "N3"]))
         again = next(r for s, r in zip(out["transcript"], steps) if "the withdrawn split again" in s["step"])

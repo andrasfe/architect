@@ -18,7 +18,7 @@ import shutil
 import sys
 import tempfile
 
-from architect import canon, jvm2lean, machine, verify
+from architect import canon, explain, jvm2lean, machine, verify
 from architect.state import Run
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -117,11 +117,27 @@ def cmd_submit(run, args):
         return _out(args, r, f"accepted: {r['result']} at {r['node']}; hybrid {r['hybrid']}\n" + _human_action(machine.decide(run)), 0)
     if r["result"] == "unavailable":
         return _out(args, r, f"{args.step}: unavailable here: {r['why']}\n  " + "\n  ".join(r["issues"]), 20)
-    return _out(args, r, f"REJECTED by {r.get('gate')}: {_short(r.get('explanation'), 3000)}\n(state unchanged; see nodes/{args.node}/work/check.json)", 20)
+    hint = f"\n`architect explain {args.node}` locates the contract the failure points to" if r.get("gate") == "end-to-end" else ""
+    return _out(args, r, f"REJECTED by {r.get('gate')}: {_short(r.get('explanation'), 3000)}\n(state unchanged; see nodes/{args.node}/work/check.json){hint}", 20)
+
+
+def cmd_explain(run, args):
+    d = os.path.abspath(args.dir) if args.dir else None
+    r = explain.explain(run, args.node, d)
+    human = f"{r['verdict']}: {r['advice']}"
+    if r.get("climb"):
+        human += f"\n  {r['climb']['command']}"
+    return _out(args, r, human, 0)
 
 
 def cmd_climb(run, args):
     lesson = canon.json.loads(args.lesson)
+    if args.explanation == "auto":
+        e = explain.explain(run, args.node)
+        if not e.get("climb"):
+            return _out(args, {"result": "rejected", "gate": "explain", "explanation": e["advice"], "explain": e},
+                        f"no climb: {e['advice']}", 20)
+        args.explanation = ",".join(e["climb"]["explanation"])
     r = machine.climb(run, args.node, [x for x in args.explanation.split(",") if x], lesson)
     if r["result"] == "climbed":
         _commit(run, args, f"architect: climb from {args.node} to {r['target']}")
@@ -251,9 +267,12 @@ def cmd_demo(args):
         work("N2", "N2-implement-last-match")
         do("architect submit N2 implement   (returns the last match: meets N2's contract, breaks R3/R4)",
            lambda: machine.submit(run, "N2", "implement", "scripted"))
-        # the failing call goes N0's glue -> N3's Replacer -> N2's find: name every contract on it
-        do("architect climb N2 --explanation N2,N3 --lesson '{\"kind\": \"ban-contract\", \"nodes\": [\"N2\"], ...}'",
-           lambda: machine.climb(run, "N2", ["N2", "N3"], {"kind": "ban-contract", "nodes": ["N2"],
+        # the failing call goes N0's glue -> N3's Replacer -> N2's find; N3 breaks its contract
+        # while every find call meets N2's: N3 relied on more than N2's contract promises
+        ex = do("architect explain N2   (trace the failing root calls; check each call at a node against its contract)",
+                lambda: {k: v for k, v in explain.explain(run, "N2").items() if k != "traced"})
+        do("architect climb N2 --explanation auto --lesson '{\"kind\": \"ban-contract\", \"nodes\": [\"N2\"], ...}'",
+           lambda: machine.climb(run, "N2", ex["climb"]["explanation"], {"kind": "ban-contract", "nodes": ["N2"],
                                                            "why": "Matcher.find must return the first match: "
                                                                   "N3's replace loop skips what lies before it"}))
         do("architect next   (N0 is open again, with the lesson and the withdrawn split as a nogood)", lambda: machine.decide(run))
@@ -313,9 +332,13 @@ def main(argv=None):
     s = sub.add_parser("assign", help="§16.8: a git worktree for one open node, for a subagent")
     s.add_argument("node")
     s.add_argument("--worktree", required=True)
+    s = sub.add_parser("explain", help="§14.2: trace the root calls the node's work gets wrong; which contract is at fault")
+    s.add_argument("node")
+    s.add_argument("--dir", help="explain this directory's work instead of nodes/<node>/work")
     s = sub.add_parser("climb", help="§14.3: withdraw the split an explanation points at and record a lesson")
     s.add_argument("node")
-    s.add_argument("--explanation", default="", help="comma-separated nodes whose contracts the failure depends on")
+    s.add_argument("--explanation", default="", help="comma-separated nodes whose contracts the failure depends on, "
+                                                     "or `auto` to take them from `architect explain`")
     s.add_argument("--lesson", required=True, help='JSON, e.g. {"kind": "same-child", "members": ["X.cache"]}')
     s = sub.add_parser("run", help="do every step the orchestrator can do alone (harvest, replay), until one needs someone")
     s.add_argument("--max-steps", type=int, default=100)
@@ -332,7 +355,7 @@ def main(argv=None):
             return cmd_demo(args)
         run = Run(args.run) if args.cmd != "capabilities" or os.path.exists(os.path.join(args.run, "run.json")) else None
         return {"next": cmd_next, "status": cmd_status, "harvest": cmd_harvest, "approve": cmd_approve,
-                "check": cmd_check, "submit": cmd_submit, "climb": cmd_climb, "run": cmd_run,
+                "check": cmd_check, "submit": cmd_submit, "explain": cmd_explain, "climb": cmd_climb, "run": cmd_run,
                 "revisit": cmd_revisit, "scan": cmd_scan, "assign": cmd_assign,
                 "capabilities": cmd_capabilities}[args.cmd](run, args)
     except machine.Rejected as e:

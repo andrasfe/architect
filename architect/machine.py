@@ -956,12 +956,18 @@ def _concern_gate(run, ins, tree, p, classes):
                                "network": concerns.network(sc["concerns"])} for cid, sc in per.items()}}
 
 
-def _check_leaf(run, ins, node, p, rel, res):
-    g = res["gates"]
+def _leaf_tree(run, node, p, rel):
+    """The tree as it would be after accepting this leaf, with paths into the proposal."""
     tree = canon.json.loads(canon.json.dumps(run.tree()))
     n = tree["nodes"][node]
-    n["impl"] = {"kind": "leaf", "sources": [f"{rel}/{s}" for s in p["sources"]], "classes": p["classes"]}
+    n["impl"] = {"kind": "leaf", "sources": [f"{rel}/{_inside(s)}" for s in p["sources"]], "classes": p["classes"]}
     n["status"] = "leaf"
+    return tree
+
+
+def _check_leaf(run, ins, node, p, rel, res):
+    g = res["gates"]
+    tree = _leaf_tree(run, node, p, rel)
     try:
         classes, hashes = build(run, ins, tree)
     except hotspot.GateError as e:
