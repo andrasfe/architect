@@ -10,7 +10,7 @@ import sys
 import tempfile
 import unittest
 
-from architect import cli, machine, verify
+from architect import cli, explain, machine, verify
 from architect.state import Run
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -384,6 +384,18 @@ final class CiMatcher implements Matcher {
         self.assertEqual(run.tree()["nodes"]["N1"]["status"], "leaf")
 
 
+    def test_10_explain_blames_a_wrong_leaf_not_a_contract(self):
+        """§14.2: a leaf that breaks its own contract on a call the root makes is reported as
+        the leaf's fault, so no climb is suggested."""
+        run = self.after_split("explain-leaf")
+        self.assertEqual(run.tree()["nodes"]["N0"]["status"], "frozen")
+        w = put_work(run, "N1", os.path.join(SCRIPTED, "N1-implement"))
+        src = os.path.join(w, "CsMatcher.java")
+        write(src, read(src).replace("text.indexOf(pattern, from)", "text.indexOf(pattern, from + 1)"))
+        r = explain.explain(run, "N1")
+        self.assertEqual((r["verdict"], r["nodes"]), ("implementation", ["N1"]), r["advice"])
+        self.assertNotIn("climb", r)
+
     def test_9_climb_after_a_too_weak_contract(self):
         """DESIGN.md §14: a leaf that meets a too-weak contract fails the end-to-end check; the
         climb withdraws the split, the same split is then a nogood, and a stronger one under
@@ -393,6 +405,9 @@ final class CiMatcher implements Matcher {
         steps = [s["result"] for s in out["transcript"]]
         last = next(r for s, r in zip(out["transcript"], steps) if "last match" in s["step"])
         self.assertEqual((last["result"], last["gate"]), ("rejected", "end-to-end"))
+        # §14.2: the explanation is found by tracing the failing root calls, not by hand
+        ex = next(r for s, r in zip(out["transcript"], steps) if s["step"].startswith("architect explain N2"))
+        self.assertEqual((ex["verdict"], ex["explanation"], ex["climb"]["target"]), ("contract", ["N2", "N3"], "N0"))
         climbed = next(r for r in steps if r.get("result") == "climbed")
         self.assertEqual((climbed["target"], climbed["withdrawn"]), ("N0", ["N1", "N2", "N3"]))
         again = next(r for s, r in zip(out["transcript"], steps) if "the withdrawn split again" in s["step"])

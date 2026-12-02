@@ -2194,3 +2194,63 @@ split of the climb's target. The fourth slice settled how §14.4 is implemented:
   A child may set `"fresh": true` to refuse an inheritance. **Proof repair** (the "contract
   changed" row of §14.4) needs Lean and is not implemented. A changed contract starts
   fresh.
+
+The fifth slice locates the contract a counterexample points to (§14.2), so that a climb's
+explanation is computed, not written by the agent. `architect explain <node>` works on the
+node's work directory, the same input as `check`:
+
+* **The failing calls.** It builds the hybrid the work would produce and runs the root
+  cases on it. A case refuted by a root oracle, or observably different from the original,
+  is a failing root call. The first three, by case id, are traced.
+* **The trace.** Each failing call runs again in a second JVM under the Java debugger
+  interface (JDI, `harness/src/architect/harness/Trace.java`). The tracer records each
+  entry into a node's code: a leaf's or witness's classes, at the methods of the node's
+  interface; an old node's interface methods; a frozen node's interface methods (rewritten)
+  and glue classes. It records the arguments in the harness's case format, and the nearest
+  enclosing recorded call, so the calls form a tree. An object argument is written as the
+  static field that holds it (`F<class>#IGNORE_CASE`), which is how case specs name objects.
+  Any other object cannot be rebuilt. The debugger only observes: the program and its
+  bytecode are not changed.
+* **The verdicts.** Each recorded call at a node with a child contract is run again on the
+  same hybrid with that node's contract oracle: "ok", "pre" (outside the precondition), a
+  failure, or "unknown" (an argument that cannot be rebuilt, or a call that more than one
+  node could have made). Running the call again assumes
+  it does not depend on state left by the calls before it. A call that does is a shared-state
+  concern, which the concern gate already asks the contracts to state.
+* **The findings.** These are pure functions of the call tree and the verdicts:
+  - A call that broke its own contract, with no broken call below it, is the event.
+  - If that call is in the work being explained (the leaf, or the proposal's node and new
+    children), the work is wrong ("implementation"). Work must meet its contract using only
+    what the contracts below it promise, so it is fixed there, and nothing is climbed.
+  - If it is accepted code and nothing below it ran at another node, that code is wrong by
+    itself on an input its sample missed ("implementation" too). It is frozen, so a human
+    decides.
+  - If it is accepted code, calls below it ran at other nodes, and all of them met their
+    contracts, the node relied on more than those contracts promise ("contract"). The
+    explanation is that node and those nodes. Calls can reach a sibling, not only a child,
+    through an object passed as an argument. In the demo, N3's replace (accepted code) calls
+    N2's find (the work) through the matcher it is given.
+  - A call outside its callee's precondition is the caller's event: "implementation" if the
+    caller is the work, otherwise a contract finding for the callee and the caller.
+  - If no call at a node failed, the composition is what broke, and the explanation is
+    every node on the path.
+  - Any call that could not be checked, or that the targets map to more than one node (two
+    old nodes with one interface method), makes the finding that depends on it "unknown".
+    So does a trace in which no call at a node was recorded. Nothing is climbed on an
+    unknown finding.
+* **The result.** An implementation finding in the work comes first, then one in accepted
+  code, because a wrong leaf must be fixed before any contract can be blamed. Otherwise the
+  first contract finding gives the explanation and, through §14.3 step 1, the climb target.
+  The climb starts from the node being explained if the explanation names it, otherwise
+  from the first node it names. Findings that name the proposal's own new children are
+  reported as "revise the proposal": there is nothing frozen to climb. `climb --explanation
+  auto` runs the same analysis and refuses to climb unless it ends in a contract verdict.
+  A root call that did not terminate is not traced (under the debugger it would run for
+  the whole time limit); it is reported as unknown, and so is a call the tracer could not
+  finish, without stopping the others. A trace is kept (cached) only if the traced call ran
+  to its end. Under the debugger the
+  call runs interpreted, so the harness's per-call time limit is raised to 600 s there.
+* **Limits.** This covers counterexamples on HotSpot. The explanation of a failed proof (the
+  contracts it uses as hypotheses) needs Lean. §14.3 steps 2 and 3 (does the target's own
+  contract allow the fix) are not checked. A verdict depends on the contract oracles, which
+  are executable mirrors of the Lean contracts and are trusted only at G1 to G2.
