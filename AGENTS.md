@@ -23,6 +23,7 @@ instances of each step.
     "N1": {
       "interface": ["owner.method(descriptor)ret"],
       "owns": ["concerns this child owns (checked against lessons)"],
+      "fresh": false,
       "concerns": ["concerns this child shares with a sibling and states in its contract (see `architect scan`)"],
       "contract": {"lean": "contracts/FindCS.lean", "depends": ["contracts/Find.lean", "harvest/lean/Replace.lean"],
                    "cases": "contracts/find_cs.cases.json"},
@@ -61,6 +62,13 @@ Gates, in order (the first failure is reported):
    check (no old code).
 9. **end-to-end**: on the new hybrid, every root check holds on HotSpot and every boundary
    call behaves as in the original, compared through observers only (§5.6).
+
+**Keep finished work (DESIGN.md §14.4).** After a climb, `architect next` lists under
+`reusable` the withdrawn leaves and splits below the node, with their contract files. A child
+whose contract reuses one of them verbatim (node ids in the text do not matter) and has the
+same interface inherits that work: its leaf, or its whole subtree. The inherited code still
+passes this split's gates, and every split that comes back is checked against the nogoods
+and lessons at its new place; if one fails, the rejection says so. Set `"fresh": true` on a child to refuse the inheritance.
 
 ## implement: a leaf for an open node (`proposal.json` with `"kind": "leaf"`)
 

@@ -2142,3 +2142,55 @@ The second slice (andrasfe/architect PR #6) settled these:
   git worktree whose run directory carries an assignment file. The hook and the legality
   check there allow only that node. The subagent never commits state. The main checkout
   takes its work with `submit --from`, so the commits that change state stay serial.
+
+The third slice (PR #8) added a worked climb (`architect demo --climb`) and one enforced
+lesson kind. A `ban-contract` lesson bans a child contract, by content, from every later
+split of the climb's target. The fourth slice settled how §14.4 is implemented:
+
+* **What "the same contract" means.** A new child inherits a withdrawn node's work when
+  three things hold:
+  - its contract key (§14.5: the Lean statement and its dependencies, by content, with node
+    ids blanked) equals the withdrawn node's;
+  - its interface is the same;
+  - the withdrawn node was a leaf or a frozen split when it was withdrawn.
+
+  The oracle and case spec are not part of the match. They are the new contract's own, and
+  the inherited code is checked against them. Only withdrawn work below the node being split
+  is a candidate, never work from another branch. A withdrawn split that is a nogood at that
+  contract is skipped. The lowest node id (in numeric order) wins, and a withdrawn node is
+  inherited at most once, whether directly or inside an inherited split: children are
+  matched in id order, and a candidate whose withdrawn subtree overlaps work already taken
+  is passed over.
+* **What survives.**
+  - **A leaf** keeps its code, which stays frozen where it is, pinned by its digests.
+  - **A frozen split** brings back its whole subtree: its glue and split, and every node of
+    that split down to the leaves, with their recorded statuses. The split's direct children
+    are re-parented under the new child. Only the subtree the node had when it was
+    withdrawn comes back, not older splits of it that were withdrawn before.
+* **What is re-checked.** Survival happens inside the proposed split, before its gates run.
+  The realizability check runs the new contract's oracle on the inherited code. A leaf also
+  gets the leaf-shape check. The concern scan and the end-to-end check run on the hybrid
+  with the inherited work in it. So nothing is trusted because it survived: it passes the
+  same gates as new work, or the split is rejected. Every split that comes back (the
+  inherited one and each one below it) is also held to the nogoods and structured lessons
+  at its new place, as if it were proposed there now. A revived split that is a nogood, or
+  that a `ban-contract` or `same-child` lesson at it or above it forbids, rejects the
+  proposal, and the message says to mark the child `"fresh": true`. Without this, a lesson
+  could be undone by reusing a contract.
+* **Grades.** The inherited leaf or split gets a new obligation under the new child,
+  computed from this check and marked `survived_from`. Each withdrawal records, on every
+  node it withdraws, the obligations it retired there (`retired_obligations`). When a
+  freeze revives a node, exactly those obligations return to the live set, with the grades
+  they had. They also stay listed as retired, which the ratchet requires. Obligations that
+  were retired earlier for another reason (the witness a leaf replaced, the composition of
+  an older split of the same node) stay retired. The composition obligation of an inherited
+  split moves to the new child. Only the freeze that revives a node does this; later
+  freezes compare the tree before and after and bring nothing back.
+* **Concerns of a revived split.** The concern scan of a frozen node starts from its glue,
+  the glue of every frozen node below it, the code of every leaf and witness below it, and
+  the methods its glue rewrites.
+* **Telling the proposer.** `architect next` lists, for an open node, the withdrawn work
+  below it that a split could keep (`reusable`), with the contract files to reuse verbatim.
+  A child may set `"fresh": true` to refuse an inheritance. **Proof repair** (the "contract
+  changed" row of §14.4) needs Lean and is not implemented. A changed contract starts
+  fresh.

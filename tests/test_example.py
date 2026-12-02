@@ -404,6 +404,13 @@ final class CiMatcher implements Matcher {
         self.assertEqual(out["final"]["tree"], {"N0": "frozen", "N1": "withdrawn", "N2": "withdrawn", "N3": "withdrawn",
                                                 "N4": "leaf", "N5": "leaf", "N6": "leaf"})
         run = Run(out["final"]["dir"])
+        # §14.4: the children whose contracts did not change kept their work
+        t = run.tree()["nodes"]
+        self.assertEqual((t["N4"].get("survived_from"), t["N6"].get("survived_from"), t["N5"].get("survived_from")),
+                         ("N1", "N3", None))
+        self.assertEqual(t["N4"]["impl"]["sources"], ["nodes/N1/leaf/CsMatcher.java"])
+        nxt = next(r for s, r in zip(out["transcript"], steps) if "only N5 is open" in s["step"])
+        self.assertEqual(nxt["open"], ["N5"])
         self.assertEqual(list(run.budget()["used"].values()), [1])
         les = run.lessons(machine.contract_key(run, run.tree(), "N0"))
         self.assertEqual([l["kind"] for l in les["lessons"]], ["ban-contract"])
