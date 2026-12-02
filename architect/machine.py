@@ -269,7 +269,7 @@ def node_scan(run, ins, tree, nid, classes=None):
 def record_key(run, node, step, ins=None):
     """The key of a creative step (§16.4): a hash of every input its author is given: the
     protocol, the node's contract and interface, the lessons and nogoods of the node and of
-    every ancestor, the concern scan, and the jvm2lean pin."""
+    every ancestor, the concern scan, the withdrawn work it could keep, and the jvm2lean pin."""
     tree = run.tree()
     n = tree["nodes"][node]
     path = [contract_key(run, tree, a) for a in _ancestors(tree, node)]
@@ -278,7 +278,8 @@ def record_key(run, node, step, ins=None):
     return canon.digest_obj({"protocol": PROTOCOL, "node": node, "step": step, "contract": path[0],
                              "interface": n["interface"], "impl": n["impl"],
                              "lessons": [[k, book[k]["lessons"], book[k]["nogoods"]] for k in path],
-                             "concerns": scan, "jvm2lean": jvm2lean.pin()["commit"]})[:16]
+                             "concerns": scan, "reusable": reusable(tree, node) if step == "propose" else [],
+                             "jvm2lean": jvm2lean.pin()["commit"]})[:16]
 
 
 STEPS = {"propose": "split", "implement": "leaf"}
@@ -636,8 +637,9 @@ def survivor(run, tree, node, cid, taken=()):
     bad = {g["digest"] for g in run.lessons(key)["nogoods"]}
     for w in _revivable(tree, _under(tree, node)):
         v = tree["nodes"][w]
-        if w == cid or w in taken or sorted(v["interface"]) != sorted(c["interface"]):
-            continue
+        if w == cid or sorted(v["interface"]) != sorted(c["interface"]) \
+                or set(subtree_withdrawn(tree, w)) & set(taken):
+            continue        # each piece of work comes back once: not inside, nor around, one already taken
         if v["withdrawn_from"] == "frozen" and v.get("split", {}).get("digest") in bad:
             continue
         if contract_key(run, tree, w) == key:
@@ -658,7 +660,7 @@ def _survive(run, tree, node, p):
         w = survivor(run, tree, node, cid, taken)
         if w is None:
             continue
-        taken.add(w)
+        taken |= set(subtree_withdrawn(tree, w))
         old, c = tree["nodes"][w], tree["nodes"][cid]
         old["revived_as"] = cid
         c["survived_from"] = w

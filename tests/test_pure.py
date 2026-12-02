@@ -411,6 +411,19 @@ class Survival(unittest.TestCase):
         finally:
             machine.contract_key = orig
 
+    def test_work_comes_back_once(self):
+        # N8 has N11's contract (a leaf inside N1's split), N9 has N1's: whichever comes first,
+        # N11 is not revived twice
+        for leafchild, splitchild in (("N8", "N9"), ("N9", "N8")):
+            t = self.tree()
+            t["nodes"]["N9"] = dict(t["nodes"]["N8"])
+            keys = dict(self.KEYS, **{leafchild: "k11", splitchild: "k1"})
+            self.survive(t, "N0", {"N7": {"fresh": True}, "N8": {}, "N9": {}}, keys)
+            holders = [c for c in ("N8", "N9") if t["nodes"][c].get("survived_from")]
+            self.assertEqual(len(holders), 1, (leafchild, holders))
+            n11 = t["nodes"]["N11"]
+            self.assertTrue(n11["status"] == "withdrawn" or not n11.get("revived_as"))
+
     def test_ids_in_numeric_order(self):
         self.assertEqual(sorted(["N10", "N2", "N1"], key=machine._idkey), ["N1", "N2", "N10"])
 

@@ -2158,7 +2158,9 @@ split of the climb's target. The fourth slice settled how §14.4 is implemented:
   the inherited code is checked against them. Only withdrawn work below the node being split
   is a candidate, never work from another branch. A withdrawn split that is a nogood at that
   contract is skipped. The lowest node id (in numeric order) wins, and a withdrawn node is
-  inherited at most once.
+  inherited at most once, whether directly or inside an inherited split: children are
+  matched in id order, and a candidate whose withdrawn subtree overlaps work already taken
+  is passed over.
 * **What survives.**
   - **A leaf** keeps its code, which stays frozen where it is, pinned by its digests.
   - **A frozen split** brings back its whole subtree: its glue and split, and every node of
