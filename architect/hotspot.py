@@ -376,35 +376,48 @@ def run_cases(cache, classpath, cases, oracle_class=None, tag="run", observers=(
 
 def summarize(cases, results, seed, generator):
     """Counts of an oracle run, and up to five failures as counterexamples."""
-    fails, ok, pre = [], 0, 0
+    fails, ok, pre, free = [], 0, 0, 0
     by_id = {c[0]: c for c in cases}
     for cid, (outcome, value, ident, verdict) in sorted(results.items(), key=lambda kv: int(kv[0][1:])):
         if verdict == "ok":
             ok += 1
+        elif verdict == "free":
+            free += 1
         elif verdict == "pre":
             pre += 1
         elif verdict.startswith("FAIL"):
             c = by_id[cid]
             fails.append({"entry": c[1], "args": [str(dec_value(a)) if a[0] in "SNI" else a for a in c[2:]],
                           "outcome": outcome, "value": str(dec_value(value)), "identity": ident, "reason": verdict[5:]})
-    sample = {"generator": generator, "seed": seed, "cases": len(cases), "satisfied_pre": ok + len(fails)}
-    return {"status": "refuted" if fails else "pass", "sample": sample, "ok": ok, "vacuous": pre,
+    sample = {"generator": generator, "seed": seed, "cases": len(cases), "satisfied_pre": ok + free + len(fails)}
+    return {"status": "refuted" if fails else "pass", "sample": sample, "ok": ok, "free": free, "vacuous": pre,
             "counterexamples": fails[:5], "failures": len(fails)}
+
+
+def free(*runs):
+    """Whether an oracle said the contract leaves this case's outcome open, in any of the
+    runs given (one result tuple each, or None)."""
+    return any(r is not None and len(r) > 3 and r[3] == "free" for r in runs)
 
 
 def compare(cases, a, b, observable_messages=False):
     """Compare two program versions case by case, through observers only: outcome, returned
     value by content, identity relation to the arguments, exception class. Exception messages
-    and stack traces are not compared (unobservable by default, DESIGN.md §9.4)."""
+    and stack traces are not compared (unobservable by default, DESIGN.md §9.4), and neither is
+    a case whose outcome the roots leave open (verdict "free", §7.2)."""
     diffs, unencodable = [], sorted({v[1] for v in list(a.values()) + list(b.values()) if v[1].startswith("?")})
     by_id = {c[0]: c for c in cases}
+    skipped = 0
     for cid in sorted(a, key=lambda k: int(k[1:])):
+        if free(a[cid], b.get(cid)):
+            skipped += 1
+            continue
         x, y = a[cid][:3], b.get(cid, ("?", "?", "?"))[:3]
         if x != y:
             c = by_id[cid]
             diffs.append({"entry": c[1], "args": [str(dec_value(v)) if v[0] in "SNI" else v for v in c[2:]],
                           "before": [str(dec_value(x[1])), x[0], x[2]], "after": [str(dec_value(y[1])), y[0], y[2]]})
-    return {"status": "differ" if diffs else "same", "cases": len(a), "differences": len(diffs),
+    return {"status": "differ" if diffs else "same", "cases": len(a), "free": skipped, "differences": len(diffs),
             "examples": diffs[:5], "unencodable": unencodable}
 
 

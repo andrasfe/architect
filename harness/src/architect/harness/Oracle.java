@@ -9,13 +9,19 @@ public interface Oracle {
     /** Sentinel result: the case does not meet the contract's precondition (it is vacuous). */
     String PRE = "\u0000PRE";
 
+    /** Sentinel result: the observation satisfies the contract, which leaves it open (a
+     *  behaviour the roots deliberately do not pin). Such a case is not compared with the
+     *  original program, so a refactoring may change it (DESIGN.md §7.2). */
+    String FREE = "\u0000FREE";
+
     /**
      * @param entry  the entry signature, owner.name(descriptor)
      * @param args   the arguments, receiver first for an instance entry
      * @param result the returned value, if the call returned
      * @param thrown the exception, if the call threw
-     * @return null if the observation satisfies the contract, PRE if the precondition does not
-     *         hold, otherwise a one-line reason
+     * @return null if the observation satisfies the contract, FREE if it does and the contract
+     *         leaves this outcome open, PRE if the precondition does not hold, otherwise a
+     *         one-line reason
      */
     String check(String entry, Object[] args, Object result, Throwable thrown);
 

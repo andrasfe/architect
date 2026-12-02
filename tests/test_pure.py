@@ -1,6 +1,7 @@
 """Tests of the pure parts: grades and the ratchet, digests, the forbidden-construct scan,
 text surgery, case generation, and the climb target."""
 import os
+import shutil
 import tempfile
 import unittest
 
@@ -517,6 +518,7 @@ class Observers(unittest.TestCase):
         import subprocess
         import tempfile
         d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, True)
         outs = []
         for name, body in (("a", "final int n, m; Frac(int n, int m) { this.n = n; this.m = m; }"
                                   " public int num() { return n; } public int den() { return m; }"),

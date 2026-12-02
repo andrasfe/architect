@@ -74,7 +74,7 @@ def _failing(run, ins, classes):
             bad.append((c, "did not terminate", True))
         elif a[3].startswith("FAIL"):
             bad.append((c, a[3][5:], False))
-        elif b and a[:3] != b[:3]:
+        elif b and a[:3] != b[:3] and not hotspot.free(a, b):
             bad.append((c, f"differs from the original: {hotspot.dec_value(b[1])!r} before, {hotspot.dec_value(a[1])!r} now", False))
     return bad, odir, ocls
 

@@ -2306,3 +2306,13 @@ versions with different fields (a fraction kept as two ints or as one packed lon
 equal exactly when every observation agrees. An object of a type with no observer is
 unencodable, and the end-to-end check rejects it, as before. This is what makes an object
 API checkable at all: before, only primitives, strings and arrays could be compared.
+The observers run under the same per-call time limit as the call, since a rewritten observer
+is subject code too, and an observer that returns its own type is cut off at a fixed depth.
+
+Behaviour a root deliberately leaves open (listed as free in `observations.json`) must really
+be free, or the comparison with the original pins it after all. A root oracle therefore has
+a third answer besides "satisfied" and "violated": `Oracle.FREE`, "satisfied, and left open".
+Such a case counts as satisfied, and it is not compared with the original. In the Commons
+Math example, `Fraction.add(int)` wraps around silently when `numerator + i·denominator`
+leaves int range. The roots leave that value open, so a split may fix the bug by throwing or
+by returning the exact value.

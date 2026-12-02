@@ -14,12 +14,17 @@ Its overflow handling is spread over hand-written checks in `addSub`, `multiply`
   definitions in `harvest/lean/Fraction.lean`, which jvm2lean cannot elaborate yet
   (`elaborate_statement` is unavailable at the pin), so every root is graded G1.
 * `harvest/oracle/examples/math3/RootOracle.java`: the executable mirror of R1–R10. It
-  computes every exact value with `BigInteger` and reads the subject only through the
-  observers.
-* `harvest/cases.json`: the literal examples of the tests plus 60 seeded samples per entry,
-  around the int limits (915 cases).
-* `harvest/observations.json`: what the roots pin and what they leave free; notably the
-  silent wraparound of `add(int)` / `subtract(int)` is free, so a refactoring may fix it.
+  computes every exact value with `BigInteger`, reads the subject only through the
+  observers, and checks that no argument changed during the call.
+* `harvest/cases.json`: the literal examples of the tests, the edges where the original
+  throws although the result fits or wraps around, and 60 seeded samples per entry around
+  the int limits (927 cases).
+* `harvest/observations.json`: what the roots pin and what they leave free. Where the
+  original throws although the result fits in an int (its 32-bit branch of `add`, dividing
+  by a fraction whose numerator is `Integer.MIN_VALUE`, ...), a refactoring may throw or
+  return the exact value. The silent wraparound of `add(int)` / `subtract(int)` is free: the
+  oracle answers `FREE` there, so those cases are not compared with the original and a
+  refactoring may fix the bug.
 
 All ten roots hold on the original program (`tests/test_example.py`, `CommonsMathHarvest`).
 The real `roots.lock` needs a person's signed commit; the test approves it under the test

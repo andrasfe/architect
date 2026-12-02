@@ -444,7 +444,10 @@ class CommonsMathHarvest(unittest.TestCase):
     split of N0. The approval is the test policy's, standing in for Andras's signed commit."""
 
     def test_roots_hold_on_the_original(self):
+        was = os.environ.get("ARCHITECT_ALLOW_TEST_POLICY")
         os.environ["ARCHITECT_ALLOW_TEST_POLICY"] = "1"
+        self.addCleanup(lambda: os.environ.__setitem__("ARCHITECT_ALLOW_TEST_POLICY", was) if was is not None
+                        else os.environ.pop("ARCHITECT_ALLOW_TEST_POLICY", None))
         tmp = tempfile.mkdtemp(prefix="architect-math3-")
         self.addCleanup(shutil.rmtree, tmp, True)
         d = os.path.join(tmp, "run")
@@ -454,7 +457,7 @@ class CommonsMathHarvest(unittest.TestCase):
         write(os.path.join(d, "run.json"), json.dumps(cfg, indent=2) + "\n")
         old = os.environ.get("ARCHITECT_CACHE")
         os.environ["ARCHITECT_CACHE"] = old or os.path.join(MATH3, ".cache")
-        self.addCleanup(lambda: os.environ.pop("ARCHITECT_CACHE") if old is None else None)
+        self.addCleanup(lambda: os.environ.pop("ARCHITECT_CACHE", None) if old is None else None)
         run = Run(d)
         _, key = machine.run_loop(run)
         self.assertEqual(key, "await-human")
@@ -466,8 +469,11 @@ class CommonsMathHarvest(unittest.TestCase):
         self.assertEqual(sorted(on), sorted(f"R{i}" for i in range(1, 11)))
         for rid, s in on.items():
             self.assertEqual((rid, s["status"], s["vacuous"]), (rid, "pass", 0))
-        self.assertEqual(sum(s["sample"]["cases"] for s in on.values()), 915)
+        self.assertEqual(sum(s["sample"]["cases"] for s in on.values()), 927)
+        # the wraparound of add(int) / subtract(int) is left open: those cases are "free"
+        self.assertGreater(on["R6"]["free"] + on["R7"]["free"], 0)
         self.assertEqual(e2e["compare_with_original"]["status"], "same")
+        self.assertEqual(e2e["compare_with_original"]["free"], on["R6"]["free"] + on["R7"]["free"])
         self.assertEqual(sorted(run.roots()["harvest_gates"]["evidence"].values()), ["ok"] * 21)
 
 
