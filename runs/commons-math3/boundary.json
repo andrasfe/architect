@@ -128,7 +128,20 @@
     "org.apache.commons.math3.linear.ArrayRealVector.mapDivideToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
     "org.apache.commons.math3.linear.ArrayRealVector.mapMultiplyToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
     "org.apache.commons.math3.linear.ArrayRealVector.mapSubtractToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
-    "org.apache.commons.math3.linear.ArrayRealVector.subtract(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;"
+    "org.apache.commons.math3.linear.ArrayRealVector.subtract(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+    "org.apache.commons.math3.linear.Array2DRowRealMatrix.add(Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;)Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;",
+    "org.apache.commons.math3.linear.Array2DRowRealMatrix.addToEntry(IID)V",
+    "org.apache.commons.math3.linear.Array2DRowRealMatrix.copy()Lorg/apache/commons/math3/linear/RealMatrix;",
+    "org.apache.commons.math3.linear.Array2DRowRealMatrix.getColumnDimension()I",
+    "org.apache.commons.math3.linear.Array2DRowRealMatrix.getData()[[D",
+    "org.apache.commons.math3.linear.Array2DRowRealMatrix.getEntry(II)D",
+    "org.apache.commons.math3.linear.Array2DRowRealMatrix.getRowDimension()I",
+    "org.apache.commons.math3.linear.Array2DRowRealMatrix.multiply(Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;)Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;",
+    "org.apache.commons.math3.linear.Array2DRowRealMatrix.multiplyEntry(IID)V",
+    "org.apache.commons.math3.linear.Array2DRowRealMatrix.operate([D)[D",
+    "org.apache.commons.math3.linear.Array2DRowRealMatrix.preMultiply([D)[D",
+    "org.apache.commons.math3.linear.Array2DRowRealMatrix.setEntry(IID)V",
+    "org.apache.commons.math3.linear.Array2DRowRealMatrix.subtract(Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;)Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;"
   ],
   "exceptions": [
     "org.apache.commons.math3.exception.MathArithmeticException",
@@ -140,7 +153,8 @@
     "org.apache.commons.math3.exception.DimensionMismatchException",
     "org.apache.commons.math3.exception.NoDataException",
     "org.apache.commons.math3.exception.NumberIsTooSmallException",
-    "org.apache.commons.math3.exception.OutOfRangeException"
+    "org.apache.commons.math3.exception.OutOfRangeException",
+    "org.apache.commons.math3.linear.MatrixDimensionMismatchException"
   ],
   "observers": [
     "org.apache.commons.math3.fraction.Fraction.getNumerator()I",
@@ -149,7 +163,8 @@
     "org.apache.commons.math3.fraction.BigFraction.getNumerator()Ljava/math/BigInteger;",
     "org.apache.commons.math3.complex.Complex.getImaginary()D",
     "org.apache.commons.math3.complex.Complex.getReal()D",
-    "org.apache.commons.math3.linear.RealVector.toArray()[D"
+    "org.apache.commons.math3.linear.RealVector.toArray()[D",
+    "org.apache.commons.math3.linear.Array2DRowRealMatrix.getData()[[D"
   ],
   "types": [
     "java.lang.String",
@@ -171,6 +186,8 @@
     "org.apache.commons.math3.exception.NumberIsTooSmallException",
     "org.apache.commons.math3.exception.OutOfRangeException",
     "org.apache.commons.math3.linear.ArrayRealVector",
-    "org.apache.commons.math3.linear.RealVector"
+    "org.apache.commons.math3.linear.RealVector",
+    "org.apache.commons.math3.linear.Array2DRowRealMatrix",
+    "org.apache.commons.math3.linear.MatrixDimensionMismatchException"
   ]
 }

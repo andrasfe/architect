@@ -1,7 +1,7 @@
 {
   "approval": {
     "by": "architect",
-    "digest": "3d8d06ff1804153fbe48dc1cb4ce3df3f2dbf9271e899ea30f8e42e74acc197c",
+    "digest": "6bd6cd0955a87b25ddb4727d0efacb12f2ddd7f94909d0fc3bff726b8b9eae51",
     "policy": "automatic",
     "statements": {
       "R1": "ff617f231805e05862a4d4a9341f42489881f325f26252c2c6bbc2178a179933",
@@ -60,6 +60,12 @@
       "R58": "b794297ac3acb8d5f734123e618028fe09c6d0cf4baf5b4a37036d9ccb311c1e",
       "R59": "cac60af6d46f1a61d6bc2b0970bca50da44e8528573713b568fb36c2f63fb45a",
       "R6": "422da01926d8e343b22c506005d95be3f8544964566a436e8b96578692eeeab6",
+      "R60": "0ffe875523e5bdbae00c77c913d4daa837c1cedb199aedd179d325e52bd8013b",
+      "R61": "702bf53cc9ad2923047fe43863cc01c67b6bb277ae24377e8ac22f294322e41d",
+      "R62": "075a64859abe128c2f9eb3a07584aae816aa25fb5b6e44db4b024780a1fba5bb",
+      "R63": "b7c4b155a7701228301292934bcd2d63783d04b1005ce9316059387cd7a1d965",
+      "R64": "8b6fa9fbf7383cbfad5c1b66c40bfb146a06e9dd5aba7cb85e0cca4eaae14745",
+      "R65": "d2a07f2a4f047789ae87b5cc0e9f6cf16fa458dab0fa4cc294b33031a76136dc",
       "R7": "b620583d64cc1f5ae2144fe44d7850f848149298f775decbeffa8e60c7d2d054",
       "R8": "95a5166e765d32fc59124fee30c10418373a3a39690d60a34004b51eec7420f3",
       "R9": "4a209ad24d34707417e88eae89d3a6d81657308693b4b3857988ae9ac6051f09"
@@ -89,6 +95,10 @@
     {
       "cases": "harvest/waves/W6/cases.json",
       "oracle_class": "examples.math3.w6.VectorOracle"
+    },
+    {
+      "cases": "harvest/waves/W7/cases.json",
+      "oracle_class": "examples.math3.w7.MatrixOracle"
     }
   ],
   "channels": {
@@ -229,7 +239,20 @@
         "org.apache.commons.math3.linear.ArrayRealVector.mapDivideToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
         "org.apache.commons.math3.linear.ArrayRealVector.mapMultiplyToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
         "org.apache.commons.math3.linear.ArrayRealVector.mapSubtractToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
-        "org.apache.commons.math3.linear.ArrayRealVector.subtract(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;"
+        "org.apache.commons.math3.linear.ArrayRealVector.subtract(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.add(Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;)Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.addToEntry(IID)V",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.copy()Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.getColumnDimension()I",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.getData()[[D",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.getEntry(II)D",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.getRowDimension()I",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.multiply(Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;)Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.multiplyEntry(IID)V",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.operate([D)[D",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.preMultiply([D)[D",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.setEntry(IID)V",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.subtract(Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;)Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;"
       ],
       "exceptions": [
         "org.apache.commons.math3.exception.MathArithmeticException",
@@ -241,7 +264,8 @@
         "org.apache.commons.math3.exception.DimensionMismatchException",
         "org.apache.commons.math3.exception.NoDataException",
         "org.apache.commons.math3.exception.NumberIsTooSmallException",
-        "org.apache.commons.math3.exception.OutOfRangeException"
+        "org.apache.commons.math3.exception.OutOfRangeException",
+        "org.apache.commons.math3.linear.MatrixDimensionMismatchException"
       ],
       "observers": [
         "org.apache.commons.math3.fraction.Fraction.getNumerator()I",
@@ -250,7 +274,8 @@
         "org.apache.commons.math3.fraction.BigFraction.getNumerator()Ljava/math/BigInteger;",
         "org.apache.commons.math3.complex.Complex.getImaginary()D",
         "org.apache.commons.math3.complex.Complex.getReal()D",
-        "org.apache.commons.math3.linear.RealVector.toArray()[D"
+        "org.apache.commons.math3.linear.RealVector.toArray()[D",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.getData()[[D"
       ],
       "types": [
         "java.lang.String",
@@ -272,7 +297,9 @@
         "org.apache.commons.math3.exception.NumberIsTooSmallException",
         "org.apache.commons.math3.exception.OutOfRangeException",
         "org.apache.commons.math3.linear.ArrayRealVector",
-        "org.apache.commons.math3.linear.RealVector"
+        "org.apache.commons.math3.linear.RealVector",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix",
+        "org.apache.commons.math3.linear.MatrixDimensionMismatchException"
       ]
     },
     "evidence": {
@@ -393,6 +420,19 @@
       "E521": "4c44b9feeeb7e55e3ec626411bf33ae15c4f28a2e682b097a2cd61be44b342fc",
       "E522": "0ec6bf3a0dceac37d2bf7a73c9217913f780f950adbd3c1d92235b20642150e7",
       "E6": "cefb015c3aaa078b3d505b852e661474afca8a39422e412b8eb886d45465728c",
+      "E601": "3a695cbb77e86957bc1ec88a764f333b39f5492d7a3e0141c7fc361df77e0e23",
+      "E602": "f42b4020cab7dad2e8540d8a023884e49ca6a5dd08b9c514637b7c2e590f12f8",
+      "E603": "ca8d90b7d91dc58364e47be1d6ca46f9a5d4fe5ff265d0e96199f545acedac3b",
+      "E604": "a0b3c739d8b7b04d19fc13aabc3239c12924ec87bdbcaeb1ac68496f860504c5",
+      "E605": "f8c16616835834e940f58145032f05fb36d97b8012818b546b5b28be877a72aa",
+      "E606": "5b9b41fcf0f929fef0b3c7fb069fc5eaa46bd6a4c200778939ee1f095363e996",
+      "E607": "cf36938a32b997e8c72e4acde467e53335f99bb4d49c3c655ba28843faf7963d",
+      "E608": "c1c29e71773cd30aa49df0540f0b1c4616e3cac46092f1d937575f6e3481f562",
+      "E609": "696a86985cb7ae6a1cdbc7a3605cade9ab151f053b2658ea08c7037a0a301e71",
+      "E610": "1c459787542c821975aeab763847763c4ef9ac19e5cc659219cb56fe63c2d548",
+      "E611": "18c1b1066ab58e39f399bb534d45471634a08e61d6574378cbd6e4681fd78791",
+      "E612": "b29cbfc72c7b47932816701f2dc624d944d1ce33408fd0019a0d1d67f4b110ad",
+      "E613": "f3d4fb8ebf09c258755e807a93964161a181c5456908b953b7d6edcfbda0fa43",
       "E7": "b41803697ece20bc23fcce89ed6827100f62c3048646a64dcfe083f76f60dac5",
       "E8": "0b800e5c4cd2cb89d2dff4ff2f5959f721b38da25adb0d7ef7d5f4ff05782663",
       "E9": "08337cf8ecf1f896660657f454fb96e83ae483a217e94c84bce84d13dfdef41e"
@@ -418,7 +458,7 @@
       "seed": 20261202
     }
   },
-  "decided_on": "3a2088ae854bbf9d28226bd01b1889d3cfc4eba664b4b052c50494bad222e276",
+  "decided_on": "93d17831fdc9e81d6941b632baea166b199286642392fafbf0eb7f55a940f977",
   "digest_kind": "source-closure-v1",
   "harvest_gates": {
     "elaborate_statement": {
@@ -554,6 +594,19 @@
       "E521": "ok",
       "E522": "ok",
       "E6": "ok",
+      "E601": "ok",
+      "E602": "ok",
+      "E603": "ok",
+      "E604": "ok",
+      "E605": "ok",
+      "E606": "ok",
+      "E607": "ok",
+      "E608": "ok",
+      "E609": "ok",
+      "E610": "ok",
+      "E611": "ok",
+      "E612": "ok",
+      "E613": "ok",
       "E7": "ok",
       "E8": "ok",
       "E9": "ok"
@@ -567,6 +620,15 @@
       "exception message": "free (unobservable channel)",
       "exception type": "pinned: MathArithmeticException exactly when the result does not fit, no other exception",
       "value": "pinned: the exact result whenever it fits (gcd and lcm: as a non-negative value)"
+    },
+    "Array2DRowRealMatrix arithmetic (W7)": {
+      "arguments": "pinned: left as they were; setEntry, addToEntry and multiplyEntry change exactly one entry",
+      "effects": "none",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned exactly: MatrixDimensionMismatchException for add and subtract, DimensionMismatchException for multiply, operate and preMultiply, OutOfRangeException for an index outside the matrix",
+      "identity": "observed: results are fresh matrices and arrays sharing no row with an argument; getData shares no row with the matrix",
+      "open": "a null matrix or array operand (the Javadoc does not cover it; the code throws a NullPointerException)",
+      "value": "pinned bit for bit (entries as Double.equals): element-wise formulas and left-to-right sums in Java double arithmetic"
     },
     "ArrayRealVector arithmetic (W6)": {
       "arguments": "pinned: operands are left as they were, and the receiver too except for the *ToSelf entries",
@@ -1937,6 +1999,158 @@
       "lean": "harvest/statements/R6.lean",
       "oracle_sources": [
         "harvest/oracle/examples/math3/RootOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R60": {
+      "cases": "harvest/waves/W7/cases.json",
+      "check_digest": "6839435feba3d1aac3bc838bbaeda6b0b79395855047035ee36743f6ec744aea",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W7/lean/Mat.lean"
+      ],
+      "digest": "0ffe875523e5bdbae00c77c913d4daa837c1cedb199aedd179d325e52bd8013b",
+      "entries": [
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.add(Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;)Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.subtract(Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;)Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;"
+      ],
+      "evidence": [
+        "E601",
+        "E602"
+      ],
+      "lean": "harvest/waves/W7/statements/R60.lean",
+      "oracle_class": "examples.math3.w7.MatrixOracle",
+      "oracle_sources": [
+        "harvest/waves/W7/oracle/examples/math3/w7/MatrixOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R61": {
+      "cases": "harvest/waves/W7/cases.json",
+      "check_digest": "6839435feba3d1aac3bc838bbaeda6b0b79395855047035ee36743f6ec744aea",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W7/lean/Mat.lean"
+      ],
+      "digest": "702bf53cc9ad2923047fe43863cc01c67b6bb277ae24377e8ac22f294322e41d",
+      "entries": [
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.multiply(Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;)Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;"
+      ],
+      "evidence": [
+        "E603"
+      ],
+      "lean": "harvest/waves/W7/statements/R61.lean",
+      "oracle_class": "examples.math3.w7.MatrixOracle",
+      "oracle_sources": [
+        "harvest/waves/W7/oracle/examples/math3/w7/MatrixOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R62": {
+      "cases": "harvest/waves/W7/cases.json",
+      "check_digest": "6839435feba3d1aac3bc838bbaeda6b0b79395855047035ee36743f6ec744aea",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W7/lean/Mat.lean"
+      ],
+      "digest": "075a64859abe128c2f9eb3a07584aae816aa25fb5b6e44db4b024780a1fba5bb",
+      "entries": [
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.operate([D)[D",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.preMultiply([D)[D"
+      ],
+      "evidence": [
+        "E604",
+        "E605"
+      ],
+      "lean": "harvest/waves/W7/statements/R62.lean",
+      "oracle_class": "examples.math3.w7.MatrixOracle",
+      "oracle_sources": [
+        "harvest/waves/W7/oracle/examples/math3/w7/MatrixOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R63": {
+      "cases": "harvest/waves/W7/cases.json",
+      "check_digest": "6839435feba3d1aac3bc838bbaeda6b0b79395855047035ee36743f6ec744aea",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W7/lean/Mat.lean"
+      ],
+      "digest": "b7c4b155a7701228301292934bcd2d63783d04b1005ce9316059387cd7a1d965",
+      "entries": [
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.getEntry(II)D",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.setEntry(IID)V",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.addToEntry(IID)V",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.multiplyEntry(IID)V"
+      ],
+      "evidence": [
+        "E606",
+        "E607",
+        "E608",
+        "E609"
+      ],
+      "lean": "harvest/waves/W7/statements/R63.lean",
+      "oracle_class": "examples.math3.w7.MatrixOracle",
+      "oracle_sources": [
+        "harvest/waves/W7/oracle/examples/math3/w7/MatrixOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R64": {
+      "cases": "harvest/waves/W7/cases.json",
+      "check_digest": "6839435feba3d1aac3bc838bbaeda6b0b79395855047035ee36743f6ec744aea",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W7/lean/Mat.lean"
+      ],
+      "digest": "8b6fa9fbf7383cbfad5c1b66c40bfb146a06e9dd5aba7cb85e0cca4eaae14745",
+      "entries": [
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.getData()[[D",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.copy()Lorg/apache/commons/math3/linear/RealMatrix;"
+      ],
+      "evidence": [
+        "E610",
+        "E611"
+      ],
+      "lean": "harvest/waves/W7/statements/R64.lean",
+      "oracle_class": "examples.math3.w7.MatrixOracle",
+      "oracle_sources": [
+        "harvest/waves/W7/oracle/examples/math3/w7/MatrixOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R65": {
+      "cases": "harvest/waves/W7/cases.json",
+      "check_digest": "6839435feba3d1aac3bc838bbaeda6b0b79395855047035ee36743f6ec744aea",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W7/lean/Mat.lean"
+      ],
+      "digest": "d2a07f2a4f047789ae87b5cc0e9f6cf16fa458dab0fa4cc294b33031a76136dc",
+      "entries": [
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.getRowDimension()I",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.getColumnDimension()I"
+      ],
+      "evidence": [
+        "E612",
+        "E613"
+      ],
+      "lean": "harvest/waves/W7/statements/R65.lean",
+      "oracle_class": "examples.math3.w7.MatrixOracle",
+      "oracle_sources": [
+        "harvest/waves/W7/oracle/examples/math3/w7/MatrixOracle.java"
       ],
       "tier": "check"
     },

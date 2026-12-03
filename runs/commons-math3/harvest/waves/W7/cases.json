@@ -1,0 +1,494 @@
+{
+ "_doc": "Cases for R60-R65 (wave W7): Array2DRowRealMatrix receivers and operands from 1x1 to 3x3 with zero, signed zero, subnormal, huge, NaN and infinite entries, of matching and mismatching shapes; double arrays of length 0 to 4; row and column indices around the edges and at the int limits; null operands.",
+ "domain": {
+  "doubles": [
+   "0.0",
+   "-0.0",
+   "1.0",
+   "-1.0",
+   "2.0",
+   "3.0",
+   "0.5",
+   "-2.5",
+   "0.1",
+   "1.0E300",
+   "-1.0E300",
+   "1.0E-300",
+   "4.9E-324",
+   "1.7976931348623157E308",
+   "NaN",
+   "Infinity",
+   "-Infinity"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.linear.Array2DRowRealMatrix.multiply(Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;)Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;",
+   "args": [
+    "Xm:1.0E300,1.0E300;1.0,1.0",
+    "Xm:1.0E300,1.0;-1.0E300,1.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Array2DRowRealMatrix.multiply(Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;)Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3",
+    "Xm:0.3;0.2;0.1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Array2DRowRealMatrix.operate([D)[D",
+   "args": [
+    "Xm:0.1,0.2,0.3;1.0,1.0,1.0",
+    "VD{D3fd3333333333333,D3fc999999999999a,D3fb999999999999a}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Array2DRowRealMatrix.setEntry(IID)V",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0",
+    "I5",
+    "I-1",
+    "d1.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Array2DRowRealMatrix.getEntry(II)D",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Array2DRowRealMatrix.addToEntry(IID)V",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0",
+    "I1",
+    "I0",
+    "dNaN"
+   ]
+  }
+ ],
+ "samples_per_entry": 70,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.linear.Array2DRowRealMatrix.add(Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;)Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;",
+   "receivers": [
+    "Xm:1.0",
+    "Xm:-0.0",
+    "Xm:3.0,4.0",
+    "Xm:1.0;2.0",
+    "Xm:1.0,2.0;3.0,4.0",
+    "Xm:0.5,-2.5;0.1,1.0E300",
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "Xm:1.0E300,1.0E300;1.0E300,-1.0E300",
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "Xm:0.1,0.2;0.3,0.4;0.5,0.6",
+    "Xm:1.0E-300,4.9E-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+    "Xm:2.0;-1.0;0.5"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "Xm:1.0",
+      "Xm:-0.0",
+      "Xm:3.0,4.0",
+      "Xm:1.0;2.0",
+      "Xm:1.0,2.0;3.0,4.0",
+      "Xm:0.5,-2.5;0.1,1.0E300",
+      "Xm:NaN,1.0;Infinity,-0.0",
+      "Xm:1.0E300,1.0E300;1.0E300,-1.0E300",
+      "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+      "Xm:0.1,0.2;0.3,0.4;0.5,0.6",
+      "Xm:1.0E-300,4.9E-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+      "Xm:2.0;-1.0;0.5",
+      "N"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Array2DRowRealMatrix.subtract(Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;)Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;",
+   "receivers": [
+    "Xm:1.0",
+    "Xm:-0.0",
+    "Xm:3.0,4.0",
+    "Xm:1.0;2.0",
+    "Xm:1.0,2.0;3.0,4.0",
+    "Xm:0.5,-2.5;0.1,1.0E300",
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "Xm:1.0E300,1.0E300;1.0E300,-1.0E300",
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "Xm:0.1,0.2;0.3,0.4;0.5,0.6",
+    "Xm:1.0E-300,4.9E-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+    "Xm:2.0;-1.0;0.5"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "Xm:1.0",
+      "Xm:-0.0",
+      "Xm:3.0,4.0",
+      "Xm:1.0;2.0",
+      "Xm:1.0,2.0;3.0,4.0",
+      "Xm:0.5,-2.5;0.1,1.0E300",
+      "Xm:NaN,1.0;Infinity,-0.0",
+      "Xm:1.0E300,1.0E300;1.0E300,-1.0E300",
+      "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+      "Xm:0.1,0.2;0.3,0.4;0.5,0.6",
+      "Xm:1.0E-300,4.9E-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+      "Xm:2.0;-1.0;0.5",
+      "N"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Array2DRowRealMatrix.multiply(Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;)Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;",
+   "receivers": [
+    "Xm:1.0",
+    "Xm:-0.0",
+    "Xm:3.0,4.0",
+    "Xm:1.0;2.0",
+    "Xm:1.0,2.0;3.0,4.0",
+    "Xm:0.5,-2.5;0.1,1.0E300",
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "Xm:1.0E300,1.0E300;1.0E300,-1.0E300",
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "Xm:0.1,0.2;0.3,0.4;0.5,0.6",
+    "Xm:1.0E-300,4.9E-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+    "Xm:2.0;-1.0;0.5"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "Xm:1.0",
+      "Xm:-0.0",
+      "Xm:3.0,4.0",
+      "Xm:1.0;2.0",
+      "Xm:1.0,2.0;3.0,4.0",
+      "Xm:0.5,-2.5;0.1,1.0E300",
+      "Xm:NaN,1.0;Infinity,-0.0",
+      "Xm:1.0E300,1.0E300;1.0E300,-1.0E300",
+      "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+      "Xm:0.1,0.2;0.3,0.4;0.5,0.6",
+      "Xm:1.0E-300,4.9E-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+      "Xm:2.0;-1.0;0.5",
+      "N"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Array2DRowRealMatrix.operate([D)[D",
+   "receivers": [
+    "Xm:1.0",
+    "Xm:-0.0",
+    "Xm:3.0,4.0",
+    "Xm:1.0;2.0",
+    "Xm:1.0,2.0;3.0,4.0",
+    "Xm:0.5,-2.5;0.1,1.0E300",
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "Xm:1.0E300,1.0E300;1.0E300,-1.0E300",
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "Xm:0.1,0.2;0.3,0.4;0.5,0.6",
+    "Xm:1.0E-300,4.9E-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+    "Xm:2.0;-1.0;0.5"
+   ],
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 4,
+     "null_rate": 0.05
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Array2DRowRealMatrix.preMultiply([D)[D",
+   "receivers": [
+    "Xm:1.0",
+    "Xm:-0.0",
+    "Xm:3.0,4.0",
+    "Xm:1.0;2.0",
+    "Xm:1.0,2.0;3.0,4.0",
+    "Xm:0.5,-2.5;0.1,1.0E300",
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "Xm:1.0E300,1.0E300;1.0E300,-1.0E300",
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "Xm:0.1,0.2;0.3,0.4;0.5,0.6",
+    "Xm:1.0E-300,4.9E-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+    "Xm:2.0;-1.0;0.5"
+   ],
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 4,
+     "null_rate": 0.05
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Array2DRowRealMatrix.getEntry(II)D",
+   "receivers": [
+    "Xm:1.0",
+    "Xm:-0.0",
+    "Xm:3.0,4.0",
+    "Xm:1.0;2.0",
+    "Xm:1.0,2.0;3.0,4.0",
+    "Xm:0.5,-2.5;0.1,1.0E300",
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "Xm:1.0E300,1.0E300;1.0E300,-1.0E300",
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "Xm:0.1,0.2;0.3,0.4;0.5,0.6",
+    "Xm:1.0E-300,4.9E-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+    "Xm:2.0;-1.0;0.5"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "I-1",
+      "I0",
+      "I0",
+      "I1",
+      "I1",
+      "I2",
+      "I3",
+      "I-2147483648",
+      "I2147483647"
+     ]
+    },
+    {
+     "one_of": [
+      "I-1",
+      "I0",
+      "I0",
+      "I1",
+      "I1",
+      "I2",
+      "I3",
+      "I-2147483648",
+      "I2147483647"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Array2DRowRealMatrix.setEntry(IID)V",
+   "receivers": [
+    "Xm:1.0",
+    "Xm:-0.0",
+    "Xm:3.0,4.0",
+    "Xm:1.0;2.0",
+    "Xm:1.0,2.0;3.0,4.0",
+    "Xm:0.5,-2.5;0.1,1.0E300",
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "Xm:1.0E300,1.0E300;1.0E300,-1.0E300",
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "Xm:0.1,0.2;0.3,0.4;0.5,0.6",
+    "Xm:1.0E-300,4.9E-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+    "Xm:2.0;-1.0;0.5"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "I-1",
+      "I0",
+      "I0",
+      "I1",
+      "I1",
+      "I2",
+      "I3",
+      "I-2147483648",
+      "I2147483647"
+     ]
+    },
+    {
+     "one_of": [
+      "I-1",
+      "I0",
+      "I0",
+      "I1",
+      "I1",
+      "I2",
+      "I3",
+      "I-2147483648",
+      "I2147483647"
+     ]
+    },
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Array2DRowRealMatrix.addToEntry(IID)V",
+   "receivers": [
+    "Xm:1.0",
+    "Xm:-0.0",
+    "Xm:3.0,4.0",
+    "Xm:1.0;2.0",
+    "Xm:1.0,2.0;3.0,4.0",
+    "Xm:0.5,-2.5;0.1,1.0E300",
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "Xm:1.0E300,1.0E300;1.0E300,-1.0E300",
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "Xm:0.1,0.2;0.3,0.4;0.5,0.6",
+    "Xm:1.0E-300,4.9E-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+    "Xm:2.0;-1.0;0.5"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "I-1",
+      "I0",
+      "I0",
+      "I1",
+      "I1",
+      "I2",
+      "I3",
+      "I-2147483648",
+      "I2147483647"
+     ]
+    },
+    {
+     "one_of": [
+      "I-1",
+      "I0",
+      "I0",
+      "I1",
+      "I1",
+      "I2",
+      "I3",
+      "I-2147483648",
+      "I2147483647"
+     ]
+    },
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Array2DRowRealMatrix.multiplyEntry(IID)V",
+   "receivers": [
+    "Xm:1.0",
+    "Xm:-0.0",
+    "Xm:3.0,4.0",
+    "Xm:1.0;2.0",
+    "Xm:1.0,2.0;3.0,4.0",
+    "Xm:0.5,-2.5;0.1,1.0E300",
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "Xm:1.0E300,1.0E300;1.0E300,-1.0E300",
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "Xm:0.1,0.2;0.3,0.4;0.5,0.6",
+    "Xm:1.0E-300,4.9E-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+    "Xm:2.0;-1.0;0.5"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "I-1",
+      "I0",
+      "I0",
+      "I1",
+      "I1",
+      "I2",
+      "I3",
+      "I-2147483648",
+      "I2147483647"
+     ]
+    },
+    {
+     "one_of": [
+      "I-1",
+      "I0",
+      "I0",
+      "I1",
+      "I1",
+      "I2",
+      "I3",
+      "I-2147483648",
+      "I2147483647"
+     ]
+    },
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Array2DRowRealMatrix.getData()[[D",
+   "receivers": [
+    "Xm:1.0",
+    "Xm:-0.0",
+    "Xm:3.0,4.0",
+    "Xm:1.0;2.0",
+    "Xm:1.0,2.0;3.0,4.0",
+    "Xm:0.5,-2.5;0.1,1.0E300",
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "Xm:1.0E300,1.0E300;1.0E300,-1.0E300",
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "Xm:0.1,0.2;0.3,0.4;0.5,0.6",
+    "Xm:1.0E-300,4.9E-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+    "Xm:2.0;-1.0;0.5"
+   ],
+   "args": []
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Array2DRowRealMatrix.copy()Lorg/apache/commons/math3/linear/RealMatrix;",
+   "receivers": [
+    "Xm:1.0",
+    "Xm:-0.0",
+    "Xm:3.0,4.0",
+    "Xm:1.0;2.0",
+    "Xm:1.0,2.0;3.0,4.0",
+    "Xm:0.5,-2.5;0.1,1.0E300",
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "Xm:1.0E300,1.0E300;1.0E300,-1.0E300",
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "Xm:0.1,0.2;0.3,0.4;0.5,0.6",
+    "Xm:1.0E-300,4.9E-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+    "Xm:2.0;-1.0;0.5"
+   ],
+   "args": []
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Array2DRowRealMatrix.getRowDimension()I",
+   "receivers": [
+    "Xm:1.0",
+    "Xm:-0.0",
+    "Xm:3.0,4.0",
+    "Xm:1.0;2.0",
+    "Xm:1.0,2.0;3.0,4.0",
+    "Xm:0.5,-2.5;0.1,1.0E300",
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "Xm:1.0E300,1.0E300;1.0E300,-1.0E300",
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "Xm:0.1,0.2;0.3,0.4;0.5,0.6",
+    "Xm:1.0E-300,4.9E-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+    "Xm:2.0;-1.0;0.5"
+   ],
+   "args": []
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Array2DRowRealMatrix.getColumnDimension()I",
+   "receivers": [
+    "Xm:1.0",
+    "Xm:-0.0",
+    "Xm:3.0,4.0",
+    "Xm:1.0;2.0",
+    "Xm:1.0,2.0;3.0,4.0",
+    "Xm:0.5,-2.5;0.1,1.0E300",
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "Xm:1.0E300,1.0E300;1.0E300,-1.0E300",
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "Xm:0.1,0.2;0.3,0.4;0.5,0.6",
+    "Xm:1.0E-300,4.9E-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+    "Xm:2.0;-1.0;0.5"
+   ],
+   "args": []
+  }
+ ]
+}
