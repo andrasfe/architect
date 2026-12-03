@@ -95,9 +95,21 @@ def cmd_harvest(run, args):
 
 
 def cmd_approve(run, args):
+    if getattr(args, "gate", None):
+        cfg = canon.load(run.p("run.json"))
+        cfg["human_gate"] = args.gate
+        canon.dump(run.p("run.json"), cfg)
+        run.config = cfg
     a = machine.approve_roots(run, args.by)
-    msg = (f"roots.lock approved by {args.by} (statements digest {a['digest'][:12]}).\n"
-           f"Now commit only this file, signed:  git add {run.rel(run.p('roots.lock'))} && git commit -S -m 'approve roots'")
+    if getattr(args, "gate", None):
+        nxt = (f"Now commit these two files, signed (a gate switch needs your own signature):  "
+               f"git add {run.rel(run.p('roots.lock'))} {run.rel(run.p('run.json'))} && git commit -S -m 'approve roots'")
+    elif run.config.get("human_gate") == "github-merge":
+        nxt = (f"Now commit only this file in a pull request; the person signs off by squash-merging it on GitHub "
+               f"(never merge it yourself): {run.rel(run.p('roots.lock'))}")
+    else:
+        nxt = f"Now commit only this file, signed:  git add {run.rel(run.p('roots.lock'))} && git commit -S -m 'approve roots'"
+    msg = f"roots.lock approved by {args.by} (statements digest {a['digest'][:12]}).\n" + nxt
     return _out(args, {"result": "approved", "approval": a}, msg, 0)
 
 
@@ -317,6 +329,8 @@ def main(argv=None):
     s = sub.add_parser("approve", help="record a human approval in the state file (then commit it signed)")
     s.add_argument("what", choices=["roots"])
     s.add_argument("--by", required=True)
+    s.add_argument("--gate", choices=["signed-commit", "github-merge"],
+                   help="also set run.json's human_gate (a person's signed commit of both files makes the switch)")
     s = sub.add_parser("check", help="dry-run every gate on a node's work directory (changes nothing)")
     s.add_argument("node")
     s.add_argument("--dir", help="check this directory instead of nodes/<node>/work")

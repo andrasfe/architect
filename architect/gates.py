@@ -4,6 +4,7 @@ Statuses: "pass" / "fail" (the gate ran), "refuted" (HotSpot found a counterexam
 "unavailable" (the gate needs a jvm2lean capability this machine or pin lacks; see
 jvm2lean.py). Only "fail" and "refuted" reject; "unavailable" leaves the obligation at G1.
 """
+import json
 import os
 import re
 import subprocess
@@ -284,11 +285,12 @@ def lean_gate(gate):
 # The files a human-gate commit may touch, per kind of gate (DESIGN.md §16.5), relative to the
 # run directory. A commit for that gate must touch the gate's own file and nothing outside its set.
 HUMAN_GATES = {
-    "roots": ["roots.lock"],
+    "roots": ["roots.lock", "run.json"],          # the approval covers run.json too
     "downgrade": ["downgrades.json"],
     "relaxation": ["roots.lock", "relaxations/*"],
     "new-root": ["roots.lock", "harvest/statements/*", "harvest/evidence.json", "harvest/statements.json"],
     "triage": ["triage/*"],
+    "gate-policy": ["run.json", "roots.lock"],    # a new gate policy, alone or with the approval it covers
 }
 
 
@@ -302,24 +304,24 @@ def outside_gate(files, run_rel, kind):
     return [f for f in files if not any(fnmatch.fnmatchcase(f, a) for a in allowed)]
 
 
-def git_human_gate(repo_dir, path, kind="roots"):
-    """The last commit that changed `path` must have a good signature (git %G? = G), not be
-    a merge, include `path`, and touch only files declared for this kind of gate (DESIGN.md
-    §16.5). Returns (ok, why)."""
+def _last_gate_commit(repo_dir, path, kind, at=None):
+    """The last commit that changed `path` (or the commit `at`), checked to be one plain
+    commit touching only the files declared for this kind of gate. Returns (sha, sig, None)
+    or (None, None, why)."""
     repo_dir = os.path.realpath(repo_dir)
     path = os.path.realpath(path)
     git = ["git", "-c", "log.showSignature=false", "-C", repo_dir]
-    r = subprocess.run(git + ["log", "-1", "--no-show-signature", "--format=%H%x00%G?%x00%P", "--", path],
+    which = ["-1", at] if at else ["-1"]
+    # first-parent: a merge that brings back an older version of the file is itself the last
+    # change (and is rejected as a merge), not hidden by git's history simplification
+    r = subprocess.run(git + ["log", *which, "--first-parent", "--no-show-signature", "--format=%H%x00%G?%x00%P", "--", path],
                        capture_output=True, text=True)
     if r.returncode or not r.stdout.strip():
-        return False, f"{path} is not committed"
+        return None, None, f"{path} is not committed"
     sha, sig, par = r.stdout.strip().split("\0")
     parents = par.split()
     if len(parents) > 1:
-        return False, f"commit {sha[:12]} that last changed {os.path.basename(path)} is a merge; a human gate is one plain commit"
-    if sig != "G":
-        return False, (f"commit {sha[:12]} that last changed {os.path.basename(path)} has no good signature from a "
-                       f"trusted key (git %G? = {sig}; trust comes from the git/gpg configuration of the checker)")
+        return None, None, f"commit {sha[:12]} that last changed {os.path.basename(path)} is a merge; a human gate is one plain commit"
     out = subprocess.run(git + ["show", "--no-show-signature", "--name-only", "--no-renames", "-z", "--format=", sha],
                          capture_output=True, text=True).stdout
     files = [f for f in out.split("\0") if f.strip("\n")]
@@ -328,9 +330,102 @@ def git_human_gate(repo_dir, path, kind="roots"):
                                           capture_output=True, text=True).stdout.strip())
     want = os.path.relpath(path, top)
     if want not in files:
-        return False, f"commit {sha[:12]} does not touch {want}"
+        return None, None, f"commit {sha[:12]} does not touch {want}"
     outside = outside_gate(files, os.path.relpath(repo_dir, top), kind)
     if outside:
-        return False, (f"commit {sha[:12]} touches {outside}, outside what a {kind} gate may touch "
-                       f"({', '.join(HUMAN_GATES[kind])})")
+        return None, None, (f"commit {sha[:12]} touches {outside}, outside what a {kind} gate may touch "
+                            f"({', '.join(HUMAN_GATES[kind])})")
+    return sha, sig, None
+
+
+def git_human_gate(repo_dir, path, kind="roots", at=None):
+    """The last commit that changed `path` must have a good signature (git %G? = G), not be
+    a merge, include `path`, and touch only files declared for this kind of gate (DESIGN.md
+    §16.5). Returns (ok, why)."""
+    sha, sig, why = _last_gate_commit(repo_dir, path, kind, at)
+    if sha is None:
+        return False, why
+    if sig != "G":
+        return False, (f"commit {sha[:12]} that last changed {os.path.basename(path)} has no good signature from a "
+                       f"trusted key (git %G? = {sig}; trust comes from the git/gpg configuration of the checker)")
     return True, f"signed commit {sha[:12]}"
+
+
+def _github_repo(repo_dir):
+    if os.environ.get("GITHUB_REPOSITORY"):
+        return os.environ["GITHUB_REPOSITORY"]
+    url = subprocess.run(["git", "-C", repo_dir, "remote", "get-url", "origin"], capture_output=True, text=True).stdout.strip()
+    return github_repo_of(url)
+
+
+def github_repo_of(url):
+    """owner/name of a GitHub remote URL (https, ssh, scp-like), or of the local git proxy of
+    a cloud session (http://...@127.0.0.1:PORT/git/owner/name); None otherwise."""
+    u = url.strip().rstrip("/")
+    u = u[:-4] if u.lower().endswith(".git") else u
+    m = (re.fullmatch(r"(?i)(?:https?|ssh|git)://(?:[^@/]+@)?github\.com(?::\d+)?/([\w.-]+/[\w.-]+)", u)
+         or re.fullmatch(r"(?i)[\w.-]+@github\.com:([\w.-]+/[\w.-]+)", u)
+         or re.fullmatch(r"https?://(?:[^@/]+@)?(?:127\.0\.0\.1|localhost)(?::\d+)?/git/([\w.-]+/[\w.-]+)", u))
+    return m.group(1) if m else None
+
+
+def _gh_api(path):
+    env = dict(os.environ)
+    if "GH_TOKEN" not in env and env.get("GITHUB_TOKEN"):
+        env["GH_TOKEN"] = env["GITHUB_TOKEN"]
+    try:
+        r = subprocess.run(["gh", "api", path], capture_output=True, text=True, env=env, timeout=60)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return None, str(e)
+    if r.returncode:
+        return None, (r.stderr or r.stdout).strip()[-300:]
+    try:
+        return json.loads(r.stdout), None
+    except ValueError as e:
+        return None, f"GitHub's answer is not JSON ({e})"
+
+
+def github_merge_gate(repo_dir, path, kind="roots", at=None):
+    """The weaker human gate a run may choose (`run.json` `human_gate: github-merge`): the last
+    commit that changed `path` is one plain commit, touching only the gate's files, that GitHub
+    made and signed when a pull request was merged (committer web-flow, verified). It shows
+    that an account with merge rights merged it; it cannot tell a person from an agent holding
+    that person's token, which is why the driving agent must never merge such a PR. A good
+    local signature (%G? = G) is accepted too. Returns (ok, why)."""
+    sha, sig, why = _last_gate_commit(repo_dir, path, kind, at)
+    if sha is None:
+        return False, why
+    if sig == "G":
+        return True, f"signed commit {sha[:12]}"
+    repo = _github_repo(repo_dir)
+    if not repo:
+        return False, "cannot tell which GitHub repository this is (no origin, no GITHUB_REPOSITORY)"
+    c, err = _gh_api(f"repos/{repo}/commits/{sha}")
+    if c is None:
+        return False, f"commit {sha[:12]}: GitHub could not be asked ({err})"
+    v = c.get("commit", {}).get("verification", {})
+    if not (v.get("verified") and v.get("reason") == "valid" and (c.get("committer") or {}).get("login") == "web-flow"):
+        return False, f"commit {sha[:12]} was not made and signed by GitHub (verification {v.get('reason')})"
+    prs, err = _gh_api(f"repos/{repo}/commits/{sha}/pulls")
+    merged = [p for p in (prs or []) if p.get("merged_at") and p.get("merge_commit_sha") == sha]
+    if not merged:
+        return False, f"commit {sha[:12]} is not the merge of a pull request ({err or 'none found'})"
+    n = merged[0]["number"]
+    pr, err = _gh_api(f"repos/{repo}/pulls/{n}")
+    info, err2 = _gh_api(f"repos/{repo}")
+    if pr is None or info is None:
+        return False, f"pull request #{n}: GitHub could not be asked ({err or err2})"
+    if pr.get("base", {}).get("ref") != info.get("default_branch"):
+        return False, f"pull request #{n} was merged into {pr.get('base', {}).get('ref')}, not the default branch"
+    if (pr.get("head") or {}).get("sha") == sha:
+        return False, f"pull request #{n} was not merged by GitHub (its merge commit is its own head, {sha[:12]})"
+    files, err = _gh_api(f"repos/{repo}/pulls/{n}/files?per_page=100")
+    if files is None:
+        return False, f"pull request #{n}: its files could not be read ({err})"
+    top = os.path.realpath(subprocess.run(["git", "-C", repo_dir, "rev-parse", "--show-toplevel"],
+                                          capture_output=True, text=True).stdout.strip())
+    outside = outside_gate([f["filename"] for f in files], os.path.relpath(os.path.realpath(repo_dir), top), kind)
+    if outside:
+        return False, f"pull request #{n} touches {outside}, outside what a {kind} gate may touch"
+    who = (pr.get("merged_by") or {}).get("login", "?")
+    return True, f"squash merge of pull request #{n} by {who} on GitHub (commit {sha[:12]}, signed by GitHub)"

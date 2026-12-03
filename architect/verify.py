@@ -35,6 +35,38 @@ def _at(run, base, name):
     return canon.json.loads(r.stdout) if r.returncode == 0 else None
 
 
+def _gate_policy(run):
+    """A run on the weaker gate (`human_gate: github-merge`) must have been put on it by the
+    strong one: the commit that introduced that value in run.json (on the first-parent line)
+    is a signed commit touching only run.json and roots.lock (DESIGN.md §16.5). A merge on
+    GitHub cannot switch a run to merges, or the weak gate would authorise itself. Checked
+    from history on every verify, approved or not."""
+    if run.config.get("human_gate") != "github-merge":
+        return []
+    rel = os.path.relpath(run.p("run.json"), _toplevel(run))
+    log = subprocess.run(["git", "-C", run.dir, "log", "--first-parent", "--format=%H", "--", rel],
+                         capture_output=True, text=True)
+    shas = log.stdout.split()
+    if log.returncode or not shas:
+        return ["run.json: human_gate is github-merge, but run.json is not committed, so no one signed that policy off"]
+
+    def value(rev):
+        r = subprocess.run(["git", "-C", run.dir, "show", f"{rev}:{rel}"], capture_output=True, text=True)
+        try:
+            return canon.json.loads(r.stdout).get("human_gate", "signed-commit") if r.returncode == 0 else None
+        except ValueError:
+            return None
+    intro = None
+    for sha in shas:                               # newest first: the last commit that set the value
+        if value(sha) == "github-merge" and value(sha + "^") != "github-merge":
+            intro = sha
+            break
+    if intro is None:
+        return ["run.json: cannot find the commit that set human_gate to github-merge"]
+    ok, why = gates.git_human_gate(run.dir, run.p("run.json"), "gate-policy", at=intro)
+    return [] if ok else [f"run.json: human_gate was set to github-merge in {intro[:12]} without a signed commit ({why})"]
+
+
 def verify(run, base=None, full=False):
     problems, notes = [], []
     pin = jvm2lean.pin()
@@ -54,6 +86,7 @@ def verify(run, base=None, full=False):
             problems.append(f"{rid}: statement changed (digest mismatch); only a signed relaxation may change it (§6.3)")
         if gates.check_digest(run.dir, st["oracle_sources"] + ["harvest/cases.json"]) != st["check_digest"]:
             problems.append(f"{rid}: its executable check (oracle or cases) changed")
+    problems += _gate_policy(run)
     ok, why = machine.roots_approved(run)
     notes.append(f"roots.lock: {why}")
     tree = run.tree() or {"nodes": {}, "hybrid": 0, "format": machine.STATE_FORMAT}
@@ -62,9 +95,14 @@ def verify(run, base=None, full=False):
         return {"ok": False, "problems": problems, "notes": notes}
     progressed = any(n["status"] != "open" for n in tree["nodes"].values()) or len(tree["nodes"]) > 1
     if (roots.get("approval") or progressed) and not ok:
-        problems.append(f"roots.lock approval invalid or missing: {why}")
+        if (not progressed and run.config.get("human_gate") == "github-merge" and roots.get("approval")
+                and os.environ.get("ARCHITECT_DEFAULT_BRANCH_PUSH") != "true"):
+            notes.append(f"roots.lock: approval prepared, not yet signed off ({why}); "
+                         "squash-merging its pull request on GitHub is the sign-off")
+        else:
+            problems.append(f"roots.lock approval invalid or missing: {why}")
     if os.path.exists(run.p("downgrades.json")) and not machine.test_policy(run):
-        dok, dwhy = gates.git_human_gate(run.dir, run.p("downgrades.json"), "downgrade")
+        dok, dwhy = machine.human_gate(run, run.p("downgrades.json"), "downgrade")
         if not dok:
             problems.append(f"downgrades.json: {dwhy}")
     for nid, n in sorted(tree["nodes"].items()):

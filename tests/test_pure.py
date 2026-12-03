@@ -601,5 +601,152 @@ class LongArguments(unittest.TestCase):
             self.assertIn(hotspot.dec_value(c[2]), spec["domain"]["longs"])
 
 
+def _put(path, text):
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+class GithubMergeGate(unittest.TestCase):
+    def setUp(self):
+        import subprocess
+        self.d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.d, True)
+        self.git = lambda *a: subprocess.run(["git", "-C", self.d, "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                                              "-c", "commit.gpgsign=false", *a], check=True, capture_output=True, text=True).stdout
+        self.git("init", "-q")
+        self.git("remote", "add", "origin", "https://github.com/o/r.git")
+        _put(os.path.join(self.d, "run.json"), "{}")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "setup")
+        self.commit_roots("{}")
+
+    def commit_roots(self, text, extra=None):
+        _put(os.path.join(self.d, "roots.lock"), text)
+        if extra:
+            _put(os.path.join(self.d, extra), text)
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "approve")
+        self.sha = self.git("rev-parse", "HEAD").strip()
+
+    def answers(self, **over):
+        a = {
+            "commit": {"commit": {"verification": {"verified": True, "reason": "valid"}}, "committer": {"login": "web-flow"}},
+            "pulls": [{"number": 7, "merged_at": "2026-12-03T00:00:00Z", "merge_commit_sha": self.sha}],
+            "pr": {"number": 7, "base": {"ref": "main"}, "head": {"sha": "f" * 40}, "commits": 1, "merged_by": {"login": "person"}},
+            "repo": {"default_branch": "main"},
+            "files": [{"filename": "roots.lock"}],
+        }
+        a.update(over)
+        return a
+
+    def gate(self, **over):
+        from unittest import mock
+        from architect import gates
+        a = self.answers(**over)
+        table = {f"repos/o/r/commits/{self.sha}": a["commit"], f"repos/o/r/commits/{self.sha}/pulls": a["pulls"],
+                 "repos/o/r/pulls/7": a["pr"], "repos/o/r": a["repo"], "repos/o/r/pulls/7/files?per_page=100": a["files"]}
+        with mock.patch.object(gates, "_gh_api", lambda p: (table.get(p), None if table.get(p) is not None else "unreachable")), \
+                mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "o/r"}):     # CI sets it to the real repository
+            return gates.github_merge_gate(self.d, os.path.join(self.d, "roots.lock"))
+
+    def test_a_squash_merge_of_a_one_commit_pr_into_the_default_branch_passes(self):
+        ok, why = self.gate()
+        self.assertTrue(ok, why)
+        self.assertIn("#7 by person", why)
+
+    def test_each_missing_condition_fails(self):
+        bad = {
+            "unverified": {"commit": {"commit": {"verification": {"verified": False, "reason": "unsigned"}}, "committer": {"login": "web-flow"}}},
+            "not web-flow": {"commit": {"commit": {"verification": {"verified": True, "reason": "valid"}}, "committer": {"login": "someone"}}},
+            "no pr": {"pulls": []},
+            "other merge commit": {"pulls": [{"number": 7, "merged_at": "x", "merge_commit_sha": "0" * 40}]},
+            "not merged": {"pulls": [{"number": 7, "merged_at": None, "merge_commit_sha": self.sha}]},
+            "other base": {"pr": {"number": 7, "base": {"ref": "side"}, "head": {"sha": "f" * 40}, "commits": 1}},
+            "fast-forwarded head": {"pr": {"number": 7, "base": {"ref": "main"}, "head": {"sha": self.sha}, "commits": 1}},
+            "pr touches more": {"files": [{"filename": "roots.lock"}, {"filename": "boundary.json"}]},
+            "github unreachable": {"repo": None},
+        }
+        for name, over in bad.items():
+            ok, why = self.gate(**over)
+            self.assertFalse(ok, f"{name}: {why}")
+
+    def test_a_commit_touching_more_than_the_gate_fails(self):
+        self.commit_roots("{ }", extra="boundary.json")
+        ok, why = self.gate()
+        self.assertFalse(ok)
+        self.assertIn("outside", why)
+
+    def test_repository_of_a_remote(self):
+        from architect.gates import github_repo_of
+        for url in ["https://github.com/o/r.git", "https://github.com/o/r/", "https://GitHub.com/o/r", "git@github.com:o/r.git",
+                    "ssh://git@github.com:22/o/r.git", "http://local_proxy@127.0.0.1:4567/git/o/r"]:
+            self.assertEqual(github_repo_of(url), "o/r", url)
+        for url in ["https://gitlab.com/git/o/r", "https://evil.example/github.com/x/y", "https://example.com/git/o/r"]:
+            self.assertIsNone(github_repo_of(url), url)
+
+    def switch_policy(self, with_roots=False):
+        import json as _json
+        _put(os.path.join(self.d, "run.json"), _json.dumps({"human_gate": "github-merge"}))
+        if with_roots:
+            _put(os.path.join(self.d, "roots.lock"), _json.dumps({"approval": {"by": "p"}}))
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "switch")
+        return self.git("rev-parse", "HEAD").strip()
+
+    def policy_problems(self, signed_sha=None):
+        from unittest import mock
+        from architect import gates, verify
+        from architect.state import Run
+        real = gates._last_gate_commit
+
+        def fake_signed(repo_dir, path, kind="roots", at=None):
+            sha, _, why = real(repo_dir, path, kind, at)
+            if sha is None:
+                return False, why
+            return (sha == signed_sha, "no good signature")
+        with mock.patch.object(gates, "git_human_gate", fake_signed), \
+                mock.patch.object(gates, "github_merge_gate", lambda *a, **k: (True, "a merge")):
+            return verify._gate_policy(Run(self.d))
+
+    def test_switching_to_the_weak_gate_needs_a_signed_commit_not_a_merge(self):
+        self.switch_policy(with_roots=True)
+        probs = self.policy_problems()                 # a GitHub merge would pass; it does not count here
+        self.assertEqual(len(probs), 1)
+        self.assertIn("without a signed commit", probs[0])
+
+    def test_a_signed_switch_passes_and_is_found_from_history(self):
+        sha = self.switch_policy(with_roots=True)
+        self.assertEqual(self.policy_problems(signed_sha=sha), [])
+        import json as _json
+        _put(os.path.join(self.d, "run.json"), _json.dumps({"human_gate": "github-merge", "seed": 1}))
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "later")
+        self.assertEqual(self.policy_problems(signed_sha=sha), [])
+
+    def test_a_merge_that_restores_the_weak_gate_is_not_hidden(self):
+        import json as _json
+        signed = self.switch_policy()
+        self.git("checkout", "-q", "-b", "side")
+        _put(os.path.join(self.d, "other.txt"), "x")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "side work")
+        self.git("checkout", "-q", "-")
+        _put(os.path.join(self.d, "run.json"), _json.dumps({"human_gate": "signed-commit"}))
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "the person reverts")
+        self.git("merge", "-q", "--no-edit", "-s", "recursive", "-X", "theirs", "side")
+        # take side's run.json (the weak policy) in the merge
+        self.git("checkout", "side", "--", "run.json")
+        self.git("commit", "-q", "--amend", "--no-edit")
+        probs = self.policy_problems(signed_sha=signed)
+        self.assertEqual(len(probs), 1, probs)
+
+    def test_the_gate_kinds_allow_the_switch_and_the_approval_in_one_commit(self):
+        from architect.gates import outside_gate
+        self.assertEqual(outside_gate(["run.json", "roots.lock"], ".", "gate-policy"), [])
+        self.assertEqual(outside_gate(["run.json", "roots.lock"], ".", "roots"), [])
+        self.assertEqual(outside_gate(["boundary.json"], ".", "roots"), ["boundary.json"])
+
+
 if __name__ == "__main__":
     unittest.main()

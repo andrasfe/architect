@@ -50,6 +50,13 @@ features this machine and pin have.
   only prepares the file; the person commits it with `git commit -S`. A grade may only drop
   through an entry in `downgrades.json`, which is itself a human file. The unsigned test
   policy (`ARCHITECT_ALLOW_TEST_POLICY=1`) is for the demo and tests only; CI refuses it.
+  A run may instead use `"human_gate": "github-merge"`, but only after the person switched it
+  with their own signed commit (`approve roots --by NAME --gate github-merge`, then
+  `git commit -S` of `run.json` and `roots.lock`). After that you prepare each approval in a
+  pull request that touches only the gate's files, and the person's sign-off is
+  squash-merging it on GitHub. architect cannot tell their
+  merge from yours, so **never merge a pull request that touches a human-gate file**, even
+  where you merge your other pull requests.
 * Siblings of a frozen split are independent, and `next` lists all of them under `actions`.
   To hand one to a subagent: `architect assign <node> --worktree DIR` (the state must be
   committed). In DIR the subagent may write only under `nodes/<node>/work/` and iterates with

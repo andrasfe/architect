@@ -294,7 +294,9 @@ STEPS = {"propose": "split", "implement": "leaf"}
 def approved_digest(run, roots):
     """What an approval of roots.lock covers: the statements and their checks, the boundary,
     and the run's configuration (pinned inputs, seed, budget), all but the approval itself."""
-    cfg = {k: v for k, v in run.config.items() if k != "human_gate"}
+    # the gate policy is covered too (so switching it needs a new approval), except the test
+    # policy, which CI refuses anyway and which the demo sets on a copy
+    cfg = {k: v for k, v in run.config.items() if not (k == "human_gate" and v == "unsigned-for-tests")}
     return canon.digest_obj({"statements": roots["statements"], "oracle_class": roots["oracle_class"],
                              "observation_completeness": roots.get("observation_completeness"),
                              "boundary": run.boundary(), "run": cfg})
@@ -302,6 +304,22 @@ def approved_digest(run, roots):
 
 def test_policy(run):
     return run.config.get("human_gate") == "unsigned-for-tests"
+
+
+def approve_how(run):
+    if run.config.get("human_gate") == "github-merge":
+        return ("review roots.lock; the agent prepares the approval (`architect approve roots --by NAME`) in a pull "
+                "request touching only roots.lock, and the person signs off by squash-merging it on GitHub "
+                "(the agent never merges it)")
+    return "review roots.lock, then `architect approve roots --by NAME` and commit only roots.lock with `git commit -S`"
+
+
+def human_gate(run, path, kind="roots"):
+    """The run's human gate on one file: a signed commit (the default), or the merge of a
+    pull request on GitHub (`human_gate: github-merge`, weaker: DESIGN.md §16.5)."""
+    if run.config.get("human_gate") == "github-merge":
+        return gates.github_merge_gate(run.dir, path, kind)
+    return gates.git_human_gate(run.dir, path, kind)
 
 
 def roots_approved(run):
@@ -313,7 +331,7 @@ def roots_approved(run):
         return True, "approved (replay of an approved run)"
     if test_policy(run):
         return True, "approved (unsigned: test policy, not a human signature)"
-    return gates.git_human_gate(run.dir, run.p("roots.lock"))
+    return human_gate(run, run.p("roots.lock"))
 
 
 def legal(run, node):
@@ -344,8 +362,7 @@ def decide(run):
         return {"action": "harvest", "why": "no roots.lock yet"}
     ok, why = roots_approved(run)
     if not ok:
-        return {"action": "await-human", "file": "roots.lock", "why": why,
-                "how": "review roots.lock, then `architect approve roots --by NAME` and commit only roots.lock with `git commit -S`"}
+        return {"action": "await-human", "file": "roots.lock", "why": why, "how": approve_how(run)}
     tree, budget = run.tree(), run.budget()
     check_format(tree)
     mine = assigned(run)

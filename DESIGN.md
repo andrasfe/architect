@@ -2049,6 +2049,22 @@ touches its statement, its evidence and `roots.lock`; a downgrade touches its en
 `boundary.json`. CI checks the signature and that the commit touches nothing outside the
 declared set. Nothing else needs a human.
 
+A run may choose a lighter gate in `run.json`: `"human_gate": "github-merge"`. Then the
+agent prepares the approval in a pull request that touches only the gate's files, and the
+person signs off by squash-merging it. CI accepts the commit only when GitHub made and signed it
+(committer `web-flow`, verification valid) as the squash merge of a pull request into the
+default branch that touches only the gate's files, all of which it asks GitHub's API. The
+policy itself is covered by the approval. The commit that put a run on this gate must be
+the person's signed commit (touching only `run.json` and `roots.lock`; `architect approve
+roots --by NAME --gate github-merge` prepares both): a merge cannot switch a run to merges,
+or the weak gate would authorise itself. CI checks that from the first-parent history of
+`run.json` on every build. So the lighter gate costs one signature up front, and makes the
+sign-offs after it one click. This is weaker than a signature from the person's own key. It shows that an
+account with merge rights merged the change, but an agent holding that person's GitHub
+token could do the same. So the agent must never merge such a pull request (CLAUDE.md), and
+that rule, not a key, is what separates the person's act from the agent's. The default
+stays the signed commit.
+
 ### 16.6 Where it runs
 
 * **Per step, in CI**: digests, lessons, the ratchet, the axiom audit on changed proofs,
