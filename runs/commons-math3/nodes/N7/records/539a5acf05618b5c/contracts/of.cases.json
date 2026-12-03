@@ -1,0 +1,71 @@
+{
+  "_doc": "Cases for N8 (BigRationals.of): numerators and denominators from 0 and +-1 to far beyond long range, with common factors and both signs, and zero denominators.",
+  "domain": {
+    "alphabet": "a",
+    "max_len": 0
+  },
+  "literal": [
+    {
+      "sig": "org.apache.commons.math3.fraction.BigRationals.of(Ljava/math/BigInteger;Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "args": [
+        "G0",
+        "G0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigRationals.of(Ljava/math/BigInteger;Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "args": [
+        "G6",
+        "G-4"
+      ]
+    }
+  ],
+  "samples_per_entry": 300,
+  "entries": [
+    {
+      "sig": "org.apache.commons.math3.fraction.BigRationals.of(Ljava/math/BigInteger;Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "args": [
+        {
+          "one_of": [
+            "G0",
+            "G1",
+            "G-1",
+            "G2",
+            "G-2",
+            "G3",
+            "G6",
+            "G-12",
+            "G18",
+            "G9223372036854775807",
+            "G-9223372036854775808",
+            "G18446744073709551616",
+            "G-36893488147419103232",
+            "G1000000000000000000000000000000",
+            "G12157665459056928801",
+            "G-1267650600228229401496703205376"
+          ]
+        },
+        {
+          "one_of": [
+            "G0",
+            "G1",
+            "G-1",
+            "G2",
+            "G-2",
+            "G3",
+            "G6",
+            "G-12",
+            "G18",
+            "G9223372036854775807",
+            "G-9223372036854775808",
+            "G18446744073709551616",
+            "G-36893488147419103232",
+            "G1000000000000000000000000000000",
+            "G12157665459056928801",
+            "G-1267650600228229401496703205376"
+          ]
+        }
+      ]
+    }
+  ]
+}

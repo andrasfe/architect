@@ -1,0 +1,1050 @@
+{
+  "_doc": "Cases for R22-R30 (wave W3): BigFractions from 0 and +-1 to parts far beyond long range, BigInteger, int and long operands around the limits, null operands, zero divisors, and exponents up to 1000; then a seeded sample per entry.",
+  "domain": {
+    "ints": [
+      -2147483648,
+      -2147483647,
+      -12,
+      -7,
+      -6,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      12,
+      65536,
+      2147483646,
+      2147483647
+    ],
+    "longs": [
+      -9223372036854775808,
+      -9223372036854775807,
+      -4294967296,
+      -12,
+      -1,
+      0,
+      1,
+      2,
+      7,
+      12,
+      4294967296,
+      9223372036854775807
+    ],
+    "alphabet": "a",
+    "max_len": 0
+  },
+  "literal": [
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "args": [
+        "I6",
+        "I8"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "args": [
+        "I0",
+        "I-1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "args": [
+        "I1",
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "args": [
+        "I0",
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "args": [
+        "I-2147483648",
+        "I-1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "args": [
+        "I-2147483648",
+        "I-2147483648"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "args": [
+        "I3",
+        "I-6"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "args": [
+        "I2147483647",
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.add(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "args": [
+        "Xb:1/2",
+        "Xb:-1/2"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.subtract(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "args": [
+        "Xb:1/2",
+        "Xb:1/2"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.divide(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "args": [
+        "Xb:2/3",
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.divide(J)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "args": [
+        "Xb:0/1",
+        "J0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.divide(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "args": [
+        "Xb:0/1",
+        "G0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.divide(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "args": [
+        "Xb:0/1",
+        "Xb:0/1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.reciprocal()Lorg/apache/commons/math3/fraction/BigFraction;",
+      "args": [
+        "Xb:0/1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.pow(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "args": [
+        "Xb:0/1",
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.pow(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "args": [
+        "Xb:0/1",
+        "I-2"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.pow(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "args": [
+        "Xb:-1/1",
+        "I-2147483648"
+      ]
+    }
+  ],
+  "samples_per_entry": 40,
+  "entries": [
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "args": [
+        "int",
+        "int"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.add(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "receivers": [
+        "Xb:0/1",
+        "Xb:1/1",
+        "Xb:-1/1",
+        "Xb:1/2",
+        "Xb:-3/4",
+        "Xb:2/3",
+        "Xb:7/-3",
+        "Xb:6/4",
+        "Xb:5/1",
+        "Xb:18446744073709551617/3",
+        "Xb:-1267650600228229401496703205376/12157665459056928801",
+        "Xb:1000000000000000000000000000000/7",
+        "Xb:9223372036854775807/1",
+        "Xb:-9223372036854775808/1",
+        "Xb:1/-9223372036854775808",
+        "Xb:2147483647/2147483646",
+        "Xb:-1/6"
+      ],
+      "args": [
+        {
+          "one_of": [
+            "Xb:0/1",
+            "Xb:1/1",
+            "Xb:-1/1",
+            "Xb:1/2",
+            "Xb:-3/4",
+            "Xb:2/3",
+            "Xb:7/-3",
+            "Xb:6/4",
+            "Xb:5/1",
+            "Xb:18446744073709551617/3",
+            "Xb:-1267650600228229401496703205376/12157665459056928801",
+            "Xb:1000000000000000000000000000000/7",
+            "Xb:9223372036854775807/1",
+            "Xb:-9223372036854775808/1",
+            "Xb:1/-9223372036854775808",
+            "Xb:2147483647/2147483646",
+            "Xb:-1/6",
+            "N"
+          ]
+        }
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.add(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "receivers": [
+        "Xb:0/1",
+        "Xb:1/1",
+        "Xb:-1/1",
+        "Xb:1/2",
+        "Xb:-3/4",
+        "Xb:2/3",
+        "Xb:7/-3",
+        "Xb:6/4",
+        "Xb:5/1",
+        "Xb:18446744073709551617/3",
+        "Xb:-1267650600228229401496703205376/12157665459056928801",
+        "Xb:1000000000000000000000000000000/7",
+        "Xb:9223372036854775807/1",
+        "Xb:-9223372036854775808/1",
+        "Xb:1/-9223372036854775808",
+        "Xb:2147483647/2147483646",
+        "Xb:-1/6"
+      ],
+      "args": [
+        {
+          "one_of": [
+            "G0",
+            "G1",
+            "G-1",
+            "G7",
+            "G-12",
+            "G18446744073709551616",
+            "G-10000000000000000000000000",
+            "G-9223372036854775808",
+            "N"
+          ]
+        }
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.add(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "receivers": [
+        "Xb:0/1",
+        "Xb:1/1",
+        "Xb:-1/1",
+        "Xb:1/2",
+        "Xb:-3/4",
+        "Xb:2/3",
+        "Xb:7/-3",
+        "Xb:6/4",
+        "Xb:5/1",
+        "Xb:18446744073709551617/3",
+        "Xb:-1267650600228229401496703205376/12157665459056928801",
+        "Xb:1000000000000000000000000000000/7",
+        "Xb:9223372036854775807/1",
+        "Xb:-9223372036854775808/1",
+        "Xb:1/-9223372036854775808",
+        "Xb:2147483647/2147483646",
+        "Xb:-1/6"
+      ],
+      "args": [
+        "int"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.add(J)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "receivers": [
+        "Xb:0/1",
+        "Xb:1/1",
+        "Xb:-1/1",
+        "Xb:1/2",
+        "Xb:-3/4",
+        "Xb:2/3",
+        "Xb:7/-3",
+        "Xb:6/4",
+        "Xb:5/1",
+        "Xb:18446744073709551617/3",
+        "Xb:-1267650600228229401496703205376/12157665459056928801",
+        "Xb:1000000000000000000000000000000/7",
+        "Xb:9223372036854775807/1",
+        "Xb:-9223372036854775808/1",
+        "Xb:1/-9223372036854775808",
+        "Xb:2147483647/2147483646",
+        "Xb:-1/6"
+      ],
+      "args": [
+        "long"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.subtract(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "receivers": [
+        "Xb:0/1",
+        "Xb:1/1",
+        "Xb:-1/1",
+        "Xb:1/2",
+        "Xb:-3/4",
+        "Xb:2/3",
+        "Xb:7/-3",
+        "Xb:6/4",
+        "Xb:5/1",
+        "Xb:18446744073709551617/3",
+        "Xb:-1267650600228229401496703205376/12157665459056928801",
+        "Xb:1000000000000000000000000000000/7",
+        "Xb:9223372036854775807/1",
+        "Xb:-9223372036854775808/1",
+        "Xb:1/-9223372036854775808",
+        "Xb:2147483647/2147483646",
+        "Xb:-1/6"
+      ],
+      "args": [
+        {
+          "one_of": [
+            "Xb:0/1",
+            "Xb:1/1",
+            "Xb:-1/1",
+            "Xb:1/2",
+            "Xb:-3/4",
+            "Xb:2/3",
+            "Xb:7/-3",
+            "Xb:6/4",
+            "Xb:5/1",
+            "Xb:18446744073709551617/3",
+            "Xb:-1267650600228229401496703205376/12157665459056928801",
+            "Xb:1000000000000000000000000000000/7",
+            "Xb:9223372036854775807/1",
+            "Xb:-9223372036854775808/1",
+            "Xb:1/-9223372036854775808",
+            "Xb:2147483647/2147483646",
+            "Xb:-1/6",
+            "N"
+          ]
+        }
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.subtract(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "receivers": [
+        "Xb:0/1",
+        "Xb:1/1",
+        "Xb:-1/1",
+        "Xb:1/2",
+        "Xb:-3/4",
+        "Xb:2/3",
+        "Xb:7/-3",
+        "Xb:6/4",
+        "Xb:5/1",
+        "Xb:18446744073709551617/3",
+        "Xb:-1267650600228229401496703205376/12157665459056928801",
+        "Xb:1000000000000000000000000000000/7",
+        "Xb:9223372036854775807/1",
+        "Xb:-9223372036854775808/1",
+        "Xb:1/-9223372036854775808",
+        "Xb:2147483647/2147483646",
+        "Xb:-1/6"
+      ],
+      "args": [
+        {
+          "one_of": [
+            "G0",
+            "G1",
+            "G-1",
+            "G7",
+            "G-12",
+            "G18446744073709551616",
+            "G-10000000000000000000000000",
+            "G-9223372036854775808",
+            "N"
+          ]
+        }
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.subtract(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "receivers": [
+        "Xb:0/1",
+        "Xb:1/1",
+        "Xb:-1/1",
+        "Xb:1/2",
+        "Xb:-3/4",
+        "Xb:2/3",
+        "Xb:7/-3",
+        "Xb:6/4",
+        "Xb:5/1",
+        "Xb:18446744073709551617/3",
+        "Xb:-1267650600228229401496703205376/12157665459056928801",
+        "Xb:1000000000000000000000000000000/7",
+        "Xb:9223372036854775807/1",
+        "Xb:-9223372036854775808/1",
+        "Xb:1/-9223372036854775808",
+        "Xb:2147483647/2147483646",
+        "Xb:-1/6"
+      ],
+      "args": [
+        "int"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.subtract(J)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "receivers": [
+        "Xb:0/1",
+        "Xb:1/1",
+        "Xb:-1/1",
+        "Xb:1/2",
+        "Xb:-3/4",
+        "Xb:2/3",
+        "Xb:7/-3",
+        "Xb:6/4",
+        "Xb:5/1",
+        "Xb:18446744073709551617/3",
+        "Xb:-1267650600228229401496703205376/12157665459056928801",
+        "Xb:1000000000000000000000000000000/7",
+        "Xb:9223372036854775807/1",
+        "Xb:-9223372036854775808/1",
+        "Xb:1/-9223372036854775808",
+        "Xb:2147483647/2147483646",
+        "Xb:-1/6"
+      ],
+      "args": [
+        "long"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.multiply(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "receivers": [
+        "Xb:0/1",
+        "Xb:1/1",
+        "Xb:-1/1",
+        "Xb:1/2",
+        "Xb:-3/4",
+        "Xb:2/3",
+        "Xb:7/-3",
+        "Xb:6/4",
+        "Xb:5/1",
+        "Xb:18446744073709551617/3",
+        "Xb:-1267650600228229401496703205376/12157665459056928801",
+        "Xb:1000000000000000000000000000000/7",
+        "Xb:9223372036854775807/1",
+        "Xb:-9223372036854775808/1",
+        "Xb:1/-9223372036854775808",
+        "Xb:2147483647/2147483646",
+        "Xb:-1/6"
+      ],
+      "args": [
+        {
+          "one_of": [
+            "Xb:0/1",
+            "Xb:1/1",
+            "Xb:-1/1",
+            "Xb:1/2",
+            "Xb:-3/4",
+            "Xb:2/3",
+            "Xb:7/-3",
+            "Xb:6/4",
+            "Xb:5/1",
+            "Xb:18446744073709551617/3",
+            "Xb:-1267650600228229401496703205376/12157665459056928801",
+            "Xb:1000000000000000000000000000000/7",
+            "Xb:9223372036854775807/1",
+            "Xb:-9223372036854775808/1",
+            "Xb:1/-9223372036854775808",
+            "Xb:2147483647/2147483646",
+            "Xb:-1/6",
+            "N"
+          ]
+        }
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.multiply(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "receivers": [
+        "Xb:0/1",
+        "Xb:1/1",
+        "Xb:-1/1",
+        "Xb:1/2",
+        "Xb:-3/4",
+        "Xb:2/3",
+        "Xb:7/-3",
+        "Xb:6/4",
+        "Xb:5/1",
+        "Xb:18446744073709551617/3",
+        "Xb:-1267650600228229401496703205376/12157665459056928801",
+        "Xb:1000000000000000000000000000000/7",
+        "Xb:9223372036854775807/1",
+        "Xb:-9223372036854775808/1",
+        "Xb:1/-9223372036854775808",
+        "Xb:2147483647/2147483646",
+        "Xb:-1/6"
+      ],
+      "args": [
+        {
+          "one_of": [
+            "G0",
+            "G1",
+            "G-1",
+            "G7",
+            "G-12",
+            "G18446744073709551616",
+            "G-10000000000000000000000000",
+            "G-9223372036854775808",
+            "N"
+          ]
+        }
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.multiply(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "receivers": [
+        "Xb:0/1",
+        "Xb:1/1",
+        "Xb:-1/1",
+        "Xb:1/2",
+        "Xb:-3/4",
+        "Xb:2/3",
+        "Xb:7/-3",
+        "Xb:6/4",
+        "Xb:5/1",
+        "Xb:18446744073709551617/3",
+        "Xb:-1267650600228229401496703205376/12157665459056928801",
+        "Xb:1000000000000000000000000000000/7",
+        "Xb:9223372036854775807/1",
+        "Xb:-9223372036854775808/1",
+        "Xb:1/-9223372036854775808",
+        "Xb:2147483647/2147483646",
+        "Xb:-1/6"
+      ],
+      "args": [
+        "int"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.multiply(J)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "receivers": [
+        "Xb:0/1",
+        "Xb:1/1",
+        "Xb:-1/1",
+        "Xb:1/2",
+        "Xb:-3/4",
+        "Xb:2/3",
+        "Xb:7/-3",
+        "Xb:6/4",
+        "Xb:5/1",
+        "Xb:18446744073709551617/3",
+        "Xb:-1267650600228229401496703205376/12157665459056928801",
+        "Xb:1000000000000000000000000000000/7",
+        "Xb:9223372036854775807/1",
+        "Xb:-9223372036854775808/1",
+        "Xb:1/-9223372036854775808",
+        "Xb:2147483647/2147483646",
+        "Xb:-1/6"
+      ],
+      "args": [
+        "long"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.divide(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "receivers": [
+        "Xb:0/1",
+        "Xb:1/1",
+        "Xb:-1/1",
+        "Xb:1/2",
+        "Xb:-3/4",
+        "Xb:2/3",
+        "Xb:7/-3",
+        "Xb:6/4",
+        "Xb:5/1",
+        "Xb:18446744073709551617/3",
+        "Xb:-1267650600228229401496703205376/12157665459056928801",
+        "Xb:1000000000000000000000000000000/7",
+        "Xb:9223372036854775807/1",
+        "Xb:-9223372036854775808/1",
+        "Xb:1/-9223372036854775808",
+        "Xb:2147483647/2147483646",
+        "Xb:-1/6"
+      ],
+      "args": [
+        {
+          "one_of": [
+            "Xb:0/1",
+            "Xb:1/1",
+            "Xb:-1/1",
+            "Xb:1/2",
+            "Xb:-3/4",
+            "Xb:2/3",
+            "Xb:7/-3",
+            "Xb:6/4",
+            "Xb:5/1",
+            "Xb:18446744073709551617/3",
+            "Xb:-1267650600228229401496703205376/12157665459056928801",
+            "Xb:1000000000000000000000000000000/7",
+            "Xb:9223372036854775807/1",
+            "Xb:-9223372036854775808/1",
+            "Xb:1/-9223372036854775808",
+            "Xb:2147483647/2147483646",
+            "Xb:-1/6",
+            "N"
+          ]
+        }
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.divide(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "receivers": [
+        "Xb:0/1",
+        "Xb:1/1",
+        "Xb:-1/1",
+        "Xb:1/2",
+        "Xb:-3/4",
+        "Xb:2/3",
+        "Xb:7/-3",
+        "Xb:6/4",
+        "Xb:5/1",
+        "Xb:18446744073709551617/3",
+        "Xb:-1267650600228229401496703205376/12157665459056928801",
+        "Xb:1000000000000000000000000000000/7",
+        "Xb:9223372036854775807/1",
+        "Xb:-9223372036854775808/1",
+        "Xb:1/-9223372036854775808",
+        "Xb:2147483647/2147483646",
+        "Xb:-1/6"
+      ],
+      "args": [
+        {
+          "one_of": [
+            "G0",
+            "G1",
+            "G-1",
+            "G7",
+            "G-12",
+            "G18446744073709551616",
+            "G-10000000000000000000000000",
+            "G-9223372036854775808",
+            "N"
+          ]
+        }
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.divide(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "receivers": [
+        "Xb:0/1",
+        "Xb:1/1",
+        "Xb:-1/1",
+        "Xb:1/2",
+        "Xb:-3/4",
+        "Xb:2/3",
+        "Xb:7/-3",
+        "Xb:6/4",
+        "Xb:5/1",
+        "Xb:18446744073709551617/3",
+        "Xb:-1267650600228229401496703205376/12157665459056928801",
+        "Xb:1000000000000000000000000000000/7",
+        "Xb:9223372036854775807/1",
+        "Xb:-9223372036854775808/1",
+        "Xb:1/-9223372036854775808",
+        "Xb:2147483647/2147483646",
+        "Xb:-1/6"
+      ],
+      "args": [
+        "int"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.divide(J)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "receivers": [
+        "Xb:0/1",
+        "Xb:1/1",
+        "Xb:-1/1",
+        "Xb:1/2",
+        "Xb:-3/4",
+        "Xb:2/3",
+        "Xb:7/-3",
+        "Xb:6/4",
+        "Xb:5/1",
+        "Xb:18446744073709551617/3",
+        "Xb:-1267650600228229401496703205376/12157665459056928801",
+        "Xb:1000000000000000000000000000000/7",
+        "Xb:9223372036854775807/1",
+        "Xb:-9223372036854775808/1",
+        "Xb:1/-9223372036854775808",
+        "Xb:2147483647/2147483646",
+        "Xb:-1/6"
+      ],
+      "args": [
+        "long"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.negate()Lorg/apache/commons/math3/fraction/BigFraction;",
+      "receivers": [
+        "Xb:0/1",
+        "Xb:1/1",
+        "Xb:-1/1",
+        "Xb:1/2",
+        "Xb:-3/4",
+        "Xb:2/3",
+        "Xb:7/-3",
+        "Xb:6/4",
+        "Xb:5/1",
+        "Xb:18446744073709551617/3",
+        "Xb:-1267650600228229401496703205376/12157665459056928801",
+        "Xb:1000000000000000000000000000000/7",
+        "Xb:9223372036854775807/1",
+        "Xb:-9223372036854775808/1",
+        "Xb:1/-9223372036854775808",
+        "Xb:2147483647/2147483646",
+        "Xb:-1/6"
+      ],
+      "args": []
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.abs()Lorg/apache/commons/math3/fraction/BigFraction;",
+      "receivers": [
+        "Xb:0/1",
+        "Xb:1/1",
+        "Xb:-1/1",
+        "Xb:1/2",
+        "Xb:-3/4",
+        "Xb:2/3",
+        "Xb:7/-3",
+        "Xb:6/4",
+        "Xb:5/1",
+        "Xb:18446744073709551617/3",
+        "Xb:-1267650600228229401496703205376/12157665459056928801",
+        "Xb:1000000000000000000000000000000/7",
+        "Xb:9223372036854775807/1",
+        "Xb:-9223372036854775808/1",
+        "Xb:1/-9223372036854775808",
+        "Xb:2147483647/2147483646",
+        "Xb:-1/6"
+      ],
+      "args": []
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.reciprocal()Lorg/apache/commons/math3/fraction/BigFraction;",
+      "receivers": [
+        "Xb:0/1",
+        "Xb:1/1",
+        "Xb:-1/1",
+        "Xb:1/2",
+        "Xb:-3/4",
+        "Xb:2/3",
+        "Xb:7/-3",
+        "Xb:6/4",
+        "Xb:5/1",
+        "Xb:18446744073709551617/3",
+        "Xb:-1267650600228229401496703205376/12157665459056928801",
+        "Xb:1000000000000000000000000000000/7",
+        "Xb:9223372036854775807/1",
+        "Xb:-9223372036854775808/1",
+        "Xb:1/-9223372036854775808",
+        "Xb:2147483647/2147483646",
+        "Xb:-1/6"
+      ],
+      "args": []
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.reduce()Lorg/apache/commons/math3/fraction/BigFraction;",
+      "receivers": [
+        "Xb:0/1",
+        "Xb:1/1",
+        "Xb:-1/1",
+        "Xb:1/2",
+        "Xb:-3/4",
+        "Xb:2/3",
+        "Xb:7/-3",
+        "Xb:6/4",
+        "Xb:5/1",
+        "Xb:18446744073709551617/3",
+        "Xb:-1267650600228229401496703205376/12157665459056928801",
+        "Xb:1000000000000000000000000000000/7",
+        "Xb:9223372036854775807/1",
+        "Xb:-9223372036854775808/1",
+        "Xb:1/-9223372036854775808",
+        "Xb:2147483647/2147483646",
+        "Xb:-1/6"
+      ],
+      "args": []
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.toString()Ljava/lang/String;",
+      "receivers": [
+        "Xb:0/1",
+        "Xb:1/1",
+        "Xb:-1/1",
+        "Xb:1/2",
+        "Xb:-3/4",
+        "Xb:2/3",
+        "Xb:7/-3",
+        "Xb:6/4",
+        "Xb:5/1",
+        "Xb:18446744073709551617/3",
+        "Xb:-1267650600228229401496703205376/12157665459056928801",
+        "Xb:1000000000000000000000000000000/7",
+        "Xb:9223372036854775807/1",
+        "Xb:-9223372036854775808/1",
+        "Xb:1/-9223372036854775808",
+        "Xb:2147483647/2147483646",
+        "Xb:-1/6"
+      ],
+      "args": []
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.compareTo(Lorg/apache/commons/math3/fraction/BigFraction;)I",
+      "receivers": [
+        "Xb:0/1",
+        "Xb:1/1",
+        "Xb:-1/1",
+        "Xb:1/2",
+        "Xb:-3/4",
+        "Xb:2/3",
+        "Xb:7/-3",
+        "Xb:6/4",
+        "Xb:5/1",
+        "Xb:18446744073709551617/3",
+        "Xb:-1267650600228229401496703205376/12157665459056928801",
+        "Xb:1000000000000000000000000000000/7",
+        "Xb:9223372036854775807/1",
+        "Xb:-9223372036854775808/1",
+        "Xb:1/-9223372036854775808",
+        "Xb:2147483647/2147483646",
+        "Xb:-1/6"
+      ],
+      "args": [
+        {
+          "one_of": [
+            "Xb:0/1",
+            "Xb:1/1",
+            "Xb:-1/1",
+            "Xb:1/2",
+            "Xb:-3/4",
+            "Xb:2/3",
+            "Xb:7/-3",
+            "Xb:6/4",
+            "Xb:5/1",
+            "Xb:18446744073709551617/3",
+            "Xb:-1267650600228229401496703205376/12157665459056928801",
+            "Xb:1000000000000000000000000000000/7",
+            "Xb:9223372036854775807/1",
+            "Xb:-9223372036854775808/1",
+            "Xb:1/-9223372036854775808",
+            "Xb:2147483647/2147483646",
+            "Xb:-1/6"
+          ]
+        }
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.equals(Ljava/lang/Object;)Z",
+      "receivers": [
+        "Xb:0/1",
+        "Xb:1/1",
+        "Xb:-1/1",
+        "Xb:1/2",
+        "Xb:-3/4",
+        "Xb:2/3",
+        "Xb:7/-3",
+        "Xb:6/4",
+        "Xb:5/1",
+        "Xb:18446744073709551617/3",
+        "Xb:-1267650600228229401496703205376/12157665459056928801",
+        "Xb:1000000000000000000000000000000/7",
+        "Xb:9223372036854775807/1",
+        "Xb:-9223372036854775808/1",
+        "Xb:1/-9223372036854775808",
+        "Xb:2147483647/2147483646",
+        "Xb:-1/6"
+      ],
+      "args": [
+        {
+          "one_of": [
+            "Xb:0/1",
+            "Xb:1/1",
+            "Xb:-1/1",
+            "Xb:1/2",
+            "Xb:-3/4",
+            "Xb:2/3",
+            "Xb:7/-3",
+            "Xb:6/4",
+            "Xb:5/1",
+            "Xb:18446744073709551617/3",
+            "Xb:-1267650600228229401496703205376/12157665459056928801",
+            "Xb:1000000000000000000000000000000/7",
+            "Xb:9223372036854775807/1",
+            "Xb:-9223372036854775808/1",
+            "Xb:1/-9223372036854775808",
+            "Xb:2147483647/2147483646",
+            "Xb:-1/6",
+            "N",
+            "G5",
+            "I5"
+          ]
+        }
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.pow(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "receivers": [
+        "Xb:0/1",
+        "Xb:1/1",
+        "Xb:-1/1",
+        "Xb:1/2",
+        "Xb:-3/4",
+        "Xb:2/3",
+        "Xb:7/-3",
+        "Xb:6/4",
+        "Xb:5/1",
+        "Xb:18446744073709551617/3",
+        "Xb:-1267650600228229401496703205376/12157665459056928801",
+        "Xb:1000000000000000000000000000000/7",
+        "Xb:9223372036854775807/1",
+        "Xb:-9223372036854775808/1",
+        "Xb:1/-9223372036854775808",
+        "Xb:2147483647/2147483646",
+        "Xb:-1/6"
+      ],
+      "args": [
+        {
+          "one_of": [
+            "I-1000",
+            "I-64",
+            "I-5",
+            "I-3",
+            "I-2",
+            "I-1",
+            "I0",
+            "I1",
+            "I2",
+            "I3",
+            "I5",
+            "I10",
+            "I63",
+            "I64",
+            "I1000",
+            "I1001",
+            "I-2147483648"
+          ]
+        }
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.pow(J)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "receivers": [
+        "Xb:0/1",
+        "Xb:1/1",
+        "Xb:-1/1",
+        "Xb:1/2",
+        "Xb:-3/4",
+        "Xb:2/3",
+        "Xb:7/-3",
+        "Xb:6/4",
+        "Xb:5/1",
+        "Xb:18446744073709551617/3",
+        "Xb:-1267650600228229401496703205376/12157665459056928801",
+        "Xb:1000000000000000000000000000000/7",
+        "Xb:9223372036854775807/1",
+        "Xb:-9223372036854775808/1",
+        "Xb:1/-9223372036854775808",
+        "Xb:2147483647/2147483646",
+        "Xb:-1/6"
+      ],
+      "args": [
+        {
+          "one_of": [
+            "J-1000",
+            "J-64",
+            "J-5",
+            "J-3",
+            "J-2",
+            "J-1",
+            "J0",
+            "J1",
+            "J2",
+            "J3",
+            "J5",
+            "J10",
+            "J63",
+            "J64",
+            "J1000",
+            "J-9223372036854775808"
+          ]
+        }
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.fraction.BigFraction.pow(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "receivers": [
+        "Xb:0/1",
+        "Xb:1/1",
+        "Xb:-1/1",
+        "Xb:1/2",
+        "Xb:-3/4",
+        "Xb:2/3",
+        "Xb:7/-3",
+        "Xb:6/4",
+        "Xb:5/1",
+        "Xb:18446744073709551617/3",
+        "Xb:-1267650600228229401496703205376/12157665459056928801",
+        "Xb:1000000000000000000000000000000/7",
+        "Xb:9223372036854775807/1",
+        "Xb:-9223372036854775808/1",
+        "Xb:1/-9223372036854775808",
+        "Xb:2147483647/2147483646",
+        "Xb:-1/6"
+      ],
+      "args": [
+        {
+          "one_of": [
+            "G-1000",
+            "G-64",
+            "G-5",
+            "G-3",
+            "G-2",
+            "G-1",
+            "G0",
+            "G1",
+            "G2",
+            "G3",
+            "G5",
+            "G10",
+            "G63",
+            "G64",
+            "G1000",
+            "N"
+          ]
+        }
+      ]
+    }
+  ]
+}

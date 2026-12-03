@@ -1,0 +1,70 @@
+{
+  "kind": "split",
+  "rationale": "BigFraction's arithmetic is written out case by case: each of the sixteen operations has its own shortcuts for zero operands, equal denominators or a zero result (returning this, the operand, or the ZERO constant), the int and long overloads go through the BigInteger ones, and the three pow overloads use two different power routines (BigInteger.pow and ArithmeticUtils.pow). The normal form (lowest terms, sign on the numerator, zero as 0/1, ZeroException for a zero denominator) lives in the constructor. The split computes every result as one unreduced pair of BigIntegers in the glue, the plain textbook formula with no shortcuts, and one child, N8 (BigRationals.of), makes the normal form: the single place for reduction, sign and the zero-denominator policy. The null and divide-by-zero checks stay in the glue with their exception types. compareTo, equals and toString read the normal form and stay as they are.",
+  "glue": {
+    "sources": [],
+    "classes": [],
+    "rewrites": {
+      "org.apache.commons.math3.fraction.BigFraction": {
+        "public static BigFraction getReducedFraction(final int numerator,": "return BigRationals.of(BigInteger.valueOf(numerator), BigInteger.valueOf(denominator));",
+        "public BigFraction add(final BigInteger bg)": "if (bg == null) {\n    throw new NullArgumentException();\n}\nreturn BigRationals.of(numerator.add(denominator.multiply(bg)), denominator);",
+        "public BigFraction add(final int i)": "return BigRationals.of(numerator.add(denominator.multiply(BigInteger.valueOf(i))), denominator);",
+        "public BigFraction add(final long l)": "return BigRationals.of(numerator.add(denominator.multiply(BigInteger.valueOf(l))), denominator);",
+        "public BigFraction add(final BigFraction fraction)": "if (fraction == null) {\n    throw new NullArgumentException();\n}\nreturn BigRationals.of(numerator.multiply(fraction.denominator).add(fraction.numerator.multiply(denominator)),\n                       denominator.multiply(fraction.denominator));",
+        "public BigFraction subtract(final BigInteger bg)": "if (bg == null) {\n    throw new NullArgumentException();\n}\nreturn BigRationals.of(numerator.subtract(denominator.multiply(bg)), denominator);",
+        "public BigFraction subtract(final int i)": "return BigRationals.of(numerator.subtract(denominator.multiply(BigInteger.valueOf(i))), denominator);",
+        "public BigFraction subtract(final long l)": "return BigRationals.of(numerator.subtract(denominator.multiply(BigInteger.valueOf(l))), denominator);",
+        "public BigFraction subtract(final BigFraction fraction)": "if (fraction == null) {\n    throw new NullArgumentException();\n}\nreturn BigRationals.of(numerator.multiply(fraction.denominator).subtract(fraction.numerator.multiply(denominator)),\n                       denominator.multiply(fraction.denominator));",
+        "public BigFraction multiply(final BigInteger bg)": "if (bg == null) {\n    throw new NullArgumentException();\n}\nreturn BigRationals.of(numerator.multiply(bg), denominator);",
+        "public BigFraction multiply(final int i)": "return BigRationals.of(numerator.multiply(BigInteger.valueOf(i)), denominator);",
+        "public BigFraction multiply(final long l)": "return BigRationals.of(numerator.multiply(BigInteger.valueOf(l)), denominator);",
+        "public BigFraction multiply(final BigFraction fraction)": "if (fraction == null) {\n    throw new NullArgumentException();\n}\nreturn BigRationals.of(numerator.multiply(fraction.numerator), denominator.multiply(fraction.denominator));",
+        "public BigFraction divide(final BigInteger bg)": "if (bg == null) {\n    throw new NullArgumentException();\n}\nif (bg.signum() == 0) {\n    throw new MathArithmeticException();\n}\nreturn BigRationals.of(numerator, denominator.multiply(bg));",
+        "public BigFraction divide(final int i)": "if (i == 0) {\n    throw new MathArithmeticException();\n}\nreturn BigRationals.of(numerator, denominator.multiply(BigInteger.valueOf(i)));",
+        "public BigFraction divide(final long l)": "if (l == 0) {\n    throw new MathArithmeticException();\n}\nreturn BigRationals.of(numerator, denominator.multiply(BigInteger.valueOf(l)));",
+        "public BigFraction divide(final BigFraction fraction)": "if (fraction == null) {\n    throw new NullArgumentException();\n}\nif (fraction.numerator.signum() == 0) {\n    throw new MathArithmeticException();\n}\nreturn BigRationals.of(numerator.multiply(fraction.denominator), denominator.multiply(fraction.numerator));",
+        "public BigFraction negate()": "return BigRationals.of(numerator.negate(), denominator);",
+        "public BigFraction abs()": "return BigRationals.of(numerator.abs(), denominator);",
+        "public BigFraction reciprocal()": "return BigRationals.of(denominator, numerator);",
+        "public BigFraction reduce()": "return BigRationals.of(numerator, denominator);",
+        "public BigFraction pow(final int exponent)": "return pow(BigInteger.valueOf(exponent));",
+        "public BigFraction pow(final long exponent)": "return pow(BigInteger.valueOf(exponent));",
+        "public BigFraction pow(final BigInteger exponent)": "final int k = exponent.abs().intValueExact();\nfinal BigInteger n = numerator.pow(k);\nfinal BigInteger d = denominator.pow(k);\nreturn exponent.signum() < 0 ? BigRationals.of(d, n) : BigRationals.of(n, d);"
+      }
+    }
+  },
+  "children": {
+    "N8": {
+      "interface": [
+        "org.apache.commons.math3.fraction.BigRationals.of(Ljava/math/BigInteger;Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;"
+      ],
+      "owns": [
+        "normal form of BigFraction",
+        "zero denominator policy"
+      ],
+      "contract": {
+        "lean": "contracts/BigRationals.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W3/lean/BigFrac.lean"
+        ],
+        "cases": "contracts/of.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/BigRationals.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.fraction.BigRationals"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/OfOracle.java"
+    ],
+    "class": "examples.math3.w3.OfOracle"
+  }
+}

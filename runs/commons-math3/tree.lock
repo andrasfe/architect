@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "hybrid": 5,
+  "hybrid": 9,
   "nodes": {
     "N0": {
       "contract": {
@@ -20,7 +20,24 @@
           "R2",
           "R20",
           "R21",
+          "R22",
+          "R23",
+          "R24",
+          "R25",
+          "R26",
+          "R27",
+          "R28",
+          "R29",
           "R3",
+          "R30",
+          "R31",
+          "R32",
+          "R33",
+          "R34",
+          "R35",
+          "R36",
+          "R37",
+          "R38",
           "R4",
           "R5",
           "R6",
@@ -57,6 +74,49 @@
         "sources": []
       },
       "interface": [
+        "org.apache.commons.math3.complex.Complex.abs()D",
+        "org.apache.commons.math3.complex.Complex.add(D)Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.add(Lorg/apache/commons/math3/complex/Complex;)Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.conjugate()Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.divide(D)Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.divide(Lorg/apache/commons/math3/complex/Complex;)Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.equals(Ljava/lang/Object;)Z",
+        "org.apache.commons.math3.complex.Complex.isInfinite()Z",
+        "org.apache.commons.math3.complex.Complex.isNaN()Z",
+        "org.apache.commons.math3.complex.Complex.multiply(D)Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.multiply(I)Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.multiply(Lorg/apache/commons/math3/complex/Complex;)Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.negate()Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.reciprocal()Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.subtract(D)Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.subtract(Lorg/apache/commons/math3/complex/Complex;)Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.fraction.BigFraction.abs()Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.add(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.add(J)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.add(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.add(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.compareTo(Lorg/apache/commons/math3/fraction/BigFraction;)I",
+        "org.apache.commons.math3.fraction.BigFraction.divide(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.divide(J)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.divide(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.divide(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.equals(Ljava/lang/Object;)Z",
+        "org.apache.commons.math3.fraction.BigFraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.multiply(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.multiply(J)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.multiply(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.multiply(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.negate()Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.pow(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.pow(J)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.pow(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.reciprocal()Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.reduce()Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.subtract(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.subtract(J)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.subtract(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.subtract(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.toString()Ljava/lang/String;",
         "org.apache.commons.math3.fraction.Fraction.abs()Lorg/apache/commons/math3/fraction/Fraction;",
         "org.apache.commons.math3.fraction.Fraction.add(I)Lorg/apache/commons/math3/fraction/Fraction;",
         "org.apache.commons.math3.fraction.Fraction.add(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;",
@@ -94,7 +154,9 @@
         "children": [
           "N1",
           "N2",
-          "N4"
+          "N4",
+          "N7",
+          "N9"
         ],
         "digest": "2d11daf7f8d8256316c666cda14025314f649505b01b1604015b0a5a28fccfd8",
         "proposal": "nodes/N0/records/30b222c5c2462b0d"
@@ -132,6 +194,42 @@
         "org.apache.commons.math3.fraction.Rationals.of(JJ)Lorg/apache/commons/math3/fraction/Fraction;"
       ],
       "parent": "N0",
+      "status": "leaf"
+    },
+    "N10": {
+      "contract": {
+        "cases": "nodes/N10/contract/contracts/scaled.cases.json",
+        "check_digest": "83912ca661871fc827a43ce1e54bc131b48c3d73aac03d8d315f7c7901726ea2",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean"
+        ],
+        "digest": "a1ac047452e6e36194b4523eafcdb8d56d9b266d28cc2d9c7a9a8642c4426abd",
+        "kind": "child",
+        "lean": "nodes/N10/contract/contracts/Scaled.lean",
+        "oracle_class": "examples.math3.w4.ScaledOracle",
+        "oracle_sources": [
+          "nodes/N10/contract/contracts/ScaledOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.complex.Scaled"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N10/impl/witness/Scaled.java": "e6a5eeb3537ee0c65a46c0a4c4d44439c4a04b218ad94a0ef9f00830c9097a21"
+        },
+        "sources": [
+          "nodes/N10/impl/witness/Scaled.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.complex.Scaled.quotient(DDDD)[D",
+        "org.apache.commons.math3.complex.Scaled.inverse(DD)[D",
+        "org.apache.commons.math3.complex.Scaled.modulus(DD)D"
+      ],
+      "parent": "N9",
       "status": "leaf"
     },
     "N2": {
@@ -426,6 +524,304 @@
       ],
       "parent": "N4",
       "status": "leaf"
+    },
+    "N7": {
+      "contract": {
+        "cases": "harvest/waves/W3/cases.json",
+        "check_digest": "b20fa0fff729abde4e38dd0e3386106648aea674359bde1f251d8c25a93ba50f",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W3/lean/BigFrac.lean",
+          "harvest/waves/W3/statements/R23.lean",
+          "harvest/waves/W3/statements/R24.lean",
+          "harvest/waves/W3/statements/R25.lean",
+          "harvest/waves/W3/statements/R26.lean",
+          "harvest/waves/W3/statements/R27.lean",
+          "harvest/waves/W3/statements/R28.lean",
+          "harvest/waves/W3/statements/R29.lean",
+          "harvest/waves/W3/statements/R30.lean"
+        ],
+        "digest": "74dbc05ba8807123dbfd3506d692919e9a2786da01294f001f72ac0f4a150111",
+        "kind": "child",
+        "lean": "harvest/waves/W3/statements/R22.lean",
+        "oracle_class": "examples.math3.w3.BigOracle",
+        "oracle_sources": [
+          "harvest/waves/W3/oracle/examples/math3/w3/BigOracle.java"
+        ],
+        "statements": [
+          "R22",
+          "R23",
+          "R24",
+          "R25",
+          "R26",
+          "R27",
+          "R28",
+          "R29",
+          "R30"
+        ]
+      },
+      "extension": [
+        "R22",
+        "R23",
+        "R24",
+        "R25",
+        "R26",
+        "R27",
+        "R28",
+        "R29",
+        "R30"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "env:default-locale",
+          "serialization:java-serialization",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$lnMant.LN_MANT",
+          "static:org.apache.commons.math3.util.FastMath.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.util.FastMath.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.LN_MANT"
+        ],
+        "network": [],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [],
+        "rewrites": {
+          "org.apache.commons.math3.fraction.BigFraction": {
+            "public BigFraction abs()": "return BigRationals.of(numerator.abs(), denominator);",
+            "public BigFraction add(final BigFraction fraction)": "if (fraction == null) {\n    throw new NullArgumentException();\n}\nreturn BigRationals.of(numerator.multiply(fraction.denominator).add(fraction.numerator.multiply(denominator)),\n                       denominator.multiply(fraction.denominator));",
+            "public BigFraction add(final BigInteger bg)": "if (bg == null) {\n    throw new NullArgumentException();\n}\nreturn BigRationals.of(numerator.add(denominator.multiply(bg)), denominator);",
+            "public BigFraction add(final int i)": "return BigRationals.of(numerator.add(denominator.multiply(BigInteger.valueOf(i))), denominator);",
+            "public BigFraction add(final long l)": "return BigRationals.of(numerator.add(denominator.multiply(BigInteger.valueOf(l))), denominator);",
+            "public BigFraction divide(final BigFraction fraction)": "if (fraction == null) {\n    throw new NullArgumentException();\n}\nif (fraction.numerator.signum() == 0) {\n    throw new MathArithmeticException();\n}\nreturn BigRationals.of(numerator.multiply(fraction.denominator), denominator.multiply(fraction.numerator));",
+            "public BigFraction divide(final BigInteger bg)": "if (bg == null) {\n    throw new NullArgumentException();\n}\nif (bg.signum() == 0) {\n    throw new MathArithmeticException();\n}\nreturn BigRationals.of(numerator, denominator.multiply(bg));",
+            "public BigFraction divide(final int i)": "if (i == 0) {\n    throw new MathArithmeticException();\n}\nreturn BigRationals.of(numerator, denominator.multiply(BigInteger.valueOf(i)));",
+            "public BigFraction divide(final long l)": "if (l == 0) {\n    throw new MathArithmeticException();\n}\nreturn BigRationals.of(numerator, denominator.multiply(BigInteger.valueOf(l)));",
+            "public BigFraction multiply(final BigFraction fraction)": "if (fraction == null) {\n    throw new NullArgumentException();\n}\nreturn BigRationals.of(numerator.multiply(fraction.numerator), denominator.multiply(fraction.denominator));",
+            "public BigFraction multiply(final BigInteger bg)": "if (bg == null) {\n    throw new NullArgumentException();\n}\nreturn BigRationals.of(numerator.multiply(bg), denominator);",
+            "public BigFraction multiply(final int i)": "return BigRationals.of(numerator.multiply(BigInteger.valueOf(i)), denominator);",
+            "public BigFraction multiply(final long l)": "return BigRationals.of(numerator.multiply(BigInteger.valueOf(l)), denominator);",
+            "public BigFraction negate()": "return BigRationals.of(numerator.negate(), denominator);",
+            "public BigFraction pow(final BigInteger exponent)": "final int k = exponent.abs().intValueExact();\nfinal BigInteger n = numerator.pow(k);\nfinal BigInteger d = denominator.pow(k);\nreturn exponent.signum() < 0 ? BigRationals.of(d, n) : BigRationals.of(n, d);",
+            "public BigFraction pow(final int exponent)": "return pow(BigInteger.valueOf(exponent));",
+            "public BigFraction pow(final long exponent)": "return pow(BigInteger.valueOf(exponent));",
+            "public BigFraction reciprocal()": "return BigRationals.of(denominator, numerator);",
+            "public BigFraction reduce()": "return BigRationals.of(numerator, denominator);",
+            "public BigFraction subtract(final BigFraction fraction)": "if (fraction == null) {\n    throw new NullArgumentException();\n}\nreturn BigRationals.of(numerator.multiply(fraction.denominator).subtract(fraction.numerator.multiply(denominator)),\n                       denominator.multiply(fraction.denominator));",
+            "public BigFraction subtract(final BigInteger bg)": "if (bg == null) {\n    throw new NullArgumentException();\n}\nreturn BigRationals.of(numerator.subtract(denominator.multiply(bg)), denominator);",
+            "public BigFraction subtract(final int i)": "return BigRationals.of(numerator.subtract(denominator.multiply(BigInteger.valueOf(i))), denominator);",
+            "public BigFraction subtract(final long l)": "return BigRationals.of(numerator.subtract(denominator.multiply(BigInteger.valueOf(l))), denominator);",
+            "public static BigFraction getReducedFraction(final int numerator,": "return BigRationals.of(BigInteger.valueOf(numerator), BigInteger.valueOf(denominator));"
+          }
+        },
+        "source_digests": {},
+        "sources": []
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.fraction.BigFraction.abs()Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.add(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.add(J)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.add(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.add(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.compareTo(Lorg/apache/commons/math3/fraction/BigFraction;)I",
+        "org.apache.commons.math3.fraction.BigFraction.divide(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.divide(J)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.divide(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.divide(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.equals(Ljava/lang/Object;)Z",
+        "org.apache.commons.math3.fraction.BigFraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.multiply(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.multiply(J)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.multiply(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.multiply(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.negate()Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.pow(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.pow(J)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.pow(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.reciprocal()Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.reduce()Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.subtract(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.subtract(J)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.subtract(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.subtract(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.toString()Ljava/lang/String;"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N8"
+        ],
+        "digest": "f3531e5aea5092f448b0c0963f7b5bfef5653f7e1442b20fde52ae08c0f41fb1",
+        "proposal": "nodes/N7/records/539a5acf05618b5c"
+      },
+      "status": "frozen"
+    },
+    "N8": {
+      "contract": {
+        "cases": "nodes/N8/contract/contracts/of.cases.json",
+        "check_digest": "a21c888846e04f4007a16a5791c60c95ae42693a2c3c4840f2284ba80f5d6916",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W3/lean/BigFrac.lean"
+        ],
+        "digest": "519ff7faa66cbf0b56216cca7bcfb36b0af4a13ecf6a2fa021b287540f35172a",
+        "kind": "child",
+        "lean": "nodes/N8/contract/contracts/BigRationals.lean",
+        "oracle_class": "examples.math3.w3.OfOracle",
+        "oracle_sources": [
+          "nodes/N8/contract/contracts/OfOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.fraction.BigRationals"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N8/impl/witness/BigRationals.java": "98ba1b30f8fa9ca212cccaea4419b6d983734398c484a5e6fc99b18ab8254acd"
+        },
+        "sources": [
+          "nodes/N8/impl/witness/BigRationals.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.fraction.BigRationals.of(Ljava/math/BigInteger;Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;"
+      ],
+      "parent": "N7",
+      "status": "leaf"
+    },
+    "N9": {
+      "contract": {
+        "cases": "harvest/waves/W4/cases.json",
+        "check_digest": "83e3d4caccf683bfb4b79fa64a6664688cd2d04b25cd205b05a4eeaa676801ce",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W4/statements/R32.lean",
+          "harvest/waves/W4/statements/R33.lean",
+          "harvest/waves/W4/statements/R34.lean",
+          "harvest/waves/W4/statements/R35.lean",
+          "harvest/waves/W4/statements/R36.lean",
+          "harvest/waves/W4/statements/R37.lean",
+          "harvest/waves/W4/statements/R38.lean"
+        ],
+        "digest": "e0c75f604de0306ae8e9440c4db573526cd9931e9aa55f75e60afc8c53b66582",
+        "kind": "child",
+        "lean": "harvest/waves/W4/statements/R31.lean",
+        "oracle_class": "examples.math3.w4.ComplexOracle",
+        "oracle_sources": [
+          "harvest/waves/W4/oracle/examples/math3/w4/ComplexOracle.java"
+        ],
+        "statements": [
+          "R31",
+          "R32",
+          "R33",
+          "R34",
+          "R35",
+          "R36",
+          "R37",
+          "R38"
+        ]
+      },
+      "extension": [
+        "R31",
+        "R32",
+        "R33",
+        "R34",
+        "R35",
+        "R36",
+        "R37",
+        "R38"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "env:default-locale",
+          "serialization:java-serialization",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$lnMant.LN_MANT",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.EIGHTHS",
+          "static:org.apache.commons.math3.util.FastMath.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.util.FastMath.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.util.FastMath.PI_O_4_BITS",
+          "static:org.apache.commons.math3.util.FastMath.RECIP_2PI",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.LN_MANT"
+        ],
+        "network": [],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [],
+        "rewrites": {
+          "org.apache.commons.math3.complex.Complex": {
+            "public Complex add(Complex addend) throws NullArgumentException": "if (addend == null) {\n    throw new NullArgumentException();\n}\nif (isNaN || addend.isNaN) {\n    return NaN;\n}\nreturn createComplex(real + addend.getReal(), imaginary + addend.getImaginary());",
+            "public Complex divide(Complex divisor)": "if (divisor == null) {\n    throw new NullArgumentException();\n}\nif (isNaN || divisor.isNaN) {\n    return NaN;\n}\nfinal double c = divisor.getReal();\nfinal double d = divisor.getImaginary();\nif (c == 0.0 && d == 0.0) {\n    return NaN;\n}\nif (divisor.isInfinite() && !isInfinite()) {\n    return ZERO;\n}\nfinal double[] q = Scaled.quotient(real, imaginary, c, d);\nreturn createComplex(q[0], q[1]);",
+            "public Complex multiply(Complex factor)": "if (factor == null) {\n    throw new NullArgumentException();\n}\nif (isNaN || factor.isNaN) {\n    return NaN;\n}\nif (Double.isInfinite(real) || Double.isInfinite(imaginary) || Double.isInfinite(factor.real) || Double.isInfinite(factor.imaginary)) {\n    return INF;\n}\nreturn createComplex(real * factor.real - imaginary * factor.imaginary, real * factor.imaginary + imaginary * factor.real);",
+            "public Complex reciprocal()": "if (isNaN) {\n    return NaN;\n}\nif (real == 0.0 && imaginary == 0.0) {\n    return INF;\n}\nif (isInfinite) {\n    return ZERO;\n}\nfinal double[] r = Scaled.inverse(real, imaginary);\nreturn createComplex(r[0], r[1]);",
+            "public Complex subtract(Complex subtrahend)": "if (subtrahend == null) {\n    throw new NullArgumentException();\n}\nif (isNaN || subtrahend.isNaN) {\n    return NaN;\n}\nreturn createComplex(real - subtrahend.getReal(), imaginary - subtrahend.getImaginary());",
+            "public boolean equals(Object other)": "if (this == other) {\n    return true;\n}\nif (other instanceof Complex) {\n    final Complex c = (Complex) other;\n    if (c.isNaN) {\n        return isNaN;\n    }\n    return Double.doubleToLongBits(real) == Double.doubleToLongBits(c.real) &&\n           Double.doubleToLongBits(imaginary) == Double.doubleToLongBits(c.imaginary);\n}\nreturn false;",
+            "public double abs()": "if (isNaN) {\n    return Double.NaN;\n}\nif (isInfinite()) {\n    return Double.POSITIVE_INFINITY;\n}\nreturn Scaled.modulus(real, imaginary);"
+          }
+        },
+        "source_digests": {},
+        "sources": []
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.complex.Complex.abs()D",
+        "org.apache.commons.math3.complex.Complex.add(D)Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.add(Lorg/apache/commons/math3/complex/Complex;)Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.conjugate()Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.divide(D)Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.divide(Lorg/apache/commons/math3/complex/Complex;)Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.equals(Ljava/lang/Object;)Z",
+        "org.apache.commons.math3.complex.Complex.isInfinite()Z",
+        "org.apache.commons.math3.complex.Complex.isNaN()Z",
+        "org.apache.commons.math3.complex.Complex.multiply(D)Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.multiply(I)Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.multiply(Lorg/apache/commons/math3/complex/Complex;)Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.negate()Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.reciprocal()Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.subtract(D)Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.subtract(Lorg/apache/commons/math3/complex/Complex;)Lorg/apache/commons/math3/complex/Complex;"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N10"
+        ],
+        "digest": "f7142410340caf63302acbb0ac203c1bd3c61fbf44c321142a7832993f36e1fe",
+        "proposal": "nodes/N9/records/63dee37f9855c702"
+      },
+      "status": "frozen"
     }
   },
   "seed": 20261202

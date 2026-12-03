@@ -8,6 +8,14 @@
     "W2": {
       "cases": "harvest/waves/W2/cases.json",
       "oracle_class": "examples.math3.w2.CountingOracle"
+    },
+    "W3": {
+      "cases": "harvest/waves/W3/cases.json",
+      "oracle_class": "examples.math3.w3.BigOracle"
+    },
+    "W4": {
+      "cases": "harvest/waves/W4/cases.json",
+      "oracle_class": "examples.math3.w4.ComplexOracle"
     }
   },
   "oracle_class": "examples.math3.RootOracle",
@@ -268,6 +276,173 @@
         "harvest/waves/W2/oracle/examples/math3/w2/CountingOracle.java"
       ]
     },
+    "R22": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W3/lean/BigFrac.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.BigFraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/BigFraction;"
+      ],
+      "evidence": [
+        "E200",
+        "E201"
+      ],
+      "group": "W3",
+      "lean": "harvest/waves/W3/statements/R22.lean",
+      "oracle_sources": [
+        "harvest/waves/W3/oracle/examples/math3/w3/BigOracle.java"
+      ]
+    },
+    "R23": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W3/lean/BigFrac.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.BigFraction.add(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.add(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.add(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.add(J)Lorg/apache/commons/math3/fraction/BigFraction;"
+      ],
+      "evidence": [
+        "E202",
+        "E203",
+        "E204"
+      ],
+      "group": "W3",
+      "lean": "harvest/waves/W3/statements/R23.lean",
+      "oracle_sources": [
+        "harvest/waves/W3/oracle/examples/math3/w3/BigOracle.java"
+      ]
+    },
+    "R24": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W3/lean/BigFrac.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.BigFraction.subtract(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.subtract(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.subtract(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.subtract(J)Lorg/apache/commons/math3/fraction/BigFraction;"
+      ],
+      "evidence": [
+        "E205",
+        "E206"
+      ],
+      "group": "W3",
+      "lean": "harvest/waves/W3/statements/R24.lean",
+      "oracle_sources": [
+        "harvest/waves/W3/oracle/examples/math3/w3/BigOracle.java"
+      ]
+    },
+    "R25": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W3/lean/BigFrac.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.BigFraction.multiply(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.multiply(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.multiply(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.multiply(J)Lorg/apache/commons/math3/fraction/BigFraction;"
+      ],
+      "evidence": [
+        "E207",
+        "E208"
+      ],
+      "group": "W3",
+      "lean": "harvest/waves/W3/statements/R25.lean",
+      "oracle_sources": [
+        "harvest/waves/W3/oracle/examples/math3/w3/BigOracle.java"
+      ]
+    },
+    "R26": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W3/lean/BigFrac.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.BigFraction.divide(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.divide(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.divide(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.divide(J)Lorg/apache/commons/math3/fraction/BigFraction;"
+      ],
+      "evidence": [
+        "E209",
+        "E210"
+      ],
+      "group": "W3",
+      "lean": "harvest/waves/W3/statements/R26.lean",
+      "oracle_sources": [
+        "harvest/waves/W3/oracle/examples/math3/w3/BigOracle.java"
+      ]
+    },
+    "R27": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W3/lean/BigFrac.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.BigFraction.negate()Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.abs()Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.reciprocal()Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.reduce()Lorg/apache/commons/math3/fraction/BigFraction;"
+      ],
+      "evidence": [
+        "E200",
+        "E211",
+        "E212",
+        "E213",
+        "E214"
+      ],
+      "group": "W3",
+      "lean": "harvest/waves/W3/statements/R27.lean",
+      "oracle_sources": [
+        "harvest/waves/W3/oracle/examples/math3/w3/BigOracle.java"
+      ]
+    },
+    "R28": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W3/lean/BigFrac.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.BigFraction.pow(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.pow(J)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.pow(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;"
+      ],
+      "evidence": [
+        "E215",
+        "E216",
+        "E217"
+      ],
+      "group": "W3",
+      "lean": "harvest/waves/W3/statements/R28.lean",
+      "oracle_sources": [
+        "harvest/waves/W3/oracle/examples/math3/w3/BigOracle.java"
+      ]
+    },
+    "R29": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W3/lean/BigFrac.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.BigFraction.compareTo(Lorg/apache/commons/math3/fraction/BigFraction;)I",
+        "org.apache.commons.math3.fraction.BigFraction.equals(Ljava/lang/Object;)Z"
+      ],
+      "evidence": [
+        "E218",
+        "E219"
+      ],
+      "group": "W3",
+      "lean": "harvest/waves/W3/statements/R29.lean",
+      "oracle_sources": [
+        "harvest/waves/W3/oracle/examples/math3/w3/BigOracle.java"
+      ]
+    },
     "R3": {
       "depends": [
         "harvest/lean/Fraction.lean"
@@ -281,6 +456,175 @@
       "lean": "harvest/statements/R3.lean",
       "oracle_sources": [
         "harvest/oracle/examples/math3/RootOracle.java"
+      ]
+    },
+    "R30": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W3/lean/BigFrac.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.BigFraction.toString()Ljava/lang/String;"
+      ],
+      "evidence": [
+        "E220"
+      ],
+      "group": "W3",
+      "lean": "harvest/waves/W3/statements/R30.lean",
+      "oracle_sources": [
+        "harvest/waves/W3/oracle/examples/math3/w3/BigOracle.java"
+      ]
+    },
+    "R31": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.complex.Complex.add(Lorg/apache/commons/math3/complex/Complex;)Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.add(D)Lorg/apache/commons/math3/complex/Complex;"
+      ],
+      "evidence": [
+        "E301",
+        "E302"
+      ],
+      "group": "W4",
+      "lean": "harvest/waves/W4/statements/R31.lean",
+      "oracle_sources": [
+        "harvest/waves/W4/oracle/examples/math3/w4/ComplexOracle.java"
+      ]
+    },
+    "R32": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.complex.Complex.subtract(Lorg/apache/commons/math3/complex/Complex;)Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.subtract(D)Lorg/apache/commons/math3/complex/Complex;"
+      ],
+      "evidence": [
+        "E303",
+        "E304"
+      ],
+      "group": "W4",
+      "lean": "harvest/waves/W4/statements/R32.lean",
+      "oracle_sources": [
+        "harvest/waves/W4/oracle/examples/math3/w4/ComplexOracle.java"
+      ]
+    },
+    "R33": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.complex.Complex.multiply(Lorg/apache/commons/math3/complex/Complex;)Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.multiply(I)Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.multiply(D)Lorg/apache/commons/math3/complex/Complex;"
+      ],
+      "evidence": [
+        "E305",
+        "E306",
+        "E307"
+      ],
+      "group": "W4",
+      "lean": "harvest/waves/W4/statements/R33.lean",
+      "oracle_sources": [
+        "harvest/waves/W4/oracle/examples/math3/w4/ComplexOracle.java"
+      ]
+    },
+    "R34": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.complex.Complex.divide(Lorg/apache/commons/math3/complex/Complex;)Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.divide(D)Lorg/apache/commons/math3/complex/Complex;"
+      ],
+      "evidence": [
+        "E308",
+        "E309"
+      ],
+      "group": "W4",
+      "lean": "harvest/waves/W4/statements/R34.lean",
+      "oracle_sources": [
+        "harvest/waves/W4/oracle/examples/math3/w4/ComplexOracle.java"
+      ]
+    },
+    "R35": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.complex.Complex.negate()Lorg/apache/commons/math3/complex/Complex;",
+        "org.apache.commons.math3.complex.Complex.conjugate()Lorg/apache/commons/math3/complex/Complex;"
+      ],
+      "evidence": [
+        "E310",
+        "E311"
+      ],
+      "group": "W4",
+      "lean": "harvest/waves/W4/statements/R35.lean",
+      "oracle_sources": [
+        "harvest/waves/W4/oracle/examples/math3/w4/ComplexOracle.java"
+      ]
+    },
+    "R36": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.complex.Complex.reciprocal()Lorg/apache/commons/math3/complex/Complex;"
+      ],
+      "evidence": [
+        "E312"
+      ],
+      "group": "W4",
+      "lean": "harvest/waves/W4/statements/R36.lean",
+      "oracle_sources": [
+        "harvest/waves/W4/oracle/examples/math3/w4/ComplexOracle.java"
+      ]
+    },
+    "R37": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.complex.Complex.abs()D"
+      ],
+      "evidence": [
+        "E313"
+      ],
+      "group": "W4",
+      "lean": "harvest/waves/W4/statements/R37.lean",
+      "oracle_sources": [
+        "harvest/waves/W4/oracle/examples/math3/w4/ComplexOracle.java"
+      ]
+    },
+    "R38": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.complex.Complex.equals(Ljava/lang/Object;)Z",
+        "org.apache.commons.math3.complex.Complex.isNaN()Z",
+        "org.apache.commons.math3.complex.Complex.isInfinite()Z"
+      ],
+      "evidence": [
+        "E314",
+        "E315",
+        "E316"
+      ],
+      "group": "W4",
+      "lean": "harvest/waves/W4/statements/R38.lean",
+      "oracle_sources": [
+        "harvest/waves/W4/oracle/examples/math3/w4/ComplexOracle.java"
       ]
     },
     "R4": {

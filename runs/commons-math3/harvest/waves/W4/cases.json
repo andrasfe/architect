@@ -1,0 +1,763 @@
+{
+ "_doc": "Cases for R31-R38 (wave W4): Complex values with zero, signed zero, subnormal, huge, NaN and infinite parts, as receivers and Complex operands; double and int operands from the same edges; null operands.",
+ "domain": {
+  "doubles": [
+   "0.0",
+   "-0.0",
+   "1.0",
+   "-1.0",
+   "0.5",
+   "3.0",
+   "4.0",
+   "-2.5",
+   "0.3333333333333333",
+   "1.0E300",
+   "-1.0E300",
+   "1.0E-300",
+   "4.9E-324",
+   "1.7976931348623157E308",
+   "NaN",
+   "Infinity",
+   "-Infinity"
+  ],
+  "ints": [
+   -2147483648,
+   -2,
+   -1,
+   0,
+   1,
+   2,
+   3,
+   7,
+   2147483647
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.multiply(Lorg/apache/commons/math3/complex/Complex;)Lorg/apache/commons/math3/complex/Complex;",
+   "args": [
+    "Xc:1.0E300,1.0E300",
+    "Xc:1.0E300,-1.0E300"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.divide(Lorg/apache/commons/math3/complex/Complex;)Lorg/apache/commons/math3/complex/Complex;",
+   "args": [
+    "Xc:Infinity,Infinity",
+    "Xc:1.0,1.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.divide(Lorg/apache/commons/math3/complex/Complex;)Lorg/apache/commons/math3/complex/Complex;",
+   "args": [
+    "Xc:1.0,1.0",
+    "Xc:Infinity,0.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.divide(D)Lorg/apache/commons/math3/complex/Complex;",
+   "args": [
+    "Xc:Infinity,1.0",
+    "d0.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.divide(D)Lorg/apache/commons/math3/complex/Complex;",
+   "args": [
+    "Xc:Infinity,1.0",
+    "dInfinity"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.abs()D",
+   "args": [
+    "Xc:1.0E300,1.0E300"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.divide(Lorg/apache/commons/math3/complex/Complex;)Lorg/apache/commons/math3/complex/Complex;",
+   "args": [
+    "Xc:1.0,1.0",
+    "Xc:-0.0,0.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.divide(Lorg/apache/commons/math3/complex/Complex;)Lorg/apache/commons/math3/complex/Complex;",
+   "args": [
+    "Xc:-0.0,-0.0",
+    "Xc:-0.0,-0.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.divide(D)Lorg/apache/commons/math3/complex/Complex;",
+   "args": [
+    "Xc:1.0,1.0",
+    "d-0.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.reciprocal()Lorg/apache/commons/math3/complex/Complex;",
+   "args": [
+    "Xc:-0.0,0.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.reciprocal()Lorg/apache/commons/math3/complex/Complex;",
+   "args": [
+    "Xc:-0.0,-0.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.abs()D",
+   "args": [
+    "Xc:-0.0,0.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.abs()D",
+   "args": [
+    "Xc:-0.0,-0.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.equals(Ljava/lang/Object;)Z",
+   "args": [
+    "Xc:-0.0,0.0",
+    "Xc:0.0,0.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.divide(Lorg/apache/commons/math3/complex/Complex;)Lorg/apache/commons/math3/complex/Complex;",
+   "args": [
+    "Xc:Infinity,0.0",
+    "Xc:Infinity,0.0"
+   ]
+  }
+ ],
+ "samples_per_entry": 50,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.add(Lorg/apache/commons/math3/complex/Complex;)Lorg/apache/commons/math3/complex/Complex;",
+   "receivers": [
+    "Xc:3.0,4.0",
+    "Xc:0.0,0.0",
+    "Xc:-0.0,0.0",
+    "Xc:0.0,-0.0",
+    "Xc:1.0,0.0",
+    "Xc:0.0,1.0",
+    "Xc:-2.5,0.5",
+    "Xc:0.3333333333333333,-1.0",
+    "Xc:1.0E300,1.0E300",
+    "Xc:-1.0E300,1.0E-300",
+    "Xc:4.9E-324,1.0",
+    "Xc:1.7976931348623157E308,-1.7976931348623157E308",
+    "Xc:NaN,0.0",
+    "Xc:1.0,NaN",
+    "Xc:NaN,NaN",
+    "Xc:Infinity,0.0",
+    "Xc:1.0,-Infinity",
+    "Xc:Infinity,Infinity",
+    "Xc:-Infinity,NaN",
+    "Xc:5.0,6.0",
+    "Xc:-2.0,0.0",
+    "Xc:0.0,-2.0",
+    "Xc:1.0E-300,1.0E-300"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "Xc:3.0,4.0",
+      "Xc:0.0,0.0",
+      "Xc:-0.0,0.0",
+      "Xc:0.0,-0.0",
+      "Xc:1.0,0.0",
+      "Xc:0.0,1.0",
+      "Xc:-2.5,0.5",
+      "Xc:0.3333333333333333,-1.0",
+      "Xc:1.0E300,1.0E300",
+      "Xc:-1.0E300,1.0E-300",
+      "Xc:4.9E-324,1.0",
+      "Xc:1.7976931348623157E308,-1.7976931348623157E308",
+      "Xc:NaN,0.0",
+      "Xc:1.0,NaN",
+      "Xc:NaN,NaN",
+      "Xc:Infinity,0.0",
+      "Xc:1.0,-Infinity",
+      "Xc:Infinity,Infinity",
+      "Xc:-Infinity,NaN",
+      "Xc:5.0,6.0",
+      "Xc:-2.0,0.0",
+      "Xc:0.0,-2.0",
+      "Xc:1.0E-300,1.0E-300",
+      "N"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.add(D)Lorg/apache/commons/math3/complex/Complex;",
+   "receivers": [
+    "Xc:3.0,4.0",
+    "Xc:0.0,0.0",
+    "Xc:-0.0,0.0",
+    "Xc:0.0,-0.0",
+    "Xc:1.0,0.0",
+    "Xc:0.0,1.0",
+    "Xc:-2.5,0.5",
+    "Xc:0.3333333333333333,-1.0",
+    "Xc:1.0E300,1.0E300",
+    "Xc:-1.0E300,1.0E-300",
+    "Xc:4.9E-324,1.0",
+    "Xc:1.7976931348623157E308,-1.7976931348623157E308",
+    "Xc:NaN,0.0",
+    "Xc:1.0,NaN",
+    "Xc:NaN,NaN",
+    "Xc:Infinity,0.0",
+    "Xc:1.0,-Infinity",
+    "Xc:Infinity,Infinity",
+    "Xc:-Infinity,NaN",
+    "Xc:5.0,6.0",
+    "Xc:-2.0,0.0",
+    "Xc:0.0,-2.0",
+    "Xc:1.0E-300,1.0E-300"
+   ],
+   "args": [
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.subtract(Lorg/apache/commons/math3/complex/Complex;)Lorg/apache/commons/math3/complex/Complex;",
+   "receivers": [
+    "Xc:3.0,4.0",
+    "Xc:0.0,0.0",
+    "Xc:-0.0,0.0",
+    "Xc:0.0,-0.0",
+    "Xc:1.0,0.0",
+    "Xc:0.0,1.0",
+    "Xc:-2.5,0.5",
+    "Xc:0.3333333333333333,-1.0",
+    "Xc:1.0E300,1.0E300",
+    "Xc:-1.0E300,1.0E-300",
+    "Xc:4.9E-324,1.0",
+    "Xc:1.7976931348623157E308,-1.7976931348623157E308",
+    "Xc:NaN,0.0",
+    "Xc:1.0,NaN",
+    "Xc:NaN,NaN",
+    "Xc:Infinity,0.0",
+    "Xc:1.0,-Infinity",
+    "Xc:Infinity,Infinity",
+    "Xc:-Infinity,NaN",
+    "Xc:5.0,6.0",
+    "Xc:-2.0,0.0",
+    "Xc:0.0,-2.0",
+    "Xc:1.0E-300,1.0E-300"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "Xc:3.0,4.0",
+      "Xc:0.0,0.0",
+      "Xc:-0.0,0.0",
+      "Xc:0.0,-0.0",
+      "Xc:1.0,0.0",
+      "Xc:0.0,1.0",
+      "Xc:-2.5,0.5",
+      "Xc:0.3333333333333333,-1.0",
+      "Xc:1.0E300,1.0E300",
+      "Xc:-1.0E300,1.0E-300",
+      "Xc:4.9E-324,1.0",
+      "Xc:1.7976931348623157E308,-1.7976931348623157E308",
+      "Xc:NaN,0.0",
+      "Xc:1.0,NaN",
+      "Xc:NaN,NaN",
+      "Xc:Infinity,0.0",
+      "Xc:1.0,-Infinity",
+      "Xc:Infinity,Infinity",
+      "Xc:-Infinity,NaN",
+      "Xc:5.0,6.0",
+      "Xc:-2.0,0.0",
+      "Xc:0.0,-2.0",
+      "Xc:1.0E-300,1.0E-300",
+      "N"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.subtract(D)Lorg/apache/commons/math3/complex/Complex;",
+   "receivers": [
+    "Xc:3.0,4.0",
+    "Xc:0.0,0.0",
+    "Xc:-0.0,0.0",
+    "Xc:0.0,-0.0",
+    "Xc:1.0,0.0",
+    "Xc:0.0,1.0",
+    "Xc:-2.5,0.5",
+    "Xc:0.3333333333333333,-1.0",
+    "Xc:1.0E300,1.0E300",
+    "Xc:-1.0E300,1.0E-300",
+    "Xc:4.9E-324,1.0",
+    "Xc:1.7976931348623157E308,-1.7976931348623157E308",
+    "Xc:NaN,0.0",
+    "Xc:1.0,NaN",
+    "Xc:NaN,NaN",
+    "Xc:Infinity,0.0",
+    "Xc:1.0,-Infinity",
+    "Xc:Infinity,Infinity",
+    "Xc:-Infinity,NaN",
+    "Xc:5.0,6.0",
+    "Xc:-2.0,0.0",
+    "Xc:0.0,-2.0",
+    "Xc:1.0E-300,1.0E-300"
+   ],
+   "args": [
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.multiply(Lorg/apache/commons/math3/complex/Complex;)Lorg/apache/commons/math3/complex/Complex;",
+   "receivers": [
+    "Xc:3.0,4.0",
+    "Xc:0.0,0.0",
+    "Xc:-0.0,0.0",
+    "Xc:0.0,-0.0",
+    "Xc:1.0,0.0",
+    "Xc:0.0,1.0",
+    "Xc:-2.5,0.5",
+    "Xc:0.3333333333333333,-1.0",
+    "Xc:1.0E300,1.0E300",
+    "Xc:-1.0E300,1.0E-300",
+    "Xc:4.9E-324,1.0",
+    "Xc:1.7976931348623157E308,-1.7976931348623157E308",
+    "Xc:NaN,0.0",
+    "Xc:1.0,NaN",
+    "Xc:NaN,NaN",
+    "Xc:Infinity,0.0",
+    "Xc:1.0,-Infinity",
+    "Xc:Infinity,Infinity",
+    "Xc:-Infinity,NaN",
+    "Xc:5.0,6.0",
+    "Xc:-2.0,0.0",
+    "Xc:0.0,-2.0",
+    "Xc:1.0E-300,1.0E-300"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "Xc:3.0,4.0",
+      "Xc:0.0,0.0",
+      "Xc:-0.0,0.0",
+      "Xc:0.0,-0.0",
+      "Xc:1.0,0.0",
+      "Xc:0.0,1.0",
+      "Xc:-2.5,0.5",
+      "Xc:0.3333333333333333,-1.0",
+      "Xc:1.0E300,1.0E300",
+      "Xc:-1.0E300,1.0E-300",
+      "Xc:4.9E-324,1.0",
+      "Xc:1.7976931348623157E308,-1.7976931348623157E308",
+      "Xc:NaN,0.0",
+      "Xc:1.0,NaN",
+      "Xc:NaN,NaN",
+      "Xc:Infinity,0.0",
+      "Xc:1.0,-Infinity",
+      "Xc:Infinity,Infinity",
+      "Xc:-Infinity,NaN",
+      "Xc:5.0,6.0",
+      "Xc:-2.0,0.0",
+      "Xc:0.0,-2.0",
+      "Xc:1.0E-300,1.0E-300",
+      "N"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.multiply(I)Lorg/apache/commons/math3/complex/Complex;",
+   "receivers": [
+    "Xc:3.0,4.0",
+    "Xc:0.0,0.0",
+    "Xc:-0.0,0.0",
+    "Xc:0.0,-0.0",
+    "Xc:1.0,0.0",
+    "Xc:0.0,1.0",
+    "Xc:-2.5,0.5",
+    "Xc:0.3333333333333333,-1.0",
+    "Xc:1.0E300,1.0E300",
+    "Xc:-1.0E300,1.0E-300",
+    "Xc:4.9E-324,1.0",
+    "Xc:1.7976931348623157E308,-1.7976931348623157E308",
+    "Xc:NaN,0.0",
+    "Xc:1.0,NaN",
+    "Xc:NaN,NaN",
+    "Xc:Infinity,0.0",
+    "Xc:1.0,-Infinity",
+    "Xc:Infinity,Infinity",
+    "Xc:-Infinity,NaN",
+    "Xc:5.0,6.0",
+    "Xc:-2.0,0.0",
+    "Xc:0.0,-2.0",
+    "Xc:1.0E-300,1.0E-300"
+   ],
+   "args": [
+    "int"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.multiply(D)Lorg/apache/commons/math3/complex/Complex;",
+   "receivers": [
+    "Xc:3.0,4.0",
+    "Xc:0.0,0.0",
+    "Xc:-0.0,0.0",
+    "Xc:0.0,-0.0",
+    "Xc:1.0,0.0",
+    "Xc:0.0,1.0",
+    "Xc:-2.5,0.5",
+    "Xc:0.3333333333333333,-1.0",
+    "Xc:1.0E300,1.0E300",
+    "Xc:-1.0E300,1.0E-300",
+    "Xc:4.9E-324,1.0",
+    "Xc:1.7976931348623157E308,-1.7976931348623157E308",
+    "Xc:NaN,0.0",
+    "Xc:1.0,NaN",
+    "Xc:NaN,NaN",
+    "Xc:Infinity,0.0",
+    "Xc:1.0,-Infinity",
+    "Xc:Infinity,Infinity",
+    "Xc:-Infinity,NaN",
+    "Xc:5.0,6.0",
+    "Xc:-2.0,0.0",
+    "Xc:0.0,-2.0",
+    "Xc:1.0E-300,1.0E-300"
+   ],
+   "args": [
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.divide(Lorg/apache/commons/math3/complex/Complex;)Lorg/apache/commons/math3/complex/Complex;",
+   "receivers": [
+    "Xc:3.0,4.0",
+    "Xc:0.0,0.0",
+    "Xc:-0.0,0.0",
+    "Xc:0.0,-0.0",
+    "Xc:1.0,0.0",
+    "Xc:0.0,1.0",
+    "Xc:-2.5,0.5",
+    "Xc:0.3333333333333333,-1.0",
+    "Xc:1.0E300,1.0E300",
+    "Xc:-1.0E300,1.0E-300",
+    "Xc:4.9E-324,1.0",
+    "Xc:1.7976931348623157E308,-1.7976931348623157E308",
+    "Xc:NaN,0.0",
+    "Xc:1.0,NaN",
+    "Xc:NaN,NaN",
+    "Xc:Infinity,0.0",
+    "Xc:1.0,-Infinity",
+    "Xc:Infinity,Infinity",
+    "Xc:-Infinity,NaN",
+    "Xc:5.0,6.0",
+    "Xc:-2.0,0.0",
+    "Xc:0.0,-2.0",
+    "Xc:1.0E-300,1.0E-300"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "Xc:3.0,4.0",
+      "Xc:0.0,0.0",
+      "Xc:-0.0,0.0",
+      "Xc:0.0,-0.0",
+      "Xc:1.0,0.0",
+      "Xc:0.0,1.0",
+      "Xc:-2.5,0.5",
+      "Xc:0.3333333333333333,-1.0",
+      "Xc:1.0E300,1.0E300",
+      "Xc:-1.0E300,1.0E-300",
+      "Xc:4.9E-324,1.0",
+      "Xc:1.7976931348623157E308,-1.7976931348623157E308",
+      "Xc:NaN,0.0",
+      "Xc:1.0,NaN",
+      "Xc:NaN,NaN",
+      "Xc:Infinity,0.0",
+      "Xc:1.0,-Infinity",
+      "Xc:Infinity,Infinity",
+      "Xc:-Infinity,NaN",
+      "Xc:5.0,6.0",
+      "Xc:-2.0,0.0",
+      "Xc:0.0,-2.0",
+      "Xc:1.0E-300,1.0E-300",
+      "N"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.divide(D)Lorg/apache/commons/math3/complex/Complex;",
+   "receivers": [
+    "Xc:3.0,4.0",
+    "Xc:0.0,0.0",
+    "Xc:-0.0,0.0",
+    "Xc:0.0,-0.0",
+    "Xc:1.0,0.0",
+    "Xc:0.0,1.0",
+    "Xc:-2.5,0.5",
+    "Xc:0.3333333333333333,-1.0",
+    "Xc:1.0E300,1.0E300",
+    "Xc:-1.0E300,1.0E-300",
+    "Xc:4.9E-324,1.0",
+    "Xc:1.7976931348623157E308,-1.7976931348623157E308",
+    "Xc:NaN,0.0",
+    "Xc:1.0,NaN",
+    "Xc:NaN,NaN",
+    "Xc:Infinity,0.0",
+    "Xc:1.0,-Infinity",
+    "Xc:Infinity,Infinity",
+    "Xc:-Infinity,NaN",
+    "Xc:5.0,6.0",
+    "Xc:-2.0,0.0",
+    "Xc:0.0,-2.0",
+    "Xc:1.0E-300,1.0E-300"
+   ],
+   "args": [
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.negate()Lorg/apache/commons/math3/complex/Complex;",
+   "receivers": [
+    "Xc:3.0,4.0",
+    "Xc:0.0,0.0",
+    "Xc:-0.0,0.0",
+    "Xc:0.0,-0.0",
+    "Xc:1.0,0.0",
+    "Xc:0.0,1.0",
+    "Xc:-2.5,0.5",
+    "Xc:0.3333333333333333,-1.0",
+    "Xc:1.0E300,1.0E300",
+    "Xc:-1.0E300,1.0E-300",
+    "Xc:4.9E-324,1.0",
+    "Xc:1.7976931348623157E308,-1.7976931348623157E308",
+    "Xc:NaN,0.0",
+    "Xc:1.0,NaN",
+    "Xc:NaN,NaN",
+    "Xc:Infinity,0.0",
+    "Xc:1.0,-Infinity",
+    "Xc:Infinity,Infinity",
+    "Xc:-Infinity,NaN",
+    "Xc:5.0,6.0",
+    "Xc:-2.0,0.0",
+    "Xc:0.0,-2.0",
+    "Xc:1.0E-300,1.0E-300"
+   ],
+   "args": []
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.conjugate()Lorg/apache/commons/math3/complex/Complex;",
+   "receivers": [
+    "Xc:3.0,4.0",
+    "Xc:0.0,0.0",
+    "Xc:-0.0,0.0",
+    "Xc:0.0,-0.0",
+    "Xc:1.0,0.0",
+    "Xc:0.0,1.0",
+    "Xc:-2.5,0.5",
+    "Xc:0.3333333333333333,-1.0",
+    "Xc:1.0E300,1.0E300",
+    "Xc:-1.0E300,1.0E-300",
+    "Xc:4.9E-324,1.0",
+    "Xc:1.7976931348623157E308,-1.7976931348623157E308",
+    "Xc:NaN,0.0",
+    "Xc:1.0,NaN",
+    "Xc:NaN,NaN",
+    "Xc:Infinity,0.0",
+    "Xc:1.0,-Infinity",
+    "Xc:Infinity,Infinity",
+    "Xc:-Infinity,NaN",
+    "Xc:5.0,6.0",
+    "Xc:-2.0,0.0",
+    "Xc:0.0,-2.0",
+    "Xc:1.0E-300,1.0E-300"
+   ],
+   "args": []
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.reciprocal()Lorg/apache/commons/math3/complex/Complex;",
+   "receivers": [
+    "Xc:3.0,4.0",
+    "Xc:0.0,0.0",
+    "Xc:-0.0,0.0",
+    "Xc:0.0,-0.0",
+    "Xc:1.0,0.0",
+    "Xc:0.0,1.0",
+    "Xc:-2.5,0.5",
+    "Xc:0.3333333333333333,-1.0",
+    "Xc:1.0E300,1.0E300",
+    "Xc:-1.0E300,1.0E-300",
+    "Xc:4.9E-324,1.0",
+    "Xc:1.7976931348623157E308,-1.7976931348623157E308",
+    "Xc:NaN,0.0",
+    "Xc:1.0,NaN",
+    "Xc:NaN,NaN",
+    "Xc:Infinity,0.0",
+    "Xc:1.0,-Infinity",
+    "Xc:Infinity,Infinity",
+    "Xc:-Infinity,NaN",
+    "Xc:5.0,6.0",
+    "Xc:-2.0,0.0",
+    "Xc:0.0,-2.0",
+    "Xc:1.0E-300,1.0E-300"
+   ],
+   "args": []
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.abs()D",
+   "receivers": [
+    "Xc:3.0,4.0",
+    "Xc:0.0,0.0",
+    "Xc:-0.0,0.0",
+    "Xc:0.0,-0.0",
+    "Xc:1.0,0.0",
+    "Xc:0.0,1.0",
+    "Xc:-2.5,0.5",
+    "Xc:0.3333333333333333,-1.0",
+    "Xc:1.0E300,1.0E300",
+    "Xc:-1.0E300,1.0E-300",
+    "Xc:4.9E-324,1.0",
+    "Xc:1.7976931348623157E308,-1.7976931348623157E308",
+    "Xc:NaN,0.0",
+    "Xc:1.0,NaN",
+    "Xc:NaN,NaN",
+    "Xc:Infinity,0.0",
+    "Xc:1.0,-Infinity",
+    "Xc:Infinity,Infinity",
+    "Xc:-Infinity,NaN",
+    "Xc:5.0,6.0",
+    "Xc:-2.0,0.0",
+    "Xc:0.0,-2.0",
+    "Xc:1.0E-300,1.0E-300"
+   ],
+   "args": []
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.equals(Ljava/lang/Object;)Z",
+   "receivers": [
+    "Xc:3.0,4.0",
+    "Xc:0.0,0.0",
+    "Xc:-0.0,0.0",
+    "Xc:0.0,-0.0",
+    "Xc:1.0,0.0",
+    "Xc:0.0,1.0",
+    "Xc:-2.5,0.5",
+    "Xc:0.3333333333333333,-1.0",
+    "Xc:1.0E300,1.0E300",
+    "Xc:-1.0E300,1.0E-300",
+    "Xc:4.9E-324,1.0",
+    "Xc:1.7976931348623157E308,-1.7976931348623157E308",
+    "Xc:NaN,0.0",
+    "Xc:1.0,NaN",
+    "Xc:NaN,NaN",
+    "Xc:Infinity,0.0",
+    "Xc:1.0,-Infinity",
+    "Xc:Infinity,Infinity",
+    "Xc:-Infinity,NaN",
+    "Xc:5.0,6.0",
+    "Xc:-2.0,0.0",
+    "Xc:0.0,-2.0",
+    "Xc:1.0E-300,1.0E-300"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "Xc:3.0,4.0",
+      "Xc:0.0,0.0",
+      "Xc:-0.0,0.0",
+      "Xc:0.0,-0.0",
+      "Xc:1.0,0.0",
+      "Xc:0.0,1.0",
+      "Xc:-2.5,0.5",
+      "Xc:0.3333333333333333,-1.0",
+      "Xc:1.0E300,1.0E300",
+      "Xc:-1.0E300,1.0E-300",
+      "Xc:4.9E-324,1.0",
+      "Xc:1.7976931348623157E308,-1.7976931348623157E308",
+      "Xc:NaN,0.0",
+      "Xc:1.0,NaN",
+      "Xc:NaN,NaN",
+      "Xc:Infinity,0.0",
+      "Xc:1.0,-Infinity",
+      "Xc:Infinity,Infinity",
+      "Xc:-Infinity,NaN",
+      "Xc:5.0,6.0",
+      "Xc:-2.0,0.0",
+      "Xc:0.0,-2.0",
+      "Xc:1.0E-300,1.0E-300",
+      "N",
+      "I5",
+      "D3ff0000000000000"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.isNaN()Z",
+   "receivers": [
+    "Xc:3.0,4.0",
+    "Xc:0.0,0.0",
+    "Xc:-0.0,0.0",
+    "Xc:0.0,-0.0",
+    "Xc:1.0,0.0",
+    "Xc:0.0,1.0",
+    "Xc:-2.5,0.5",
+    "Xc:0.3333333333333333,-1.0",
+    "Xc:1.0E300,1.0E300",
+    "Xc:-1.0E300,1.0E-300",
+    "Xc:4.9E-324,1.0",
+    "Xc:1.7976931348623157E308,-1.7976931348623157E308",
+    "Xc:NaN,0.0",
+    "Xc:1.0,NaN",
+    "Xc:NaN,NaN",
+    "Xc:Infinity,0.0",
+    "Xc:1.0,-Infinity",
+    "Xc:Infinity,Infinity",
+    "Xc:-Infinity,NaN",
+    "Xc:5.0,6.0",
+    "Xc:-2.0,0.0",
+    "Xc:0.0,-2.0",
+    "Xc:1.0E-300,1.0E-300"
+   ],
+   "args": []
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Complex.isInfinite()Z",
+   "receivers": [
+    "Xc:3.0,4.0",
+    "Xc:0.0,0.0",
+    "Xc:-0.0,0.0",
+    "Xc:0.0,-0.0",
+    "Xc:1.0,0.0",
+    "Xc:0.0,1.0",
+    "Xc:-2.5,0.5",
+    "Xc:0.3333333333333333,-1.0",
+    "Xc:1.0E300,1.0E300",
+    "Xc:-1.0E300,1.0E-300",
+    "Xc:4.9E-324,1.0",
+    "Xc:1.7976931348623157E308,-1.7976931348623157E308",
+    "Xc:NaN,0.0",
+    "Xc:1.0,NaN",
+    "Xc:NaN,NaN",
+    "Xc:Infinity,0.0",
+    "Xc:1.0,-Infinity",
+    "Xc:Infinity,Infinity",
+    "Xc:-Infinity,NaN",
+    "Xc:5.0,6.0",
+    "Xc:-2.0,0.0",
+    "Xc:0.0,-2.0",
+    "Xc:1.0E-300,1.0E-300"
+   ],
+   "args": []
+  }
+ ]
+}
