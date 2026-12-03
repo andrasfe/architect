@@ -1,0 +1,343 @@
+{
+ "_doc": "Cases for N12 (Moments): ranges of double arrays of length 0 to 7 over the edge values of W5, begin and length from 0 to 7 (cases outside a valid range are not admitted), pairs of arrays of nearby lengths.",
+ "domain": {
+  "doubles": [
+   "0.0",
+   "-0.0",
+   "1.0",
+   "-1.0",
+   "2.0",
+   "3.0",
+   "0.5",
+   "-2.5",
+   "0.1",
+   "0.3333333333333333",
+   "1.0E300",
+   "-1.0E300",
+   "1.0E-300",
+   "4.9E-324",
+   "1.7976931348623157E308",
+   "1.0E16",
+   "NaN",
+   "Infinity",
+   "-Infinity"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.stat.Moments.mean([DII)D",
+   "args": [
+    "VD{D402e000000000000,D402e000000000000,D402e000000000000,D402e000000000000,D402e000000000000,D402e000000000000,D402e000000000000,D402e000000000000,D402e000000000000,D402e000000000000,D402e000000000000,D402e000000000000,D402e000000000000,D402e000000000000,D402e000000000000,D402e000000000000,D402e000000000000,D402e000000000000,D402e000000000000,D402e000000000000,D402e000000000000,D402e000000000000}",
+    "I0",
+    "I22"
+   ]
+  }
+ ],
+ "samples_per_entry": 120,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.stat.Moments.sum([DII)D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 7
+    },
+    {
+     "one_of": [
+      "I0",
+      "I0",
+      "I1",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I0",
+      "I1",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Moments.sumSq([DII)D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 7
+    },
+    {
+     "one_of": [
+      "I0",
+      "I0",
+      "I1",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I0",
+      "I1",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Moments.product([DII)D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 7
+    },
+    {
+     "one_of": [
+      "I0",
+      "I0",
+      "I1",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I0",
+      "I1",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Moments.mean([DII)D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 7
+    },
+    {
+     "one_of": [
+      "I0",
+      "I0",
+      "I1",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I0",
+      "I1",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Moments.max([DII)D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 7
+    },
+    {
+     "one_of": [
+      "I0",
+      "I0",
+      "I1",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I0",
+      "I1",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Moments.min([DII)D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 7
+    },
+    {
+     "one_of": [
+      "I0",
+      "I0",
+      "I1",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I0",
+      "I1",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Moments.variance([DDIIZ)D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 7
+    },
+    "double",
+    {
+     "one_of": [
+      "I0",
+      "I0",
+      "I1",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I0",
+      "I1",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7"
+     ]
+    },
+    "boolean"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Moments.sumOfDifferences([D[D)D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    },
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Moments.varianceOfDifferences([D[DD)D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 2,
+     "max_len": 3
+    },
+    {
+     "array": "double",
+     "min_len": 2,
+     "max_len": 3
+    },
+    "double"
+   ]
+  }
+ ]
+}

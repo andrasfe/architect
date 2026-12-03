@@ -1,0 +1,82 @@
+{
+  "kind": "split",
+  "rationale": "StatUtils is a facade over ten statistic objects held in static fields (Sum, SumOfSquares, Product, Mean, Variance, Min, Max, ...), each re-checking its arguments through AbstractUnivariateStatistic and MathArrays.verifyValues, plus a fresh Variance per populationVariance call and a whole DescriptiveStatistics (a resizable array, reflection for the percentile implementation) for every normalize. The split keeps the argument policy in the glue, in one place (Slice: null, negative begin or length, a range past the end computed in long so it cannot wrap around, NaN for an empty range and 0 for a single value), and moves the arithmetic into one child with no objects and no state, N12 Moments: plain left-to-right loops with the same two-pass mean and corrected two-pass variance. Results are the same bit for bit. Where the roots leave the outcome open the refactored code follows the Javadoc: variance(null, mean) throws NullArgumentException instead of a NullPointerException, a range whose end overflows int throws NumberIsTooLargeException instead of computing over a wrapped range, and null arrays for the paired differences and normalize throw NullArgumentException.",
+  "glue": {
+    "sources": [
+      "glue/Slice.java"
+    ],
+    "classes": [
+      "org.apache.commons.math3.stat.Slice"
+    ],
+    "rewrites": {
+      "org.apache.commons.math3.stat.StatUtils": {
+        "public static double max(final double[] values) throws MathIllegalArgumentException": "return Slice.max(values, 0, Slice.whole(values));",
+        "public static double max(final double[] values, final int begin,": "Slice.range(values, begin, length);\nreturn Slice.max(values, begin, length);",
+        "public static double mean(final double[] values)": "return Slice.mean(values, 0, Slice.whole(values));",
+        "public static double mean(final double[] values, final int begin,": "Slice.range(values, begin, length);\nreturn Slice.mean(values, begin, length);",
+        "public static double meanDifference(final double[] sample1, final double[] sample2)": "final int n = Slice.pair(sample1, sample2);\nif (n == 0) {\n    throw new NoDataException();\n}\nreturn Moments.sumOfDifferences(sample1, sample2) / n;",
+        "public static double min(final double[] values) throws MathIllegalArgumentException": "return Slice.min(values, 0, Slice.whole(values));",
+        "public static double min(final double[] values, final int begin,": "Slice.range(values, begin, length);\nreturn Slice.min(values, begin, length);",
+        "public static double populationVariance(final double[] values)": "return Slice.variance(values, 0, Slice.whole(values), false);",
+        "public static double populationVariance(final double[] values, final double mean)": "return Slice.variance(values, mean, 0, Slice.whole(values), false);",
+        "public static double populationVariance(final double[] values, final double mean,": "Slice.range(values, begin, length);\nreturn Slice.variance(values, mean, begin, length, false);",
+        "public static double populationVariance(final double[] values, final int begin,": "Slice.range(values, begin, length);\nreturn Slice.variance(values, begin, length, false);",
+        "public static double product(final double[] values)": "return Moments.product(values, 0, Slice.whole(values));",
+        "public static double product(final double[] values, final int begin,": "Slice.range(values, begin, length);\nreturn Moments.product(values, begin, length);",
+        "public static double sum(final double[] values)": "return Moments.sum(values, 0, Slice.whole(values));",
+        "public static double sum(final double[] values, final int begin,": "Slice.range(values, begin, length);\nreturn Moments.sum(values, begin, length);",
+        "public static double sumDifference(final double[] sample1, final double[] sample2)": "if (Slice.pair(sample1, sample2) == 0) {\n    throw new NoDataException();\n}\nreturn Moments.sumOfDifferences(sample1, sample2);",
+        "public static double sumSq(final double[] values) throws MathIllegalArgumentException": "return Moments.sumSq(values, 0, Slice.whole(values));",
+        "public static double sumSq(final double[] values, final int begin,": "Slice.range(values, begin, length);\nreturn Moments.sumSq(values, begin, length);",
+        "public static double variance(final double[] values) throws MathIllegalArgumentException": "return Slice.variance(values, 0, Slice.whole(values), true);",
+        "public static double variance(final double[] values, final double mean)": "return Slice.variance(values, mean, 0, Slice.whole(values), true);",
+        "public static double variance(final double[] values, final double mean,": "Slice.range(values, begin, length);\nreturn Slice.variance(values, mean, begin, length, true);",
+        "public static double variance(final double[] values, final int begin,": "Slice.range(values, begin, length);\nreturn Slice.variance(values, begin, length, true);",
+        "public static double varianceDifference(final double[] sample1,": "final int n = Slice.pair(sample1, sample2);\nif (n < 2) {\n    throw new NumberIsTooSmallException(n, 2, true);\n}\nreturn Moments.varianceOfDifferences(sample1, sample2, meanDifference);",
+        "public static double[] normalize(final double[] sample)": "final int n = Slice.whole(sample);\nfinal double mean = Slice.mean(sample, 0, n);\nfinal double sd = n > 1 ? Math.sqrt(Moments.variance(sample, mean, 0, n, true)) : 0.0;\nfinal double[] z = new double[n];\nfor (int i = 0; i < n; i++) {\n    z[i] = (sample[i] - mean) / sd;\n}\nreturn z;"
+      }
+    }
+  },
+  "children": {
+    "N12": {
+      "interface": [
+        "org.apache.commons.math3.stat.Moments.sum([DII)D",
+        "org.apache.commons.math3.stat.Moments.sumSq([DII)D",
+        "org.apache.commons.math3.stat.Moments.product([DII)D",
+        "org.apache.commons.math3.stat.Moments.mean([DII)D",
+        "org.apache.commons.math3.stat.Moments.max([DII)D",
+        "org.apache.commons.math3.stat.Moments.min([DII)D",
+        "org.apache.commons.math3.stat.Moments.variance([DDIIZ)D",
+        "org.apache.commons.math3.stat.Moments.sumOfDifferences([D[D)D",
+        "org.apache.commons.math3.stat.Moments.varianceOfDifferences([D[DD)D"
+      ],
+      "owns": [
+        "descriptive statistics of a valid range of a double array: sums, product, two-pass mean and variance, extremes, paired differences"
+      ],
+      "contract": {
+        "lean": "contracts/Moments.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean"
+        ],
+        "cases": "contracts/moments.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Moments.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.stat.Moments"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/MomentsOracle.java"
+    ],
+    "class": "examples.math3.w5.MomentsOracle"
+  }
+}

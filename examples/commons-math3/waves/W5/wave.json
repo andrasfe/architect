@@ -1,0 +1,545 @@
+{
+  "_doc": "Wave W5 of the Commons Math system run: the descriptive statistics of StatUtils on double arrays and ranges of them (sum, sumSq, product, mean, variance, populationVariance, max, min, the paired differences, normalize), bit for bit. sumLog and geometricMean depend on FastMath and come with it; percentile and mode bring Percentile and Frequency and come later.",
+  "name": "W5",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.stat.StatUtils.max([D)D",
+      "org.apache.commons.math3.stat.StatUtils.max([DII)D",
+      "org.apache.commons.math3.stat.StatUtils.mean([D)D",
+      "org.apache.commons.math3.stat.StatUtils.mean([DII)D",
+      "org.apache.commons.math3.stat.StatUtils.meanDifference([D[D)D",
+      "org.apache.commons.math3.stat.StatUtils.min([D)D",
+      "org.apache.commons.math3.stat.StatUtils.min([DII)D",
+      "org.apache.commons.math3.stat.StatUtils.normalize([D)[D",
+      "org.apache.commons.math3.stat.StatUtils.populationVariance([D)D",
+      "org.apache.commons.math3.stat.StatUtils.populationVariance([DD)D",
+      "org.apache.commons.math3.stat.StatUtils.populationVariance([DDII)D",
+      "org.apache.commons.math3.stat.StatUtils.populationVariance([DII)D",
+      "org.apache.commons.math3.stat.StatUtils.product([D)D",
+      "org.apache.commons.math3.stat.StatUtils.product([DII)D",
+      "org.apache.commons.math3.stat.StatUtils.sum([D)D",
+      "org.apache.commons.math3.stat.StatUtils.sum([DII)D",
+      "org.apache.commons.math3.stat.StatUtils.sumDifference([D[D)D",
+      "org.apache.commons.math3.stat.StatUtils.sumSq([D)D",
+      "org.apache.commons.math3.stat.StatUtils.sumSq([DII)D",
+      "org.apache.commons.math3.stat.StatUtils.variance([D)D",
+      "org.apache.commons.math3.stat.StatUtils.variance([DD)D",
+      "org.apache.commons.math3.stat.StatUtils.variance([DDII)D",
+      "org.apache.commons.math3.stat.StatUtils.variance([DII)D",
+      "org.apache.commons.math3.stat.StatUtils.varianceDifference([D[DD)D"
+    ],
+    "types": [
+      "org.apache.commons.math3.exception.NullArgumentException",
+      "org.apache.commons.math3.exception.NotPositiveException",
+      "org.apache.commons.math3.exception.NumberIsTooLargeException",
+      "org.apache.commons.math3.exception.DimensionMismatchException",
+      "org.apache.commons.math3.exception.NoDataException",
+      "org.apache.commons.math3.exception.NumberIsTooSmallException"
+    ],
+    "observers": [],
+    "exceptions": [
+      "org.apache.commons.math3.exception.NullArgumentException",
+      "org.apache.commons.math3.exception.NotPositiveException",
+      "org.apache.commons.math3.exception.NumberIsTooLargeException",
+      "org.apache.commons.math3.exception.DimensionMismatchException",
+      "org.apache.commons.math3.exception.NoDataException",
+      "org.apache.commons.math3.exception.NumberIsTooSmallException"
+    ]
+  },
+  "group": {
+    "oracle_class": "examples.math3.w5.StatsOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R39": {
+      "lean": "statements/R39.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "lean/Stats.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.StatUtils.sum([D)D",
+        "org.apache.commons.math3.stat.StatUtils.sum([DII)D"
+      ],
+      "evidence": [
+        "E401",
+        "E402"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w5/StatsOracle.java"
+      ]
+    },
+    "R40": {
+      "lean": "statements/R40.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "lean/Stats.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.StatUtils.sumSq([D)D",
+        "org.apache.commons.math3.stat.StatUtils.sumSq([DII)D"
+      ],
+      "evidence": [
+        "E403",
+        "E404"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w5/StatsOracle.java"
+      ]
+    },
+    "R41": {
+      "lean": "statements/R41.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "lean/Stats.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.StatUtils.product([D)D",
+        "org.apache.commons.math3.stat.StatUtils.product([DII)D"
+      ],
+      "evidence": [
+        "E405",
+        "E406"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w5/StatsOracle.java"
+      ]
+    },
+    "R42": {
+      "lean": "statements/R42.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "lean/Stats.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.StatUtils.mean([D)D",
+        "org.apache.commons.math3.stat.StatUtils.mean([DII)D"
+      ],
+      "evidence": [
+        "E407",
+        "E408"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w5/StatsOracle.java"
+      ]
+    },
+    "R43": {
+      "lean": "statements/R43.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "lean/Stats.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.StatUtils.variance([D)D",
+        "org.apache.commons.math3.stat.StatUtils.variance([DII)D",
+        "org.apache.commons.math3.stat.StatUtils.variance([DDII)D",
+        "org.apache.commons.math3.stat.StatUtils.variance([DD)D"
+      ],
+      "evidence": [
+        "E409",
+        "E410",
+        "E411",
+        "E412"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w5/StatsOracle.java"
+      ]
+    },
+    "R44": {
+      "lean": "statements/R44.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "lean/Stats.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.StatUtils.populationVariance([D)D",
+        "org.apache.commons.math3.stat.StatUtils.populationVariance([DII)D",
+        "org.apache.commons.math3.stat.StatUtils.populationVariance([DDII)D",
+        "org.apache.commons.math3.stat.StatUtils.populationVariance([DD)D"
+      ],
+      "evidence": [
+        "E413",
+        "E414",
+        "E415",
+        "E416"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w5/StatsOracle.java"
+      ]
+    },
+    "R45": {
+      "lean": "statements/R45.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "lean/Stats.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.StatUtils.max([D)D",
+        "org.apache.commons.math3.stat.StatUtils.max([DII)D"
+      ],
+      "evidence": [
+        "E417",
+        "E418"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w5/StatsOracle.java"
+      ]
+    },
+    "R46": {
+      "lean": "statements/R46.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "lean/Stats.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.StatUtils.min([D)D",
+        "org.apache.commons.math3.stat.StatUtils.min([DII)D"
+      ],
+      "evidence": [
+        "E419",
+        "E420"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w5/StatsOracle.java"
+      ]
+    },
+    "R47": {
+      "lean": "statements/R47.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "lean/Stats.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.StatUtils.sumDifference([D[D)D",
+        "org.apache.commons.math3.stat.StatUtils.meanDifference([D[D)D"
+      ],
+      "evidence": [
+        "E421",
+        "E422"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w5/StatsOracle.java"
+      ]
+    },
+    "R48": {
+      "lean": "statements/R48.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "lean/Stats.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.StatUtils.varianceDifference([D[DD)D"
+      ],
+      "evidence": [
+        "E423"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w5/StatsOracle.java"
+      ]
+    },
+    "R49": {
+      "lean": "statements/R49.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "lean/Stats.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.StatUtils.normalize([D)[D"
+      ],
+      "evidence": [
+        "E424"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w5/StatsOracle.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E401",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "lines": [
+        84,
+        95
+      ],
+      "quote": "Returns the sum of the values in the input array, or <code>Double.NaN</code> if the array is empty. <p> Throws <code>IllegalArgumentException</code> if the input array is null.</p> @param values array of values to sum @return the sum of the values or <code>Double.NaN</code> if the array is empty @throws MathIllegalArgumentException if the array is null"
+    },
+    {
+      "id": "E402",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "lines": [
+        101,
+        114
+      ],
+      "quote": "Returns the sum of the entries in the specified portion of the input array, or <code>Double.NaN</code> if the designated subarray is empty. <p> Throws <code>IllegalArgumentException</code> if the array is null.</p> @param values the input array @param begin index of the first array element to include @param length the number of elements to include @return the sum of the values or Double.NaN if length = 0 @throws MathIllegalArgumentException if the array is null or the array index parameters are not valid"
+    },
+    {
+      "id": "E403",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "lines": [
+        120,
+        130
+      ],
+      "quote": "Returns the sum of the squares of the entries in the input array, or <code>Double.NaN</code> if the array is empty. <p> Throws <code>IllegalArgumentException</code> if the array is null.</p> @param values input array @return the sum of the squared values or <code>Double.NaN</code> if the array is empty @throws MathIllegalArgumentException if the array is null"
+    },
+    {
+      "id": "E404",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "lines": [
+        135,
+        148
+      ],
+      "quote": "Returns the sum of the squares of the entries in the specified portion of the input array, or <code>Double.NaN</code> if the designated subarray is empty. <p> Throws <code>IllegalArgumentException</code> if the array is null.</p> @param values the input array @param begin index of the first array element to include @param length the number of elements to include @return the sum of the squares of the values or Double.NaN if length = 0 @throws MathIllegalArgumentException if the array is null or the array index parameters are not valid"
+    },
+    {
+      "id": "E405",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "lines": [
+        154,
+        163
+      ],
+      "quote": "Returns the product of the entries in the input array, or <code>Double.NaN</code> if the array is empty. <p> Throws <code>IllegalArgumentException</code> if the array is null.</p> @param values the input array @return the product of the values or Double.NaN if the array is empty @throws MathIllegalArgumentException if the array is null"
+    },
+    {
+      "id": "E406",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "lines": [
+        169,
+        182
+      ],
+      "quote": "Returns the product of the entries in the specified portion of the input array, or <code>Double.NaN</code> if the designated subarray is empty. <p> Throws <code>IllegalArgumentException</code> if the array is null.</p> @param values the input array @param begin index of the first array element to include @param length the number of elements to include @return the product of the values or Double.NaN if length = 0 @throws MathIllegalArgumentException if the array is null or the array index parameters are not valid"
+    },
+    {
+      "id": "E407",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "lines": [
+        230,
+        242
+      ],
+      "quote": "Returns the arithmetic mean of the entries in the input array, or <code>Double.NaN</code> if the array is empty. <p> Throws <code>IllegalArgumentException</code> if the array is null.</p> <p> See {@link org.apache.commons.math3.stat.descriptive.moment.Mean} for details on the computing algorithm.</p> @param values the input array @return the mean of the values or Double.NaN if the array is empty @throws MathIllegalArgumentException if the array is null"
+    },
+    {
+      "id": "E408",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "lines": [
+        248,
+        264
+      ],
+      "quote": "Returns the arithmetic mean of the entries in the specified portion of the input array, or <code>Double.NaN</code> if the designated subarray is empty. <p> Throws <code>IllegalArgumentException</code> if the array is null.</p> <p> See {@link org.apache.commons.math3.stat.descriptive.moment.Mean} for details on the computing algorithm.</p> @param values the input array @param begin index of the first array element to include @param length the number of elements to include @return the mean of the values or Double.NaN if length = 0 @throws MathIllegalArgumentException if the array is null or the array index parameters are not valid"
+    },
+    {
+      "id": "E409",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "lines": [
+        311,
+        329
+      ],
+      "quote": "Returns the variance of the entries in the input array, or <code>Double.NaN</code> if the array is empty. <p>This method returns the bias-corrected sample variance (using {@code n - 1} in the denominator). Use {@link #populationVariance(double[])} for the non-bias-corrected population variance.</p> <p> See {@link org.apache.commons.math3.stat.descriptive.moment.Variance} for details on the computing algorithm.</p> <p> Returns 0 for a single-value (i.e. length = 1) sample.</p> <p> Throws <code>MathIllegalArgumentException</code> if the array is null.</p> @param values the input array @return the variance of the values or Double.NaN if the array is empty @throws MathIllegalArgumentException"
+    },
+    {
+      "id": "E410",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "lines": [
+        334,
+        357
+      ],
+      "quote": "Returns the variance of the entries in the specified portion of the input array, or <code>Double.NaN</code> if the designated subarray is empty. <p>This method returns the bias-corrected sample variance (using {@code n - 1} in the denominator). Use {@link #populationVariance(double[], int, int)} for the non-bias-corrected population variance.</p> <p> See {@link org.apache.commons.math3.stat.descriptive.moment.Variance} for details on the computing algorithm.</p> <p> Returns 0 for a single-value (i.e. length = 1) sample.</p> <p> Throws <code>MathIllegalArgumentException</code> if the array is null or the array index parameters are not valid.</p> @param values the input array @param begin"
+    },
+    {
+      "id": "E411",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "lines": [
+        363,
+        392
+      ],
+      "quote": "Returns the variance of the entries in the specified portion of the input array, using the precomputed mean value. Returns <code>Double.NaN</code> if the designated subarray is empty. <p>This method returns the bias-corrected sample variance (using {@code n - 1} in the denominator). Use {@link #populationVariance(double[], double, int, int)} for the non-bias-corrected population variance.</p> <p> See {@link org.apache.commons.math3.stat.descriptive.moment.Variance} for details on the computing algorithm.</p> <p> The formula used assumes that the supplied mean value is the arithmetic mean of the sample data, not a known population parameter. This method is supplied only to save computation"
+    },
+    {
+      "id": "E412",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "lines": [
+        398,
+        423
+      ],
+      "quote": "Returns the variance of the entries in the input array, using the precomputed mean value. Returns <code>Double.NaN</code> if the array is empty. <p>This method returns the bias-corrected sample variance (using {@code n - 1} in the denominator). Use {@link #populationVariance(double[], double)} for the non-bias-corrected population variance.</p> <p> See {@link org.apache.commons.math3.stat.descriptive.moment.Variance} for details on the computing algorithm.</p> <p> The formula used assumes that the supplied mean value is the arithmetic mean of the sample data, not a known population parameter. This method is supplied only to save computation when the mean has already been computed.</p> <p>"
+    },
+    {
+      "id": "E413",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "lines": [
+        429,
+        444
+      ],
+      "quote": "Returns the <a href=\"http://en.wikibooks.org/wiki/Statistics/Summary/Variance\"> population variance</a> of the entries in the input array, or <code>Double.NaN</code> if the array is empty. <p> See {@link org.apache.commons.math3.stat.descriptive.moment.Variance} for details on the formula and computing algorithm.</p> <p> Returns 0 for a single-value (i.e. length = 1) sample.</p> <p> Throws <code>MathIllegalArgumentException</code> if the array is null.</p> @param values the input array @return the population variance of the values or Double.NaN if the array is empty @throws MathIllegalArgumentException if the array is null"
+    },
+    {
+      "id": "E414",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "lines": [
+        450,
+        470
+      ],
+      "quote": "Returns the <a href=\"http://en.wikibooks.org/wiki/Statistics/Summary/Variance\"> population variance</a> of the entries in the specified portion of the input array, or <code>Double.NaN</code> if the designated subarray is empty. <p> See {@link org.apache.commons.math3.stat.descriptive.moment.Variance} for details on the computing algorithm.</p> <p> Returns 0 for a single-value (i.e. length = 1) sample.</p> <p> Throws <code>MathIllegalArgumentException</code> if the array is null or the array index parameters are not valid.</p> @param values the input array @param begin index of the first array element to include @param length the number of elements to include @return the population variance"
+    },
+    {
+      "id": "E415",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "lines": [
+        476,
+        502
+      ],
+      "quote": "Returns the <a href=\"http://en.wikibooks.org/wiki/Statistics/Summary/Variance\"> population variance</a> of the entries in the specified portion of the input array, using the precomputed mean value. Returns <code>Double.NaN</code> if the designated subarray is empty. <p> See {@link org.apache.commons.math3.stat.descriptive.moment.Variance} for details on the computing algorithm.</p> <p> The formula used assumes that the supplied mean value is the arithmetic mean of the sample data, not a known population parameter. This method is supplied only to save computation when the mean has already been computed.</p> <p> Returns 0 for a single-value (i.e. length = 1) sample.</p> <p> Throws"
+    },
+    {
+      "id": "E416",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "lines": [
+        508,
+        530
+      ],
+      "quote": "Returns the <a href=\"http://en.wikibooks.org/wiki/Statistics/Summary/Variance\"> population variance</a> of the entries in the input array, using the precomputed mean value. Returns <code>Double.NaN</code> if the array is empty. <p> See {@link org.apache.commons.math3.stat.descriptive.moment.Variance} for details on the computing algorithm.</p> <p> The formula used assumes that the supplied mean value is the arithmetic mean of the sample data, not a known population parameter. This method is supplied only to save computation when the mean has already been computed.</p> <p> Returns 0 for a single-value (i.e. length = 1) sample.</p> <p> Throws <code>MathIllegalArgumentException</code> if the"
+    },
+    {
+      "id": "E417",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "lines": [
+        536,
+        552
+      ],
+      "quote": "Returns the maximum of the entries in the input array, or <code>Double.NaN</code> if the array is empty. <p> Throws <code>MathIllegalArgumentException</code> if the array is null.</p> <p> <ul> <li>The result is <code>NaN</code> iff all values are <code>NaN</code> (i.e. <code>NaN</code> values have no impact on the value of the statistic).</li> <li>If any of the values equals <code>Double.POSITIVE_INFINITY</code>, the result is <code>Double.POSITIVE_INFINITY.</code></li> </ul></p> @param values the input array @return the maximum of the values or Double.NaN if the array is empty @throws MathIllegalArgumentException if the array is null"
+    },
+    {
+      "id": "E418",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "lines": [
+        557,
+        578
+      ],
+      "quote": "Returns the maximum of the entries in the specified portion of the input array, or <code>Double.NaN</code> if the designated subarray is empty. <p> Throws <code>MathIllegalArgumentException</code> if the array is null or the array index parameters are not valid.</p> <p> <ul> <li>The result is <code>NaN</code> iff all values are <code>NaN</code> (i.e. <code>NaN</code> values have no impact on the value of the statistic).</li> <li>If any of the values equals <code>Double.POSITIVE_INFINITY</code>, the result is <code>Double.POSITIVE_INFINITY.</code></li> </ul></p> @param values the input array @param begin index of the first array element to include @param length the number of elements to"
+    },
+    {
+      "id": "E419",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "lines": [
+        584,
+        600
+      ],
+      "quote": "Returns the minimum of the entries in the input array, or <code>Double.NaN</code> if the array is empty. <p> Throws <code>MathIllegalArgumentException</code> if the array is null.</p> <p> <ul> <li>The result is <code>NaN</code> iff all values are <code>NaN</code> (i.e. <code>NaN</code> values have no impact on the value of the statistic).</li> <li>If any of the values equals <code>Double.NEGATIVE_INFINITY</code>, the result is <code>Double.NEGATIVE_INFINITY.</code></li> </ul> </p> @param values the input array @return the minimum of the values or Double.NaN if the array is empty @throws MathIllegalArgumentException if the array is null"
+    },
+    {
+      "id": "E420",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "lines": [
+        605,
+        626
+      ],
+      "quote": "Returns the minimum of the entries in the specified portion of the input array, or <code>Double.NaN</code> if the designated subarray is empty. <p> Throws <code>MathIllegalArgumentException</code> if the array is null or the array index parameters are not valid.</p> <p> <ul> <li>The result is <code>NaN</code> iff all values are <code>NaN</code> (i.e. <code>NaN</code> values have no impact on the value of the statistic).</li> <li>If any of the values equals <code>Double.NEGATIVE_INFINITY</code>, the result is <code>Double.NEGATIVE_INFINITY.</code></li> </ul></p> @param values the input array @param begin index of the first array element to include @param length the number of elements to"
+    },
+    {
+      "id": "E421",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "lines": [
+        692,
+        702
+      ],
+      "quote": "Returns the sum of the (signed) differences between corresponding elements of the input arrays -- i.e., sum(sample1[i] - sample2[i]). @param sample1 the first array @param sample2 the second array @return sum of paired differences @throws DimensionMismatchException if the arrays do not have the same (positive) length. @throws NoDataException if the sample arrays are empty."
+    },
+    {
+      "id": "E422",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "lines": [
+        719,
+        729
+      ],
+      "quote": "Returns the mean of the (signed) differences between corresponding elements of the input arrays -- i.e., sum(sample1[i] - sample2[i]) / sample1.length. @param sample1 the first array @param sample2 the second array @return mean of paired differences @throws DimensionMismatchException if the arrays do not have the same (positive) length. @throws NoDataException if the sample arrays are empty."
+    },
+    {
+      "id": "E423",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "lines": [
+        735,
+        747
+      ],
+      "quote": "Returns the variance of the (signed) differences between corresponding elements of the input arrays -- i.e., var(sample1[i] - sample2[i]). @param sample1 the first array @param sample2 the second array @param meanDifference the mean difference between corresponding entries @see #meanDifference(double[],double[]) @return variance of paired differences @throws DimensionMismatchException if the arrays do not have the same length. @throws NumberIsTooSmallException if the arrays length is less than 2."
+    },
+    {
+      "id": "E424",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "lines": [
+        769,
+        775
+      ],
+      "quote": "Normalize (standardize) the sample, so it is has a mean of 0 and a standard deviation of 1. @param sample Sample to normalize. @return normalized (standardized) sample. @since 2.2"
+    }
+  ],
+  "observations": {
+    "StatUtils descriptive statistics (W5)": {
+      "value": "pinned bit for bit (as Double.equals): the left-to-right folds, the two-pass mean of Mean and the corrected two-pass variance of Variance, in Java double arithmetic",
+      "identity": "observed for normalize: a fresh array, never the argument",
+      "exception type": "pinned exactly: NullArgumentException for a null array, NotPositiveException for a negative begin or length, NumberIsTooLargeException for a range past the end, DimensionMismatchException, NoDataException, NumberIsTooSmallException for the paired differences",
+      "open": "sum, sumSq and product of an empty range (the Javadoc says NaN, the code returns 0.0 and 1.0), a range end past Integer.MAX_VALUE (the original's check wraps around), variance(null, mean) and populationVariance(null, mean) (the Javadoc says MathIllegalArgumentException, the code throws NullPointerException), a null array for sumDifference, meanDifference, varianceDifference and normalize (not covered by the Javadoc)",
+      "argument arrays": "pinned: left as they were",
+      "exception message": "free (unobservable channel)",
+      "effects": "none"
+    }
+  }
+}

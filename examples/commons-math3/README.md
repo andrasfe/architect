@@ -11,6 +11,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W2 | `CombinatoricsUtils` (binomial, factorial, Stirling on long) and `Primes` (test, next, factors) | 6 | N4, split: N5 `Counting`, N6 `IntPrimes` |
 | W3 | `BigFraction`: arithmetic with every operand type, negate, abs, reciprocal, reduce, pow, compare, equals, toString | 27 | N7, split: N8 `BigRationals.of` |
 | W4 | `Complex`: add, subtract, multiply, divide, negate, conjugate, reciprocal, abs, equals, isNaN, isInfinite | 16 | N9, split: N10 `Scaled` |
+| W5 | `StatUtils`: sum, sumSq, product, mean, variance, populationVariance, max, min (whole arrays and ranges), paired differences, normalize | 24 | N11, split: N12 `Moments` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -109,6 +110,34 @@ per Javadoc sentence, uses the JDK's own null check and `Double` comparison in p
 reciprocal on finite doubles, and the quotient on any operands that are not NaN (an
 infinite receiver still goes through Smith's formula, as in the original). Results are the same bit for bit (4538 cases compared with the original, no
 difference).
+
+## Wave W5 (`waves/W5/`, split `scripted/N11-propose/`)
+
+R39–R49 (Javadoc, E401–E424) state the descriptive statistics of `StatUtils` bit for bit:
+the argument checks in the order of `MathArrays.verifyValues` (null array, negative begin or
+length, a range past the end, each with its exact exception), NaN for an empty range (mean, variance, max, min) and 0
+for a single variance value, as the Javadoc says, and the folds the Javadoc points to: left to
+right sums and products, `Mean`'s two-pass mean, `Variance`'s corrected two-pass variance,
+`Min` and `Max` skipping NaN. Every argument array must be left as it was, and `normalize`
+must return a fresh array. Left open: `sum`, `sumSq` and `product` of an empty range
+(the Javadoc says NaN, the code returns 0.0 and 1.0), a range whose end overflows int (the original's check
+wraps around and computes over nothing), `variance(null, mean)` and
+`populationVariance(null, mean)` (the Javadoc says `MathIllegalArgumentException`, the code
+throws a `NullPointerException`), and null arrays for the paired differences and
+`normalize`, which the Javadoc does not cover. `sumLog` and `geometricMean` use `FastMath`
+and come with it; `percentile` and `mode` come with `Percentile` and `Frequency`.
+
+The original is a facade over ten statistic objects in static fields, each checking its
+arguments again through `AbstractUnivariateStatistic`, plus a new `Variance` for every
+population variance and a whole `DescriptiveStatistics` (a resizable array, and reflection
+to find its percentile implementation) for every `normalize`. The split of N11 keeps the
+argument policy in the glue, in one place (`Slice`), and moves the arithmetic into one child
+with no objects and no state, N12 `Moments`: plain loops with the same arithmetic. Results
+are the same bit for bit (6534 cases compared with the original, no difference). Where the
+roots leave the outcome open, the refactored code follows the Javadoc for the arguments (the
+overflowing range throws `NumberIsTooLargeException`, the null arrays throw
+`NullArgumentException`) and keeps the old empty sums (0.0, and 1.0 for the product), which
+callers are likelier to rely on than the Javadoc's NaN.
 
 ## The first split (`scripted/N0-propose/`)
 
