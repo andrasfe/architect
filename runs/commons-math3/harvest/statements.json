@@ -5,6 +5,10 @@
       "cases": "harvest/waves/W1/cases.json",
       "oracle_class": "examples.math3.w1.CheckedOracle"
     },
+    "W10": {
+      "cases": "harvest/waves/W10/cases.json",
+      "oracle_class": "examples.math3.w10.PowOracle"
+    },
     "W2": {
       "cases": "harvest/waves/W2/cases.json",
       "oracle_class": "examples.math3.w2.CountingOracle"
@@ -1703,6 +1707,86 @@
       "lean": "harvest/waves/W9/statements/R83.lean",
       "oracle_sources": [
         "harvest/waves/W9/oracle/examples/math3/w9/CompareOracle.java"
+      ]
+    },
+    "R84": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean",
+        "harvest/waves/W10/lean/Powers.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.ArithmeticUtils.pow(II)I",
+        "org.apache.commons.math3.util.ArithmeticUtils.pow(JI)J"
+      ],
+      "evidence": [
+        "E901",
+        "E903"
+      ],
+      "group": "W10",
+      "lean": "harvest/waves/W10/statements/R84.lean",
+      "oracle_sources": [
+        "harvest/waves/W10/oracle/examples/math3/w10/PowOracle.java"
+      ]
+    },
+    "R85": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean",
+        "harvest/waves/W10/lean/Powers.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.ArithmeticUtils.pow(IJ)I",
+        "org.apache.commons.math3.util.ArithmeticUtils.pow(JJ)J"
+      ],
+      "evidence": [
+        "E902",
+        "E904"
+      ],
+      "group": "W10",
+      "lean": "harvest/waves/W10/statements/R85.lean",
+      "oracle_sources": [
+        "harvest/waves/W10/oracle/examples/math3/w10/PowOracle.java"
+      ]
+    },
+    "R86": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean",
+        "harvest/waves/W10/lean/Powers.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.ArithmeticUtils.pow(Ljava/math/BigInteger;I)Ljava/math/BigInteger;",
+        "org.apache.commons.math3.util.ArithmeticUtils.pow(Ljava/math/BigInteger;J)Ljava/math/BigInteger;",
+        "org.apache.commons.math3.util.ArithmeticUtils.pow(Ljava/math/BigInteger;Ljava/math/BigInteger;)Ljava/math/BigInteger;"
+      ],
+      "evidence": [
+        "E905",
+        "E906",
+        "E907"
+      ],
+      "group": "W10",
+      "lean": "harvest/waves/W10/statements/R86.lean",
+      "oracle_sources": [
+        "harvest/waves/W10/oracle/examples/math3/w10/PowOracle.java"
+      ]
+    },
+    "R87": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean",
+        "harvest/waves/W10/lean/Powers.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.ArithmeticUtils.isPowerOfTwo(J)Z"
+      ],
+      "evidence": [
+        "E908"
+      ],
+      "group": "W10",
+      "lean": "harvest/waves/W10/statements/R87.lean",
+      "oracle_sources": [
+        "harvest/waves/W10/oracle/examples/math3/w10/PowOracle.java"
       ]
     },
     "R9": {

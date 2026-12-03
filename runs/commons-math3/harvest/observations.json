@@ -5,6 +5,13 @@
     "exception type": "pinned: MathArithmeticException exactly when the result does not fit, no other exception",
     "value": "pinned: the exact result whenever it fits (gcd and lcm: as a non-negative value)"
   },
+  "ArithmeticUtils powers (W10)": {
+    "effects": "none",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: NotPositiveException for a negative exponent, MathArithmeticException where the checked versions overflow",
+    "open": "the deprecated pow(int, long) and pow(long, long) when k^e does not fit (no overflow check documented; the code wraps around); a null BigInteger base or exponent; BigInteger powers past 2^28 bits (|k| >= 2 and e * bitLength(|k|) > 2^28), where the original may throw ArithmeticException or run out of memory",
+    "value": "pinned exactly: k^e as an int, long or BigInteger (0^0 = 1)"
+  },
   "Array2DRowRealMatrix arithmetic (W7)": {
     "arguments": "pinned: left as they were; setEntry, addToEntry and multiplyEntry change exactly one entry",
     "effects": "none",

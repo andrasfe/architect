@@ -1,7 +1,7 @@
 {
   "approval": {
     "by": "architect",
-    "digest": "e4f5f0d9e5c06f817ac201a524c6d7f1d8c113d672c80eba18cd6718b672be0e",
+    "digest": "6096ecb3d7b838d6b0781d9779cbbf83af376efcb25227de7039482a39243712",
     "policy": "automatic",
     "statements": {
       "R1": "ff617f231805e05862a4d4a9341f42489881f325f26252c2c6bbc2178a179933",
@@ -86,6 +86,10 @@
       "R81": "5275a9661dab9a631a920121cd903c8693844bea68e6a77ed9615364080b0bd1",
       "R82": "9fbe08ea6699f2ce00da62b849f7b94e266ac0e43bb81d997ea6a5b9bed96ca0",
       "R83": "47d092debb6a3ba9efcafc0407ecd2206e97401164faa3a8e01473fd700e22f9",
+      "R84": "61f557047598a18cb2fac80e94f37d9fbd5bf7fa5a9957c6fe690b5557551f9c",
+      "R85": "93bb6020d9b597c2f7f6aacd07ba599e0f6451e8422fcdee1322cb1bbc6d0462",
+      "R86": "8ecd5942220422ce8d7653d3d1aeaf45cd435370a9ebd5e809bffebe651f6f2b",
+      "R87": "a35678525d5250ce1efb65cfab9e4d60df42680a158dd1281228d7f898753b19",
       "R9": "4a209ad24d34707417e88eae89d3a6d81657308693b4b3857988ae9ac6051f09"
     }
   },
@@ -125,6 +129,10 @@
     {
       "cases": "harvest/waves/W9/cases.json",
       "oracle_class": "examples.math3.w9.CompareOracle"
+    },
+    {
+      "cases": "harvest/waves/W10/cases.json",
+      "oracle_class": "examples.math3.w10.PowOracle"
     }
   ],
   "channels": {
@@ -318,7 +326,15 @@
         "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DDD)Z",
         "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DDI)Z",
         "org.apache.commons.math3.util.Precision.equalsWithRelativeTolerance(DDD)Z",
-        "org.apache.commons.math3.util.Precision.representableDelta(DD)D"
+        "org.apache.commons.math3.util.Precision.representableDelta(DD)D",
+        "org.apache.commons.math3.util.ArithmeticUtils.isPowerOfTwo(J)Z",
+        "org.apache.commons.math3.util.ArithmeticUtils.pow(II)I",
+        "org.apache.commons.math3.util.ArithmeticUtils.pow(IJ)I",
+        "org.apache.commons.math3.util.ArithmeticUtils.pow(JI)J",
+        "org.apache.commons.math3.util.ArithmeticUtils.pow(JJ)J",
+        "org.apache.commons.math3.util.ArithmeticUtils.pow(Ljava/math/BigInteger;I)Ljava/math/BigInteger;",
+        "org.apache.commons.math3.util.ArithmeticUtils.pow(Ljava/math/BigInteger;J)Ljava/math/BigInteger;",
+        "org.apache.commons.math3.util.ArithmeticUtils.pow(Ljava/math/BigInteger;Ljava/math/BigInteger;)Ljava/math/BigInteger;"
       ],
       "exceptions": [
         "org.apache.commons.math3.exception.MathArithmeticException",
@@ -546,7 +562,15 @@
       "E814": "26b78af53872d16a7237ae8470bf323bb9bc68c69ed8c4275ed1f63e9c4ee3ec",
       "E815": "5e7b3c8961c4c6fac230d47c7bec7129385a2a0d45d5b32828f98fb96ae9caec",
       "E816": "68437124002da070fff82881a23768c286fec21ad05856e5b661f666e237b48e",
-      "E9": "08337cf8ecf1f896660657f454fb96e83ae483a217e94c84bce84d13dfdef41e"
+      "E9": "08337cf8ecf1f896660657f454fb96e83ae483a217e94c84bce84d13dfdef41e",
+      "E901": "420da35acd8c12dd1ef9a047256b2e11c802b0902c573d44de766daa7aa82a85",
+      "E902": "86ef3f59be9aeafec9b757e3eeb22496ea8b156ec02277b91c941bb75e47d3d7",
+      "E903": "fe9d3b56a57dd50a182ef1e8b3688a52bbfb3df3d86423677ea44a793eaab459",
+      "E904": "5690ea48e5bcfe29576eef25b440c0184c6d9ae0968c633447f265e0b5b824e1",
+      "E905": "3c548371203422be12c759beade933a28b31a533d43307473fd7714f123d6318",
+      "E906": "bef76acf81a0d4bc40c02f269b672680b20412095bf29af6308a835854147784",
+      "E907": "ea5269d9db73b09482b1fba515ca006c7e7bd9346e10355e36e05c8372edf6fd",
+      "E908": "01ac7fe15777d928168c252ea3f4d096cbe5dbe20b0253e3a01a3b88e7c6488a"
     },
     "run": {
       "_doc": "The Commons Math 3.6.1 system run (Apache-2.0): the library re-architected top down as one system, grown wave by wave (architect grow), starting from Fraction, whose overflow handling is spread over several hand-written checks.",
@@ -569,7 +593,7 @@
       "seed": 20261202
     }
   },
-  "decided_on": "3a7b56e41dd7de0da9682c7e3fe9b98603d286e2b3703fe10449c834aba0481f",
+  "decided_on": "52697d9558ca03a6001aa3fc6e7e88267b7425f6e58a6e406f9157f4a58b7b0f",
   "digest_kind": "source-closure-v1",
   "harvest_gates": {
     "elaborate_statement": {
@@ -763,7 +787,15 @@
       "E814": "ok",
       "E815": "ok",
       "E816": "ok",
-      "E9": "ok"
+      "E9": "ok",
+      "E901": "ok",
+      "E902": "ok",
+      "E903": "ok",
+      "E904": "ok",
+      "E905": "ok",
+      "E906": "ok",
+      "E907": "ok",
+      "E908": "ok"
     },
     "forbid": "pass"
   },
@@ -774,6 +806,13 @@
       "exception message": "free (unobservable channel)",
       "exception type": "pinned: MathArithmeticException exactly when the result does not fit, no other exception",
       "value": "pinned: the exact result whenever it fits (gcd and lcm: as a non-negative value)"
+    },
+    "ArithmeticUtils powers (W10)": {
+      "effects": "none",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned exactly: NotPositiveException for a negative exponent, MathArithmeticException where the checked versions overflow",
+      "open": "the deprecated pow(int, long) and pow(long, long) when k^e does not fit (no overflow check documented; the code wraps around); a null BigInteger base or exponent; BigInteger powers past 2^28 bits (|k| >= 2 and e * bitLength(|k|) > 2^28), where the original may throw ArithmeticException or run out of memory",
+      "value": "pinned exactly: k^e as an int, long or BigInteger (0^0 = 1)"
     },
     "Array2DRowRealMatrix arithmetic (W7)": {
       "arguments": "pinned: left as they were; setEntry, addToEntry and multiplyEntry change exactly one entry",
@@ -2846,6 +2885,102 @@
       "oracle_class": "examples.math3.w9.CompareOracle",
       "oracle_sources": [
         "harvest/waves/W9/oracle/examples/math3/w9/CompareOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R84": {
+      "cases": "harvest/waves/W10/cases.json",
+      "check_digest": "4074e1bacc2f49f157f4ef7b0eff9b71e39583d37164aff00303be32b31ab54a",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean",
+        "harvest/waves/W10/lean/Powers.lean"
+      ],
+      "digest": "61f557047598a18cb2fac80e94f37d9fbd5bf7fa5a9957c6fe690b5557551f9c",
+      "entries": [
+        "org.apache.commons.math3.util.ArithmeticUtils.pow(II)I",
+        "org.apache.commons.math3.util.ArithmeticUtils.pow(JI)J"
+      ],
+      "evidence": [
+        "E901",
+        "E903"
+      ],
+      "lean": "harvest/waves/W10/statements/R84.lean",
+      "oracle_class": "examples.math3.w10.PowOracle",
+      "oracle_sources": [
+        "harvest/waves/W10/oracle/examples/math3/w10/PowOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R85": {
+      "cases": "harvest/waves/W10/cases.json",
+      "check_digest": "4074e1bacc2f49f157f4ef7b0eff9b71e39583d37164aff00303be32b31ab54a",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean",
+        "harvest/waves/W10/lean/Powers.lean"
+      ],
+      "digest": "93bb6020d9b597c2f7f6aacd07ba599e0f6451e8422fcdee1322cb1bbc6d0462",
+      "entries": [
+        "org.apache.commons.math3.util.ArithmeticUtils.pow(IJ)I",
+        "org.apache.commons.math3.util.ArithmeticUtils.pow(JJ)J"
+      ],
+      "evidence": [
+        "E902",
+        "E904"
+      ],
+      "lean": "harvest/waves/W10/statements/R85.lean",
+      "oracle_class": "examples.math3.w10.PowOracle",
+      "oracle_sources": [
+        "harvest/waves/W10/oracle/examples/math3/w10/PowOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R86": {
+      "cases": "harvest/waves/W10/cases.json",
+      "check_digest": "4074e1bacc2f49f157f4ef7b0eff9b71e39583d37164aff00303be32b31ab54a",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean",
+        "harvest/waves/W10/lean/Powers.lean"
+      ],
+      "digest": "8ecd5942220422ce8d7653d3d1aeaf45cd435370a9ebd5e809bffebe651f6f2b",
+      "entries": [
+        "org.apache.commons.math3.util.ArithmeticUtils.pow(Ljava/math/BigInteger;I)Ljava/math/BigInteger;",
+        "org.apache.commons.math3.util.ArithmeticUtils.pow(Ljava/math/BigInteger;J)Ljava/math/BigInteger;",
+        "org.apache.commons.math3.util.ArithmeticUtils.pow(Ljava/math/BigInteger;Ljava/math/BigInteger;)Ljava/math/BigInteger;"
+      ],
+      "evidence": [
+        "E905",
+        "E906",
+        "E907"
+      ],
+      "lean": "harvest/waves/W10/statements/R86.lean",
+      "oracle_class": "examples.math3.w10.PowOracle",
+      "oracle_sources": [
+        "harvest/waves/W10/oracle/examples/math3/w10/PowOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R87": {
+      "cases": "harvest/waves/W10/cases.json",
+      "check_digest": "4074e1bacc2f49f157f4ef7b0eff9b71e39583d37164aff00303be32b31ab54a",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean",
+        "harvest/waves/W10/lean/Powers.lean"
+      ],
+      "digest": "a35678525d5250ce1efb65cfab9e4d60df42680a158dd1281228d7f898753b19",
+      "entries": [
+        "org.apache.commons.math3.util.ArithmeticUtils.isPowerOfTwo(J)Z"
+      ],
+      "evidence": [
+        "E908"
+      ],
+      "lean": "harvest/waves/W10/statements/R87.lean",
+      "oracle_class": "examples.math3.w10.PowOracle",
+      "oracle_sources": [
+        "harvest/waves/W10/oracle/examples/math3/w10/PowOracle.java"
       ],
       "tier": "check"
     },

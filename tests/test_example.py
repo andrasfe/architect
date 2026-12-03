@@ -673,6 +673,19 @@ class CommonsMathHarvest(unittest.TestCase):
         self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
         self.assertGreater(e2e["roots_on_hotspot"]["R77"]["free"], 0)     # maxUlps < 1
         self.assertEqual(e2e["compare_with_original"]["status"], "same")
+        # wave W10 (ArithmeticUtils powers): N21, rules in the glue, arithmetic in N22 Exponentiation.
+        # ArithmeticUtils was rewritten by N2 (W1) already: the glue gate charges N21 only for its own methods
+        r = machine.grow(run, os.path.join(MATH3, "waves", "W10"))
+        self.assertEqual((r["node"], r["entries"]), ("N21", 8))
+        put_work(run, "N21", os.path.join(MATH3, "scripted", "N21-propose"))
+        r = machine.submit(run, "N21", "propose")
+        self.assertEqual(r["result"], "frozen", r)
+        self.assertEqual(machine.run_loop(run)[1], "done")
+        e2e = json.loads(read(run.p("hybrids", "21.json")))["gates"]
+        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 88)))
+        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
+        self.assertGreater(e2e["roots_on_hotspot"]["R85"]["free"], 0)     # deprecated powers that wrap
+        self.assertEqual(e2e["compare_with_original"]["status"], "same")
         # every freeze records who approved it and on which gates
         fr = [e for e in run.log_entries() if e["cmd"] in ("freeze", "leaf")]
         self.assertTrue(fr and all(e["approved"]["by"] == "architect" and e["approved"]["gates"] for e in fr), fr)
