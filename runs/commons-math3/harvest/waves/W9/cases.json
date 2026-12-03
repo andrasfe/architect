@@ -1,0 +1,630 @@
+{
+ "_doc": "Cases for R77-R83 (wave W9): doubles around the edges (signed zeros, adjacent doubles around 1, subnormals, the largest finite, NaN, infinities, 2 pi), ulp counts from -2^31 to 2^31 - 1, ints and longs at their limits, double arrays of length 0 to 4 and null; written-out cases for zeros across the sign, the largest finite and infinity, NaN payloads (also for MathUtils.equals), absolute and relative tolerances, the reduce formula, and copySign at the minimum value. More: distances of exactly n and n + 1 ulps for n = 100 and 2^31 - 1, on one side of zero and across it, infinities of both signs, negative and NaN tolerances.",
+ "domain": {
+  "doubles": [
+   "0.0",
+   "-0.0",
+   "1.0",
+   "-1.0",
+   "1.0000000000000002",
+   "0.9999999999999999",
+   "2.0",
+   "3.0",
+   "0.5",
+   "-2.5",
+   "0.1",
+   "0.30000000000000004",
+   "1.0E-10",
+   "1.0E300",
+   "-1.0E300",
+   "1.0E-300",
+   "4.9E-324",
+   "-4.9E-324",
+   "1.7976931348623157E308",
+   "-1.7976931348623157E308",
+   "2.2250738585072014E-308",
+   "NaN",
+   "Infinity",
+   "-Infinity",
+   "6.283185307179586",
+   "3.141592653589793"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equals(DDI)Z",
+   "args": [
+    "D0000000000000001",
+    "D8000000000000001",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equals(DDI)Z",
+   "args": [
+    "D0000000000000001",
+    "D8000000000000001",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equals(DDI)Z",
+   "args": [
+    "D7fefffffffffffff",
+    "Dffefffffffffffff",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equals(DDI)Z",
+   "args": [
+    "D7fefffffffffffff",
+    "D7ff0000000000000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equals(DD)Z",
+   "args": [
+    "D0000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equals(DD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D3ff0000000000002"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DD)Z",
+   "args": [
+    "D7ff0000000000001",
+    "Dfff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equals(DDD)Z",
+   "args": [
+    "D3fb999999999999a",
+    "D3fd3333333333334",
+    "D3fc999999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equals(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D4000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equals(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D7ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equals(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D4000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equalsWithRelativeTolerance(DDD)Z",
+   "args": [
+    "D4059000000000000",
+    "D4059400000000000",
+    "D3f847ae147ae147b"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equalsWithRelativeTolerance(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D8000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equalsWithRelativeTolerance(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D3ff0000000000000",
+    "D7e37e43c8800759c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.compareTo(DDD)I",
+   "args": [
+    "D3ff0000000000000",
+    "D3ff0cccccccccccd",
+    "D3fb999999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.compareTo(DDD)I",
+   "args": [
+    "D7ff8000000000000",
+    "D3ff0000000000000",
+    "D3fb999999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.compareTo(DDI)I",
+   "args": [
+    "Dbff0000000000000",
+    "D3ff0000000000000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.representableDelta(DD)D",
+   "args": [
+    "D4341c37937e08000",
+    "D3fd3333333333333"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.representableDelta(DD)D",
+   "args": [
+    "D3fb999999999999a",
+    "D3c670ef54646d497"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathUtils.reduce(DDD)D",
+   "args": [
+    "D401c000000000000",
+    "Dc008000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathUtils.reduce(DDD)D",
+   "args": [
+    "Dbfe0000000000000",
+    "D0000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathUtils.reduce(DDD)D",
+   "args": [
+    "D4024000000000000",
+    "D401921fb54442d18",
+    "D400921fb54442d18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathUtils.copySign(II)I",
+   "args": [
+    "I-2147483648",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathUtils.copySign(II)I",
+   "args": [
+    "I-2147483648",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathUtils.copySign(II)I",
+   "args": [
+    "I0",
+    "I-5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathUtils.copySign(JJ)J",
+   "args": [
+    "J-9223372036854775808",
+    "J5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathUtils.checkFinite([D)V",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000,D7ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathUtils.checkFinite([D)V",
+   "args": [
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equals(DDI)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D3ff0000000000064",
+    "I100"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equals(DDI)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D3ff0000000000065",
+    "I100"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.compareTo(DDI)I",
+   "args": [
+    "D3ff0000000000000",
+    "D3ff0000000000065",
+    "I100"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equals(DDI)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D3ff000007fffffff",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equals(DDI)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D3ff0000080000000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.compareTo(DDI)I",
+   "args": [
+    "D3ff0000000000000",
+    "D3ff0000080000000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equals(DDI)Z",
+   "args": [
+    "D000000007fffffff",
+    "D8000000000000000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equals(DDI)Z",
+   "args": [
+    "D0000000080000000",
+    "D8000000000000000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equals(DDI)Z",
+   "args": [
+    "D7ff0000000000000",
+    "Dfff0000000000000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equals(DDI)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D3ff0000000000000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equals(DDI)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D3ff0000000000000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DDI)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D7ff8000000000000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equals(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "Dfff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equals(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D3ff0000000000002",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.compareTo(DDD)I",
+   "args": [
+    "D3ff0000000000000",
+    "D4000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equalsWithRelativeTolerance(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D3ff8000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equalsWithRelativeTolerance(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D3ff0000000000002",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D3ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathUtils.equals(DD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "Dfff8000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathUtils.equals(DD)Z",
+   "args": [
+    "D0000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathUtils.copySign(JJ)J",
+   "args": [
+    "J-9223372036854775808",
+    "J-9223372036854775808"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathUtils.reduce(DDD)D",
+   "args": [
+    "Dbbc79ca10c924223",
+    "D3ff0000000000000",
+    "D0000000000000000"
+   ]
+  }
+ ],
+ "samples_per_entry": 70,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equals(DDI)Z",
+   "args": [
+    "double",
+    "double",
+    {
+     "one_of": [
+      "I-1",
+      "I0",
+      "I1",
+      "I1",
+      "I2",
+      "I3",
+      "I100",
+      "I2147483647",
+      "I-2147483648"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equals(DD)Z",
+   "args": [
+    "double",
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DDI)Z",
+   "args": [
+    "double",
+    "double",
+    {
+     "one_of": [
+      "I-1",
+      "I0",
+      "I1",
+      "I1",
+      "I2",
+      "I3",
+      "I100",
+      "I2147483647",
+      "I-2147483648"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DD)Z",
+   "args": [
+    "double",
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equals(DDD)Z",
+   "args": [
+    "double",
+    "double",
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DDD)Z",
+   "args": [
+    "double",
+    "double",
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.equalsWithRelativeTolerance(DDD)Z",
+   "args": [
+    "double",
+    "double",
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.compareTo(DDD)I",
+   "args": [
+    "double",
+    "double",
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.compareTo(DDI)I",
+   "args": [
+    "double",
+    "double",
+    {
+     "one_of": [
+      "I-1",
+      "I0",
+      "I1",
+      "I1",
+      "I2",
+      "I3",
+      "I100",
+      "I2147483647",
+      "I-2147483648"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Precision.representableDelta(DD)D",
+   "args": [
+    "double",
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathUtils.reduce(DDD)D",
+   "args": [
+    "double",
+    "double",
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathUtils.equals(DD)Z",
+   "args": [
+    "double",
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathUtils.copySign(II)I",
+   "args": [
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I-1",
+      "I7",
+      "I-7",
+      "I2147483647",
+      "I-2147483648",
+      "I-2147483647"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I-1",
+      "I7",
+      "I-7",
+      "I2147483647",
+      "I-2147483648",
+      "I-2147483647"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathUtils.copySign(JJ)J",
+   "args": [
+    {
+     "one_of": [
+      "J0",
+      "J1",
+      "J-1",
+      "J9",
+      "J-9",
+      "J9223372036854775807",
+      "J-9223372036854775808",
+      "J-9223372036854775807"
+     ]
+    },
+    {
+     "one_of": [
+      "J0",
+      "J1",
+      "J-1",
+      "J9",
+      "J-9",
+      "J9223372036854775807",
+      "J-9223372036854775808",
+      "J-9223372036854775807"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathUtils.checkFinite(D)V",
+   "args": [
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathUtils.checkFinite([D)V",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 4,
+     "null_rate": 0.05
+    }
+   ]
+  }
+ ]
+}

@@ -15,6 +15,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W6 | `ArrayRealVector` against any `RealVector`: add, subtract, ebeMultiply, ebeDivide, dotProduct, distances, norms, combine, map*ToSelf, isNaN, isInfinite, equals, append, getEntry | 22 | N13, split: N14 `DenseOps` |
 | W7 | `Array2DRowRealMatrix`: add, subtract, multiply, operate, preMultiply, getEntry, setEntry, addToEntry, multiplyEntry, getData, copy, dimensions | 13 | N15, split: N16 `DenseMatrix` |
 | W8 | `MathArrays`: scale, element-wise arithmetic, distances on double[] and int[], equals within one ulp, copies, natural, sequence, convolve, concatenate, unique, normalizeArray, checkEqualLength | 24 | N17, split: N18 `ArrayKernels` |
+| W9 | `Precision`: equals and equalsIncludingNaN (ulps, eps), equalsWithRelativeTolerance, compareTo, representableDelta; `MathUtils`: equals, reduce, copySign (int, long), checkFinite | 16 | N19, split: N20 `Closeness` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -214,6 +215,29 @@ and moves the loops into one child with no objects and no state, N18 `ArrayKerne
 int kernels are stated in Java's 32-bit arithmetic: the one-ulp comparison written out on the bit patterns, copies with explicit
 zero padding, the convolution sum, and the distinct values by sorting a copy. Results are
 the same bit for bit (10491 cases compared with the original, no difference).
+
+## Wave W9 (`waves/W9/`, split `scripted/N19-propose/`)
+
+R77–R83 (Javadoc of `Precision` and `MathUtils`, E801–E816) state the comparisons of doubles
+bit for bit: within maxUlps when at most maxUlps - 1 doubles lie strictly between (adjacent
+doubles and the two zeros count as neighbours; NaN is never equal, except in the
+IncludingNaN variants where two NaN are), within an absolute tolerance |y - x| <= eps or a
+relative one |(x - y) / max(|x|, |y|)| <= eps, `compareTo` by the sign of its result, and
+the formulas of `representableDelta` and `reduce`; `MathUtils.equals` is `Double.equals`,
+`copySign` throws `MathArithmeticException` for the minimum value with a non-negative sign,
+and `checkFinite` throws `NotFiniteNumberException` for an infinite or NaN value. Left open:
+maxUlps = 0 with the same double or the two zeros (the Javadoc counts -1 doubles between,
+so false; the code says true) and `checkFinite` of a null array.
+
+The original builds each comparison on another, with the ulp distance computed on raw bits
+against private constants, and mixes `MathUtils`' argument rules with its arithmetic. The
+split of N19 keeps the rules in the glue, in each entry (the NaN rules of the IncludingNaN
+variants, the sign of `compareTo`, the `copySign` overflow, the `checkFinite` throws), and
+moves the arithmetic into one child with no state, N20 `Closeness`: the distance in ulps
+written out once (for every maxUlps, without overflowing a long), the tolerances,
+`representableDelta`, `reduce` and the sign copy. The exception messages keep the
+original's wording. Results are the same bit for bit (11661
+cases compared with the original, no difference).
 
 ## The first split (`scripted/N0-propose/`)
 

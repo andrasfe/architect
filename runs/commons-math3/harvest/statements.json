@@ -32,6 +32,10 @@
     "W8": {
       "cases": "harvest/waves/W8/cases.json",
       "oracle_class": "examples.math3.w8.ArraysOracle"
+    },
+    "W9": {
+      "cases": "harvest/waves/W9/cases.json",
+      "oracle_class": "examples.math3.w9.CompareOracle"
     }
   },
   "oracle_class": "examples.math3.RootOracle",
@@ -1519,6 +1523,77 @@
         "harvest/waves/W8/oracle/examples/math3/w8/ArraysOracle.java"
       ]
     },
+    "R77": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W9/lean/Cmp.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.Precision.equals(DDI)Z",
+        "org.apache.commons.math3.util.Precision.equals(DD)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DDI)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DD)Z"
+      ],
+      "evidence": [
+        "E808",
+        "E804",
+        "E805",
+        "E809"
+      ],
+      "group": "W9",
+      "lean": "harvest/waves/W9/statements/R77.lean",
+      "oracle_sources": [
+        "harvest/waves/W9/oracle/examples/math3/w9/CompareOracle.java"
+      ]
+    },
+    "R78": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W9/lean/Cmp.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.Precision.equals(DDD)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DDD)Z"
+      ],
+      "evidence": [
+        "E803",
+        "E807"
+      ],
+      "group": "W9",
+      "lean": "harvest/waves/W9/statements/R78.lean",
+      "oracle_sources": [
+        "harvest/waves/W9/oracle/examples/math3/w9/CompareOracle.java"
+      ]
+    },
+    "R79": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W9/lean/Cmp.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.Precision.equalsWithRelativeTolerance(DDD)Z"
+      ],
+      "evidence": [
+        "E806"
+      ],
+      "group": "W9",
+      "lean": "harvest/waves/W9/statements/R79.lean",
+      "oracle_sources": [
+        "harvest/waves/W9/oracle/examples/math3/w9/CompareOracle.java"
+      ]
+    },
     "R8": {
       "depends": [
         "harvest/lean/Fraction.lean"
@@ -1534,6 +1609,100 @@
       "lean": "harvest/statements/R8.lean",
       "oracle_sources": [
         "harvest/oracle/examples/math3/RootOracle.java"
+      ]
+    },
+    "R80": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W9/lean/Cmp.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.Precision.compareTo(DDD)I",
+        "org.apache.commons.math3.util.Precision.compareTo(DDI)I"
+      ],
+      "evidence": [
+        "E801",
+        "E802"
+      ],
+      "group": "W9",
+      "lean": "harvest/waves/W9/statements/R80.lean",
+      "oracle_sources": [
+        "harvest/waves/W9/oracle/examples/math3/w9/CompareOracle.java"
+      ]
+    },
+    "R81": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W9/lean/Cmp.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.Precision.representableDelta(DD)D",
+        "org.apache.commons.math3.util.MathUtils.reduce(DDD)D"
+      ],
+      "evidence": [
+        "E810",
+        "E812"
+      ],
+      "group": "W9",
+      "lean": "harvest/waves/W9/statements/R81.lean",
+      "oracle_sources": [
+        "harvest/waves/W9/oracle/examples/math3/w9/CompareOracle.java"
+      ]
+    },
+    "R82": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W9/lean/Cmp.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathUtils.equals(DD)Z",
+        "org.apache.commons.math3.util.MathUtils.copySign(II)I",
+        "org.apache.commons.math3.util.MathUtils.copySign(JJ)J"
+      ],
+      "evidence": [
+        "E811",
+        "E813",
+        "E814"
+      ],
+      "group": "W9",
+      "lean": "harvest/waves/W9/statements/R82.lean",
+      "oracle_sources": [
+        "harvest/waves/W9/oracle/examples/math3/w9/CompareOracle.java"
+      ]
+    },
+    "R83": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W9/lean/Cmp.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathUtils.checkFinite(D)V",
+        "org.apache.commons.math3.util.MathUtils.checkFinite([D)V"
+      ],
+      "evidence": [
+        "E815",
+        "E816"
+      ],
+      "group": "W9",
+      "lean": "harvest/waves/W9/statements/R83.lean",
+      "oracle_sources": [
+        "harvest/waves/W9/oracle/examples/math3/w9/CompareOracle.java"
       ]
     },
     "R9": {
