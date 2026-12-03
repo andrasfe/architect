@@ -580,6 +580,18 @@ class CommonsMathHarvest(unittest.TestCase):
         self.assertEqual(e2e["compare_with_original"]["status"], "same")
         v = verify.verify(run, full=True)
         self.assertTrue(v["ok"], v["problems"])
+        # wave W2 (CombinatoricsUtils, Primes): N4, split into Counting and IntPrimes
+        r = machine.grow(run, os.path.join(MATH3, "waves", "W2"))
+        self.assertEqual((r["node"], r["entries"]), ("N4", 6))
+        put_work(run, "N4", os.path.join(MATH3, "scripted", "N4-propose"))
+        r = machine.submit(run, "N4", "propose")
+        self.assertEqual(r["result"], "frozen", r)
+        self.assertEqual(machine.run_loop(run)[1], "done")
+        e2e = json.loads(read(run.p("hybrids", "5.json")))["gates"]
+        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 22)))
+        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
+        self.assertGreater(e2e["roots_on_hotspot"]["R18"]["free"], 0)     # stirlingS2, n >= 26
+        self.assertEqual(e2e["compare_with_original"]["status"], "same")
         # every freeze records who approved it and on which gates
         fr = [e for e in run.log_entries() if e["cmd"] in ("freeze", "leaf")]
         self.assertTrue(fr and all(e["approved"]["by"] == "architect" and e["approved"]["gates"] for e in fr), fr)

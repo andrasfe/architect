@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "hybrid": 3,
+  "hybrid": 5,
   "nodes": {
     "N0": {
       "contract": {
@@ -13,7 +13,13 @@
           "R13",
           "R14",
           "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
           "R2",
+          "R20",
+          "R21",
           "R3",
           "R4",
           "R5",
@@ -66,6 +72,9 @@
         "org.apache.commons.math3.fraction.Fraction.subtract(I)Lorg/apache/commons/math3/fraction/Fraction;",
         "org.apache.commons.math3.fraction.Fraction.subtract(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;",
         "org.apache.commons.math3.fraction.Fraction.toString()Ljava/lang/String;",
+        "org.apache.commons.math3.primes.Primes.isPrime(I)Z",
+        "org.apache.commons.math3.primes.Primes.nextPrime(I)I",
+        "org.apache.commons.math3.primes.Primes.primeFactors(I)Ljava/util/List;",
         "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(II)I",
         "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(JJ)J",
         "org.apache.commons.math3.util.ArithmeticUtils.gcd(II)I",
@@ -75,13 +84,17 @@
         "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(II)I",
         "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(JJ)J",
         "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(II)I",
-        "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(JJ)J"
+        "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(JJ)J",
+        "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J",
+        "org.apache.commons.math3.util.CombinatoricsUtils.factorial(I)J",
+        "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J"
       ],
       "parent": null,
       "split": {
         "children": [
           "N1",
-          "N2"
+          "N2",
+          "N4"
         ],
         "digest": "2d11daf7f8d8256316c666cda14025314f649505b01b1604015b0a5a28fccfd8",
         "proposal": "nodes/N0/records/30b222c5c2462b0d"
@@ -242,6 +255,176 @@
         "org.apache.commons.math3.util.Exact.gcd(JJ)J"
       ],
       "parent": "N2",
+      "status": "leaf"
+    },
+    "N4": {
+      "contract": {
+        "cases": "harvest/waves/W2/cases.json",
+        "check_digest": "71c298f8edd6943561c28969d9d6bf0d93bc57a654e5f89511cde488d2309bd6",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W1/lean/Checked.lean",
+          "harvest/waves/W2/lean/Counting.lean",
+          "harvest/waves/W2/statements/R17.lean",
+          "harvest/waves/W2/statements/R18.lean",
+          "harvest/waves/W2/statements/R19.lean",
+          "harvest/waves/W2/statements/R20.lean",
+          "harvest/waves/W2/statements/R21.lean"
+        ],
+        "digest": "dfe5f2ce315b121c71fc75db22fc0d2a1eee8d61ff6e71fa4e79329472fbebe6",
+        "kind": "child",
+        "lean": "harvest/waves/W2/statements/R16.lean",
+        "oracle_class": "examples.math3.w2.CountingOracle",
+        "oracle_sources": [
+          "harvest/waves/W2/oracle/examples/math3/w2/CountingOracle.java"
+        ],
+        "statements": [
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21"
+        ]
+      },
+      "extension": [
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R21"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "env:default-locale",
+          "serialization:java-serialization",
+          "static:org.apache.commons.math3.primes.SmallPrimes.PRIMES",
+          "static:org.apache.commons.math3.util.CombinatoricsUtils.FACTORIALS",
+          "static:org.apache.commons.math3.util.CombinatoricsUtils.STIRLING_S2"
+        ],
+        "network": [],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [
+          "org.apache.commons.math3.primes.TooSmall"
+        ],
+        "rewrites": {
+          "org.apache.commons.math3.primes.Primes": {
+            "public static List<Integer> primeFactors(int n)": "if (n < 2) {\n    throw new MathIllegalArgumentException(new TooSmall(), n, 2);\n}\nreturn IntPrimes.factors(n);",
+            "public static boolean isPrime(int n)": "return IntPrimes.isPrime(n);",
+            "public static int nextPrime(int n)": "if (n < 0) {\n    throw new MathIllegalArgumentException(new TooSmall(), n, 0);\n}\nreturn IntPrimes.next(n);"
+          },
+          "org.apache.commons.math3.util.CombinatoricsUtils": {
+            "public static long binomialCoefficient(final int n, final int k)": "if (n < k) {\n    throw new NumberIsTooLargeException(k, n, true);\n}\nif (n < 0) {\n    throw new NotPositiveException(n);\n}\nif (k < 0) {\n    throw new NotPositiveException(k);\n}\nreturn Counting.binomial(n, k);",
+            "public static long factorial(final int n)": "if (n < 0) {\n    throw new NotPositiveException(n);\n}\nreturn Counting.factorial(n);",
+            "public static long stirlingS2(final int n, final int k)": "if (k < 0) {\n    throw new NotPositiveException(k);\n}\nif (k > n) {\n    throw new NumberIsTooLargeException(k, n, true);\n}\nreturn Counting.stirling2(n, k);"
+          }
+        },
+        "source_digests": {
+          "nodes/N4/glue/glue/TooSmall.java": "bf768fe8e72e939fcce78895283485a61c44a5944c803d83818edc6db209c037"
+        },
+        "sources": [
+          "nodes/N4/glue/glue/TooSmall.java"
+        ]
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.primes.Primes.isPrime(I)Z",
+        "org.apache.commons.math3.primes.Primes.nextPrime(I)I",
+        "org.apache.commons.math3.primes.Primes.primeFactors(I)Ljava/util/List;",
+        "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J",
+        "org.apache.commons.math3.util.CombinatoricsUtils.factorial(I)J",
+        "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N5",
+          "N6"
+        ],
+        "digest": "4c522913ec77e542542784312270c8e2727fe20b798ab6dc2fe3b56408c9d761",
+        "proposal": "nodes/N4/records/76dd6002ad7e5492"
+      },
+      "status": "frozen"
+    },
+    "N5": {
+      "contract": {
+        "cases": "nodes/N5/contract/contracts/children.cases.json",
+        "check_digest": "52b73eb5a8120222101a50f3742879f76710a4cfe731ad1c49f42032a47a8f20",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W1/lean/Checked.lean",
+          "harvest/waves/W2/lean/Counting.lean"
+        ],
+        "digest": "95264fb6927f1c6dc466a0813dda9425f6c57c0fa3ca004eee748445950a80e1",
+        "kind": "child",
+        "lean": "nodes/N5/contract/contracts/Counting.lean",
+        "oracle_class": "examples.math3.w2.ChildOracle",
+        "oracle_sources": [
+          "nodes/N5/contract/contracts/ChildOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.util.Counting"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N5/impl/witness/Counting.java": "2dc75f9781291cb4725b39549b3de3f0a019ccab07c5b2ddcf07ee0e5448c95e"
+        },
+        "sources": [
+          "nodes/N5/impl/witness/Counting.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.util.Counting.binomial(II)J",
+        "org.apache.commons.math3.util.Counting.factorial(I)J",
+        "org.apache.commons.math3.util.Counting.stirling2(II)J"
+      ],
+      "parent": "N4",
+      "status": "leaf"
+    },
+    "N6": {
+      "contract": {
+        "cases": "nodes/N6/contract/contracts/children.cases.json",
+        "check_digest": "1e4f856999a8cae2af2adbf93afd3c56506220992b83f47f33901bab74a05a8a",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W1/lean/Checked.lean",
+          "harvest/waves/W2/lean/Counting.lean"
+        ],
+        "digest": "b20d2e402c086e96c29db51faf640265a05a914059a6d2a4224effef1d9e478e",
+        "kind": "child",
+        "lean": "nodes/N6/contract/contracts/IntPrimes.lean",
+        "oracle_class": "examples.math3.w2.ChildOracle",
+        "oracle_sources": [
+          "nodes/N6/contract/contracts/ChildOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.primes.IntPrimes"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N6/impl/witness/IntPrimes.java": "54ec48600965185a36ca549695f87d92ee41acc4cd6391409f2bbb06146f3e38"
+        },
+        "sources": [
+          "nodes/N6/impl/witness/IntPrimes.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.primes.IntPrimes.isPrime(I)Z",
+        "org.apache.commons.math3.primes.IntPrimes.next(I)I",
+        "org.apache.commons.math3.primes.IntPrimes.factors(I)Ljava/util/List;"
+      ],
+      "parent": "N4",
       "status": "leaf"
     }
   },

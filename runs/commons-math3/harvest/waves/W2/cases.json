@@ -1,0 +1,838 @@
+{
+  "_doc": "Cases for R16-R21 (wave W2): the edges the Javadoc names (the long limit of n choose k at n = 66 and of n! at 20, S(n, k) around n = 26 and for large n near the diagonal; Miller-Rabin pseudoprimes, prime gaps, squares and semiprimes near the int limit; the argument errors), then a seeded sample per entry.",
+  "domain": {
+    "ints": [
+      -2147483648,
+      -2147483647,
+      -7,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      9,
+      12,
+      25,
+      49,
+      91,
+      561,
+      1105,
+      2047,
+      3277,
+      4033,
+      8321,
+      41041,
+      46337,
+      46341,
+      65536,
+      104729,
+      370261,
+      999983,
+      1000000,
+      25326001,
+      1073741824,
+      2147395600,
+      2146654199,
+      2147483629,
+      2147483630,
+      2147483640,
+      2147483643,
+      2147483646,
+      2147483647
+    ],
+    "alphabet": "a",
+    "max_len": 0
+  },
+  "literal": [
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J",
+      "args": [
+        "I66",
+        "I33"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J",
+      "args": [
+        "I67",
+        "I33"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J",
+      "args": [
+        "I68",
+        "I34"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J",
+      "args": [
+        "I62",
+        "I31"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J",
+      "args": [
+        "I61",
+        "I30"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J",
+      "args": [
+        "I2147483647",
+        "I2147483646"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J",
+      "args": [
+        "I2147483647",
+        "I2"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J",
+      "args": [
+        "I2147483647",
+        "I3"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J",
+      "args": [
+        "I2147483647",
+        "I2147483647"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J",
+      "args": [
+        "I100000",
+        "I4"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J",
+      "args": [
+        "I100000",
+        "I5"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J",
+      "args": [
+        "I-1",
+        "I-1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J",
+      "args": [
+        "I-1",
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J",
+      "args": [
+        "I-2147483648",
+        "I-2147483648"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J",
+      "args": [
+        "I0",
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.factorial(I)J",
+      "args": [
+        "I20"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.factorial(I)J",
+      "args": [
+        "I21"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.factorial(I)J",
+      "args": [
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.factorial(I)J",
+      "args": [
+        "I-1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I25",
+        "I12"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I26",
+        "I3"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I26",
+        "I5"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I26",
+        "I6"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I26",
+        "I24"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I26",
+        "I25"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I64",
+        "I2"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I65",
+        "I2"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I65",
+        "I64"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I65",
+        "I63"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I1000",
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I1000",
+        "I1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I1000",
+        "I2"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I1000",
+        "I998"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I1000",
+        "I999"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I1000",
+        "I1000"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I46341",
+        "I46339"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I100000",
+        "I99998"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I200000",
+        "I199998"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I2147483647",
+        "I2147483646"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I2147483647",
+        "I2147483645"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I2147483647",
+        "I2147483647"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I2147483647",
+        "I1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I2147483647",
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I-1",
+        "I-1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I-5",
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I0",
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        "I0",
+        "I1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.nextPrime(I)I",
+      "args": [
+        "I-2147483648"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.nextPrime(I)I",
+      "args": [
+        "I-1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.nextPrime(I)I",
+      "args": [
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.nextPrime(I)I",
+      "args": [
+        "I1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.nextPrime(I)I",
+      "args": [
+        "I2"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.nextPrime(I)I",
+      "args": [
+        "I3"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.nextPrime(I)I",
+      "args": [
+        "I4"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.nextPrime(I)I",
+      "args": [
+        "I2147483647"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.nextPrime(I)I",
+      "args": [
+        "I2147483646"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.nextPrime(I)I",
+      "args": [
+        "I2147483629"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.nextPrime(I)I",
+      "args": [
+        "I2147483630"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.nextPrime(I)I",
+      "args": [
+        "I370261"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.nextPrime(I)I",
+      "args": [
+        "I1327"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.nextPrime(I)I",
+      "args": [
+        "I113"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.nextPrime(I)I",
+      "args": [
+        "I114"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.nextPrime(I)I",
+      "args": [
+        "I24"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.primeFactors(I)Ljava/util/List;",
+      "args": [
+        "I-2147483648"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.primeFactors(I)Ljava/util/List;",
+      "args": [
+        "I-1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.primeFactors(I)Ljava/util/List;",
+      "args": [
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.primeFactors(I)Ljava/util/List;",
+      "args": [
+        "I1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.primeFactors(I)Ljava/util/List;",
+      "args": [
+        "I2"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.primeFactors(I)Ljava/util/List;",
+      "args": [
+        "I2147483647"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.primeFactors(I)Ljava/util/List;",
+      "args": [
+        "I2147483646"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.primeFactors(I)Ljava/util/List;",
+      "args": [
+        "I2147395600"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.primeFactors(I)Ljava/util/List;",
+      "args": [
+        "I2146654199"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.primeFactors(I)Ljava/util/List;",
+      "args": [
+        "I1073741824"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.primeFactors(I)Ljava/util/List;",
+      "args": [
+        "I999999937"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.primeFactors(I)Ljava/util/List;",
+      "args": [
+        "I6"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.isPrime(I)Z",
+      "args": [
+        "I-2147483648"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.isPrime(I)Z",
+      "args": [
+        "I-1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.isPrime(I)Z",
+      "args": [
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.isPrime(I)Z",
+      "args": [
+        "I1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.isPrime(I)Z",
+      "args": [
+        "I2"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.isPrime(I)Z",
+      "args": [
+        "I3"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.isPrime(I)Z",
+      "args": [
+        "I4"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.isPrime(I)Z",
+      "args": [
+        "I561"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.isPrime(I)Z",
+      "args": [
+        "I2047"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.isPrime(I)Z",
+      "args": [
+        "I3277"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.isPrime(I)Z",
+      "args": [
+        "I4033"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.isPrime(I)Z",
+      "args": [
+        "I25326001"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.isPrime(I)Z",
+      "args": [
+        "I2146654199"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.isPrime(I)Z",
+      "args": [
+        "I2147483647"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.isPrime(I)Z",
+      "args": [
+        "I2147483646"
+      ]
+    }
+  ],
+  "samples_per_entry": 120,
+  "entries": [
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J",
+      "args": [
+        {
+          "one_of": [
+            "I-5",
+            "I-1",
+            "I0",
+            "I1",
+            "I2",
+            "I3",
+            "I5",
+            "I10",
+            "I20",
+            "I30",
+            "I33",
+            "I34",
+            "I40",
+            "I50",
+            "I60",
+            "I61",
+            "I62",
+            "I63",
+            "I64",
+            "I65",
+            "I66",
+            "I67",
+            "I68",
+            "I70",
+            "I100",
+            "I1000",
+            "I46341",
+            "I100000",
+            "I2147483647"
+          ]
+        },
+        {
+          "one_of": [
+            "I-3",
+            "I-1",
+            "I0",
+            "I1",
+            "I2",
+            "I3",
+            "I4",
+            "I5",
+            "I10",
+            "I15",
+            "I20",
+            "I25",
+            "I30",
+            "I33",
+            "I34",
+            "I35",
+            "I40",
+            "I50",
+            "I60",
+            "I65",
+            "I66",
+            "I1000"
+          ]
+        }
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.factorial(I)J",
+      "args": [
+        {
+          "one_of": [
+            "I-3",
+            "I-2",
+            "I-1",
+            "I0",
+            "I1",
+            "I2",
+            "I3",
+            "I4",
+            "I5",
+            "I6",
+            "I7",
+            "I8",
+            "I9",
+            "I10",
+            "I11",
+            "I12",
+            "I13",
+            "I14",
+            "I15",
+            "I16",
+            "I17",
+            "I18",
+            "I19",
+            "I20",
+            "I21",
+            "I22",
+            "I23",
+            "I24",
+            "I25",
+            "I-2147483648",
+            "I-1000",
+            "I100",
+            "I2147483647"
+          ]
+        }
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+      "args": [
+        {
+          "one_of": [
+            "I0",
+            "I1",
+            "I2",
+            "I3",
+            "I4",
+            "I5",
+            "I6",
+            "I7",
+            "I8",
+            "I9",
+            "I10",
+            "I11",
+            "I12",
+            "I13",
+            "I14",
+            "I15",
+            "I16",
+            "I17",
+            "I18",
+            "I19",
+            "I20",
+            "I21",
+            "I22",
+            "I23",
+            "I24",
+            "I25",
+            "I26",
+            "I27",
+            "I28",
+            "I29",
+            "I30",
+            "I31",
+            "I32",
+            "I33",
+            "I34",
+            "I35",
+            "I36",
+            "I37",
+            "I38",
+            "I39",
+            "I40",
+            "I50",
+            "I64",
+            "I65",
+            "I66",
+            "I100",
+            "I200",
+            "I300"
+          ]
+        },
+        {
+          "one_of": [
+            "I-2",
+            "I-1",
+            "I0",
+            "I1",
+            "I2",
+            "I3",
+            "I4",
+            "I5",
+            "I6",
+            "I10",
+            "I15",
+            "I20",
+            "I25",
+            "I30",
+            "I35",
+            "I40"
+          ]
+        }
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.isPrime(I)Z",
+      "args": [
+        "int"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.nextPrime(I)I",
+      "args": [
+        "int"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.Primes.primeFactors(I)Ljava/util/List;",
+      "args": [
+        "int"
+      ]
+    }
+  ]
+}
