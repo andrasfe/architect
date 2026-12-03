@@ -5,8 +5,9 @@ short human summary, or one JSON object with --json, and exits with a stable cod
 
     0   ok (a step was done, or nothing is left to do)
     10  waiting for the driving agent: a creative step (propose / implement) at a node
-    11  waiting for a human: a signed commit (approval, relaxation, downgrade, triage)
-    12  a node's budget is spent: a human decides
+    11  waiting for a person's sign-off (only under the opt-in human_gate policies; the
+        default, automatic, never stops here)
+    12  a node's budget is spent: the run stops
     20  a submission or a step was rejected by a gate (state unchanged; reasons printed)
     1   error (bad usage, a broken state file, a tool that is missing)
 
@@ -53,17 +54,23 @@ def _human_action(a):
         return f"next: replay the record {a['record']} ({a['step']} at {a['node']}); `architect run` does it"
     if act == "harvest":
         return "next: `architect harvest` (or `architect run`)"
+    if act == "approve":
+        return f"next: architect approves the roots itself ({a['why']}); `architect run` does it"
+    if act == "approved":
+        return f"roots approved automatically by architect (digest {a['approval']['digest'][:12]})"
+    if act == "error":
+        return "stopped: " + a["why"]
     if act == "done":
         return "done: " + a["why"]
     if act == "budget":
-        return f"stopped: the budget of {', '.join(a['nodes'])} is spent; a human decides"
+        return f"stopped: the budget of {', '.join(a['nodes'])} is spent"
     return _short(a)
 
 
 def cmd_next(run, args):
     a = machine.decide(run)
     code = machine.EXIT[{"work": "await-proposal"}.get(a["action"], a["action"]) if a["action"] in
-                        ("work", "await-human", "budget", "done") else "ok"]
+                        ("work", "await-human", "budget", "done", "error") else "ok"]
     return _out(args, a, _human_action(a), code)
 
 
@@ -95,11 +102,32 @@ def cmd_harvest(run, args):
 
 
 def cmd_approve(run, args):
-    if getattr(args, "gate", None):
+    gate = getattr(args, "gate", None)
+    if (gate or machine.gate_policy(run)) == "automatic":
+        if args.by not in (None, machine.AUTOMATIC_BY):
+            return _out(args, {"result": "rejected", "gate": "state", "explanation": "an automatic run is approved by architect"},
+                        f"rejected: an automatic run is approved by {machine.AUTOMATIC_BY}, not {args.by}", 20)
+    elif not args.by:
+        return _out(args, {"result": "rejected", "gate": "state", "explanation": "--by NAME: the person who approves"},
+                    "rejected: --by NAME is required (the person who approves)", 20)
+    if gate and machine.progressed(run.tree()):
+        return _out(args, {"result": "rejected", "gate": "state", "explanation": "split work has begun"},
+                    "rejected: split work has begun, so the gate policy can no longer change", 20)
+    if gate:
         cfg = canon.load(run.p("run.json"))
-        cfg["human_gate"] = args.gate
+        cfg["human_gate"] = gate
         canon.dump(run.p("run.json"), cfg)
         run.config = cfg
+    if machine.automatic(run):
+        d = machine.decide(run)
+        r, key = machine.step(run) if d["action"] in ("approve", "harvest") else \
+            ({"result": "rejected", "gate": "state", "explanation": d.get("why", "nothing to approve")}, "rejected")
+        msg = _human_action(r) if key == "ok" else _short(r, 2000)
+        if gate and key == "ok":
+            msg += ("\nIf a person approved this run under an opt-in gate, the switch needs their signed commit:  "
+                    f"git add {run.rel(run.p('run.json'))} {run.rel(run.p('roots.lock'))} "
+                    f"{run.rel(run.p('runlog.jsonl'))} && git commit -S -m 'switch to automatic approvals'")
+        return _out(args, r, msg, machine.EXIT[key])
     a = machine.approve_roots(run, args.by)
     if getattr(args, "gate", None):
         nxt = (f"Now commit these two files, signed (a gate switch needs your own signature):  "
@@ -184,7 +212,7 @@ def cmd_run(run, args):
         if not args.json:
             print("·", _short({k: v for k, v in r.items() if k not in ("contract", "lessons", "interface", "impl")}, 300))
     results, key = machine.run_loop(run, args.max_steps, show)
-    if any(r.get("result") in ("harvested", "frozen", "leaf") for r in results):
+    if any(r.get("result") in ("harvested", "approved", "frozen", "leaf") for r in results):
         _commit(run, args, f"architect run: {len(results)} step(s)")
     last = results[-1] if results else {}
     return _out(args, {"steps": results, "stopped": key}, _human_action(last) if "action" in last else f"stopped: {key}", machine.EXIT[key])
@@ -214,17 +242,13 @@ def _commit(run, args, msg):
 
 def cmd_demo(args):
     """The worked example end to end, in a scratch copy, with the scripted creative steps
-    standing in for the driving agent and a test-only approval standing in for the human."""
+    standing in for the driving agent; the roots are approved automatically."""
     d = args.dir or tempfile.mkdtemp(prefix="architect-demo-")
     target = os.path.join(d, "commons-lang3-replace" + ("-climb" if args.climb else ""))
     if os.path.exists(target):
         shutil.rmtree(target)
     shutil.copytree(EXAMPLE, target, ignore=shutil.ignore_patterns(".cache", "scripted"))
-    cfg = canon.load(os.path.join(target, "run.json"))
-    cfg["human_gate"] = "unsigned-for-tests"
-    canon.dump(os.path.join(target, "run.json"), cfg)
     scripted = os.path.join(EXAMPLE, "scripted")
-    os.environ["ARCHITECT_ALLOW_TEST_POLICY"] = "1"      # this scratch run, and only it, uses the test approval
     os.environ.setdefault("ARCHITECT_CACHE", os.path.join(EXAMPLE, ".cache"))
     run = Run(target)
     say = (lambda *a: None) if args.json else print
@@ -254,9 +278,8 @@ def cmd_demo(args):
             with open(os.path.join(w, f), "w", encoding="utf-8") as fh:
                 fh.write(text.replace(old, new))
 
-    do("architect run   (harvest R1-R6, decide them on the original)", lambda: machine.run_loop(run)[0][-1])
-    do("architect next", lambda: machine.decide(run))
-    do("architect approve roots --by demo   (test policy: NOT a human signature)", lambda: {"approval": machine.approve_roots(run, "demo")})
+    do("architect run   (harvest R1-R6, decide them on the original, approve them automatically)",
+       lambda: machine.run_loop(run)[0][-1])
     do("architect next", lambda: machine.decide(run))
     if not args.climb:
         work("N0", "N0-propose-closed-world")
@@ -326,11 +349,12 @@ def main(argv=None):
     s.add_argument("--full", action="store_true", help="with --check: re-run the end-to-end check on HotSpot")
     s.add_argument("--base", help="with --check: git revision whose grades.lock the ratchet compares with")
     sub.add_parser("harvest", help="§5.1: gate the harvest inputs, decide R* on the original, write roots.lock")
-    s = sub.add_parser("approve", help="record a human approval in the state file (then commit it signed)")
+    s = sub.add_parser("approve", help="approve roots.lock: automatic runs approve themselves (`architect run` "
+                                       "does it); the opt-in human policies record a person's approval to commit")
     s.add_argument("what", choices=["roots"])
-    s.add_argument("--by", required=True)
-    s.add_argument("--gate", choices=["signed-commit", "github-merge"],
-                   help="also set run.json's human_gate (a person's signed commit of both files makes the switch)")
+    s.add_argument("--by", help="the person who approves (opt-in policies); automatic runs are approved by architect")
+    s.add_argument("--gate", choices=list(machine.GATE_POLICIES),
+                   help="opt into a person's sign-off: set run.json's human_gate (a person's signed commit of both files makes the switch)")
     s = sub.add_parser("check", help="dry-run every gate on a node's work directory (changes nothing)")
     s.add_argument("node")
     s.add_argument("--dir", help="check this directory instead of nodes/<node>/work")

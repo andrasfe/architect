@@ -3,9 +3,10 @@ the state files claim and fails if anything was edited by hand or drifted:
 
   * every frozen statement's digest (roots.lock, tree.lock) and its checker's digest, and
     the digest of every frozen source file (glue, witnesses, leaves);
-  * the human gates: the approval of roots.lock covers the statements, the boundary and
-    run.json, and is a signed commit touching only roots.lock; the same for downgrades.json;
-    the test-only approval policy is refused;
+  * the approval of roots.lock covers the statements, the boundary and run.json; under the
+    automatic policy (the default) it was made by architect and is in the run log, under the
+    opt-in human policies it is a signed commit (or a merged pull request) touching only
+    roots.lock; the same for downgrades.json, which an automatic run may not have;
   * every grade, recomputed from the gate results recorded with it;
   * the grade ratchet against a base revision;
   * no forbidden construct in any Lean file of the run;
@@ -33,6 +34,52 @@ def _at(run, base, name):
     rel = os.path.relpath(run.p(name), _toplevel(run))
     r = subprocess.run(["git", "-C", run.dir, "show", f"{base}:{rel}"], capture_output=True, text=True)
     return canon.json.loads(r.stdout) if r.returncode == 0 else None
+
+
+def _policy_value(run, rel, rev):
+    r = subprocess.run(["git", "-C", run.dir, "show", f"{rev}:{rel}"], capture_output=True, text=True)
+    try:
+        return canon.json.loads(r.stdout).get("human_gate", "automatic") if r.returncode == 0 else None
+    except ValueError:
+        return None
+
+
+def _person_approved_before(run, top, sha):
+    """Did any version of roots.lock before commit `sha` carry a person's approval?"""
+    rel = os.path.relpath(run.p("roots.lock"), top)
+    log = subprocess.run(["git", "-C", run.dir, "log", "--format=%H", f"{sha}^", "--", rel],
+                         capture_output=True, text=True)
+    for c in log.stdout.split():
+        r = subprocess.run(["git", "-C", run.dir, "show", f"{c}:{rel}"], capture_output=True, text=True)
+        try:
+            a = canon.json.loads(r.stdout).get("approval") if r.returncode == 0 else None
+        except ValueError:
+            a = None
+        if a and a.get("by") != machine.AUTOMATIC_BY:
+            return True
+    return False
+
+
+def _left_a_person(run):
+    """A run that a person approved under an opt-in human gate leaves it only by that
+    person's signed commit: otherwise an agent could switch it to automatic and approve
+    itself. The commit that last changed human_gate from signed-commit or github-merge to
+    automatic, if the roots.lock before it carried a person's approval, must be signed."""
+    if not machine.automatic(run):
+        return []
+    top = _toplevel(run)
+    rel = os.path.relpath(run.p("run.json"), top)
+    log = subprocess.run(["git", "-C", run.dir, "log", "--first-parent", "--format=%H", "--", rel],
+                         capture_output=True, text=True)
+    for sha in log.stdout.split():                 # newest first
+        now, before = _policy_value(run, rel, sha), _policy_value(run, rel, sha + "^")
+        if now == "automatic" and before in ("signed-commit", "github-merge"):
+            if not _person_approved_before(run, top, sha):
+                return []                          # no person ever approved: nothing of theirs is undone
+            ok, why = gates.git_human_gate(run.dir, run.p("run.json"), "gate-policy", at=sha)
+            return [] if ok else [f"run.json: {sha[:12]} switched a person-approved run to automatic "
+                                  f"without their signed commit ({why})"]
+    return []
 
 
 def _gate_policy(run):
@@ -73,27 +120,27 @@ def verify(run, base=None, full=False):
     roots = run.roots()
     if roots is None:
         return {"ok": True, "problems": [], "notes": ["no roots.lock yet: nothing is frozen"]}
-    if machine.test_policy(run) and os.environ.get("ARCHITECT_ALLOW_TEST_POLICY") != "1":
-        problems.append("run.json uses the test-only approval policy (unsigned-for-tests)")
+    if machine.gate_policy(run) not in machine.GATE_POLICIES:
+        problems.append(f"run.json: unknown human_gate {machine.gate_policy(run)!r} (one of {', '.join(machine.GATE_POLICIES)})")
     if roots.get("jvm2lean") != pin["commit"]:
         problems.append(f"roots.lock was made against jvm2lean {roots.get('jvm2lean')}, architect.lock pins {pin['commit']}: "
-                        "moving the pin re-digests every statement and needs a signed re-approval")
+                        "moving the pin re-digests every statement and needs a re-approval")
     lean = []
     for rid, st in sorted(roots["statements"].items()):
         files = [st["lean"]] + st.get("depends", [])
         lean += files
         if gates.statement_digest(run.dir, files, pin) != st["digest"]:
-            problems.append(f"{rid}: statement changed (digest mismatch); only a signed relaxation may change it (§6.3)")
+            problems.append(f"{rid}: statement changed (digest mismatch); a frozen statement never changes silently (§6.3)")
         if gates.check_digest(run.dir, st["oracle_sources"] + ["harvest/cases.json"]) != st["check_digest"]:
             problems.append(f"{rid}: its executable check (oracle or cases) changed")
-    problems += _gate_policy(run)
+    problems += _gate_policy(run) + _left_a_person(run)
     ok, why = machine.roots_approved(run)
     notes.append(f"roots.lock: {why}")
     tree = run.tree() or {"nodes": {}, "hybrid": 0, "format": machine.STATE_FORMAT}
     if tree.get("format", 1) != machine.STATE_FORMAT:
         problems.append(f"tree.lock has state format {tree.get('format', 1)}, this architect reads {machine.STATE_FORMAT}")
         return {"ok": False, "problems": problems, "notes": notes}
-    progressed = any(n["status"] != "open" for n in tree["nodes"].values()) or len(tree["nodes"]) > 1
+    progressed = machine.progressed(tree)
     if (roots.get("approval") or progressed) and not ok:
         if (not progressed and run.config.get("human_gate") == "github-merge" and roots.get("approval")
                 and os.environ.get("ARCHITECT_DEFAULT_BRANCH_PUSH") != "true"):
@@ -101,7 +148,9 @@ def verify(run, base=None, full=False):
                          "squash-merging its pull request on GitHub is the sign-off")
         else:
             problems.append(f"roots.lock approval invalid or missing: {why}")
-    if os.path.exists(run.p("downgrades.json")) and not machine.test_policy(run):
+    if os.path.exists(run.p("downgrades.json")) and machine.automatic(run):
+        problems.append("downgrades.json: an automatic run never lowers a grade, so it takes no downgrade entries")
+    elif os.path.exists(run.p("downgrades.json")):
         dok, dwhy = machine.human_gate(run, run.p("downgrades.json"), "downgrade")
         if not dok:
             problems.append(f"downgrades.json: {dwhy}")
@@ -214,15 +263,27 @@ def replay_compare(run):
         r.cache = run.cache
         r.replaying = True
         approval = (run.roots() or {}).get("approval")
-        for e in run.log_entries():
+        entries = run.log_entries()
+        last_h = max((e["step"] for e in entries if e["cmd"] == "harvest"), default=None)
+        for e in entries:
             cmd = e["cmd"]
             try:
-                if cmd == "harvest":
+                if cmd == "harvest" and e["step"] != last_h:
+                    # an earlier harvest, decided on inputs that have changed since: the later
+                    # one overwrites all it wrote, so only its log line is reproduced
+                    r.log({k: v for k, v in e.items() if k != "step"})
+                elif cmd == "harvest":
                     machine.harvest(r)
-                    if approval:
+                    if approval and not machine.automatic(r):
                         roots = r.roots()
                         roots["approval"], roots["status"] = approval, "approved"
                         r.write("roots.lock", roots)
+                elif cmd == "approve" and ((last_h is not None and e["step"] < last_h) or not machine.automatic(r)):
+                    # it approved an earlier harvest, or the run has since opted into a person's
+                    # gate, whose approval the harvest step above restored
+                    r.log({k: v for k, v in e.items() if k != "step"})
+                elif cmd == "approve":
+                    machine.approve_roots(r, e["by"])
                 elif cmd in ("freeze", "leaf"):
                     rec = r.p(e["record"])
                     c = machine.check(r, e["node"], rec)

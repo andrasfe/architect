@@ -15,16 +15,18 @@ python3 -m architect --run <run-dir> submit <node> <step> --json
 python3 -m architect --run <run-dir> run --json         # let it do what it can alone (harvest, replay)
 ```
 
-Repeat until `next` says `done`, a human gate, or a budget stop. Read the exit code:
+Repeat until `next` says `done` or a budget stop. The default flow is fully automatic:
+architect approves the roots itself (`run` does it right after the harvest) and records who
+approved what in `roots.lock` and `runlog.jsonl`; nobody signs anything. Read the exit code:
 
 | exit | meaning | what you do |
 |---|---|---|
 | 0 | a step was done, or nothing is left | `next` again |
 | 10 | a creative step is needed at a node | write it in `nodes/<id>/work/` (AGENTS.md), then `submit` |
-| 11 | a human must sign something | stop; tell the person what `next` printed. Never sign for them |
-| 12 | a node's budget is spent | stop; tell the person |
+| 11 | only on a run that opted into a person's sign-off (`human_gate` in `run.json`) | stop; tell the person what `next` printed. Never sign for them |
+| 12 | a node's budget is spent | stop; report what the run reached |
 | 20 | a gate rejected your work (state unchanged) | read the reasons (`--json`, and `nodes/<id>/work/check.json`), fix, `submit` again |
-| 1 | an error (tool missing, broken file) | report it; do not work around it |
+| 1 | an error (tool missing, broken file, roots changed after split work began) | report it; do not work around it |
 
 `architect check <node>` runs the same gates as `submit` without changing anything: use it
 while you iterate. `architect scan <node>` lists the concerns in the old code under a node
@@ -37,7 +39,7 @@ features this machine and pin have.
 
 * Write only under `nodes/<id>/work/` of the node you are working on. Everything else in a
   run directory is state (`*.lock`, `budget.json`, `lessons/`, `hybrids/`, `runlog.jsonl`,
-  `nodes/*/records/`, frozen `nodes/*/{contract,glue,impl,leaf}/`) or a human's file
+  `nodes/*/records/`, frozen `nodes/*/{contract,glue,impl,leaf}/`) or a setup file
   (`run.json`, `boundary.json`, `downgrades.json`, `harvest/` once `roots.lock` exists). A hook blocks edits to
   them, and CI (`architect status --check`) rejects any change that did not come through
   `architect`.
@@ -45,25 +47,21 @@ features this machine and pin have.
   frozen nodes, no `sorry`/`axiom`/`native_decide`. A grade is computed, never written.
 * Unsupported is unverified. If a step needs a jvm2lean feature that is missing (`submit`
   says `unavailable` with issue links), report that; do not approximate it.
-* Human gates (approving `roots.lock`, relaxing a statement, a grade downgrade, triage) are
-  a person's signed commit touching only that file. `architect approve roots --by NAME`
-  only prepares the file; the person commits it with `git commit -S`. A grade may only drop
-  through an entry in `downgrades.json`, which is itself a human file. The unsigned test
-  policy (`ARCHITECT_ALLOW_TEST_POLICY=1`) is for the demo and tests only; CI refuses it.
-  A run may instead use `"human_gate": "github-merge"`, but only after the person switched it
-  with their own signed commit (`approve roots --by NAME --gate github-merge`, then
-  `git commit -S` of `run.json` and `roots.lock`). After that you prepare each approval in a
-  pull request that touches only the gate's files, and the person's sign-off is
-  squash-merging it on GitHub. architect cannot tell their
-  merge from yours, so **never merge a pull request that touches a human-gate file**, even
-  where you merge your other pull requests.
+* Approvals are automatic by default. Never hand-write an approval: CI's full replay
+  re-derives every approval from the inputs and rejects one it cannot reproduce. Once split work has begun, the roots never change (no relaxation,
+  no re-approval) and a grade never drops (a step that would lower one is rejected); if the
+  roots must change, that is a new run. A repeated climb is refused: find another split or
+  another lesson. Only a run that opted into a person's sign-off (`"human_gate":
+  "signed-commit"` or `"github-merge"`, set by the person's own signed commit) waits for a
+  person; there `architect approve roots --by NAME` only prepares the file, you never sign
+  for them, and **you never merge a pull request that touches a human-gate file**.
 * Siblings of a frozen split are independent, and `next` lists all of them under `actions`.
   To hand one to a subagent: `architect assign <node> --worktree DIR` (the state must be
   committed). In DIR the subagent may write only under `nodes/<node>/work/` and iterates with
   `architect check <node>`. Back here, `architect submit <node> <step> --from DIR` takes the
   work and submits it. Submissions stay serial, in this checkout.
-* A climb cannot be undone: it withdraws a split, makes it a nogood that only a human can
-  clear, and uses budget. Climb only when you have shown that the contract, not your leaf,
+* A climb cannot be undone: it withdraws a split, makes it a permanent nogood, and
+  uses budget. Climb only when you have shown that the contract, not your leaf,
   is wrong. If `submit` rejects your work at **end-to-end**, run `architect explain <node>`.
   It traces the failing root calls and checks every call made at a node against that
   node's own contract. Verdict `implementation`: the code it names breaks its own contract,
@@ -76,7 +74,7 @@ features this machine and pin have.
   contract's oracle on that call (a case in your work directory, then `architect check`),
   and name every node whose contract the failing call passed through. architect then
   withdraws the split of their lowest common decomposed ancestor. It does not yet check §14.3's step "the ancestor's own contract
-  allows the fix"; if that fails, the repeat goes to a human.
+  allows the fix"; if that fails, the repeated climb is refused.
 * Lessons: `{"kind": "ban-contract", "nodes": ["N2"], "why": "..."}` bans that contract, by
   content, from every later split of the target. `{"kind": "same-child", "members": [...]}`
   keeps the named concerns (as listed under `owns`) in one child. Both are checked

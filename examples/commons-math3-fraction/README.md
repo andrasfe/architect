@@ -27,8 +27,7 @@ Its overflow handling is spread over hand-written checks in `addSub`, `multiply`
   refactoring may fix the bug.
 
 All ten roots hold on the original program (`tests/test_example.py`, `CommonsMathHarvest`).
-The real `roots.lock` needs a person's signed commit; the test approves it under the test
-policy only.
+architect approves `roots.lock` itself right after the harvest (the automatic policy).
 
 ## The first split (`scripted/N0-propose/`)
 

@@ -290,7 +290,8 @@ HUMAN_GATES = {
     "relaxation": ["roots.lock", "relaxations/*"],
     "new-root": ["roots.lock", "harvest/statements/*", "harvest/evidence.json", "harvest/statements.json"],
     "triage": ["triage/*"],
-    "gate-policy": ["run.json", "roots.lock"],    # a new gate policy, alone or with the approval it covers
+    "gate-policy": ["run.json", "roots.lock", "runlog.jsonl"],   # a new gate policy, alone or with the approval
+                                                                 # it covers (an automatic one is logged)
 }
 
 

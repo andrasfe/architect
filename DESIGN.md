@@ -617,7 +617,25 @@ A leaf is a node that will not be decomposed further. The process:
 
 When every node is a leaf, the old code is gone, and the process ends.
 
-### 5.8 Where a human is needed
+### 5.8 Where a human could be needed, and how the default flow does without
+
+The default flow is fully automatic (decided 2026-12-03): no step waits for a person, and
+no person signs anything. Each decision below is made by a deterministic rule instead, and
+recorded (who decided, on what digest) in the state files and the run log (§16.5). A run may
+opt back into a person's sign-off on the roots (`human_gate` in `run.json`, §16.5).
+
+| decision | the automatic rule |
+|---|---|
+| choosing the boundary `B` | fixed in `boundary.json` when the run is set up, covered by the roots' digest |
+| approving `roots.lock` | architect approves it right after the harvest, and only then: every root holds on the original, none is vacuous, every evidence quote is found, and no split work has begun |
+| triaging refuted claims (§9.1) | the harvest rejects; the driving agent corrects the statement, or states the old bug as the original behaves, before anything is approved |
+| relaxing or replacing a frozen statement (§6.3) | never: a change to the roots after split work began stops the run (exit 1); the way out is a new run |
+| accepting a grade downgrade (§8.3) | never: a step that would lower a grade is rejected, and `downgrades.json` is refused |
+| declaring a leak channel unobservable (§9.4) | only in `boundary.json`, at setup, as above |
+| a repeated climb (§14.5) | refused; the agent must find another split or another lesson |
+| a spent budget (§14.5) | the run stops at exit 12, with what it has |
+
+Under the opt-in human policies, the decisions are the person's, for these reasons:
 
 | decision | why it cannot be automated |
 |---|---|
@@ -1941,7 +1959,7 @@ gate, or write state directly. §16.8 says how that is enforced.
 |---|---|---|
 | **Orchestrator** (code, the referee) | holds the state of §5 and §14; computes the next legal action; assembles hybrids; runs the converter, Lean, the gates and the harness; updates the lock files; decides climbs; enforces lessons and budgets; commits | invent statements, contracts, code or proofs |
 | **Main coding agent** (Claude Code) | runs the orchestrator's commands in the order it is told; does the four creative steps of §16.3 by writing files in a work directory; delegates independent siblings to subagents | choose the next step, write state files, edit frozen statements, accept its own output |
-| **Human** (signed commits) | the decisions of §5.8 | anything routine |
+| **Human** (optional) | under the opt-in policies only, the decisions of §5.8; by default nothing | anything routine |
 
 Skills carry the **protocols** of the four creative steps (what jvm2lean keeps in
 `agent/PROTOCOL.md`): how to formalise evidence, how to propose a split, how to write a leaf,
@@ -1976,7 +1994,7 @@ timestamps):
 step, writes the new state and commits:
 
 ```
-architect harvest               # §5.1  → roots.lock (unsigned until a human signs)
+architect harvest               # §5.1  → roots.lock, approved by architect (automatic policy)
 architect next                  # §15.3 the one legal next action, e.g. "propose N3" (deterministic, seeded)
 architect check  <node> <step>  # dry run of submit's gates; changes nothing
 architect submit <node> <step>  # gates → record (§16.4) → freeze and advance, in one step.
@@ -2038,9 +2056,41 @@ committed as files; a fresh measurement is a new commit, not a hidden input.
 So re-running the whole process from any commit reproduces it exactly, without a model.
 A record is data, not trust: the gates are re-run on it every time it is used.
 
-### 16.5 Human gates
+### 16.5 Approvals: automatic by default, human gates on request
 
-The orchestrator stops at the points of §5.8 and writes what it needs into `status`. The
+**Automatic (the default, `"human_gate": "automatic"` or no key).** No person signs
+anything. Each freeze is approved by architect, and the approval says who and what:
+
+* `roots.lock` gets `approval: {by: "architect", policy: "automatic", digest, statements}`,
+  where `digest` covers the statements, their checks, the boundary and `run.json`, and
+  `statements` lists each root's statement digest. The harvest writes it, and only when
+  every root holds on the original; roots.lock also records `decided_on`, the digest of
+  the inputs the harvest decided them on. The same approval is appended to `runlog.jsonl`
+  (`cmd: approve`, after the last harvest). The quick check accepts an approval only if the
+  log has it and nothing drifted, which stops mistakes but not a forger who rewrites both
+  JSON files. What stops forgery is CI's `status --check --full`: it replays the run from
+  its inputs and records, harvest and decision on the original included, and must
+  reproduce `roots.lock` and the log byte for byte.
+* Every freeze and leaf in the log carries `approved: {by: "architect", policy, gates,
+  digest}`: the gates that passed and the digest of what was frozen.
+* The statements stay pinned by digest (§6). A change to a statement file, its check, the
+  boundary, `run.json` or the jvm2lean pin invalidates the approval: `decide` recomputes
+  those digests. Before split work begins, `architect run` harvests again, deciding the
+  roots on the new inputs, and approves the result under the same rule (an earlier
+  harvest stays in the log). After that it is never re-approved: the run stops (exit 1)
+  and CI fails, so nothing drifts silently.
+* A run a person approved under an opt-in gate (below) leaves that gate for `automatic`
+  only by that person's signed commit, checked from the history of `run.json`; and the
+  gate policy cannot change once split work has begun. A grade never drops either: there is
+  no downgrade path, and `downgrades.json` is refused.
+
+What this trades away: the roots are only as right as the harvest's evidence and the
+original's behaviour make them. A person no longer confirms that what the original does
+is what should be required (§9.1). The free cases of §16.9 are the place where the
+statements leave old bugs open instead of pinning them.
+
+**Human gates (opt-in, `"human_gate": "signed-commit"` or `"github-merge"`).** The
+orchestrator stops at the points of §5.8 and writes what it needs into `status`. The
 human answers with a signed commit that touches only the files declared for that kind of
 gate: a relaxation touches its relaxation file and `roots.lock`; a replacement (§6.3)
 touches its decision file, the new statement and `roots.lock`; a new root statement
@@ -2062,8 +2112,8 @@ or the weak gate would authorise itself. CI checks that from the first-parent hi
 sign-offs after it one click. This is weaker than a signature from the person's own key. It shows that an
 account with merge rights merged the change, but an agent holding that person's GitHub
 token could do the same. So the agent must never merge such a pull request (CLAUDE.md), and
-that rule, not a key, is what separates the person's act from the agent's. The default
-stays the signed commit.
+that rule, not a key, is what separates the person's act from the agent's. Of the two
+opt-in gates, the signed commit is the stronger.
 
 ### 16.6 Where it runs
 
