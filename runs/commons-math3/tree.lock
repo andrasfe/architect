@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "hybrid": 21,
+  "hybrid": 23,
   "nodes": {
     "N0": {
       "contract": {
@@ -92,7 +92,14 @@
           "R85",
           "R86",
           "R87",
-          "R9"
+          "R88",
+          "R89",
+          "R9",
+          "R90",
+          "R91",
+          "R92",
+          "R93",
+          "R94"
         ]
       },
       "glue": {
@@ -219,6 +226,35 @@
         "org.apache.commons.math3.primes.Primes.isPrime(I)Z",
         "org.apache.commons.math3.primes.Primes.nextPrime(I)I",
         "org.apache.commons.math3.primes.Primes.primeFactors(I)Ljava/util/List;",
+        "org.apache.commons.math3.stat.Frequency.addValue(C)V",
+        "org.apache.commons.math3.stat.Frequency.addValue(I)V",
+        "org.apache.commons.math3.stat.Frequency.addValue(J)V",
+        "org.apache.commons.math3.stat.Frequency.addValue(Ljava/lang/Comparable;)V",
+        "org.apache.commons.math3.stat.Frequency.clear()V",
+        "org.apache.commons.math3.stat.Frequency.getCount(C)J",
+        "org.apache.commons.math3.stat.Frequency.getCount(I)J",
+        "org.apache.commons.math3.stat.Frequency.getCount(J)J",
+        "org.apache.commons.math3.stat.Frequency.getCount(Ljava/lang/Comparable;)J",
+        "org.apache.commons.math3.stat.Frequency.getCumFreq(C)J",
+        "org.apache.commons.math3.stat.Frequency.getCumFreq(I)J",
+        "org.apache.commons.math3.stat.Frequency.getCumFreq(J)J",
+        "org.apache.commons.math3.stat.Frequency.getCumFreq(Ljava/lang/Comparable;)J",
+        "org.apache.commons.math3.stat.Frequency.getCumPct(C)D",
+        "org.apache.commons.math3.stat.Frequency.getCumPct(I)D",
+        "org.apache.commons.math3.stat.Frequency.getCumPct(J)D",
+        "org.apache.commons.math3.stat.Frequency.getCumPct(Ljava/lang/Comparable;)D",
+        "org.apache.commons.math3.stat.Frequency.getMode()Ljava/util/List;",
+        "org.apache.commons.math3.stat.Frequency.getPct(C)D",
+        "org.apache.commons.math3.stat.Frequency.getPct(I)D",
+        "org.apache.commons.math3.stat.Frequency.getPct(J)D",
+        "org.apache.commons.math3.stat.Frequency.getPct(Ljava/lang/Comparable;)D",
+        "org.apache.commons.math3.stat.Frequency.getSumFreq()J",
+        "org.apache.commons.math3.stat.Frequency.getUniqueCount()I",
+        "org.apache.commons.math3.stat.Frequency.incrementValue(CJ)V",
+        "org.apache.commons.math3.stat.Frequency.incrementValue(IJ)V",
+        "org.apache.commons.math3.stat.Frequency.incrementValue(JJ)V",
+        "org.apache.commons.math3.stat.Frequency.incrementValue(Ljava/lang/Comparable;J)V",
+        "org.apache.commons.math3.stat.Frequency.merge(Lorg/apache/commons/math3/stat/Frequency;)V",
         "org.apache.commons.math3.stat.StatUtils.max([D)D",
         "org.apache.commons.math3.stat.StatUtils.max([DII)D",
         "org.apache.commons.math3.stat.StatUtils.mean([D)D",
@@ -318,7 +354,8 @@
           "N15",
           "N17",
           "N19",
-          "N21"
+          "N21",
+          "N23"
         ],
         "digest": "2d11daf7f8d8256316c666cda14025314f649505b01b1604015b0a5a28fccfd8",
         "proposal": "nodes/N0/records/30b222c5c2462b0d"
@@ -1806,6 +1843,208 @@
         "org.apache.commons.math3.util.Exponentiation.big(Ljava/math/BigInteger;Ljava/math/BigInteger;)Ljava/math/BigInteger;"
       ],
       "parent": "N21",
+      "status": "leaf"
+    },
+    "N23": {
+      "contract": {
+        "cases": "harvest/waves/W11/cases.json",
+        "check_digest": "da7e4468de3a2f39b8515d224e241a3c3c18d74351e443a127aa1f9cbfd15849",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W11/lean/Freq.lean",
+          "harvest/waves/W11/statements/R89.lean",
+          "harvest/waves/W11/statements/R90.lean",
+          "harvest/waves/W11/statements/R91.lean",
+          "harvest/waves/W11/statements/R92.lean",
+          "harvest/waves/W11/statements/R93.lean",
+          "harvest/waves/W11/statements/R94.lean"
+        ],
+        "digest": "5e549a4efcc7bb973db5256889ffb279ed831c485abc18a176b510e4dbe16e11",
+        "kind": "child",
+        "lean": "harvest/waves/W11/statements/R88.lean",
+        "oracle_class": "examples.math3.w11.FreqOracle",
+        "oracle_sources": [
+          "harvest/waves/W11/oracle/examples/math3/w11/FreqOracle.java"
+        ],
+        "statements": [
+          "R88",
+          "R89",
+          "R90",
+          "R91",
+          "R92",
+          "R93",
+          "R94"
+        ]
+      },
+      "extension": [
+        "R88",
+        "R89",
+        "R90",
+        "R91",
+        "R92",
+        "R93",
+        "R94"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "env:clock",
+          "env:default-locale",
+          "env:identity-hash",
+          "env:randomness",
+          "serialization:java-serialization",
+          "static:org.apache.commons.math3.analysis.differentiation.DSCompiler.compilers",
+          "static:org.apache.commons.math3.analysis.solvers.AllowedSolution.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$BaseSecantSolver$Method",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$Method.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BracketingNthOrderBrentSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.distribution.ExponentialDistribution.EXPONENTIAL_SA_QI",
+          "static:org.apache.commons.math3.distribution.SaddlePointExpansion.EXACT_STIRLING_ERRORS",
+          "static:org.apache.commons.math3.ode.events.FilterType$3.$SwitchMap$org$apache$commons$math3$ode$events$Transformer",
+          "static:org.apache.commons.math3.ode.events.Transformer.$VALUES",
+          "static:org.apache.commons.math3.ode.nonstiff.DormandPrince853StepInterpolator.D",
+          "static:org.apache.commons.math3.random.MersenneTwister.MAG01",
+          "static:org.apache.commons.math3.special.BesselJ.FACT",
+          "static:org.apache.commons.math3.special.Beta.DELTA",
+          "static:org.apache.commons.math3.special.Gamma.LANCZOS",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.ranking.NaNStrategy.$VALUES",
+          "static:org.apache.commons.math3.util.CombinatoricsUtils.FACTORIALS",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$lnMant.LN_MANT",
+          "static:org.apache.commons.math3.util.FastMath.CBRTTWO",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.EIGHTHS",
+          "static:org.apache.commons.math3.util.FastMath.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.util.FastMath.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.util.FastMath.PI_O_4_BITS",
+          "static:org.apache.commons.math3.util.FastMath.RECIP_2PI",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.LN_MANT",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$1.$SwitchMap$org$apache$commons$math3$util$ResizableDoubleArray$ExpansionMode",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$ExpansionMode.$VALUES",
+          "sync:instance:org.apache.commons.math3.random.SynchronizedRandomGenerator",
+          "sync:instance:org.apache.commons.math3.stat.descriptive.SynchronizedSummaryStatistics",
+          "sync:instance:org.apache.commons.math3.util.ResizableDoubleArray",
+          "sync:unknown"
+        ],
+        "network": [],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [
+          "org.apache.commons.math3.stat.FrequencyWording"
+        ],
+        "rewrites": {
+          "org.apache.commons.math3.stat.Frequency": {
+            "public List<Comparable<?>> getMode()": "return Tally.modes(freqTable);",
+            "public long getCount(Comparable<?> v)": "if (v == null) {\n    throw new NullPointerException();\n}\nreturn Tally.count(freqTable, v instanceof Integer ? Long.valueOf(((Integer) v).longValue()) : v);",
+            "public long getCumFreq(Comparable<?> v)": "if (Tally.total(freqTable) == 0) {\n    return 0;\n}\nif (v == null) {\n    throw new NullPointerException();\n}\nreturn Tally.upTo(freqTable, v instanceof Integer ? Long.valueOf(((Integer) v).longValue()) : v);",
+            "public long getSumFreq()": "return Tally.total(freqTable);",
+            "public void incrementValue(Comparable<?> v, long increment)": "if (v == null) {\n    throw new NullPointerException();\n}\nfinal Comparable<?> key = v instanceof Integer ? Long.valueOf(((Integer) v).longValue()) : v;\nif (!Tally.add(freqTable, key, increment)) {\n    throw new MathIllegalArgumentException(FrequencyWording.NOT_COMPARABLE, v.getClass().getName());\n}",
+            "public void merge(final Frequency other)": "if (other == null) {\n    throw new NullArgumentException(FrequencyWording.NULL_NOT_ALLOWED);\n}\nfinal Iterator<Map.Entry<Comparable<?>, Long>> iter = other.entrySetIterator();\nwhile (iter.hasNext()) {\n    final Map.Entry<Comparable<?>, Long> entry = iter.next();\n    incrementValue(entry.getKey(), entry.getValue().longValue());\n}"
+          }
+        },
+        "source_digests": {
+          "nodes/N23/glue/glue/FrequencyWording.java": "cd954cb0c6639482d1dff46ccfd7080a84068da89bceba3c11bde793d8819689"
+        },
+        "sources": [
+          "nodes/N23/glue/glue/FrequencyWording.java"
+        ]
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.stat.Frequency.addValue(C)V",
+        "org.apache.commons.math3.stat.Frequency.addValue(I)V",
+        "org.apache.commons.math3.stat.Frequency.addValue(J)V",
+        "org.apache.commons.math3.stat.Frequency.addValue(Ljava/lang/Comparable;)V",
+        "org.apache.commons.math3.stat.Frequency.clear()V",
+        "org.apache.commons.math3.stat.Frequency.getCount(C)J",
+        "org.apache.commons.math3.stat.Frequency.getCount(I)J",
+        "org.apache.commons.math3.stat.Frequency.getCount(J)J",
+        "org.apache.commons.math3.stat.Frequency.getCount(Ljava/lang/Comparable;)J",
+        "org.apache.commons.math3.stat.Frequency.getCumFreq(C)J",
+        "org.apache.commons.math3.stat.Frequency.getCumFreq(I)J",
+        "org.apache.commons.math3.stat.Frequency.getCumFreq(J)J",
+        "org.apache.commons.math3.stat.Frequency.getCumFreq(Ljava/lang/Comparable;)J",
+        "org.apache.commons.math3.stat.Frequency.getCumPct(C)D",
+        "org.apache.commons.math3.stat.Frequency.getCumPct(I)D",
+        "org.apache.commons.math3.stat.Frequency.getCumPct(J)D",
+        "org.apache.commons.math3.stat.Frequency.getCumPct(Ljava/lang/Comparable;)D",
+        "org.apache.commons.math3.stat.Frequency.getMode()Ljava/util/List;",
+        "org.apache.commons.math3.stat.Frequency.getPct(C)D",
+        "org.apache.commons.math3.stat.Frequency.getPct(I)D",
+        "org.apache.commons.math3.stat.Frequency.getPct(J)D",
+        "org.apache.commons.math3.stat.Frequency.getPct(Ljava/lang/Comparable;)D",
+        "org.apache.commons.math3.stat.Frequency.getSumFreq()J",
+        "org.apache.commons.math3.stat.Frequency.getUniqueCount()I",
+        "org.apache.commons.math3.stat.Frequency.incrementValue(CJ)V",
+        "org.apache.commons.math3.stat.Frequency.incrementValue(IJ)V",
+        "org.apache.commons.math3.stat.Frequency.incrementValue(JJ)V",
+        "org.apache.commons.math3.stat.Frequency.incrementValue(Ljava/lang/Comparable;J)V",
+        "org.apache.commons.math3.stat.Frequency.merge(Lorg/apache/commons/math3/stat/Frequency;)V"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N24"
+        ],
+        "digest": "1b480c9fd39ea3addfedb2e6ba99edbe5097d9754a2e421e8f4d67f5611d7a58",
+        "proposal": "nodes/N23/records/1bb520dced0d48fb"
+      },
+      "status": "frozen"
+    },
+    "N24": {
+      "contract": {
+        "cases": "nodes/N24/contract/contracts/tally.cases.json",
+        "check_digest": "3379d254307f209145ef2d522772b9311a3f0304a3adf5d71b7244ff69251c1a",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W11/lean/Freq.lean"
+        ],
+        "digest": "639a6631c6b7393c48ba82d0968b7decd17aeb87010422b17d4c7e43f6ae039c",
+        "kind": "child",
+        "lean": "nodes/N24/contract/contracts/Tally.lean",
+        "oracle_class": "examples.math3.w11.TallyOracle",
+        "oracle_sources": [
+          "nodes/N24/contract/contracts/TallyOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.stat.Tally"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N24/impl/witness/Tally.java": "4e44d0a2aa59891753f5a955c357cd746689c49adf95780ca8bd2cc61ac830d5"
+        },
+        "sources": [
+          "nodes/N24/impl/witness/Tally.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.stat.Tally.add(Ljava/util/SortedMap;Ljava/lang/Comparable;J)Z",
+        "org.apache.commons.math3.stat.Tally.count(Ljava/util/SortedMap;Ljava/lang/Object;)J",
+        "org.apache.commons.math3.stat.Tally.total(Ljava/util/SortedMap;)J",
+        "org.apache.commons.math3.stat.Tally.upTo(Ljava/util/SortedMap;Ljava/lang/Comparable;)J",
+        "org.apache.commons.math3.stat.Tally.modes(Ljava/util/SortedMap;)Ljava/util/List;"
+      ],
+      "parent": "N23",
       "status": "leaf"
     },
     "N3": {

@@ -1,0 +1,339 @@
+{
+  "_doc": "Wave W11 of the Commons Math system run: Frequency, the frequency table of stat (adding and incrementing values, counts, percentages, cumulative counts and percentages, the mode, merge, clear).",
+  "name": "W11",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.stat.Frequency.addValue(C)V",
+      "org.apache.commons.math3.stat.Frequency.addValue(I)V",
+      "org.apache.commons.math3.stat.Frequency.addValue(J)V",
+      "org.apache.commons.math3.stat.Frequency.addValue(Ljava/lang/Comparable;)V",
+      "org.apache.commons.math3.stat.Frequency.clear()V",
+      "org.apache.commons.math3.stat.Frequency.getCount(C)J",
+      "org.apache.commons.math3.stat.Frequency.getCount(I)J",
+      "org.apache.commons.math3.stat.Frequency.getCount(J)J",
+      "org.apache.commons.math3.stat.Frequency.getCount(Ljava/lang/Comparable;)J",
+      "org.apache.commons.math3.stat.Frequency.getCumFreq(C)J",
+      "org.apache.commons.math3.stat.Frequency.getCumFreq(I)J",
+      "org.apache.commons.math3.stat.Frequency.getCumFreq(J)J",
+      "org.apache.commons.math3.stat.Frequency.getCumFreq(Ljava/lang/Comparable;)J",
+      "org.apache.commons.math3.stat.Frequency.getCumPct(C)D",
+      "org.apache.commons.math3.stat.Frequency.getCumPct(I)D",
+      "org.apache.commons.math3.stat.Frequency.getCumPct(J)D",
+      "org.apache.commons.math3.stat.Frequency.getCumPct(Ljava/lang/Comparable;)D",
+      "org.apache.commons.math3.stat.Frequency.getMode()Ljava/util/List;",
+      "org.apache.commons.math3.stat.Frequency.getPct(C)D",
+      "org.apache.commons.math3.stat.Frequency.getPct(I)D",
+      "org.apache.commons.math3.stat.Frequency.getPct(J)D",
+      "org.apache.commons.math3.stat.Frequency.getPct(Ljava/lang/Comparable;)D",
+      "org.apache.commons.math3.stat.Frequency.getSumFreq()J",
+      "org.apache.commons.math3.stat.Frequency.getUniqueCount()I",
+      "org.apache.commons.math3.stat.Frequency.incrementValue(CJ)V",
+      "org.apache.commons.math3.stat.Frequency.incrementValue(IJ)V",
+      "org.apache.commons.math3.stat.Frequency.incrementValue(JJ)V",
+      "org.apache.commons.math3.stat.Frequency.incrementValue(Ljava/lang/Comparable;J)V",
+      "org.apache.commons.math3.stat.Frequency.merge(Lorg/apache/commons/math3/stat/Frequency;)V"
+    ],
+    "types": [
+      "org.apache.commons.math3.stat.Frequency",
+      "org.apache.commons.math3.exception.MathIllegalArgumentException",
+      "org.apache.commons.math3.exception.NullArgumentException"
+    ],
+    "observers": [],
+    "exceptions": [
+      "org.apache.commons.math3.exception.MathIllegalArgumentException",
+      "org.apache.commons.math3.exception.NullArgumentException"
+    ]
+  },
+  "group": {
+    "oracle_class": "examples.math3.w11.FreqOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R88": {
+      "lean": "statements/R88.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "lean/Freq.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.Frequency.addValue(Ljava/lang/Comparable;)V",
+        "org.apache.commons.math3.stat.Frequency.addValue(I)V",
+        "org.apache.commons.math3.stat.Frequency.addValue(J)V",
+        "org.apache.commons.math3.stat.Frequency.addValue(C)V",
+        "org.apache.commons.math3.stat.Frequency.incrementValue(Ljava/lang/Comparable;J)V",
+        "org.apache.commons.math3.stat.Frequency.incrementValue(IJ)V",
+        "org.apache.commons.math3.stat.Frequency.incrementValue(JJ)V",
+        "org.apache.commons.math3.stat.Frequency.incrementValue(CJ)V",
+        "org.apache.commons.math3.stat.Frequency.clear()V"
+      ],
+      "evidence": [
+        "E1001",
+        "E1002",
+        "E1003",
+        "E1012"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w11/FreqOracle.java"
+      ]
+    },
+    "R89": {
+      "lean": "statements/R89.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "lean/Freq.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.Frequency.getCount(Ljava/lang/Comparable;)J",
+        "org.apache.commons.math3.stat.Frequency.getCount(I)J",
+        "org.apache.commons.math3.stat.Frequency.getCount(J)J",
+        "org.apache.commons.math3.stat.Frequency.getCount(C)J",
+        "org.apache.commons.math3.stat.Frequency.getUniqueCount()I",
+        "org.apache.commons.math3.stat.Frequency.getSumFreq()J"
+      ],
+      "evidence": [
+        "E1003",
+        "E1004",
+        "E1005",
+        "E1006"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w11/FreqOracle.java"
+      ]
+    },
+    "R90": {
+      "lean": "statements/R90.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "lean/Freq.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.Frequency.getPct(Ljava/lang/Comparable;)D",
+        "org.apache.commons.math3.stat.Frequency.getPct(I)D",
+        "org.apache.commons.math3.stat.Frequency.getPct(J)D",
+        "org.apache.commons.math3.stat.Frequency.getPct(C)D"
+      ],
+      "evidence": [
+        "E1003",
+        "E1007"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w11/FreqOracle.java"
+      ]
+    },
+    "R91": {
+      "lean": "statements/R91.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "lean/Freq.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.Frequency.getCumFreq(Ljava/lang/Comparable;)J",
+        "org.apache.commons.math3.stat.Frequency.getCumFreq(I)J",
+        "org.apache.commons.math3.stat.Frequency.getCumFreq(J)J",
+        "org.apache.commons.math3.stat.Frequency.getCumFreq(C)J"
+      ],
+      "evidence": [
+        "E1003",
+        "E1008"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w11/FreqOracle.java"
+      ]
+    },
+    "R92": {
+      "lean": "statements/R92.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "lean/Freq.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.Frequency.getCumPct(Ljava/lang/Comparable;)D",
+        "org.apache.commons.math3.stat.Frequency.getCumPct(I)D",
+        "org.apache.commons.math3.stat.Frequency.getCumPct(J)D",
+        "org.apache.commons.math3.stat.Frequency.getCumPct(C)D"
+      ],
+      "evidence": [
+        "E1003",
+        "E1009"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w11/FreqOracle.java"
+      ]
+    },
+    "R93": {
+      "lean": "statements/R93.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "lean/Freq.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.Frequency.getMode()Ljava/util/List;"
+      ],
+      "evidence": [
+        "E1010"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w11/FreqOracle.java"
+      ]
+    },
+    "R94": {
+      "lean": "statements/R94.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "lean/Freq.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.Frequency.merge(Lorg/apache/commons/math3/stat/Frequency;)V"
+      ],
+      "evidence": [
+        "E1011"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w11/FreqOracle.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E1001",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/Frequency.java",
+      "lines": [
+        115,
+        124
+      ],
+      "quote": "Adds 1 to the frequency count for v. <p> If other objects have already been added to this Frequency, v must be comparable to those that have already been added. </p> @param v the value to add. @throws MathIllegalArgumentException if <code>v</code> is not comparable with previous entries"
+    },
+    {
+      "id": "E1002",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/Frequency.java",
+      "lines": [
+        162,
+        173
+      ],
+      "quote": "Increments the frequency count for v. <p> If other objects have already been added to this Frequency, v must be comparable to those that have already been added. </p> @param v the value to add. @param increment the amount by which the value should be incremented @throws MathIllegalArgumentException if <code>v</code> is not comparable with previous entries @since 3.1"
+    },
+    {
+      "id": "E1003",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/Frequency.java",
+      "lines": [
+        37,
+        55
+      ],
+      "quote": "Maintains a frequency distribution. <p> Accepts int, long, char or Comparable values. New values added must be comparable to those that have been added, otherwise the add method will throw an IllegalArgumentException.</p> <p> Integer values (int, long, Integer, Long) are not distinguished by type -- i.e. <code>addValue(Long.valueOf(2)), addValue(2), addValue(2l)</code> all have the same effect (similarly for arguments to <code>getCount,</code> etc.).</p> <p>NOTE: byte and short values will be implicitly converted to int values by the compiler, thus there are no explicit overloaded methods for these primitive types.</p> <p> char values are converted by <code>addValue</code> to Character instances. As such, these values are not comparable to integral values, so attempts to combine integral types with chars in a frequency distribution will fail. </p> <p> Float is not coerced to Double."
+    },
+    {
+      "id": "E1004",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/Frequency.java",
+      "lines": [
+        296,
+        302
+      ],
+      "quote": "Returns the number of values equal to v. Returns 0 if the value is not comparable. @param v the value to lookup. @return the frequency of v."
+    },
+    {
+      "id": "E1005",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/Frequency.java",
+      "lines": [
+        349,
+        354
+      ],
+      "quote": "Returns the number of values in the frequency table. @return the number of unique values that have been added to the frequency table. @see #valuesIterator()"
+    },
+    {
+      "id": "E1006",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/Frequency.java",
+      "lines": [
+        282,
+        286
+      ],
+      "quote": "Returns the sum of all frequencies. @return the total frequency count."
+    },
+    {
+      "id": "E1007",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/Frequency.java",
+      "lines": [
+        359,
+        369
+      ],
+      "quote": "Returns the percentage of values that are equal to v (as a proportion between 0 and 1). <p> Returns <code>Double.NaN</code> if no values have been added. Returns 0 if at least one value has been added, but v is not comparable to the values set.</p> @param v the value to lookup @return the proportion of values equal to v"
+    },
+    {
+      "id": "E1008",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/Frequency.java",
+      "lines": [
+        413,
+        420
+      ],
+      "quote": "Returns the cumulative frequency of values less than or equal to v. <p> Returns 0 if v is not comparable to the values set.</p> @param v the value to lookup. @return the proportion of values equal to v"
+    },
+    {
+      "id": "E1009",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/Frequency.java",
+      "lines": [
+        502,
+        512
+      ],
+      "quote": "Returns the cumulative percentage of values less than or equal to v (as a proportion between 0 and 1). <p> Returns <code>Double.NaN</code> if no values have been added. Returns 0 if at least one value has been added, but v is not comparable to the values set.</p> @param v the value to lookup @return the proportion of values less than or equal to v"
+    },
+    {
+      "id": "E1010",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/Frequency.java",
+      "lines": [
+        560,
+        565
+      ],
+      "quote": "Returns the mode value(s) in comparator order. @return a list containing the value(s) which appear most often. @since 3.3"
+    },
+    {
+      "id": "E1011",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/Frequency.java",
+      "lines": [
+        589,
+        597
+      ],
+      "quote": "Merge another Frequency object's counts into this instance. This Frequency's counts will be incremented (or set when not already set) by the counts represented by other. @param other the other {@link Frequency} object to be merged @throws NullArgumentException if {@code other} is null @since 3.1"
+    },
+    {
+      "id": "E1012",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/Frequency.java",
+      "lines": [
+        245,
+        245
+      ],
+      "quote": "Clears the frequency table"
+    }
+  ],
+  "observations": {
+    "Frequency (W11)": {
+      "value": "pinned exactly: the table of keys and long counts after each mutation; counts, the number of keys, the sum, percentages as double quotients, cumulative counts in the table's order, the mode",
+      "exception type": "pinned exactly: MathIllegalArgumentException for a key that does not compare with the table, NullArgumentException for a null Frequency to merge",
+      "open": "a null key; a key of a class other than Long, Integer, Character, String, Double and BigInteger; a count or sum past the long range; every query but getCount and getUniqueCount on a table holding a zero or negative count (getMode on positive counts is pinned whatever the sum) (incrementValue accepts any increment; the Javadoc speaks of frequencies); the receiver after a merge that throws",
+      "exception message": "free (unobservable channel)",
+      "effects": "the receiver's table only"
+    }
+  }
+}

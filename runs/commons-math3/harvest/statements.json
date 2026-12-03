@@ -9,6 +9,10 @@
       "cases": "harvest/waves/W10/cases.json",
       "oracle_class": "examples.math3.w10.PowOracle"
     },
+    "W11": {
+      "cases": "harvest/waves/W11/cases.json",
+      "oracle_class": "examples.math3.w11.FreqOracle"
+    },
     "W2": {
       "cases": "harvest/waves/W2/cases.json",
       "oracle_class": "examples.math3.w2.CountingOracle"
@@ -1789,6 +1793,59 @@
         "harvest/waves/W10/oracle/examples/math3/w10/PowOracle.java"
       ]
     },
+    "R88": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W11/lean/Freq.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.Frequency.addValue(Ljava/lang/Comparable;)V",
+        "org.apache.commons.math3.stat.Frequency.addValue(I)V",
+        "org.apache.commons.math3.stat.Frequency.addValue(J)V",
+        "org.apache.commons.math3.stat.Frequency.addValue(C)V",
+        "org.apache.commons.math3.stat.Frequency.incrementValue(Ljava/lang/Comparable;J)V",
+        "org.apache.commons.math3.stat.Frequency.incrementValue(IJ)V",
+        "org.apache.commons.math3.stat.Frequency.incrementValue(JJ)V",
+        "org.apache.commons.math3.stat.Frequency.incrementValue(CJ)V",
+        "org.apache.commons.math3.stat.Frequency.clear()V"
+      ],
+      "evidence": [
+        "E1001",
+        "E1002",
+        "E1003",
+        "E1012"
+      ],
+      "group": "W11",
+      "lean": "harvest/waves/W11/statements/R88.lean",
+      "oracle_sources": [
+        "harvest/waves/W11/oracle/examples/math3/w11/FreqOracle.java"
+      ]
+    },
+    "R89": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W11/lean/Freq.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.Frequency.getCount(Ljava/lang/Comparable;)J",
+        "org.apache.commons.math3.stat.Frequency.getCount(I)J",
+        "org.apache.commons.math3.stat.Frequency.getCount(J)J",
+        "org.apache.commons.math3.stat.Frequency.getCount(C)J",
+        "org.apache.commons.math3.stat.Frequency.getUniqueCount()I",
+        "org.apache.commons.math3.stat.Frequency.getSumFreq()J"
+      ],
+      "evidence": [
+        "E1003",
+        "E1004",
+        "E1005",
+        "E1006"
+      ],
+      "group": "W11",
+      "lean": "harvest/waves/W11/statements/R89.lean",
+      "oracle_sources": [
+        "harvest/waves/W11/oracle/examples/math3/w11/FreqOracle.java"
+      ]
+    },
     "R9": {
       "depends": [
         "harvest/lean/Fraction.lean"
@@ -1807,6 +1864,103 @@
       "lean": "harvest/statements/R9.lean",
       "oracle_sources": [
         "harvest/oracle/examples/math3/RootOracle.java"
+      ]
+    },
+    "R90": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W11/lean/Freq.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.Frequency.getPct(Ljava/lang/Comparable;)D",
+        "org.apache.commons.math3.stat.Frequency.getPct(I)D",
+        "org.apache.commons.math3.stat.Frequency.getPct(J)D",
+        "org.apache.commons.math3.stat.Frequency.getPct(C)D"
+      ],
+      "evidence": [
+        "E1003",
+        "E1007"
+      ],
+      "group": "W11",
+      "lean": "harvest/waves/W11/statements/R90.lean",
+      "oracle_sources": [
+        "harvest/waves/W11/oracle/examples/math3/w11/FreqOracle.java"
+      ]
+    },
+    "R91": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W11/lean/Freq.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.Frequency.getCumFreq(Ljava/lang/Comparable;)J",
+        "org.apache.commons.math3.stat.Frequency.getCumFreq(I)J",
+        "org.apache.commons.math3.stat.Frequency.getCumFreq(J)J",
+        "org.apache.commons.math3.stat.Frequency.getCumFreq(C)J"
+      ],
+      "evidence": [
+        "E1003",
+        "E1008"
+      ],
+      "group": "W11",
+      "lean": "harvest/waves/W11/statements/R91.lean",
+      "oracle_sources": [
+        "harvest/waves/W11/oracle/examples/math3/w11/FreqOracle.java"
+      ]
+    },
+    "R92": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W11/lean/Freq.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.Frequency.getCumPct(Ljava/lang/Comparable;)D",
+        "org.apache.commons.math3.stat.Frequency.getCumPct(I)D",
+        "org.apache.commons.math3.stat.Frequency.getCumPct(J)D",
+        "org.apache.commons.math3.stat.Frequency.getCumPct(C)D"
+      ],
+      "evidence": [
+        "E1003",
+        "E1009"
+      ],
+      "group": "W11",
+      "lean": "harvest/waves/W11/statements/R92.lean",
+      "oracle_sources": [
+        "harvest/waves/W11/oracle/examples/math3/w11/FreqOracle.java"
+      ]
+    },
+    "R93": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W11/lean/Freq.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.Frequency.getMode()Ljava/util/List;"
+      ],
+      "evidence": [
+        "E1010"
+      ],
+      "group": "W11",
+      "lean": "harvest/waves/W11/statements/R93.lean",
+      "oracle_sources": [
+        "harvest/waves/W11/oracle/examples/math3/w11/FreqOracle.java"
+      ]
+    },
+    "R94": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W11/lean/Freq.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.Frequency.merge(Lorg/apache/commons/math3/stat/Frequency;)V"
+      ],
+      "evidence": [
+        "E1011"
+      ],
+      "group": "W11",
+      "lean": "harvest/waves/W11/statements/R94.lean",
+      "oracle_sources": [
+        "harvest/waves/W11/oracle/examples/math3/w11/FreqOracle.java"
       ]
     }
   }

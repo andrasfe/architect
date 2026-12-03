@@ -17,6 +17,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W8 | `MathArrays`: scale, element-wise arithmetic, distances on double[] and int[], equals within one ulp, copies, natural, sequence, convolve, concatenate, unique, normalizeArray, checkEqualLength | 24 | N17, split: N18 `ArrayKernels` |
 | W9 | `Precision`: equals and equalsIncludingNaN (ulps, eps), equalsWithRelativeTolerance, compareTo, representableDelta; `MathUtils`: equals, reduce, copySign (int, long), checkFinite | 16 | N19, split: N20 `Closeness` |
 | W10 | `ArithmeticUtils`: pow on int, long and BigInteger (checked, deprecated wrapping, BigInteger exponents), isPowerOfTwo | 8 | N21, split: N22 `Exponentiation` |
+| W11 | `Frequency`: addValue, incrementValue (Comparable, int, long, char), getCount, getPct, getCumFreq, getCumPct, getUniqueCount, getSumFreq, getMode, merge, clear | 29 | N23, split: N24 `Tally` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -260,6 +261,32 @@ exceptions), k^e wrapped to 32 or 64 bits, and k^e in BigInteger. A checked powe
 gate compares N21's rewrite with the class as N2 left it, so N21 answers only for the
 methods it changed. Results are the same bit for bit (12238 cases compared with the
 original, no difference).
+
+## Wave W11 (`waves/W11/`, split `scripted/N23-propose/`)
+
+R88–R94 (Javadoc of `Frequency`, E1001–E1012) state the frequency table: keys in the order of
+its comparator (natural or reversed) with a long count each, an Integer, int or long key
+being the Long of its value and a char the Character. Adding a key that does not compare
+with the table throws `MathIllegalArgumentException` and changes nothing; otherwise its count
+rises (the key is inserted in order). `getCount` is the key's count (0 when absent or not
+comparable), `getPct` and `getCumPct` are quotients of doubles (NaN on an empty table),
+`getCumFreq` sums the counts of the keys at or before the key, `getMode` lists the keys of
+the largest count in order, and `merge` adds another table's entries in its order
+(`NullArgumentException` for null). Left open: a null key, counts past the long range, the
+queries other than `getCount` and `getUniqueCount` on a table holding a zero or negative
+count (`incrementValue` accepts any increment; the Javadoc speaks of frequencies), and the
+receiver after a merge that throws.
+
+The original repeats its table logic in each query: the Integer-to-Long rule, a lookup
+whose `ClassCastException` means "not comparable", a walk with its own comparator and three
+early exits for the cumulative count. The split of N23 keeps every rule in the glue, in the
+entry it belongs to, and moves the table arithmetic into one child with no state, N24
+`Tally`, over the class's own sorted map: add (or report that the key does not compare),
+count, total, the counts up to a key (its own count plus those of the head map), and the
+keys of the largest count. Results are the same bit for bit (13872 cases compared with the
+original, no difference). A null key now throws `NullPointerException` everywhere; the
+original returned 0 for `getCount(null)` on an empty reverse-order table (null keys are
+open).
 
 ## The first split (`scripted/N0-propose/`)
 

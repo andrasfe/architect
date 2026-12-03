@@ -53,6 +53,13 @@
     "identity": "observed: a result is a fresh Complex or one of the constants (NaN, INF, ZERO), never an argument",
     "value": "pinned bit for bit (parts compared as Double.equals): the Javadoc's NaN, infinity and zero rules, and the formula it names for the rest, in Java double arithmetic"
   },
+  "Frequency (W11)": {
+    "effects": "the receiver's table only",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: MathIllegalArgumentException for a key that does not compare with the table, NullArgumentException for a null Frequency to merge",
+    "open": "a null key; a key of a class other than Long, Integer, Character, String, Double and BigInteger; a count or sum past the long range; every query but getCount and getUniqueCount on a table holding a zero or negative count (getMode on positive counts is pinned whatever the sum) (incrementValue accepts any increment; the Javadoc speaks of frequencies); the receiver after a merge that throws",
+    "value": "pinned exactly: the table of keys and long counts after each mutation; counts, the number of keys, the sum, percentages as double quotients, cumulative counts in the table's order, the mode"
+  },
   "MathArrays helpers (W8)": {
     "arguments": "pinned: left as they were; scaleInPlace changes exactly its own array",
     "effects": "none",
