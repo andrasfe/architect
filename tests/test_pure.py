@@ -601,9 +601,62 @@ class LongArguments(unittest.TestCase):
             self.assertIn(hotspot.dec_value(c[2]), spec["domain"]["longs"])
 
 
+class DoubleAndArrayArguments(unittest.TestCase):
+    def test_doubles_and_arrays_reach_hotspot_bit_for_bit(self):
+        from architect import hotspot
+        cache = tempfile.mkdtemp(prefix="architect-harness-")
+        self.addCleanup(shutil.rmtree, cache, True)
+        neg0 = hotspot.enc_double("-0.0")
+        cases = [["c0", "java.lang.Math.copySign(DD)D", hotspot.enc_double(2.5), neg0],
+                 ["c1", "java.util.Arrays.copyOf([DI)[D", "VD{" + hotspot.enc_double("NaN") + "," + neg0 + "}", "I3"],
+                 ["c2", "java.util.Arrays.deepToString([Ljava/lang/Object;)Ljava/lang/String;",
+                  "V[D{VD{" + hotspot.enc_double(1) + "},VD{}}"],
+                 ["c3", "java.lang.Boolean.logicalXor(ZZ)Z", "Z1", "Z0"],
+                 ["c4", "java.math.BigInteger.gcd(Ljava/math/BigInteger;)Ljava/math/BigInteger;",
+                  "G-123456789012345678901234567890", "G36"],
+                 ["c5", "java.util.Arrays.asList([Ljava/lang/Object;)Ljava/util/List;", "VLjava/lang/Integer;{I2,I3}"]]
+        res = hotspot.run_cases(cache, [], cases)
+        self.assertEqual(hotspot.dec_value(res["c0"][1]), -2.5)
+        self.assertEqual(res["c1"][1], "A3[D7ff8000000000000,D8000000000000000,D0]")    # raw bits, NaN and -0.0 kept
+        self.assertEqual(hotspot.dec_value(res["c2"][1]), "[[1.0], []]")
+        self.assertEqual(res["c3"][1], "Z1")
+        self.assertEqual(res["c4"][1], "G18")                    # BigInteger by value, receiver first
+        self.assertEqual(hotspot.dec_value(res["c4"][1]), 18)
+        self.assertEqual(res["c5"][1], "Q2[I2,I3]")             # a list by its elements
+
+
 def _put(path, text):
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
+
+
+class Growth(unittest.TestCase):
+    def test_an_oracle_may_not_shadow_a_program_class(self):
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, True)
+        for root, rel in (("o", "examples/Check.class"), ("o", "org/x/Fraction.class"), ("p", "org/x/Fraction.class"),
+                          ("h", "org/x/Exact.class")):
+            os.makedirs(os.path.dirname(os.path.join(d, root, rel)), exist_ok=True)
+            open(os.path.join(d, root, rel), "wb").close()
+        self.assertEqual(hotspot.shadowing(os.path.join(d, "o"), [os.path.join(d, "p"), os.path.join(d, "h")]),
+                         ["org.x.Fraction"])
+        self.assertEqual(hotspot.shadowing(None, [d]), [])
+
+    def test_a_stopped_run_does_not_grow(self):
+        from unittest import mock
+        from architect.state import Run
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, True)
+        _put(os.path.join(d, "run.json"), "{}")
+        w = os.path.join(d, "W9")
+        os.makedirs(w)
+        _put(os.path.join(w, "wave.json"), '{"name": "W9"}')
+        with mock.patch.object(machine, "roots_approved", return_value=(True, "")), \
+                mock.patch.object(machine, "decide", return_value={"action": "budget", "why": "N0 spent"}):
+            with self.assertRaises(machine.Rejected) as x:
+                machine.grow(Run(d), w)
+        self.assertEqual(x.exception.gate, "state")
+        self.assertFalse(os.path.exists(os.path.join(d, "harvest")))
 
 
 class GithubMergeGate(unittest.TestCase):

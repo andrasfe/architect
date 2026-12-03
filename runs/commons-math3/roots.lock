@@ -1,16 +1,16 @@
 {
   "approval": {
     "by": "architect",
-    "digest": "4aeaa1fb4ae5bea5f53a61c568c772d6f6ed23da549d79d6602a425c92e18105",
+    "digest": "38685bef3c6491b4c13957951382d293c5036939d57ffe1d5dd6baf8d57cc5b6",
     "policy": "automatic",
     "statements": {
       "R1": "ff617f231805e05862a4d4a9341f42489881f325f26252c2c6bbc2178a179933",
       "R10": "85ad1a209ba3097fea33ebca3960d7835de4f227bb21da5aa40336c5fa7744cc",
-      "R11": "af65bd74d94182e19624659e874327cca4c31ae87af5086539eddb3fce36d44f",
-      "R12": "12d434aac5081bb95c06bc0de6feef3b5823cfa33dfba04e1b2d06f593d4d785",
-      "R13": "db626c80ed6495cb1ca83387490f2d38094d5e8ba43a2285b3aa9555b4450cdc",
-      "R14": "6b48f03950349282b7131ab6d3f3d01777a7ee2b0faa01f0831704b7cb63cc29",
-      "R15": "ca6dbf1fd2e326cdbe05ccc4808855a86ccfe2195b8b746a595d9cbc0380a7b7",
+      "R11": "c4cde6e0c91c8130b513a251d3daa7bc8c82af6075162b1bccd66b3b6b4787ea",
+      "R12": "281f58b02995a010c45b25df05b0a6a0b2eae20a1246f6392898513027098afa",
+      "R13": "c9cd849b0f80b6ddb3f77f2a6f518664543ce208dc45146164b3f5d8d315d4e5",
+      "R14": "8ec95c907ac658be7dc6937ecf7bb0273c356627010ef773433342e440bd559a",
+      "R15": "afc10f04ab1bc917e41d9a35cd35e6a8ac192046f8654b5a3a537ec1ad55b672",
       "R2": "eca213a525d01553a402eb196e24c6b73a8dc519bd47cb91eccbb833407d6260",
       "R3": "9bb0ca1c0fe45f8426b017eecd1a0a6d71e9e1cd3cb6ee6bac1196d2fece5307",
       "R4": "529789e645a55e5cd3b1b616490e7f68262dbe19bc0e7e419e5ba549e401d7c3",
@@ -140,7 +140,7 @@
       "seed": 20261202
     }
   },
-  "decided_on": "af6ddb877200afdbfd2adba658f85118c61a36b3b2c36060552986b9a0b82961",
+  "decided_on": "539c5499f3c0aaac32a670225049c244a48cc78a83b749753d8a246b581b684b",
   "digest_kind": "source-closure-v1",
   "harvest_gates": {
     "elaborate_statement": {
@@ -274,7 +274,7 @@
         "harvest/lean/Fraction.lean",
         "harvest/waves/W1/lean/Checked.lean"
       ],
-      "digest": "af65bd74d94182e19624659e874327cca4c31ae87af5086539eddb3fce36d44f",
+      "digest": "c4cde6e0c91c8130b513a251d3daa7bc8c82af6075162b1bccd66b3b6b4787ea",
       "entries": [
         "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(II)I",
         "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(JJ)J"
@@ -287,7 +287,8 @@
       "oracle_class": "examples.math3.w1.CheckedOracle",
       "oracle_sources": [
         "harvest/waves/W1/oracle/examples/math3/w1/CheckedOracle.java"
-      ]
+      ],
+      "tier": "check"
     },
     "R12": {
       "cases": "harvest/waves/W1/cases.json",
@@ -296,7 +297,7 @@
         "harvest/lean/Fraction.lean",
         "harvest/waves/W1/lean/Checked.lean"
       ],
-      "digest": "12d434aac5081bb95c06bc0de6feef3b5823cfa33dfba04e1b2d06f593d4d785",
+      "digest": "281f58b02995a010c45b25df05b0a6a0b2eae20a1246f6392898513027098afa",
       "entries": [
         "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(II)I",
         "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(JJ)J"
@@ -309,7 +310,8 @@
       "oracle_class": "examples.math3.w1.CheckedOracle",
       "oracle_sources": [
         "harvest/waves/W1/oracle/examples/math3/w1/CheckedOracle.java"
-      ]
+      ],
+      "tier": "check"
     },
     "R13": {
       "cases": "harvest/waves/W1/cases.json",
@@ -318,7 +320,7 @@
         "harvest/lean/Fraction.lean",
         "harvest/waves/W1/lean/Checked.lean"
       ],
-      "digest": "db626c80ed6495cb1ca83387490f2d38094d5e8ba43a2285b3aa9555b4450cdc",
+      "digest": "c9cd849b0f80b6ddb3f77f2a6f518664543ce208dc45146164b3f5d8d315d4e5",
       "entries": [
         "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(II)I",
         "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(JJ)J"
@@ -331,7 +333,8 @@
       "oracle_class": "examples.math3.w1.CheckedOracle",
       "oracle_sources": [
         "harvest/waves/W1/oracle/examples/math3/w1/CheckedOracle.java"
-      ]
+      ],
+      "tier": "check"
     },
     "R14": {
       "cases": "harvest/waves/W1/cases.json",
@@ -340,7 +343,7 @@
         "harvest/lean/Fraction.lean",
         "harvest/waves/W1/lean/Checked.lean"
       ],
-      "digest": "6b48f03950349282b7131ab6d3f3d01777a7ee2b0faa01f0831704b7cb63cc29",
+      "digest": "8ec95c907ac658be7dc6937ecf7bb0273c356627010ef773433342e440bd559a",
       "entries": [
         "org.apache.commons.math3.util.ArithmeticUtils.gcd(II)I",
         "org.apache.commons.math3.util.ArithmeticUtils.gcd(JJ)J"
@@ -353,7 +356,8 @@
       "oracle_class": "examples.math3.w1.CheckedOracle",
       "oracle_sources": [
         "harvest/waves/W1/oracle/examples/math3/w1/CheckedOracle.java"
-      ]
+      ],
+      "tier": "check"
     },
     "R15": {
       "cases": "harvest/waves/W1/cases.json",
@@ -362,7 +366,7 @@
         "harvest/lean/Fraction.lean",
         "harvest/waves/W1/lean/Checked.lean"
       ],
-      "digest": "ca6dbf1fd2e326cdbe05ccc4808855a86ccfe2195b8b746a595d9cbc0380a7b7",
+      "digest": "afc10f04ab1bc917e41d9a35cd35e6a8ac192046f8654b5a3a537ec1ad55b672",
       "entries": [
         "org.apache.commons.math3.util.ArithmeticUtils.lcm(II)I",
         "org.apache.commons.math3.util.ArithmeticUtils.lcm(JJ)J"
@@ -375,7 +379,8 @@
       "oracle_class": "examples.math3.w1.CheckedOracle",
       "oracle_sources": [
         "harvest/waves/W1/oracle/examples/math3/w1/CheckedOracle.java"
-      ]
+      ],
+      "tier": "check"
     },
     "R2": {
       "check_digest": "059fb28fc92f5ec8dce6ef498c5750cd13bad5f6e4e97539464eb0512acdd0cf",

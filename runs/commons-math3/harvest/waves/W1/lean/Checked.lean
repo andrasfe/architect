@@ -28,7 +28,8 @@ def LongOutcome (x : Int) (o : Outcome) : Prop :=
 /-- A static entry of `ArithmeticUtils` on two ints (or two longs) `a`, `b`: for every
     environment it terminates with an outcome that `spec a b` allows. -/
 def Static2 (m d : String) (spec : Int → Int → Outcome → Prop) : (Env → Program) → Prop :=
-  fun Q => ∀ env h a b, ∃ o, RunsEntry (Q env) ⟨AU, m, d⟩ [.int a, .int b] h o ∧ spec a b o
+  fun Q => ∀ env h a b, IntRange a → IntRange b →
+    ∃ o, RunsEntry (Q env) ⟨AU, m, d⟩ [.int a, .int b] h o ∧ spec a b o
 
 def Static2L (m d : String) (spec : Int → Int → Outcome → Prop) : (Env → Program) → Prop :=
   fun Q => ∀ env h a b, LongRange a → LongRange b →

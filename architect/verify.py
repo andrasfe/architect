@@ -274,6 +274,9 @@ def replay_compare(run):
             later = [x for x in entries if x["cmd"] == "extend" and x["step"] > e["step"]]
             r.hidden_roots = {rid for x in later for rid in x["roots"]}
             r.hidden_entries = {en for x in later for en in x["entries"]}
+            r.hidden_boundary = {k: {v for x in later for v in x.get("boundary", {}).get(k, [])}
+                                 for k in ("types", "exceptions", "observers")}
+            r.hidden_boundary = {k: v for k, v in r.hidden_boundary.items() if v}
             try:
                 if cmd == "harvest" and e["step"] != last_h:
                     # an earlier harvest, decided on inputs that have changed since: the later
@@ -285,8 +288,16 @@ def replay_compare(run):
                         roots = r.roots()
                         roots["approval"], roots["status"] = approval, "approved"
                         r.write("roots.lock", roots)
+                elif cmd == "extend" and last_h is not None and e["step"] < last_h:
+                    # an extension a later harvest decided again from scratch: its line only
+                    r.log({k: v for k, v in e.items() if k != "step"})
                 elif cmd == "extend":
                     machine.extend(r)
+                    if approval and not machine.automatic(r):
+                        # a person approved the grown roots: their approval, as on file
+                        roots = r.roots()
+                        roots["approval"], roots["status"] = approval, "approved"
+                        r.write("roots.lock", roots)
                 elif cmd == "approve" and (any(x > e["step"] for x in regrow) or not machine.automatic(r)):
                     # it approved roots that a later harvest or extension replaced (recorded on
                     # inputs that have grown since), or the run has since opted into a person's

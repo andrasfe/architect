@@ -111,21 +111,33 @@ def _root_cases(run):
     for i, path, ocls in case_groups(run.roots()):
         spec = canon.load(run.p(path))
         cases = hotspot.generate(spec, run.config["seed"])
+        if len(cases) >= GROUP_STRIDE:
+            raise Rejected("syntax", f"{path}: {len(cases)} cases; a group has fewer than {GROUP_STRIDE}")
         cases = [[f"c{i * GROUP_STRIDE + int(c[0][1:])}"] + c[1:] for c in cases]
         out.append((ocls, cases, f"{path}@" + canon.digest_obj(spec)[:12]))
     return out
 
 
-def _root_oracle(run, ins):
+def oracle_dir(run, ins, srcs, classes, compile_cp):
+    """Compile oracle sources, and reject an oracle class that would shadow a class of the
+    program it checks (the original's or the hybrid's): oracles go first on the classpath."""
+    odir = hotspot.compile_oracles(run.cache, srcs, compile_cp)
+    clash = hotspot.shadowing(odir, [ins["classes"], classes])
+    if clash:
+        raise Rejected("oracle", [f"oracle class {c} has the name of a class of the program it checks" for c in clash[:5]])
+    return odir
+
+
+def _root_oracle(run, ins, classes=None):
     roots = run.roots()
     srcs = sorted({run.p(f) for s in roots["statements"].values() for f in s["oracle_sources"]})
-    return hotspot.compile_oracles(run.cache, srcs, [ins["jar"]])
+    return oracle_dir(run, ins, srcs, classes, [ins["jar"]])
 
 
 def end_to_end(run, ins, tree, classes):
     """§5.6 on one hybrid: the root oracles on HotSpot, the comparison with the original
     through boundary observers, and the jvm2lean gates (model, end-to-end proof)."""
-    odir = _root_oracle(run, ins)
+    odir = _root_oracle(run, ins, classes)
     roots = run.roots()
     groups = _root_cases(run)
     gen = {}
@@ -221,7 +233,11 @@ def contract_key(run, tree, nid):
     if c.get("kind") == "child":
         full = gates.content_digest(run.dir, c["lean"], c.get("depends", []), jvm2lean.pin(), ids=_ids(tree, nid))
     else:
-        full = canon.digest_obj({r: run.roots()["statements"][r]["digest"] for r in c.get("statements", [])})
+        # the harvest's roots only: a wave adds roots to the root contract (extend), and the
+        # root keeps its budget, lessons and nogoods across that (a nogood with fewer
+        # obligations stays one with more)
+        sts = run.roots()["statements"]
+        full = canon.digest_obj({r: sts[r]["digest"] for r in c.get("statements", []) if "cases" not in sts[r]})
     return full[:16]
 
 
@@ -451,7 +467,8 @@ def extension_plan(run):
     covered = {e for r in new for e in h["roots"][r]["entries"]}
     if set(new_entries) - covered:
         probs.append(f"new entries without a root statement: {sorted(set(new_entries) - covered)[:3]}")
-    return {"roots": new, "entries": new_entries}, probs
+    added = {k: sorted(set(b_new.get(k, [])) - set(b_old.get(k, []))) for k in ("types", "exceptions", "observers")}
+    return {"roots": new, "entries": new_entries, "boundary": {k: v for k, v in added.items() if v}}, probs
 
 
 def roots_drift(run, roots):
@@ -550,6 +567,10 @@ def decide(run):
         if not automatic(run):
             return {"action": "await-human", "file": "roots.lock", "why": why, "how": approve_how(run)}
         if progressed(run.tree()):
+            r = run.roots()
+            if r.get("status") == "unapproved" and r.get("decided_on") == decided_digest(run, r) \
+                    and (run.log_entries() or [{}])[-1].get("cmd") == "extend":
+                return {"action": "approve", "why": "the roots grown by the last extension are decided, not yet approved"}
             plan, probs = extension_plan(run)
             if plan and not probs:
                 return {"action": "extend", "roots": plan["roots"], "entries": plan["entries"],
@@ -688,6 +709,10 @@ def harvest(run):
     problems += results["forbid"]["violations"]
     if problems:
         raise Rejected("harvest", problems)
+    if os.path.isdir(run.p("hybrids")):
+        # a harvest starts the run over at hybrid 0: hybrids of an earlier extension go
+        for f in os.listdir(run.p("hybrids")):
+            os.remove(run.p("hybrids", f))
     roots = {"status": "deciding", "digest_kind": "source-closure-v1", "jvm2lean": pin["commit"],
              "oracle_class": h["oracle_class"], "statements": statements,
              **_groups_of(h, statements),
@@ -777,7 +802,42 @@ def _groups_of(h, statements, before=()):
     return {"case_groups": out} if out else {}
 
 
+STATE_FILES = ("boundary.json", "harvest/statements.json", "harvest/evidence.json", "harvest/observations.json",
+               "roots.lock", "tree.lock", "grades.lock", "budget.json", "runlog.jsonl")
+
+
+def _snapshot(run):
+    """The run's state files and its hybrid files, to put back if a step fails halfway."""
+    files = {f: (open(run.p(f), "rb").read() if os.path.exists(run.p(f)) else None) for f in STATE_FILES}
+    hyb = set(os.listdir(run.p("hybrids"))) if os.path.isdir(run.p("hybrids")) else set()
+    return files, hyb
+
+
+def _restore(run, snap):
+    files, hyb = snap
+    for f, data in files.items():
+        if data is None:
+            if os.path.exists(run.p(f)):
+                os.remove(run.p(f))
+        else:
+            with open(run.p(f), "wb") as fh:
+                fh.write(data)
+    if os.path.isdir(run.p("hybrids")):
+        for f in set(os.listdir(run.p("hybrids"))) - hyb:
+            os.remove(run.p("hybrids", f))
+
+
 def extend(run):
+    """Grow the run; every state file is as it was if any part of it fails (see _extend)."""
+    snap = _snapshot(run)
+    try:
+        return _extend(run)
+    except BaseException:
+        _restore(run, snap)
+        raise
+
+
+def _extend(run):
     """Grow the run (DESIGN.md §16.5): the root statements a new wave adds, over new boundary
     entries, are gated like a harvest's, decided on the original program and on the current
     hybrid, and become a new open child of N0 (or join N0's own contract while N0 is still
@@ -843,9 +903,10 @@ def extend(run):
     n0["interface"] = sorted(set(n0["interface"]) | set(plan["entries"]))
     gl = canon.json.loads(canon.json.dumps(run.grades()))
     cid = None
-    if n0["status"] == "open":
-        n0["contract"]["statements"] = sorted(set(n0["contract"]["statements"]) | set(plan["roots"]))
-    else:
+    # the root's contract is every root, whatever N0's state: if N0's split is withdrawn later,
+    # it reopens with the grown roots (its key, and so its budget and lessons, stay the same)
+    n0["contract"]["statements"] = sorted(set(n0["contract"]["statements"]) | set(plan["roots"]))
+    if n0["status"] == "frozen":
         # a new subsystem of the split root, carrying the new roots as its contract
         cid = f"N{max(int(k[1:]) for k in tree['nodes']) + 1}"
         sts = [new_st[r] for r in plan["roots"]]
@@ -854,6 +915,8 @@ def extend(run):
              "depends": sorted({f for st in sts for f in [st["lean"]] + st["depends"]} - {lean}),
              "cases": sts[0]["cases"], "oracle_sources": sorted({f for st in sts for f in st["oracle_sources"]}),
              "oracle_class": sts[0]["oracle_class"], "statements": list(plan["roots"])}
+        # the contract is every statement listed (lean is the first, the rest are among its
+        # depends): a proof of it proves each of them
         k["digest"] = gates.statement_digest(run.dir, _contract_files(k), pin)
         k["check_digest"] = gates.check_digest(run.dir, k["oracle_sources"] + [k["cases"]])
         tree["nodes"][cid] = {"parent": ROOT_NODE, "interface": list(plan["entries"]), "status": "open",
@@ -880,6 +943,8 @@ def extend(run):
     k_new = tree["hybrid"] + 1
     tree["hybrid"] = k_new
     _update_roots(run, gl, e2e, tree)
+    for rid in plan["roots"]:
+        roots["statements"][rid]["tier"] = "theorem" if gl["obligations"][f"root:{rid}"]["grade"] == "G4" else "check"
     try:
         _ratchet_or_reject(run, gl)
     except Rejected:
@@ -889,7 +954,7 @@ def extend(run):
     run.write("grades.lock", gl)
     write_hybrid(run, k_new, hashes, e2e, f"extension by {', '.join(plan['roots'])}")
     step = run.log({"cmd": "extend", "roots": list(plan["roots"]), "entries": list(plan["entries"]),
-                    "node": cid, "hybrid": k_new})
+                    "boundary": plan["boundary"], "node": cid, "hybrid": k_new})
     roots["status"] = "unapproved"
     roots["decided_on"] = decided_digest(run, roots)
     roots["decided_inputs"] = _inputs_now(run)
@@ -916,12 +981,14 @@ def grow(run, src):
     ok, why = roots_approved(run)
     if not ok:
         raise Rejected("state", f"a wave grows an approved run ({why})")
+    d = decide(run)
+    if d["action"] in ("budget", "error"):
+        raise Rejected("state", f"a run that stopped ({d['action']}: {d.get('why', '')}) does not grow")
     dest_rel = f"harvest/waves/{name}"
     if os.path.exists(run.p(dest_rel)):
         raise Rejected("syntax", f"{dest_rel} exists: a wave is added once")
     pre = lambda x: f"{dest_rel}/{_inside(x)}"
-    files = ["boundary.json", "harvest/statements.json", "harvest/evidence.json", "harvest/observations.json"]
-    saved = {f: (open(run.p(f), "rb").read() if os.path.exists(run.p(f)) else None) for f in files}
+    snap = _snapshot(run)
     try:
         shutil.copytree(src, run.p(dest_rel), ignore=shutil.ignore_patterns("wave.json", "check.json"))
         b = canon.load(run.p("boundary.json"))
@@ -956,13 +1023,7 @@ def grow(run, src):
         run.config = canon.load(run.p("run.json"))
         return extend(run)
     except BaseException:
-        for f, data in saved.items():
-            if data is None:
-                if os.path.exists(run.p(f)):
-                    os.remove(run.p(f))
-            else:
-                with open(run.p(f), "wb") as fh:
-                    fh.write(data)
+        _restore(run, snap)
         shutil.rmtree(run.p(dest_rel), ignore_errors=True)
         if os.path.isdir(run.p("harvest", "waves")) and not os.listdir(run.p("harvest", "waves")):
             os.rmdir(run.p("harvest", "waves"))
@@ -1219,7 +1280,7 @@ def _check_contract_on_hotspot(run, ins, tree, nid, classes):
     c = tree["nodes"][nid]["contract"]
     spec = canon.load(run.p(c["cases"]))
     cases = hotspot.generate(spec, run.config["seed"])
-    odir = hotspot.compile_oracles(run.cache, [run.p(s) for s in c["oracle_sources"]], [classes, ins["jar"]])
+    odir = oracle_dir(run, ins, [run.p(s) for s in c["oracle_sources"]], classes, [classes, ins["jar"]])
     res = hotspot.run_cases(run.cache, [odir, classes, ins["jar"]], cases, c["oracle_class"], f"node-{nid}", observers(run))
     out = {}
     for e in sorted({x[1] for x in cases}):
@@ -1232,10 +1293,13 @@ def _check_contract_on_hotspot(run, ins, tree, nid, classes):
     return {"status": "fail" if vac and status == "pass" else status, "per_entry": out, "vacuous": vac}
 
 
-def _thrown(run):
+def _thrown(run, ins):
     """The boundary's exception types (`boundary.json` `exceptions`): part of what a client
-    observes, so any node may construct and throw them (DESIGN.md §5.2)."""
-    return set(run.boundary().get("exceptions", []))
+    observes, so any node may construct and throw them (DESIGN.md §5.2), and so may name the
+    types their public constructors take (an exception's message is unobservable; a node
+    supplies its own message pattern)."""
+    ex = set(run.boundary().get("exceptions", []))
+    return ex | {t for e in sorted(ex) for t in hotspot.constructor_types(ins["classes"], e)}
 
 
 def _glue_gate(run, ins, tree, nid, classes):
@@ -1248,7 +1312,7 @@ def _glue_gate(run, ins, tree, nid, classes):
     produced = hotspot.compile_alone(run.cache, ins["jar"], [classes], [run.p(x) for x in n["glue"]["sources"]]) \
         if n["glue"]["sources"] else []
     v += gates.classes_match(produced, n["glue"]["classes"])["violations"]
-    allowed = set(produced) | set(n["glue"]["classes"]) | set(n["glue"].get("rewrites", {})) | _thrown(run)
+    allowed = set(produced) | set(n["glue"]["classes"]) | set(n["glue"].get("rewrites", {})) | _thrown(run, ins)
     for cid in n["split"]["children"]:
         allowed |= set(tree["nodes"][cid]["impl"]["classes"])
         for sig in tree["nodes"][cid]["interface"]:
@@ -1275,7 +1339,7 @@ def _leaf_gate(run, ins, tree, nid, classes):
     n = tree["nodes"][nid]
     produced = hotspot.compile_alone(run.cache, ins["jar"], [classes], [run.p(x) for x in n["impl"]["sources"]])
     v = gates.classes_match(produced, n["impl"]["classes"])["violations"]
-    allowed = set(produced) | _thrown(run)
+    allowed = set(produced) | _thrown(run, ins)
     for sig in n["interface"]:
         allowed |= gates.types_in(sig)
     v += gates.references_only(run.cache, classes, produced, allowed, what="a leaf")["violations"]

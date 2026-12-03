@@ -2090,12 +2090,21 @@ anything. Each freeze is approved by architect, and the approval says who and wh
   added type, so old values stay observed as before; every earlier statement, check,
   evidence entry and observation is unchanged), if every new root constrains only new
   entries, and if the new roots hold on the original program *and* on the current hybrid,
-  where nothing may differ from the original. The new roots become the contract of a new
-  open child of N0 (a new subsystem, decomposed like any other), or join N0's contract
-  while N0 is still open. Each wave's cases form their own group, whose case ids never
-  move, so the records of earlier hybrids stay valid. The extension is logged, then
-  architect approves the grown roots, and the full replay re-runs every harvest, freeze
-  and extension with the additions of later waves hidden until their step.
+  where nothing may differ from the original. The new roots always join N0's contract, so
+  N0 reopened by a later climb carries them; once N0 is split they also become the contract
+  of a new open child of N0 (a new subsystem, decomposed like any other; its contract is all
+  the wave's statements). N0's budget, lessons and nogoods are keyed by the harvest's roots
+  only, so a wave neither resets them nor escapes them, and a run stopped on budget does not
+  grow. Each wave's cases form their own group, whose case ids never move, so the records of
+  earlier hybrids stay valid. The extension is logged with what it added to the boundary,
+  then architect approves the grown roots; the full replay re-runs every harvest, freeze and
+  extension with the additions of later waves (entries, types, exceptions, observers, roots)
+  hidden until their step. A grow or extension that fails puts every state file back.
+  No oracle class may have the name of a class of the program it checks, since oracles come
+  first on the classpath. *Known gap:* a new subsystem may take over old code that older
+  nodes also reach (Fraction's constructor calls `ArithmeticUtils.gcd`, which wave W1's node
+  rewrites). Only the end-to-end root checks guard those older nodes then; their own
+  contract checks are not re-run when that shared code changes.
 * A run a person approved under an opt-in gate (below) leaves that gate for `automatic`
   only by that person's signed commit, checked from the history of `run.json`; and the
   gate policy cannot change once split work has begun. A grade never drops either: there is

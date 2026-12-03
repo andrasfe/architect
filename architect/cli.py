@@ -224,7 +224,7 @@ def cmd_run(run, args):
         if not args.json:
             print("·", _short({k: v for k, v in r.items() if k not in ("contract", "lessons", "interface", "impl")}, 300))
     results, key = machine.run_loop(run, args.max_steps, show)
-    if any(r.get("result") in ("harvested", "approved", "frozen", "leaf") for r in results):
+    if any(r.get("result") in ("harvested", "approved", "extended", "frozen", "leaf") for r in results):
         _commit(run, args, f"architect run: {len(results)} step(s)")
     last = results[-1] if results else {}
     return _out(args, {"steps": results, "stopped": key}, _human_action(last) if "action" in last else f"stopped: {key}", machine.EXIT[key])

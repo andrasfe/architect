@@ -8,6 +8,11 @@
         "statements": [
           "R1",
           "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
           "R2",
           "R3",
           "R4",
@@ -128,7 +133,7 @@
           "harvest/waves/W1/statements/R14.lean",
           "harvest/waves/W1/statements/R15.lean"
         ],
-        "digest": "3bee7983884009d117022be7ed66b6ea56bd092ca2025d46e883fb615ab8c2c9",
+        "digest": "a95484e23b51c8f52862e1aa03782d5868997c884014780149a1cc02e212e008",
         "kind": "child",
         "lean": "harvest/waves/W1/statements/R11.lean",
         "oracle_class": "examples.math3.w1.CheckedOracle",
@@ -199,8 +204,8 @@
         "children": [
           "N3"
         ],
-        "digest": "44bf79cd88c5e53a0f1738220ce387c7211ee278a621e34d92f0e63cfc5950f7",
-        "proposal": "nodes/N2/records/00bcda5cf34d19c7"
+        "digest": "2debbf599d352819f51842f30adf11fe519c8f5bcc3c9bed2fdbc3bf24f90081",
+        "proposal": "nodes/N2/records/033c882048413fde"
       },
       "status": "frozen"
     },
@@ -212,7 +217,7 @@
           "harvest/lean/Fraction.lean",
           "harvest/waves/W1/lean/Checked.lean"
         ],
-        "digest": "1a2d00c91642f56fec2eaeb526efd55c6dab9a6ba59435acb64cef1f53ad4d6a",
+        "digest": "ac5ffcb7234e076abab9a251f4b67a4f7c192e6b1be736d41f8fe1fbf062a9d2",
         "kind": "child",
         "lean": "nodes/N3/contract/contracts/Exact.lean",
         "oracle_class": "examples.math3.w1.ExactOracle",

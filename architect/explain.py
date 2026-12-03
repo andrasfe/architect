@@ -63,7 +63,7 @@ def targets(tree):
 def _failing(run, ins, classes):
     """The root calls the hybrid gets wrong: refuted by a root oracle, or observably different
     from the original. Lowest case ids first."""
-    odir = machine._root_oracle(run, ins)
+    odir = machine._root_oracle(run, ins, classes)
     cases, now, q0, ocls = [], {}, {}, {}
     for oc, cs, _ in machine._root_cases(run):
         cases += cs
@@ -111,7 +111,7 @@ def _verdicts(run, ins, tree, classes, calls):
             by_node.setdefault(c["node"], []).append(c)
     for nid, cs in sorted(by_node.items()):
         k = tree["nodes"][nid]["contract"]
-        odir = hotspot.compile_oracles(run.cache, [run.p(s) for s in k["oracle_sources"]], [classes, ins["jar"]])
+        odir = machine.oracle_dir(run, ins, [run.p(s) for s in k["oracle_sources"]], classes, [classes, ins["jar"]])
         rows = [[f"c{c['index']}", c["entry"]] + c["args"] for c in cs]
         res = hotspot.run_cases(run.cache, [odir, classes, ins["jar"]], rows, k["oracle_class"], f"explain-{nid}",
                                    machine.observers(run))
