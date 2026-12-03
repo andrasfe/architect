@@ -601,6 +601,11 @@ class LongArguments(unittest.TestCase):
             self.assertIn(hotspot.dec_value(c[2]), spec["domain"]["longs"])
 
 
+def _put(path, text):
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
 class GithubMergeGate(unittest.TestCase):
     def setUp(self):
         import subprocess
@@ -610,15 +615,15 @@ class GithubMergeGate(unittest.TestCase):
                                               "-c", "commit.gpgsign=false", *a], check=True, capture_output=True, text=True).stdout
         self.git("init", "-q")
         self.git("remote", "add", "origin", "https://github.com/o/r.git")
-        open(os.path.join(self.d, "run.json"), "w").write("{}")
+        _put(os.path.join(self.d, "run.json"), "{}")
         self.git("add", "-A")
         self.git("commit", "-q", "-m", "setup")
         self.commit_roots("{}")
 
     def commit_roots(self, text, extra=None):
-        open(os.path.join(self.d, "roots.lock"), "w").write(text)
+        _put(os.path.join(self.d, "roots.lock"), text)
         if extra:
-            open(os.path.join(self.d, extra), "w").write(text)
+            _put(os.path.join(self.d, extra), text)
         self.git("add", "-A")
         self.git("commit", "-q", "-m", "approve")
         self.sha = self.git("rev-parse", "HEAD").strip()
@@ -640,7 +645,8 @@ class GithubMergeGate(unittest.TestCase):
         a = self.answers(**over)
         table = {f"repos/o/r/commits/{self.sha}": a["commit"], f"repos/o/r/commits/{self.sha}/pulls": a["pulls"],
                  "repos/o/r/pulls/7": a["pr"], "repos/o/r": a["repo"], "repos/o/r/pulls/7/files?per_page=100": a["files"]}
-        with mock.patch.object(gates, "_gh_api", lambda p: (table.get(p), None if table.get(p) is not None else "unreachable")):
+        with mock.patch.object(gates, "_gh_api", lambda p: (table.get(p), None if table.get(p) is not None else "unreachable")), \
+                mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "o/r"}):     # CI sets it to the real repository
             return gates.github_merge_gate(self.d, os.path.join(self.d, "roots.lock"))
 
     def test_a_squash_merge_of_a_one_commit_pr_into_the_default_branch_passes(self):
@@ -684,13 +690,13 @@ class GithubMergeGate(unittest.TestCase):
         from architect import verify
         from architect.state import Run
         cfg = {"human_gate": "signed-commit"}
-        open(os.path.join(self.d, "run.json"), "w").write(_json.dumps(cfg))
-        open(os.path.join(self.d, "roots.lock"), "w").write(_json.dumps({"approval": {"by": "p"}}))
+        _put(os.path.join(self.d, "run.json"), _json.dumps(cfg))
+        _put(os.path.join(self.d, "roots.lock"), _json.dumps({"approval": {"by": "p"}}))
         self.git("add", "-A")
         self.git("commit", "-q", "-m", "approved")
         base = self.git("rev-parse", "HEAD").strip()
         cfg["human_gate"] = "github-merge"
-        open(os.path.join(self.d, "run.json"), "w").write(_json.dumps(cfg))
+        _put(os.path.join(self.d, "run.json"), _json.dumps(cfg))
         self.git("add", "-A")
         self.git("commit", "-q", "-m", "weaken")
         probs = verify._gate_policy_change(Run(self.d), base)
