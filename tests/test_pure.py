@@ -613,44 +613,89 @@ class GithubMergeGate(unittest.TestCase):
         open(os.path.join(self.d, "run.json"), "w").write("{}")
         self.git("add", "-A")
         self.git("commit", "-q", "-m", "setup")
-        open(os.path.join(self.d, "roots.lock"), "w").write("{}")
+        self.commit_roots("{}")
+
+    def commit_roots(self, text, extra=None):
+        open(os.path.join(self.d, "roots.lock"), "w").write(text)
+        if extra:
+            open(os.path.join(self.d, extra), "w").write(text)
         self.git("add", "-A")
         self.git("commit", "-q", "-m", "approve")
         self.sha = self.git("rev-parse", "HEAD").strip()
 
-    def gate(self, commit, pulls):
+    def answers(self, **over):
+        a = {
+            "commit": {"commit": {"verification": {"verified": True, "reason": "valid"}}, "committer": {"login": "web-flow"}},
+            "pulls": [{"number": 7, "merged_at": "2026-12-03T00:00:00Z", "merge_commit_sha": self.sha}],
+            "pr": {"number": 7, "base": {"ref": "main"}, "head": {"sha": "f" * 40}, "commits": 1, "merged_by": {"login": "person"}},
+            "repo": {"default_branch": "main"},
+            "files": [{"filename": "roots.lock"}],
+        }
+        a.update(over)
+        return a
+
+    def gate(self, **over):
         from unittest import mock
         from architect import gates
-        answers = {f"repos/o/r/commits/{self.sha}": commit, f"repos/o/r/commits/{self.sha}/pulls": pulls}
-        with mock.patch.object(gates, "_gh_api", lambda p: (answers.get(p), None if p in answers else "no")):
+        a = self.answers(**over)
+        table = {f"repos/o/r/commits/{self.sha}": a["commit"], f"repos/o/r/commits/{self.sha}/pulls": a["pulls"],
+                 "repos/o/r/pulls/7": a["pr"], "repos/o/r": a["repo"], "repos/o/r/pulls/7/files?per_page=100": a["files"]}
+        with mock.patch.object(gates, "_gh_api", lambda p: (table.get(p), None if table.get(p) is not None else "unreachable")):
             return gates.github_merge_gate(self.d, os.path.join(self.d, "roots.lock"))
 
-    def merged(self):
-        return [{"number": 7, "merged_at": "2026-12-03T00:00:00Z", "merge_commit_sha": self.sha}]
-
-    def test_a_github_merge_of_a_pr_passes(self):
-        ok, why = self.gate({"commit": {"verification": {"verified": True, "reason": "valid"}}, "committer": {"login": "web-flow"}},
-                            self.merged())
+    def test_a_squash_merge_of_a_one_commit_pr_into_the_default_branch_passes(self):
+        ok, why = self.gate()
         self.assertTrue(ok, why)
-        self.assertIn("#7", why)
+        self.assertIn("#7 by person", why)
 
-    def test_unverified_or_not_from_a_pr_fails(self):
-        ok, _ = self.gate({"commit": {"verification": {"verified": False, "reason": "unsigned"}}, "committer": {"login": "web-flow"}},
-                          self.merged())
-        self.assertFalse(ok)
-        ok, _ = self.gate({"commit": {"verification": {"verified": True, "reason": "valid"}}, "committer": {"login": "web-flow"}}, [])
-        self.assertFalse(ok)
+    def test_each_missing_condition_fails(self):
+        bad = {
+            "unverified": {"commit": {"commit": {"verification": {"verified": False, "reason": "unsigned"}}, "committer": {"login": "web-flow"}}},
+            "not web-flow": {"commit": {"commit": {"verification": {"verified": True, "reason": "valid"}}, "committer": {"login": "someone"}}},
+            "no pr": {"pulls": []},
+            "other merge commit": {"pulls": [{"number": 7, "merged_at": "x", "merge_commit_sha": "0" * 40}]},
+            "not merged": {"pulls": [{"number": 7, "merged_at": None, "merge_commit_sha": self.sha}]},
+            "other base": {"pr": {"number": 7, "base": {"ref": "side"}, "head": {"sha": "f" * 40}, "commits": 1}},
+            "fast-forwarded head": {"pr": {"number": 7, "base": {"ref": "main"}, "head": {"sha": self.sha}, "commits": 1}},
+            "two commits": {"pr": {"number": 7, "base": {"ref": "main"}, "head": {"sha": "f" * 40}, "commits": 2}},
+            "pr touches more": {"files": [{"filename": "roots.lock"}, {"filename": "run.json"}]},
+            "github unreachable": {"repo": None},
+        }
+        for name, over in bad.items():
+            ok, why = self.gate(**over)
+            self.assertFalse(ok, f"{name}: {why}")
 
     def test_a_commit_touching_more_than_the_gate_fails(self):
-        open(os.path.join(self.d, "roots.lock"), "w").write("{ }")
-        open(os.path.join(self.d, "run.json"), "w").write("{ }")
-        self.git("add", "-A")
-        self.git("commit", "-q", "-m", "approve and more")
-        self.sha = self.git("rev-parse", "HEAD").strip()
-        ok, why = self.gate({"commit": {"verification": {"verified": True, "reason": "valid"}}, "committer": {"login": "web-flow"}},
-                            self.merged())
+        self.commit_roots("{ }", extra="run.json")
+        ok, why = self.gate()
         self.assertFalse(ok)
         self.assertIn("outside", why)
+
+    def test_repository_of_a_remote(self):
+        from architect.gates import github_repo_of
+        for url in ["https://github.com/o/r.git", "https://github.com/o/r/", "https://GitHub.com/o/r", "git@github.com:o/r.git",
+                    "ssh://git@github.com:22/o/r.git", "http://local_proxy@127.0.0.1:4567/git/o/r"]:
+            self.assertEqual(github_repo_of(url), "o/r", url)
+        for url in ["https://gitlab.com/git/o/r", "https://evil.example/github.com/x/y", "https://example.com/git/o/r"]:
+            self.assertIsNone(github_repo_of(url), url)
+
+    def test_weakening_the_gate_of_an_approved_run_needs_a_signed_commit(self):
+        import json as _json
+        from architect import verify
+        from architect.state import Run
+        cfg = {"human_gate": "signed-commit"}
+        open(os.path.join(self.d, "run.json"), "w").write(_json.dumps(cfg))
+        open(os.path.join(self.d, "roots.lock"), "w").write(_json.dumps({"approval": {"by": "p"}}))
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "approved")
+        base = self.git("rev-parse", "HEAD").strip()
+        cfg["human_gate"] = "github-merge"
+        open(os.path.join(self.d, "run.json"), "w").write(_json.dumps(cfg))
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "weaken")
+        probs = verify._gate_policy_change(Run(self.d), base)
+        self.assertEqual(len(probs), 1)
+        self.assertIn("without a signed commit", probs[0])
 
 
 if __name__ == "__main__":

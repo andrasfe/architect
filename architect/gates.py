@@ -290,6 +290,7 @@ HUMAN_GATES = {
     "relaxation": ["roots.lock", "relaxations/*"],
     "new-root": ["roots.lock", "harvest/statements/*", "harvest/evidence.json", "harvest/statements.json"],
     "triage": ["triage/*"],
+    "gate-policy": ["run.json"],
 }
 
 
@@ -350,7 +351,17 @@ def _github_repo(repo_dir):
     if os.environ.get("GITHUB_REPOSITORY"):
         return os.environ["GITHUB_REPOSITORY"]
     url = subprocess.run(["git", "-C", repo_dir, "remote", "get-url", "origin"], capture_output=True, text=True).stdout.strip()
-    m = re.search(r"github\.com[:/]([^/]+/[^/]+?)(?:\.git)?$", url) or re.search(r"/git/([^/]+/[^/]+?)(?:\.git)?$", url)
+    return github_repo_of(url)
+
+
+def github_repo_of(url):
+    """owner/name of a GitHub remote URL (https, ssh, scp-like), or of the local git proxy of
+    a cloud session (http://...@127.0.0.1:PORT/git/owner/name); None otherwise."""
+    u = url.strip().rstrip("/")
+    u = u[:-4] if u.lower().endswith(".git") else u
+    m = (re.fullmatch(r"(?i)(?:https?|ssh|git)://(?:[^@/]+@)?github\.com(?::\d+)?/([\w.-]+/[\w.-]+)", u)
+         or re.fullmatch(r"(?i)[\w.-]+@github\.com:([\w.-]+/[\w.-]+)", u)
+         or re.fullmatch(r"https?://(?:[^@/]+@)?(?:127\.0\.0\.1|localhost)(?::\d+)?/git/([\w.-]+/[\w.-]+)", u))
     return m.group(1) if m else None
 
 
@@ -364,7 +375,10 @@ def _gh_api(path):
         return None, str(e)
     if r.returncode:
         return None, (r.stderr or r.stdout).strip()[-300:]
-    return json.loads(r.stdout), None
+    try:
+        return json.loads(r.stdout), None
+    except ValueError as e:
+        return None, f"GitHub's answer is not JSON ({e})"
 
 
 def github_merge_gate(repo_dir, path, kind="roots"):
@@ -392,4 +406,24 @@ def github_merge_gate(repo_dir, path, kind="roots"):
     merged = [p for p in (prs or []) if p.get("merged_at") and p.get("merge_commit_sha") == sha]
     if not merged:
         return False, f"commit {sha[:12]} is not the merge of a pull request ({err or 'none found'})"
-    return True, f"merge of pull request #{merged[0]['number']} on GitHub (commit {sha[:12]}, signed by GitHub)"
+    n = merged[0]["number"]
+    pr, err = _gh_api(f"repos/{repo}/pulls/{n}")
+    info, err2 = _gh_api(f"repos/{repo}")
+    if pr is None or info is None:
+        return False, f"pull request #{n}: GitHub could not be asked ({err or err2})"
+    if pr.get("base", {}).get("ref") != info.get("default_branch"):
+        return False, f"pull request #{n} was merged into {pr.get('base', {}).get('ref')}, not the default branch"
+    if (pr.get("head") or {}).get("sha") == sha:
+        return False, f"pull request #{n} was not merged by GitHub (its merge commit is its own head, {sha[:12]})"
+    if pr.get("commits") != 1:
+        return False, f"pull request #{n} has {pr.get('commits')} commits; a human gate is one commit"
+    files, err = _gh_api(f"repos/{repo}/pulls/{n}/files?per_page=100")
+    if files is None:
+        return False, f"pull request #{n}: its files could not be read ({err})"
+    top = os.path.realpath(subprocess.run(["git", "-C", repo_dir, "rev-parse", "--show-toplevel"],
+                                          capture_output=True, text=True).stdout.strip())
+    outside = outside_gate([f["filename"] for f in files], os.path.relpath(os.path.realpath(repo_dir), top), kind)
+    if outside:
+        return False, f"pull request #{n} touches {outside}, outside what a {kind} gate may touch"
+    who = (pr.get("merged_by") or {}).get("login", "?")
+    return True, f"squash merge of pull request #{n} by {who} on GitHub (commit {sha[:12]}, signed by GitHub)"
