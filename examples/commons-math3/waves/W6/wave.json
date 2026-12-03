@@ -1,0 +1,509 @@
+{
+  "_doc": "Wave W6 of the Commons Math system run: the arithmetic of ArrayRealVector in IEEE double, bit for bit, against any RealVector operand (add, subtract, ebeMultiply, ebeDivide, dotProduct, the three distances and norms, combine, combineToSelf, the four map*ToSelf, isNaN, isInfinite, equals, append, getEntry). map(UnivariateFunction), outerProduct and the matrix classes come later.",
+  "name": "W6",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.linear.ArrayRealVector.add(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+      "org.apache.commons.math3.linear.ArrayRealVector.append(D)Lorg/apache/commons/math3/linear/RealVector;",
+      "org.apache.commons.math3.linear.ArrayRealVector.combine(DDLorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+      "org.apache.commons.math3.linear.ArrayRealVector.combineToSelf(DDLorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+      "org.apache.commons.math3.linear.ArrayRealVector.dotProduct(Lorg/apache/commons/math3/linear/RealVector;)D",
+      "org.apache.commons.math3.linear.ArrayRealVector.ebeDivide(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+      "org.apache.commons.math3.linear.ArrayRealVector.ebeMultiply(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+      "org.apache.commons.math3.linear.ArrayRealVector.equals(Ljava/lang/Object;)Z",
+      "org.apache.commons.math3.linear.ArrayRealVector.getDistance(Lorg/apache/commons/math3/linear/RealVector;)D",
+      "org.apache.commons.math3.linear.ArrayRealVector.getEntry(I)D",
+      "org.apache.commons.math3.linear.ArrayRealVector.getL1Distance(Lorg/apache/commons/math3/linear/RealVector;)D",
+      "org.apache.commons.math3.linear.ArrayRealVector.getL1Norm()D",
+      "org.apache.commons.math3.linear.ArrayRealVector.getLInfDistance(Lorg/apache/commons/math3/linear/RealVector;)D",
+      "org.apache.commons.math3.linear.ArrayRealVector.getLInfNorm()D",
+      "org.apache.commons.math3.linear.ArrayRealVector.getNorm()D",
+      "org.apache.commons.math3.linear.ArrayRealVector.isInfinite()Z",
+      "org.apache.commons.math3.linear.ArrayRealVector.isNaN()Z",
+      "org.apache.commons.math3.linear.ArrayRealVector.mapAddToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
+      "org.apache.commons.math3.linear.ArrayRealVector.mapDivideToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
+      "org.apache.commons.math3.linear.ArrayRealVector.mapMultiplyToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
+      "org.apache.commons.math3.linear.ArrayRealVector.mapSubtractToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
+      "org.apache.commons.math3.linear.ArrayRealVector.subtract(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;"
+    ],
+    "types": [
+      "org.apache.commons.math3.linear.ArrayRealVector",
+      "org.apache.commons.math3.linear.RealVector",
+      "org.apache.commons.math3.exception.DimensionMismatchException",
+      "org.apache.commons.math3.exception.OutOfRangeException"
+    ],
+    "observers": [
+      "org.apache.commons.math3.linear.RealVector.toArray()[D"
+    ],
+    "exceptions": [
+      "org.apache.commons.math3.exception.DimensionMismatchException",
+      "org.apache.commons.math3.exception.OutOfRangeException"
+    ]
+  },
+  "group": {
+    "oracle_class": "examples.math3.w6.VectorOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R50": {
+      "lean": "statements/R50.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "lean/Vec.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.ArrayRealVector.add(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.subtract(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;"
+      ],
+      "evidence": [
+        "E501",
+        "E502"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w6/VectorOracle.java"
+      ]
+    },
+    "R51": {
+      "lean": "statements/R51.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "lean/Vec.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.ArrayRealVector.ebeMultiply(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.ebeDivide(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;"
+      ],
+      "evidence": [
+        "E503",
+        "E504"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w6/VectorOracle.java"
+      ]
+    },
+    "R52": {
+      "lean": "statements/R52.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "lean/Vec.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.ArrayRealVector.dotProduct(Lorg/apache/commons/math3/linear/RealVector;)D"
+      ],
+      "evidence": [
+        "E505"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w6/VectorOracle.java"
+      ]
+    },
+    "R53": {
+      "lean": "statements/R53.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "lean/Vec.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.ArrayRealVector.getDistance(Lorg/apache/commons/math3/linear/RealVector;)D",
+        "org.apache.commons.math3.linear.ArrayRealVector.getL1Distance(Lorg/apache/commons/math3/linear/RealVector;)D",
+        "org.apache.commons.math3.linear.ArrayRealVector.getLInfDistance(Lorg/apache/commons/math3/linear/RealVector;)D"
+      ],
+      "evidence": [
+        "E506",
+        "E507",
+        "E508"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w6/VectorOracle.java"
+      ]
+    },
+    "R54": {
+      "lean": "statements/R54.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "lean/Vec.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.ArrayRealVector.getNorm()D",
+        "org.apache.commons.math3.linear.ArrayRealVector.getL1Norm()D",
+        "org.apache.commons.math3.linear.ArrayRealVector.getLInfNorm()D"
+      ],
+      "evidence": [
+        "E509",
+        "E510",
+        "E511"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w6/VectorOracle.java"
+      ]
+    },
+    "R55": {
+      "lean": "statements/R55.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "lean/Vec.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.ArrayRealVector.combine(DDLorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.combineToSelf(DDLorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;"
+      ],
+      "evidence": [
+        "E512",
+        "E513"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w6/VectorOracle.java"
+      ]
+    },
+    "R56": {
+      "lean": "statements/R56.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "lean/Vec.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.ArrayRealVector.mapAddToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.mapSubtractToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.mapMultiplyToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.mapDivideToSelf(D)Lorg/apache/commons/math3/linear/RealVector;"
+      ],
+      "evidence": [
+        "E514",
+        "E515",
+        "E516",
+        "E517"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w6/VectorOracle.java"
+      ]
+    },
+    "R57": {
+      "lean": "statements/R57.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "lean/Vec.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.ArrayRealVector.isNaN()Z",
+        "org.apache.commons.math3.linear.ArrayRealVector.isInfinite()Z"
+      ],
+      "evidence": [
+        "E518",
+        "E519"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w6/VectorOracle.java"
+      ]
+    },
+    "R58": {
+      "lean": "statements/R58.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "lean/Vec.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.ArrayRealVector.equals(Ljava/lang/Object;)Z"
+      ],
+      "evidence": [
+        "E520"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w6/VectorOracle.java"
+      ]
+    },
+    "R59": {
+      "lean": "statements/R59.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "lean/Vec.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.ArrayRealVector.append(D)Lorg/apache/commons/math3/linear/RealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.getEntry(I)D"
+      ],
+      "evidence": [
+        "E521",
+        "E522"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w6/VectorOracle.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E501",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "lines": [
+        223,
+        231
+      ],
+      "quote": "Compute the sum of this vector and {@code v}. Returns a new vector. Does not change instance data. @param v Vector to be added. @return {@code this} + {@code v}. @throws DimensionMismatchException if {@code v} is not the same size as {@code this} vector."
+    },
+    {
+      "id": "E502",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "lines": [
+        244,
+        252
+      ],
+      "quote": "Subtract {@code v} from this vector. Returns a new vector. Does not change instance data. @param v Vector to be subtracted. @return {@code this} - {@code v}. @throws DimensionMismatchException if {@code v} is not the same size as {@code this} vector."
+    },
+    {
+      "id": "E503",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "lines": [
+        349,
+        356
+      ],
+      "quote": "Element-by-element multiplication. @param v Vector by which instance elements must be multiplied @return a vector containing this[i] * v[i] for all i. @throws DimensionMismatchException if {@code v} is not the same size as {@code this} vector."
+    },
+    {
+      "id": "E504",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "lines": [
+        338,
+        345
+      ],
+      "quote": "Element-by-element division. @param v Vector by which instance elements must be divided. @return a vector containing this[i] / v[i] for all i. @throws DimensionMismatchException if {@code v} is not the same size as {@code this} vector."
+    },
+    {
+      "id": "E505",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "lines": [
+        297,
+        304
+      ],
+      "quote": "Compute the dot product of this vector with {@code v}. @param v Vector with which dot product should be computed @return the scalar dot product between this instance and {@code v}. @throws DimensionMismatchException if {@code v} is not the same size as {@code this} vector."
+    },
+    {
+      "id": "E506",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "lines": [
+        360,
+        373
+      ],
+      "quote": "Distance between two vectors. <p>This method computes the distance consistent with the L<sub>2</sub> norm, i.e. the square root of the sum of element differences, or Euclidean distance.</p> @param v Vector to which distance is requested. @return the distance between two vectors. @throws DimensionMismatchException if {@code v} is not the same size as {@code this} vector. @see #getL1Distance(RealVector) @see #getLInfDistance(RealVector) @see #getNorm()"
+    },
+    {
+      "id": "E507",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "lines": [
+        447,
+        457
+      ],
+      "quote": "Distance between two vectors. <p>This method computes the distance consistent with L<sub>1</sub> norm, i.e. the sum of the absolute values of the elements differences.</p> @param v Vector to which distance is requested. @return the distance between two vectors. @throws DimensionMismatchException if {@code v} is not the same size as {@code this} vector."
+    },
+    {
+      "id": "E508",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "lines": [
+        470,
+        483
+      ],
+      "quote": "Distance between two vectors. <p>This method computes the distance consistent with L<sub>&infin;</sub> norm, i.e. the max of the absolute values of element differences.</p> @param v Vector to which distance is requested. @return the distance between two vectors. @throws DimensionMismatchException if {@code v} is not the same size as {@code this} vector. @see #getDistance(RealVector) @see #getL1Distance(RealVector) @see #getLInfNorm()"
+    },
+    {
+      "id": "E509",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "lines": [
+        386,
+        395
+      ],
+      "quote": "Returns the L<sub>2</sub> norm of the vector. <p>The L<sub>2</sub> norm is the root of the sum of the squared elements.</p> @return the norm. @see #getL1Norm() @see #getLInfNorm() @see #getDistance(RealVector)"
+    },
+    {
+      "id": "E510",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "lines": [
+        407,
+        416
+      ],
+      "quote": "Returns the L<sub>1</sub> norm of the vector. <p>The L<sub>1</sub> norm is the sum of the absolute values of the elements.</p> @return the norm. @see #getNorm() @see #getLInfNorm() @see #getL1Distance(RealVector)"
+    },
+    {
+      "id": "E511",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "lines": [
+        427,
+        436
+      ],
+      "quote": "Returns the L<sub>&infin;</sub> norm of the vector. <p>The L<sub>&infin;</sub> norm is the max of the absolute values of the elements.</p> @return the norm. @see #getNorm() @see #getL1Norm() @see #getLInfDistance(RealVector)"
+    },
+    {
+      "id": "E512",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "lines": [
+        823,
+        835
+      ],
+      "quote": "Returns a new vector representing {@code a * this + b * y}, the linear combination of {@code this} and {@code y}. Returns a new vector. Does not change instance data. @param a Coefficient of {@code this}. @param b Coefficient of {@code y}. @param y Vector with which {@code this} is linearly combined. @return a vector containing {@code a * this[i] + b * y[i]} for all {@code i}. @throws DimensionMismatchException if {@code y} is not the same size as {@code this} vector."
+    },
+    {
+      "id": "E513",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "lines": [
+        841,
+        852
+      ],
+      "quote": "Updates {@code this} with the linear combination of {@code this} and {@code y}. @param a Weight of {@code this}. @param b Weight of {@code y}. @param y Vector with which {@code this} is linearly combined. @return {@code this}, with components equal to {@code a * this[i] + b * y[i]} for all {@code i}. @throws DimensionMismatchException if {@code y} is not the same size as {@code this} vector."
+    },
+    {
+      "id": "E514",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "lines": [
+        276,
+        282
+      ],
+      "quote": "Add a value to each entry. The instance is changed in-place. @param d Value to be added to each entry. @return {@code this}."
+    },
+    {
+      "id": "E515",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "lines": [
+        592,
+        598
+      ],
+      "quote": "Subtract a value from each entry. The instance is changed in-place. @param d Value to be subtracted. @return {@code this}."
+    },
+    {
+      "id": "E516",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "lines": [
+        570,
+        576
+      ],
+      "quote": "Multiply each entry. The instance is changed in-place. @param d Multiplication factor. @return {@code this}."
+    },
+    {
+      "id": "E517",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "lines": [
+        614,
+        620
+      ],
+      "quote": "Divide each entry by the argument. The instance is changed in-place. @param d Value to divide by. @return {@code this}."
+    },
+    {
+      "id": "E518",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "lines": [
+        139,
+        144
+      ],
+      "quote": "Check whether any coordinate of this vector is {@code NaN}. @return {@code true} if any coordinate of this vector is {@code NaN}, {@code false} otherwise."
+    },
+    {
+      "id": "E519",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "lines": [
+        147,
+        152
+      ],
+      "quote": "Check whether any coordinate of this vector is infinite and none are {@code NaN}. @return {@code true} if any coordinate of this vector is infinite and none are {@code NaN}, {@code false} otherwise."
+    },
+    {
+      "id": "E520",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "lines": [
+        1071,
+        1093
+      ],
+      "quote": "<p> Test for the equality of two real vectors. If all coordinates of two real vectors are exactly the same, and none are {@code NaN}, the two real vectors are considered to be equal. {@code NaN} coordinates are considered to affect globally the vector and be equals to each other - i.e, if either (or all) coordinates of the real vector are equal to {@code NaN}, the real vector is equal to a vector with all {@code NaN} coordinates. </p> <p> This method <em>must</em> be overriden by concrete subclasses of {@link RealVector} (the current implementation throws an exception). </p> @param other Object to test for equality. @return {@code true} if two vector objects are equal, {@code false} if"
+    },
+    {
+      "id": "E521",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "lines": [
+        109,
+        114
+      ],
+      "quote": "Construct a new vector by appending a double to this vector. @param d double to append. @return a new vector."
+    },
+    {
+      "id": "E522",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "lines": [
+        67,
+        74
+      ],
+      "quote": "Return the entry at the specified index. @param index Index location of entry to be fetched. @return the vector entry at {@code index}. @throws OutOfRangeException if the index is not valid. @see #setEntry(int, double)"
+    }
+  ],
+  "observations": {
+    "ArrayRealVector arithmetic (W6)": {
+      "value": "pinned bit for bit (elements as Double.equals): element-wise formulas and left-to-right folds in Java double arithmetic, FastMath.abs and FastMath.max for the L1 and L-infinity forms",
+      "identity": "observed: map*ToSelf and combineToSelf return the receiver itself, updated; every other vector result is fresh, never an argument",
+      "exception type": "pinned exactly: DimensionMismatchException for an operand of another dimension, OutOfRangeException for getEntry outside the vector",
+      "open": "a null RealVector operand (the Javadoc does not cover it; the code throws a NullPointerException)",
+      "exception message (getEntry)": "free, like every exception message: the refactored getEntry builds its OutOfRangeException without the original's INDEX pattern",
+      "arguments": "pinned: operands are left as they were, and the receiver too except for the *ToSelf entries",
+      "exception message": "free (unobservable channel)",
+      "effects": "none"
+    }
+  }
+}

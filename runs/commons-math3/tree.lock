@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "hybrid": 11,
+  "hybrid": 13,
   "nodes": {
     "N0": {
       "contract": {
@@ -51,6 +51,16 @@
           "R48",
           "R49",
           "R5",
+          "R50",
+          "R51",
+          "R52",
+          "R53",
+          "R54",
+          "R55",
+          "R56",
+          "R57",
+          "R58",
+          "R59",
           "R6",
           "R7",
           "R8",
@@ -143,6 +153,28 @@
         "org.apache.commons.math3.fraction.Fraction.subtract(I)Lorg/apache/commons/math3/fraction/Fraction;",
         "org.apache.commons.math3.fraction.Fraction.subtract(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;",
         "org.apache.commons.math3.fraction.Fraction.toString()Ljava/lang/String;",
+        "org.apache.commons.math3.linear.ArrayRealVector.add(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.append(D)Lorg/apache/commons/math3/linear/RealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.combine(DDLorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.combineToSelf(DDLorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.dotProduct(Lorg/apache/commons/math3/linear/RealVector;)D",
+        "org.apache.commons.math3.linear.ArrayRealVector.ebeDivide(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.ebeMultiply(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.equals(Ljava/lang/Object;)Z",
+        "org.apache.commons.math3.linear.ArrayRealVector.getDistance(Lorg/apache/commons/math3/linear/RealVector;)D",
+        "org.apache.commons.math3.linear.ArrayRealVector.getEntry(I)D",
+        "org.apache.commons.math3.linear.ArrayRealVector.getL1Distance(Lorg/apache/commons/math3/linear/RealVector;)D",
+        "org.apache.commons.math3.linear.ArrayRealVector.getL1Norm()D",
+        "org.apache.commons.math3.linear.ArrayRealVector.getLInfDistance(Lorg/apache/commons/math3/linear/RealVector;)D",
+        "org.apache.commons.math3.linear.ArrayRealVector.getLInfNorm()D",
+        "org.apache.commons.math3.linear.ArrayRealVector.getNorm()D",
+        "org.apache.commons.math3.linear.ArrayRealVector.isInfinite()Z",
+        "org.apache.commons.math3.linear.ArrayRealVector.isNaN()Z",
+        "org.apache.commons.math3.linear.ArrayRealVector.mapAddToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.mapDivideToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.mapMultiplyToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.mapSubtractToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.subtract(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
         "org.apache.commons.math3.primes.Primes.isPrime(I)Z",
         "org.apache.commons.math3.primes.Primes.nextPrime(I)I",
         "org.apache.commons.math3.primes.Primes.primeFactors(I)Ljava/util/List;",
@@ -192,7 +224,8 @@
           "N4",
           "N7",
           "N9",
-          "N11"
+          "N11",
+          "N13"
         ],
         "digest": "2d11daf7f8d8256316c666cda14025314f649505b01b1604015b0a5a28fccfd8",
         "proposal": "nodes/N0/records/30b222c5c2462b0d"
@@ -508,6 +541,250 @@
         "org.apache.commons.math3.stat.Moments.varianceOfDifferences([D[DD)D"
       ],
       "parent": "N11",
+      "status": "leaf"
+    },
+    "N13": {
+      "contract": {
+        "cases": "harvest/waves/W6/cases.json",
+        "check_digest": "714b4242ce0781338cf4f99df50eb53cd3df0dae80dd94c8c0c563ccabb44ee9",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W6/statements/R51.lean",
+          "harvest/waves/W6/statements/R52.lean",
+          "harvest/waves/W6/statements/R53.lean",
+          "harvest/waves/W6/statements/R54.lean",
+          "harvest/waves/W6/statements/R55.lean",
+          "harvest/waves/W6/statements/R56.lean",
+          "harvest/waves/W6/statements/R57.lean",
+          "harvest/waves/W6/statements/R58.lean",
+          "harvest/waves/W6/statements/R59.lean"
+        ],
+        "digest": "9555ead234fdaba9f5734ca41a4964d33909979267441c92ff56247e9106b5b7",
+        "kind": "child",
+        "lean": "harvest/waves/W6/statements/R50.lean",
+        "oracle_class": "examples.math3.w6.VectorOracle",
+        "oracle_sources": [
+          "harvest/waves/W6/oracle/examples/math3/w6/VectorOracle.java"
+        ],
+        "statements": [
+          "R50",
+          "R51",
+          "R52",
+          "R53",
+          "R54",
+          "R55",
+          "R56",
+          "R57",
+          "R58",
+          "R59"
+        ]
+      },
+      "extension": [
+        "R50",
+        "R51",
+        "R52",
+        "R53",
+        "R54",
+        "R55",
+        "R56",
+        "R57",
+        "R58",
+        "R59"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "env:clock",
+          "env:default-locale",
+          "env:identity-hash",
+          "env:randomness",
+          "serialization:java-serialization",
+          "static:org.apache.commons.math3.analysis.differentiation.DSCompiler.compilers",
+          "static:org.apache.commons.math3.analysis.solvers.AllowedSolution.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$BaseSecantSolver$Method",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$Method.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BracketingNthOrderBrentSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.distribution.ExponentialDistribution.EXPONENTIAL_SA_QI",
+          "static:org.apache.commons.math3.distribution.SaddlePointExpansion.EXACT_STIRLING_ERRORS",
+          "static:org.apache.commons.math3.ode.events.FilterType$3.$SwitchMap$org$apache$commons$math3$ode$events$Transformer",
+          "static:org.apache.commons.math3.ode.events.Transformer.$VALUES",
+          "static:org.apache.commons.math3.ode.nonstiff.DormandPrince853StepInterpolator.D",
+          "static:org.apache.commons.math3.random.MersenneTwister.MAG01",
+          "static:org.apache.commons.math3.special.BesselJ.FACT",
+          "static:org.apache.commons.math3.special.Beta.DELTA",
+          "static:org.apache.commons.math3.special.Gamma.LANCZOS",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.ranking.NaNStrategy.$VALUES",
+          "static:org.apache.commons.math3.util.CombinatoricsUtils.FACTORIALS",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$lnMant.LN_MANT",
+          "static:org.apache.commons.math3.util.FastMath.CBRTTWO",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.EIGHTHS",
+          "static:org.apache.commons.math3.util.FastMath.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.util.FastMath.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.util.FastMath.PI_O_4_BITS",
+          "static:org.apache.commons.math3.util.FastMath.RECIP_2PI",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.LN_MANT",
+          "static:org.apache.commons.math3.util.MathArrays$3.$SwitchMap$org$apache$commons$math3$util$MathArrays$OrderDirection",
+          "static:org.apache.commons.math3.util.MathArrays$3.$SwitchMap$org$apache$commons$math3$util$MathArrays$Position",
+          "static:org.apache.commons.math3.util.MathArrays$OrderDirection.$VALUES",
+          "static:org.apache.commons.math3.util.MathArrays$Position.$VALUES",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$1.$SwitchMap$org$apache$commons$math3$util$ResizableDoubleArray$ExpansionMode",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$ExpansionMode.$VALUES",
+          "sync:instance:org.apache.commons.math3.random.SynchronizedRandomGenerator",
+          "sync:instance:org.apache.commons.math3.stat.descriptive.SynchronizedSummaryStatistics",
+          "sync:instance:org.apache.commons.math3.util.ResizableDoubleArray",
+          "sync:unknown"
+        ],
+        "network": [],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [
+          "org.apache.commons.math3.linear.Operand"
+        ],
+        "rewrites": {
+          "org.apache.commons.math3.linear.ArrayRealVector": {
+            "public ArrayRealVector add(RealVector v)": "return new ArrayRealVector(DenseOps.sum(data, Operand.of(v, data.length)), false);",
+            "public ArrayRealVector combine(double a, double b, RealVector y)": "return new ArrayRealVector(DenseOps.combination(a, data, b, Operand.of(y, data.length)), false);",
+            "public ArrayRealVector combineToSelf(double a, double b, RealVector y)": "final double[] yData = Operand.of(y, data.length);\nif (yData == data) {\n    for (int i = 0; i < data.length; i++) {\n        data[i] = a * data[i] + b * data[i];\n    }\n} else {\n    DenseOps.combineInto(a, data, b, yData);\n}\nreturn this;",
+            "public ArrayRealVector ebeDivide(RealVector v)": "return new ArrayRealVector(DenseOps.quotient(data, Operand.of(v, data.length)), false);",
+            "public ArrayRealVector ebeMultiply(RealVector v)": "return new ArrayRealVector(DenseOps.product(data, Operand.of(v, data.length)), false);",
+            "public ArrayRealVector subtract(RealVector v)": "return new ArrayRealVector(DenseOps.difference(data, Operand.of(v, data.length)), false);",
+            "public RealVector append(double in)": "final double[] out = java.util.Arrays.copyOf(data, data.length + 1);\nout[data.length] = in;\nreturn new ArrayRealVector(out, false);",
+            "public RealVector mapAddToSelf(double d)": "DenseOps.addInPlace(data, d);\nreturn this;",
+            "public RealVector mapDivideToSelf(double d)": "DenseOps.divideInPlace(data, d);\nreturn this;",
+            "public RealVector mapMultiplyToSelf(double d)": "DenseOps.multiplyInPlace(data, d);\nreturn this;",
+            "public RealVector mapSubtractToSelf(double d)": "DenseOps.subtractInPlace(data, d);\nreturn this;",
+            "public boolean equals(Object other)": "if (this == other) {\n    return true;\n}\nif (!(other instanceof RealVector)) {\n    return false;\n}\nfinal RealVector rhs = (RealVector) other;\nif (rhs.getDimension() != data.length) {\n    return false;\n}\nfinal double[] z = DenseOps.elements(rhs);\nif (DenseOps.hasNaN(z)) {\n    return DenseOps.hasNaN(data);\n}\nreturn DenseOps.sameValues(data, z);",
+            "public boolean isInfinite()": "return !DenseOps.hasNaN(data) && DenseOps.hasInfinite(data);",
+            "public boolean isNaN()": "return DenseOps.hasNaN(data);",
+            "public double dotProduct(RealVector v) throws DimensionMismatchException": "return DenseOps.dot(data, Operand.of(v, data.length));",
+            "public double getDistance(RealVector v) throws DimensionMismatchException": "return DenseOps.distance(data, Operand.of(v, data.length));",
+            "public double getEntry(int index) throws OutOfRangeException": "if (index < 0 || index >= data.length) {\n    throw new OutOfRangeException(index, 0, data.length - 1);\n}\nreturn data[index];",
+            "public double getL1Distance(RealVector v)": "return DenseOps.l1Distance(data, Operand.of(v, data.length));",
+            "public double getL1Norm()": "return DenseOps.l1Norm(data);",
+            "public double getLInfDistance(RealVector v)": "return DenseOps.lInfDistance(data, Operand.of(v, data.length));",
+            "public double getLInfNorm()": "return DenseOps.lInfNorm(data);",
+            "public double getNorm()": "return DenseOps.norm(data);"
+          }
+        },
+        "source_digests": {
+          "nodes/N13/glue/glue/Operand.java": "7243a86c3feb594e07c29925c9e62c8493b0b4da22ecc71edc592ffa3a717d24"
+        },
+        "sources": [
+          "nodes/N13/glue/glue/Operand.java"
+        ]
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.linear.ArrayRealVector.add(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.append(D)Lorg/apache/commons/math3/linear/RealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.combine(DDLorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.combineToSelf(DDLorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.dotProduct(Lorg/apache/commons/math3/linear/RealVector;)D",
+        "org.apache.commons.math3.linear.ArrayRealVector.ebeDivide(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.ebeMultiply(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.equals(Ljava/lang/Object;)Z",
+        "org.apache.commons.math3.linear.ArrayRealVector.getDistance(Lorg/apache/commons/math3/linear/RealVector;)D",
+        "org.apache.commons.math3.linear.ArrayRealVector.getEntry(I)D",
+        "org.apache.commons.math3.linear.ArrayRealVector.getL1Distance(Lorg/apache/commons/math3/linear/RealVector;)D",
+        "org.apache.commons.math3.linear.ArrayRealVector.getL1Norm()D",
+        "org.apache.commons.math3.linear.ArrayRealVector.getLInfDistance(Lorg/apache/commons/math3/linear/RealVector;)D",
+        "org.apache.commons.math3.linear.ArrayRealVector.getLInfNorm()D",
+        "org.apache.commons.math3.linear.ArrayRealVector.getNorm()D",
+        "org.apache.commons.math3.linear.ArrayRealVector.isInfinite()Z",
+        "org.apache.commons.math3.linear.ArrayRealVector.isNaN()Z",
+        "org.apache.commons.math3.linear.ArrayRealVector.mapAddToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.mapDivideToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.mapMultiplyToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.mapSubtractToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.subtract(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N14"
+        ],
+        "digest": "bed5adb134d90e6a127450107b1d185f46b2ed23ce4bae1573ce967324c69d21",
+        "proposal": "nodes/N13/records/5945c91b6650897d"
+      },
+      "status": "frozen"
+    },
+    "N14": {
+      "contract": {
+        "cases": "nodes/N14/contract/contracts/denseops.cases.json",
+        "check_digest": "d3c47964982befb9dc1c5efa701d822b5752471b0b7ae047deb5452060111ce1",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean"
+        ],
+        "digest": "dcb8284e9fe54e84e7fcb9e120ef9e92241dbad062bf51d79b24f622f1947fd5",
+        "kind": "child",
+        "lean": "nodes/N14/contract/contracts/DenseOps.lean",
+        "oracle_class": "examples.math3.w6.DenseOpsOracle",
+        "oracle_sources": [
+          "nodes/N14/contract/contracts/DenseOpsOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.linear.DenseOps"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N14/impl/witness/DenseOps.java": "ec22a04ed51bc0ce6187cf12017cb4ed3024f588900331380333c87d252418fd"
+        },
+        "sources": [
+          "nodes/N14/impl/witness/DenseOps.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.linear.DenseOps.elements(Lorg/apache/commons/math3/linear/RealVector;)[D",
+        "org.apache.commons.math3.linear.DenseOps.sum([D[D)[D",
+        "org.apache.commons.math3.linear.DenseOps.difference([D[D)[D",
+        "org.apache.commons.math3.linear.DenseOps.product([D[D)[D",
+        "org.apache.commons.math3.linear.DenseOps.quotient([D[D)[D",
+        "org.apache.commons.math3.linear.DenseOps.combination(D[DD[D)[D",
+        "org.apache.commons.math3.linear.DenseOps.combineInto(D[DD[D)V",
+        "org.apache.commons.math3.linear.DenseOps.addInPlace([DD)V",
+        "org.apache.commons.math3.linear.DenseOps.subtractInPlace([DD)V",
+        "org.apache.commons.math3.linear.DenseOps.multiplyInPlace([DD)V",
+        "org.apache.commons.math3.linear.DenseOps.divideInPlace([DD)V",
+        "org.apache.commons.math3.linear.DenseOps.dot([D[D)D",
+        "org.apache.commons.math3.linear.DenseOps.norm([D)D",
+        "org.apache.commons.math3.linear.DenseOps.l1Norm([D)D",
+        "org.apache.commons.math3.linear.DenseOps.lInfNorm([D)D",
+        "org.apache.commons.math3.linear.DenseOps.distance([D[D)D",
+        "org.apache.commons.math3.linear.DenseOps.l1Distance([D[D)D",
+        "org.apache.commons.math3.linear.DenseOps.lInfDistance([D[D)D",
+        "org.apache.commons.math3.linear.DenseOps.hasNaN([D)Z",
+        "org.apache.commons.math3.linear.DenseOps.hasInfinite([D)Z",
+        "org.apache.commons.math3.linear.DenseOps.sameValues([D[D)Z"
+      ],
+      "parent": "N13",
       "status": "leaf"
     },
     "N2": {

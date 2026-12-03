@@ -1078,6 +1078,248 @@
       ],
       "quote": "Normalize (standardize) the sample, so it is has a mean of 0 and a standard deviation of 1. @param sample Sample to normalize. @return normalized (standardized) sample. @since 2.2",
       "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "id": "E501",
+      "kind": "javadoc",
+      "lines": [
+        223,
+        231
+      ],
+      "quote": "Compute the sum of this vector and {@code v}. Returns a new vector. Does not change instance data. @param v Vector to be added. @return {@code this} + {@code v}. @throws DimensionMismatchException if {@code v} is not the same size as {@code this} vector.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "id": "E502",
+      "kind": "javadoc",
+      "lines": [
+        244,
+        252
+      ],
+      "quote": "Subtract {@code v} from this vector. Returns a new vector. Does not change instance data. @param v Vector to be subtracted. @return {@code this} - {@code v}. @throws DimensionMismatchException if {@code v} is not the same size as {@code this} vector.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "id": "E503",
+      "kind": "javadoc",
+      "lines": [
+        349,
+        356
+      ],
+      "quote": "Element-by-element multiplication. @param v Vector by which instance elements must be multiplied @return a vector containing this[i] * v[i] for all i. @throws DimensionMismatchException if {@code v} is not the same size as {@code this} vector.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "id": "E504",
+      "kind": "javadoc",
+      "lines": [
+        338,
+        345
+      ],
+      "quote": "Element-by-element division. @param v Vector by which instance elements must be divided. @return a vector containing this[i] / v[i] for all i. @throws DimensionMismatchException if {@code v} is not the same size as {@code this} vector.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "id": "E505",
+      "kind": "javadoc",
+      "lines": [
+        297,
+        304
+      ],
+      "quote": "Compute the dot product of this vector with {@code v}. @param v Vector with which dot product should be computed @return the scalar dot product between this instance and {@code v}. @throws DimensionMismatchException if {@code v} is not the same size as {@code this} vector.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "id": "E506",
+      "kind": "javadoc",
+      "lines": [
+        360,
+        373
+      ],
+      "quote": "Distance between two vectors. <p>This method computes the distance consistent with the L<sub>2</sub> norm, i.e. the square root of the sum of element differences, or Euclidean distance.</p> @param v Vector to which distance is requested. @return the distance between two vectors. @throws DimensionMismatchException if {@code v} is not the same size as {@code this} vector. @see #getL1Distance(RealVector) @see #getLInfDistance(RealVector) @see #getNorm()",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "id": "E507",
+      "kind": "javadoc",
+      "lines": [
+        447,
+        457
+      ],
+      "quote": "Distance between two vectors. <p>This method computes the distance consistent with L<sub>1</sub> norm, i.e. the sum of the absolute values of the elements differences.</p> @param v Vector to which distance is requested. @return the distance between two vectors. @throws DimensionMismatchException if {@code v} is not the same size as {@code this} vector.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "id": "E508",
+      "kind": "javadoc",
+      "lines": [
+        470,
+        483
+      ],
+      "quote": "Distance between two vectors. <p>This method computes the distance consistent with L<sub>&infin;</sub> norm, i.e. the max of the absolute values of element differences.</p> @param v Vector to which distance is requested. @return the distance between two vectors. @throws DimensionMismatchException if {@code v} is not the same size as {@code this} vector. @see #getDistance(RealVector) @see #getL1Distance(RealVector) @see #getLInfNorm()",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "id": "E509",
+      "kind": "javadoc",
+      "lines": [
+        386,
+        395
+      ],
+      "quote": "Returns the L<sub>2</sub> norm of the vector. <p>The L<sub>2</sub> norm is the root of the sum of the squared elements.</p> @return the norm. @see #getL1Norm() @see #getLInfNorm() @see #getDistance(RealVector)",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "id": "E510",
+      "kind": "javadoc",
+      "lines": [
+        407,
+        416
+      ],
+      "quote": "Returns the L<sub>1</sub> norm of the vector. <p>The L<sub>1</sub> norm is the sum of the absolute values of the elements.</p> @return the norm. @see #getNorm() @see #getLInfNorm() @see #getL1Distance(RealVector)",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "id": "E511",
+      "kind": "javadoc",
+      "lines": [
+        427,
+        436
+      ],
+      "quote": "Returns the L<sub>&infin;</sub> norm of the vector. <p>The L<sub>&infin;</sub> norm is the max of the absolute values of the elements.</p> @return the norm. @see #getNorm() @see #getL1Norm() @see #getLInfDistance(RealVector)",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "id": "E512",
+      "kind": "javadoc",
+      "lines": [
+        823,
+        835
+      ],
+      "quote": "Returns a new vector representing {@code a * this + b * y}, the linear combination of {@code this} and {@code y}. Returns a new vector. Does not change instance data. @param a Coefficient of {@code this}. @param b Coefficient of {@code y}. @param y Vector with which {@code this} is linearly combined. @return a vector containing {@code a * this[i] + b * y[i]} for all {@code i}. @throws DimensionMismatchException if {@code y} is not the same size as {@code this} vector.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "id": "E513",
+      "kind": "javadoc",
+      "lines": [
+        841,
+        852
+      ],
+      "quote": "Updates {@code this} with the linear combination of {@code this} and {@code y}. @param a Weight of {@code this}. @param b Weight of {@code y}. @param y Vector with which {@code this} is linearly combined. @return {@code this}, with components equal to {@code a * this[i] + b * y[i]} for all {@code i}. @throws DimensionMismatchException if {@code y} is not the same size as {@code this} vector.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "id": "E514",
+      "kind": "javadoc",
+      "lines": [
+        276,
+        282
+      ],
+      "quote": "Add a value to each entry. The instance is changed in-place. @param d Value to be added to each entry. @return {@code this}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "id": "E515",
+      "kind": "javadoc",
+      "lines": [
+        592,
+        598
+      ],
+      "quote": "Subtract a value from each entry. The instance is changed in-place. @param d Value to be subtracted. @return {@code this}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "id": "E516",
+      "kind": "javadoc",
+      "lines": [
+        570,
+        576
+      ],
+      "quote": "Multiply each entry. The instance is changed in-place. @param d Multiplication factor. @return {@code this}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "id": "E517",
+      "kind": "javadoc",
+      "lines": [
+        614,
+        620
+      ],
+      "quote": "Divide each entry by the argument. The instance is changed in-place. @param d Value to divide by. @return {@code this}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "id": "E518",
+      "kind": "javadoc",
+      "lines": [
+        139,
+        144
+      ],
+      "quote": "Check whether any coordinate of this vector is {@code NaN}. @return {@code true} if any coordinate of this vector is {@code NaN}, {@code false} otherwise.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "id": "E519",
+      "kind": "javadoc",
+      "lines": [
+        147,
+        152
+      ],
+      "quote": "Check whether any coordinate of this vector is infinite and none are {@code NaN}. @return {@code true} if any coordinate of this vector is infinite and none are {@code NaN}, {@code false} otherwise.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "id": "E520",
+      "kind": "javadoc",
+      "lines": [
+        1071,
+        1093
+      ],
+      "quote": "<p> Test for the equality of two real vectors. If all coordinates of two real vectors are exactly the same, and none are {@code NaN}, the two real vectors are considered to be equal. {@code NaN} coordinates are considered to affect globally the vector and be equals to each other - i.e, if either (or all) coordinates of the real vector are equal to {@code NaN}, the real vector is equal to a vector with all {@code NaN} coordinates. </p> <p> This method <em>must</em> be overriden by concrete subclasses of {@link RealVector} (the current implementation throws an exception). </p> @param other Object to test for equality. @return {@code true} if two vector objects are equal, {@code false} if",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "id": "E521",
+      "kind": "javadoc",
+      "lines": [
+        109,
+        114
+      ],
+      "quote": "Construct a new vector by appending a double to this vector. @param d double to append. @return a new vector.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealVector.java",
+      "id": "E522",
+      "kind": "javadoc",
+      "lines": [
+        67,
+        74
+      ],
+      "quote": "Return the entry at the specified index. @param index Index location of entry to be fetched. @return the vector entry at {@code index}. @throws OutOfRangeException if the index is not valid. @see #setEntry(int, double)",
+      "source": "main"
     }
   ]
 }

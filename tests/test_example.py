@@ -627,6 +627,17 @@ class CommonsMathHarvest(unittest.TestCase):
         self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
         self.assertGreater(e2e["roots_on_hotspot"]["R43"]["free"], 0)     # variance(null, mean), overflowing ranges
         self.assertEqual(e2e["compare_with_original"]["status"], "same")
+        # wave W6 (ArrayRealVector arithmetic): N13, one operand rule, the loops in N14 DenseOps
+        r = machine.grow(run, os.path.join(MATH3, "waves", "W6"))
+        self.assertEqual((r["node"], r["entries"]), ("N13", 22))
+        put_work(run, "N13", os.path.join(MATH3, "scripted", "N13-propose"))
+        r = machine.submit(run, "N13", "propose")
+        self.assertEqual(r["result"], "frozen", r)
+        self.assertEqual(machine.run_loop(run)[1], "done")
+        e2e = json.loads(read(run.p("hybrids", "13.json")))["gates"]
+        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 60)))
+        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
+        self.assertEqual(e2e["compare_with_original"]["status"], "same")
         # every freeze records who approved it and on which gates
         fr = [e for e in run.log_entries() if e["cmd"] in ("freeze", "leaf")]
         self.assertTrue(fr and all(e["approved"]["by"] == "architect" and e["approved"]["gates"] for e in fr), fr)

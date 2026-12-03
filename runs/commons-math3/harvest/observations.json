@@ -5,6 +5,16 @@
     "exception type": "pinned: MathArithmeticException exactly when the result does not fit, no other exception",
     "value": "pinned: the exact result whenever it fits (gcd and lcm: as a non-negative value)"
   },
+  "ArrayRealVector arithmetic (W6)": {
+    "arguments": "pinned: operands are left as they were, and the receiver too except for the *ToSelf entries",
+    "effects": "none",
+    "exception message": "free (unobservable channel)",
+    "exception message (getEntry)": "free, like every exception message: the refactored getEntry builds its OutOfRangeException without the original's INDEX pattern",
+    "exception type": "pinned exactly: DimensionMismatchException for an operand of another dimension, OutOfRangeException for getEntry outside the vector",
+    "identity": "observed: map*ToSelf and combineToSelf return the receiver itself, updated; every other vector result is fresh, never an argument",
+    "open": "a null RealVector operand (the Javadoc does not cover it; the code throws a NullPointerException)",
+    "value": "pinned bit for bit (elements as Double.equals): element-wise formulas and left-to-right folds in Java double arithmetic, FastMath.abs and FastMath.max for the L1 and L-infinity forms"
+  },
   "BigFraction exact arithmetic (W3)": {
     "effects": "none",
     "exception message": "free (unobservable channel)",

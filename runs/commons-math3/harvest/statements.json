@@ -20,6 +20,10 @@
     "W5": {
       "cases": "harvest/waves/W5/cases.json",
       "oracle_class": "examples.math3.w5.StatsOracle"
+    },
+    "W6": {
+      "cases": "harvest/waves/W6/cases.json",
+      "oracle_class": "examples.math3.w6.VectorOracle"
     }
   },
   "oracle_class": "examples.math3.RootOracle",
@@ -884,6 +888,220 @@
       "lean": "harvest/statements/R5.lean",
       "oracle_sources": [
         "harvest/oracle/examples/math3/RootOracle.java"
+      ]
+    },
+    "R50": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.ArrayRealVector.add(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.subtract(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;"
+      ],
+      "evidence": [
+        "E501",
+        "E502"
+      ],
+      "group": "W6",
+      "lean": "harvest/waves/W6/statements/R50.lean",
+      "oracle_sources": [
+        "harvest/waves/W6/oracle/examples/math3/w6/VectorOracle.java"
+      ]
+    },
+    "R51": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.ArrayRealVector.ebeMultiply(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.ebeDivide(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;"
+      ],
+      "evidence": [
+        "E503",
+        "E504"
+      ],
+      "group": "W6",
+      "lean": "harvest/waves/W6/statements/R51.lean",
+      "oracle_sources": [
+        "harvest/waves/W6/oracle/examples/math3/w6/VectorOracle.java"
+      ]
+    },
+    "R52": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.ArrayRealVector.dotProduct(Lorg/apache/commons/math3/linear/RealVector;)D"
+      ],
+      "evidence": [
+        "E505"
+      ],
+      "group": "W6",
+      "lean": "harvest/waves/W6/statements/R52.lean",
+      "oracle_sources": [
+        "harvest/waves/W6/oracle/examples/math3/w6/VectorOracle.java"
+      ]
+    },
+    "R53": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.ArrayRealVector.getDistance(Lorg/apache/commons/math3/linear/RealVector;)D",
+        "org.apache.commons.math3.linear.ArrayRealVector.getL1Distance(Lorg/apache/commons/math3/linear/RealVector;)D",
+        "org.apache.commons.math3.linear.ArrayRealVector.getLInfDistance(Lorg/apache/commons/math3/linear/RealVector;)D"
+      ],
+      "evidence": [
+        "E506",
+        "E507",
+        "E508"
+      ],
+      "group": "W6",
+      "lean": "harvest/waves/W6/statements/R53.lean",
+      "oracle_sources": [
+        "harvest/waves/W6/oracle/examples/math3/w6/VectorOracle.java"
+      ]
+    },
+    "R54": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.ArrayRealVector.getNorm()D",
+        "org.apache.commons.math3.linear.ArrayRealVector.getL1Norm()D",
+        "org.apache.commons.math3.linear.ArrayRealVector.getLInfNorm()D"
+      ],
+      "evidence": [
+        "E509",
+        "E510",
+        "E511"
+      ],
+      "group": "W6",
+      "lean": "harvest/waves/W6/statements/R54.lean",
+      "oracle_sources": [
+        "harvest/waves/W6/oracle/examples/math3/w6/VectorOracle.java"
+      ]
+    },
+    "R55": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.ArrayRealVector.combine(DDLorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.combineToSelf(DDLorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;"
+      ],
+      "evidence": [
+        "E512",
+        "E513"
+      ],
+      "group": "W6",
+      "lean": "harvest/waves/W6/statements/R55.lean",
+      "oracle_sources": [
+        "harvest/waves/W6/oracle/examples/math3/w6/VectorOracle.java"
+      ]
+    },
+    "R56": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.ArrayRealVector.mapAddToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.mapSubtractToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.mapMultiplyToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.mapDivideToSelf(D)Lorg/apache/commons/math3/linear/RealVector;"
+      ],
+      "evidence": [
+        "E514",
+        "E515",
+        "E516",
+        "E517"
+      ],
+      "group": "W6",
+      "lean": "harvest/waves/W6/statements/R56.lean",
+      "oracle_sources": [
+        "harvest/waves/W6/oracle/examples/math3/w6/VectorOracle.java"
+      ]
+    },
+    "R57": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.ArrayRealVector.isNaN()Z",
+        "org.apache.commons.math3.linear.ArrayRealVector.isInfinite()Z"
+      ],
+      "evidence": [
+        "E518",
+        "E519"
+      ],
+      "group": "W6",
+      "lean": "harvest/waves/W6/statements/R57.lean",
+      "oracle_sources": [
+        "harvest/waves/W6/oracle/examples/math3/w6/VectorOracle.java"
+      ]
+    },
+    "R58": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.ArrayRealVector.equals(Ljava/lang/Object;)Z"
+      ],
+      "evidence": [
+        "E520"
+      ],
+      "group": "W6",
+      "lean": "harvest/waves/W6/statements/R58.lean",
+      "oracle_sources": [
+        "harvest/waves/W6/oracle/examples/math3/w6/VectorOracle.java"
+      ]
+    },
+    "R59": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.ArrayRealVector.append(D)Lorg/apache/commons/math3/linear/RealVector;",
+        "org.apache.commons.math3.linear.ArrayRealVector.getEntry(I)D"
+      ],
+      "evidence": [
+        "E521",
+        "E522"
+      ],
+      "group": "W6",
+      "lean": "harvest/waves/W6/statements/R59.lean",
+      "oracle_sources": [
+        "harvest/waves/W6/oracle/examples/math3/w6/VectorOracle.java"
       ]
     },
     "R6": {
