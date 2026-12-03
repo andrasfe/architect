@@ -1,0 +1,368 @@
+{
+  "digest": "68c6105b4252e9b534f51cbc0a7a7d11b96b59f3dc34315635794392ec009179",
+  "gates": {
+    "composition": {
+      "issues": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "missing": [
+        "lean",
+        "checkout",
+        "pinned_jdk",
+        "subject_commons_lang3",
+        "entry_by_name",
+        "entry_instance",
+        "blocksim_any_program",
+        "composition_instance_methods"
+      ],
+      "status": "unavailable"
+    },
+    "concerns": {
+      "children": {
+        "N3": {
+          "concerns": [
+            "env:default-locale",
+            "serialization:java-serialization"
+          ],
+          "methods": 88,
+          "network": []
+        }
+      },
+      "status": "pass",
+      "version": "concern-scan-3",
+      "violations": []
+    },
+    "end_to_end": {
+      "compare_with_original": {
+        "cases": 1815,
+        "differences": 0,
+        "examples": [],
+        "free": 44,
+        "status": "same",
+        "unencodable": []
+      },
+      "end_to_end_proof": {
+        "issues": [
+          1,
+          2,
+          6,
+          8
+        ],
+        "missing": [
+          "lean",
+          "checkout",
+          "pinned_jdk",
+          "subject_commons_lang3",
+          "entry_by_name",
+          "entry_instance",
+          "client_predicate"
+        ],
+        "status": "unavailable"
+      },
+      "model_differential": {
+        "issues": [
+          5
+        ],
+        "missing": [
+          "checkout",
+          "pinned_jdk",
+          "jvmrun",
+          "version_compare"
+        ],
+        "status": "unavailable"
+      },
+      "roots_on_hotspot": {
+        "R1": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 1,
+          "ok": 67,
+          "sample": {
+            "cases": 68,
+            "generator": "harvest/cases.json@371d0a8a1684",
+            "satisfied_pre": 68,
+            "seed": 20261202
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R10": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 183,
+          "sample": {
+            "cases": 183,
+            "generator": "harvest/cases.json@371d0a8a1684",
+            "satisfied_pre": 183,
+            "seed": 20261202
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R11": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 176,
+          "sample": {
+            "cases": 176,
+            "generator": "harvest/waves/W1/cases.json@feb21bd3b709",
+            "satisfied_pre": 176,
+            "seed": 20261202
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R12": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 176,
+          "sample": {
+            "cases": 176,
+            "generator": "harvest/waves/W1/cases.json@feb21bd3b709",
+            "satisfied_pre": 176,
+            "seed": 20261202
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R13": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 176,
+          "sample": {
+            "cases": 176,
+            "generator": "harvest/waves/W1/cases.json@feb21bd3b709",
+            "satisfied_pre": 176,
+            "seed": 20261202
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R14": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 178,
+          "sample": {
+            "cases": 178,
+            "generator": "harvest/waves/W1/cases.json@feb21bd3b709",
+            "satisfied_pre": 178,
+            "seed": 20261202
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R15": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 182,
+          "sample": {
+            "cases": 182,
+            "generator": "harvest/waves/W1/cases.json@feb21bd3b709",
+            "satisfied_pre": 182,
+            "seed": 20261202
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R2": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 2,
+          "ok": 63,
+          "sample": {
+            "cases": 65,
+            "generator": "harvest/cases.json@371d0a8a1684",
+            "satisfied_pre": 65,
+            "seed": 20261202
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R3": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 1,
+          "ok": 60,
+          "sample": {
+            "cases": 61,
+            "generator": "harvest/cases.json@371d0a8a1684",
+            "satisfied_pre": 61,
+            "seed": 20261202
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R4": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 61,
+          "sample": {
+            "cases": 61,
+            "generator": "harvest/cases.json@371d0a8a1684",
+            "satisfied_pre": 61,
+            "seed": 20261202
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R5": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 2,
+          "ok": 60,
+          "sample": {
+            "cases": 62,
+            "generator": "harvest/cases.json@371d0a8a1684",
+            "satisfied_pre": 62,
+            "seed": 20261202
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R6": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 17,
+          "ok": 45,
+          "sample": {
+            "cases": 62,
+            "generator": "harvest/cases.json@371d0a8a1684",
+            "satisfied_pre": 62,
+            "seed": 20261202
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R7": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 19,
+          "ok": 42,
+          "sample": {
+            "cases": 61,
+            "generator": "harvest/cases.json@371d0a8a1684",
+            "satisfied_pre": 61,
+            "seed": 20261202
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R8": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 2,
+          "ok": 120,
+          "sample": {
+            "cases": 122,
+            "generator": "harvest/cases.json@371d0a8a1684",
+            "satisfied_pre": 122,
+            "seed": 20261202
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R9": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 182,
+          "sample": {
+            "cases": 182,
+            "generator": "harvest/cases.json@371d0a8a1684",
+            "satisfied_pre": 182,
+            "seed": 20261202
+          },
+          "status": "pass",
+          "vacuous": 0
+        }
+      }
+    },
+    "forbid": {
+      "files": 3,
+      "status": "pass",
+      "violations": []
+    },
+    "glue": {
+      "status": "pass",
+      "violations": []
+    },
+    "realizability": {
+      "N3": {
+        "hotspot": {
+          "per_entry": {
+            "org.apache.commons.math3.util.Exact.gcd(JJ)J": {
+              "counterexamples": [],
+              "failures": 0,
+              "free": 0,
+              "ok": 407,
+              "sample": {
+                "cases": 407,
+                "generator": "nodes/N2/work/contracts/exact.cases.json@5a02d26e23c4",
+                "satisfied_pre": 407,
+                "seed": 20261202
+              },
+              "status": "pass",
+              "vacuous": 0
+            },
+            "org.apache.commons.math3.util.Exact.toInt(J)I": {
+              "counterexamples": [],
+              "failures": 0,
+              "free": 0,
+              "ok": 405,
+              "sample": {
+                "cases": 405,
+                "generator": "nodes/N2/work/contracts/exact.cases.json@5a02d26e23c4",
+                "satisfied_pre": 405,
+                "seed": 20261202
+              },
+              "status": "pass",
+              "vacuous": 0
+            }
+          },
+          "status": "pass",
+          "vacuous": []
+        },
+        "lean": {
+          "issues": [
+            1,
+            2,
+            6,
+            9,
+            10
+          ],
+          "missing": [
+            "lean",
+            "checkout",
+            "pinned_jdk",
+            "subject_commons_lang3",
+            "entry_by_name",
+            "entry_instance",
+            "string_observers",
+            "jdk_loop_lemmas"
+          ],
+          "status": "unavailable"
+        }
+      }
+    }
+  },
+  "hybrid_classes": {
+    "org.apache.commons.math3.fraction.Fraction": "b1c76fb173f3b8294afded9ba026d17a5cbc00a8e14b8a6f05b7f371f08c7860",
+    "org.apache.commons.math3.fraction.Rationals": "36e76060f8c77f59dc87f3a4634ba633e65916c601dcc9d18821804f2bc349c2",
+    "org.apache.commons.math3.util.ArithmeticUtils": "327dd3b355b56780ac9581a0fdb9a16e9d6b0cc3fbc22a8c4d6626ea3b85e002",
+    "org.apache.commons.math3.util.Exact": "494f0fc805fbccf0876b7a7fb6eb2e2cabed4f51adc8b5d2f330ce68b3c31af6"
+  },
+  "kind": "split",
+  "node": "N2",
+  "passed": true,
+  "split_digest": "44bf79cd88c5e53a0f1738220ce387c7211ee278a621e34d92f0e63cfc5950f7"
+}

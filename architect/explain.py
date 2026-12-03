@@ -63,10 +63,13 @@ def targets(tree):
 def _failing(run, ins, classes):
     """The root calls the hybrid gets wrong: refuted by a root oracle, or observably different
     from the original. Lowest case ids first."""
-    cases, _ = machine._root_cases(run)
-    odir, ocls = machine._root_oracle(run, ins)
-    now = hotspot.run_cases(run.cache, [odir, classes, ins["jar"]], cases, ocls, "roots", machine.observers(run))
-    q0 = hotspot.run_cases(run.cache, [odir, ins["jar"]], cases, ocls, "roots", machine.observers(run))
+    odir = machine._root_oracle(run, ins)
+    cases, now, q0, ocls = [], {}, {}, {}
+    for oc, cs, _ in machine._root_cases(run):
+        cases += cs
+        now.update(hotspot.run_cases(run.cache, [odir, classes, ins["jar"]], cs, oc, "roots", machine.observers(run)))
+        q0.update(hotspot.run_cases(run.cache, [odir, ins["jar"]], cs, oc, "roots", machine.observers(run)))
+        ocls.update({c[0]: oc for c in cs})
     bad = []
     for c in cases:
         a, b = now[c[0]], q0.get(c[0])
@@ -213,7 +216,7 @@ def explain(run, node, d=None, limit=LIMIT):
                 {"kind": "unknown", "nodes": [], "why": "the root call does not terminate: not traced"}]})
             continue
         try:
-            calls = _merge(hotspot.trace(run.cache, [odir, classes, ins["jar"]], case, tg, ocls))
+            calls = _merge(hotspot.trace(run.cache, [odir, classes, ins["jar"]], case, tg, ocls[case[0]]))
         except hotspot.GateError as e:
             res["traced"].append({"root_call": root, "path": [], "findings": [
                 {"kind": "unknown", "nodes": [], "why": f"could not be traced: {str(e)[:300]}"}]})

@@ -1,0 +1,239 @@
+{
+  "_doc": "Wave W1 of the Commons Math system run: the checked int and long arithmetic of ArithmeticUtils (add, subtract, multiply, gcd, lcm), which Fraction, BigFraction and the rest of the library each re-implement in their own way. Each is exact or throws MathArithmeticException.",
+  "name": "W1",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(II)I",
+      "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(JJ)J",
+      "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(II)I",
+      "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(JJ)J",
+      "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(II)I",
+      "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(JJ)J",
+      "org.apache.commons.math3.util.ArithmeticUtils.gcd(II)I",
+      "org.apache.commons.math3.util.ArithmeticUtils.gcd(JJ)J",
+      "org.apache.commons.math3.util.ArithmeticUtils.lcm(II)I",
+      "org.apache.commons.math3.util.ArithmeticUtils.lcm(JJ)J"
+    ],
+    "types": [
+      "org.apache.commons.math3.util.ArithmeticUtils"
+    ],
+    "observers": [],
+    "exceptions": []
+  },
+  "group": {
+    "oracle_class": "examples.math3.w1.CheckedOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R11": {
+      "lean": "statements/R11.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "lean/Checked.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(II)I",
+        "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(JJ)J"
+      ],
+      "evidence": [
+        "E101",
+        "E102"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w1/CheckedOracle.java"
+      ]
+    },
+    "R12": {
+      "lean": "statements/R12.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "lean/Checked.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(II)I",
+        "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(JJ)J"
+      ],
+      "evidence": [
+        "E103",
+        "E104"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w1/CheckedOracle.java"
+      ]
+    },
+    "R13": {
+      "lean": "statements/R13.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "lean/Checked.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(II)I",
+        "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(JJ)J"
+      ],
+      "evidence": [
+        "E105",
+        "E106"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w1/CheckedOracle.java"
+      ]
+    },
+    "R14": {
+      "lean": "statements/R14.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "lean/Checked.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.ArithmeticUtils.gcd(II)I",
+        "org.apache.commons.math3.util.ArithmeticUtils.gcd(JJ)J"
+      ],
+      "evidence": [
+        "E107",
+        "E108"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w1/CheckedOracle.java"
+      ]
+    },
+    "R15": {
+      "lean": "statements/R15.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "lean/Checked.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.ArithmeticUtils.lcm(II)I",
+        "org.apache.commons.math3.util.ArithmeticUtils.lcm(JJ)J"
+      ],
+      "evidence": [
+        "E109",
+        "E110"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w1/CheckedOracle.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E101",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "lines": [
+        39,
+        48
+      ],
+      "quote": "Add two integers, checking for overflow. … @return the sum {@code x+y} @throws MathArithmeticException if the result can not be represented as an {@code int}."
+    },
+    {
+      "id": "E102",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "lines": [
+        58,
+        66
+      ],
+      "quote": "Add two long integers, checking for overflow. … @return the sum {@code a+b} @throws MathArithmeticException if the result can not be represented as an long"
+    },
+    {
+      "id": "E103",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "lines": [
+        592,
+        601
+      ],
+      "quote": "Subtract two integers, checking for overflow. … @return the difference {@code x - y}. @throws MathArithmeticException if the result can not be represented as an {@code int}."
+    },
+    {
+      "id": "E104",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "lines": [
+        610,
+        619
+      ],
+      "quote": "Subtract two long integers, checking for overflow. … @return the difference {@code a - b}. @throws MathArithmeticException if the result can not be represented as a {@code long}."
+    },
+    {
+      "id": "E105",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "lines": [
+        520,
+        529
+      ],
+      "quote": "Multiply two integers, checking for overflow. … @return the product {@code x * y}. @throws MathArithmeticException if the result can not be represented as an {@code int}."
+    },
+    {
+      "id": "E106",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "lines": [
+        538,
+        547
+      ],
+      "quote": "Multiply two long integers, checking for overflow. … @return the product {@code a * b}. @throws MathArithmeticException if the result can not be represented as a {@code long}."
+    },
+    {
+      "id": "E107",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "lines": [
+        226,
+        253
+      ],
+      "quote": "Computes the greatest common divisor of the absolute value of two numbers … throw an {@code ArithmeticException}, because the result would be 2^31, which is too large for an int value. … The invocation {@code gcd(0, 0)} is the only one which returns {@code 0}. … @return the greatest common divisor (never negative). @throws MathArithmeticException if the result cannot be represented as a non-negative {@code int} value."
+    },
+    {
+      "id": "E108",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "lines": [
+        365,
+        393
+      ],
+      "quote": "Gets the greatest common divisor of the absolute value of two numbers … because the result would be 2^63, which is too large for a long value. … The invocation {@code gcd(0L, 0L)} is the only one which returns {@code 0L}. … @return the greatest common divisor, never negative. @throws MathArithmeticException if the result cannot be represented as a non-negative {@code long} value."
+    },
+    {
+      "id": "E109",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "lines": [
+        452,
+        473
+      ],
+      "quote": "Returns the least common multiple of the absolute value of two numbers … The result of {@code lcm(0, x)} and {@code lcm(x, 0)} is {@code 0} for any {@code x}. … @return the least common multiple, never negative. @throws MathArithmeticException if the result cannot be represented as a non-negative {@code int} value."
+    },
+    {
+      "id": "E110",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "lines": [
+        486,
+        507
+      ],
+      "quote": "Returns the least common multiple of the absolute value of two numbers … The result of {@code lcm(0L, x)} and {@code lcm(x, 0L)} is {@code 0L} for any {@code x}. … @return the least common multiple, never negative. @throws MathArithmeticException if the result cannot be represented as a non-negative {@code long} value."
+    }
+  ],
+  "observations": {
+    "ArithmeticUtils checked arithmetic (W1)": {
+      "value": "pinned: the exact result whenever it fits (gcd and lcm: as a non-negative value)",
+      "exception type": "pinned: MathArithmeticException exactly when the result does not fit, no other exception",
+      "exception message": "free (unobservable channel)",
+      "effects": "none"
+    }
+  }
+}

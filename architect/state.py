@@ -27,6 +27,8 @@ class Run:
             raise SystemExit(f"{self.dir}: no run.json here (is this a run directory?)")
         self.config = canon.load(self.p("run.json"))
         self.cache = os.environ.get("ARCHITECT_CACHE") or self.p(".cache")
+        # during a replay: the roots and entries a later `extend` adds (not there yet)
+        self.hidden_roots, self.hidden_entries = set(), set()
 
     def p(self, *parts):
         return os.path.join(self.dir, *parts)
@@ -36,7 +38,10 @@ class Run:
 
     # ---- state files
     def boundary(self):
-        return canon.load(self.p("boundary.json"))
+        b = canon.load(self.p("boundary.json"))
+        if b is not None and self.hidden_entries:
+            b = dict(b, entries=[e for e in b["entries"] if e not in self.hidden_entries])
+        return b
 
     def roots(self):
         return canon.load(self.p("roots.lock"))

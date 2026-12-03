@@ -1,0 +1,132 @@
+{
+  "_doc": "Cases for N3 (Exact.toInt, Exact.gcd): longs around the int and long limits.",
+  "domain": {
+    "longs": [
+      -9223372036854775808,
+      -9223372036854775807,
+      -4611686018427387904,
+      -4294967296,
+      -2147483649,
+      -2147483648,
+      -1073741824,
+      -65536,
+      -12,
+      -7,
+      -6,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      12,
+      65536,
+      1073741824,
+      2147483647,
+      2147483648,
+      4294967296,
+      4611686018427387904,
+      9223372036854775806,
+      9223372036854775807
+    ]
+  },
+  "literal": [
+    {
+      "sig": "org.apache.commons.math3.util.Exact.gcd(JJ)J",
+      "args": [
+        "J-9223372036854775808",
+        "J-9223372036854775808"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Exact.gcd(JJ)J",
+      "args": [
+        "J-9223372036854775808",
+        "J0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Exact.gcd(JJ)J",
+      "args": [
+        "J0",
+        "J-9223372036854775808"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Exact.gcd(JJ)J",
+      "args": [
+        "J0",
+        "J0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Exact.gcd(JJ)J",
+      "args": [
+        "J-9223372036854775808",
+        "J4611686018427387904"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Exact.gcd(JJ)J",
+      "args": [
+        "J-9223372036854775808",
+        "J3"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Exact.gcd(JJ)J",
+      "args": [
+        "J9223372036854775807",
+        "J-9223372036854775808"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Exact.toInt(J)I",
+      "args": [
+        "J-2147483648"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Exact.toInt(J)I",
+      "args": [
+        "J-2147483649"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Exact.toInt(J)I",
+      "args": [
+        "J2147483647"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Exact.toInt(J)I",
+      "args": [
+        "J2147483648"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Exact.toInt(J)I",
+      "args": [
+        "J0"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "sig": "org.apache.commons.math3.util.Exact.toInt(J)I",
+      "args": [
+        "long"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Exact.gcd(JJ)J",
+      "args": [
+        "long",
+        "long"
+      ]
+    }
+  ],
+  "samples_per_entry": 400
+}

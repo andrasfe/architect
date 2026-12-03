@@ -131,7 +131,7 @@ def verify(run, base=None, full=False):
         lean += files
         if gates.statement_digest(run.dir, files, pin) != st["digest"]:
             problems.append(f"{rid}: statement changed (digest mismatch); a frozen statement never changes silently (§6.3)")
-        if gates.check_digest(run.dir, st["oracle_sources"] + ["harvest/cases.json"]) != st["check_digest"]:
+        if gates.check_digest(run.dir, st["oracle_sources"] + [machine.stmt_cases(st)]) != st["check_digest"]:
             problems.append(f"{rid}: its executable check (oracle or cases) changed")
     problems += _gate_policy(run) + _left_a_person(run)
     ok, why = machine.roots_approved(run)
@@ -212,6 +212,8 @@ def _network_marks(run, tree, gl):
         if n["impl"].get("proposal"):                       # a leaf: its own record
             c = canon.load(run.p(n["impl"]["proposal"], "check.json")) or {}
             net = c.get("gates", {}).get("concerns", {}).get("network")
+        elif n.get("extension_scan") is not None:           # a subsystem an extension added
+            net = n["extension_scan"]["network"]
         elif n["parent"]:                                   # a witness: its parent's split record
             sp = tree["nodes"][n["parent"]].get("split", {}).get("proposal")
             c = canon.load(run.p(sp, "check.json")) if sp else None
@@ -265,8 +267,13 @@ def replay_compare(run):
         approval = (run.roots() or {}).get("approval")
         entries = run.log_entries()
         last_h = max((e["step"] for e in entries if e["cmd"] == "harvest"), default=None)
+        regrow = [e["step"] for e in entries if e["cmd"] in ("harvest", "extend")]
         for e in entries:
             cmd = e["cmd"]
+            # what a later extension adds is not there yet at this step
+            later = [x for x in entries if x["cmd"] == "extend" and x["step"] > e["step"]]
+            r.hidden_roots = {rid for x in later for rid in x["roots"]}
+            r.hidden_entries = {en for x in later for en in x["entries"]}
             try:
                 if cmd == "harvest" and e["step"] != last_h:
                     # an earlier harvest, decided on inputs that have changed since: the later
@@ -278,10 +285,18 @@ def replay_compare(run):
                         roots = r.roots()
                         roots["approval"], roots["status"] = approval, "approved"
                         r.write("roots.lock", roots)
-                elif cmd == "approve" and ((last_h is not None and e["step"] < last_h) or not machine.automatic(r)):
-                    # it approved an earlier harvest, or the run has since opted into a person's
-                    # gate, whose approval the harvest step above restored
+                elif cmd == "extend":
+                    machine.extend(r)
+                elif cmd == "approve" and (any(x > e["step"] for x in regrow) or not machine.automatic(r)):
+                    # it approved roots that a later harvest or extension replaced (recorded on
+                    # inputs that have grown since), or the run has since opted into a person's
+                    # gate, whose approval the harvest step above restored: its line as logged
                     r.log({k: v for k, v in e.items() if k != "step"})
+                    if machine.automatic(r) and r.roots():
+                        roots = r.roots()
+                        roots["approval"] = {k: v for k, v in e.items() if k not in ("cmd", "what", "step")}
+                        roots["status"] = "approved"
+                        r.write("roots.lock", roots)
                 elif cmd == "approve":
                     machine.approve_roots(r, e["by"])
                 elif cmd in ("freeze", "leaf"):

@@ -2079,6 +2079,23 @@ anything. Each freeze is approved by architect, and the approval says who and wh
   roots on the new inputs, and approves the result under the same rule (an earlier
   harvest stays in the log). After that it is never re-approved: the run stops (exit 1)
   and CI fails, so nothing drifts silently.
+* **Growing a run, wave by wave.** A large system is not stated at once. A run starts with
+  one slice of the boundary and grows: the driving agent writes a *wave* (a directory with
+  `wave.json`: new boundary entries, types, exceptions and observers, new root statements
+  with their evidence, one oracle class and one case spec for them, and observation notes),
+  and `architect grow <wave>` brings it in. Only architect edits `boundary.json` and
+  `harvest/`: it copies the wave to `harvest/waves/<name>/`, appends its additions, and
+  then `extend`s the run. An extension is accepted only if the inputs changed by additions
+  alone (the boundary keeps every entry, type and observer; an added observer observes an
+  added type, so old values stay observed as before; every earlier statement, check,
+  evidence entry and observation is unchanged), if every new root constrains only new
+  entries, and if the new roots hold on the original program *and* on the current hybrid,
+  where nothing may differ from the original. The new roots become the contract of a new
+  open child of N0 (a new subsystem, decomposed like any other), or join N0's contract
+  while N0 is still open. Each wave's cases form their own group, whose case ids never
+  move, so the records of earlier hybrids stay valid. The extension is logged, then
+  architect approves the grown roots, and the full replay re-runs every harvest, freeze
+  and extension with the additions of later waves hidden until their step.
 * A run a person approved under an opt-in gate (below) leaves that gate for `automatic`
   only by that person's signed commit, checked from the history of `run.json`; and the
   gate policy cannot change once split work has begun. A grade never drops either: there is

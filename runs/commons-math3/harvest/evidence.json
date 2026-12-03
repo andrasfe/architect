@@ -1,0 +1,346 @@
+{
+  "_doc": "Evidence for the root statements (DESIGN.md §10.2). Each quote is checked against the pinned sources: main = commons-math3-3.6.1-sources.jar, test = -test-sources.jar. ' … ' separates quoted fragments inside the cited lines.",
+  "evidence": [
+    {
+      "file": "org/apache/commons/math3/fraction/Fraction.java",
+      "id": "E1",
+      "kind": "javadoc",
+      "lines": [
+        608,
+        616
+      ],
+      "quote": "Creates a {@code Fraction} instance with the 2 parts … Any negative signs are resolved to be on the numerator. … @return a new fraction instance, with the numerator and denominator reduced … @throws MathArithmeticException if the denominator is {@code zero}",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/FractionTest.java",
+      "id": "E2",
+      "kind": "test",
+      "lines": [
+        594,
+        607
+      ],
+      "quote": "Assert.assertTrue(threeFourths.equals(Fraction.getReducedFraction(6, 8))); … Fraction.getReducedFraction(1, 0); Assert.fail(\"expecting MathArithmeticException\"); … (2, Integer.MIN_VALUE).getNumerator(),-1);",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/Fraction.java",
+      "id": "E3",
+      "kind": "javadoc",
+      "lines": [
+        428,
+        435
+      ],
+      "quote": "Adds the value of this fraction to another, returning the result in reduced form. … @throws MathArithmeticException if the resulting numerator or denominator exceeds {@code Integer.MAX_VALUE}",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/Fraction.java",
+      "id": "E4",
+      "kind": "javadoc",
+      "lines": [
+        451,
+        458
+      ],
+      "quote": "Subtracts the value of another fraction from the value of this one, returning the result in reduced form. … @throws MathArithmeticException if the resulting numerator or denominator cannot be represented in an {@code int}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/FractionTest.java",
+      "id": "E5",
+      "kind": "test",
+      "lines": [
+        334,
+        394
+      ],
+      "quote": "assertFraction(7, 6, a.add(b)); … f = f.add(Fraction.ONE); // should overflow Assert.fail(\"expecting MathArithmeticException but got: \" + f.toString());",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/Fraction.java",
+      "id": "E6",
+      "kind": "javadoc",
+      "lines": [
+        531,
+        538
+      ],
+      "quote": "Multiplies the value of this fraction by another, returning the result in reduced form. … @throws MathArithmeticException if the resulting numerator or denominator exceeds {@code Integer.MAX_VALUE}",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/Fraction.java",
+      "id": "E7",
+      "kind": "javadoc",
+      "lines": [
+        566,
+        573
+      ],
+      "quote": "Divide the value of this fraction by another. … @throws MathArithmeticException if the fraction to divide by is zero @throws MathArithmeticException if the resulting numerator or denominator exceeds {@code Integer.MAX_VALUE}",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/FractionTest.java",
+      "id": "E8",
+      "kind": "test",
+      "lines": [
+        417,
+        430
+      ],
+      "quote": "assertFraction(3, 4, a.divide(b)); … f1.divide(f2); Assert.fail(\"expecting MathArithmeticException\");",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/Fraction.java",
+      "id": "E9",
+      "kind": "javadoc",
+      "lines": [
+        442,
+        445
+      ],
+      "quote": "Add an integer to the fraction. @param i the {@code integer} to add. @return this + i",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/Fraction.java",
+      "id": "E10",
+      "kind": "javadoc",
+      "lines": [
+        465,
+        468
+      ],
+      "quote": "Subtract an integer from the fraction. @param i the {@code integer} to subtract. @return this - i",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/Fraction.java",
+      "id": "E11",
+      "kind": "javadoc",
+      "lines": [
+        557,
+        560
+      ],
+      "quote": "Multiply the fraction by an integer. @param i the {@code integer} to multiply by. @return this * i",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/Fraction.java",
+      "id": "E12",
+      "kind": "javadoc",
+      "lines": [
+        587,
+        590
+      ],
+      "quote": "Divide the fraction by an integer. @param i the {@code integer} to divide by.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/Fraction.java",
+      "id": "E13",
+      "kind": "javadoc",
+      "lines": [
+        409,
+        410
+      ],
+      "quote": "Return the additive inverse of this fraction. @return the negation of this fraction.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/FractionTest.java",
+      "id": "E14",
+      "kind": "test",
+      "lines": [
+        307,
+        330
+      ],
+      "quote": "f = new Fraction(50, 75); f = f.negate(); Assert.assertEquals(-2, f.getNumerator()); … f = new Fraction(Integer.MIN_VALUE, 1); try { f = f.negate(); Assert.fail(\"expecting MathArithmeticException\");",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/Fraction.java",
+      "id": "E15",
+      "kind": "javadoc",
+      "lines": [
+        294,
+        295
+      ],
+      "quote": "Returns the absolute value of this fraction. @return the absolute value.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/Fraction.java",
+      "id": "E16",
+      "kind": "javadoc",
+      "lines": [
+        420,
+        421
+      ],
+      "quote": "Return the multiplicative inverse of this fraction. @return the reciprocal fraction",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/Fraction.java",
+      "id": "E17",
+      "kind": "javadoc",
+      "lines": [
+        308,
+        311
+      ],
+      "quote": "Compares this object to another based on size. @param object the object to compare to @return -1 if this is less than {@code object}, +1 if this is greater than {@code object}, 0 if they are equal.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/FractionTest.java",
+      "id": "E18",
+      "kind": "test",
+      "lines": [
+        168,
+        177
+      ],
+      "quote": "Assert.assertEquals(0, first.compareTo(first)); … Assert.assertEquals(-1, second.compareTo(first));",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/Fraction.java",
+      "id": "E19",
+      "kind": "javadoc",
+      "lines": [
+        320,
+        321
+      ],
+      "quote": "Gets the fraction as a {@code double}. This calculates the fraction as the numerator divided by denominator.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/Fraction.java",
+      "id": "E20",
+      "kind": "javadoc",
+      "lines": [
+        648,
+        649
+      ],
+      "quote": "Returns the {@code String} representing this fraction, ie \"num / dem\" or just \"num\" if the denominator is one.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/FractionTest.java",
+      "id": "E21",
+      "kind": "test",
+      "lines": [
+        611,
+        615
+      ],
+      "quote": "Assert.assertEquals(\"0\", new Fraction(0, 3).toString()); Assert.assertEquals(\"3\", new Fraction(6, 2).toString()); Assert.assertEquals(\"2 / 3\", new Fraction(18, 27).toString());",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "id": "E101",
+      "kind": "javadoc",
+      "lines": [
+        39,
+        48
+      ],
+      "quote": "Add two integers, checking for overflow. … @return the sum {@code x+y} @throws MathArithmeticException if the result can not be represented as an {@code int}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "id": "E102",
+      "kind": "javadoc",
+      "lines": [
+        58,
+        66
+      ],
+      "quote": "Add two long integers, checking for overflow. … @return the sum {@code a+b} @throws MathArithmeticException if the result can not be represented as an long",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "id": "E103",
+      "kind": "javadoc",
+      "lines": [
+        592,
+        601
+      ],
+      "quote": "Subtract two integers, checking for overflow. … @return the difference {@code x - y}. @throws MathArithmeticException if the result can not be represented as an {@code int}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "id": "E104",
+      "kind": "javadoc",
+      "lines": [
+        610,
+        619
+      ],
+      "quote": "Subtract two long integers, checking for overflow. … @return the difference {@code a - b}. @throws MathArithmeticException if the result can not be represented as a {@code long}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "id": "E105",
+      "kind": "javadoc",
+      "lines": [
+        520,
+        529
+      ],
+      "quote": "Multiply two integers, checking for overflow. … @return the product {@code x * y}. @throws MathArithmeticException if the result can not be represented as an {@code int}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "id": "E106",
+      "kind": "javadoc",
+      "lines": [
+        538,
+        547
+      ],
+      "quote": "Multiply two long integers, checking for overflow. … @return the product {@code a * b}. @throws MathArithmeticException if the result can not be represented as a {@code long}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "id": "E107",
+      "kind": "javadoc",
+      "lines": [
+        226,
+        253
+      ],
+      "quote": "Computes the greatest common divisor of the absolute value of two numbers … throw an {@code ArithmeticException}, because the result would be 2^31, which is too large for an int value. … The invocation {@code gcd(0, 0)} is the only one which returns {@code 0}. … @return the greatest common divisor (never negative). @throws MathArithmeticException if the result cannot be represented as a non-negative {@code int} value.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "id": "E108",
+      "kind": "javadoc",
+      "lines": [
+        365,
+        393
+      ],
+      "quote": "Gets the greatest common divisor of the absolute value of two numbers … because the result would be 2^63, which is too large for a long value. … The invocation {@code gcd(0L, 0L)} is the only one which returns {@code 0L}. … @return the greatest common divisor, never negative. @throws MathArithmeticException if the result cannot be represented as a non-negative {@code long} value.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "id": "E109",
+      "kind": "javadoc",
+      "lines": [
+        452,
+        473
+      ],
+      "quote": "Returns the least common multiple of the absolute value of two numbers … The result of {@code lcm(0, x)} and {@code lcm(x, 0)} is {@code 0} for any {@code x}. … @return the least common multiple, never negative. @throws MathArithmeticException if the result cannot be represented as a non-negative {@code int} value.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "id": "E110",
+      "kind": "javadoc",
+      "lines": [
+        486,
+        507
+      ],
+      "quote": "Returns the least common multiple of the absolute value of two numbers … The result of {@code lcm(0L, x)} and {@code lcm(x, 0L)} is {@code 0L} for any {@code x}. … @return the least common multiple, never negative. @throws MathArithmeticException if the result cannot be represented as a non-negative {@code long} value.",
+      "source": "main"
+    }
+  ]
+}

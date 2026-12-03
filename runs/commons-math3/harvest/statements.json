@@ -1,0 +1,273 @@
+{
+  "_doc": "The root statements to harvest: Lean statement, its dependencies, entries, evidence, and the executable mirror used for checks on HotSpot.",
+  "groups": {
+    "W1": {
+      "cases": "harvest/waves/W1/cases.json",
+      "oracle_class": "examples.math3.w1.CheckedOracle"
+    }
+  },
+  "oracle_class": "examples.math3.RootOracle",
+  "roots": {
+    "R1": {
+      "depends": [
+        "harvest/lean/Fraction.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.Fraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/Fraction;"
+      ],
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "lean": "harvest/statements/R1.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/math3/RootOracle.java"
+      ]
+    },
+    "R10": {
+      "depends": [
+        "harvest/lean/Fraction.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.Fraction.compareTo(Lorg/apache/commons/math3/fraction/Fraction;)I",
+        "org.apache.commons.math3.fraction.Fraction.doubleValue()D",
+        "org.apache.commons.math3.fraction.Fraction.toString()Ljava/lang/String;"
+      ],
+      "evidence": [
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21"
+      ],
+      "lean": "harvest/statements/R10.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/math3/RootOracle.java"
+      ]
+    },
+    "R11": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(II)I",
+        "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(JJ)J"
+      ],
+      "evidence": [
+        "E101",
+        "E102"
+      ],
+      "group": "W1",
+      "lean": "harvest/waves/W1/statements/R11.lean",
+      "oracle_sources": [
+        "harvest/waves/W1/oracle/examples/math3/w1/CheckedOracle.java"
+      ]
+    },
+    "R12": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(II)I",
+        "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(JJ)J"
+      ],
+      "evidence": [
+        "E103",
+        "E104"
+      ],
+      "group": "W1",
+      "lean": "harvest/waves/W1/statements/R12.lean",
+      "oracle_sources": [
+        "harvest/waves/W1/oracle/examples/math3/w1/CheckedOracle.java"
+      ]
+    },
+    "R13": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(II)I",
+        "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(JJ)J"
+      ],
+      "evidence": [
+        "E105",
+        "E106"
+      ],
+      "group": "W1",
+      "lean": "harvest/waves/W1/statements/R13.lean",
+      "oracle_sources": [
+        "harvest/waves/W1/oracle/examples/math3/w1/CheckedOracle.java"
+      ]
+    },
+    "R14": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.ArithmeticUtils.gcd(II)I",
+        "org.apache.commons.math3.util.ArithmeticUtils.gcd(JJ)J"
+      ],
+      "evidence": [
+        "E107",
+        "E108"
+      ],
+      "group": "W1",
+      "lean": "harvest/waves/W1/statements/R14.lean",
+      "oracle_sources": [
+        "harvest/waves/W1/oracle/examples/math3/w1/CheckedOracle.java"
+      ]
+    },
+    "R15": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.ArithmeticUtils.lcm(II)I",
+        "org.apache.commons.math3.util.ArithmeticUtils.lcm(JJ)J"
+      ],
+      "evidence": [
+        "E109",
+        "E110"
+      ],
+      "group": "W1",
+      "lean": "harvest/waves/W1/statements/R15.lean",
+      "oracle_sources": [
+        "harvest/waves/W1/oracle/examples/math3/w1/CheckedOracle.java"
+      ]
+    },
+    "R2": {
+      "depends": [
+        "harvest/lean/Fraction.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.Fraction.add(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;"
+      ],
+      "evidence": [
+        "E3",
+        "E5"
+      ],
+      "lean": "harvest/statements/R2.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/math3/RootOracle.java"
+      ]
+    },
+    "R3": {
+      "depends": [
+        "harvest/lean/Fraction.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.Fraction.subtract(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;"
+      ],
+      "evidence": [
+        "E4"
+      ],
+      "lean": "harvest/statements/R3.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/math3/RootOracle.java"
+      ]
+    },
+    "R4": {
+      "depends": [
+        "harvest/lean/Fraction.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.Fraction.multiply(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;"
+      ],
+      "evidence": [
+        "E6"
+      ],
+      "lean": "harvest/statements/R4.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/math3/RootOracle.java"
+      ]
+    },
+    "R5": {
+      "depends": [
+        "harvest/lean/Fraction.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.Fraction.divide(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;"
+      ],
+      "evidence": [
+        "E7",
+        "E8"
+      ],
+      "lean": "harvest/statements/R5.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/math3/RootOracle.java"
+      ]
+    },
+    "R6": {
+      "depends": [
+        "harvest/lean/Fraction.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.Fraction.add(I)Lorg/apache/commons/math3/fraction/Fraction;"
+      ],
+      "evidence": [
+        "E9"
+      ],
+      "lean": "harvest/statements/R6.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/math3/RootOracle.java"
+      ]
+    },
+    "R7": {
+      "depends": [
+        "harvest/lean/Fraction.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.Fraction.subtract(I)Lorg/apache/commons/math3/fraction/Fraction;"
+      ],
+      "evidence": [
+        "E10"
+      ],
+      "lean": "harvest/statements/R7.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/math3/RootOracle.java"
+      ]
+    },
+    "R8": {
+      "depends": [
+        "harvest/lean/Fraction.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.Fraction.multiply(I)Lorg/apache/commons/math3/fraction/Fraction;",
+        "org.apache.commons.math3.fraction.Fraction.divide(I)Lorg/apache/commons/math3/fraction/Fraction;"
+      ],
+      "evidence": [
+        "E11",
+        "E12"
+      ],
+      "lean": "harvest/statements/R8.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/math3/RootOracle.java"
+      ]
+    },
+    "R9": {
+      "depends": [
+        "harvest/lean/Fraction.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.Fraction.negate()Lorg/apache/commons/math3/fraction/Fraction;",
+        "org.apache.commons.math3.fraction.Fraction.abs()Lorg/apache/commons/math3/fraction/Fraction;",
+        "org.apache.commons.math3.fraction.Fraction.reciprocal()Lorg/apache/commons/math3/fraction/Fraction;"
+      ],
+      "evidence": [
+        "E13",
+        "E14",
+        "E15",
+        "E16"
+      ],
+      "lean": "harvest/statements/R9.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/math3/RootOracle.java"
+      ]
+    }
+  }
+}
