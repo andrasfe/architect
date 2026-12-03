@@ -102,15 +102,27 @@ def cmd_harvest(run, args):
 
 
 def cmd_approve(run, args):
-    if machine.automatic(run) and getattr(args, "gate", None) in (None, "automatic"):
-        r, key = machine.step(run) if machine.decide(run)["action"] == "approve" else \
-            ({"result": "rejected", "gate": "state", "explanation": machine.decide(run).get("why", "nothing to approve")}, "rejected")
-        return _out(args, r, _human_action(r) if key == "ok" else _short(r, 2000), machine.EXIT[key])
-    if getattr(args, "gate", None):
+    gate = getattr(args, "gate", None)
+    if (gate or machine.gate_policy(run)) == "automatic":
+        if args.by not in (None, machine.AUTOMATIC_BY):
+            return _out(args, {"result": "rejected", "gate": "state", "explanation": "an automatic run is approved by architect"},
+                        f"rejected: an automatic run is approved by {machine.AUTOMATIC_BY}, not {args.by}", 20)
+    elif not args.by:
+        return _out(args, {"result": "rejected", "gate": "state", "explanation": "--by NAME: the person who approves"},
+                    "rejected: --by NAME is required (the person who approves)", 20)
+    if gate and machine.progressed(run.tree()):
+        return _out(args, {"result": "rejected", "gate": "state", "explanation": "split work has begun"},
+                    "rejected: split work has begun, so the gate policy can no longer change", 20)
+    if gate:
         cfg = canon.load(run.p("run.json"))
-        cfg["human_gate"] = args.gate
+        cfg["human_gate"] = gate
         canon.dump(run.p("run.json"), cfg)
         run.config = cfg
+    if machine.automatic(run):
+        d = machine.decide(run)
+        r, key = machine.step(run) if d["action"] in ("approve", "harvest") else \
+            ({"result": "rejected", "gate": "state", "explanation": d.get("why", "nothing to approve")}, "rejected")
+        return _out(args, r, _human_action(r) if key == "ok" else _short(r, 2000), machine.EXIT[key])
     a = machine.approve_roots(run, args.by)
     if getattr(args, "gate", None):
         nxt = (f"Now commit these two files, signed (a gate switch needs your own signature):  "
@@ -335,7 +347,7 @@ def main(argv=None):
     s = sub.add_parser("approve", help="approve roots.lock: automatic runs approve themselves (`architect run` "
                                        "does it); the opt-in human policies record a person's approval to commit")
     s.add_argument("what", choices=["roots"])
-    s.add_argument("--by", default=machine.AUTOMATIC_BY)
+    s.add_argument("--by", help="the person who approves (opt-in policies); automatic runs are approved by architect")
     s.add_argument("--gate", choices=list(machine.GATE_POLICIES),
                    help="opt into a person's sign-off: set run.json's human_gate (a person's signed commit of both files makes the switch)")
     s = sub.add_parser("check", help="dry-run every gate on a node's work directory (changes nothing)")

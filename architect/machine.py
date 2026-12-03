@@ -317,6 +317,35 @@ def automatic(run):
     return gate_policy(run) == "automatic"
 
 
+def decided_digest(run, roots):
+    """What the harvest decided the roots on: the statements and their checks, the boundary,
+    the run's configuration (pinned inputs, seed) and the jvm2lean pin, but not who approves."""
+    return canon.digest_obj({"statements": {r: {k: v for k, v in st.items() if k != "tier"}
+                                            for r, st in roots["statements"].items()},
+                             "oracle_class": roots["oracle_class"], "jvm2lean": roots.get("jvm2lean"),
+                             "observation_completeness": roots.get("observation_completeness"),
+                             "boundary": run.boundary(),
+                             "run": {k: v for k, v in run.config.items() if k != "human_gate"}})
+
+
+def roots_drift(run, roots):
+    """How the roots' inputs differ from what the harvest decided them on: a statement file,
+    its check, the boundary, run.json or the jvm2lean pin. Empty when nothing drifted."""
+    out, pin = [], jvm2lean.pin()
+    if roots.get("status") not in ("unapproved", "approved"):
+        out.append("the harvest did not finish deciding the roots on the original")
+    if roots.get("jvm2lean") != pin["commit"]:
+        out.append(f"the jvm2lean pin moved ({str(roots.get('jvm2lean'))[:12]} to {pin['commit'][:12]})")
+    for rid, st in sorted(roots["statements"].items()):
+        if gates.statement_digest(run.dir, [st["lean"]] + st.get("depends", []), pin) != st["digest"]:
+            out.append(f"{rid}: its statement changed")
+        if gates.check_digest(run.dir, st["oracle_sources"] + ["harvest/cases.json"]) != st["check_digest"]:
+            out.append(f"{rid}: its executable check changed")
+    if roots.get("decided_on") != decided_digest(run, roots):
+        out.append("the roots were not decided on the current boundary.json and run.json")
+    return out
+
+
 def progressed(tree):
     """Has split or leaf work begun? From then on the roots may not change (§6.3)."""
     return bool(tree) and (len(tree["nodes"]) > 1 or any(n["status"] != "open" for n in tree["nodes"].values()))
@@ -348,9 +377,15 @@ def roots_approved(run):
     if automatic(run):
         if a.get("by") != AUTOMATIC_BY or a.get("policy") != "automatic":
             return False, "roots.lock: the approval on file was not made by architect's automatic policy"
-        logged = [e for e in run.log_entries() if e.get("cmd") == "approve" and e.get("digest") == a["digest"]]
+        drift = roots_drift(run, roots)
+        if drift:
+            return False, "roots.lock: " + "; ".join(drift)
+        log = run.log_entries()
+        last_h = max((e["step"] for e in log if e.get("cmd") == "harvest"), default=None)
+        logged = [e for e in log if e.get("cmd") == "approve" and e.get("digest") == a["digest"]
+                  and last_h is not None and e["step"] > last_h]
         if not logged:
-            return False, "roots.lock: the automatic approval is not in the run log"
+            return False, "roots.lock: the automatic approval is not in the run log after the last harvest"
         return True, f"approved automatically by architect (run log step {logged[-1]['step']}: every root holds on the original)"
     return human_gate(run, run.p("roots.lock"))
 
@@ -372,13 +407,14 @@ def legal(run, node):
         return f"this worktree is assigned to {mine}, not {node}"
     b = run.budget()
     if b["used"].get(contract_key(run, run.tree(), node), 0) >= b["limit"]:
-        return f"the budget of {node}'s contract is spent; a human decides"
+        return f"the budget of {node}'s contract is spent: the run stops there"
     return None
 
 
 def decide(run):
     """The next step, as a pure function of the run directory. Returns a dict with
-    "action" in: harvest, await-human, check-freeze, leaf, await-proposal, budget, done."""
+    "action" in: harvest, approve (automatic), await-human (opt-in policies), replay, work,
+    budget, done, error."""
     if not os.path.exists(run.p("roots.lock")):
         return {"action": "harvest", "why": "no roots.lock yet"}
     ok, why = roots_approved(run)
@@ -388,6 +424,8 @@ def decide(run):
         if progressed(run.tree()):
             return {"action": "error", "why": f"{why}; the roots, boundary or run.json changed after split work began, "
                                               "which nothing may do (§6.3): restore them from git, or start a new run"}
+        if roots_drift(run, run.roots()):
+            return {"action": "harvest", "why": f"{why}: decide the roots again on the current inputs"}
         return {"action": "approve", "why": why}
     tree, budget = run.tree(), run.budget()
     check_format(tree)
@@ -533,7 +571,7 @@ def harvest(run):
     problems += results["forbid"]["violations"]
     if problems:
         raise Rejected("harvest", problems)
-    roots = {"status": "unapproved", "digest_kind": "source-closure-v1", "jvm2lean": pin["commit"],
+    roots = {"status": "deciding", "digest_kind": "source-closure-v1", "jvm2lean": pin["commit"],
              "oracle_class": h["oracle_class"], "statements": statements,
              "observation_completeness": canon.load(run.p("harvest", "observations.json"), {}),
              "channels": boundary.get("channels", {}),
@@ -557,6 +595,8 @@ def harvest(run):
     rg = _root_grades(run, e2e, "G1")
     for rid in statements:
         statements[rid]["tier"] = "theorem" if rg[rid] == "G4" else "check"
+    roots["status"] = "unapproved"
+    roots["decided_on"] = decided_digest(run, roots)
     run.write("roots.lock", roots)
     run.write("tree.lock", tree)
     write_hybrid(run, 0, hashes, e2e, "the original program")
@@ -566,8 +606,8 @@ def harvest(run):
     run.write("grades.lock", gl)
     run.write("budget.json", run.budget())
     step = run.log({"cmd": "harvest", "roots": sorted(statements), "grades": rg, "hybrid": 0})
-    if automatic(run):
-        approve_roots(run, AUTOMATIC_BY)
+    if automatic(run) and not getattr(run, "replaying", False):
+        approve_roots(run, AUTOMATIC_BY)      # a replay approves where the log says it did
     return step
 
 
@@ -603,10 +643,15 @@ def approve_roots(run, by):
     if policy == "automatic":
         if by != AUTOMATIC_BY:
             raise Rejected("state", f"this run approves automatically (human_gate automatic): the approver is {AUTOMATIC_BY}")
+        if roots is None or run.tree() is None:
+            raise Rejected("state", "no harvest to approve: run `architect run`")
         if progressed(run.tree()):
             raise Rejected("state", "split work has begun: the roots can no longer be re-approved (§6.3)")
-        if not roots.get("harvest_gates"):
-            raise Rejected("state", "roots.lock has no harvest result to approve")
+        drift = roots_drift(run, roots)
+        if drift:
+            raise Rejected("state", "the roots must be decided again before approval: " + "; ".join(drift))
+        if not any(e.get("cmd") == "harvest" for e in run.log_entries()):
+            raise Rejected("state", "the run log has no harvest")
     a = {"by": by, "policy": policy, "digest": approved_digest(run, roots),
          "statements": {r: s["digest"] for r, s in sorted(roots["statements"].items())}}
     roots["approval"] = a

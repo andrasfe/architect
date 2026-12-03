@@ -438,6 +438,46 @@ final class CiMatcher implements Matcher {
 MATH3 = os.path.join(HERE, "examples", "commons-math3-fraction")
 
 
+class AutomaticApproval(unittest.TestCase):
+    """The automatic policy re-decides drifted roots before split work, and only then."""
+
+    def test_drift_before_work_is_decided_again(self):
+        tmp = tempfile.mkdtemp(prefix="architect-auto-")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        d = os.path.join(tmp, "run")
+        shutil.copytree(os.path.join(HERE, "examples", "commons-lang3-replace"), d,
+                        ignore=shutil.ignore_patterns(".cache", "scripted"))
+        os.environ.setdefault("ARCHITECT_CACHE", os.path.join(HERE, "examples", "commons-lang3-replace", ".cache"))
+        run = Run(d)
+        _, key = machine.run_loop(run)
+        self.assertEqual(key, "await-proposal")
+        # a harvest that did not finish is never approved: it is decided again
+        roots = run.roots()
+        write(run.p("roots.lock.bak"), json.dumps(roots))
+        run.write("roots.lock", dict(roots, status="deciding", approval=None))
+        self.assertEqual(machine.decide(run)["action"], "harvest")
+        with self.assertRaises(machine.Rejected):
+            machine.approve_roots(run, "architect")
+        run.write("roots.lock", roots)
+        os.remove(run.p("roots.lock.bak"))
+        self.assertTrue(machine.roots_approved(run)[0])
+        # run.json changes before any split: harvest again on it, then approve the new result
+        cfg = json.loads(read(run.p("run.json")))
+        write(run.p("run.json"), json.dumps(dict(cfg, seed=cfg["seed"] + 1), indent=2) + "\n")
+        run = Run(d)
+        self.assertEqual(machine.decide(run)["action"], "harvest")
+        _, key = machine.run_loop(run)
+        self.assertEqual(key, "await-proposal")
+        self.assertEqual([e["cmd"] for e in run.log_entries()], ["harvest", "approve", "harvest", "approve"])
+        self.assertEqual(run.roots()["decided_on"], machine.decided_digest(run, run.roots()))
+        v = verify.verify(run, full=True)
+        self.assertTrue(v["ok"], v["problems"])
+        # someone other than architect cannot approve an automatic run
+        with contextlib.redirect_stdout(io.StringIO()):
+            code = cli.main(["--run", d, "approve", "roots", "--by", "alice"])
+        self.assertEqual(code, 20)
+
+
 class CommonsMathHarvest(unittest.TestCase):
     """The first slice of the real refactoring: Fraction of Commons Math 3.6.1. Every root
     statement holds on the original program, none is vacuous, and the run waits for the

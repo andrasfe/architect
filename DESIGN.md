@@ -1994,7 +1994,7 @@ timestamps):
 step, writes the new state and commits:
 
 ```
-architect harvest               # §5.1  → roots.lock (unsigned until a human signs)
+architect harvest               # §5.1  → roots.lock, approved by architect (automatic policy)
 architect next                  # §15.3 the one legal next action, e.g. "propose N3" (deterministic, seeded)
 architect check  <node> <step>  # dry run of submit's gates; changes nothing
 architect submit <node> <step>  # gates → record (§16.4) → freeze and advance, in one step.
@@ -2064,16 +2064,24 @@ anything. Each freeze is approved by architect, and the approval says who and wh
 * `roots.lock` gets `approval: {by: "architect", policy: "automatic", digest, statements}`,
   where `digest` covers the statements, their checks, the boundary and `run.json`, and
   `statements` lists each root's statement digest. The harvest writes it, and only when
-  every root holds on the original. The same approval is appended to `runlog.jsonl`
-  (`cmd: approve`); CI accepts the approval only if the log has it, so a hand-written
-  approval fails, and `status --check --full` replays the log and must reproduce it byte
-  for byte.
+  every root holds on the original; roots.lock also records `decided_on`, the digest of
+  the inputs the harvest decided them on. The same approval is appended to `runlog.jsonl`
+  (`cmd: approve`, after the last harvest). The quick check accepts an approval only if the
+  log has it and nothing drifted, which stops mistakes but not a forger who rewrites both
+  JSON files. What stops forgery is CI's `status --check --full`: it replays the run from
+  its inputs and records, harvest and decision on the original included, and must
+  reproduce `roots.lock` and the log byte for byte.
 * Every freeze and leaf in the log carries `approved: {by: "architect", policy, gates,
   digest}`: the gates that passed and the digest of what was frozen.
-* The statements stay pinned by digest (§6). A change to a statement, its check, the
-  boundary or `run.json` invalidates the approval. Before split work begins, `architect run`
-  re-approves it under the same rule. After that it is never re-approved: the run stops
-  (exit 1) and CI fails, so nothing drifts silently. A grade never drops either: there is
+* The statements stay pinned by digest (§6). A change to a statement file, its check, the
+  boundary, `run.json` or the jvm2lean pin invalidates the approval: `decide` recomputes
+  those digests. Before split work begins, `architect run` harvests again, deciding the
+  roots on the new inputs, and approves the result under the same rule (an earlier
+  harvest stays in the log). After that it is never re-approved: the run stops (exit 1)
+  and CI fails, so nothing drifts silently.
+* A run a person approved under an opt-in gate (below) leaves that gate for `automatic`
+  only by that person's signed commit, checked from the history of `run.json`; and the
+  gate policy cannot change once split work has begun. A grade never drops either: there is
   no downgrade path, and `downgrades.json` is refused.
 
 What this trades away: the roots are only as right as the harvest's evidence and the

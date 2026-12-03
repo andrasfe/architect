@@ -47,8 +47,8 @@ features this machine and pin have.
   frozen nodes, no `sorry`/`axiom`/`native_decide`. A grade is computed, never written.
 * Unsupported is unverified. If a step needs a jvm2lean feature that is missing (`submit`
   says `unavailable` with issue links), report that; do not approximate it.
-* Approvals are automatic by default. Never hand-write an approval: CI accepts one only
-  if the run log has it. Once split work has begun, the roots never change (no relaxation,
+* Approvals are automatic by default. Never hand-write an approval: CI's full replay
+  re-derives every approval from the inputs and rejects one it cannot reproduce. Once split work has begun, the roots never change (no relaxation,
   no re-approval) and a grade never drops (a step that would lower one is rejected); if the
   roots must change, that is a new run. A repeated climb is refused: find another split or
   another lesson. Only a run that opted into a person's sign-off (`"human_gate":
