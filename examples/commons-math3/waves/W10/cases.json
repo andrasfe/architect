@@ -1,0 +1,416 @@
+{
+ "_doc": "Cases for R84-R87 (wave W10): bases around 0, plus and minus 1 and 2, square-root-of-the-range neighbours (46341, 3037000500) and the int and long limits; exponents from negative through 0 to 64 and 100, and huge exponents for bases 0 and plus or minus 1; BigInteger bases up to 30 digits; written-out cases for -2^31 and -2^63 (which fit), 2^31 and 2^63 (which do not), 0^0, and null BigInteger bases.",
+ "domain": {
+  "doubles": [
+   "0.0"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.util.ArithmeticUtils.pow(II)I",
+   "args": [
+    "I-2",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArithmeticUtils.pow(II)I",
+   "args": [
+    "I2",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArithmeticUtils.pow(II)I",
+   "args": [
+    "I2",
+    "I30"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArithmeticUtils.pow(II)I",
+   "args": [
+    "I-1",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArithmeticUtils.pow(II)I",
+   "args": [
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArithmeticUtils.pow(II)I",
+   "args": [
+    "I2",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArithmeticUtils.pow(JI)J",
+   "args": [
+    "J-2",
+    "I63"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArithmeticUtils.pow(JI)J",
+   "args": [
+    "J2",
+    "I63"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArithmeticUtils.pow(JI)J",
+   "args": [
+    "J-1",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArithmeticUtils.pow(JJ)J",
+   "args": [
+    "J-1",
+    "J9223372036854775807"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArithmeticUtils.pow(JJ)J",
+   "args": [
+    "J1",
+    "J9223372036854775807"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArithmeticUtils.pow(IJ)I",
+   "args": [
+    "I-1",
+    "J9223372036854775806"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArithmeticUtils.pow(Ljava/math/BigInteger;J)Ljava/math/BigInteger;",
+   "args": [
+    "G-1",
+    "J9223372036854775807"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArithmeticUtils.pow(Ljava/math/BigInteger;Ljava/math/BigInteger;)Ljava/math/BigInteger;",
+   "args": [
+    "G1",
+    "G100000000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArithmeticUtils.pow(Ljava/math/BigInteger;Ljava/math/BigInteger;)Ljava/math/BigInteger;",
+   "args": [
+    "G0",
+    "G0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArithmeticUtils.pow(Ljava/math/BigInteger;I)Ljava/math/BigInteger;",
+   "args": [
+    "N",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArithmeticUtils.pow(Ljava/math/BigInteger;I)Ljava/math/BigInteger;",
+   "args": [
+    "N",
+    "I2"
+   ]
+  }
+ ],
+ "samples_per_entry": 70,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.util.ArithmeticUtils.pow(II)I",
+   "args": [
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I-1",
+      "I2",
+      "I-2",
+      "I3",
+      "I-3",
+      "I7",
+      "I10",
+      "I46340",
+      "I46341",
+      "I-46341",
+      "I65536",
+      "I2147483647",
+      "I-2147483648"
+     ]
+    },
+    {
+     "one_of": [
+      "I-1",
+      "I-2147483648",
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I5",
+      "I10",
+      "I15",
+      "I16",
+      "I30",
+      "I31",
+      "I32",
+      "I62",
+      "I63",
+      "I64"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArithmeticUtils.pow(JI)J",
+   "args": [
+    {
+     "one_of": [
+      "J0",
+      "J1",
+      "J-1",
+      "J2",
+      "J-2",
+      "J3",
+      "J10",
+      "J3037000499",
+      "J3037000500",
+      "J-3037000500",
+      "J4294967296",
+      "J9223372036854775807",
+      "J-9223372036854775808"
+     ]
+    },
+    {
+     "one_of": [
+      "I-1",
+      "I-2147483648",
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I5",
+      "I10",
+      "I15",
+      "I16",
+      "I30",
+      "I31",
+      "I32",
+      "I62",
+      "I63",
+      "I64"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArithmeticUtils.pow(IJ)I",
+   "args": [
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I-1",
+      "I2",
+      "I-2",
+      "I3",
+      "I-3",
+      "I7",
+      "I10",
+      "I46340",
+      "I46341",
+      "I-46341",
+      "I65536",
+      "I2147483647",
+      "I-2147483648"
+     ]
+    },
+    {
+     "one_of": [
+      "J-1",
+      "J-9223372036854775808",
+      "J0",
+      "J1",
+      "J2",
+      "J3",
+      "J5",
+      "J10",
+      "J31",
+      "J32",
+      "J62",
+      "J63",
+      "J64",
+      "J100"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArithmeticUtils.pow(JJ)J",
+   "args": [
+    {
+     "one_of": [
+      "J0",
+      "J1",
+      "J-1",
+      "J2",
+      "J-2",
+      "J3",
+      "J10",
+      "J3037000499",
+      "J3037000500",
+      "J-3037000500",
+      "J4294967296",
+      "J9223372036854775807",
+      "J-9223372036854775808"
+     ]
+    },
+    {
+     "one_of": [
+      "J-1",
+      "J-9223372036854775808",
+      "J0",
+      "J1",
+      "J2",
+      "J3",
+      "J5",
+      "J10",
+      "J31",
+      "J32",
+      "J62",
+      "J63",
+      "J64",
+      "J100"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArithmeticUtils.pow(Ljava/math/BigInteger;I)Ljava/math/BigInteger;",
+   "args": [
+    {
+     "one_of": [
+      "G0",
+      "G1",
+      "G-1",
+      "G2",
+      "G-2",
+      "G3",
+      "G10",
+      "G-7",
+      "G123456789012345678901234567890"
+     ]
+    },
+    {
+     "one_of": [
+      "I-1",
+      "I0",
+      "I1",
+      "I2",
+      "I5",
+      "I64",
+      "I100"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArithmeticUtils.pow(Ljava/math/BigInteger;J)Ljava/math/BigInteger;",
+   "args": [
+    {
+     "one_of": [
+      "G0",
+      "G1",
+      "G-1",
+      "G2",
+      "G-2",
+      "G3",
+      "G10",
+      "G-7",
+      "G123456789012345678901234567890"
+     ]
+    },
+    {
+     "one_of": [
+      "J-1",
+      "J0",
+      "J1",
+      "J2",
+      "J5",
+      "J64",
+      "J100"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArithmeticUtils.pow(Ljava/math/BigInteger;Ljava/math/BigInteger;)Ljava/math/BigInteger;",
+   "args": [
+    {
+     "one_of": [
+      "G0",
+      "G1",
+      "G-1",
+      "G2",
+      "G-2",
+      "G3",
+      "G10",
+      "G-7",
+      "G123456789012345678901234567890"
+     ]
+    },
+    {
+     "one_of": [
+      "G-1",
+      "G0",
+      "G1",
+      "G2",
+      "G3",
+      "G7",
+      "G64",
+      "G100",
+      "G-100000000000000000000"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArithmeticUtils.isPowerOfTwo(J)Z",
+   "args": [
+    {
+     "one_of": [
+      "J0",
+      "J1",
+      "J2",
+      "J3",
+      "J4",
+      "J6",
+      "J-2",
+      "J-1",
+      "J1024",
+      "J4611686018427387904",
+      "J-9223372036854775808",
+      "J9223372036854775807",
+      "J4611686018427387903"
+     ]
+    }
+   ]
+  }
+ ]
+}

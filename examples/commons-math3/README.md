@@ -16,6 +16,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W7 | `Array2DRowRealMatrix`: add, subtract, multiply, operate, preMultiply, getEntry, setEntry, addToEntry, multiplyEntry, getData, copy, dimensions | 13 | N15, split: N16 `DenseMatrix` |
 | W8 | `MathArrays`: scale, element-wise arithmetic, distances on double[] and int[], equals within one ulp, copies, natural, sequence, convolve, concatenate, unique, normalizeArray, checkEqualLength | 24 | N17, split: N18 `ArrayKernels` |
 | W9 | `Precision`: equals and equalsIncludingNaN (ulps, eps), equalsWithRelativeTolerance, compareTo, representableDelta; `MathUtils`: equals, reduce, copySign (int, long), checkFinite | 16 | N19, split: N20 `Closeness` |
+| W10 | `ArithmeticUtils`: pow on int, long and BigInteger (checked, deprecated wrapping, BigInteger exponents), isPowerOfTwo | 8 | N21, split: N22 `Exponentiation` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -238,6 +239,27 @@ written out once (for every maxUlps, without overflowing a long), the tolerances
 `representableDelta`, `reduce` and the sign copy. The exception messages keep the
 original's wording. Results are the same bit for bit (11661
 cases compared with the original, no difference).
+
+## Wave W10 (`waves/W10/`, split `scripted/N21-propose/`)
+
+R84–R87 (Javadoc of `ArithmeticUtils`, E901–E908) state the integer powers exactly:
+`NotPositiveException` for a negative exponent, otherwise k^e (0^0 is 1); the checked int
+and long versions throw `MathArithmeticException` when k^e does not fit, the BigInteger
+versions always return k^e, and `isPowerOfTwo(n)` is true for the positive powers of two.
+Left open: the deprecated `pow(int, long)` and `pow(long, long)` when k^e does not fit (they
+document no check; the code wraps around) and a null BigInteger base.
+
+The original writes square and multiply out seven times, finds overflow by catching the
+exception of `mulAndCheck` inside the loop and decorating it. The split of N21 keeps the
+rules in the glue, in each entry (the negative exponent first, the overflow of the checked
+versions, the null base, for which the long and BigInteger exponent versions return 1 at
+exponent 0 as the original does), and moves the arithmetic into one child with no state,
+N22 `Exponentiation`: whether k^e fits in an int or a long (decided exactly, without
+exceptions), k^e wrapped to 32 or 64 bits, and k^e in BigInteger. A checked power is now
+"fits, then wrapped". `ArithmeticUtils` was rewritten by N2 in wave W1 already; the glue
+gate compares N21's rewrite with the class as N2 left it, so N21 answers only for the
+methods it changed. Results are the same bit for bit (12238 cases compared with the
+original, no difference).
 
 ## The first split (`scripted/N0-propose/`)
 

@@ -1,0 +1,61 @@
+{
+  "kind": "split",
+  "rationale": "ArithmeticUtils writes its powers out seven times: square and multiply in int, long and BigInteger, with overflow found by mulAndCheck inside the loop and reported by catching and decorating the exception, and the deprecated int and long versions wrapping silently. The split keeps every rule in the glue, visible in each entry (NotPositiveException for a negative exponent first, MathArithmeticException when the checked int or long power does not fit, the null base: NullPointerException, except that the long and BigInteger exponent versions return 1 for exponent 0 as the original does), and moves the arithmetic into one child with no state, N22 Exponentiation: whether k^e fits in an int or a long (decided exactly, without exceptions), k^e wrapped to 32 or 64 bits, and k^e in BigInteger. The checked powers become 'fits, then wrapped', which is k^e itself when it fits. Results are the same bit for bit, also where the roots leave the outcome open (the deprecated versions' wrap-around, a null base), except for BigInteger powers past 2^28 bits, which R86 leaves open (the original may throw ArithmeticException or run out of memory there). isPowerOfTwo stays as it is. The exception messages are readable patterns close to the original's (ExponentWording); the roots leave messages free.",
+  "glue": {
+    "sources": [
+      "glue/ExponentWording.java"
+    ],
+    "classes": [
+      "org.apache.commons.math3.util.ExponentWording"
+    ],
+    "rewrites": {
+      "org.apache.commons.math3.util.ArithmeticUtils": {
+        "public static int pow(final int k,\n                          final int e)": "if (e < 0) {\n    throw new NotPositiveException(ExponentWording.EXPONENT, e);\n}\nif (!Exponentiation.fits(k, e)) {\n    throw new MathArithmeticException(ExponentWording.POWER_OVERFLOW, k, e);\n}\nreturn Exponentiation.wrapped(k, (long) e);",
+        "public static int pow(final int k, long e)": "if (e < 0) {\n    throw new NotPositiveException(ExponentWording.EXPONENT, e);\n}\nreturn Exponentiation.wrapped(k, e);",
+        "public static long pow(final long k,\n                           final int e)": "if (e < 0) {\n    throw new NotPositiveException(ExponentWording.EXPONENT, e);\n}\nif (!Exponentiation.fits(k, e)) {\n    throw new MathArithmeticException(ExponentWording.POWER_OVERFLOW, k, e);\n}\nreturn Exponentiation.wrapped(k, (long) e);",
+        "public static long pow(final long k, long e)": "if (e < 0) {\n    throw new NotPositiveException(ExponentWording.EXPONENT, e);\n}\nreturn Exponentiation.wrapped(k, e);",
+        "public static BigInteger pow(final BigInteger k, int e)": "if (e < 0) {\n    throw new NotPositiveException(ExponentWording.EXPONENT, e);\n}\nif (k == null) {\n    throw new NullPointerException();\n}\nreturn Exponentiation.big(k, BigInteger.valueOf(e));",
+        "public static BigInteger pow(final BigInteger k, long e)": "if (e < 0) {\n    throw new NotPositiveException(ExponentWording.EXPONENT, e);\n}\nif (k == null) {\n    if (e == 0) {\n        return BigInteger.ONE;\n    }\n    throw new NullPointerException();\n}\nreturn Exponentiation.big(k, BigInteger.valueOf(e));",
+        "public static BigInteger pow(final BigInteger k, BigInteger e)": "if (e.signum() < 0) {\n    throw new NotPositiveException(ExponentWording.EXPONENT, e);\n}\nif (k == null) {\n    if (e.signum() == 0) {\n        return BigInteger.ONE;\n    }\n    throw new NullPointerException();\n}\nreturn Exponentiation.big(k, e);"
+      }
+    }
+  },
+  "children": {
+    "N22": {
+      "interface": [
+        "org.apache.commons.math3.util.Exponentiation.fits(II)Z",
+        "org.apache.commons.math3.util.Exponentiation.fits(JI)Z",
+        "org.apache.commons.math3.util.Exponentiation.wrapped(IJ)I",
+        "org.apache.commons.math3.util.Exponentiation.wrapped(JJ)J",
+        "org.apache.commons.math3.util.Exponentiation.big(Ljava/math/BigInteger;Ljava/math/BigInteger;)Ljava/math/BigInteger;"
+      ],
+      "owns": [
+        "the arithmetic of integer powers: whether k^e fits in an int or a long, k^e wrapped to 32 or 64 bits, and k^e in BigInteger"
+      ],
+      "contract": {
+        "lean": "contracts/Exponentiation.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W1/lean/Checked.lean",
+          "harvest/waves/W10/lean/Powers.lean"
+        ],
+        "cases": "contracts/exponentiation.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Exponentiation.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.util.Exponentiation"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/ExponentiationOracle.java"
+    ],
+    "class": "examples.math3.w10.ExponentiationOracle"
+  }
+}

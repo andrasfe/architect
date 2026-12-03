@@ -1302,6 +1302,23 @@ def _thrown(run, ins):
     return ex | {t for e in sorted(ex) for t in hotspot.constructor_types(ins["classes"], e)}
 
 
+def _base_plan(run, tree, nid, cls, own):
+    """What `cls` is before node `nid`'s glue: the original class, with the rewrites of `cls`
+    that other frozen nodes' glue already made (each checked at its own node). A class whose
+    methods several nodes rewrite (ArithmeticUtils: its checked arithmetic in one wave, its
+    powers in another) is then charged to each node only for the methods that node changed.
+    Those earlier rewrites may call their nodes' children, so the hybrid's other sources are
+    compiled with it (without `nid`'s own glue sources)."""
+    others = {}
+    for oid, o in sorted(tree["nodes"].items()):
+        if oid != nid and o["status"] == "frozen":
+            others.update(o["glue"].get("rewrites", {}).get(cls, {}))
+    if not others:
+        return {"sources": [], "rewrites": {cls: {}}}
+    sources = [s for s in _plan(run, tree)["sources"] if s not in own]
+    return {"sources": sources, "rewrites": {cls: others}}
+
+
 def _glue_gate(run, ins, tree, nid, classes):
     """Glue calls nothing but its children (their interfaces, and their classes to instantiate
     them) and the JDK. Checked on every class its sources produce, and on every method of a
@@ -1322,10 +1339,24 @@ def _glue_gate(run, ins, tree, nid, classes):
     for sig in n["interface"]:
         owner, m = gates.method_key(sig)
         entries.setdefault(owner, set()).add(m)
+    own = {run.p(x) for x in n["glue"]["sources"]}
     for cls in sorted(n["glue"].get("rewrites", {})):
-        base, _ = hotspot.compile_hybrid(run.cache, ins["jar"], ins["sources"], {"sources": [], "rewrites": {cls: {}}})
+        plan = _base_plan(run, tree, nid, cls, own)
+        base, _ = hotspot.compile_hybrid(run.cache, ins["jar"], ins["sources"], plan)
         before, after = hotspot.methods_code(base, cls), hotspot.methods_code(classes, cls)
         changed = sorted(m for m in set(before) | set(after) if before.get(m) != after.get(m))
+        if plan["rewrites"][cls]:
+            # a method another node's glue rewrote already is not this node's to rewrite again:
+            # the hybrid merges rewrites in node order, so one of the two would silently lose
+            orig, _ = hotspot.compile_hybrid(run.cache, ins["jar"], ins["sources"],
+                                             {"sources": [], "rewrites": {cls: {}}})
+            mine, _ = hotspot.compile_hybrid(run.cache, ins["jar"], ins["sources"],
+                                             {"sources": sorted(set(plan["sources"]) | own),
+                                              "rewrites": {cls: n["glue"]["rewrites"][cls]}})
+            o, b, m = hotspot.methods_code(orig, cls), before, hotspot.methods_code(mine, cls)
+            theirs = {k for k in set(o) | set(b) if o.get(k) != b.get(k)}
+            ours = {k for k in set(o) | set(m) if o.get(k) != m.get(k)}
+            v += [f"{cls}.{k}: rewritten by another node's glue already" for k in sorted(theirs & ours)]
         outside = [m for m in changed if m not in entries.get(cls, set())]
         v += [f"{cls}.{m}: rewritten, but not an entry of {nid}'s interface" for m in outside]
         if changed:

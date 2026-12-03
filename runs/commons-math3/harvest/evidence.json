@@ -1936,6 +1936,94 @@
       ],
       "quote": "Check that all the elements are real numbers. @param val Arguments. @throws NotFiniteNumberException if any values of the array is not a finite real number.",
       "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "id": "E901",
+      "kind": "javadoc",
+      "lines": [
+        635,
+        643
+      ],
+      "quote": "Raise an int to an int power. @param k Number to raise. @param e Exponent (must be positive or zero). @return \\( k^e \\) @throws NotPositiveException if {@code e < 0}. @throws MathArithmeticException if the result would overflow.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "id": "E902",
+      "kind": "javadoc",
+      "lines": [
+        681,
+        690
+      ],
+      "quote": "Raise an int to a long power. @param k Number to raise. @param e Exponent (must be positive or zero). @return k<sup>e</sup> @throws NotPositiveException if {@code e < 0}. @deprecated As of 3.3. Please use {@link #pow(int,int)} instead. @Deprecated",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "id": "E903",
+      "kind": "javadoc",
+      "lines": [
+        709,
+        717
+      ],
+      "quote": "Raise a long to an int power. @param k Number to raise. @param e Exponent (must be positive or zero). @return \\( k^e \\) @throws NotPositiveException if {@code e < 0}. @throws MathArithmeticException if the result would overflow.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "id": "E904",
+      "kind": "javadoc",
+      "lines": [
+        755,
+        764
+      ],
+      "quote": "Raise a long to a long power. @param k Number to raise. @param e Exponent (must be positive or zero). @return k<sup>e</sup> @throws NotPositiveException if {@code e < 0}. @deprecated As of 3.3. Please use {@link #pow(long,int)} instead. @Deprecated",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "id": "E905",
+      "kind": "javadoc",
+      "lines": [
+        783,
+        790
+      ],
+      "quote": "Raise a BigInteger to an int power. @param k Number to raise. @param e Exponent (must be positive or zero). @return k<sup>e</sup> @throws NotPositiveException if {@code e < 0}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "id": "E906",
+      "kind": "javadoc",
+      "lines": [
+        799,
+        806
+      ],
+      "quote": "Raise a BigInteger to a long power. @param k Number to raise. @param e Exponent (must be positive or zero). @return k<sup>e</sup> @throws NotPositiveException if {@code e < 0}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "id": "E907",
+      "kind": "javadoc",
+      "lines": [
+        826,
+        833
+      ],
+      "quote": "Raise a BigInteger to a BigInteger power. @param k Number to raise. @param e Exponent (must be positive or zero). @return k<sup>e</sup> @throws NotPositiveException if {@code e < 0}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/ArithmeticUtils.java",
+      "id": "E908",
+      "kind": "javadoc",
+      "lines": [
+        898,
+        903
+      ],
+      "quote": "Returns true if the argument is a power of two. @param n the number to test @return true if the argument is a power of two",
+      "source": "main"
     }
   ]
 }

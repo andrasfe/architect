@@ -181,7 +181,15 @@
     "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DDD)Z",
     "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DDI)Z",
     "org.apache.commons.math3.util.Precision.equalsWithRelativeTolerance(DDD)Z",
-    "org.apache.commons.math3.util.Precision.representableDelta(DD)D"
+    "org.apache.commons.math3.util.Precision.representableDelta(DD)D",
+    "org.apache.commons.math3.util.ArithmeticUtils.isPowerOfTwo(J)Z",
+    "org.apache.commons.math3.util.ArithmeticUtils.pow(II)I",
+    "org.apache.commons.math3.util.ArithmeticUtils.pow(IJ)I",
+    "org.apache.commons.math3.util.ArithmeticUtils.pow(JI)J",
+    "org.apache.commons.math3.util.ArithmeticUtils.pow(JJ)J",
+    "org.apache.commons.math3.util.ArithmeticUtils.pow(Ljava/math/BigInteger;I)Ljava/math/BigInteger;",
+    "org.apache.commons.math3.util.ArithmeticUtils.pow(Ljava/math/BigInteger;J)Ljava/math/BigInteger;",
+    "org.apache.commons.math3.util.ArithmeticUtils.pow(Ljava/math/BigInteger;Ljava/math/BigInteger;)Ljava/math/BigInteger;"
   ],
   "exceptions": [
     "org.apache.commons.math3.exception.MathArithmeticException",
