@@ -25,6 +25,8 @@ jobs:
           ARCHITECT_CACHE: ${{ github.workspace }}/.cache-architect
         run: python3 -m unittest discover -s tests -v
       - name: state check of every run directory that has started
+        env:
+          GH_TOKEN: ${{ github.token }}      # a run with human_gate github-merge asks GitHub who made the approving commit
         run: |
           for d in $(find . -name run.json -not -path './.cache*' -exec dirname {} \;); do
             if [ -f "$d/roots.lock" ]; then

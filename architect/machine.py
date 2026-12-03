@@ -304,6 +304,14 @@ def test_policy(run):
     return run.config.get("human_gate") == "unsigned-for-tests"
 
 
+def human_gate(run, path, kind="roots"):
+    """The run's human gate on one file: a signed commit (the default), or the merge of a
+    pull request on GitHub (`human_gate: github-merge`, weaker: DESIGN.md §16.5)."""
+    if run.config.get("human_gate") == "github-merge":
+        return gates.github_merge_gate(run.dir, path, kind)
+    return gates.git_human_gate(run.dir, path, kind)
+
+
 def roots_approved(run):
     roots = run.roots()
     a = roots.get("approval")
@@ -313,7 +321,7 @@ def roots_approved(run):
         return True, "approved (replay of an approved run)"
     if test_policy(run):
         return True, "approved (unsigned: test policy, not a human signature)"
-    return gates.git_human_gate(run.dir, run.p("roots.lock"))
+    return human_gate(run, run.p("roots.lock"))
 
 
 def legal(run, node):

@@ -2049,6 +2049,16 @@ touches its statement, its evidence and `roots.lock`; a downgrade touches its en
 `boundary.json`. CI checks the signature and that the commit touches nothing outside the
 declared set. Nothing else needs a human.
 
+A run may choose a lighter gate in `run.json`: `"human_gate": "github-merge"`. Then the
+agent prepares the approval in a pull request that touches only the gate's files, and the
+person signs off by merging it. CI accepts the commit when GitHub made and signed it as the
+merge of that pull request (committer `web-flow`, verification valid), which it asks
+GitHub's API. This is weaker than a signature from the person's own key. It shows that an
+account with merge rights merged the change, but an agent holding that person's GitHub
+token could do the same. So the agent must never merge such a pull request (CLAUDE.md), and
+that rule, not a key, is what separates the person's act from the agent's. The default
+stays the signed commit.
+
 ### 16.6 Where it runs
 
 * **Per step, in CI**: digests, lessons, the ratchet, the axiom audit on changed proofs,

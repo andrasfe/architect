@@ -62,9 +62,12 @@ def verify(run, base=None, full=False):
         return {"ok": False, "problems": problems, "notes": notes}
     progressed = any(n["status"] != "open" for n in tree["nodes"].values()) or len(tree["nodes"]) > 1
     if (roots.get("approval") or progressed) and not ok:
-        problems.append(f"roots.lock approval invalid or missing: {why}")
+        if not progressed and run.config.get("human_gate") == "github-merge" and roots.get("approval"):
+            notes.append("roots.lock: approval prepared; merging its pull request on GitHub is the sign-off")
+        else:
+            problems.append(f"roots.lock approval invalid or missing: {why}")
     if os.path.exists(run.p("downgrades.json")) and not machine.test_policy(run):
-        dok, dwhy = gates.git_human_gate(run.dir, run.p("downgrades.json"), "downgrade")
+        dok, dwhy = machine.human_gate(run, run.p("downgrades.json"), "downgrade")
         if not dok:
             problems.append(f"downgrades.json: {dwhy}")
     for nid, n in sorted(tree["nodes"].items()):

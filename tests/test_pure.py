@@ -601,5 +601,57 @@ class LongArguments(unittest.TestCase):
             self.assertIn(hotspot.dec_value(c[2]), spec["domain"]["longs"])
 
 
+class GithubMergeGate(unittest.TestCase):
+    def setUp(self):
+        import subprocess
+        self.d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.d, True)
+        self.git = lambda *a: subprocess.run(["git", "-C", self.d, "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                                              "-c", "commit.gpgsign=false", *a], check=True, capture_output=True, text=True).stdout
+        self.git("init", "-q")
+        self.git("remote", "add", "origin", "https://github.com/o/r.git")
+        open(os.path.join(self.d, "run.json"), "w").write("{}")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "setup")
+        open(os.path.join(self.d, "roots.lock"), "w").write("{}")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "approve")
+        self.sha = self.git("rev-parse", "HEAD").strip()
+
+    def gate(self, commit, pulls):
+        from unittest import mock
+        from architect import gates
+        answers = {f"repos/o/r/commits/{self.sha}": commit, f"repos/o/r/commits/{self.sha}/pulls": pulls}
+        with mock.patch.object(gates, "_gh_api", lambda p: (answers.get(p), None if p in answers else "no")):
+            return gates.github_merge_gate(self.d, os.path.join(self.d, "roots.lock"))
+
+    def merged(self):
+        return [{"number": 7, "merged_at": "2026-12-03T00:00:00Z", "merge_commit_sha": self.sha}]
+
+    def test_a_github_merge_of_a_pr_passes(self):
+        ok, why = self.gate({"commit": {"verification": {"verified": True, "reason": "valid"}}, "committer": {"login": "web-flow"}},
+                            self.merged())
+        self.assertTrue(ok, why)
+        self.assertIn("#7", why)
+
+    def test_unverified_or_not_from_a_pr_fails(self):
+        ok, _ = self.gate({"commit": {"verification": {"verified": False, "reason": "unsigned"}}, "committer": {"login": "web-flow"}},
+                          self.merged())
+        self.assertFalse(ok)
+        ok, _ = self.gate({"commit": {"verification": {"verified": True, "reason": "valid"}}, "committer": {"login": "web-flow"}}, [])
+        self.assertFalse(ok)
+
+    def test_a_commit_touching_more_than_the_gate_fails(self):
+        open(os.path.join(self.d, "roots.lock"), "w").write("{ }")
+        open(os.path.join(self.d, "run.json"), "w").write("{ }")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "approve and more")
+        self.sha = self.git("rev-parse", "HEAD").strip()
+        ok, why = self.gate({"commit": {"verification": {"verified": True, "reason": "valid"}}, "committer": {"login": "web-flow"}},
+                            self.merged())
+        self.assertFalse(ok)
+        self.assertIn("outside", why)
+
+
 if __name__ == "__main__":
     unittest.main()
