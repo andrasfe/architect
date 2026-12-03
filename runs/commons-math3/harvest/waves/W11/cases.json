@@ -1,0 +1,1304 @@
+{
+ "_doc": "Cases for R88-R94 (wave W11): Frequency tables in natural and reverse order (both for every key class) holding Longs, Characters, Strings, Doubles (with -0.0, 0.0 and NaN) or BigIntegers; an empty table, tables with a zero or negative count, non-empty tables whose sum is 0, a sum past the long range and a count at the long maximum; keys of every class against each table (Integer arguments are normalized to Long), the int, long and char overloads at their limits, increments from the long minimum to the long maximum, and merges of every table into every table. Written-out cases: null keys, a merge of characters into numbers, a merge of a reverse-order table, a count overflow, cumulative counts between keys in both orders, the mode with ties.",
+ "domain": {
+  "doubles": [
+   "0.0"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.addValue(Ljava/lang/Comparable;)V",
+   "args": [
+    "Xf:J1",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.getCount(Ljava/lang/Comparable;)J",
+   "args": [
+    "Xf:J1",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.getCumFreq(Ljava/lang/Comparable;)J",
+   "args": [
+    "Xf:",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.merge(Lorg/apache/commons/math3/stat/Frequency;)V",
+   "args": [
+    "Xf:J1",
+    "Xf:Ca"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.merge(Lorg/apache/commons/math3/stat/Frequency;)V",
+   "args": [
+    "Xf:J1;J2",
+    "Xfr:J2*3;J7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.incrementValue(JJ)V",
+   "args": [
+    "Xf:J4*9223372036854775807",
+    "J4",
+    "J1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.getCumFreq(I)J",
+   "args": [
+    "Xf:J1;J2*3;J5",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.getCumFreq(I)J",
+   "args": [
+    "Xfr:J1;J2*3;J5",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.getPct(C)D",
+   "args": [
+    "Xf:J1;J2*3;J5",
+    "C0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.getMode()Ljava/util/List;",
+   "args": [
+    "Xf:J1*2;J2;J3*2"
+   ]
+  }
+ ],
+ "samples_per_entry": 56,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.addValue(Ljava/lang/Comparable;)V",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "I1",
+      "I2",
+      "I0",
+      "I-3",
+      "I6",
+      "I4",
+      "J1",
+      "J2",
+      "J3",
+      "J5",
+      "J9",
+      "J-4",
+      "C0061",
+      "C0062",
+      "C0063",
+      "C007a",
+      "S00620061006e0061006e0061",
+      "S006100700070006c0065",
+      "S0062",
+      "D0",
+      "D8000000000000000",
+      "D7ff8000000000000",
+      "D3ff8000000000000",
+      "G5",
+      "G6"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.addValue(I)V",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "I1",
+      "I2",
+      "I0",
+      "I-3",
+      "I3",
+      "I6",
+      "I4",
+      "I-2147483648",
+      "I2147483647"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.addValue(J)V",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "J1",
+      "J2",
+      "J0",
+      "J-3",
+      "J3",
+      "J5",
+      "J9",
+      "J4",
+      "J-9223372036854775808",
+      "J9223372036854775807"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.addValue(C)V",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "C0061",
+      "C0062",
+      "C0063",
+      "C007a",
+      "C0041",
+      "C0000",
+      "Cffff"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.incrementValue(Ljava/lang/Comparable;J)V",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "I1",
+      "I2",
+      "I0",
+      "I-3",
+      "I6",
+      "I4",
+      "J1",
+      "J2",
+      "J3",
+      "J5",
+      "J9",
+      "J-4",
+      "C0061",
+      "C0062",
+      "C0063",
+      "C007a",
+      "S00620061006e0061006e0061",
+      "S006100700070006c0065",
+      "S0062",
+      "D0",
+      "D8000000000000000",
+      "D7ff8000000000000",
+      "D3ff8000000000000",
+      "G5",
+      "G6"
+     ]
+    },
+    {
+     "one_of": [
+      "J1",
+      "J0",
+      "J-1",
+      "J5",
+      "J-9223372036854775808",
+      "J9223372036854775807"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.incrementValue(IJ)V",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "I1",
+      "I2",
+      "I0",
+      "I-3",
+      "I3",
+      "I6",
+      "I4",
+      "I-2147483648",
+      "I2147483647"
+     ]
+    },
+    {
+     "one_of": [
+      "J1",
+      "J0",
+      "J-1",
+      "J5",
+      "J-9223372036854775808",
+      "J9223372036854775807"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.incrementValue(JJ)V",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "J1",
+      "J2",
+      "J0",
+      "J-3",
+      "J3",
+      "J5",
+      "J9",
+      "J4",
+      "J-9223372036854775808",
+      "J9223372036854775807"
+     ]
+    },
+    {
+     "one_of": [
+      "J1",
+      "J0",
+      "J-1",
+      "J5",
+      "J-9223372036854775808",
+      "J9223372036854775807"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.incrementValue(CJ)V",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "C0061",
+      "C0062",
+      "C0063",
+      "C007a",
+      "C0041",
+      "C0000",
+      "Cffff"
+     ]
+    },
+    {
+     "one_of": [
+      "J1",
+      "J0",
+      "J-1",
+      "J5",
+      "J-9223372036854775808",
+      "J9223372036854775807"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.clear()V",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": []
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.getCount(Ljava/lang/Comparable;)J",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "I1",
+      "I2",
+      "I0",
+      "I-3",
+      "I6",
+      "I4",
+      "J1",
+      "J2",
+      "J3",
+      "J5",
+      "J9",
+      "J-4",
+      "C0061",
+      "C0062",
+      "C0063",
+      "C007a",
+      "S00620061006e0061006e0061",
+      "S006100700070006c0065",
+      "S0062",
+      "D0",
+      "D8000000000000000",
+      "D7ff8000000000000",
+      "D3ff8000000000000",
+      "G5",
+      "G6"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.getCount(I)J",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "I1",
+      "I2",
+      "I0",
+      "I-3",
+      "I3",
+      "I6",
+      "I4",
+      "I-2147483648",
+      "I2147483647"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.getCount(J)J",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "J1",
+      "J2",
+      "J0",
+      "J-3",
+      "J3",
+      "J5",
+      "J9",
+      "J4",
+      "J-9223372036854775808",
+      "J9223372036854775807"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.getCount(C)J",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "C0061",
+      "C0062",
+      "C0063",
+      "C007a",
+      "C0041",
+      "C0000",
+      "Cffff"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.getUniqueCount()I",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": []
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.getSumFreq()J",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": []
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.getPct(Ljava/lang/Comparable;)D",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "I1",
+      "I2",
+      "I0",
+      "I-3",
+      "I6",
+      "I4",
+      "J1",
+      "J2",
+      "J3",
+      "J5",
+      "J9",
+      "J-4",
+      "C0061",
+      "C0062",
+      "C0063",
+      "C007a",
+      "S00620061006e0061006e0061",
+      "S006100700070006c0065",
+      "S0062",
+      "D0",
+      "D8000000000000000",
+      "D7ff8000000000000",
+      "D3ff8000000000000",
+      "G5",
+      "G6"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.getPct(I)D",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "I1",
+      "I2",
+      "I0",
+      "I-3",
+      "I3",
+      "I6",
+      "I4",
+      "I-2147483648",
+      "I2147483647"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.getPct(J)D",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "J1",
+      "J2",
+      "J0",
+      "J-3",
+      "J3",
+      "J5",
+      "J9",
+      "J4",
+      "J-9223372036854775808",
+      "J9223372036854775807"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.getPct(C)D",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "C0061",
+      "C0062",
+      "C0063",
+      "C007a",
+      "C0041",
+      "C0000",
+      "Cffff"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.getCumFreq(Ljava/lang/Comparable;)J",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "I1",
+      "I2",
+      "I0",
+      "I-3",
+      "I6",
+      "I4",
+      "J1",
+      "J2",
+      "J3",
+      "J5",
+      "J9",
+      "J-4",
+      "C0061",
+      "C0062",
+      "C0063",
+      "C007a",
+      "S00620061006e0061006e0061",
+      "S006100700070006c0065",
+      "S0062",
+      "D0",
+      "D8000000000000000",
+      "D7ff8000000000000",
+      "D3ff8000000000000",
+      "G5",
+      "G6"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.getCumFreq(I)J",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "I1",
+      "I2",
+      "I0",
+      "I-3",
+      "I3",
+      "I6",
+      "I4",
+      "I-2147483648",
+      "I2147483647"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.getCumFreq(J)J",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "J1",
+      "J2",
+      "J0",
+      "J-3",
+      "J3",
+      "J5",
+      "J9",
+      "J4",
+      "J-9223372036854775808",
+      "J9223372036854775807"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.getCumFreq(C)J",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "C0061",
+      "C0062",
+      "C0063",
+      "C007a",
+      "C0041",
+      "C0000",
+      "Cffff"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.getCumPct(Ljava/lang/Comparable;)D",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "I1",
+      "I2",
+      "I0",
+      "I-3",
+      "I6",
+      "I4",
+      "J1",
+      "J2",
+      "J3",
+      "J5",
+      "J9",
+      "J-4",
+      "C0061",
+      "C0062",
+      "C0063",
+      "C007a",
+      "S00620061006e0061006e0061",
+      "S006100700070006c0065",
+      "S0062",
+      "D0",
+      "D8000000000000000",
+      "D7ff8000000000000",
+      "D3ff8000000000000",
+      "G5",
+      "G6"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.getCumPct(I)D",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "I1",
+      "I2",
+      "I0",
+      "I-3",
+      "I3",
+      "I6",
+      "I4",
+      "I-2147483648",
+      "I2147483647"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.getCumPct(J)D",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "J1",
+      "J2",
+      "J0",
+      "J-3",
+      "J3",
+      "J5",
+      "J9",
+      "J4",
+      "J-9223372036854775808",
+      "J9223372036854775807"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.getCumPct(C)D",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "C0061",
+      "C0062",
+      "C0063",
+      "C007a",
+      "C0041",
+      "C0000",
+      "Cffff"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.getMode()Ljava/util/List;",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": []
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.Frequency.merge(Lorg/apache/commons/math3/stat/Frequency;)V",
+   "receivers": [
+    "Xf:",
+    "Xf:J1",
+    "Xf:J1;J2*3;J5",
+    "Xf:J-3*2;J0;J7*4",
+    "Xf:Ca;Cb*2;Cz",
+    "Xf:Sapple;Sbanana*3;Scherry",
+    "Xf:D-0.0;D0.0*2;DNaN",
+    "Xf:G5*2;G100000000000000000000",
+    "Xf:J1*0;J2*-1",
+    "Xf:J1;J2*-1",
+    "Xf:J9223372036854775807;J1",
+    "Xf:J4*9223372036854775807",
+    "Xfr:J1;J2*3;J5",
+    "Xfr:Ca;Cb*2",
+    "Xfr:",
+    "Xfr:Sapple;Sbanana*3;Scherry",
+    "Xfr:D-0.0;D0.0*2;DNaN",
+    "Xfr:G5*2;G100000000000000000000",
+    "Xfr:J1;J2*-1"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "Xf:",
+      "Xf:J1",
+      "Xf:J1;J2*3;J5",
+      "Xf:J-3*2;J0;J7*4",
+      "Xf:Ca;Cb*2;Cz",
+      "Xf:Sapple;Sbanana*3;Scherry",
+      "Xf:D-0.0;D0.0*2;DNaN",
+      "Xf:G5*2;G100000000000000000000",
+      "Xf:J1*0;J2*-1",
+      "Xf:J1;J2*-1",
+      "Xf:J9223372036854775807;J1",
+      "Xf:J4*9223372036854775807",
+      "Xfr:J1;J2*3;J5",
+      "Xfr:Ca;Cb*2",
+      "Xfr:",
+      "Xfr:Sapple;Sbanana*3;Scherry",
+      "Xfr:D-0.0;D0.0*2;DNaN",
+      "Xfr:G5*2;G100000000000000000000",
+      "Xfr:J1;J2*-1",
+      "N"
+     ]
+    }
+   ]
+  }
+ ]
+}

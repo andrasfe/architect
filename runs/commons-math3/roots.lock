@@ -1,7 +1,7 @@
 {
   "approval": {
     "by": "architect",
-    "digest": "6096ecb3d7b838d6b0781d9779cbbf83af376efcb25227de7039482a39243712",
+    "digest": "bd11231bac48155fc5b95bf31f82c4715e8792c3d53f28f23978118e0aa1f9e6",
     "policy": "automatic",
     "statements": {
       "R1": "ff617f231805e05862a4d4a9341f42489881f325f26252c2c6bbc2178a179933",
@@ -90,7 +90,14 @@
       "R85": "93bb6020d9b597c2f7f6aacd07ba599e0f6451e8422fcdee1322cb1bbc6d0462",
       "R86": "8ecd5942220422ce8d7653d3d1aeaf45cd435370a9ebd5e809bffebe651f6f2b",
       "R87": "a35678525d5250ce1efb65cfab9e4d60df42680a158dd1281228d7f898753b19",
-      "R9": "4a209ad24d34707417e88eae89d3a6d81657308693b4b3857988ae9ac6051f09"
+      "R88": "5814e6b0a719dcf62a6788edaab410b58b6f906f81cf6e8e9ad84d048a238568",
+      "R89": "ba8bf6427179b4460a2d181935f3c025997660704cbd27178e694f53ea9faf6d",
+      "R9": "4a209ad24d34707417e88eae89d3a6d81657308693b4b3857988ae9ac6051f09",
+      "R90": "8ecd1f5167cbd49d22d5f3e9e26b9ce9e9f0cc44e7fe3d05ba9ce9bf87e5309c",
+      "R91": "22f73b7bae1b839b45a23d0ab7e8a32a6e27615de19e761f7739f79ac81ef8de",
+      "R92": "0faa5ee4ff1595395c6cb460c2a5627e3472d59bf3b1f414c1d68de615cba6ec",
+      "R93": "807387a34762de1ec2553d5f84a6bfb5b243c0e93801085b2b74958eb4883bc4",
+      "R94": "5caa3a5e2ea0ad65836fcfcea2246af7d21bcfeb885f54877cb43a9c3ae58448"
     }
   },
   "case_groups": [
@@ -133,6 +140,10 @@
     {
       "cases": "harvest/waves/W10/cases.json",
       "oracle_class": "examples.math3.w10.PowOracle"
+    },
+    {
+      "cases": "harvest/waves/W11/cases.json",
+      "oracle_class": "examples.math3.w11.FreqOracle"
     }
   ],
   "channels": {
@@ -334,7 +345,36 @@
         "org.apache.commons.math3.util.ArithmeticUtils.pow(JJ)J",
         "org.apache.commons.math3.util.ArithmeticUtils.pow(Ljava/math/BigInteger;I)Ljava/math/BigInteger;",
         "org.apache.commons.math3.util.ArithmeticUtils.pow(Ljava/math/BigInteger;J)Ljava/math/BigInteger;",
-        "org.apache.commons.math3.util.ArithmeticUtils.pow(Ljava/math/BigInteger;Ljava/math/BigInteger;)Ljava/math/BigInteger;"
+        "org.apache.commons.math3.util.ArithmeticUtils.pow(Ljava/math/BigInteger;Ljava/math/BigInteger;)Ljava/math/BigInteger;",
+        "org.apache.commons.math3.stat.Frequency.addValue(C)V",
+        "org.apache.commons.math3.stat.Frequency.addValue(I)V",
+        "org.apache.commons.math3.stat.Frequency.addValue(J)V",
+        "org.apache.commons.math3.stat.Frequency.addValue(Ljava/lang/Comparable;)V",
+        "org.apache.commons.math3.stat.Frequency.clear()V",
+        "org.apache.commons.math3.stat.Frequency.getCount(C)J",
+        "org.apache.commons.math3.stat.Frequency.getCount(I)J",
+        "org.apache.commons.math3.stat.Frequency.getCount(J)J",
+        "org.apache.commons.math3.stat.Frequency.getCount(Ljava/lang/Comparable;)J",
+        "org.apache.commons.math3.stat.Frequency.getCumFreq(C)J",
+        "org.apache.commons.math3.stat.Frequency.getCumFreq(I)J",
+        "org.apache.commons.math3.stat.Frequency.getCumFreq(J)J",
+        "org.apache.commons.math3.stat.Frequency.getCumFreq(Ljava/lang/Comparable;)J",
+        "org.apache.commons.math3.stat.Frequency.getCumPct(C)D",
+        "org.apache.commons.math3.stat.Frequency.getCumPct(I)D",
+        "org.apache.commons.math3.stat.Frequency.getCumPct(J)D",
+        "org.apache.commons.math3.stat.Frequency.getCumPct(Ljava/lang/Comparable;)D",
+        "org.apache.commons.math3.stat.Frequency.getMode()Ljava/util/List;",
+        "org.apache.commons.math3.stat.Frequency.getPct(C)D",
+        "org.apache.commons.math3.stat.Frequency.getPct(I)D",
+        "org.apache.commons.math3.stat.Frequency.getPct(J)D",
+        "org.apache.commons.math3.stat.Frequency.getPct(Ljava/lang/Comparable;)D",
+        "org.apache.commons.math3.stat.Frequency.getSumFreq()J",
+        "org.apache.commons.math3.stat.Frequency.getUniqueCount()I",
+        "org.apache.commons.math3.stat.Frequency.incrementValue(CJ)V",
+        "org.apache.commons.math3.stat.Frequency.incrementValue(IJ)V",
+        "org.apache.commons.math3.stat.Frequency.incrementValue(JJ)V",
+        "org.apache.commons.math3.stat.Frequency.incrementValue(Ljava/lang/Comparable;J)V",
+        "org.apache.commons.math3.stat.Frequency.merge(Lorg/apache/commons/math3/stat/Frequency;)V"
       ],
       "exceptions": [
         "org.apache.commons.math3.exception.MathArithmeticException",
@@ -383,13 +423,26 @@
         "org.apache.commons.math3.linear.RealVector",
         "org.apache.commons.math3.linear.Array2DRowRealMatrix",
         "org.apache.commons.math3.linear.MatrixDimensionMismatchException",
-        "org.apache.commons.math3.exception.NotFiniteNumberException"
+        "org.apache.commons.math3.exception.NotFiniteNumberException",
+        "org.apache.commons.math3.stat.Frequency"
       ]
     },
     "evidence": {
       "E1": "95426f7df31e94ad19c4dfcf0c68b4bb5493e50fe0e4e79e974f94352dba1513",
       "E10": "9460e563db19416f183b85a76f15fe2930636c2a620a869a5afc63954db1a73a",
+      "E1001": "c6527faeb73e149109254c80aa8cb659b58ee3b823fc4fdab90b0a0ba00d4f52",
+      "E1002": "77559af0c0824c5c925001951d454a554511fa5d42ea49f7bae22ce8373f0981",
+      "E1003": "5b93881d4ff1f1de88a69485a0ef0bc941d369490d581523497d7c6dfed12858",
+      "E1004": "36fc2df060b82351e80e091a801fa9e7a26df5d062a70ef94c8705c008743e7e",
+      "E1005": "40f6896987b79b8e9bee53981328c633cc14a2336d82687cbabe199f0698d6c0",
+      "E1006": "120c2ed3c76085aca34659669e59961361c44a0206732d56f60b1ab75e79cba3",
+      "E1007": "9411144e658e8bbf7463afe1149838f8b774ceaebec19e249d6903724a04e13a",
+      "E1008": "1cef794b3754697997c9409d369eb9fad172fbb3fea90ed5fce6ded1e99966a8",
+      "E1009": "6138b6d14fd872e5ad9eee0cc6ef3084037e461ab9974e85014bd64a0e6926bb",
       "E101": "4050227a1d72206a59619aff1e19b912eb21465d538a9da7f866fdbce7ff1d20",
+      "E1010": "a85780fc06708ec3ddcf3d43f517d0a8df64454dc54e5df55fcbf99a1a497a90",
+      "E1011": "4886f264db412fabe3d646b3eb3640715d7db452e4c4955d9633c228c49d9358",
+      "E1012": "6b7a629b0e39f3bc7589451a7e07b0a352f714d84c01faa53d9cff2ab3aa57bb",
       "E102": "98d2ae70edf577afb9dc5010135a8b3dfbb12caaa8a40da34d7fd5b030908df2",
       "E103": "e35f7fea459bbf657fb21984074f7321f254e2013f21b4956a3256e86264bf9e",
       "E104": "e9100a76edf4ef6cd10f950d3aeac37884ee4bd980254301a03673a31ad4adf7",
@@ -593,7 +646,7 @@
       "seed": 20261202
     }
   },
-  "decided_on": "52697d9558ca03a6001aa3fc6e7e88267b7425f6e58a6e406f9157f4a58b7b0f",
+  "decided_on": "442987ebf5e5a946ecf5ce930a24f7f386bc244fd7943a0e0ff79c8133cdbd28",
   "digest_kind": "source-closure-v1",
   "harvest_gates": {
     "elaborate_statement": {
@@ -614,7 +667,19 @@
     "evidence": {
       "E1": "ok",
       "E10": "ok",
+      "E1001": "ok",
+      "E1002": "ok",
+      "E1003": "ok",
+      "E1004": "ok",
+      "E1005": "ok",
+      "E1006": "ok",
+      "E1007": "ok",
+      "E1008": "ok",
+      "E1009": "ok",
       "E101": "ok",
+      "E1010": "ok",
+      "E1011": "ok",
+      "E1012": "ok",
       "E102": "ok",
       "E103": "ok",
       "E104": "ok",
@@ -854,6 +919,13 @@
       "exception type": "pinned: NullArgumentException for a null Complex operand",
       "identity": "observed: a result is a fresh Complex or one of the constants (NaN, INF, ZERO), never an argument",
       "value": "pinned bit for bit (parts compared as Double.equals): the Javadoc's NaN, infinity and zero rules, and the formula it names for the rest, in Java double arithmetic"
+    },
+    "Frequency (W11)": {
+      "effects": "the receiver's table only",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned exactly: MathIllegalArgumentException for a key that does not compare with the table, NullArgumentException for a null Frequency to merge",
+      "open": "a null key; a key of a class other than Long, Integer, Character, String, Double and BigInteger; a count or sum past the long range; every query but getCount and getUniqueCount on a table holding a zero or negative count (getMode on positive counts is pinned whatever the sum) (incrementValue accepts any increment; the Javadoc speaks of frequencies); the receiver after a merge that throws",
+      "value": "pinned exactly: the table of keys and long counts after each mutation; counts, the number of keys, the sum, percentages as double quotients, cumulative counts in the table's order, the mode"
     },
     "MathArrays helpers (W8)": {
       "arguments": "pinned: left as they were; scaleInPlace changes exactly its own array",
@@ -2984,6 +3056,67 @@
       ],
       "tier": "check"
     },
+    "R88": {
+      "cases": "harvest/waves/W11/cases.json",
+      "check_digest": "da7e4468de3a2f39b8515d224e241a3c3c18d74351e443a127aa1f9cbfd15849",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W11/lean/Freq.lean"
+      ],
+      "digest": "5814e6b0a719dcf62a6788edaab410b58b6f906f81cf6e8e9ad84d048a238568",
+      "entries": [
+        "org.apache.commons.math3.stat.Frequency.addValue(Ljava/lang/Comparable;)V",
+        "org.apache.commons.math3.stat.Frequency.addValue(I)V",
+        "org.apache.commons.math3.stat.Frequency.addValue(J)V",
+        "org.apache.commons.math3.stat.Frequency.addValue(C)V",
+        "org.apache.commons.math3.stat.Frequency.incrementValue(Ljava/lang/Comparable;J)V",
+        "org.apache.commons.math3.stat.Frequency.incrementValue(IJ)V",
+        "org.apache.commons.math3.stat.Frequency.incrementValue(JJ)V",
+        "org.apache.commons.math3.stat.Frequency.incrementValue(CJ)V",
+        "org.apache.commons.math3.stat.Frequency.clear()V"
+      ],
+      "evidence": [
+        "E1001",
+        "E1002",
+        "E1003",
+        "E1012"
+      ],
+      "lean": "harvest/waves/W11/statements/R88.lean",
+      "oracle_class": "examples.math3.w11.FreqOracle",
+      "oracle_sources": [
+        "harvest/waves/W11/oracle/examples/math3/w11/FreqOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R89": {
+      "cases": "harvest/waves/W11/cases.json",
+      "check_digest": "da7e4468de3a2f39b8515d224e241a3c3c18d74351e443a127aa1f9cbfd15849",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W11/lean/Freq.lean"
+      ],
+      "digest": "ba8bf6427179b4460a2d181935f3c025997660704cbd27178e694f53ea9faf6d",
+      "entries": [
+        "org.apache.commons.math3.stat.Frequency.getCount(Ljava/lang/Comparable;)J",
+        "org.apache.commons.math3.stat.Frequency.getCount(I)J",
+        "org.apache.commons.math3.stat.Frequency.getCount(J)J",
+        "org.apache.commons.math3.stat.Frequency.getCount(C)J",
+        "org.apache.commons.math3.stat.Frequency.getUniqueCount()I",
+        "org.apache.commons.math3.stat.Frequency.getSumFreq()J"
+      ],
+      "evidence": [
+        "E1003",
+        "E1004",
+        "E1005",
+        "E1006"
+      ],
+      "lean": "harvest/waves/W11/statements/R89.lean",
+      "oracle_class": "examples.math3.w11.FreqOracle",
+      "oracle_sources": [
+        "harvest/waves/W11/oracle/examples/math3/w11/FreqOracle.java"
+      ],
+      "tier": "check"
+    },
     "R9": {
       "check_digest": "059fb28fc92f5ec8dce6ef498c5750cd13bad5f6e4e97539464eb0512acdd0cf",
       "depends": [
@@ -3004,6 +3137,123 @@
       "lean": "harvest/statements/R9.lean",
       "oracle_sources": [
         "harvest/oracle/examples/math3/RootOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R90": {
+      "cases": "harvest/waves/W11/cases.json",
+      "check_digest": "da7e4468de3a2f39b8515d224e241a3c3c18d74351e443a127aa1f9cbfd15849",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W11/lean/Freq.lean"
+      ],
+      "digest": "8ecd1f5167cbd49d22d5f3e9e26b9ce9e9f0cc44e7fe3d05ba9ce9bf87e5309c",
+      "entries": [
+        "org.apache.commons.math3.stat.Frequency.getPct(Ljava/lang/Comparable;)D",
+        "org.apache.commons.math3.stat.Frequency.getPct(I)D",
+        "org.apache.commons.math3.stat.Frequency.getPct(J)D",
+        "org.apache.commons.math3.stat.Frequency.getPct(C)D"
+      ],
+      "evidence": [
+        "E1003",
+        "E1007"
+      ],
+      "lean": "harvest/waves/W11/statements/R90.lean",
+      "oracle_class": "examples.math3.w11.FreqOracle",
+      "oracle_sources": [
+        "harvest/waves/W11/oracle/examples/math3/w11/FreqOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R91": {
+      "cases": "harvest/waves/W11/cases.json",
+      "check_digest": "da7e4468de3a2f39b8515d224e241a3c3c18d74351e443a127aa1f9cbfd15849",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W11/lean/Freq.lean"
+      ],
+      "digest": "22f73b7bae1b839b45a23d0ab7e8a32a6e27615de19e761f7739f79ac81ef8de",
+      "entries": [
+        "org.apache.commons.math3.stat.Frequency.getCumFreq(Ljava/lang/Comparable;)J",
+        "org.apache.commons.math3.stat.Frequency.getCumFreq(I)J",
+        "org.apache.commons.math3.stat.Frequency.getCumFreq(J)J",
+        "org.apache.commons.math3.stat.Frequency.getCumFreq(C)J"
+      ],
+      "evidence": [
+        "E1003",
+        "E1008"
+      ],
+      "lean": "harvest/waves/W11/statements/R91.lean",
+      "oracle_class": "examples.math3.w11.FreqOracle",
+      "oracle_sources": [
+        "harvest/waves/W11/oracle/examples/math3/w11/FreqOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R92": {
+      "cases": "harvest/waves/W11/cases.json",
+      "check_digest": "da7e4468de3a2f39b8515d224e241a3c3c18d74351e443a127aa1f9cbfd15849",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W11/lean/Freq.lean"
+      ],
+      "digest": "0faa5ee4ff1595395c6cb460c2a5627e3472d59bf3b1f414c1d68de615cba6ec",
+      "entries": [
+        "org.apache.commons.math3.stat.Frequency.getCumPct(Ljava/lang/Comparable;)D",
+        "org.apache.commons.math3.stat.Frequency.getCumPct(I)D",
+        "org.apache.commons.math3.stat.Frequency.getCumPct(J)D",
+        "org.apache.commons.math3.stat.Frequency.getCumPct(C)D"
+      ],
+      "evidence": [
+        "E1003",
+        "E1009"
+      ],
+      "lean": "harvest/waves/W11/statements/R92.lean",
+      "oracle_class": "examples.math3.w11.FreqOracle",
+      "oracle_sources": [
+        "harvest/waves/W11/oracle/examples/math3/w11/FreqOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R93": {
+      "cases": "harvest/waves/W11/cases.json",
+      "check_digest": "da7e4468de3a2f39b8515d224e241a3c3c18d74351e443a127aa1f9cbfd15849",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W11/lean/Freq.lean"
+      ],
+      "digest": "807387a34762de1ec2553d5f84a6bfb5b243c0e93801085b2b74958eb4883bc4",
+      "entries": [
+        "org.apache.commons.math3.stat.Frequency.getMode()Ljava/util/List;"
+      ],
+      "evidence": [
+        "E1010"
+      ],
+      "lean": "harvest/waves/W11/statements/R93.lean",
+      "oracle_class": "examples.math3.w11.FreqOracle",
+      "oracle_sources": [
+        "harvest/waves/W11/oracle/examples/math3/w11/FreqOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R94": {
+      "cases": "harvest/waves/W11/cases.json",
+      "check_digest": "da7e4468de3a2f39b8515d224e241a3c3c18d74351e443a127aa1f9cbfd15849",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W11/lean/Freq.lean"
+      ],
+      "digest": "5caa3a5e2ea0ad65836fcfcea2246af7d21bcfeb885f54877cb43a9c3ae58448",
+      "entries": [
+        "org.apache.commons.math3.stat.Frequency.merge(Lorg/apache/commons/math3/stat/Frequency;)V"
+      ],
+      "evidence": [
+        "E1011"
+      ],
+      "lean": "harvest/waves/W11/statements/R94.lean",
+      "oracle_class": "examples.math3.w11.FreqOracle",
+      "oracle_sources": [
+        "harvest/waves/W11/oracle/examples/math3/w11/FreqOracle.java"
       ],
       "tier": "check"
     }

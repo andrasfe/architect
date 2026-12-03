@@ -205,6 +205,7 @@ public final class Main {
             }
             case 'D': return Double.longBitsToDouble(Long.parseUnsignedLong(s.substring(1), 16));
             case 'Z': return s.charAt(1) == '1';
+            case 'C': return (char) Integer.parseInt(s.substring(1), 16);   // a char, as encode writes it (C%04x)
             case 'G': return new java.math.BigInteger(s.substring(1));   // a BigInteger, in decimal
             case 'V': {
                 // an array argument: V<component descriptor>{e1,e2,...}, elements in this same

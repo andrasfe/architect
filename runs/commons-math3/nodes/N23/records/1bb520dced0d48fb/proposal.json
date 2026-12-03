@@ -1,0 +1,59 @@
+{
+  "kind": "split",
+  "rationale": "Frequency repeats its table logic in each query: the Integer-to-Long rule, a TreeMap lookup whose ClassCastException means 'not comparable', the walk of getCumFreq with its own NaturalComparator and three early exits, the scan for the mode, and the sum. The split keeps every rule in the glue, visible in each entry (an Integer key is the Long of its value; a key that does not compare throws MathIllegalArgumentException when added and counts 0 when read; an empty sum gives 0 cumulative counts and NaN percentages, as before; a null Frequency to merge throws NullArgumentException; merge adds the other table's entries in its order through incrementValue, so a key that does not compare stops it where the original stops), and moves the table arithmetic into one child with no state, N24 Tally, over the class's own sorted map: add (or report that the key does not compare), count, total, the counts up to a key (the key's own count plus those of the head map), and the keys of the largest count. The int, long and char overloads, getUniqueCount, getPct and getCumPct keep their bodies, which call the rewritten entries. Results are the same bit for bit on every case the roots pin and on the open ones (counts past the long range wrap as before, zero and negative counts give the original's mode and sums). A null key now throws NullPointerException everywhere, as the original did except for getCount on an empty reverse-order table (it returned 0); the roots leave null keys open. The exception messages keep the original's wording (FrequencyWording).",
+  "glue": {
+    "sources": [
+      "glue/FrequencyWording.java"
+    ],
+    "classes": [
+      "org.apache.commons.math3.stat.FrequencyWording"
+    ],
+    "rewrites": {
+      "org.apache.commons.math3.stat.Frequency": {
+        "public void incrementValue(Comparable<?> v, long increment)": "if (v == null) {\n    throw new NullPointerException();\n}\nfinal Comparable<?> key = v instanceof Integer ? Long.valueOf(((Integer) v).longValue()) : v;\nif (!Tally.add(freqTable, key, increment)) {\n    throw new MathIllegalArgumentException(FrequencyWording.NOT_COMPARABLE, v.getClass().getName());\n}",
+        "public long getSumFreq()": "return Tally.total(freqTable);",
+        "public long getCount(Comparable<?> v)": "if (v == null) {\n    throw new NullPointerException();\n}\nreturn Tally.count(freqTable, v instanceof Integer ? Long.valueOf(((Integer) v).longValue()) : v);",
+        "public long getCumFreq(Comparable<?> v)": "if (Tally.total(freqTable) == 0) {\n    return 0;\n}\nif (v == null) {\n    throw new NullPointerException();\n}\nreturn Tally.upTo(freqTable, v instanceof Integer ? Long.valueOf(((Integer) v).longValue()) : v);",
+        "public List<Comparable<?>> getMode()": "return Tally.modes(freqTable);",
+        "public void merge(final Frequency other)": "if (other == null) {\n    throw new NullArgumentException(FrequencyWording.NULL_NOT_ALLOWED);\n}\nfinal Iterator<Map.Entry<Comparable<?>, Long>> iter = other.entrySetIterator();\nwhile (iter.hasNext()) {\n    final Map.Entry<Comparable<?>, Long> entry = iter.next();\n    incrementValue(entry.getKey(), entry.getValue().longValue());\n}"
+      }
+    }
+  },
+  "children": {
+    "N24": {
+      "interface": [
+        "org.apache.commons.math3.stat.Tally.add(Ljava/util/SortedMap;Ljava/lang/Comparable;J)Z",
+        "org.apache.commons.math3.stat.Tally.count(Ljava/util/SortedMap;Ljava/lang/Object;)J",
+        "org.apache.commons.math3.stat.Tally.total(Ljava/util/SortedMap;)J",
+        "org.apache.commons.math3.stat.Tally.upTo(Ljava/util/SortedMap;Ljava/lang/Comparable;)J",
+        "org.apache.commons.math3.stat.Tally.modes(Ljava/util/SortedMap;)Ljava/util/List;"
+      ],
+      "owns": [
+        "the arithmetic of a frequency table: raising a count, reading one, the total, the counts up to a key, the keys of the largest count"
+      ],
+      "contract": {
+        "lean": "contracts/Tally.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W11/lean/Freq.lean"
+        ],
+        "cases": "contracts/tally.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Tally.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.stat.Tally"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/TallyOracle.java"
+    ],
+    "class": "examples.math3.w11.TallyOracle"
+  }
+}
