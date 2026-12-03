@@ -44,6 +44,22 @@ def _policy_value(run, rel, rev):
         return None
 
 
+def _person_approved_before(run, top, sha):
+    """Did any version of roots.lock before commit `sha` carry a person's approval?"""
+    rel = os.path.relpath(run.p("roots.lock"), top)
+    log = subprocess.run(["git", "-C", run.dir, "log", "--format=%H", f"{sha}^", "--", rel],
+                         capture_output=True, text=True)
+    for c in log.stdout.split():
+        r = subprocess.run(["git", "-C", run.dir, "show", f"{c}:{rel}"], capture_output=True, text=True)
+        try:
+            a = canon.json.loads(r.stdout).get("approval") if r.returncode == 0 else None
+        except ValueError:
+            a = None
+        if a and a.get("by") != machine.AUTOMATIC_BY:
+            return True
+    return False
+
+
 def _left_a_person(run):
     """A run that a person approved under an opt-in human gate leaves it only by that
     person's signed commit: otherwise an agent could switch it to automatic and approve
@@ -58,14 +74,8 @@ def _left_a_person(run):
     for sha in log.stdout.split():                 # newest first
         now, before = _policy_value(run, rel, sha), _policy_value(run, rel, sha + "^")
         if now == "automatic" and before in ("signed-commit", "github-merge"):
-            r = subprocess.run(["git", "-C", run.dir, "show", f"{sha}^:{os.path.relpath(run.p('roots.lock'), top)}"],
-                               capture_output=True, text=True)
-            try:
-                a = canon.json.loads(r.stdout).get("approval") if r.returncode == 0 else None
-            except ValueError:
-                a = None
-            if not a or a.get("by") == machine.AUTOMATIC_BY:
-                return []                          # no person had approved: nothing of theirs is undone
+            if not _person_approved_before(run, top, sha):
+                return []                          # no person ever approved: nothing of theirs is undone
             ok, why = gates.git_human_gate(run.dir, run.p("run.json"), "gate-policy", at=sha)
             return [] if ok else [f"run.json: {sha[:12]} switched a person-approved run to automatic "
                                   f"without their signed commit ({why})"]
@@ -268,8 +278,10 @@ def replay_compare(run):
                         roots = r.roots()
                         roots["approval"], roots["status"] = approval, "approved"
                         r.write("roots.lock", roots)
-                elif cmd == "approve" and last_h is not None and e["step"] < last_h:
-                    r.log({k: v for k, v in e.items() if k != "step"})   # it approved an earlier harvest
+                elif cmd == "approve" and ((last_h is not None and e["step"] < last_h) or not machine.automatic(r)):
+                    # it approved an earlier harvest, or the run has since opted into a person's
+                    # gate, whose approval the harvest step above restored
+                    r.log({k: v for k, v in e.items() if k != "step"})
                 elif cmd == "approve":
                     machine.approve_roots(r, e["by"])
                 elif cmd in ("freeze", "leaf"):

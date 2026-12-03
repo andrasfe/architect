@@ -461,17 +461,34 @@ class AutomaticApproval(unittest.TestCase):
         run.write("roots.lock", roots)
         os.remove(run.p("roots.lock.bak"))
         self.assertTrue(machine.roots_approved(run)[0])
-        # run.json changes before any split: harvest again on it, then approve the new result
+        # a harvest input file counts as drift too
+        obs = run.p("harvest", "observations.json")
+        was = read(obs)
+        write(obs, json.dumps(dict(json.loads(was), _drift=1)))
+        self.assertEqual(machine.decide(run)["action"], "harvest")
+        write(obs, was)
+        self.assertTrue(machine.roots_approved(run)[0])
+        # run.json changes before any split: harvest again on it, then approve the new result,
+        # with the new budget
         cfg = json.loads(read(run.p("run.json")))
-        write(run.p("run.json"), json.dumps(dict(cfg, seed=cfg["seed"] + 1), indent=2) + "\n")
+        write(run.p("run.json"), json.dumps(dict(cfg, seed=cfg["seed"] + 1, budget_per_node=7), indent=2) + "\n")
         run = Run(d)
         self.assertEqual(machine.decide(run)["action"], "harvest")
         _, key = machine.run_loop(run)
         self.assertEqual(key, "await-proposal")
         self.assertEqual([e["cmd"] for e in run.log_entries()], ["harvest", "approve", "harvest", "approve"])
         self.assertEqual(run.roots()["decided_on"], machine.decided_digest(run, run.roots()))
+        self.assertEqual(run.budget()["limit"], 7)
         v = verify.verify(run, full=True)
         self.assertTrue(v["ok"], v["problems"])
+        # opting into a person's gate afterwards still replays (only the signature is missing)
+        o = os.path.join(tmp, "optin")
+        shutil.copytree(d, o)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(cli.main(["--run", o, "approve", "roots", "--by", "alice", "--gate", "signed-commit"]), 0)
+        v = verify.verify(Run(o), full=True)
+        self.assertFalse([p for p in v["problems"] if p.startswith("replay")], v["problems"])
+        self.assertEqual(Run(o).roots()["approval"]["by"], "alice")
         # someone other than architect cannot approve an automatic run
         with contextlib.redirect_stdout(io.StringIO()):
             code = cli.main(["--run", d, "approve", "roots", "--by", "alice"])

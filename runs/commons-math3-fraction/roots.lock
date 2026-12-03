@@ -24,7 +24,7 @@
     "serialization": "unobservable",
     "stack_traces": "unobservable"
   },
-  "decided_on": "297756fdca701b248d98ce88c63c2d46fbd28f59033ddba5b1a8762a731db243",
+  "decided_on": "17fcc0c8f319b78026a179fdbf998da414105ecf95c9c6e0010b523b9fc36365",
   "digest_kind": "source-closure-v1",
   "harvest_gates": {
     "elaborate_statement": {

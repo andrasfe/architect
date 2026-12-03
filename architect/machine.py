@@ -318,13 +318,18 @@ def automatic(run):
 
 
 def decided_digest(run, roots):
-    """What the harvest decided the roots on: the statements and their checks, the boundary,
-    the run's configuration (pinned inputs, seed) and the jvm2lean pin, but not who approves."""
+    """What the harvest decided the roots on: the statements and their checks, the harvest's
+    own input files (statements.json, evidence.json, observations.json), the boundary, the
+    run's configuration (pinned inputs, seed, budget) and the jvm2lean pin, but not who
+    approves."""
     return canon.digest_obj({"statements": {r: {k: v for k, v in st.items() if k != "tier"}
                                             for r, st in roots["statements"].items()},
                              "oracle_class": roots["oracle_class"], "jvm2lean": roots.get("jvm2lean"),
                              "observation_completeness": roots.get("observation_completeness"),
                              "boundary": run.boundary(),
+                             "harvest": {f: canon.sha256_text(canon.normalized_text(run.p("harvest", f)))
+                                         for f in ("statements.json", "evidence.json", "observations.json")
+                                         if os.path.exists(run.p("harvest", f))},
                              "run": {k: v for k, v in run.config.items() if k != "human_gate"}})
 
 
@@ -595,17 +600,18 @@ def harvest(run):
     rg = _root_grades(run, e2e, "G1")
     for rid in statements:
         statements[rid]["tier"] = "theorem" if rg[rid] == "G4" else "check"
-    roots["status"] = "unapproved"
-    roots["decided_on"] = decided_digest(run, roots)
-    run.write("roots.lock", roots)
     run.write("tree.lock", tree)
     write_hybrid(run, 0, hashes, e2e, "the original program")
     gl = {"obligations": {f"root:{r}": {"node": ROOT_NODE, "kind": "root", "grade": g,
                                          "basis": {}, "gates": _gate_states(e2e, r)} for r, g in rg.items()},
           "retired": {}}
     run.write("grades.lock", gl)
-    run.write("budget.json", run.budget())
+    run.write("budget.json", {"limit": run.config.get("budget_per_node", 3), "used": {}})   # nothing used before split work
     step = run.log({"cmd": "harvest", "roots": sorted(statements), "grades": rg, "hybrid": 0})
+    # decided only once the harvest is in the log: a crash before this leaves "deciding"
+    roots["status"] = "unapproved"
+    roots["decided_on"] = decided_digest(run, roots)
+    run.write("roots.lock", roots)
     if automatic(run) and not getattr(run, "replaying", False):
         approve_roots(run, AUTOMATIC_BY)      # a replay approves where the log says it did
     return step

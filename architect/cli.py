@@ -122,7 +122,12 @@ def cmd_approve(run, args):
         d = machine.decide(run)
         r, key = machine.step(run) if d["action"] in ("approve", "harvest") else \
             ({"result": "rejected", "gate": "state", "explanation": d.get("why", "nothing to approve")}, "rejected")
-        return _out(args, r, _human_action(r) if key == "ok" else _short(r, 2000), machine.EXIT[key])
+        msg = _human_action(r) if key == "ok" else _short(r, 2000)
+        if gate and key == "ok":
+            msg += ("\nIf a person approved this run under an opt-in gate, the switch needs their signed commit:  "
+                    f"git add {run.rel(run.p('run.json'))} {run.rel(run.p('roots.lock'))} "
+                    f"{run.rel(run.p('runlog.jsonl'))} && git commit -S -m 'switch to automatic approvals'")
+        return _out(args, r, msg, machine.EXIT[key])
     a = machine.approve_roots(run, args.by)
     if getattr(args, "gate", None):
         nxt = (f"Now commit these two files, signed (a gate switch needs your own signature):  "
