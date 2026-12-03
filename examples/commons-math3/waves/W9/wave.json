@@ -1,0 +1,385 @@
+{
+  "_doc": "Wave W9 of the Commons Math system run: Precision's comparisons of doubles (within ulps, an absolute or a relative tolerance, compareTo) and representableDelta, and MathUtils' scalar helpers (Double.equals, reduce, copySign on int and long, checkFinite). Rounding (Precision.round, which goes through Double.toString and BigDecimal) and the float variants come later.",
+  "name": "W9",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.util.MathUtils.checkFinite(D)V",
+      "org.apache.commons.math3.util.MathUtils.checkFinite([D)V",
+      "org.apache.commons.math3.util.MathUtils.copySign(II)I",
+      "org.apache.commons.math3.util.MathUtils.copySign(JJ)J",
+      "org.apache.commons.math3.util.MathUtils.equals(DD)Z",
+      "org.apache.commons.math3.util.MathUtils.reduce(DDD)D",
+      "org.apache.commons.math3.util.Precision.compareTo(DDD)I",
+      "org.apache.commons.math3.util.Precision.compareTo(DDI)I",
+      "org.apache.commons.math3.util.Precision.equals(DD)Z",
+      "org.apache.commons.math3.util.Precision.equals(DDD)Z",
+      "org.apache.commons.math3.util.Precision.equals(DDI)Z",
+      "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DD)Z",
+      "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DDD)Z",
+      "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DDI)Z",
+      "org.apache.commons.math3.util.Precision.equalsWithRelativeTolerance(DDD)Z",
+      "org.apache.commons.math3.util.Precision.representableDelta(DD)D"
+    ],
+    "types": [
+      "org.apache.commons.math3.exception.MathArithmeticException",
+      "org.apache.commons.math3.exception.NotFiniteNumberException"
+    ],
+    "observers": [],
+    "exceptions": [
+      "org.apache.commons.math3.exception.MathArithmeticException",
+      "org.apache.commons.math3.exception.NotFiniteNumberException"
+    ]
+  },
+  "group": {
+    "oracle_class": "examples.math3.w9.CompareOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R77": {
+      "lean": "statements/R77.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "lean/Cmp.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.Precision.equals(DDI)Z",
+        "org.apache.commons.math3.util.Precision.equals(DD)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DDI)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DD)Z"
+      ],
+      "evidence": [
+        "E808",
+        "E804",
+        "E805",
+        "E809"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w9/CompareOracle.java"
+      ]
+    },
+    "R78": {
+      "lean": "statements/R78.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "lean/Cmp.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.Precision.equals(DDD)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DDD)Z"
+      ],
+      "evidence": [
+        "E803",
+        "E807"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w9/CompareOracle.java"
+      ]
+    },
+    "R79": {
+      "lean": "statements/R79.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "lean/Cmp.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.Precision.equalsWithRelativeTolerance(DDD)Z"
+      ],
+      "evidence": [
+        "E806"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w9/CompareOracle.java"
+      ]
+    },
+    "R80": {
+      "lean": "statements/R80.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "lean/Cmp.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.Precision.compareTo(DDD)I",
+        "org.apache.commons.math3.util.Precision.compareTo(DDI)I"
+      ],
+      "evidence": [
+        "E801",
+        "E802"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w9/CompareOracle.java"
+      ]
+    },
+    "R81": {
+      "lean": "statements/R81.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "lean/Cmp.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.Precision.representableDelta(DD)D",
+        "org.apache.commons.math3.util.MathUtils.reduce(DDD)D"
+      ],
+      "evidence": [
+        "E810",
+        "E812"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w9/CompareOracle.java"
+      ]
+    },
+    "R82": {
+      "lean": "statements/R82.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "lean/Cmp.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathUtils.equals(DD)Z",
+        "org.apache.commons.math3.util.MathUtils.copySign(II)I",
+        "org.apache.commons.math3.util.MathUtils.copySign(JJ)J"
+      ],
+      "evidence": [
+        "E811",
+        "E813",
+        "E814"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w9/CompareOracle.java"
+      ]
+    },
+    "R83": {
+      "lean": "statements/R83.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "lean/Cmp.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathUtils.checkFinite(D)V",
+        "org.apache.commons.math3.util.MathUtils.checkFinite([D)V"
+      ],
+      "evidence": [
+        "E815",
+        "E816"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w9/CompareOracle.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E801",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "lines": [
+        94,
+        103
+      ],
+      "quote": "Compares two numbers given some amount of allowed error. @param x the first number @param y the second number @param eps the amount of error to allow when checking for equality @return <ul><li>0 if {@link #equals(double, double, double) equals(x, y, eps)}</li> <li>&lt; 0 if !{@link #equals(double, double, double) equals(x, y, eps)} &amp;&amp; x &lt; y</li> <li>> 0 if !{@link #equals(double, double, double) equals(x, y, eps)} &amp;&amp; x > y or either argument is NaN</li></ul>"
+    },
+    {
+      "id": "E802",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "lines": [
+        114,
+        130
+      ],
+      "quote": "Compares two numbers given some amount of allowed error. Two float numbers are considered equal if there are {@code (maxUlps - 1)} (or fewer) floating point numbers between them, i.e. two adjacent floating point numbers are considered equal. Adapted from <a href=\"http://randomascii.wordpress.com/2012/02/25/comparing-floating-point-numbers-2012-edition/\"> Bruce Dawson</a>. Returns \u2026 @return <ul><li>0 if {@link #equals(double, double, int) equals(x, y, maxUlps)}</li> <li>&lt; 0 if !{@link #equals(double, double, int) equals(x, y, maxUlps)} &amp;&amp; x &lt; y</li> <li>&gt; 0 if !{@link #equals(double, double, int) equals(x, y, maxUlps)} &amp;&amp; x > y or either argument is NaN</li></ul>"
+    },
+    {
+      "id": "E803",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "lines": [
+        288,
+        298
+      ],
+      "quote": "Returns {@code true} if there is no double value strictly between the arguments or the difference between them is within the range of allowed error (inclusive). Returns {@code false} if either of the arguments is NaN. @param x First value. @param y Second value. @param eps Amount of allowed absolute error. @return {@code true} if the values are two adjacent floating point numbers or they are within range of each other."
+    },
+    {
+      "id": "E804",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "lines": [
+        263,
+        269
+      ],
+      "quote": "Returns true iff they are equal as defined by {@link #equals(double,double,int) equals(x, y, 1)}. @param x first value @param y second value @return {@code true} if the values are equal."
+    },
+    {
+      "id": "E805",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "lines": [
+        275,
+        282
+      ],
+      "quote": "Returns true if the arguments are both NaN or they are equal as defined by {@link #equals(double,double) equals(x, y, 1)}. @param x first value @param y second value @return {@code true} if the values are equal or both are NaN. @since 2.2"
+    },
+    {
+      "id": "E806",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "lines": [
+        304,
+        315
+      ],
+      "quote": "Returns {@code true} if there is no double value strictly between the arguments or the relative difference between them is less than or equal to the given tolerance. Returns {@code false} if either of the arguments is NaN. @param x First value. @param y Second value. @param eps Amount of allowed relative error. @return {@code true} if the values are two adjacent floating point numbers or they are within range of each other. @since 3.1"
+    },
+    {
+      "id": "E807",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "lines": [
+        328,
+        337
+      ],
+      "quote": "Returns true if the arguments are both NaN, are equal or are within the range of allowed error (inclusive). @param x first value @param y second value @param eps the amount of absolute error to allow. @return {@code true} if the values are equal or within range of each other, or both are NaN. @since 2.2"
+    },
+    {
+      "id": "E808",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "lines": [
+        343,
+        362
+      ],
+      "quote": "Returns true if the arguments are equal or within the range of allowed error (inclusive). <p> Two float numbers are considered equal if there are {@code (maxUlps - 1)} (or fewer) floating point numbers between them, i.e. two adjacent floating point numbers are considered equal. </p> <p> Adapted from <a href=\"http://randomascii.wordpress.com/2012/02/25/comparing-floating-point-numbers-2012-edition/\"> Bruce Dawson</a>. Returns {@code false} if either of the arguments is NaN. </p> @param x first value @param y second value @param maxUlps {@code (maxUlps - 1)} is the number of \u2026 @return {@code true} if there are fewer than {@code maxUlps} floating point values between {@code x} and {@code y}."
+    },
+    {
+      "id": "E809",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "lines": [
+        397,
+        407
+      ],
+      "quote": "Returns true if both arguments are NaN or if they are equal as defined by {@link #equals(double,double,int) equals(x, y, maxUlps)}. @param x first value @param y second value @param maxUlps {@code (maxUlps - 1)} is the number of floating point values between {@code x} and {@code y}. @return {@code true} if both arguments are NaN or if there are less than {@code maxUlps} floating point values between {@code x} and {@code y}. @since 2.2"
+    },
+    {
+      "id": "E810",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "lines": [
+        590,
+        602
+      ],
+      "quote": "Computes a number {@code delta} close to {@code originalDelta} with the property that <pre><code> x + delta - x </code></pre> is exactly machine-representable. This is useful when computing numerical derivatives, in order to reduce roundoff errors. @param x Value. @param originalDelta Offset value. @return a number {@code delta} so that {@code x + delta} and {@code x} differ by a representable floating number."
+    },
+    {
+      "id": "E811",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathUtils.java",
+      "lines": [
+        67,
+        73
+      ],
+      "quote": "Returns {@code true} if the values are equal according to semantics of {@link Double#equals(Object)}. @param x Value @param y Value @return {@code new Double(x).equals(new Double(y))}"
+    },
+    {
+      "id": "E812",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathUtils.java",
+      "lines": [
+        135,
+        149
+      ],
+      "quote": "<p>Reduce {@code |a - offset|} to the primary interval {@code [0, |period|)}.</p> <p>Specifically, the value returned is <br/> {@code a - |period| * floor((a - offset) / |period|) - offset}.</p> <p>If any of the parameters are {@code NaN} or infinite, the result is {@code NaN}.</p> @param a Value to reduce. @param period Period. @param offset Value that will be mapped to {@code 0}. @return the value, within the interval {@code [0 |period|)}, that corresponds to {@code a}."
+    },
+    {
+      "id": "E813",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathUtils.java",
+      "lines": [
+        204,
+        212
+      ],
+      "quote": "Returns the first argument with the sign of the second argument. @param magnitude Magnitude of the returned value. @param sign Sign of the returned value. @return a value with magnitude equal to {@code magnitude} and with the same sign as the {@code sign} argument. @throws MathArithmeticException if {@code magnitude == Integer.MIN_VALUE} and {@code sign >= 0}."
+    },
+    {
+      "id": "E814",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathUtils.java",
+      "lines": [
+        227,
+        235
+      ],
+      "quote": "Returns the first argument with the sign of the second argument. @param magnitude Magnitude of the returned value. @param sign Sign of the returned value. @return a value with magnitude equal to {@code magnitude} and with the same sign as the {@code sign} argument. @throws MathArithmeticException if {@code magnitude == Long.MIN_VALUE} and {@code sign >= 0}."
+    },
+    {
+      "id": "E815",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathUtils.java",
+      "lines": [
+        249,
+        254
+      ],
+      "quote": "Check that the argument is a real number. @param x Argument. @throws NotFiniteNumberException if {@code x} is not a finite real number."
+    },
+    {
+      "id": "E816",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathUtils.java",
+      "lines": [
+        263,
+        268
+      ],
+      "quote": "Check that all the elements are real numbers. @param val Arguments. @throws NotFiniteNumberException if any values of the array is not a finite real number."
+    }
+  ],
+  "observations": {
+    "Precision and MathUtils scalar helpers (W9)": {
+      "value": "pinned bit for bit (doubles as Double.equals, booleans and ints exactly; compareTo by the sign of its result): the distance in ulps on the bit patterns, |y - x| and the relative difference in Java double arithmetic, the reduce and representableDelta formulas",
+      "exception type": "pinned exactly: MathArithmeticException for copySign of the minimum value with a non-negative sign, NotFiniteNumberException for an infinite or NaN value",
+      "open": "maxUlps = 0 with the same double or the two zeros (the Javadoc counts -1 doubles between, so false; the code says true), checkFinite of a null array",
+      "arguments": "pinned: left as they were",
+      "exception message": "free (unobservable channel)",
+      "effects": "none"
+    }
+  }
+}

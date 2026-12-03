@@ -1,0 +1,79 @@
+{
+  "kind": "split",
+  "rationale": "Precision builds each comparison on another (compareTo on equals(x, y, eps) on equals(x, y, 1) on equals(x, y, maxUlps)), with the ulp distance computed on raw bits against two private constants and a sign mask, and MathUtils mixes its argument rules (the minimum value in copySign, non-finite values in checkFinite) with the arithmetic and builds messages from LocalizedFormats. The split keeps the rules in the glue, visible in each entry (NaN handling of the IncludingNaN variants, the sign of compareTo, the copySign overflow, the checkFinite throws), and moves the arithmetic into one child with no state, N20 Closeness: the distance in ulps written out once (total, for any maxUlps, and without overflowing a long), the absolute and relative tolerances, representableDelta, reduce, the sign copy and the first non-finite entry. The exception messages keep the original's wording (Wording). Results are the same bit for bit, also where the roots leave the outcome open (maxUlps = 0 for the same double): the child computes the original's distance for every maxUlps. checkFinite of a null array throws NullPointerException before calling the child, as the original does.",
+  "glue": {
+    "sources": [
+      "glue/Wording.java"
+    ],
+    "classes": [
+      "org.apache.commons.math3.util.Wording"
+    ],
+    "rewrites": {
+      "org.apache.commons.math3.util.Precision": {
+        "public static int compareTo(double x, double y, double eps)": "if (Closeness.withinUlps(x, y, 1) || Closeness.absWithin(x, y, eps)) {\n    return 0;\n}\nreturn x < y ? -1 : 1;",
+        "public static int compareTo(final double x, final double y, final int maxUlps)": "if (Closeness.withinUlps(x, y, maxUlps)) {\n    return 0;\n}\nreturn x < y ? -1 : 1;",
+        "public static boolean equals(double x, double y)": "return Closeness.withinUlps(x, y, 1);",
+        "public static boolean equalsIncludingNaN(double x, double y)": "if (Double.isNaN(x) || Double.isNaN(y)) {\n    return Double.isNaN(x) && Double.isNaN(y);\n}\nreturn Closeness.withinUlps(x, y, 1);",
+        "public static boolean equals(double x, double y, double eps)": "return Closeness.withinUlps(x, y, 1) || Closeness.absWithin(x, y, eps);",
+        "public static boolean equalsWithRelativeTolerance(double x, double y, double eps)": "return Closeness.withinUlps(x, y, 1) || Closeness.relWithin(x, y, eps);",
+        "public static boolean equalsIncludingNaN(double x, double y, double eps)": "if (Double.isNaN(x) && Double.isNaN(y)) {\n    return true;\n}\nreturn Closeness.withinUlps(x, y, 1) || Closeness.absWithin(x, y, eps);",
+        "public static boolean equals(final double x, final double y, final int maxUlps)": "return Closeness.withinUlps(x, y, maxUlps);",
+        "public static boolean equalsIncludingNaN(double x, double y, int maxUlps)": "if (Double.isNaN(x) || Double.isNaN(y)) {\n    return Double.isNaN(x) && Double.isNaN(y);\n}\nreturn Closeness.withinUlps(x, y, maxUlps);",
+        "public static double representableDelta(double x,": "return Closeness.shift(x, originalDelta);"
+      },
+      "org.apache.commons.math3.util.MathUtils": {
+        "public static boolean equals(double x, double y)": "return Double.doubleToLongBits(x) == Double.doubleToLongBits(y);",
+        "public static double reduce(double a,": "return Closeness.reduce(a, period, offset);",
+        "public static int copySign(int magnitude, int sign)": "if (magnitude == Integer.MIN_VALUE && sign >= 0) {\n    throw new MathArithmeticException(Wording.OVERFLOW);\n}\nreturn Closeness.signed(magnitude, sign);",
+        "public static long copySign(long magnitude, long sign)": "if (magnitude == Long.MIN_VALUE && sign >= 0) {\n    throw new MathArithmeticException(Wording.OVERFLOW);\n}\nreturn Closeness.signed(magnitude, sign);",
+        "public static void checkFinite(final double x)": "if (Double.isInfinite(x) || Double.isNaN(x)) {\n    throw new NotFiniteNumberException(x);\n}",
+        "public static void checkFinite(final double[] val)": "if (val == null) {\n    throw new NullPointerException();\n}\nfinal int i = Closeness.firstNonFinite(val);\nif (i >= 0) {\n    throw new NotFiniteNumberException(Wording.ARRAY_ELEMENT, val[i], i);\n}"
+      }
+    }
+  },
+  "children": {
+    "N20": {
+      "interface": [
+        "org.apache.commons.math3.util.Closeness.withinUlps(DDI)Z",
+        "org.apache.commons.math3.util.Closeness.absWithin(DDD)Z",
+        "org.apache.commons.math3.util.Closeness.relWithin(DDD)Z",
+        "org.apache.commons.math3.util.Closeness.shift(DD)D",
+        "org.apache.commons.math3.util.Closeness.reduce(DDD)D",
+        "org.apache.commons.math3.util.Closeness.signed(II)I",
+        "org.apache.commons.math3.util.Closeness.signed(JJ)J",
+        "org.apache.commons.math3.util.Closeness.firstNonFinite([D)I"
+      ],
+      "owns": [
+        "comparison of doubles in ulps and within absolute and relative tolerances, and the scalar arithmetic of reduce, representableDelta and copySign",
+        "the scan of a double array for its first infinite or NaN entry"
+      ],
+      "contract": {
+        "lean": "contracts/Closeness.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W9/lean/Cmp.lean"
+        ],
+        "cases": "contracts/closeness.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Closeness.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.util.Closeness"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/ClosenessOracle.java"
+    ],
+    "class": "examples.math3.w9.ClosenessOracle"
+  }
+}

@@ -165,7 +165,23 @@
     "org.apache.commons.math3.util.MathArrays.scale(D[D)[D",
     "org.apache.commons.math3.util.MathArrays.scaleInPlace(D[D)V",
     "org.apache.commons.math3.util.MathArrays.sequence(III)[I",
-    "org.apache.commons.math3.util.MathArrays.unique([D)[D"
+    "org.apache.commons.math3.util.MathArrays.unique([D)[D",
+    "org.apache.commons.math3.util.MathUtils.checkFinite(D)V",
+    "org.apache.commons.math3.util.MathUtils.checkFinite([D)V",
+    "org.apache.commons.math3.util.MathUtils.copySign(II)I",
+    "org.apache.commons.math3.util.MathUtils.copySign(JJ)J",
+    "org.apache.commons.math3.util.MathUtils.equals(DD)Z",
+    "org.apache.commons.math3.util.MathUtils.reduce(DDD)D",
+    "org.apache.commons.math3.util.Precision.compareTo(DDD)I",
+    "org.apache.commons.math3.util.Precision.compareTo(DDI)I",
+    "org.apache.commons.math3.util.Precision.equals(DD)Z",
+    "org.apache.commons.math3.util.Precision.equals(DDD)Z",
+    "org.apache.commons.math3.util.Precision.equals(DDI)Z",
+    "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DD)Z",
+    "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DDD)Z",
+    "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DDI)Z",
+    "org.apache.commons.math3.util.Precision.equalsWithRelativeTolerance(DDD)Z",
+    "org.apache.commons.math3.util.Precision.representableDelta(DD)D"
   ],
   "exceptions": [
     "org.apache.commons.math3.exception.MathArithmeticException",
@@ -178,7 +194,8 @@
     "org.apache.commons.math3.exception.NoDataException",
     "org.apache.commons.math3.exception.NumberIsTooSmallException",
     "org.apache.commons.math3.exception.OutOfRangeException",
-    "org.apache.commons.math3.linear.MatrixDimensionMismatchException"
+    "org.apache.commons.math3.linear.MatrixDimensionMismatchException",
+    "org.apache.commons.math3.exception.NotFiniteNumberException"
   ],
   "observers": [
     "org.apache.commons.math3.fraction.Fraction.getNumerator()I",
@@ -212,6 +229,7 @@
     "org.apache.commons.math3.linear.ArrayRealVector",
     "org.apache.commons.math3.linear.RealVector",
     "org.apache.commons.math3.linear.Array2DRowRealMatrix",
-    "org.apache.commons.math3.linear.MatrixDimensionMismatchException"
+    "org.apache.commons.math3.linear.MatrixDimensionMismatchException",
+    "org.apache.commons.math3.exception.NotFiniteNumberException"
   ]
 }

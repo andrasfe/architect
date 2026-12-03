@@ -1,7 +1,7 @@
 {
   "approval": {
     "by": "architect",
-    "digest": "3bec17d16711e8e92d7faa66ead32a05fcd15e1f7d4a24431fafbe6a6dbd37a0",
+    "digest": "e4f5f0d9e5c06f817ac201a524c6d7f1d8c113d672c80eba18cd6718b672be0e",
     "policy": "automatic",
     "statements": {
       "R1": "ff617f231805e05862a4d4a9341f42489881f325f26252c2c6bbc2178a179933",
@@ -78,7 +78,14 @@
       "R74": "7386340a70eef3fa6c834c3780a4706ffde28ecf21185065ed73344ed283eaf4",
       "R75": "89ef37b63a4fce49f98f7bc5e361833d6bc22c6c6ce08555b57b5f085180570a",
       "R76": "3bd61d0b1405fe742e3b0e224fcfefc185f70f5eb95cc0967eca6025885cb395",
+      "R77": "7df0baf4ebd1d34631a10c6c36ef2fd27df0d8d6e1b9d08468e1e78a8b5f0224",
+      "R78": "bde92abfe3341b9f857c27009cedda7f1051577e21caeee9cc97890226896e70",
+      "R79": "22131c04fbbb11d3ab1c6569de4b0c562d9af77202f44e610542f42dcd9c7569",
       "R8": "95a5166e765d32fc59124fee30c10418373a3a39690d60a34004b51eec7420f3",
+      "R80": "7499f212322b014786308246f90e657bb0ac40583c76c1c700728010bcee45ad",
+      "R81": "5275a9661dab9a631a920121cd903c8693844bea68e6a77ed9615364080b0bd1",
+      "R82": "9fbe08ea6699f2ce00da62b849f7b94e266ac0e43bb81d997ea6a5b9bed96ca0",
+      "R83": "47d092debb6a3ba9efcafc0407ecd2206e97401164faa3a8e01473fd700e22f9",
       "R9": "4a209ad24d34707417e88eae89d3a6d81657308693b4b3857988ae9ac6051f09"
     }
   },
@@ -114,6 +121,10 @@
     {
       "cases": "harvest/waves/W8/cases.json",
       "oracle_class": "examples.math3.w8.ArraysOracle"
+    },
+    {
+      "cases": "harvest/waves/W9/cases.json",
+      "oracle_class": "examples.math3.w9.CompareOracle"
     }
   ],
   "channels": {
@@ -291,7 +302,23 @@
         "org.apache.commons.math3.util.MathArrays.scale(D[D)[D",
         "org.apache.commons.math3.util.MathArrays.scaleInPlace(D[D)V",
         "org.apache.commons.math3.util.MathArrays.sequence(III)[I",
-        "org.apache.commons.math3.util.MathArrays.unique([D)[D"
+        "org.apache.commons.math3.util.MathArrays.unique([D)[D",
+        "org.apache.commons.math3.util.MathUtils.checkFinite(D)V",
+        "org.apache.commons.math3.util.MathUtils.checkFinite([D)V",
+        "org.apache.commons.math3.util.MathUtils.copySign(II)I",
+        "org.apache.commons.math3.util.MathUtils.copySign(JJ)J",
+        "org.apache.commons.math3.util.MathUtils.equals(DD)Z",
+        "org.apache.commons.math3.util.MathUtils.reduce(DDD)D",
+        "org.apache.commons.math3.util.Precision.compareTo(DDD)I",
+        "org.apache.commons.math3.util.Precision.compareTo(DDI)I",
+        "org.apache.commons.math3.util.Precision.equals(DD)Z",
+        "org.apache.commons.math3.util.Precision.equals(DDD)Z",
+        "org.apache.commons.math3.util.Precision.equals(DDI)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DD)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DDD)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DDI)Z",
+        "org.apache.commons.math3.util.Precision.equalsWithRelativeTolerance(DDD)Z",
+        "org.apache.commons.math3.util.Precision.representableDelta(DD)D"
       ],
       "exceptions": [
         "org.apache.commons.math3.exception.MathArithmeticException",
@@ -304,7 +331,8 @@
         "org.apache.commons.math3.exception.NoDataException",
         "org.apache.commons.math3.exception.NumberIsTooSmallException",
         "org.apache.commons.math3.exception.OutOfRangeException",
-        "org.apache.commons.math3.linear.MatrixDimensionMismatchException"
+        "org.apache.commons.math3.linear.MatrixDimensionMismatchException",
+        "org.apache.commons.math3.exception.NotFiniteNumberException"
       ],
       "observers": [
         "org.apache.commons.math3.fraction.Fraction.getNumerator()I",
@@ -338,7 +366,8 @@
         "org.apache.commons.math3.linear.ArrayRealVector",
         "org.apache.commons.math3.linear.RealVector",
         "org.apache.commons.math3.linear.Array2DRowRealMatrix",
-        "org.apache.commons.math3.linear.MatrixDimensionMismatchException"
+        "org.apache.commons.math3.linear.MatrixDimensionMismatchException",
+        "org.apache.commons.math3.exception.NotFiniteNumberException"
       ]
     },
     "evidence": {
@@ -501,6 +530,22 @@
       "E726": "5ea8678a9cd7378a852de098aae38de25746f6dee8f8ce79cf37233f1997eff7",
       "E727": "c2e371274165c42bfc03b84be581bcdc82cf456cd35aa590eaad4ef9c1ed5654",
       "E8": "0b800e5c4cd2cb89d2dff4ff2f5959f721b38da25adb0d7ef7d5f4ff05782663",
+      "E801": "fecb97e76305ca993cc8d33780066eb137eb0cf3edcf8b07f37e251428d21ed0",
+      "E802": "487e4be86c74d7bbbbf0c8d20b96c18e2a8b023a75f14472d7baa447533cd814",
+      "E803": "d17594d505ca78171df4fb7209fb6fafa7afe61ee00a0335fe628ee9ab119d5f",
+      "E804": "be70678d75add8785d94a22e0f9098266ab71c155567ecd268b175f41fa26c6f",
+      "E805": "f18a58191a15ee1fa30cea59fa569e3a8ed64d20c5351286db7467b0d0859d41",
+      "E806": "9001102bf7cf15eecb87c45179fd09a3472fb138ab4e6b604e4896272b18bb96",
+      "E807": "d5547d0a1e9bac823c18aa491f65a372365cdea12cf1f62e7d47085e3e0b8f4c",
+      "E808": "4856630d1e4677097baacf504055132b72d75e140c94c02eff3ba8146e571218",
+      "E809": "c9342436960c4949761370952c16429b063768d530a978189e9e8d012032acfa",
+      "E810": "96edd787d715949b020afcffc4e956e5aa5628d70ca21e1bfc5ac0923444e13f",
+      "E811": "14a211e9aa668afc5d871335fbc4c3c8b93f1726574eec0a5710c8dcdb1d619a",
+      "E812": "dc8a80eb5b9db5d90130979a992523ac85cae7a5f6c6c303e4c8cd48cb8c7ff9",
+      "E813": "24cd7702dca369f48629c4f4dbce62bbed54dce3bd3446ddd90703b8906133e9",
+      "E814": "26b78af53872d16a7237ae8470bf323bb9bc68c69ed8c4275ed1f63e9c4ee3ec",
+      "E815": "5e7b3c8961c4c6fac230d47c7bec7129385a2a0d45d5b32828f98fb96ae9caec",
+      "E816": "68437124002da070fff82881a23768c286fec21ad05856e5b661f666e237b48e",
       "E9": "08337cf8ecf1f896660657f454fb96e83ae483a217e94c84bce84d13dfdef41e"
     },
     "run": {
@@ -524,7 +569,7 @@
       "seed": 20261202
     }
   },
-  "decided_on": "c792cdfd567d183cbf650a87c03dd78ca3d65876a80cc09ab1ef1383e4ae93f5",
+  "decided_on": "3a7b56e41dd7de0da9682c7e3fe9b98603d286e2b3703fe10449c834aba0481f",
   "digest_kind": "source-closure-v1",
   "harvest_gates": {
     "elaborate_statement": {
@@ -702,6 +747,22 @@
       "E726": "ok",
       "E727": "ok",
       "E8": "ok",
+      "E801": "ok",
+      "E802": "ok",
+      "E803": "ok",
+      "E804": "ok",
+      "E805": "ok",
+      "E806": "ok",
+      "E807": "ok",
+      "E808": "ok",
+      "E809": "ok",
+      "E810": "ok",
+      "E811": "ok",
+      "E812": "ok",
+      "E813": "ok",
+      "E814": "ok",
+      "E815": "ok",
+      "E816": "ok",
       "E9": "ok"
     },
     "forbid": "pass"
@@ -763,6 +824,14 @@
       "identity": "observed: returned arrays are fresh, never an argument or one of its rows",
       "open": "a null array the Javadoc does not cover; int distances where a step overflows; copyOf with a negative length, copyOfRange outside the source; natural and sequence with a negative size, start or stride or an entry outside int; unique of data holding both 0.0 and -0.0; normalizeArray with an infinite entry (the Javadoc names MathArithmeticException, the code throws MathIllegalArgumentException) or with a zero sum and an infinite or NaN target (both exceptions, no order)",
       "value": "pinned bit for bit (as Double.equals): element-wise formulas and left-to-right sums from 0 in Java double arithmetic, int results where no step overflows"
+    },
+    "Precision and MathUtils scalar helpers (W9)": {
+      "arguments": "pinned: left as they were",
+      "effects": "none",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned exactly: MathArithmeticException for copySign of the minimum value with a non-negative sign, NotFiniteNumberException for an infinite or NaN value",
+      "open": "maxUlps = 0 with the same double or the two zeros (the Javadoc counts -1 doubles between, so false; the code says true), checkFinite of a null array",
+      "value": "pinned bit for bit (doubles as Double.equals, booleans and ints exactly; compareTo by the sign of its result): the distance in ulps on the bit patterns, |y - x| and the relative difference in Java double arithmetic, the reduce and representableDelta formulas"
     },
     "StatUtils descriptive statistics (W5)": {
       "argument arrays": "pinned: left as they were",
@@ -2567,6 +2636,89 @@
       ],
       "tier": "check"
     },
+    "R77": {
+      "cases": "harvest/waves/W9/cases.json",
+      "check_digest": "793ef9a28d351f7200daff49c7c1ef77fd045a432d86ca1a8e49f3a05adf1b31",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W9/lean/Cmp.lean"
+      ],
+      "digest": "7df0baf4ebd1d34631a10c6c36ef2fd27df0d8d6e1b9d08468e1e78a8b5f0224",
+      "entries": [
+        "org.apache.commons.math3.util.Precision.equals(DDI)Z",
+        "org.apache.commons.math3.util.Precision.equals(DD)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DDI)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DD)Z"
+      ],
+      "evidence": [
+        "E808",
+        "E804",
+        "E805",
+        "E809"
+      ],
+      "lean": "harvest/waves/W9/statements/R77.lean",
+      "oracle_class": "examples.math3.w9.CompareOracle",
+      "oracle_sources": [
+        "harvest/waves/W9/oracle/examples/math3/w9/CompareOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R78": {
+      "cases": "harvest/waves/W9/cases.json",
+      "check_digest": "793ef9a28d351f7200daff49c7c1ef77fd045a432d86ca1a8e49f3a05adf1b31",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W9/lean/Cmp.lean"
+      ],
+      "digest": "bde92abfe3341b9f857c27009cedda7f1051577e21caeee9cc97890226896e70",
+      "entries": [
+        "org.apache.commons.math3.util.Precision.equals(DDD)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DDD)Z"
+      ],
+      "evidence": [
+        "E803",
+        "E807"
+      ],
+      "lean": "harvest/waves/W9/statements/R78.lean",
+      "oracle_class": "examples.math3.w9.CompareOracle",
+      "oracle_sources": [
+        "harvest/waves/W9/oracle/examples/math3/w9/CompareOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R79": {
+      "cases": "harvest/waves/W9/cases.json",
+      "check_digest": "793ef9a28d351f7200daff49c7c1ef77fd045a432d86ca1a8e49f3a05adf1b31",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W9/lean/Cmp.lean"
+      ],
+      "digest": "22131c04fbbb11d3ab1c6569de4b0c562d9af77202f44e610542f42dcd9c7569",
+      "entries": [
+        "org.apache.commons.math3.util.Precision.equalsWithRelativeTolerance(DDD)Z"
+      ],
+      "evidence": [
+        "E806"
+      ],
+      "lean": "harvest/waves/W9/statements/R79.lean",
+      "oracle_class": "examples.math3.w9.CompareOracle",
+      "oracle_sources": [
+        "harvest/waves/W9/oracle/examples/math3/w9/CompareOracle.java"
+      ],
+      "tier": "check"
+    },
     "R8": {
       "check_digest": "059fb28fc92f5ec8dce6ef498c5750cd13bad5f6e4e97539464eb0512acdd0cf",
       "depends": [
@@ -2584,6 +2736,116 @@
       "lean": "harvest/statements/R8.lean",
       "oracle_sources": [
         "harvest/oracle/examples/math3/RootOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R80": {
+      "cases": "harvest/waves/W9/cases.json",
+      "check_digest": "793ef9a28d351f7200daff49c7c1ef77fd045a432d86ca1a8e49f3a05adf1b31",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W9/lean/Cmp.lean"
+      ],
+      "digest": "7499f212322b014786308246f90e657bb0ac40583c76c1c700728010bcee45ad",
+      "entries": [
+        "org.apache.commons.math3.util.Precision.compareTo(DDD)I",
+        "org.apache.commons.math3.util.Precision.compareTo(DDI)I"
+      ],
+      "evidence": [
+        "E801",
+        "E802"
+      ],
+      "lean": "harvest/waves/W9/statements/R80.lean",
+      "oracle_class": "examples.math3.w9.CompareOracle",
+      "oracle_sources": [
+        "harvest/waves/W9/oracle/examples/math3/w9/CompareOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R81": {
+      "cases": "harvest/waves/W9/cases.json",
+      "check_digest": "793ef9a28d351f7200daff49c7c1ef77fd045a432d86ca1a8e49f3a05adf1b31",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W9/lean/Cmp.lean"
+      ],
+      "digest": "5275a9661dab9a631a920121cd903c8693844bea68e6a77ed9615364080b0bd1",
+      "entries": [
+        "org.apache.commons.math3.util.Precision.representableDelta(DD)D",
+        "org.apache.commons.math3.util.MathUtils.reduce(DDD)D"
+      ],
+      "evidence": [
+        "E810",
+        "E812"
+      ],
+      "lean": "harvest/waves/W9/statements/R81.lean",
+      "oracle_class": "examples.math3.w9.CompareOracle",
+      "oracle_sources": [
+        "harvest/waves/W9/oracle/examples/math3/w9/CompareOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R82": {
+      "cases": "harvest/waves/W9/cases.json",
+      "check_digest": "793ef9a28d351f7200daff49c7c1ef77fd045a432d86ca1a8e49f3a05adf1b31",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W9/lean/Cmp.lean"
+      ],
+      "digest": "9fbe08ea6699f2ce00da62b849f7b94e266ac0e43bb81d997ea6a5b9bed96ca0",
+      "entries": [
+        "org.apache.commons.math3.util.MathUtils.equals(DD)Z",
+        "org.apache.commons.math3.util.MathUtils.copySign(II)I",
+        "org.apache.commons.math3.util.MathUtils.copySign(JJ)J"
+      ],
+      "evidence": [
+        "E811",
+        "E813",
+        "E814"
+      ],
+      "lean": "harvest/waves/W9/statements/R82.lean",
+      "oracle_class": "examples.math3.w9.CompareOracle",
+      "oracle_sources": [
+        "harvest/waves/W9/oracle/examples/math3/w9/CompareOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R83": {
+      "cases": "harvest/waves/W9/cases.json",
+      "check_digest": "793ef9a28d351f7200daff49c7c1ef77fd045a432d86ca1a8e49f3a05adf1b31",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W9/lean/Cmp.lean"
+      ],
+      "digest": "47d092debb6a3ba9efcafc0407ecd2206e97401164faa3a8e01473fd700e22f9",
+      "entries": [
+        "org.apache.commons.math3.util.MathUtils.checkFinite(D)V",
+        "org.apache.commons.math3.util.MathUtils.checkFinite([D)V"
+      ],
+      "evidence": [
+        "E815",
+        "E816"
+      ],
+      "lean": "harvest/waves/W9/statements/R83.lean",
+      "oracle_class": "examples.math3.w9.CompareOracle",
+      "oracle_sources": [
+        "harvest/waves/W9/oracle/examples/math3/w9/CompareOracle.java"
       ],
       "tier": "check"
     },

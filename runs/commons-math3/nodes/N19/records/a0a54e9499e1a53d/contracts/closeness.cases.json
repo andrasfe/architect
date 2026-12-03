@@ -1,0 +1,264 @@
+{
+ "_doc": "Cases for N20 (Closeness): the doubles of W9 (signed zeros, neighbours of 1, subnormals, the largest finite, NaN, infinities), ulp counts from -2^31 to 2^31 - 1 (every n is in the precondition), ints and longs at their limits, double arrays of length 0 to 4; written-out cases for n < 1, the minimum value with a non-negative sign, and a zero period. More: distances of n and n + 1 ulps across zero at 2^31 - 1, both infinities, signed-zero and NaN tolerances.",
+ "domain": {
+  "doubles": [
+   "0.0",
+   "-0.0",
+   "1.0",
+   "-1.0",
+   "1.0000000000000002",
+   "0.9999999999999999",
+   "2.0",
+   "3.0",
+   "0.5",
+   "-2.5",
+   "0.1",
+   "0.30000000000000004",
+   "1.0E-10",
+   "1.0E300",
+   "-1.0E300",
+   "1.0E-300",
+   "4.9E-324",
+   "-4.9E-324",
+   "1.7976931348623157E308",
+   "-1.7976931348623157E308",
+   "2.2250738585072014E-308",
+   "NaN",
+   "Infinity",
+   "-Infinity",
+   "6.283185307179586",
+   "3.141592653589793"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.util.Closeness.withinUlps(DDI)Z",
+   "args": [
+    "D0000000000000000",
+    "D8000000000000000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Closeness.withinUlps(DDI)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D3ff0000000000000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Closeness.withinUlps(DDI)Z",
+   "args": [
+    "D7fefffffffffffff",
+    "Dffefffffffffffff",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Closeness.withinUlps(DDI)Z",
+   "args": [
+    "D0000000000000001",
+    "D8000000000000001",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Closeness.signed(II)I",
+   "args": [
+    "I-2147483648",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Closeness.signed(JJ)J",
+   "args": [
+    "J-9223372036854775808",
+    "J0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Closeness.reduce(DDD)D",
+   "args": [
+    "Dbfe0000000000000",
+    "D0000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Closeness.withinUlps(DDI)Z",
+   "args": [
+    "D000000007fffffff",
+    "D8000000000000000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Closeness.withinUlps(DDI)Z",
+   "args": [
+    "D0000000080000000",
+    "D8000000000000000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Closeness.withinUlps(DDI)Z",
+   "args": [
+    "D7ff0000000000000",
+    "Dfff0000000000000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Closeness.withinUlps(DDI)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D3ff0000000000065",
+    "I100"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Closeness.absWithin(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D3ff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Closeness.relWithin(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D3ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  }
+ ],
+ "samples_per_entry": 70,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.util.Closeness.withinUlps(DDI)Z",
+   "args": [
+    "double",
+    "double",
+    {
+     "one_of": [
+      "I-1",
+      "I0",
+      "I1",
+      "I1",
+      "I2",
+      "I3",
+      "I100",
+      "I2147483647",
+      "I-2147483648"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Closeness.absWithin(DDD)Z",
+   "args": [
+    "double",
+    "double",
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Closeness.relWithin(DDD)Z",
+   "args": [
+    "double",
+    "double",
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Closeness.shift(DD)D",
+   "args": [
+    "double",
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Closeness.reduce(DDD)D",
+   "args": [
+    "double",
+    "double",
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Closeness.signed(II)I",
+   "args": [
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I-1",
+      "I7",
+      "I-7",
+      "I2147483647",
+      "I-2147483648",
+      "I-2147483647"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I-1",
+      "I7",
+      "I-7",
+      "I2147483647",
+      "I-2147483648",
+      "I-2147483647"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Closeness.signed(JJ)J",
+   "args": [
+    {
+     "one_of": [
+      "J0",
+      "J1",
+      "J-1",
+      "J9",
+      "J-9",
+      "J9223372036854775807",
+      "J-9223372036854775808",
+      "J-9223372036854775807"
+     ]
+    },
+    {
+     "one_of": [
+      "J0",
+      "J1",
+      "J-1",
+      "J9",
+      "J-9",
+      "J9223372036854775807",
+      "J-9223372036854775808",
+      "J-9223372036854775807"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Closeness.firstNonFinite([D)I",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 4
+    }
+   ]
+  }
+ ]
+}
