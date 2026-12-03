@@ -218,7 +218,19 @@
     "org.apache.commons.math3.stat.Frequency.incrementValue(IJ)V",
     "org.apache.commons.math3.stat.Frequency.incrementValue(JJ)V",
     "org.apache.commons.math3.stat.Frequency.incrementValue(Ljava/lang/Comparable;J)V",
-    "org.apache.commons.math3.stat.Frequency.merge(Lorg/apache/commons/math3/stat/Frequency;)V"
+    "org.apache.commons.math3.stat.Frequency.merge(Lorg/apache/commons/math3/stat/Frequency;)V",
+    "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([D)D",
+    "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([DII)D",
+    "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([D[D)D",
+    "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([D[DII)D",
+    "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D)D",
+    "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([DD)D",
+    "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([DDII)D",
+    "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([DII)D",
+    "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[D)D",
+    "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DD)D",
+    "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DDII)D",
+    "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DII)D"
   ],
   "exceptions": [
     "org.apache.commons.math3.exception.MathArithmeticException",
@@ -268,6 +280,8 @@
     "org.apache.commons.math3.linear.Array2DRowRealMatrix",
     "org.apache.commons.math3.linear.MatrixDimensionMismatchException",
     "org.apache.commons.math3.exception.NotFiniteNumberException",
-    "org.apache.commons.math3.stat.Frequency"
+    "org.apache.commons.math3.stat.Frequency",
+    "org.apache.commons.math3.stat.descriptive.moment.Mean",
+    "org.apache.commons.math3.stat.descriptive.moment.Variance"
   ]
 }

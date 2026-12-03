@@ -13,6 +13,10 @@
       "cases": "harvest/waves/W11/cases.json",
       "oracle_class": "examples.math3.w11.FreqOracle"
     },
+    "W12": {
+      "cases": "harvest/waves/W12/cases.json",
+      "oracle_class": "examples.math3.w12.MomentOracle"
+    },
     "W2": {
       "cases": "harvest/waves/W2/cases.json",
       "oracle_class": "examples.math3.w2.CountingOracle"
@@ -1961,6 +1965,98 @@
       "lean": "harvest/waves/W11/statements/R94.lean",
       "oracle_sources": [
         "harvest/waves/W11/oracle/examples/math3/w11/FreqOracle.java"
+      ]
+    },
+    "R95": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([DII)D"
+      ],
+      "evidence": [
+        "E1101",
+        "E1102"
+      ],
+      "group": "W12",
+      "lean": "harvest/waves/W12/statements/R95.lean",
+      "oracle_sources": [
+        "harvest/waves/W12/oracle/examples/math3/w12/MomentOracle.java"
+      ]
+    },
+    "R96": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([D[D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([D[DII)D"
+      ],
+      "evidence": [
+        "E1103",
+        "E1104"
+      ],
+      "group": "W12",
+      "lean": "harvest/waves/W12/statements/R96.lean",
+      "oracle_sources": [
+        "harvest/waves/W12/oracle/examples/math3/w12/MomentOracle.java"
+      ]
+    },
+    "R97": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([DII)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([DD)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([DDII)D"
+      ],
+      "evidence": [
+        "E1105",
+        "E1106",
+        "E1107",
+        "E1108"
+      ],
+      "group": "W12",
+      "lean": "harvest/waves/W12/statements/R97.lean",
+      "oracle_sources": [
+        "harvest/waves/W12/oracle/examples/math3/w12/MomentOracle.java"
+      ]
+    },
+    "R98": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DII)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DD)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DDII)D"
+      ],
+      "evidence": [
+        "E1109",
+        "E1110",
+        "E1111",
+        "E1112"
+      ],
+      "group": "W12",
+      "lean": "harvest/waves/W12/statements/R98.lean",
+      "oracle_sources": [
+        "harvest/waves/W12/oracle/examples/math3/w12/MomentOracle.java"
       ]
     }
   }

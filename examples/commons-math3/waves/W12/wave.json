@@ -1,0 +1,274 @@
+{
+  "_doc": "Wave W12 of the Commons Math system run: the evaluate methods of Mean and Variance (stat.descriptive.moment): whole arrays and ranges, unweighted and weighted, and Variance around a given mean.",
+  "name": "W12",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([D)D",
+      "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([DII)D",
+      "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([D[D)D",
+      "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([D[DII)D",
+      "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D)D",
+      "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([DD)D",
+      "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([DDII)D",
+      "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([DII)D",
+      "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[D)D",
+      "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DD)D",
+      "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DDII)D",
+      "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DII)D"
+    ],
+    "types": [
+      "org.apache.commons.math3.stat.descriptive.moment.Mean",
+      "org.apache.commons.math3.stat.descriptive.moment.Variance",
+      "org.apache.commons.math3.exception.NullArgumentException",
+      "org.apache.commons.math3.exception.NotPositiveException",
+      "org.apache.commons.math3.exception.NumberIsTooLargeException",
+      "org.apache.commons.math3.exception.DimensionMismatchException",
+      "org.apache.commons.math3.exception.MathIllegalArgumentException"
+    ],
+    "observers": [],
+    "exceptions": [
+      "org.apache.commons.math3.exception.NullArgumentException",
+      "org.apache.commons.math3.exception.NotPositiveException",
+      "org.apache.commons.math3.exception.NumberIsTooLargeException",
+      "org.apache.commons.math3.exception.DimensionMismatchException",
+      "org.apache.commons.math3.exception.MathIllegalArgumentException"
+    ]
+  },
+  "group": {
+    "oracle_class": "examples.math3.w12.MomentOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R95": {
+      "lean": "statements/R95.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "lean/Mom.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([DII)D"
+      ],
+      "evidence": [
+        "E1101",
+        "E1102"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w12/MomentOracle.java"
+      ]
+    },
+    "R96": {
+      "lean": "statements/R96.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "lean/Mom.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([D[D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([D[DII)D"
+      ],
+      "evidence": [
+        "E1103",
+        "E1104"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w12/MomentOracle.java"
+      ]
+    },
+    "R97": {
+      "lean": "statements/R97.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "lean/Mom.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([DII)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([DD)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([DDII)D"
+      ],
+      "evidence": [
+        "E1105",
+        "E1106",
+        "E1107",
+        "E1108"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w12/MomentOracle.java"
+      ]
+    },
+    "R98": {
+      "lean": "statements/R98.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "lean/Mom.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DII)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DD)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DDII)D"
+      ],
+      "evidence": [
+        "E1109",
+        "E1110",
+        "E1111",
+        "E1112"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w12/MomentOracle.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E1101",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/UnivariateStatistic.java",
+      "lines": [
+        28,
+        34
+      ],
+      "quote": "Returns the result of evaluating the statistic over the input array. @param values input array @return the value of the statistic applied to the input array @throws MathIllegalArgumentException if values is null"
+    },
+    {
+      "id": "E1102",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/moment/Mean.java",
+      "lines": [
+        145,
+        160
+      ],
+      "quote": "Returns the arithmetic mean of the entries in the specified portion of the input array, or <code>Double.NaN</code> if the designated subarray is empty. <p> Throws <code>IllegalArgumentException</code> if the array is null.</p> <p> See {@link Mean} for details on the computing algorithm.</p> @param values the input array @param begin index of the first array element to include @param length the number of elements to include @return the mean of the values or Double.NaN if length = 0 @throws MathIllegalArgumentException if the array is null or the array index parameters are not valid"
+    },
+    {
+      "id": "E1103",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/moment/Mean.java",
+      "lines": [
+        229,
+        252
+      ],
+      "quote": "Returns the weighted arithmetic mean of the entries in the input array. <p> Throws <code>MathIllegalArgumentException</code> if either array is null.</p> <p> See {@link Mean} for details on the computing algorithm. The two-pass algorithm described above is used here, with weights applied in computing both the original estimate and the correction factor.</p> <p> Throws <code>MathIllegalArgumentException</code> if any of the following are true: <ul><li>the values array is null</li> <li>the weights array is null</li> <li>the weights array does not have the same length as the values array</li> <li>the weights array contains one or more infinite values</li> <li>the weights array contains one or more NaN values</li> <li>the weights array contains negative values</li> </ul></p> @param values the input array @param weights the weights array @return the mean of the values or Double.NaN if length = 0 @throws MathIllegalArgumentException if the parameters are not valid @since 2.1"
+    },
+    {
+      "id": "E1104",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/moment/Mean.java",
+      "lines": [
+        181,
+        209
+      ],
+      "quote": "Returns the weighted arithmetic mean of the entries in the specified portion of the input array, or <code>Double.NaN</code> if the designated subarray is empty. <p> Throws <code>IllegalArgumentException</code> if either array is null.</p> <p> See {@link Mean} for details on the computing algorithm. The two-pass algorithm described above is used here, with weights applied in computing both the original estimate and the correction factor.</p> <p> Throws <code>IllegalArgumentException</code> if any of the following are true: <ul><li>the values array is null</li> <li>the weights array is null</li> <li>the weights array does not have the same length as the values array</li> <li>the weights array contains one or more infinite values</li> <li>the weights array contains one or more NaN values</li> <li>the weights array contains negative values</li> <li>the start and length arguments do not determine a valid array</li> </ul></p> @param values the input array @param weights the weights array @param begin index of the first array element to include @param length the number of elements to include @return the mean of the values or Double.NaN if length = 0 @throws MathIllegalArgumentException if the parameters are not valid @since 2.1"
+    },
+    {
+      "id": "E1105",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/moment/Variance.java",
+      "lines": [
+        210,
+        225
+      ],
+      "quote": "Returns the variance of the entries in the input array, or <code>Double.NaN</code> if the array is empty. <p> See {@link Variance} for details on the computing algorithm.</p> <p> Returns 0 for a single-value (i.e. length = 1) sample.</p> <p> Throws <code>MathIllegalArgumentException</code> if the array is null.</p> <p> Does not change the internal state of the statistic.</p> @param values the input array @return the variance of the values or Double.NaN if length = 0 @throws MathIllegalArgumentException if the array is null"
+    },
+    {
+      "id": "E1106",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/moment/Variance.java",
+      "lines": [
+        234,
+        254
+      ],
+      "quote": "Returns the variance of the entries in the specified portion of the input array, or <code>Double.NaN</code> if the designated subarray is empty. Note that Double.NaN may also be returned if the input includes NaN and / or infinite values. <p> See {@link Variance} for details on the computing algorithm.</p> <p> Returns 0 for a single-value (i.e. length = 1) sample.</p> <p> Does not change the internal state of the statistic.</p> <p> Throws <code>MathIllegalArgumentException</code> if the array is null.</p> @param values the input array @param begin index of the first array element to include @param length the number of elements to include @return the variance of the values or Double.NaN if length = 0 @throws MathIllegalArgumentException if the array is null or the array index parameters are not valid"
+    },
+    {
+      "id": "E1107",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/moment/Variance.java",
+      "lines": [
+        431,
+        455
+      ],
+      "quote": "Returns the variance of the entries in the input array, using the precomputed mean value. Returns <code>Double.NaN</code> if the array is empty. <p> See {@link Variance} for details on the computing algorithm.</p> <p> If <code>isBiasCorrected</code> is <code>true</code> the formula used assumes that the supplied mean value is the arithmetic mean of the sample data, not a known population parameter. If the mean is a known population parameter, or if the \"population\" version of the variance is desired, set <code>isBiasCorrected</code> to <code>false</code> before invoking this method.</p> <p> Returns 0 for a single-value (i.e. length = 1) sample.</p> <p> Throws <code>MathIllegalArgumentException</code> if the array is null.</p> <p> Does not change the internal state of the statistic.</p> @param values the input array @param mean the precomputed mean value @return the variance of the values or Double.NaN if the array is empty @throws MathIllegalArgumentException if the array is null"
+    },
+    {
+      "id": "E1108",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/moment/Variance.java",
+      "lines": [
+        377,
+        402
+      ],
+      "quote": "Returns the variance of the entries in the specified portion of the input array, using the precomputed mean value. Returns <code>Double.NaN</code> if the designated subarray is empty. <p> See {@link Variance} for details on the computing algorithm.</p> <p> The formula used assumes that the supplied mean value is the arithmetic mean of the sample data, not a known population parameter. This method is supplied only to save computation when the mean has already been computed.</p> <p> Returns 0 for a single-value (i.e. length = 1) sample.</p> <p> Throws <code>MathIllegalArgumentException</code> if the array is null.</p> <p> Does not change the internal state of the statistic.</p> @param values the input array @param mean the precomputed mean value @param begin index of the first array element to include @param length the number of elements to include @return the variance of the values or Double.NaN if length = 0 @throws MathIllegalArgumentException if the array is null or the array index parameters are not valid"
+    },
+    {
+      "id": "E1109",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/moment/Variance.java",
+      "lines": [
+        334,
+        371
+      ],
+      "quote": "<p> Returns the weighted variance of the entries in the the input array.</p> <p> Uses the formula <pre> &Sigma;(weights[i]*(values[i] - weightedMean)<sup>2</sup>)/(&Sigma;(weights[i]) - 1) </pre> where weightedMean is the weighted mean</p> <p> This formula will not return the same result as the unweighted variance when all weights are equal, unless all weights are equal to 1. The formula assumes that weights are to be treated as \"expansion values,\" as will be the case if for example the weights represent frequency counts. To normalize weights so that the denominator in the variance computation equals the length of the input vector minus one, use <pre> <code>evaluate(values, MathArrays.normalizeArray(weights, values.length)); </code> </pre> <p> Returns 0 for a single-value (i.e. length = 1) sample.</p> <p> Throws <code>MathIllegalArgumentException</code> if any of the following are true: <ul><li>the values array is null</li> <li>the weights array is null</li> <li>the weights array does not have the same length as the values array</li> <li>the weights array contains one or more infinite values</li> <li>the weights array contains one or more NaN values</li> <li>the weights array contains negative values</li> </ul></p> <p> Does not change the internal state of the statistic.</p> <p> Throws <code>MathIllegalArgumentException</code> if either array is null.</p> @param values the input array @param weights the weights array @return the weighted variance of the values @throws MathIllegalArgumentException if the parameters are not valid @since 2.1"
+    },
+    {
+      "id": "E1110",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/moment/Variance.java",
+      "lines": [
+        274,
+        315
+      ],
+      "quote": "<p>Returns the weighted variance of the entries in the specified portion of the input array, or <code>Double.NaN</code> if the designated subarray is empty.</p> <p> Uses the formula <pre> &Sigma;(weights[i]*(values[i] - weightedMean)<sup>2</sup>)/(&Sigma;(weights[i]) - 1) </pre> where weightedMean is the weighted mean</p> <p> This formula will not return the same result as the unweighted variance when all weights are equal, unless all weights are equal to 1. The formula assumes that weights are to be treated as \"expansion values,\" as will be the case if for example the weights represent frequency counts. To normalize weights so that the denominator in the variance computation equals the length of the input vector minus one, use <pre> <code>evaluate(values, MathArrays.normalizeArray(weights, values.length)); </code> </pre> <p> Returns 0 for a single-value (i.e. length = 1) sample.</p> <p> Throws <code>IllegalArgumentException</code> if any of the following are true: <ul><li>the values array is null</li> <li>the weights array is null</li> <li>the weights array does not have the same length as the values array</li> <li>the weights array contains one or more infinite values</li> <li>the weights array contains one or more NaN values</li> <li>the weights array contains negative values</li> <li>the start and length arguments do not determine a valid array</li> </ul></p> <p> Does not change the internal state of the statistic.</p> <p> Throws <code>MathIllegalArgumentException</code> if either array is null.</p> @param values the input array @param weights the weights array @param begin index of the first array element to include @param length the number of elements to include @return the weighted variance of the values or Double.NaN if length = 0 @throws MathIllegalArgumentException if the parameters are not valid @since 2.1"
+    },
+    {
+      "id": "E1111",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/moment/Variance.java",
+      "lines": [
+        539,
+        579
+      ],
+      "quote": "<p>Returns the weighted variance of the values in the input array, using the precomputed weighted mean value.</p> <p> Uses the formula <pre> &Sigma;(weights[i]*(values[i] - mean)<sup>2</sup>)/(&Sigma;(weights[i]) - 1) </pre></p> <p> The formula used assumes that the supplied mean value is the weighted arithmetic mean of the sample data, not a known population parameter. This method is supplied only to save computation when the mean has already been computed.</p> <p> This formula will not return the same result as the unweighted variance when all weights are equal, unless all weights are equal to 1. The formula assumes that weights are to be treated as \"expansion values,\" as will be the case if for example the weights represent frequency counts. To normalize weights so that the denominator in the variance computation equals the length of the input vector minus one, use <pre> <code>evaluate(values, MathArrays.normalizeArray(weights, values.length), mean); </code> </pre> <p> Returns 0 for a single-value (i.e. length = 1) sample.</p> <p> Throws <code>MathIllegalArgumentException</code> if any of the following are true: <ul><li>the values array is null</li> <li>the weights array is null</li> <li>the weights array does not have the same length as the values array</li> <li>the weights array contains one or more infinite values</li> <li>the weights array contains one or more NaN values</li> <li>the weights array contains negative values</li> </ul></p> <p> Does not change the internal state of the statistic.</p> @param values the input array @param weights the weights array @param mean the precomputed weighted mean value @return the variance of the values or Double.NaN if length = 0 @throws MathIllegalArgumentException if the parameters are not valid @since 2.1"
+    },
+    {
+      "id": "E1112",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/moment/Variance.java",
+      "lines": [
+        460,
+        504
+      ],
+      "quote": "Returns the weighted variance of the entries in the specified portion of the input array, using the precomputed weighted mean value. Returns <code>Double.NaN</code> if the designated subarray is empty. <p> Uses the formula <pre> &Sigma;(weights[i]*(values[i] - mean)<sup>2</sup>)/(&Sigma;(weights[i]) - 1) </pre></p> <p> The formula used assumes that the supplied mean value is the weighted arithmetic mean of the sample data, not a known population parameter. This method is supplied only to save computation when the mean has already been computed.</p> <p> This formula will not return the same result as the unweighted variance when all weights are equal, unless all weights are equal to 1. The formula assumes that weights are to be treated as \"expansion values,\" as will be the case if for example the weights represent frequency counts. To normalize weights so that the denominator in the variance computation equals the length of the input vector minus one, use <pre> <code>evaluate(values, MathArrays.normalizeArray(weights, values.length), mean); </code> </pre> <p> Returns 0 for a single-value (i.e. length = 1) sample.</p> <p> Throws <code>MathIllegalArgumentException</code> if any of the following are true: <ul><li>the values array is null</li> <li>the weights array is null</li> <li>the weights array does not have the same length as the values array</li> <li>the weights array contains one or more infinite values</li> <li>the weights array contains one or more NaN values</li> <li>the weights array contains negative values</li> <li>the start and length arguments do not determine a valid array</li> </ul></p> <p> Does not change the internal state of the statistic.</p> @param values the input array @param weights the weights array @param mean the precomputed weighted mean value @param begin index of the first array element to include @param length the number of elements to include @return the variance of the values or Double.NaN if length = 0 @throws MathIllegalArgumentException if the parameters are not valid @since 2.1"
+    }
+  ],
+  "observations": {
+    "Mean and Variance evaluate (W12)": {
+      "value": "pinned bit for bit: the two-pass mean and the corrected two-pass variance, weighted and unweighted, NaN for an empty range, 0 for one value",
+      "exception type": "pinned exactly: NullArgumentException, NotPositiveException, NumberIsTooLargeException for the range; DimensionMismatchException and MathIllegalArgumentException for the weights",
+      "open": "a weighted call on an invalid range (the original reads the weights first); a null values array in the whole-array forms that dereference it (NullPointerException); a range end past Integer.MAX_VALUE; the receiver's state after the call (the Javadoc says unchanged, the original's Variance clears it)",
+      "exception message": "free (unobservable channel)",
+      "effects": "none on the arguments"
+    }
+  }
+}
