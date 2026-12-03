@@ -16,6 +16,10 @@
     "W4": {
       "cases": "harvest/waves/W4/cases.json",
       "oracle_class": "examples.math3.w4.ComplexOracle"
+    },
+    "W5": {
+      "cases": "harvest/waves/W5/cases.json",
+      "oracle_class": "examples.math3.w5.StatsOracle"
     }
   },
   "oracle_class": "examples.math3.RootOracle",
@@ -627,6 +631,26 @@
         "harvest/waves/W4/oracle/examples/math3/w4/ComplexOracle.java"
       ]
     },
+    "R39": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.StatUtils.sum([D)D",
+        "org.apache.commons.math3.stat.StatUtils.sum([DII)D"
+      ],
+      "evidence": [
+        "E401",
+        "E402"
+      ],
+      "group": "W5",
+      "lean": "harvest/waves/W5/statements/R39.lean",
+      "oracle_sources": [
+        "harvest/waves/W5/oracle/examples/math3/w5/StatsOracle.java"
+      ]
+    },
     "R4": {
       "depends": [
         "harvest/lean/Fraction.lean"
@@ -640,6 +664,210 @@
       "lean": "harvest/statements/R4.lean",
       "oracle_sources": [
         "harvest/oracle/examples/math3/RootOracle.java"
+      ]
+    },
+    "R40": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.StatUtils.sumSq([D)D",
+        "org.apache.commons.math3.stat.StatUtils.sumSq([DII)D"
+      ],
+      "evidence": [
+        "E403",
+        "E404"
+      ],
+      "group": "W5",
+      "lean": "harvest/waves/W5/statements/R40.lean",
+      "oracle_sources": [
+        "harvest/waves/W5/oracle/examples/math3/w5/StatsOracle.java"
+      ]
+    },
+    "R41": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.StatUtils.product([D)D",
+        "org.apache.commons.math3.stat.StatUtils.product([DII)D"
+      ],
+      "evidence": [
+        "E405",
+        "E406"
+      ],
+      "group": "W5",
+      "lean": "harvest/waves/W5/statements/R41.lean",
+      "oracle_sources": [
+        "harvest/waves/W5/oracle/examples/math3/w5/StatsOracle.java"
+      ]
+    },
+    "R42": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.StatUtils.mean([D)D",
+        "org.apache.commons.math3.stat.StatUtils.mean([DII)D"
+      ],
+      "evidence": [
+        "E407",
+        "E408"
+      ],
+      "group": "W5",
+      "lean": "harvest/waves/W5/statements/R42.lean",
+      "oracle_sources": [
+        "harvest/waves/W5/oracle/examples/math3/w5/StatsOracle.java"
+      ]
+    },
+    "R43": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.StatUtils.variance([D)D",
+        "org.apache.commons.math3.stat.StatUtils.variance([DII)D",
+        "org.apache.commons.math3.stat.StatUtils.variance([DDII)D",
+        "org.apache.commons.math3.stat.StatUtils.variance([DD)D"
+      ],
+      "evidence": [
+        "E409",
+        "E410",
+        "E411",
+        "E412"
+      ],
+      "group": "W5",
+      "lean": "harvest/waves/W5/statements/R43.lean",
+      "oracle_sources": [
+        "harvest/waves/W5/oracle/examples/math3/w5/StatsOracle.java"
+      ]
+    },
+    "R44": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.StatUtils.populationVariance([D)D",
+        "org.apache.commons.math3.stat.StatUtils.populationVariance([DII)D",
+        "org.apache.commons.math3.stat.StatUtils.populationVariance([DDII)D",
+        "org.apache.commons.math3.stat.StatUtils.populationVariance([DD)D"
+      ],
+      "evidence": [
+        "E413",
+        "E414",
+        "E415",
+        "E416"
+      ],
+      "group": "W5",
+      "lean": "harvest/waves/W5/statements/R44.lean",
+      "oracle_sources": [
+        "harvest/waves/W5/oracle/examples/math3/w5/StatsOracle.java"
+      ]
+    },
+    "R45": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.StatUtils.max([D)D",
+        "org.apache.commons.math3.stat.StatUtils.max([DII)D"
+      ],
+      "evidence": [
+        "E417",
+        "E418"
+      ],
+      "group": "W5",
+      "lean": "harvest/waves/W5/statements/R45.lean",
+      "oracle_sources": [
+        "harvest/waves/W5/oracle/examples/math3/w5/StatsOracle.java"
+      ]
+    },
+    "R46": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.StatUtils.min([D)D",
+        "org.apache.commons.math3.stat.StatUtils.min([DII)D"
+      ],
+      "evidence": [
+        "E419",
+        "E420"
+      ],
+      "group": "W5",
+      "lean": "harvest/waves/W5/statements/R46.lean",
+      "oracle_sources": [
+        "harvest/waves/W5/oracle/examples/math3/w5/StatsOracle.java"
+      ]
+    },
+    "R47": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.StatUtils.sumDifference([D[D)D",
+        "org.apache.commons.math3.stat.StatUtils.meanDifference([D[D)D"
+      ],
+      "evidence": [
+        "E421",
+        "E422"
+      ],
+      "group": "W5",
+      "lean": "harvest/waves/W5/statements/R47.lean",
+      "oracle_sources": [
+        "harvest/waves/W5/oracle/examples/math3/w5/StatsOracle.java"
+      ]
+    },
+    "R48": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.StatUtils.varianceDifference([D[DD)D"
+      ],
+      "evidence": [
+        "E423"
+      ],
+      "group": "W5",
+      "lean": "harvest/waves/W5/statements/R48.lean",
+      "oracle_sources": [
+        "harvest/waves/W5/oracle/examples/math3/w5/StatsOracle.java"
+      ]
+    },
+    "R49": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.StatUtils.normalize([D)[D"
+      ],
+      "evidence": [
+        "E424"
+      ],
+      "group": "W5",
+      "lean": "harvest/waves/W5/statements/R49.lean",
+      "oracle_sources": [
+        "harvest/waves/W5/oracle/examples/math3/w5/StatsOracle.java"
       ]
     },
     "R5": {

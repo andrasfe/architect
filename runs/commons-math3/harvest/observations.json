@@ -27,6 +27,15 @@
     "identity": "observed: a result is a fresh Complex or one of the constants (NaN, INF, ZERO), never an argument",
     "value": "pinned bit for bit (parts compared as Double.equals): the Javadoc's NaN, infinity and zero rules, and the formula it names for the rest, in Java double arithmetic"
   },
+  "StatUtils descriptive statistics (W5)": {
+    "argument arrays": "pinned: left as they were",
+    "effects": "none",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: NullArgumentException for a null array, NotPositiveException for a negative begin or length, NumberIsTooLargeException for a range past the end, DimensionMismatchException, NoDataException, NumberIsTooSmallException for the paired differences",
+    "identity": "observed for normalize: a fresh array, never the argument",
+    "open": "sum, sumSq and product of an empty range (the Javadoc says NaN, the code returns 0.0 and 1.0), a range end past Integer.MAX_VALUE (the original's check wraps around), variance(null, mean) and populationVariance(null, mean) (the Javadoc says MathIllegalArgumentException, the code throws NullPointerException), a null array for sumDifference, meanDifference, varianceDifference and normalize (not covered by the Javadoc)",
+    "value": "pinned bit for bit (as Double.equals): the left-to-right folds, the two-pass mean of Mean and the corrected two-pass variance of Variance, in Java double arithmetic"
+  },
   "_doc": "Observation completeness (DESIGN.md §7.2): per observation kind, whether a root statement pins it (pinned) or the refactoring may change it (free). Signed with roots.lock.",
   "add(int), subtract(int)": {
     "value beyond int range": "free (oracle verdict free, not compared with the original): the old code wraps silently when numerator ± i·denominator leaves int range (a latent bug); a refactoring may fix it by throwing MathArithmeticException or by returning the exact value, but must return a Fraction or throw that exception"

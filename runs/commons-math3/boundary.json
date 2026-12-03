@@ -82,7 +82,31 @@
     "org.apache.commons.math3.complex.Complex.negate()Lorg/apache/commons/math3/complex/Complex;",
     "org.apache.commons.math3.complex.Complex.reciprocal()Lorg/apache/commons/math3/complex/Complex;",
     "org.apache.commons.math3.complex.Complex.subtract(D)Lorg/apache/commons/math3/complex/Complex;",
-    "org.apache.commons.math3.complex.Complex.subtract(Lorg/apache/commons/math3/complex/Complex;)Lorg/apache/commons/math3/complex/Complex;"
+    "org.apache.commons.math3.complex.Complex.subtract(Lorg/apache/commons/math3/complex/Complex;)Lorg/apache/commons/math3/complex/Complex;",
+    "org.apache.commons.math3.stat.StatUtils.max([D)D",
+    "org.apache.commons.math3.stat.StatUtils.max([DII)D",
+    "org.apache.commons.math3.stat.StatUtils.mean([D)D",
+    "org.apache.commons.math3.stat.StatUtils.mean([DII)D",
+    "org.apache.commons.math3.stat.StatUtils.meanDifference([D[D)D",
+    "org.apache.commons.math3.stat.StatUtils.min([D)D",
+    "org.apache.commons.math3.stat.StatUtils.min([DII)D",
+    "org.apache.commons.math3.stat.StatUtils.normalize([D)[D",
+    "org.apache.commons.math3.stat.StatUtils.populationVariance([D)D",
+    "org.apache.commons.math3.stat.StatUtils.populationVariance([DD)D",
+    "org.apache.commons.math3.stat.StatUtils.populationVariance([DDII)D",
+    "org.apache.commons.math3.stat.StatUtils.populationVariance([DII)D",
+    "org.apache.commons.math3.stat.StatUtils.product([D)D",
+    "org.apache.commons.math3.stat.StatUtils.product([DII)D",
+    "org.apache.commons.math3.stat.StatUtils.sum([D)D",
+    "org.apache.commons.math3.stat.StatUtils.sum([DII)D",
+    "org.apache.commons.math3.stat.StatUtils.sumDifference([D[D)D",
+    "org.apache.commons.math3.stat.StatUtils.sumSq([D)D",
+    "org.apache.commons.math3.stat.StatUtils.sumSq([DII)D",
+    "org.apache.commons.math3.stat.StatUtils.variance([D)D",
+    "org.apache.commons.math3.stat.StatUtils.variance([DD)D",
+    "org.apache.commons.math3.stat.StatUtils.variance([DDII)D",
+    "org.apache.commons.math3.stat.StatUtils.variance([DII)D",
+    "org.apache.commons.math3.stat.StatUtils.varianceDifference([D[DD)D"
   ],
   "exceptions": [
     "org.apache.commons.math3.exception.MathArithmeticException",
@@ -90,7 +114,10 @@
     "org.apache.commons.math3.exception.NotPositiveException",
     "org.apache.commons.math3.exception.NumberIsTooLargeException",
     "org.apache.commons.math3.exception.NullArgumentException",
-    "org.apache.commons.math3.exception.ZeroException"
+    "org.apache.commons.math3.exception.ZeroException",
+    "org.apache.commons.math3.exception.DimensionMismatchException",
+    "org.apache.commons.math3.exception.NoDataException",
+    "org.apache.commons.math3.exception.NumberIsTooSmallException"
   ],
   "observers": [
     "org.apache.commons.math3.fraction.Fraction.getNumerator()I",
@@ -114,6 +141,9 @@
     "org.apache.commons.math3.exception.NullArgumentException",
     "org.apache.commons.math3.exception.ZeroException",
     "org.apache.commons.math3.fraction.BigFraction",
-    "org.apache.commons.math3.complex.Complex"
+    "org.apache.commons.math3.complex.Complex",
+    "org.apache.commons.math3.exception.DimensionMismatchException",
+    "org.apache.commons.math3.exception.NoDataException",
+    "org.apache.commons.math3.exception.NumberIsTooSmallException"
   ]
 }

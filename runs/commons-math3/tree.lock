@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "hybrid": 9,
+  "hybrid": 11,
   "nodes": {
     "N0": {
       "contract": {
@@ -38,7 +38,18 @@
           "R36",
           "R37",
           "R38",
+          "R39",
           "R4",
+          "R40",
+          "R41",
+          "R42",
+          "R43",
+          "R44",
+          "R45",
+          "R46",
+          "R47",
+          "R48",
+          "R49",
           "R5",
           "R6",
           "R7",
@@ -135,6 +146,30 @@
         "org.apache.commons.math3.primes.Primes.isPrime(I)Z",
         "org.apache.commons.math3.primes.Primes.nextPrime(I)I",
         "org.apache.commons.math3.primes.Primes.primeFactors(I)Ljava/util/List;",
+        "org.apache.commons.math3.stat.StatUtils.max([D)D",
+        "org.apache.commons.math3.stat.StatUtils.max([DII)D",
+        "org.apache.commons.math3.stat.StatUtils.mean([D)D",
+        "org.apache.commons.math3.stat.StatUtils.mean([DII)D",
+        "org.apache.commons.math3.stat.StatUtils.meanDifference([D[D)D",
+        "org.apache.commons.math3.stat.StatUtils.min([D)D",
+        "org.apache.commons.math3.stat.StatUtils.min([DII)D",
+        "org.apache.commons.math3.stat.StatUtils.normalize([D)[D",
+        "org.apache.commons.math3.stat.StatUtils.populationVariance([D)D",
+        "org.apache.commons.math3.stat.StatUtils.populationVariance([DD)D",
+        "org.apache.commons.math3.stat.StatUtils.populationVariance([DDII)D",
+        "org.apache.commons.math3.stat.StatUtils.populationVariance([DII)D",
+        "org.apache.commons.math3.stat.StatUtils.product([D)D",
+        "org.apache.commons.math3.stat.StatUtils.product([DII)D",
+        "org.apache.commons.math3.stat.StatUtils.sum([D)D",
+        "org.apache.commons.math3.stat.StatUtils.sum([DII)D",
+        "org.apache.commons.math3.stat.StatUtils.sumDifference([D[D)D",
+        "org.apache.commons.math3.stat.StatUtils.sumSq([D)D",
+        "org.apache.commons.math3.stat.StatUtils.sumSq([DII)D",
+        "org.apache.commons.math3.stat.StatUtils.variance([D)D",
+        "org.apache.commons.math3.stat.StatUtils.variance([DD)D",
+        "org.apache.commons.math3.stat.StatUtils.variance([DDII)D",
+        "org.apache.commons.math3.stat.StatUtils.variance([DII)D",
+        "org.apache.commons.math3.stat.StatUtils.varianceDifference([D[DD)D",
         "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(II)I",
         "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(JJ)J",
         "org.apache.commons.math3.util.ArithmeticUtils.gcd(II)I",
@@ -156,7 +191,8 @@
           "N2",
           "N4",
           "N7",
-          "N9"
+          "N9",
+          "N11"
         ],
         "digest": "2d11daf7f8d8256316c666cda14025314f649505b01b1604015b0a5a28fccfd8",
         "proposal": "nodes/N0/records/30b222c5c2462b0d"
@@ -230,6 +266,248 @@
         "org.apache.commons.math3.complex.Scaled.modulus(DD)D"
       ],
       "parent": "N9",
+      "status": "leaf"
+    },
+    "N11": {
+      "contract": {
+        "cases": "harvest/waves/W5/cases.json",
+        "check_digest": "88be7b0398cb777df68cafc90880bc41d6a2dee9c1d2f731286a4eb3a2c872ef",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W5/statements/R40.lean",
+          "harvest/waves/W5/statements/R41.lean",
+          "harvest/waves/W5/statements/R42.lean",
+          "harvest/waves/W5/statements/R43.lean",
+          "harvest/waves/W5/statements/R44.lean",
+          "harvest/waves/W5/statements/R45.lean",
+          "harvest/waves/W5/statements/R46.lean",
+          "harvest/waves/W5/statements/R47.lean",
+          "harvest/waves/W5/statements/R48.lean",
+          "harvest/waves/W5/statements/R49.lean"
+        ],
+        "digest": "21ce2237b55cce6945e73cc3e15e742ab1ad84573725f08f1ff6326e44ec7f83",
+        "kind": "child",
+        "lean": "harvest/waves/W5/statements/R39.lean",
+        "oracle_class": "examples.math3.w5.StatsOracle",
+        "oracle_sources": [
+          "harvest/waves/W5/oracle/examples/math3/w5/StatsOracle.java"
+        ],
+        "statements": [
+          "R39",
+          "R40",
+          "R41",
+          "R42",
+          "R43",
+          "R44",
+          "R45",
+          "R46",
+          "R47",
+          "R48",
+          "R49"
+        ]
+      },
+      "extension": [
+        "R39",
+        "R40",
+        "R41",
+        "R42",
+        "R43",
+        "R44",
+        "R45",
+        "R46",
+        "R47",
+        "R48",
+        "R49"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "env:clock",
+          "env:default-locale",
+          "env:identity-hash",
+          "env:randomness",
+          "reflection:java.lang.Class.getMethod",
+          "reflection:java.lang.reflect.InvocationTargetException.getCause",
+          "reflection:java.lang.reflect.Method.invoke",
+          "serialization:java-serialization",
+          "static:org.apache.commons.math3.analysis.differentiation.DSCompiler.compilers",
+          "static:org.apache.commons.math3.analysis.solvers.AllowedSolution.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$BaseSecantSolver$Method",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$Method.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BracketingNthOrderBrentSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.distribution.ExponentialDistribution.EXPONENTIAL_SA_QI",
+          "static:org.apache.commons.math3.distribution.SaddlePointExpansion.EXACT_STIRLING_ERRORS",
+          "static:org.apache.commons.math3.ode.events.FilterType$3.$SwitchMap$org$apache$commons$math3$ode$events$Transformer",
+          "static:org.apache.commons.math3.ode.events.Transformer.$VALUES",
+          "static:org.apache.commons.math3.ode.nonstiff.DormandPrince853StepInterpolator.D",
+          "static:org.apache.commons.math3.random.MersenneTwister.MAG01",
+          "static:org.apache.commons.math3.special.BesselJ.FACT",
+          "static:org.apache.commons.math3.special.Beta.DELTA",
+          "static:org.apache.commons.math3.special.Gamma.LANCZOS",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.ranking.NaNStrategy.$VALUES",
+          "static:org.apache.commons.math3.util.CombinatoricsUtils.FACTORIALS",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$lnMant.LN_MANT",
+          "static:org.apache.commons.math3.util.FastMath.CBRTTWO",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.EIGHTHS",
+          "static:org.apache.commons.math3.util.FastMath.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.util.FastMath.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.util.FastMath.PI_O_4_BITS",
+          "static:org.apache.commons.math3.util.FastMath.RECIP_2PI",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.LN_MANT",
+          "static:org.apache.commons.math3.util.MathArrays$3.$SwitchMap$org$apache$commons$math3$util$MathArrays$OrderDirection",
+          "static:org.apache.commons.math3.util.MathArrays$3.$SwitchMap$org$apache$commons$math3$util$MathArrays$Position",
+          "static:org.apache.commons.math3.util.MathArrays$OrderDirection.$VALUES",
+          "static:org.apache.commons.math3.util.MathArrays$Position.$VALUES",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$1.$SwitchMap$org$apache$commons$math3$util$ResizableDoubleArray$ExpansionMode",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$ExpansionMode.$VALUES",
+          "sync:instance:org.apache.commons.math3.random.SynchronizedRandomGenerator",
+          "sync:instance:org.apache.commons.math3.stat.descriptive.DescriptiveStatistics",
+          "sync:instance:org.apache.commons.math3.stat.descriptive.SynchronizedDescriptiveStatistics",
+          "sync:instance:org.apache.commons.math3.stat.descriptive.SynchronizedSummaryStatistics",
+          "sync:instance:org.apache.commons.math3.util.ResizableDoubleArray",
+          "sync:unknown"
+        ],
+        "network": [],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [
+          "org.apache.commons.math3.stat.Slice"
+        ],
+        "rewrites": {
+          "org.apache.commons.math3.stat.StatUtils": {
+            "public static double max(final double[] values) throws MathIllegalArgumentException": "return Slice.max(values, 0, Slice.whole(values));",
+            "public static double max(final double[] values, final int begin,": "Slice.range(values, begin, length);\nreturn Slice.max(values, begin, length);",
+            "public static double mean(final double[] values)": "return Slice.mean(values, 0, Slice.whole(values));",
+            "public static double mean(final double[] values, final int begin,": "Slice.range(values, begin, length);\nreturn Slice.mean(values, begin, length);",
+            "public static double meanDifference(final double[] sample1, final double[] sample2)": "final int n = Slice.pair(sample1, sample2);\nif (n == 0) {\n    throw new NoDataException();\n}\nreturn Moments.sumOfDifferences(sample1, sample2) / n;",
+            "public static double min(final double[] values) throws MathIllegalArgumentException": "return Slice.min(values, 0, Slice.whole(values));",
+            "public static double min(final double[] values, final int begin,": "Slice.range(values, begin, length);\nreturn Slice.min(values, begin, length);",
+            "public static double populationVariance(final double[] values)": "return Slice.variance(values, 0, Slice.whole(values), false);",
+            "public static double populationVariance(final double[] values, final double mean)": "return Slice.variance(values, mean, 0, Slice.whole(values), false);",
+            "public static double populationVariance(final double[] values, final double mean,": "Slice.range(values, begin, length);\nreturn Slice.variance(values, mean, begin, length, false);",
+            "public static double populationVariance(final double[] values, final int begin,": "Slice.range(values, begin, length);\nreturn Slice.variance(values, begin, length, false);",
+            "public static double product(final double[] values)": "return Moments.product(values, 0, Slice.whole(values));",
+            "public static double product(final double[] values, final int begin,": "Slice.range(values, begin, length);\nreturn Moments.product(values, begin, length);",
+            "public static double sum(final double[] values)": "return Moments.sum(values, 0, Slice.whole(values));",
+            "public static double sum(final double[] values, final int begin,": "Slice.range(values, begin, length);\nreturn Moments.sum(values, begin, length);",
+            "public static double sumDifference(final double[] sample1, final double[] sample2)": "if (Slice.pair(sample1, sample2) == 0) {\n    throw new NoDataException();\n}\nreturn Moments.sumOfDifferences(sample1, sample2);",
+            "public static double sumSq(final double[] values) throws MathIllegalArgumentException": "return Moments.sumSq(values, 0, Slice.whole(values));",
+            "public static double sumSq(final double[] values, final int begin,": "Slice.range(values, begin, length);\nreturn Moments.sumSq(values, begin, length);",
+            "public static double variance(final double[] values) throws MathIllegalArgumentException": "return Slice.variance(values, 0, Slice.whole(values), true);",
+            "public static double variance(final double[] values, final double mean)": "return Slice.variance(values, mean, 0, Slice.whole(values), true);",
+            "public static double variance(final double[] values, final double mean,": "Slice.range(values, begin, length);\nreturn Slice.variance(values, mean, begin, length, true);",
+            "public static double variance(final double[] values, final int begin,": "Slice.range(values, begin, length);\nreturn Slice.variance(values, begin, length, true);",
+            "public static double varianceDifference(final double[] sample1,": "final int n = Slice.pair(sample1, sample2);\nif (n < 2) {\n    throw new NumberIsTooSmallException(n, 2, true);\n}\nreturn Moments.varianceOfDifferences(sample1, sample2, meanDifference);",
+            "public static double[] normalize(final double[] sample)": "final int n = Slice.whole(sample);\nfinal double mean = Slice.mean(sample, 0, n);\nfinal double sd = n > 1 ? Math.sqrt(Moments.variance(sample, mean, 0, n, true)) : 0.0;\nfinal double[] z = new double[n];\nfor (int i = 0; i < n; i++) {\n    z[i] = (sample[i] - mean) / sd;\n}\nreturn z;"
+          }
+        },
+        "source_digests": {
+          "nodes/N11/glue/glue/Slice.java": "fe69331cfbf109d15d48a0e182cce6f3e2084f58bba750aca058e4652e6c6a10"
+        },
+        "sources": [
+          "nodes/N11/glue/glue/Slice.java"
+        ]
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.stat.StatUtils.max([D)D",
+        "org.apache.commons.math3.stat.StatUtils.max([DII)D",
+        "org.apache.commons.math3.stat.StatUtils.mean([D)D",
+        "org.apache.commons.math3.stat.StatUtils.mean([DII)D",
+        "org.apache.commons.math3.stat.StatUtils.meanDifference([D[D)D",
+        "org.apache.commons.math3.stat.StatUtils.min([D)D",
+        "org.apache.commons.math3.stat.StatUtils.min([DII)D",
+        "org.apache.commons.math3.stat.StatUtils.normalize([D)[D",
+        "org.apache.commons.math3.stat.StatUtils.populationVariance([D)D",
+        "org.apache.commons.math3.stat.StatUtils.populationVariance([DD)D",
+        "org.apache.commons.math3.stat.StatUtils.populationVariance([DDII)D",
+        "org.apache.commons.math3.stat.StatUtils.populationVariance([DII)D",
+        "org.apache.commons.math3.stat.StatUtils.product([D)D",
+        "org.apache.commons.math3.stat.StatUtils.product([DII)D",
+        "org.apache.commons.math3.stat.StatUtils.sum([D)D",
+        "org.apache.commons.math3.stat.StatUtils.sum([DII)D",
+        "org.apache.commons.math3.stat.StatUtils.sumDifference([D[D)D",
+        "org.apache.commons.math3.stat.StatUtils.sumSq([D)D",
+        "org.apache.commons.math3.stat.StatUtils.sumSq([DII)D",
+        "org.apache.commons.math3.stat.StatUtils.variance([D)D",
+        "org.apache.commons.math3.stat.StatUtils.variance([DD)D",
+        "org.apache.commons.math3.stat.StatUtils.variance([DDII)D",
+        "org.apache.commons.math3.stat.StatUtils.variance([DII)D",
+        "org.apache.commons.math3.stat.StatUtils.varianceDifference([D[DD)D"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N12"
+        ],
+        "digest": "1f61041b1a95d51b3a7e7b922b2bfbe02f5a8b560df75da996110754ef188da6",
+        "proposal": "nodes/N11/records/21cad3aad68b4511"
+      },
+      "status": "frozen"
+    },
+    "N12": {
+      "contract": {
+        "cases": "nodes/N12/contract/contracts/moments.cases.json",
+        "check_digest": "fd19f77174f8bc9d87da2cf54293da531b4dc48f2b2e56249e063bab19d9e07a",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean"
+        ],
+        "digest": "a0d25960ac342b94cb421479abbed0e2629febfa43b477afe4ab06ac36398256",
+        "kind": "child",
+        "lean": "nodes/N12/contract/contracts/Moments.lean",
+        "oracle_class": "examples.math3.w5.MomentsOracle",
+        "oracle_sources": [
+          "nodes/N12/contract/contracts/MomentsOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.stat.Moments"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N12/impl/witness/Moments.java": "2d4546ded95e9c5ef554f30462a750c0b2804abe635ce094ca329b0afdbf2d62"
+        },
+        "sources": [
+          "nodes/N12/impl/witness/Moments.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.stat.Moments.sum([DII)D",
+        "org.apache.commons.math3.stat.Moments.sumSq([DII)D",
+        "org.apache.commons.math3.stat.Moments.product([DII)D",
+        "org.apache.commons.math3.stat.Moments.mean([DII)D",
+        "org.apache.commons.math3.stat.Moments.max([DII)D",
+        "org.apache.commons.math3.stat.Moments.min([DII)D",
+        "org.apache.commons.math3.stat.Moments.variance([DDIIZ)D",
+        "org.apache.commons.math3.stat.Moments.sumOfDifferences([D[D)D",
+        "org.apache.commons.math3.stat.Moments.varianceOfDifferences([D[DD)D"
+      ],
+      "parent": "N11",
       "status": "leaf"
     },
     "N2": {
