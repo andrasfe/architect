@@ -1,0 +1,93 @@
+{
+  "kind": "split",
+  "rationale": "ArrayRealVector writes every binary operation twice: one loop for an ArrayRealVector operand and another through getEntry or an iterator for any other RealVector, each with its own dimension check, and FastMath for abs, max and sqrt. The split keeps one operand rule in the glue (Operand: read any RealVector as its elements after the one dimension check) and moves the arithmetic into one child with no objects, N14 DenseOps: element-wise results, in-place updates and left-to-right folds on plain arrays, with FastMath's abs (sign bit cleared) and max written out. combineToSelf with the receiver as its own operand stays in the glue, outside the child's contract. Results are the same bit for bit.",
+  "glue": {
+    "sources": [
+      "glue/Operand.java"
+    ],
+    "classes": [
+      "org.apache.commons.math3.linear.Operand"
+    ],
+    "rewrites": {
+      "org.apache.commons.math3.linear.ArrayRealVector": {
+        "public ArrayRealVector add(RealVector v)": "return new ArrayRealVector(DenseOps.sum(data, Operand.of(v, data.length)), false);",
+        "public ArrayRealVector combine(double a, double b, RealVector y)": "return new ArrayRealVector(DenseOps.combination(a, data, b, Operand.of(y, data.length)), false);",
+        "public ArrayRealVector combineToSelf(double a, double b, RealVector y)": "final double[] yData = Operand.of(y, data.length);\nif (yData == data) {\n    for (int i = 0; i < data.length; i++) {\n        data[i] = a * data[i] + b * data[i];\n    }\n} else {\n    DenseOps.combineInto(a, data, b, yData);\n}\nreturn this;",
+        "public ArrayRealVector ebeDivide(RealVector v)": "return new ArrayRealVector(DenseOps.quotient(data, Operand.of(v, data.length)), false);",
+        "public ArrayRealVector ebeMultiply(RealVector v)": "return new ArrayRealVector(DenseOps.product(data, Operand.of(v, data.length)), false);",
+        "public ArrayRealVector subtract(RealVector v)": "return new ArrayRealVector(DenseOps.difference(data, Operand.of(v, data.length)), false);",
+        "public RealVector append(double in)": "final double[] out = java.util.Arrays.copyOf(data, data.length + 1);\nout[data.length] = in;\nreturn new ArrayRealVector(out, false);",
+        "public RealVector mapAddToSelf(double d)": "DenseOps.addInPlace(data, d);\nreturn this;",
+        "public RealVector mapDivideToSelf(double d)": "DenseOps.divideInPlace(data, d);\nreturn this;",
+        "public RealVector mapMultiplyToSelf(double d)": "DenseOps.multiplyInPlace(data, d);\nreturn this;",
+        "public RealVector mapSubtractToSelf(double d)": "DenseOps.subtractInPlace(data, d);\nreturn this;",
+        "public boolean equals(Object other)": "if (this == other) {\n    return true;\n}\nif (!(other instanceof RealVector)) {\n    return false;\n}\nfinal RealVector rhs = (RealVector) other;\nif (rhs.getDimension() != data.length) {\n    return false;\n}\nfinal double[] z = DenseOps.elements(rhs);\nif (DenseOps.hasNaN(z)) {\n    return DenseOps.hasNaN(data);\n}\nreturn DenseOps.sameValues(data, z);",
+        "public boolean isInfinite()": "return !DenseOps.hasNaN(data) && DenseOps.hasInfinite(data);",
+        "public boolean isNaN()": "return DenseOps.hasNaN(data);",
+        "public double dotProduct(RealVector v) throws DimensionMismatchException": "return DenseOps.dot(data, Operand.of(v, data.length));",
+        "public double getDistance(RealVector v) throws DimensionMismatchException": "return DenseOps.distance(data, Operand.of(v, data.length));",
+        "public double getEntry(int index) throws OutOfRangeException": "if (index < 0 || index >= data.length) {\n    throw new OutOfRangeException(index, 0, data.length - 1);\n}\nreturn data[index];",
+        "public double getL1Distance(RealVector v)": "return DenseOps.l1Distance(data, Operand.of(v, data.length));",
+        "public double getL1Norm()": "return DenseOps.l1Norm(data);",
+        "public double getLInfDistance(RealVector v)": "return DenseOps.lInfDistance(data, Operand.of(v, data.length));",
+        "public double getLInfNorm()": "return DenseOps.lInfNorm(data);",
+        "public double getNorm()": "return DenseOps.norm(data);"
+      }
+    }
+  },
+  "children": {
+    "N14": {
+      "interface": [
+        "org.apache.commons.math3.linear.DenseOps.elements(Lorg/apache/commons/math3/linear/RealVector;)[D",
+        "org.apache.commons.math3.linear.DenseOps.sum([D[D)[D",
+        "org.apache.commons.math3.linear.DenseOps.difference([D[D)[D",
+        "org.apache.commons.math3.linear.DenseOps.product([D[D)[D",
+        "org.apache.commons.math3.linear.DenseOps.quotient([D[D)[D",
+        "org.apache.commons.math3.linear.DenseOps.combination(D[DD[D)[D",
+        "org.apache.commons.math3.linear.DenseOps.combineInto(D[DD[D)V",
+        "org.apache.commons.math3.linear.DenseOps.addInPlace([DD)V",
+        "org.apache.commons.math3.linear.DenseOps.subtractInPlace([DD)V",
+        "org.apache.commons.math3.linear.DenseOps.multiplyInPlace([DD)V",
+        "org.apache.commons.math3.linear.DenseOps.divideInPlace([DD)V",
+        "org.apache.commons.math3.linear.DenseOps.dot([D[D)D",
+        "org.apache.commons.math3.linear.DenseOps.norm([D)D",
+        "org.apache.commons.math3.linear.DenseOps.l1Norm([D)D",
+        "org.apache.commons.math3.linear.DenseOps.lInfNorm([D)D",
+        "org.apache.commons.math3.linear.DenseOps.distance([D[D)D",
+        "org.apache.commons.math3.linear.DenseOps.l1Distance([D[D)D",
+        "org.apache.commons.math3.linear.DenseOps.lInfDistance([D[D)D",
+        "org.apache.commons.math3.linear.DenseOps.hasNaN([D)Z",
+        "org.apache.commons.math3.linear.DenseOps.hasInfinite([D)Z",
+        "org.apache.commons.math3.linear.DenseOps.sameValues([D[D)Z"
+      ],
+      "owns": [
+        "dense double-vector arithmetic: the elements of any RealVector, element-wise results, in-place updates, sums, norms and distances, NaN and infinity tests"
+      ],
+      "contract": {
+        "lean": "contracts/DenseOps.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean"
+        ],
+        "cases": "contracts/denseops.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/DenseOps.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.linear.DenseOps"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/DenseOpsOracle.java"
+    ],
+    "class": "examples.math3.w6.DenseOpsOracle"
+  }
+}

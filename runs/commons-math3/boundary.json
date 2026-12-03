@@ -106,7 +106,29 @@
     "org.apache.commons.math3.stat.StatUtils.variance([DD)D",
     "org.apache.commons.math3.stat.StatUtils.variance([DDII)D",
     "org.apache.commons.math3.stat.StatUtils.variance([DII)D",
-    "org.apache.commons.math3.stat.StatUtils.varianceDifference([D[DD)D"
+    "org.apache.commons.math3.stat.StatUtils.varianceDifference([D[DD)D",
+    "org.apache.commons.math3.linear.ArrayRealVector.add(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+    "org.apache.commons.math3.linear.ArrayRealVector.append(D)Lorg/apache/commons/math3/linear/RealVector;",
+    "org.apache.commons.math3.linear.ArrayRealVector.combine(DDLorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+    "org.apache.commons.math3.linear.ArrayRealVector.combineToSelf(DDLorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+    "org.apache.commons.math3.linear.ArrayRealVector.dotProduct(Lorg/apache/commons/math3/linear/RealVector;)D",
+    "org.apache.commons.math3.linear.ArrayRealVector.ebeDivide(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+    "org.apache.commons.math3.linear.ArrayRealVector.ebeMultiply(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;",
+    "org.apache.commons.math3.linear.ArrayRealVector.equals(Ljava/lang/Object;)Z",
+    "org.apache.commons.math3.linear.ArrayRealVector.getDistance(Lorg/apache/commons/math3/linear/RealVector;)D",
+    "org.apache.commons.math3.linear.ArrayRealVector.getEntry(I)D",
+    "org.apache.commons.math3.linear.ArrayRealVector.getL1Distance(Lorg/apache/commons/math3/linear/RealVector;)D",
+    "org.apache.commons.math3.linear.ArrayRealVector.getL1Norm()D",
+    "org.apache.commons.math3.linear.ArrayRealVector.getLInfDistance(Lorg/apache/commons/math3/linear/RealVector;)D",
+    "org.apache.commons.math3.linear.ArrayRealVector.getLInfNorm()D",
+    "org.apache.commons.math3.linear.ArrayRealVector.getNorm()D",
+    "org.apache.commons.math3.linear.ArrayRealVector.isInfinite()Z",
+    "org.apache.commons.math3.linear.ArrayRealVector.isNaN()Z",
+    "org.apache.commons.math3.linear.ArrayRealVector.mapAddToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
+    "org.apache.commons.math3.linear.ArrayRealVector.mapDivideToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
+    "org.apache.commons.math3.linear.ArrayRealVector.mapMultiplyToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
+    "org.apache.commons.math3.linear.ArrayRealVector.mapSubtractToSelf(D)Lorg/apache/commons/math3/linear/RealVector;",
+    "org.apache.commons.math3.linear.ArrayRealVector.subtract(Lorg/apache/commons/math3/linear/RealVector;)Lorg/apache/commons/math3/linear/ArrayRealVector;"
   ],
   "exceptions": [
     "org.apache.commons.math3.exception.MathArithmeticException",
@@ -117,7 +139,8 @@
     "org.apache.commons.math3.exception.ZeroException",
     "org.apache.commons.math3.exception.DimensionMismatchException",
     "org.apache.commons.math3.exception.NoDataException",
-    "org.apache.commons.math3.exception.NumberIsTooSmallException"
+    "org.apache.commons.math3.exception.NumberIsTooSmallException",
+    "org.apache.commons.math3.exception.OutOfRangeException"
   ],
   "observers": [
     "org.apache.commons.math3.fraction.Fraction.getNumerator()I",
@@ -125,7 +148,8 @@
     "org.apache.commons.math3.fraction.BigFraction.getDenominator()Ljava/math/BigInteger;",
     "org.apache.commons.math3.fraction.BigFraction.getNumerator()Ljava/math/BigInteger;",
     "org.apache.commons.math3.complex.Complex.getImaginary()D",
-    "org.apache.commons.math3.complex.Complex.getReal()D"
+    "org.apache.commons.math3.complex.Complex.getReal()D",
+    "org.apache.commons.math3.linear.RealVector.toArray()[D"
   ],
   "types": [
     "java.lang.String",
@@ -144,6 +168,9 @@
     "org.apache.commons.math3.complex.Complex",
     "org.apache.commons.math3.exception.DimensionMismatchException",
     "org.apache.commons.math3.exception.NoDataException",
-    "org.apache.commons.math3.exception.NumberIsTooSmallException"
+    "org.apache.commons.math3.exception.NumberIsTooSmallException",
+    "org.apache.commons.math3.exception.OutOfRangeException",
+    "org.apache.commons.math3.linear.ArrayRealVector",
+    "org.apache.commons.math3.linear.RealVector"
   ]
 }

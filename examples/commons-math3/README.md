@@ -12,6 +12,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W3 | `BigFraction`: arithmetic with every operand type, negate, abs, reciprocal, reduce, pow, compare, equals, toString | 27 | N7, split: N8 `BigRationals.of` |
 | W4 | `Complex`: add, subtract, multiply, divide, negate, conjugate, reciprocal, abs, equals, isNaN, isInfinite | 16 | N9, split: N10 `Scaled` |
 | W5 | `StatUtils`: sum, sumSq, product, mean, variance, populationVariance, max, min (whole arrays and ranges), paired differences, normalize | 24 | N11, split: N12 `Moments` |
+| W6 | `ArrayRealVector` against any `RealVector`: add, subtract, ebeMultiply, ebeDivide, dotProduct, distances, norms, combine, map*ToSelf, isNaN, isInfinite, equals, append, getEntry | 22 | N13, split: N14 `DenseOps` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -138,6 +139,32 @@ roots leave the outcome open, the refactored code follows the Javadoc for the ar
 overflowing range throws `NumberIsTooLargeException`, the null arrays throw
 `NullArgumentException`) and keeps the old empty sums (0.0, and 1.0 for the product), which
 callers are likelier to rely on than the Javadoc's NaN.
+
+## Wave W6 (`waves/W6/`, split `scripted/N13-propose/`)
+
+R50–R59 (Javadoc of `RealVector`, E501–E522) state the arithmetic of `ArrayRealVector` bit
+for bit, against an operand that is another `ArrayRealVector` or any other `RealVector`
+(the cases use `OpenMapRealVector` for that path): `DimensionMismatchException` before
+anything is computed, element-wise results in a fresh vector, left-to-right sums, norms and
+distances with `FastMath.abs` and `FastMath.max`, the `*ToSelf` entries returning the
+receiver itself updated, `equals` as the Javadoc describes it (NaN vectors equal one
+another, `0.0` equal to `-0.0`), and `OutOfRangeException` from `getEntry`. Operands are left
+as they were. Left open: a null operand (the Javadoc does not cover it), and every exception
+message (the refactored `getEntry` words its `OutOfRangeException` differently).
+
+The original writes every binary operation twice, one loop for an `ArrayRealVector` operand
+and another through `getEntry` or an iterator for any other `RealVector`, each with its own
+dimension check. The split of N13 keeps one operand rule in the glue (`Operand`: read any
+vector as its elements after one dimension check) and moves the loops into one child with
+no objects, N14 `DenseOps`, which works on plain arrays and also reads the elements of a
+non-array vector (`elements`, through its `toArray()`), only after the dimension check, so a
+huge mismatched operand is rejected without being read. A known limit: the roots read an
+operand through `getEntry`, the original's `add` and `subtract` through its iterator and the
+child through `toArray()`; they agree for the library's vectors, not for a client subclass
+that makes them disagree. `FastMath.abs` and `FastMath.max` are
+written out in the child (sign bit cleared, NaN for a NaN argument, `+0.0` above `-0.0`), so
+the vector code no longer reaches `FastMath`. Results are the same bit for bit (8084 cases
+compared with the original, no difference).
 
 ## The first split (`scripted/N0-propose/`)
 

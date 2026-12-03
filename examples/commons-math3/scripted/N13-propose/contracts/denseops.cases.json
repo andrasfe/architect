@@ -1,0 +1,325 @@
+{
+ "_doc": "Cases for N14 (DenseOps): double arrays of length 0 to 3 (pairs, so that equal lengths are common) or 0 to 4 (single arrays) over the edge values of W6; pairs of different lengths are not admitted. elements() reads ArrayRealVectors (v:) and OpenMapRealVectors (s:).",
+ "domain": {
+  "doubles": [
+   "0.0",
+   "-0.0",
+   "1.0",
+   "-1.0",
+   "2.0",
+   "3.0",
+   "0.5",
+   "-2.5",
+   "0.1",
+   "1.0E300",
+   "-1.0E300",
+   "1.0E-300",
+   "4.9E-324",
+   "1.7976931348623157E308",
+   "NaN",
+   "Infinity",
+   "-Infinity"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [],
+ "samples_per_entry": 120,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.linear.DenseOps.elements(Lorg/apache/commons/math3/linear/RealVector;)[D",
+   "args": [
+    {
+     "one_of": [
+      "Xv:",
+      "Xv:1.0",
+      "Xv:-0.0",
+      "Xv:3.0,4.0",
+      "Xv:0.0,-0.0",
+      "Xv:NaN,1.0",
+      "Xv:Infinity,2.0",
+      "Xv:1.0E-300,4.9E-324",
+      "Xv:1.0,2.0,3.0",
+      "Xv:1.0E-13,5.0",
+      "Xs:",
+      "Xs:1.0",
+      "Xs:-0.0",
+      "Xs:3.0,4.0",
+      "Xs:0.0,-0.0",
+      "Xs:NaN,1.0",
+      "Xs:Infinity,2.0",
+      "Xs:1.0E-300,4.9E-324",
+      "Xs:1.0,2.0,3.0",
+      "Xs:1.0E-13,5.0"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseOps.sum([D[D)[D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    },
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseOps.difference([D[D)[D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    },
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseOps.product([D[D)[D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    },
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseOps.quotient([D[D)[D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    },
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseOps.addInPlace([DD)V",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 4
+    },
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseOps.subtractInPlace([DD)V",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 4
+    },
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseOps.multiplyInPlace([DD)V",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 4
+    },
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseOps.divideInPlace([DD)V",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 4
+    },
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseOps.dot([D[D)D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    },
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseOps.distance([D[D)D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    },
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseOps.l1Distance([D[D)D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    },
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseOps.lInfDistance([D[D)D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    },
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseOps.sameValues([D[D)Z",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    },
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseOps.norm([D)D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 4
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseOps.l1Norm([D)D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 4
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseOps.lInfNorm([D)D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 4
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseOps.hasNaN([D)Z",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 4
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseOps.hasInfinite([D)Z",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 4
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseOps.combination(D[DD[D)[D",
+   "args": [
+    "double",
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    },
+    "double",
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseOps.combineInto(D[DD[D)V",
+   "args": [
+    "double",
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    },
+    "double",
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    }
+   ]
+  }
+ ]
+}
