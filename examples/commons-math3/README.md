@@ -13,6 +13,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W4 | `Complex`: add, subtract, multiply, divide, negate, conjugate, reciprocal, abs, equals, isNaN, isInfinite | 16 | N9, split: N10 `Scaled` |
 | W5 | `StatUtils`: sum, sumSq, product, mean, variance, populationVariance, max, min (whole arrays and ranges), paired differences, normalize | 24 | N11, split: N12 `Moments` |
 | W6 | `ArrayRealVector` against any `RealVector`: add, subtract, ebeMultiply, ebeDivide, dotProduct, distances, norms, combine, map*ToSelf, isNaN, isInfinite, equals, append, getEntry | 22 | N13, split: N14 `DenseOps` |
+| W7 | `Array2DRowRealMatrix`: add, subtract, multiply, operate, preMultiply, getEntry, setEntry, addToEntry, multiplyEntry, getData, copy, dimensions | 13 | N15, split: N16 `DenseMatrix` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -165,6 +166,25 @@ that makes them disagree. `FastMath.abs` and `FastMath.max` are
 written out in the child (sign bit cleared, NaN for a NaN argument, `+0.0` above `-0.0`), so
 the vector code no longer reaches `FastMath`. Results are the same bit for bit (8084 cases
 compared with the original, no difference).
+
+## Wave W7 (`waves/W7/`, split `scripted/N15-propose/`)
+
+R60–R65 (Javadoc of `Array2DRowRealMatrix`, `RealMatrix` and `AnyMatrix`, E601–E613) state
+the dense matrix bit for bit, read through its dimensions and `getEntry`:
+`MatrixDimensionMismatchException` for `add` and `subtract` of another shape,
+`DimensionMismatchException` for `multiply`, `operate` and `preMultiply`, `OutOfRangeException`
+for a row or column outside the matrix, element-wise sums, products as
+left-to-right sums from 0, and fresh results that share no row with an argument (`getData`
+none with the matrix). The entry writers change exactly one entry. Left open: a null
+operand, any operation on a matrix built with no data, and the exception messages.
+
+The original checks shapes and indices through `MatrixUtils`, which reads the dimensions
+again through the `AnyMatrix` interface. The split of N15 keeps every shape and index rule in
+the glue, in the method it guards (one index rule, `Cell`, for the four entry methods), and
+moves the loops into one child with no objects, N16 `DenseMatrix`, which takes the shape
+explicitly. Results are the same bit for bit (9004 cases compared with the original, no
+difference): a product entry is the same left-to-right sum whichever order the entries are
+visited in, so the original's column copy is not needed.
 
 ## The first split (`scripted/N0-propose/`)
 

@@ -5,6 +5,15 @@
     "exception type": "pinned: MathArithmeticException exactly when the result does not fit, no other exception",
     "value": "pinned: the exact result whenever it fits (gcd and lcm: as a non-negative value)"
   },
+  "Array2DRowRealMatrix arithmetic (W7)": {
+    "arguments": "pinned: left as they were; setEntry, addToEntry and multiplyEntry change exactly one entry",
+    "effects": "none",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: MatrixDimensionMismatchException for add and subtract, DimensionMismatchException for multiply, operate and preMultiply, OutOfRangeException for an index outside the matrix",
+    "identity": "observed: results are fresh matrices and arrays sharing no row with an argument; getData shares no row with the matrix",
+    "open": "a null matrix or array operand (the Javadoc does not cover it; the code throws a NullPointerException)",
+    "value": "pinned bit for bit (entries as Double.equals): element-wise formulas and left-to-right sums in Java double arithmetic"
+  },
   "ArrayRealVector arithmetic (W6)": {
     "arguments": "pinned: operands are left as they were, and the receiver too except for the *ToSelf entries",
     "effects": "none",

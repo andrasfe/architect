@@ -1,0 +1,319 @@
+{
+  "_doc": "Wave W7 of the Commons Math system run: the dense matrix Array2DRowRealMatrix in IEEE double, bit for bit (add, subtract, multiply, operate, preMultiply, getEntry, setEntry, addToEntry, multiplyEntry, getData, copy, dimensions). The generic RealMatrix operations of AbstractRealMatrix (transpose, norms, power, ...) and the visitors come later.",
+  "name": "W7",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.linear.Array2DRowRealMatrix.add(Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;)Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;",
+      "org.apache.commons.math3.linear.Array2DRowRealMatrix.addToEntry(IID)V",
+      "org.apache.commons.math3.linear.Array2DRowRealMatrix.copy()Lorg/apache/commons/math3/linear/RealMatrix;",
+      "org.apache.commons.math3.linear.Array2DRowRealMatrix.getColumnDimension()I",
+      "org.apache.commons.math3.linear.Array2DRowRealMatrix.getData()[[D",
+      "org.apache.commons.math3.linear.Array2DRowRealMatrix.getEntry(II)D",
+      "org.apache.commons.math3.linear.Array2DRowRealMatrix.getRowDimension()I",
+      "org.apache.commons.math3.linear.Array2DRowRealMatrix.multiply(Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;)Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;",
+      "org.apache.commons.math3.linear.Array2DRowRealMatrix.multiplyEntry(IID)V",
+      "org.apache.commons.math3.linear.Array2DRowRealMatrix.operate([D)[D",
+      "org.apache.commons.math3.linear.Array2DRowRealMatrix.preMultiply([D)[D",
+      "org.apache.commons.math3.linear.Array2DRowRealMatrix.setEntry(IID)V",
+      "org.apache.commons.math3.linear.Array2DRowRealMatrix.subtract(Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;)Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;"
+    ],
+    "types": [
+      "org.apache.commons.math3.linear.Array2DRowRealMatrix",
+      "org.apache.commons.math3.linear.MatrixDimensionMismatchException",
+      "org.apache.commons.math3.exception.DimensionMismatchException",
+      "org.apache.commons.math3.exception.OutOfRangeException"
+    ],
+    "observers": [
+      "org.apache.commons.math3.linear.Array2DRowRealMatrix.getData()[[D"
+    ],
+    "exceptions": [
+      "org.apache.commons.math3.linear.MatrixDimensionMismatchException",
+      "org.apache.commons.math3.exception.DimensionMismatchException",
+      "org.apache.commons.math3.exception.OutOfRangeException"
+    ]
+  },
+  "group": {
+    "oracle_class": "examples.math3.w7.MatrixOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R60": {
+      "lean": "statements/R60.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "lean/Mat.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.add(Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;)Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.subtract(Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;)Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;"
+      ],
+      "evidence": [
+        "E601",
+        "E602"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w7/MatrixOracle.java"
+      ]
+    },
+    "R61": {
+      "lean": "statements/R61.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "lean/Mat.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.multiply(Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;)Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;"
+      ],
+      "evidence": [
+        "E603"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w7/MatrixOracle.java"
+      ]
+    },
+    "R62": {
+      "lean": "statements/R62.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "lean/Mat.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.operate([D)[D",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.preMultiply([D)[D"
+      ],
+      "evidence": [
+        "E604",
+        "E605"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w7/MatrixOracle.java"
+      ]
+    },
+    "R63": {
+      "lean": "statements/R63.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "lean/Mat.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.getEntry(II)D",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.setEntry(IID)V",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.addToEntry(IID)V",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.multiplyEntry(IID)V"
+      ],
+      "evidence": [
+        "E606",
+        "E607",
+        "E608",
+        "E609"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w7/MatrixOracle.java"
+      ]
+    },
+    "R64": {
+      "lean": "statements/R64.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "lean/Mat.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.getData()[[D",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.copy()Lorg/apache/commons/math3/linear/RealMatrix;"
+      ],
+      "evidence": [
+        "E610",
+        "E611"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w7/MatrixOracle.java"
+      ]
+    },
+    "R65": {
+      "lean": "statements/R65.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "lean/Mat.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.getRowDimension()I",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.getColumnDimension()I"
+      ],
+      "evidence": [
+        "E612",
+        "E613"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w7/MatrixOracle.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E601",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/Array2DRowRealMatrix.java",
+      "lines": [
+        153,
+        160
+      ],
+      "quote": "Compute the sum of {@code this} and {@code m}. @param m Matrix to be added. @return {@code this + m}. @throws MatrixDimensionMismatchException if {@code m} is not the same size as {@code this}."
+    },
+    {
+      "id": "E602",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/Array2DRowRealMatrix.java",
+      "lines": [
+        181,
+        188
+      ],
+      "quote": "Returns {@code this} minus {@code m}. @param m Matrix to be subtracted. @return {@code this - m} @throws MatrixDimensionMismatchException if {@code m} is not the same size as {@code this}."
+    },
+    {
+      "id": "E603",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/Array2DRowRealMatrix.java",
+      "lines": [
+        208,
+        215
+      ],
+      "quote": "Returns the result of postmultiplying {@code this} by {@code m}. @param m matrix to postmultiply by @return {@code this * m} @throws DimensionMismatchException if {@code columnDimension(this) != rowDimension(m)}"
+    },
+    {
+      "id": "E604",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "lines": [
+        475,
+        482
+      ],
+      "quote": "Returns the result of multiplying this by the vector {@code v}. @param v the vector to operate on @return {@code this * v} @throws DimensionMismatchException if the length of {@code v} does not match the column dimension of {@code this}."
+    },
+    {
+      "id": "E605",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "lines": [
+        495,
+        502
+      ],
+      "quote": "Returns the (row) vector result of premultiplying this by the vector {@code v}. @param v the row vector to premultiply by @return {@code v * this} @throws DimensionMismatchException if the length of {@code v} does not match the row dimension of {@code this}."
+    },
+    {
+      "id": "E606",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "lines": [
+        412,
+        420
+      ],
+      "quote": "Get the entry in the specified row and column. Row and column indices start at 0. @param row Row index of entry to be fetched. @param column Column index of entry to be fetched. @return the matrix entry at {@code (row, column)}. @throws OutOfRangeException if the row or column index is not valid."
+    },
+    {
+      "id": "E607",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "lines": [
+        423,
+        432
+      ],
+      "quote": "Set the entry in the specified row and column. Row and column indices start at 0. @param row Row index of entry to be set. @param column Column index of entry to be set. @param value the new value of the entry. @throws OutOfRangeException if the row or column index is not valid @since 2.0"
+    },
+    {
+      "id": "E608",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "lines": [
+        435,
+        444
+      ],
+      "quote": "Adds (in place) the specified value to the specified entry of {@code this} matrix. Row and column indices start at 0. @param row Row index of the entry to be modified. @param column Column index of the entry to be modified. @param increment value to add to the matrix entry. @throws OutOfRangeException if the row or column index is not valid. @since 2.0"
+    },
+    {
+      "id": "E609",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "lines": [
+        447,
+        456
+      ],
+      "quote": "Multiplies (in place) the specified entry of {@code this} matrix by the specified value. Row and column indices start at 0. @param row Row index of the entry to be modified. @param column Column index of the entry to be modified. @param factor Multiplication factor for the matrix entry. @throws OutOfRangeException if the row or column index is not valid. @since 2.0"
+    },
+    {
+      "id": "E610",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "lines": [
+        133,
+        137
+      ],
+      "quote": "Returns matrix entries as a two-dimensional array. @return 2-dimensional array of entries"
+    },
+    {
+      "id": "E611",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "lines": [
+        52,
+        56
+      ],
+      "quote": "Returns a (deep) copy of this. @return matrix copy"
+    },
+    {
+      "id": "E612",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/AnyMatrix.java",
+      "lines": [
+        33,
+        37
+      ],
+      "quote": "Returns the number of rows in the matrix. @return rowDimension"
+    },
+    {
+      "id": "E613",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/AnyMatrix.java",
+      "lines": [
+        40,
+        44
+      ],
+      "quote": "Returns the number of columns in the matrix. @return columnDimension"
+    }
+  ],
+  "observations": {
+    "Array2DRowRealMatrix arithmetic (W7)": {
+      "value": "pinned bit for bit (entries as Double.equals): element-wise formulas and left-to-right sums in Java double arithmetic",
+      "identity": "observed: results are fresh matrices and arrays sharing no row with an argument; getData shares no row with the matrix",
+      "exception type": "pinned exactly: MatrixDimensionMismatchException for add and subtract, DimensionMismatchException for multiply, operate and preMultiply, OutOfRangeException for an index outside the matrix",
+      "open": "a null matrix or array operand (the Javadoc does not cover it; the code throws a NullPointerException)",
+      "arguments": "pinned: left as they were; setEntry, addToEntry and multiplyEntry change exactly one entry",
+      "exception message": "free (unobservable channel)",
+      "effects": "none"
+    }
+  }
+}

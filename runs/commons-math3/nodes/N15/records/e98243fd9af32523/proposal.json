@@ -1,0 +1,69 @@
+{
+  "kind": "split",
+  "rationale": "Array2DRowRealMatrix checks shapes and indices through MatrixUtils (checkAdditionCompatible, checkSubtractionCompatible, checkMultiplicationCompatible, checkMatrixIndex), each re-reading the dimensions through the AnyMatrix interface, and interleaves those checks with its loops. The split keeps every shape and index rule in the glue, visible in the method it guards (one index rule, Cell, for the four entry methods), and moves the arithmetic into one child with no objects, N16 DenseMatrix: sums, products and copies on row arrays with the shape passed explicitly. Results are the same bit for bit: each product entry is the same left-to-right sum, whatever order the entries are visited in.",
+  "glue": {
+    "sources": [
+      "glue/Cell.java"
+    ],
+    "classes": [
+      "org.apache.commons.math3.linear.Cell"
+    ],
+    "rewrites": {
+      "org.apache.commons.math3.linear.Array2DRowRealMatrix": {
+        "public Array2DRowRealMatrix add(final Array2DRowRealMatrix m)": "final int rows = getRowDimension();\nfinal int cols = getColumnDimension();\nif (m.getRowDimension() != rows || m.getColumnDimension() != cols) {\n    throw new MatrixDimensionMismatchException(rows, cols, m.getRowDimension(), m.getColumnDimension());\n}\nreturn new Array2DRowRealMatrix(DenseMatrix.sum(data, m.data, rows, cols), false);",
+        "public Array2DRowRealMatrix multiply(final Array2DRowRealMatrix m)": "final int rows = getRowDimension();\nfinal int cols = getColumnDimension();\nif (cols != m.getRowDimension()) {\n    throw new DimensionMismatchException(cols, m.getRowDimension());\n}\nreturn new Array2DRowRealMatrix(DenseMatrix.product(data, m.data, rows, cols, m.getColumnDimension()), false);",
+        "public Array2DRowRealMatrix subtract(final Array2DRowRealMatrix m)": "final int rows = getRowDimension();\nfinal int cols = getColumnDimension();\nif (m.getRowDimension() != rows || m.getColumnDimension() != cols) {\n    throw new MatrixDimensionMismatchException(rows, cols, m.getRowDimension(), m.getColumnDimension());\n}\nreturn new Array2DRowRealMatrix(DenseMatrix.difference(data, m.data, rows, cols), false);",
+        "public RealMatrix copy()": "return new Array2DRowRealMatrix(DenseMatrix.copy(data, getRowDimension(), getColumnDimension()), false);",
+        "public double getEntry(final int row, final int column)": "Cell.check(this, row, column);\nreturn data[row][column];",
+        "public double[] operate(final double[] v)": "final int rows = getRowDimension();\nfinal int cols = getColumnDimension();\nif (v.length != cols) {\n    throw new DimensionMismatchException(v.length, cols);\n}\nreturn DenseMatrix.operate(data, v, rows, cols);",
+        "public double[] preMultiply(final double[] v)": "final int rows = getRowDimension();\nfinal int cols = getColumnDimension();\nif (v.length != rows) {\n    throw new DimensionMismatchException(v.length, rows);\n}\nreturn DenseMatrix.preMultiply(data, v, rows, cols);",
+        "public double[][] getData()": "return DenseMatrix.copy(data, getRowDimension(), getColumnDimension());",
+        "public int getColumnDimension()": "return ((data == null) || (data[0] == null)) ? 0 : data[0].length;",
+        "public int getRowDimension()": "return (data == null) ? 0 : data.length;",
+        "public void addToEntry(final int row, final int column,": "Cell.check(this, row, column);\ndata[row][column] += increment;",
+        "public void multiplyEntry(final int row, final int column,": "Cell.check(this, row, column);\ndata[row][column] *= factor;",
+        "public void setEntry(final int row, final int column, final double value)": "Cell.check(this, row, column);\ndata[row][column] = value;"
+      }
+    }
+  },
+  "children": {
+    "N16": {
+      "interface": [
+        "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+        "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+        "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+        "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+        "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+        "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D"
+      ],
+      "owns": [
+        "dense matrix arithmetic on row arrays: sums, differences, matrix and matrix-vector products, copies"
+      ],
+      "contract": {
+        "lean": "contracts/DenseMatrix.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W7/lean/Mat.lean"
+        ],
+        "cases": "contracts/densematrix.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/DenseMatrix.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.linear.DenseMatrix"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/DenseMatrixOracle.java"
+    ],
+    "class": "examples.math3.w7.DenseMatrixOracle"
+  }
+}

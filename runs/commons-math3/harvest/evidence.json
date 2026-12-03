@@ -1320,6 +1320,149 @@
       ],
       "quote": "Return the entry at the specified index. @param index Index location of entry to be fetched. @return the vector entry at {@code index}. @throws OutOfRangeException if the index is not valid. @see #setEntry(int, double)",
       "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/Array2DRowRealMatrix.java",
+      "id": "E601",
+      "kind": "javadoc",
+      "lines": [
+        153,
+        160
+      ],
+      "quote": "Compute the sum of {@code this} and {@code m}. @param m Matrix to be added. @return {@code this + m}. @throws MatrixDimensionMismatchException if {@code m} is not the same size as {@code this}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/Array2DRowRealMatrix.java",
+      "id": "E602",
+      "kind": "javadoc",
+      "lines": [
+        181,
+        188
+      ],
+      "quote": "Returns {@code this} minus {@code m}. @param m Matrix to be subtracted. @return {@code this - m} @throws MatrixDimensionMismatchException if {@code m} is not the same size as {@code this}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/Array2DRowRealMatrix.java",
+      "id": "E603",
+      "kind": "javadoc",
+      "lines": [
+        208,
+        215
+      ],
+      "quote": "Returns the result of postmultiplying {@code this} by {@code m}. @param m matrix to postmultiply by @return {@code this * m} @throws DimensionMismatchException if {@code columnDimension(this) != rowDimension(m)}",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "id": "E604",
+      "kind": "javadoc",
+      "lines": [
+        475,
+        482
+      ],
+      "quote": "Returns the result of multiplying this by the vector {@code v}. @param v the vector to operate on @return {@code this * v} @throws DimensionMismatchException if the length of {@code v} does not match the column dimension of {@code this}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "id": "E605",
+      "kind": "javadoc",
+      "lines": [
+        495,
+        502
+      ],
+      "quote": "Returns the (row) vector result of premultiplying this by the vector {@code v}. @param v the row vector to premultiply by @return {@code v * this} @throws DimensionMismatchException if the length of {@code v} does not match the row dimension of {@code this}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "id": "E606",
+      "kind": "javadoc",
+      "lines": [
+        412,
+        420
+      ],
+      "quote": "Get the entry in the specified row and column. Row and column indices start at 0. @param row Row index of entry to be fetched. @param column Column index of entry to be fetched. @return the matrix entry at {@code (row, column)}. @throws OutOfRangeException if the row or column index is not valid.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "id": "E607",
+      "kind": "javadoc",
+      "lines": [
+        423,
+        432
+      ],
+      "quote": "Set the entry in the specified row and column. Row and column indices start at 0. @param row Row index of entry to be set. @param column Column index of entry to be set. @param value the new value of the entry. @throws OutOfRangeException if the row or column index is not valid @since 2.0",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "id": "E608",
+      "kind": "javadoc",
+      "lines": [
+        435,
+        444
+      ],
+      "quote": "Adds (in place) the specified value to the specified entry of {@code this} matrix. Row and column indices start at 0. @param row Row index of the entry to be modified. @param column Column index of the entry to be modified. @param increment value to add to the matrix entry. @throws OutOfRangeException if the row or column index is not valid. @since 2.0",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "id": "E609",
+      "kind": "javadoc",
+      "lines": [
+        447,
+        456
+      ],
+      "quote": "Multiplies (in place) the specified entry of {@code this} matrix by the specified value. Row and column indices start at 0. @param row Row index of the entry to be modified. @param column Column index of the entry to be modified. @param factor Multiplication factor for the matrix entry. @throws OutOfRangeException if the row or column index is not valid. @since 2.0",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "id": "E610",
+      "kind": "javadoc",
+      "lines": [
+        133,
+        137
+      ],
+      "quote": "Returns matrix entries as a two-dimensional array. @return 2-dimensional array of entries",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "id": "E611",
+      "kind": "javadoc",
+      "lines": [
+        52,
+        56
+      ],
+      "quote": "Returns a (deep) copy of this. @return matrix copy",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/AnyMatrix.java",
+      "id": "E612",
+      "kind": "javadoc",
+      "lines": [
+        33,
+        37
+      ],
+      "quote": "Returns the number of rows in the matrix. @return rowDimension",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/AnyMatrix.java",
+      "id": "E613",
+      "kind": "javadoc",
+      "lines": [
+        40,
+        44
+      ],
+      "quote": "Returns the number of columns in the matrix. @return columnDimension",
+      "source": "main"
     }
   ]
 }

@@ -1,0 +1,2249 @@
+{
+ "_doc": "Cases for N16 (DenseMatrix): 40 cases per entry, written out with consistent shapes from 0 x 0 to 3 x 3 and entries drawn (seed 7) from the edge values of W7. Six more pass null for a matrix with no rows, as the glue does for a matrix with no data.",
+ "domain": {
+  "doubles": [
+   "0.0",
+   "-0.0",
+   "1.0",
+   "-1.0",
+   "2.0",
+   "3.0",
+   "0.5",
+   "-2.5",
+   "0.1",
+   "1.0E300",
+   "-1.0E300",
+   "1.0E-300",
+   "4.9E-324",
+   "1.7976931348623157E308",
+   "NaN",
+   "Infinity",
+   "-Infinity"
+  ],
+  "ints": [
+   0,
+   1,
+   2
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000},VD{D3ff0000000000000}}",
+    "V[D{VD{Dbff0000000000000},VD{D01a56e1fc2f8f359}}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000},VD{Dfff0000000000000}}",
+    "V[D{VD{D3fe0000000000000},VD{D8000000000000000}}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D7fefffffffffffff,D7fefffffffffffff},VD{D3ff0000000000000,Dc004000000000000,D3ff0000000000000}}",
+    "V[D{VD{D7fefffffffffffff},VD{D8000000000000000},VD{Dbff0000000000000}}",
+    "I2",
+    "I3",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{Dc004000000000000},VD{D8000000000000000}}",
+    "VD{D0000000000000001}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{D8000000000000000},VD{Dc004000000000000}}",
+    "VD{D8000000000000000,D4000000000000000}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{D7e37e43c8800759c},VD{D7fefffffffffffff}}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{}}",
+    "V[D{VD{}}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{}}",
+    "V[D{VD{}}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{D4008000000000000,Dbff0000000000000}}",
+    "V[D{VD{},VD{}}",
+    "I1",
+    "I2",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{}}",
+    "VD{}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{}}",
+    "VD{D3fe0000000000000}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{}}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{},VD{}}",
+    "V[D{VD{},VD{}}",
+    "I2",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{},VD{}}",
+    "V[D{VD{},VD{}}",
+    "I2",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{},VD{}}",
+    "V[D{}",
+    "I2",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{},VD{}}",
+    "VD{}",
+    "I2",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{},VD{}}",
+    "VD{D8000000000000000,D3fe0000000000000}",
+    "I2",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{},VD{}}",
+    "I2",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D7ff8000000000000,D01a56e1fc2f8f359},VD{D7e37e43c8800759c,Dc004000000000000,D4008000000000000},VD{Dc004000000000000,D3ff0000000000000,D7e37e43c8800759c}}",
+    "V[D{VD{Dfff0000000000000,D7ff0000000000000,Dfe37e43c8800759c},VD{D7ff8000000000000,D7e37e43c8800759c,D3ff0000000000000},VD{Dbff0000000000000,Dfff0000000000000,D7fefffffffffffff}}",
+    "I3",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D4008000000000000,Dfe37e43c8800759c,D4000000000000000},VD{D7ff0000000000000,D7fefffffffffffff,D8000000000000000},VD{D3ff0000000000000,Dfe37e43c8800759c,Dfe37e43c8800759c}}",
+    "V[D{VD{D01a56e1fc2f8f359,D7ff0000000000000,D7ff8000000000000},VD{D3ff0000000000000,D3ff0000000000000,D3fb999999999999a},VD{D7ff0000000000000,D3ff0000000000000,D8000000000000000}}",
+    "I3",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{D7e37e43c8800759c,D7ff8000000000000},VD{D7e37e43c8800759c,D0000000000000001},VD{D01a56e1fc2f8f359,D0000000000000000}}",
+    "V[D{VD{D7ff8000000000000,D01a56e1fc2f8f359,D4008000000000000},VD{Dbff0000000000000,D7ff0000000000000,D8000000000000000}}",
+    "I3",
+    "I2",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{D3fe0000000000000,D7e37e43c8800759c,D4000000000000000},VD{Dc004000000000000,D0000000000000001,D0000000000000001},VD{D7ff0000000000000,D3ff0000000000000,D4008000000000000}}",
+    "VD{D7ff8000000000000,D0000000000000001,D3fb999999999999a}",
+    "I3",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{D4000000000000000,D7fefffffffffffff,D3fb999999999999a},VD{D7fefffffffffffff,D01a56e1fc2f8f359,D0000000000000001},VD{Dc004000000000000,D4000000000000000,D3ff0000000000000}}",
+    "VD{D4008000000000000,D4000000000000000,Dc004000000000000}",
+    "I3",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{Dc004000000000000,D0000000000000000,D7ff0000000000000},VD{D4008000000000000,D3fb999999999999a,D7e37e43c8800759c},VD{D0000000000000000,D4000000000000000,D7fefffffffffffff}}",
+    "I3",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{Dfff0000000000000,D8000000000000000},VD{D7ff8000000000000,D0000000000000001}}",
+    "V[D{VD{D0000000000000001,D0000000000000001},VD{D0000000000000001,Dbff0000000000000}}",
+    "I2",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D7ff0000000000000,D0000000000000001},VD{D8000000000000000,D3fe0000000000000}}",
+    "V[D{VD{D3ff0000000000000,D3fe0000000000000},VD{D7ff8000000000000,D4008000000000000}}",
+    "I2",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{Dbff0000000000000},VD{Dfe37e43c8800759c}}",
+    "V[D{VD{D8000000000000000,Dbff0000000000000}}",
+    "I2",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{D0000000000000000,D4000000000000000},VD{Dbff0000000000000,D01a56e1fc2f8f359}}",
+    "VD{D0000000000000000,D3ff0000000000000}",
+    "I2",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{D3fe0000000000000,D0000000000000001},VD{D4000000000000000,D3fb999999999999a}}",
+    "VD{D01a56e1fc2f8f359,D01a56e1fc2f8f359}",
+    "I2",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{D7ff0000000000000,Dbff0000000000000},VD{Dbff0000000000000,D7ff0000000000000}}",
+    "I2",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D7e37e43c8800759c,D3ff0000000000000,D4000000000000000},VD{Dbff0000000000000,Dfe37e43c8800759c,D3fb999999999999a},VD{D7ff0000000000000,D4008000000000000,Dfff0000000000000}}",
+    "V[D{VD{D0000000000000000,D3fe0000000000000,Dfff0000000000000},VD{D01a56e1fc2f8f359,D4000000000000000,D0000000000000000},VD{Dfff0000000000000,D7e37e43c8800759c,D3ff0000000000000}}",
+    "I3",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,Dfff0000000000000,D01a56e1fc2f8f359},VD{D4008000000000000,D01a56e1fc2f8f359,Dc004000000000000},VD{Dfff0000000000000,Dfe37e43c8800759c,Dc004000000000000}}",
+    "V[D{VD{D3fe0000000000000,Dc004000000000000,D0000000000000001},VD{Dc004000000000000,D3fe0000000000000,Dfff0000000000000},VD{D7ff0000000000000,D01a56e1fc2f8f359,D0000000000000000}}",
+    "I3",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{D0000000000000000,D3fb999999999999a,D7ff0000000000000},VD{D3fb999999999999a,D3fe0000000000000,D01a56e1fc2f8f359},VD{D7ff8000000000000,D01a56e1fc2f8f359,D01a56e1fc2f8f359}}",
+    "V[D{VD{D3ff0000000000000,Dc004000000000000,Dbff0000000000000},VD{Dc004000000000000,D7ff0000000000000,D3fe0000000000000},VD{Dfe37e43c8800759c,D3fe0000000000000,D7ff0000000000000}}",
+    "I3",
+    "I3",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{D0000000000000000,D7ff0000000000000,D01a56e1fc2f8f359},VD{D3ff0000000000000,Dbff0000000000000,D0000000000000001},VD{D3fe0000000000000,D7ff0000000000000,D4008000000000000}}",
+    "VD{D7fefffffffffffff,Dfe37e43c8800759c,D3ff0000000000000}",
+    "I3",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{D0000000000000001,D7ff8000000000000,D0000000000000001},VD{D3ff0000000000000,D4008000000000000,D4008000000000000},VD{D4000000000000000,D0000000000000000,D4000000000000000}}",
+    "VD{D7ff8000000000000,D4000000000000000,D7ff0000000000000}",
+    "I3",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{D01a56e1fc2f8f359,D4000000000000000,D4000000000000000},VD{D0000000000000000,D0000000000000000,Dbff0000000000000},VD{Dfff0000000000000,D4000000000000000,D7fefffffffffffff}}",
+    "I3",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a}}",
+    "V[D{VD{D3fe0000000000000}}",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D7e37e43c8800759c}}",
+    "V[D{VD{Dfff0000000000000}}",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{}}",
+    "V[D{}",
+    "I1",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{Dc004000000000000}}",
+    "VD{Dfe37e43c8800759c}",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a}}",
+    "VD{D7fefffffffffffff}",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{}",
+    "I0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{}",
+    "I0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{VD{Dfff0000000000000,D7fefffffffffffff},VD{Dfff0000000000000,D4000000000000000},VD{D4000000000000000,Dfff0000000000000}}",
+    "I0",
+    "I3",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{}",
+    "VD{Dfff0000000000000,D0000000000000000}",
+    "I0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{}",
+    "VD{}",
+    "I0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{}",
+    "I0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000},VD{D4008000000000000},VD{D4000000000000000}}",
+    "V[D{VD{D7ff0000000000000},VD{Dbff0000000000000},VD{D8000000000000000}}",
+    "I3",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{Dfe37e43c8800759c},VD{Dfff0000000000000},VD{Dfff0000000000000}}",
+    "V[D{VD{D7ff0000000000000},VD{Dbff0000000000000},VD{D8000000000000000}}",
+    "I3",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{},VD{},VD{}}",
+    "V[D{}",
+    "I3",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{Dc004000000000000},VD{D3fe0000000000000},VD{D3fb999999999999a}}",
+    "VD{D8000000000000000}",
+    "I3",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{Dbff0000000000000},VD{Dfff0000000000000},VD{D7ff8000000000000}}",
+    "VD{D0000000000000000,D3ff0000000000000,D7ff8000000000000}",
+    "I3",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{Dfe37e43c8800759c},VD{Dfff0000000000000},VD{Dfff0000000000000}}",
+    "I3",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{Dfff0000000000000,D7ff0000000000000}}",
+    "V[D{VD{Dfff0000000000000,Dc004000000000000}}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{Dfff0000000000000,D3fb999999999999a}}",
+    "V[D{VD{D3fe0000000000000,D7ff8000000000000}}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000,D7fefffffffffffff,Dbff0000000000000}}",
+    "V[D{VD{D0000000000000001,D7ff8000000000000},VD{Dfe37e43c8800759c,D3ff0000000000000},VD{Dc004000000000000,D7fefffffffffffff}}",
+    "I1",
+    "I3",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3fe0000000000000}}",
+    "VD{D7e37e43c8800759c,Dbff0000000000000}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{D4000000000000000,D01a56e1fc2f8f359}}",
+    "VD{D4000000000000000}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D4000000000000000}}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D0000000000000001},VD{D7ff0000000000000},VD{D4008000000000000}}",
+    "V[D{VD{Dc004000000000000},VD{D4008000000000000},VD{D7fefffffffffffff}}",
+    "I3",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{Dfff0000000000000},VD{D0000000000000001},VD{Dfe37e43c8800759c}}",
+    "V[D{VD{D7fefffffffffffff},VD{D3fe0000000000000},VD{D01a56e1fc2f8f359}}",
+    "I3",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{},VD{},VD{}}",
+    "V[D{}",
+    "I3",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{Dfe37e43c8800759c},VD{D3ff0000000000000},VD{D01a56e1fc2f8f359}}",
+    "VD{D0000000000000000}",
+    "I3",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{Dfe37e43c8800759c},VD{D7ff8000000000000},VD{D7ff8000000000000}}",
+    "VD{D0000000000000000,D0000000000000001,Dfe37e43c8800759c}",
+    "I3",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{Dfff0000000000000},VD{D7e37e43c8800759c},VD{Dfff0000000000000}}",
+    "I3",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{VD{}}",
+    "I0",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{}",
+    "VD{}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{}",
+    "VD{}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{VD{},VD{}}",
+    "I0",
+    "I2",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{}",
+    "VD{}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{}",
+    "VD{}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{},VD{}}",
+    "V[D{VD{},VD{}}",
+    "I2",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{},VD{}}",
+    "V[D{VD{},VD{}}",
+    "I2",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a},VD{D4000000000000000}}",
+    "V[D{VD{}}",
+    "I2",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{},VD{}}",
+    "VD{}",
+    "I2",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{},VD{}}",
+    "VD{D7fefffffffffffff,D3fb999999999999a}",
+    "I2",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{},VD{}}",
+    "I2",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{Dfe37e43c8800759c},VD{D3ff0000000000000},VD{D3fb999999999999a}}",
+    "V[D{VD{D8000000000000000},VD{D4008000000000000},VD{D7fefffffffffffff}}",
+    "I3",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000},VD{D3fb999999999999a},VD{D0000000000000000}}",
+    "V[D{VD{D3ff0000000000000},VD{D3fb999999999999a},VD{D3ff0000000000000}}",
+    "I3",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{Dc004000000000000,D3ff0000000000000,D3fb999999999999a},VD{Dbff0000000000000,D7ff8000000000000,D0000000000000000},VD{Dfe37e43c8800759c,D7fefffffffffffff,D3fb999999999999a}}",
+    "V[D{VD{D4000000000000000},VD{D8000000000000000},VD{Dfff0000000000000}}",
+    "I3",
+    "I3",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{Dc004000000000000},VD{Dbff0000000000000},VD{D4008000000000000}}",
+    "VD{D3fb999999999999a}",
+    "I3",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{D8000000000000000},VD{D4008000000000000},VD{D3fe0000000000000}}",
+    "VD{D7e37e43c8800759c,D7e37e43c8800759c,Dfff0000000000000}",
+    "I3",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{D3fe0000000000000},VD{D7e37e43c8800759c},VD{D7ff8000000000000}}",
+    "I3",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D0000000000000000,D3fb999999999999a}}",
+    "V[D{VD{D8000000000000000,D0000000000000000}}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D0000000000000000,Dfff0000000000000}}",
+    "V[D{VD{D3fe0000000000000,Dfff0000000000000}}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{D7ff0000000000000,Dc004000000000000}}",
+    "V[D{VD{D7ff8000000000000,Dbff0000000000000},VD{D7fefffffffffffff,D7ff0000000000000}}",
+    "I1",
+    "I2",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{D0000000000000001,Dfff0000000000000}}",
+    "VD{D7e37e43c8800759c,D3fe0000000000000}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{Dc004000000000000,Dfe37e43c8800759c}}",
+    "VD{D3fe0000000000000}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000,D0000000000000001}}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{},VD{}}",
+    "V[D{VD{},VD{}}",
+    "I2",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{},VD{}}",
+    "V[D{VD{},VD{}}",
+    "I2",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{D0000000000000000},VD{D3ff0000000000000}}",
+    "V[D{VD{}}",
+    "I2",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{},VD{}}",
+    "VD{}",
+    "I2",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{},VD{}}",
+    "VD{D3fb999999999999a,D7fefffffffffffff}",
+    "I2",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{},VD{}}",
+    "I2",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{}}",
+    "V[D{VD{}}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{}}",
+    "V[D{VD{}}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{}}",
+    "V[D{}",
+    "I1",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{}}",
+    "VD{}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{}}",
+    "VD{D0000000000000001}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{}}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000},VD{D7ff8000000000000}}",
+    "V[D{VD{D4008000000000000},VD{D4008000000000000}}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a},VD{D7ff8000000000000}}",
+    "V[D{VD{D0000000000000000},VD{D3fb999999999999a}}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{D01a56e1fc2f8f359,Dfe37e43c8800759c},VD{Dfe37e43c8800759c,Dc004000000000000}}",
+    "V[D{VD{D8000000000000000},VD{D7e37e43c8800759c}}",
+    "I2",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{D3fe0000000000000},VD{D01a56e1fc2f8f359}}",
+    "VD{D4008000000000000}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{D0000000000000000},VD{Dfe37e43c8800759c}}",
+    "VD{D0000000000000001,D3ff0000000000000}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{D7ff0000000000000},VD{D3fb999999999999a}}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "V[D{VD{D3fb999999999999a}}",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "V[D{VD{D4000000000000000}}",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{}}",
+    "V[D{}",
+    "I1",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{D0000000000000001}}",
+    "VD{D8000000000000000}",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{D0000000000000001}}",
+    "VD{D0000000000000000}",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{D7e37e43c8800759c}}",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{Dfff0000000000000},VD{D4000000000000000}}",
+    "V[D{VD{D0000000000000001},VD{Dfe37e43c8800759c}}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D7ff0000000000000},VD{D4000000000000000}}",
+    "V[D{VD{D7e37e43c8800759c},VD{D4000000000000000}}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{},VD{}}",
+    "V[D{}",
+    "I2",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{D8000000000000000},VD{Dfff0000000000000}}",
+    "VD{D7fefffffffffffff}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{Dfff0000000000000},VD{D4000000000000000}}",
+    "VD{Dfff0000000000000,Dfff0000000000000}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{D0000000000000000},VD{Dc004000000000000}}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{}",
+    "I0",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{}",
+    "VD{}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{}",
+    "VD{}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D0000000000000001,D7ff8000000000000}}",
+    "V[D{VD{D8000000000000000,D0000000000000000}}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{Dc004000000000000,D7ff0000000000000}}",
+    "V[D{VD{D3fb999999999999a,D0000000000000000}}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{}}",
+    "V[D{}",
+    "I1",
+    "I0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000}}",
+    "VD{Dfff0000000000000,D3ff0000000000000}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{Dfff0000000000000,D3ff0000000000000}}",
+    "VD{D7ff0000000000000}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3ff0000000000000}}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{Dc004000000000000},VD{D7ff8000000000000}}",
+    "V[D{VD{D7ff0000000000000},VD{D0000000000000001}}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000},VD{D7ff0000000000000}}",
+    "V[D{VD{D7e37e43c8800759c},VD{D8000000000000000}}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{D3fe0000000000000},VD{D3ff0000000000000}}",
+    "V[D{VD{D4000000000000000}}",
+    "I2",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{Dfe37e43c8800759c},VD{D3fb999999999999a}}",
+    "VD{D7e37e43c8800759c}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{D4000000000000000},VD{D0000000000000000}}",
+    "VD{D7ff0000000000000,D8000000000000000}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{D7ff0000000000000},VD{D3fb999999999999a}}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{VD{D7e37e43c8800759c},VD{Dfff0000000000000},VD{D7e37e43c8800759c}}",
+    "I0",
+    "I3",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{}",
+    "VD{D7ff8000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{}",
+    "VD{}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D3fe0000000000000,D7e37e43c8800759c,D3ff0000000000000},VD{D7ff0000000000000,D0000000000000000,D7e37e43c8800759c},VD{D7ff8000000000000,D3ff0000000000000,Dfff0000000000000}}",
+    "V[D{VD{D7ff8000000000000,D3fb999999999999a,D0000000000000001},VD{D3fe0000000000000,D3fe0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D4000000000000000,Dfff0000000000000}}",
+    "I3",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D01a56e1fc2f8f359,D4000000000000000},VD{Dfff0000000000000,D3fb999999999999a,Dbff0000000000000},VD{D01a56e1fc2f8f359,Dc004000000000000,D7ff0000000000000}}",
+    "V[D{VD{D7ff0000000000000,D0000000000000001,D0000000000000000},VD{D4008000000000000,D0000000000000000,D7ff0000000000000},VD{D7ff8000000000000,D0000000000000001,D7e37e43c8800759c}}",
+    "I3",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{},VD{},VD{}}",
+    "V[D{}",
+    "I3",
+    "I0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{D4000000000000000,D7fefffffffffffff,D01a56e1fc2f8f359},VD{D0000000000000001,Dfe37e43c8800759c,Dbff0000000000000},VD{Dfe37e43c8800759c,D0000000000000000,Dfe37e43c8800759c}}",
+    "VD{Dfe37e43c8800759c,D0000000000000001,Dbff0000000000000}",
+    "I3",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{D3fe0000000000000,D0000000000000000,D7e37e43c8800759c},VD{D3fb999999999999a,D01a56e1fc2f8f359,D3ff0000000000000},VD{D0000000000000001,D0000000000000001,D3ff0000000000000}}",
+    "VD{D01a56e1fc2f8f359,D7fefffffffffffff,D3fb999999999999a}",
+    "I3",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000,D3fb999999999999a,Dbff0000000000000},VD{D8000000000000000,D7e37e43c8800759c,D4000000000000000},VD{Dc004000000000000,D3fb999999999999a,D7fefffffffffffff}}",
+    "I3",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D7fefffffffffffff},VD{D0000000000000000}}",
+    "V[D{VD{D0000000000000001},VD{D3fe0000000000000}}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000},VD{D8000000000000000}}",
+    "V[D{VD{D7fefffffffffffff},VD{D7ff8000000000000}}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000,D7e37e43c8800759c},VD{D7ff0000000000000,D8000000000000000}}",
+    "V[D{VD{D4000000000000000},VD{D4008000000000000}}",
+    "I2",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{D7ff0000000000000},VD{D7fefffffffffffff}}",
+    "VD{Dfe37e43c8800759c}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{D7e37e43c8800759c},VD{D7e37e43c8800759c}}",
+    "VD{D3fb999999999999a,D3fb999999999999a}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{D0000000000000001},VD{Dc004000000000000}}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{Dbff0000000000000,D4008000000000000,D4008000000000000},VD{D3ff0000000000000,D3fe0000000000000,Dfff0000000000000}}",
+    "V[D{VD{D7ff0000000000000,Dc004000000000000,D7ff8000000000000},VD{Dfe37e43c8800759c,D7ff8000000000000,D7fefffffffffffff}}",
+    "I2",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000,D3fe0000000000000,Dc004000000000000},VD{D3ff0000000000000,D4008000000000000,Dfe37e43c8800759c}}",
+    "V[D{VD{D3ff0000000000000,Dfe37e43c8800759c,Dc004000000000000},VD{D01a56e1fc2f8f359,D3fb999999999999a,D3fe0000000000000}}",
+    "I2",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{D0000000000000000,D7fefffffffffffff,D0000000000000001},VD{D7fefffffffffffff,Dfff0000000000000,D3fe0000000000000}}",
+    "V[D{VD{D0000000000000001,D3fb999999999999a,Dfe37e43c8800759c},VD{D8000000000000000,D7ff0000000000000,D3fb999999999999a},VD{D01a56e1fc2f8f359,D4000000000000000,Dfff0000000000000}}",
+    "I2",
+    "I3",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{Dfff0000000000000,D3fe0000000000000,D3ff0000000000000},VD{D3fb999999999999a,Dc004000000000000,D0000000000000001}}",
+    "VD{D0000000000000001,D7ff8000000000000,D7fefffffffffffff}",
+    "I2",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{D7e37e43c8800759c,D0000000000000000,D4000000000000000},VD{D8000000000000000,D7fefffffffffffff,D7ff0000000000000}}",
+    "VD{D7ff0000000000000,D0000000000000000}",
+    "I2",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D0000000000000001,Dfff0000000000000},VD{D7ff8000000000000,D7ff8000000000000,Dc004000000000000}}",
+    "I2",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{VD{D4000000000000000}}",
+    "I0",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{}",
+    "VD{Dfff0000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{}",
+    "VD{}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{}",
+    "I0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{}",
+    "I0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{}",
+    "I0",
+    "I0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{}",
+    "VD{D8000000000000000,D0000000000000000,D4000000000000000}",
+    "I0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{}",
+    "VD{}",
+    "I0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{}",
+    "I0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{}}",
+    "V[D{VD{}}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{}}",
+    "V[D{VD{}}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000,D3fb999999999999a}}",
+    "V[D{VD{},VD{}}",
+    "I1",
+    "I2",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{}}",
+    "VD{}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{}}",
+    "VD{Dfff0000000000000}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{}}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{},VD{},VD{}}",
+    "V[D{VD{},VD{},VD{}}",
+    "I3",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{},VD{},VD{}}",
+    "V[D{VD{},VD{},VD{}}",
+    "I3",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{},VD{},VD{}}",
+    "V[D{}",
+    "I3",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{},VD{},VD{}}",
+    "VD{}",
+    "I3",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{},VD{},VD{}}",
+    "VD{D3ff0000000000000,D7e37e43c8800759c,Dfff0000000000000}",
+    "I3",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{},VD{},VD{}}",
+    "I3",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{Dc004000000000000,D0000000000000000,D0000000000000000}}",
+    "V[D{VD{D7e37e43c8800759c,D7ff8000000000000,D3fb999999999999a}}",
+    "I1",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{Dfe37e43c8800759c,Dc004000000000000,D7ff0000000000000}}",
+    "V[D{VD{Dfff0000000000000,Dc004000000000000,Dc004000000000000}}",
+    "I1",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{D0000000000000000,D7fefffffffffffff}}",
+    "V[D{VD{D7e37e43c8800759c,D8000000000000000,D0000000000000000},VD{D3fe0000000000000,D7ff0000000000000,D7fefffffffffffff}}",
+    "I1",
+    "I2",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3fb999999999999a,Dc004000000000000}}",
+    "VD{D7fefffffffffffff,D01a56e1fc2f8f359,Dc004000000000000}",
+    "I1",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{D7ff0000000000000,D8000000000000000,Dfe37e43c8800759c}}",
+    "VD{D7fefffffffffffff}",
+    "I1",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{D01a56e1fc2f8f359,D0000000000000001,D3fe0000000000000}}",
+    "I1",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{}",
+    "I0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{}",
+    "I0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{}",
+    "I0",
+    "I0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{}",
+    "VD{D3fe0000000000000,D7ff0000000000000}",
+    "I0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{}",
+    "VD{}",
+    "I0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{}",
+    "I0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{Dc004000000000000,D7ff8000000000000}}",
+    "V[D{VD{Dc004000000000000,D3fb999999999999a}}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "V[D{VD{D7ff0000000000000,D4008000000000000}}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{Dc004000000000000}}",
+    "V[D{VD{D7ff0000000000000,D7fefffffffffffff}}",
+    "I1",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{D8000000000000000,D4000000000000000}}",
+    "VD{D0000000000000001,D8000000000000000}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{D3fe0000000000000,D0000000000000000}}",
+    "VD{D4000000000000000}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{D7fefffffffffffff,D8000000000000000}}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{VD{D7ff8000000000000},VD{Dfe37e43c8800759c},VD{Dbff0000000000000}}",
+    "I0",
+    "I3",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{}",
+    "VD{D3ff0000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{}",
+    "VD{}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D4008000000000000,Dfff0000000000000}}",
+    "V[D{VD{D7ff8000000000000,D8000000000000000}}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D7e37e43c8800759c,D0000000000000001}}",
+    "V[D{VD{D01a56e1fc2f8f359,Dfe37e43c8800759c}}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "V[D{VD{D4008000000000000,Dbff0000000000000}}",
+    "I1",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{D0000000000000000,D3ff0000000000000}}",
+    "VD{D3fb999999999999a,D3ff0000000000000}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{D01a56e1fc2f8f359,D7fefffffffffffff}}",
+    "VD{Dbff0000000000000}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{D3fe0000000000000,D0000000000000001}}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D8000000000000000},VD{D7ff0000000000000,D3fe0000000000000}}",
+    "V[D{VD{D01a56e1fc2f8f359,D7ff8000000000000},VD{D3fe0000000000000,Dfe37e43c8800759c}}",
+    "I2",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D01a56e1fc2f8f359,D7ff0000000000000},VD{D0000000000000000,D7fefffffffffffff}}",
+    "V[D{VD{Dc004000000000000,D0000000000000001},VD{D8000000000000000,D0000000000000001}}",
+    "I2",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000,D7ff8000000000000,D3ff0000000000000},VD{D8000000000000000,D3fb999999999999a,D3fe0000000000000}}",
+    "V[D{VD{D3ff0000000000000,Dfe37e43c8800759c},VD{D01a56e1fc2f8f359,D3fb999999999999a},VD{Dfe37e43c8800759c,D8000000000000000}}",
+    "I2",
+    "I3",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,Dfe37e43c8800759c},VD{D3fb999999999999a,D7e37e43c8800759c}}",
+    "VD{D0000000000000000,D3ff0000000000000}",
+    "I2",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{D0000000000000000,Dc004000000000000},VD{Dbff0000000000000,D7ff0000000000000}}",
+    "VD{D7ff8000000000000,D0000000000000001}",
+    "I2",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D7fefffffffffffff},VD{D7ff0000000000000,D4000000000000000}}",
+    "I2",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D7e37e43c8800759c},VD{D4000000000000000},VD{Dc004000000000000}}",
+    "V[D{VD{Dfe37e43c8800759c},VD{Dfe37e43c8800759c},VD{D7ff8000000000000}}",
+    "I3",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{VD{D01a56e1fc2f8f359},VD{D3ff0000000000000},VD{Dfff0000000000000}}",
+    "V[D{VD{D3fe0000000000000},VD{D0000000000000001},VD{D4008000000000000}}",
+    "I3",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{VD{},VD{},VD{}}",
+    "V[D{}",
+    "I3",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{VD{Dc004000000000000},VD{D7fefffffffffffff},VD{D3ff0000000000000}}",
+    "VD{D8000000000000000}",
+    "I3",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{VD{D7ff0000000000000},VD{Dfe37e43c8800759c},VD{D4008000000000000}}",
+    "VD{D7fefffffffffffff,Dbff0000000000000,D3ff0000000000000}",
+    "I3",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a},VD{D3ff0000000000000},VD{D3fe0000000000000}}",
+    "I3",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{}",
+    "I0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{}",
+    "I0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "V[D{}",
+    "V[D{VD{D7ff8000000000000,D4008000000000000,Dc004000000000000},VD{D4000000000000000,D7fefffffffffffff,D7ff8000000000000},VD{Dc004000000000000,Dbff0000000000000,D7e37e43c8800759c}}",
+    "I0",
+    "I3",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "V[D{}",
+    "VD{D7e37e43c8800759c,D3fb999999999999a,D3fb999999999999a}",
+    "I0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "V[D{}",
+    "VD{}",
+    "I0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "V[D{}",
+    "I0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.sum([[D[[DII)[[D",
+   "args": [
+    "N",
+    "N",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.difference([[D[[DII)[[D",
+   "args": [
+    "N",
+    "N",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.product([[D[[DIII)[[D",
+   "args": [
+    "N",
+    "N",
+    "I0",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.operate([[D[DII)[D",
+   "args": [
+    "N",
+    "VD{}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.preMultiply([[D[DII)[D",
+   "args": [
+    "N",
+    "VD{}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D",
+   "args": [
+    "N",
+    "I0",
+    "I0"
+   ]
+  }
+ ],
+ "samples_per_entry": 0,
+ "entries": []
+}

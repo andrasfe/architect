@@ -24,6 +24,10 @@
     "W6": {
       "cases": "harvest/waves/W6/cases.json",
       "oracle_class": "examples.math3.w6.VectorOracle"
+    },
+    "W7": {
+      "cases": "harvest/waves/W7/cases.json",
+      "oracle_class": "examples.math3.w7.MatrixOracle"
     }
   },
   "oracle_class": "examples.math3.RootOracle",
@@ -1117,6 +1121,134 @@
       "lean": "harvest/statements/R6.lean",
       "oracle_sources": [
         "harvest/oracle/examples/math3/RootOracle.java"
+      ]
+    },
+    "R60": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W7/lean/Mat.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.add(Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;)Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.subtract(Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;)Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;"
+      ],
+      "evidence": [
+        "E601",
+        "E602"
+      ],
+      "group": "W7",
+      "lean": "harvest/waves/W7/statements/R60.lean",
+      "oracle_sources": [
+        "harvest/waves/W7/oracle/examples/math3/w7/MatrixOracle.java"
+      ]
+    },
+    "R61": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W7/lean/Mat.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.multiply(Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;)Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;"
+      ],
+      "evidence": [
+        "E603"
+      ],
+      "group": "W7",
+      "lean": "harvest/waves/W7/statements/R61.lean",
+      "oracle_sources": [
+        "harvest/waves/W7/oracle/examples/math3/w7/MatrixOracle.java"
+      ]
+    },
+    "R62": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W7/lean/Mat.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.operate([D)[D",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.preMultiply([D)[D"
+      ],
+      "evidence": [
+        "E604",
+        "E605"
+      ],
+      "group": "W7",
+      "lean": "harvest/waves/W7/statements/R62.lean",
+      "oracle_sources": [
+        "harvest/waves/W7/oracle/examples/math3/w7/MatrixOracle.java"
+      ]
+    },
+    "R63": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W7/lean/Mat.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.getEntry(II)D",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.setEntry(IID)V",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.addToEntry(IID)V",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.multiplyEntry(IID)V"
+      ],
+      "evidence": [
+        "E606",
+        "E607",
+        "E608",
+        "E609"
+      ],
+      "group": "W7",
+      "lean": "harvest/waves/W7/statements/R63.lean",
+      "oracle_sources": [
+        "harvest/waves/W7/oracle/examples/math3/w7/MatrixOracle.java"
+      ]
+    },
+    "R64": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W7/lean/Mat.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.getData()[[D",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.copy()Lorg/apache/commons/math3/linear/RealMatrix;"
+      ],
+      "evidence": [
+        "E610",
+        "E611"
+      ],
+      "group": "W7",
+      "lean": "harvest/waves/W7/statements/R64.lean",
+      "oracle_sources": [
+        "harvest/waves/W7/oracle/examples/math3/w7/MatrixOracle.java"
+      ]
+    },
+    "R65": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W7/lean/Mat.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.getRowDimension()I",
+        "org.apache.commons.math3.linear.Array2DRowRealMatrix.getColumnDimension()I"
+      ],
+      "evidence": [
+        "E612",
+        "E613"
+      ],
+      "group": "W7",
+      "lean": "harvest/waves/W7/statements/R65.lean",
+      "oracle_sources": [
+        "harvest/waves/W7/oracle/examples/math3/w7/MatrixOracle.java"
       ]
     },
     "R7": {
