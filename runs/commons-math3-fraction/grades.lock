@@ -1,5 +1,25 @@
 {
   "obligations": {
+    "composition:N0:d142e85b6daf": {
+      "basis": {},
+      "gates": {
+        "lean": "unavailable"
+      },
+      "grade": "G1",
+      "kind": "composition",
+      "node": "N0"
+    },
+    "contract:N1:f0a72ed72696": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "unavailable"
+      },
+      "grade": "G1",
+      "kind": "contract",
+      "node": "N1"
+    },
     "root:R1": {
       "basis": {},
       "gates": {

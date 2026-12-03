@@ -1,0 +1,58 @@
+{
+  "kind": "split",
+  "rationale": "Fraction's overflow handling is spread over hand-written checks in addSub, multiply, divide, negate, the constructor and getReducedFraction, each with its own spurious failures, and add(int)/subtract(int) wrap silently. Every operation on two int fractions has an exact result whose parts are products of ints, which always fit in a long. So the glue computes each result exactly in long arithmetic, and one child, N1 (Rationals.of), reduces it and decides whether it fits: the single place for the overflow policy. doubleValue and toString stay as they are.",
+  "glue": {
+    "sources": [],
+    "classes": [],
+    "rewrites": {
+      "org.apache.commons.math3.fraction.Fraction": {
+        "public static Fraction getReducedFraction(int numerator, int denominator)": "return Rationals.of(numerator, denominator);",
+        "public Fraction add(Fraction fraction)": "return Rationals.of((long) numerator * fraction.denominator + (long) fraction.numerator * denominator, (long) denominator * fraction.denominator);",
+        "public Fraction subtract(Fraction fraction)": "return Rationals.of((long) numerator * fraction.denominator - (long) fraction.numerator * denominator, (long) denominator * fraction.denominator);",
+        "public Fraction multiply(Fraction fraction)": "return Rationals.of((long) numerator * fraction.numerator, (long) denominator * fraction.denominator);",
+        "public Fraction divide(Fraction fraction)": "return Rationals.of((long) numerator * fraction.denominator, (long) denominator * fraction.numerator);",
+        "public Fraction add(final int i)": "return Rationals.of(numerator + (long) i * denominator, denominator);",
+        "public Fraction subtract(final int i)": "return Rationals.of(numerator - (long) i * denominator, denominator);",
+        "public Fraction multiply(final int i)": "return Rationals.of((long) numerator * i, denominator);",
+        "public Fraction divide(final int i)": "return Rationals.of(numerator, (long) denominator * i);",
+        "public Fraction negate()": "return Rationals.of(-(long) numerator, denominator);",
+        "public Fraction abs()": "return Rationals.of(Math.abs((long) numerator), denominator);",
+        "public Fraction reciprocal()": "return Rationals.of(denominator, numerator);",
+        "public int compareTo(Fraction object)": "return Long.compare((long) numerator * object.denominator, (long) object.numerator * denominator);"
+      }
+    }
+  },
+  "children": {
+    "N1": {
+      "interface": [
+        "org.apache.commons.math3.fraction.Rationals.of(JJ)Lorg/apache/commons/math3/fraction/Fraction;"
+      ],
+      "owns": [
+        "reduction to lowest terms",
+        "overflow policy"
+      ],
+      "contract": {
+        "lean": "contracts/Of.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean"
+        ],
+        "cases": "contracts/of.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Rationals.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.fraction.Rationals"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/ChildOracle.java"
+    ],
+    "class": "examples.math3.ChildOracle"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "hybrid": 0,
+  "hybrid": 1,
   "nodes": {
     "N0": {
       "contract": {
@@ -17,6 +17,28 @@
           "R8",
           "R9"
         ]
+      },
+      "glue": {
+        "classes": [],
+        "rewrites": {
+          "org.apache.commons.math3.fraction.Fraction": {
+            "public Fraction abs()": "return Rationals.of(Math.abs((long) numerator), denominator);",
+            "public Fraction add(Fraction fraction)": "return Rationals.of((long) numerator * fraction.denominator + (long) fraction.numerator * denominator, (long) denominator * fraction.denominator);",
+            "public Fraction add(final int i)": "return Rationals.of(numerator + (long) i * denominator, denominator);",
+            "public Fraction divide(Fraction fraction)": "return Rationals.of((long) numerator * fraction.denominator, (long) denominator * fraction.numerator);",
+            "public Fraction divide(final int i)": "return Rationals.of(numerator, (long) denominator * i);",
+            "public Fraction multiply(Fraction fraction)": "return Rationals.of((long) numerator * fraction.numerator, (long) denominator * fraction.denominator);",
+            "public Fraction multiply(final int i)": "return Rationals.of((long) numerator * i, denominator);",
+            "public Fraction negate()": "return Rationals.of(-(long) numerator, denominator);",
+            "public Fraction reciprocal()": "return Rationals.of(denominator, numerator);",
+            "public Fraction subtract(Fraction fraction)": "return Rationals.of((long) numerator * fraction.denominator - (long) fraction.numerator * denominator, (long) denominator * fraction.denominator);",
+            "public Fraction subtract(final int i)": "return Rationals.of(numerator - (long) i * denominator, denominator);",
+            "public int compareTo(Fraction object)": "return Long.compare((long) numerator * object.denominator, (long) object.numerator * denominator);",
+            "public static Fraction getReducedFraction(int numerator, int denominator)": "return Rationals.of(numerator, denominator);"
+          }
+        },
+        "source_digests": {},
+        "sources": []
       },
       "impl": {
         "classes": [],
@@ -41,7 +63,47 @@
         "org.apache.commons.math3.fraction.Fraction.toString()Ljava/lang/String;"
       ],
       "parent": null,
-      "status": "open"
+      "split": {
+        "children": [
+          "N1"
+        ],
+        "digest": "2d11daf7f8d8256316c666cda14025314f649505b01b1604015b0a5a28fccfd8",
+        "proposal": "nodes/N0/records/30b222c5c2462b0d"
+      },
+      "status": "frozen"
+    },
+    "N1": {
+      "contract": {
+        "cases": "nodes/N1/contract/contracts/of.cases.json",
+        "check_digest": "78869ffcd5c6b5aa31fdf2a64f2692a2bd7e9f222426e09cb66db3a1c7e3a71d",
+        "depends": [
+          "harvest/lean/Fraction.lean"
+        ],
+        "digest": "cdb1a50015cd998af3fc18718a81928af975bb0abbe27d073ea766e2100b56c6",
+        "kind": "child",
+        "lean": "nodes/N1/contract/contracts/Of.lean",
+        "oracle_class": "examples.math3.ChildOracle",
+        "oracle_sources": [
+          "nodes/N1/contract/contracts/ChildOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.fraction.Rationals"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N1/impl/witness/Rationals.java": "117d5c41c2b2deaa908d7dbe5c71c2380e97df1b542f0f4f7927e29ea6a293eb"
+        },
+        "sources": [
+          "nodes/N1/impl/witness/Rationals.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.fraction.Rationals.of(JJ)Lorg/apache/commons/math3/fraction/Fraction;"
+      ],
+      "parent": "N0",
+      "status": "leaf"
     }
   },
   "seed": 20261202
