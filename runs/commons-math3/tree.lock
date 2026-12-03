@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "hybrid": 15,
+  "hybrid": 17,
   "nodes": {
     "N0": {
       "contract": {
@@ -68,7 +68,18 @@
           "R63",
           "R64",
           "R65",
+          "R66",
+          "R67",
+          "R68",
+          "R69",
           "R7",
+          "R70",
+          "R71",
+          "R72",
+          "R73",
+          "R74",
+          "R75",
+          "R76",
           "R8",
           "R9"
         ]
@@ -233,7 +244,31 @@
         "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(JJ)J",
         "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J",
         "org.apache.commons.math3.util.CombinatoricsUtils.factorial(I)J",
-        "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J"
+        "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+        "org.apache.commons.math3.util.MathArrays.checkEqualLength([D[DZ)Z",
+        "org.apache.commons.math3.util.MathArrays.concatenate([[D)[D",
+        "org.apache.commons.math3.util.MathArrays.convolve([D[D)[D",
+        "org.apache.commons.math3.util.MathArrays.copyOf([D)[D",
+        "org.apache.commons.math3.util.MathArrays.copyOf([DI)[D",
+        "org.apache.commons.math3.util.MathArrays.copyOfRange([DII)[D",
+        "org.apache.commons.math3.util.MathArrays.distance([D[D)D",
+        "org.apache.commons.math3.util.MathArrays.distance([I[I)D",
+        "org.apache.commons.math3.util.MathArrays.distance1([D[D)D",
+        "org.apache.commons.math3.util.MathArrays.distance1([I[I)I",
+        "org.apache.commons.math3.util.MathArrays.distanceInf([D[D)D",
+        "org.apache.commons.math3.util.MathArrays.distanceInf([I[I)I",
+        "org.apache.commons.math3.util.MathArrays.ebeAdd([D[D)[D",
+        "org.apache.commons.math3.util.MathArrays.ebeDivide([D[D)[D",
+        "org.apache.commons.math3.util.MathArrays.ebeMultiply([D[D)[D",
+        "org.apache.commons.math3.util.MathArrays.ebeSubtract([D[D)[D",
+        "org.apache.commons.math3.util.MathArrays.equals([D[D)Z",
+        "org.apache.commons.math3.util.MathArrays.equalsIncludingNaN([D[D)Z",
+        "org.apache.commons.math3.util.MathArrays.natural(I)[I",
+        "org.apache.commons.math3.util.MathArrays.normalizeArray([DD)[D",
+        "org.apache.commons.math3.util.MathArrays.scale(D[D)[D",
+        "org.apache.commons.math3.util.MathArrays.scaleInPlace(D[D)V",
+        "org.apache.commons.math3.util.MathArrays.sequence(III)[I",
+        "org.apache.commons.math3.util.MathArrays.unique([D)[D"
       ],
       "parent": null,
       "split": {
@@ -245,7 +280,8 @@
           "N9",
           "N11",
           "N13",
-          "N15"
+          "N15",
+          "N17"
         ],
         "digest": "2d11daf7f8d8256316c666cda14025314f649505b01b1604015b0a5a28fccfd8",
         "proposal": "nodes/N0/records/30b222c5c2462b0d"
@@ -1004,6 +1040,260 @@
         "org.apache.commons.math3.linear.DenseMatrix.copy([[DII)[[D"
       ],
       "parent": "N15",
+      "status": "leaf"
+    },
+    "N17": {
+      "contract": {
+        "cases": "harvest/waves/W8/cases.json",
+        "check_digest": "798fd8e981afdffa0962780abaaa7561f950dadac27633cf72188f184d5899d0",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W8/statements/R67.lean",
+          "harvest/waves/W8/statements/R68.lean",
+          "harvest/waves/W8/statements/R69.lean",
+          "harvest/waves/W8/statements/R70.lean",
+          "harvest/waves/W8/statements/R71.lean",
+          "harvest/waves/W8/statements/R72.lean",
+          "harvest/waves/W8/statements/R73.lean",
+          "harvest/waves/W8/statements/R74.lean",
+          "harvest/waves/W8/statements/R75.lean",
+          "harvest/waves/W8/statements/R76.lean"
+        ],
+        "digest": "3618ddc8243d1a295d117fd90bcca22982e614610dae61307f75992bc2c6d2f7",
+        "kind": "child",
+        "lean": "harvest/waves/W8/statements/R66.lean",
+        "oracle_class": "examples.math3.w8.ArraysOracle",
+        "oracle_sources": [
+          "harvest/waves/W8/oracle/examples/math3/w8/ArraysOracle.java"
+        ],
+        "statements": [
+          "R66",
+          "R67",
+          "R68",
+          "R69",
+          "R70",
+          "R71",
+          "R72",
+          "R73",
+          "R74",
+          "R75",
+          "R76"
+        ]
+      },
+      "extension": [
+        "R66",
+        "R67",
+        "R68",
+        "R69",
+        "R70",
+        "R71",
+        "R72",
+        "R73",
+        "R74",
+        "R75",
+        "R76"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "env:clock",
+          "env:default-locale",
+          "env:identity-hash",
+          "env:randomness",
+          "serialization:java-serialization",
+          "static:org.apache.commons.math3.analysis.differentiation.DSCompiler.compilers",
+          "static:org.apache.commons.math3.analysis.solvers.AllowedSolution.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$BaseSecantSolver$Method",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$Method.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BracketingNthOrderBrentSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.distribution.ExponentialDistribution.EXPONENTIAL_SA_QI",
+          "static:org.apache.commons.math3.distribution.SaddlePointExpansion.EXACT_STIRLING_ERRORS",
+          "static:org.apache.commons.math3.ode.events.FilterType$3.$SwitchMap$org$apache$commons$math3$ode$events$Transformer",
+          "static:org.apache.commons.math3.ode.events.Transformer.$VALUES",
+          "static:org.apache.commons.math3.ode.nonstiff.DormandPrince853StepInterpolator.D",
+          "static:org.apache.commons.math3.random.MersenneTwister.MAG01",
+          "static:org.apache.commons.math3.special.BesselJ.FACT",
+          "static:org.apache.commons.math3.special.Beta.DELTA",
+          "static:org.apache.commons.math3.special.Gamma.LANCZOS",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.ranking.NaNStrategy.$VALUES",
+          "static:org.apache.commons.math3.util.CombinatoricsUtils.FACTORIALS",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$lnMant.LN_MANT",
+          "static:org.apache.commons.math3.util.FastMath.CBRTTWO",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.EIGHTHS",
+          "static:org.apache.commons.math3.util.FastMath.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.util.FastMath.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.util.FastMath.PI_O_4_BITS",
+          "static:org.apache.commons.math3.util.FastMath.RECIP_2PI",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.LN_MANT",
+          "static:org.apache.commons.math3.util.MathArrays$3.$SwitchMap$org$apache$commons$math3$util$MathArrays$OrderDirection",
+          "static:org.apache.commons.math3.util.MathArrays$3.$SwitchMap$org$apache$commons$math3$util$MathArrays$Position",
+          "static:org.apache.commons.math3.util.MathArrays$OrderDirection.$VALUES",
+          "static:org.apache.commons.math3.util.MathArrays$Position.$VALUES",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$1.$SwitchMap$org$apache$commons$math3$util$ResizableDoubleArray$ExpansionMode",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$ExpansionMode.$VALUES",
+          "sync:instance:org.apache.commons.math3.random.SynchronizedRandomGenerator",
+          "sync:instance:org.apache.commons.math3.stat.descriptive.SynchronizedSummaryStatistics",
+          "sync:instance:org.apache.commons.math3.util.ResizableDoubleArray",
+          "sync:unknown"
+        ],
+        "network": [],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [
+          "org.apache.commons.math3.util.ArgPolicy"
+        ],
+        "rewrites": {
+          "org.apache.commons.math3.util.MathArrays": {
+            "public static boolean checkEqualLength(double[] a,\n                                           double[] b,\n                                           boolean abort)": "return ArgPolicy.lengthsMatch(a, b, abort);",
+            "public static boolean equals(double[] x, double[] y)": "if (x == null || y == null) {\n    return x == null && y == null;\n}\nreturn ArgPolicy.comparable(x, y) && ArrayKernels.allNear(x, y, false);",
+            "public static boolean equalsIncludingNaN(double[] x, double[] y)": "if (x == null || y == null) {\n    return x == null && y == null;\n}\nreturn ArgPolicy.comparable(x, y) && ArrayKernels.allNear(x, y, true);",
+            "public static double distance(double[] p1, double[] p2)": "ArgPolicy.sameLength(p1, p2);\nreturn ArrayKernels.l2(p1, p2);",
+            "public static double distance(int[] p1, int[] p2)": "ArgPolicy.sameLength(p1, p2);\nreturn ArrayKernels.l2(p1, p2);",
+            "public static double distance1(double[] p1, double[] p2)": "ArgPolicy.sameLength(p1, p2);\nreturn ArrayKernels.l1(p1, p2);",
+            "public static double distanceInf(double[] p1, double[] p2)": "ArgPolicy.sameLength(p1, p2);\nreturn ArrayKernels.lInf(p1, p2);",
+            "public static double[] concatenate(double[] ...x)": "for (double[] r : x) {\n    if (r == null) {\n        throw new NullPointerException();\n    }\n}\nreturn ArrayKernels.concat(x);",
+            "public static double[] convolve(double[] x, double[] h)": "if (x == null || h == null) {\n    throw new NullArgumentException();\n}\nif (x.length == 0 || h.length == 0) {\n    throw new NoDataException();\n}\nreturn ArrayKernels.convolution(x, h);",
+            "public static double[] copyOf(double[] source)": "return ArrayKernels.copy(source, source.length);",
+            "public static double[] copyOf(double[] source, int len)": "if (source == null) {\n    throw new NullPointerException();\n}\nif (len < 0) {\n    throw new NegativeArraySizeException();\n}\nreturn ArrayKernels.copy(source, len);",
+            "public static double[] copyOfRange(double[] source, int from, int to)": "if (from < 0 || from > source.length || to < from) {\n    throw new IndexOutOfBoundsException();\n}\nreturn ArrayKernels.range(source, from, to);",
+            "public static double[] ebeAdd(double[] a, double[] b)": "ArgPolicy.sameLength(a, b);\nreturn ArrayKernels.sum(a, b);",
+            "public static double[] ebeDivide(double[] a, double[] b)": "ArgPolicy.sameLength(a, b);\nreturn ArrayKernels.quotient(a, b);",
+            "public static double[] ebeMultiply(double[] a, double[] b)": "ArgPolicy.sameLength(a, b);\nreturn ArrayKernels.product(a, b);",
+            "public static double[] ebeSubtract(double[] a, double[] b)": "ArgPolicy.sameLength(a, b);\nreturn ArrayKernels.difference(a, b);",
+            "public static double[] normalizeArray(double[] values, double normalizedSum)": "if (Double.isInfinite(normalizedSum) || Double.isNaN(normalizedSum)) {\n    throw new MathIllegalArgumentException(ArgPolicy.message(\"the target sum must be finite\"));\n}\nif (values == null) {\n    throw new NullPointerException();\n}\nif (ArrayKernels.firstInfinite(values) >= 0) {\n    throw new MathIllegalArgumentException(ArgPolicy.message(\"the array has an infinite entry\"));\n}\nfinal double sum = ArrayKernels.sumOfNumbers(values);\nif (sum == 0) {\n    throw new MathArithmeticException(ArgPolicy.message(\"the array sums to zero\"));\n}\nreturn ArrayKernels.normalized(values, normalizedSum, sum);",
+            "public static double[] scale(double val, final double[] arr)": "if (arr == null) {\n    throw new NullPointerException();\n}\nreturn ArrayKernels.scaled(val, arr);",
+            "public static double[] unique(double[] data)": "if (data == null) {\n    throw new NullPointerException();\n}\nreturn ArrayKernels.distinctDescending(data);",
+            "public static int distance1(int[] p1, int[] p2)": "ArgPolicy.sameLength(p1, p2);\nreturn ArrayKernels.l1(p1, p2);",
+            "public static int distanceInf(int[] p1, int[] p2)": "ArgPolicy.sameLength(p1, p2);\nreturn ArrayKernels.lInf(p1, p2);",
+            "public static int[] natural(int n)": "if (n < 0) {\n    throw new NegativeArraySizeException();\n}\nreturn ArrayKernels.sequence(n, 0, 1);",
+            "public static int[] sequence(int size,": "if (size < 0) {\n    throw new NegativeArraySizeException();\n}\nreturn ArrayKernels.sequence(size, start, stride);",
+            "public static void scaleInPlace(double val, final double[] arr)": "if (arr == null) {\n    throw new NullPointerException();\n}\nArrayKernels.scaleInto(val, arr);"
+          }
+        },
+        "source_digests": {
+          "nodes/N17/glue/glue/ArgPolicy.java": "bdd49ffdd8fa18762824edec9fb55162046b18dbfe934344888c3f5567f42222"
+        },
+        "sources": [
+          "nodes/N17/glue/glue/ArgPolicy.java"
+        ]
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.util.MathArrays.checkEqualLength([D[DZ)Z",
+        "org.apache.commons.math3.util.MathArrays.concatenate([[D)[D",
+        "org.apache.commons.math3.util.MathArrays.convolve([D[D)[D",
+        "org.apache.commons.math3.util.MathArrays.copyOf([D)[D",
+        "org.apache.commons.math3.util.MathArrays.copyOf([DI)[D",
+        "org.apache.commons.math3.util.MathArrays.copyOfRange([DII)[D",
+        "org.apache.commons.math3.util.MathArrays.distance([D[D)D",
+        "org.apache.commons.math3.util.MathArrays.distance([I[I)D",
+        "org.apache.commons.math3.util.MathArrays.distance1([D[D)D",
+        "org.apache.commons.math3.util.MathArrays.distance1([I[I)I",
+        "org.apache.commons.math3.util.MathArrays.distanceInf([D[D)D",
+        "org.apache.commons.math3.util.MathArrays.distanceInf([I[I)I",
+        "org.apache.commons.math3.util.MathArrays.ebeAdd([D[D)[D",
+        "org.apache.commons.math3.util.MathArrays.ebeDivide([D[D)[D",
+        "org.apache.commons.math3.util.MathArrays.ebeMultiply([D[D)[D",
+        "org.apache.commons.math3.util.MathArrays.ebeSubtract([D[D)[D",
+        "org.apache.commons.math3.util.MathArrays.equals([D[D)Z",
+        "org.apache.commons.math3.util.MathArrays.equalsIncludingNaN([D[D)Z",
+        "org.apache.commons.math3.util.MathArrays.natural(I)[I",
+        "org.apache.commons.math3.util.MathArrays.normalizeArray([DD)[D",
+        "org.apache.commons.math3.util.MathArrays.scale(D[D)[D",
+        "org.apache.commons.math3.util.MathArrays.scaleInPlace(D[D)V",
+        "org.apache.commons.math3.util.MathArrays.sequence(III)[I",
+        "org.apache.commons.math3.util.MathArrays.unique([D)[D"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N18"
+        ],
+        "digest": "7068672b3304912e209a2b35eb2f0e9e883492822bbb5242587a5d443edffd46",
+        "proposal": "nodes/N17/records/09562bde74ba7240"
+      },
+      "status": "frozen"
+    },
+    "N18": {
+      "contract": {
+        "cases": "nodes/N18/contract/contracts/arraykernels.cases.json",
+        "check_digest": "dbaf09cc1e2dc83b6ffa55167effbe2eb29319becb3978f4e2a35b2a12f4500c",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean"
+        ],
+        "digest": "d4f1db7331d8cb217e3e45d36bc4b03d33ad506ad8f89aa29764f340aebb9b2d",
+        "kind": "child",
+        "lean": "nodes/N18/contract/contracts/ArrayKernels.lean",
+        "oracle_class": "examples.math3.w8.ArrayKernelsOracle",
+        "oracle_sources": [
+          "nodes/N18/contract/contracts/ArrayKernelsOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.util.ArrayKernels"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N18/impl/witness/ArrayKernels.java": "b6c3b3d2ae558acecc152a34a71eed4bc485f5f6ad8e5959d26db40ff973318f"
+        },
+        "sources": [
+          "nodes/N18/impl/witness/ArrayKernels.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.util.ArrayKernels.scaled(D[D)[D",
+        "org.apache.commons.math3.util.ArrayKernels.scaleInto(D[D)V",
+        "org.apache.commons.math3.util.ArrayKernels.sum([D[D)[D",
+        "org.apache.commons.math3.util.ArrayKernels.difference([D[D)[D",
+        "org.apache.commons.math3.util.ArrayKernels.product([D[D)[D",
+        "org.apache.commons.math3.util.ArrayKernels.quotient([D[D)[D",
+        "org.apache.commons.math3.util.ArrayKernels.l1([D[D)D",
+        "org.apache.commons.math3.util.ArrayKernels.l2([D[D)D",
+        "org.apache.commons.math3.util.ArrayKernels.lInf([D[D)D",
+        "org.apache.commons.math3.util.ArrayKernels.l1([I[I)I",
+        "org.apache.commons.math3.util.ArrayKernels.l2([I[I)D",
+        "org.apache.commons.math3.util.ArrayKernels.lInf([I[I)I",
+        "org.apache.commons.math3.util.ArrayKernels.allNear([D[DZ)Z",
+        "org.apache.commons.math3.util.ArrayKernels.copy([DI)[D",
+        "org.apache.commons.math3.util.ArrayKernels.range([DII)[D",
+        "org.apache.commons.math3.util.ArrayKernels.sequence(III)[I",
+        "org.apache.commons.math3.util.ArrayKernels.convolution([D[D)[D",
+        "org.apache.commons.math3.util.ArrayKernels.concat([[D)[D",
+        "org.apache.commons.math3.util.ArrayKernels.distinctDescending([D)[D",
+        "org.apache.commons.math3.util.ArrayKernels.firstInfinite([D)I",
+        "org.apache.commons.math3.util.ArrayKernels.sumOfNumbers([D)D",
+        "org.apache.commons.math3.util.ArrayKernels.normalized([DDD)[D"
+      ],
+      "parent": "N17",
       "status": "leaf"
     },
     "N2": {

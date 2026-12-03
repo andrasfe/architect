@@ -1,0 +1,97 @@
+{
+  "kind": "split",
+  "rationale": "MathArrays mixes each helper's argument rules with its loop, checks lengths through checkEqualLength, compares entries through Precision (a second class, with its own constants), copies through System.arraycopy with a length FastMath.min computes, collects distinct values in a TreeSet of boxed Doubles, and builds every exception message from LocalizedFormats. The split keeps every argument rule in the glue, visible in the entry it guards (equal lengths in one place, ArgPolicy; the null and empty rules of convolve, concatenate and unique; the target-sum, infinite-entry and zero-sum rules of normalizeArray), and moves the arithmetic into one child with no objects and no state, N18 ArrayKernels: element-wise loops, left-to-right sums from 0, the one-ulp comparison written out on the bit patterns, copies with explicit zero padding, the convolution sum, and the distinct values by sorting a copy. Results are the same bit for bit. The child is called only on the inputs its contract covers: the glue throws NullPointerException for a null array and NegativeArraySizeException for a negative length or size before calling it, and the child's int kernels and sequence are stated in Java's 32-bit arithmetic, so they are total. Where the roots leave the outcome open the refactored code does what the original does, except that copyOfRange outside the source throws IndexOutOfBoundsException before copying: int distances and sequences wrap around as in Java, unique keeps 0.0 and -0.0 as two values, normalizeArray checks the target first and throws MathIllegalArgumentException for an infinite entry.",
+  "glue": {
+    "sources": [
+      "glue/ArgPolicy.java"
+    ],
+    "classes": [
+      "org.apache.commons.math3.util.ArgPolicy"
+    ],
+    "rewrites": {
+      "org.apache.commons.math3.util.MathArrays": {
+        "public static double[] scale(double val, final double[] arr)": "if (arr == null) {\n    throw new NullPointerException();\n}\nreturn ArrayKernels.scaled(val, arr);",
+        "public static void scaleInPlace(double val, final double[] arr)": "if (arr == null) {\n    throw new NullPointerException();\n}\nArrayKernels.scaleInto(val, arr);",
+        "public static double[] ebeAdd(double[] a, double[] b)": "ArgPolicy.sameLength(a, b);\nreturn ArrayKernels.sum(a, b);",
+        "public static double[] ebeSubtract(double[] a, double[] b)": "ArgPolicy.sameLength(a, b);\nreturn ArrayKernels.difference(a, b);",
+        "public static double[] ebeMultiply(double[] a, double[] b)": "ArgPolicy.sameLength(a, b);\nreturn ArrayKernels.product(a, b);",
+        "public static double[] ebeDivide(double[] a, double[] b)": "ArgPolicy.sameLength(a, b);\nreturn ArrayKernels.quotient(a, b);",
+        "public static double distance1(double[] p1, double[] p2)": "ArgPolicy.sameLength(p1, p2);\nreturn ArrayKernels.l1(p1, p2);",
+        "public static int distance1(int[] p1, int[] p2)": "ArgPolicy.sameLength(p1, p2);\nreturn ArrayKernels.l1(p1, p2);",
+        "public static double distance(double[] p1, double[] p2)": "ArgPolicy.sameLength(p1, p2);\nreturn ArrayKernels.l2(p1, p2);",
+        "public static double distance(int[] p1, int[] p2)": "ArgPolicy.sameLength(p1, p2);\nreturn ArrayKernels.l2(p1, p2);",
+        "public static double distanceInf(double[] p1, double[] p2)": "ArgPolicy.sameLength(p1, p2);\nreturn ArrayKernels.lInf(p1, p2);",
+        "public static int distanceInf(int[] p1, int[] p2)": "ArgPolicy.sameLength(p1, p2);\nreturn ArrayKernels.lInf(p1, p2);",
+        "public static boolean checkEqualLength(double[] a,\n                                           double[] b,\n                                           boolean abort)": "return ArgPolicy.lengthsMatch(a, b, abort);",
+        "public static boolean equals(double[] x, double[] y)": "if (x == null || y == null) {\n    return x == null && y == null;\n}\nreturn ArgPolicy.comparable(x, y) && ArrayKernels.allNear(x, y, false);",
+        "public static boolean equalsIncludingNaN(double[] x, double[] y)": "if (x == null || y == null) {\n    return x == null && y == null;\n}\nreturn ArgPolicy.comparable(x, y) && ArrayKernels.allNear(x, y, true);",
+        "public static double[] copyOf(double[] source)": "return ArrayKernels.copy(source, source.length);",
+        "public static double[] copyOf(double[] source, int len)": "if (source == null) {\n    throw new NullPointerException();\n}\nif (len < 0) {\n    throw new NegativeArraySizeException();\n}\nreturn ArrayKernels.copy(source, len);",
+        "public static double[] copyOfRange(double[] source, int from, int to)": "if (from < 0 || from > source.length || to < from) {\n    throw new IndexOutOfBoundsException();\n}\nreturn ArrayKernels.range(source, from, to);",
+        "public static int[] natural(int n)": "if (n < 0) {\n    throw new NegativeArraySizeException();\n}\nreturn ArrayKernels.sequence(n, 0, 1);",
+        "public static int[] sequence(int size,": "if (size < 0) {\n    throw new NegativeArraySizeException();\n}\nreturn ArrayKernels.sequence(size, start, stride);",
+        "public static double[] convolve(double[] x, double[] h)": "if (x == null || h == null) {\n    throw new NullArgumentException();\n}\nif (x.length == 0 || h.length == 0) {\n    throw new NoDataException();\n}\nreturn ArrayKernels.convolution(x, h);",
+        "public static double[] concatenate(double[] ...x)": "for (double[] r : x) {\n    if (r == null) {\n        throw new NullPointerException();\n    }\n}\nreturn ArrayKernels.concat(x);",
+        "public static double[] unique(double[] data)": "if (data == null) {\n    throw new NullPointerException();\n}\nreturn ArrayKernels.distinctDescending(data);",
+        "public static double[] normalizeArray(double[] values, double normalizedSum)": "if (Double.isInfinite(normalizedSum) || Double.isNaN(normalizedSum)) {\n    throw new MathIllegalArgumentException(ArgPolicy.message(\"the target sum must be finite\"));\n}\nif (values == null) {\n    throw new NullPointerException();\n}\nif (ArrayKernels.firstInfinite(values) >= 0) {\n    throw new MathIllegalArgumentException(ArgPolicy.message(\"the array has an infinite entry\"));\n}\nfinal double sum = ArrayKernels.sumOfNumbers(values);\nif (sum == 0) {\n    throw new MathArithmeticException(ArgPolicy.message(\"the array sums to zero\"));\n}\nreturn ArrayKernels.normalized(values, normalizedSum, sum);"
+      }
+    }
+  },
+  "children": {
+    "N18": {
+      "interface": [
+        "org.apache.commons.math3.util.ArrayKernels.scaled(D[D)[D",
+        "org.apache.commons.math3.util.ArrayKernels.scaleInto(D[D)V",
+        "org.apache.commons.math3.util.ArrayKernels.sum([D[D)[D",
+        "org.apache.commons.math3.util.ArrayKernels.difference([D[D)[D",
+        "org.apache.commons.math3.util.ArrayKernels.product([D[D)[D",
+        "org.apache.commons.math3.util.ArrayKernels.quotient([D[D)[D",
+        "org.apache.commons.math3.util.ArrayKernels.l1([D[D)D",
+        "org.apache.commons.math3.util.ArrayKernels.l2([D[D)D",
+        "org.apache.commons.math3.util.ArrayKernels.lInf([D[D)D",
+        "org.apache.commons.math3.util.ArrayKernels.l1([I[I)I",
+        "org.apache.commons.math3.util.ArrayKernels.l2([I[I)D",
+        "org.apache.commons.math3.util.ArrayKernels.lInf([I[I)I",
+        "org.apache.commons.math3.util.ArrayKernels.allNear([D[DZ)Z",
+        "org.apache.commons.math3.util.ArrayKernels.copy([DI)[D",
+        "org.apache.commons.math3.util.ArrayKernels.range([DII)[D",
+        "org.apache.commons.math3.util.ArrayKernels.sequence(III)[I",
+        "org.apache.commons.math3.util.ArrayKernels.convolution([D[D)[D",
+        "org.apache.commons.math3.util.ArrayKernels.concat([[D)[D",
+        "org.apache.commons.math3.util.ArrayKernels.distinctDescending([D)[D",
+        "org.apache.commons.math3.util.ArrayKernels.firstInfinite([D)I",
+        "org.apache.commons.math3.util.ArrayKernels.sumOfNumbers([D)D",
+        "org.apache.commons.math3.util.ArrayKernels.normalized([DDD)[D"
+      ],
+      "owns": [
+        "array arithmetic on checked double and int arrays: scaling, element-wise operations, distances, one-ulp comparison, copies, sequences, convolution, concatenation, distinct values, normalization"
+      ],
+      "contract": {
+        "lean": "contracts/ArrayKernels.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean"
+        ],
+        "cases": "contracts/arraykernels.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/ArrayKernels.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.util.ArrayKernels"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/ArrayKernelsOracle.java"
+    ],
+    "class": "examples.math3.w8.ArrayKernelsOracle"
+  }
+}

@@ -46,6 +46,15 @@
     "identity": "observed: a result is a fresh Complex or one of the constants (NaN, INF, ZERO), never an argument",
     "value": "pinned bit for bit (parts compared as Double.equals): the Javadoc's NaN, infinity and zero rules, and the formula it names for the rest, in Java double arithmetic"
   },
+  "MathArrays helpers (W8)": {
+    "arguments": "pinned: left as they were; scaleInPlace changes exactly its own array",
+    "effects": "none",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: DimensionMismatchException for arrays of different lengths, NullArgumentException and NoDataException for convolve, NullPointerException for concatenate with a null row and unique of null, MathIllegalArgumentException for an infinite or NaN target sum and MathArithmeticException for a zero sum in normalizeArray",
+    "identity": "observed: returned arrays are fresh, never an argument or one of its rows",
+    "open": "a null array the Javadoc does not cover; int distances where a step overflows; copyOf with a negative length, copyOfRange outside the source; natural and sequence with a negative size, start or stride or an entry outside int; unique of data holding both 0.0 and -0.0; normalizeArray with an infinite entry (the Javadoc names MathArithmeticException, the code throws MathIllegalArgumentException) or with a zero sum and an infinite or NaN target (both exceptions, no order)",
+    "value": "pinned bit for bit (as Double.equals): element-wise formulas and left-to-right sums from 0 in Java double arithmetic, int results where no step overflows"
+  },
   "StatUtils descriptive statistics (W5)": {
     "argument arrays": "pinned: left as they were",
     "effects": "none",

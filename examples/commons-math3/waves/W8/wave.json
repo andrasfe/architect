@@ -1,0 +1,601 @@
+{
+  "_doc": "Wave W8 of the Commons Math system run: the static array helpers of MathArrays on double[] and int[], bit for bit (scaling, element-wise arithmetic, distances, equality within one ulp, copies, integer sequences, convolution, concatenation, distinct values, normalization). Sorting, linear combinations, shuffling and the order checks come later.",
+  "name": "W8",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.util.MathArrays.checkEqualLength([D[DZ)Z",
+      "org.apache.commons.math3.util.MathArrays.concatenate([[D)[D",
+      "org.apache.commons.math3.util.MathArrays.convolve([D[D)[D",
+      "org.apache.commons.math3.util.MathArrays.copyOf([D)[D",
+      "org.apache.commons.math3.util.MathArrays.copyOf([DI)[D",
+      "org.apache.commons.math3.util.MathArrays.copyOfRange([DII)[D",
+      "org.apache.commons.math3.util.MathArrays.distance([D[D)D",
+      "org.apache.commons.math3.util.MathArrays.distance([I[I)D",
+      "org.apache.commons.math3.util.MathArrays.distance1([D[D)D",
+      "org.apache.commons.math3.util.MathArrays.distance1([I[I)I",
+      "org.apache.commons.math3.util.MathArrays.distanceInf([D[D)D",
+      "org.apache.commons.math3.util.MathArrays.distanceInf([I[I)I",
+      "org.apache.commons.math3.util.MathArrays.ebeAdd([D[D)[D",
+      "org.apache.commons.math3.util.MathArrays.ebeDivide([D[D)[D",
+      "org.apache.commons.math3.util.MathArrays.ebeMultiply([D[D)[D",
+      "org.apache.commons.math3.util.MathArrays.ebeSubtract([D[D)[D",
+      "org.apache.commons.math3.util.MathArrays.equals([D[D)Z",
+      "org.apache.commons.math3.util.MathArrays.equalsIncludingNaN([D[D)Z",
+      "org.apache.commons.math3.util.MathArrays.natural(I)[I",
+      "org.apache.commons.math3.util.MathArrays.normalizeArray([DD)[D",
+      "org.apache.commons.math3.util.MathArrays.scale(D[D)[D",
+      "org.apache.commons.math3.util.MathArrays.scaleInPlace(D[D)V",
+      "org.apache.commons.math3.util.MathArrays.sequence(III)[I",
+      "org.apache.commons.math3.util.MathArrays.unique([D)[D"
+    ],
+    "types": [
+      "org.apache.commons.math3.exception.DimensionMismatchException",
+      "org.apache.commons.math3.exception.NullArgumentException",
+      "org.apache.commons.math3.exception.NoDataException",
+      "org.apache.commons.math3.exception.MathIllegalArgumentException",
+      "org.apache.commons.math3.exception.MathArithmeticException"
+    ],
+    "observers": [],
+    "exceptions": [
+      "org.apache.commons.math3.exception.DimensionMismatchException",
+      "org.apache.commons.math3.exception.NullArgumentException",
+      "org.apache.commons.math3.exception.NoDataException",
+      "org.apache.commons.math3.exception.MathIllegalArgumentException",
+      "org.apache.commons.math3.exception.MathArithmeticException"
+    ]
+  },
+  "group": {
+    "oracle_class": "examples.math3.w8.ArraysOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R66": {
+      "lean": "statements/R66.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "lean/Arr.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.scale(D[D)[D",
+        "org.apache.commons.math3.util.MathArrays.scaleInPlace(D[D)V"
+      ],
+      "evidence": [
+        "E701",
+        "E702"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w8/ArraysOracle.java"
+      ]
+    },
+    "R67": {
+      "lean": "statements/R67.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "lean/Arr.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.ebeAdd([D[D)[D",
+        "org.apache.commons.math3.util.MathArrays.ebeSubtract([D[D)[D",
+        "org.apache.commons.math3.util.MathArrays.ebeMultiply([D[D)[D",
+        "org.apache.commons.math3.util.MathArrays.ebeDivide([D[D)[D",
+        "org.apache.commons.math3.util.MathArrays.checkEqualLength([D[DZ)Z"
+      ],
+      "evidence": [
+        "E703",
+        "E704",
+        "E705",
+        "E706",
+        "E713"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w8/ArraysOracle.java"
+      ]
+    },
+    "R68": {
+      "lean": "statements/R68.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "lean/Arr.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.distance1([D[D)D",
+        "org.apache.commons.math3.util.MathArrays.distance([D[D)D",
+        "org.apache.commons.math3.util.MathArrays.distanceInf([D[D)D"
+      ],
+      "evidence": [
+        "E707",
+        "E709",
+        "E711"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w8/ArraysOracle.java"
+      ]
+    },
+    "R69": {
+      "lean": "statements/R69.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "lean/Arr.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.distance1([I[I)I",
+        "org.apache.commons.math3.util.MathArrays.distance([I[I)D",
+        "org.apache.commons.math3.util.MathArrays.distanceInf([I[I)I"
+      ],
+      "evidence": [
+        "E708",
+        "E710",
+        "E712"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w8/ArraysOracle.java"
+      ]
+    },
+    "R70": {
+      "lean": "statements/R70.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "lean/Arr.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.equals([D[D)Z",
+        "org.apache.commons.math3.util.MathArrays.equalsIncludingNaN([D[D)Z"
+      ],
+      "evidence": [
+        "E714",
+        "E715",
+        "E716",
+        "E726",
+        "E727"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w8/ArraysOracle.java"
+      ]
+    },
+    "R71": {
+      "lean": "statements/R71.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "lean/Arr.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.copyOf([D)[D",
+        "org.apache.commons.math3.util.MathArrays.copyOf([DI)[D",
+        "org.apache.commons.math3.util.MathArrays.copyOfRange([DII)[D"
+      ],
+      "evidence": [
+        "E717",
+        "E718",
+        "E719"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w8/ArraysOracle.java"
+      ]
+    },
+    "R72": {
+      "lean": "statements/R72.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "lean/Arr.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.natural(I)[I",
+        "org.apache.commons.math3.util.MathArrays.sequence(III)[I"
+      ],
+      "evidence": [
+        "E720",
+        "E721"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w8/ArraysOracle.java"
+      ]
+    },
+    "R73": {
+      "lean": "statements/R73.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "lean/Arr.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.convolve([D[D)[D"
+      ],
+      "evidence": [
+        "E722"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w8/ArraysOracle.java"
+      ]
+    },
+    "R74": {
+      "lean": "statements/R74.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "lean/Arr.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.concatenate([[D)[D"
+      ],
+      "evidence": [
+        "E723"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w8/ArraysOracle.java"
+      ]
+    },
+    "R75": {
+      "lean": "statements/R75.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "lean/Arr.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.unique([D)[D"
+      ],
+      "evidence": [
+        "E724"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w8/ArraysOracle.java"
+      ]
+    },
+    "R76": {
+      "lean": "statements/R76.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "lean/Arr.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.normalizeArray([DD)[D"
+      ],
+      "evidence": [
+        "E725"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w8/ArraysOracle.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E701",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        81,
+        87
+      ],
+      "quote": "Create a copy of an array scaled by a value. @param arr Array to scale. @param val Scalar. @return scaled copy of array with each entry multiplied by val. @since 3.2"
+    },
+    {
+      "id": "E702",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        97,
+        104
+      ],
+      "quote": "<p>Multiply each element of an array by a value.</p> <p>The array is modified in place (no copy is created).</p> @param arr Array to scale @param val Scalar @since 3.2"
+    },
+    {
+      "id": "E703",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        112,
+        120
+      ],
+      "quote": "Creates an array whose contents will be the element-by-element addition of the arguments. @param a First term of the addition. @param b Second term of the addition. @return a new array {@code r} where {@code r[i] = a[i] + b[i]}. @throws DimensionMismatchException if the array lengths differ. @since 3.1"
+    },
+    {
+      "id": "E704",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        132,
+        140
+      ],
+      "quote": "Creates an array whose contents will be the element-by-element subtraction of the second argument from the first. @param a First term. @param b Element to be subtracted. @return a new array {@code r} where {@code r[i] = a[i] - b[i]}. @throws DimensionMismatchException if the array lengths differ. @since 3.1"
+    },
+    {
+      "id": "E705",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        152,
+        160
+      ],
+      "quote": "Creates an array whose contents will be the element-by-element multiplication of the arguments. @param a First factor of the multiplication. @param b Second factor of the multiplication. @return a new array {@code r} where {@code r[i] = a[i] * b[i]}. @throws DimensionMismatchException if the array lengths differ. @since 3.1"
+    },
+    {
+      "id": "E706",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        172,
+        180
+      ],
+      "quote": "Creates an array whose contents will be the element-by-element division of the first argument by the second. @param a Numerator of the division. @param b Denominator of the division. @return a new array {@code r} where {@code r[i] = a[i] / b[i]}. @throws DimensionMismatchException if the array lengths differ. @since 3.1"
+    },
+    {
+      "id": "E707",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        193,
+        199
+      ],
+      "quote": "Calculates the L<sub>1</sub> (sum of abs) distance between two points. @param p1 the first point @param p2 the second point @return the L<sub>1</sub> distance between the two points @throws DimensionMismatchException if the array lengths differ."
+    },
+    {
+      "id": "E708",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        211,
+        217
+      ],
+      "quote": "Calculates the L<sub>1</sub> (sum of abs) distance between two points. @param p1 the first point @param p2 the second point @return the L<sub>1</sub> distance between the two points @throws DimensionMismatchException if the array lengths differ."
+    },
+    {
+      "id": "E709",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        229,
+        235
+      ],
+      "quote": "Calculates the L<sub>2</sub> (Euclidean) distance between two points. @param p1 the first point @param p2 the second point @return the L<sub>2</sub> distance between the two points @throws DimensionMismatchException if the array lengths differ."
+    },
+    {
+      "id": "E710",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        260,
+        266
+      ],
+      "quote": "Calculates the L<sub>2</sub> (Euclidean) distance between two points. @param p1 the first point @param p2 the second point @return the L<sub>2</sub> distance between the two points @throws DimensionMismatchException if the array lengths differ."
+    },
+    {
+      "id": "E711",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        279,
+        285
+      ],
+      "quote": "Calculates the L<sub>&infin;</sub> (max of abs) distance between two points. @param p1 the first point @param p2 the second point @return the L<sub>&infin;</sub> distance between the two points @throws DimensionMismatchException if the array lengths differ."
+    },
+    {
+      "id": "E712",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        297,
+        303
+      ],
+      "quote": "Calculates the L<sub>&infin;</sub> (max of abs) distance between two points. @param p1 the first point @param p2 the second point @return the L<sub>&infin;</sub> distance between the two points @throws DimensionMismatchException if the array lengths differ."
+    },
+    {
+      "id": "E713",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        388,
+        397
+      ],
+      "quote": "Check that both arrays have the same length. @param a Array. @param b Array. @param abort Whether to throw an exception if the check fails. @return {@code true} if the arrays have the same length. @throws DimensionMismatchException if the lengths differ and {@code abort} is {@code true}. @since 3.6"
+    },
+    {
+      "id": "E714",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        1359,
+        1367
+      ],
+      "quote": "Returns {@code true} iff both arguments are {@code null} or have same dimensions and all their elements are equal as defined by {@link Precision#equals(double,double)}. @param x First array. @param y Second array. @return {@code true} if the values are both {@code null} or have same dimension and equal elements."
+    },
+    {
+      "id": "E715",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        1384,
+        1393
+      ],
+      "quote": "Returns {@code true} iff both arguments are {@code null} or have same dimensions and all their elements are equal as defined by {@link Precision#equalsIncludingNaN(double,double) this method}. @param x First array. @param y Second array. @return {@code true} if the values are both {@code null} or have same dimension and equal elements. @since 2.2"
+    },
+    {
+      "id": "E716",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "lines": [
+        343,
+        362
+      ],
+      "quote": "Returns true if the arguments are equal or within the range of allowed error (inclusive). <p> Two float numbers are considered equal if there are {@code (maxUlps - 1)} (or fewer) floating point numbers between them, i.e. two adjacent floating point numbers are considered equal. </p> <p> Adapted from <a href=\"http://randomascii.wordpress.com/2012/02/25/comparing-floating-point-numbers-2012-edition/\"> Bruce Dawson</a>. Returns {@code false} if either of the arguments is NaN. </p> \u2026 @return {@code true} if there are fewer than {@code maxUlps} floating point values between {@code x} and {@code y}."
+    },
+    {
+      "id": "E717",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        905,
+        909
+      ],
+      "quote": "Creates a copy of the {@code source} array. @param source Array to be copied. @return the copied array."
+    },
+    {
+      "id": "E718",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        930,
+        937
+      ],
+      "quote": "Creates a copy of the {@code source} array. @param source Array to be copied. @param len Number of entries to copy. If smaller then the source length, the copy will be truncated, if larger it will padded with zeroes. @return the copied array."
+    },
+    {
+      "id": "E719",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        945,
+        951
+      ],
+      "quote": "Creates a copy of the {@code source} array. @param source Array to be copied. @param from Initial index of the range to be copied, inclusive. @param to Final index of the range to be copied, exclusive. (This index may lie outside the array.) @return the copied array."
+    },
+    {
+      "id": "E720",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        1671,
+        1676
+      ],
+      "quote": "Returns an array representing the natural number {@code n}. @param n Natural number. @return an array whose entries are the numbers 0, 1, ..., {@code n}-1. If {@code n == 0}, the returned array is empty."
+    },
+    {
+      "id": "E721",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        1681,
+        1692
+      ],
+      "quote": "Returns an array of {@code size} integers starting at {@code start}, skipping {@code stride} numbers. @param size Natural number. @param start Natural number. @param stride Natural number. @return an array whose entries are the numbers {@code start, start + stride, ..., start + (size - 1) * stride}. If {@code size == 0}, the returned array is empty. @since 3.4"
+    },
+    {
+      "id": "E722",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        1512,
+        1530
+      ],
+      "quote": "Calculates the <a href=\"http://en.wikipedia.org/wiki/Convolution\"> convolution</a> between two sequences. <p> The solution is obtained via straightforward computation of the convolution sum (and not via FFT). Whenever the computation needs an element that would be located at an index outside the input arrays, the value is assumed to be zero. \u2026 @return the convolution of {@code x} and {@code h}. This array's length will be {@code x.length + h.length - 1}. @throws NullArgumentException if either {@code x} or {@code h} is {@code null}. @throws NoDataException if either {@code x} or {@code h} is empty. @since 3.3"
+    },
+    {
+      "id": "E723",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        1880,
+        1889
+      ],
+      "quote": "Concatenates a sequence of arrays. The return array consists of the entries of the input arrays concatenated in the order they appear in the argument list. Null arrays cause NullPointerExceptions; zero length arrays are allowed (contributing nothing to the output array). @param x list of double[] arrays to concatenate @return a new array consisting of the entries of the argument arrays @throws NullPointerException if any of the arrays are null @since 3.6"
+    },
+    {
+      "id": "E724",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        1907,
+        1919
+      ],
+      "quote": "Returns an array consisting of the unique values in {@code data}. The return array is sorted in descending order. Empty arrays are allowed, but null arrays result in NullPointerException. Infinities are allowed. NaN values are allowed with maximum sort order - i.e., if there are NaN values in {@code data}, {@code Double.NaN} will be the first element of the output array, even if the array also contains {@code Double.POSITIVE_INFINITY}. @param data array to scan @return descending list of values included in the input array @throws NullPointerException if data is null @since 3.6"
+    },
+    {
+      "id": "E725",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        1410,
+        1431
+      ],
+      "quote": "Normalizes an array to make it sum to a specified value. Returns the result of the transformation <pre> x |-> x * normalizedSum / sum </pre> applied to each non-NaN element x of the input array, where sum is the sum of the non-NaN entries in the input array. <p> Throws IllegalArgumentException if {@code normalizedSum} is infinite or NaN and ArithmeticException if the input array contains any infinite elements or sums to 0. <p> Ignores (i.e., copies unchanged to the output \u2026 @return the normalized array. @throws MathArithmeticException if the input array contains infinite elements or sums to zero. @throws MathIllegalArgumentException if the target sum is infinite or {@code NaN}. @since 2.1"
+    },
+    {
+      "id": "E726",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "lines": [
+        263,
+        270
+      ],
+      "quote": "Returns true iff they are equal as defined by {@link #equals(double,double,int) equals(x, y, 1)}. @param x first value @param y second value @return {@code true} if the values are equal."
+    },
+    {
+      "id": "E727",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "lines": [
+        275,
+        283
+      ],
+      "quote": "Returns true if the arguments are both NaN or they are equal as defined by {@link #equals(double,double) equals(x, y, 1)}. @param x first value @param y second value @return {@code true} if the values are equal or both are NaN. @since 2.2"
+    }
+  ],
+  "observations": {
+    "MathArrays helpers (W8)": {
+      "value": "pinned bit for bit (as Double.equals): element-wise formulas and left-to-right sums from 0 in Java double arithmetic, int results where no step overflows",
+      "identity": "observed: returned arrays are fresh, never an argument or one of its rows",
+      "exception type": "pinned exactly: DimensionMismatchException for arrays of different lengths, NullArgumentException and NoDataException for convolve, NullPointerException for concatenate with a null row and unique of null, MathIllegalArgumentException for an infinite or NaN target sum and MathArithmeticException for a zero sum in normalizeArray",
+      "open": "a null array the Javadoc does not cover; int distances where a step overflows; copyOf with a negative length, copyOfRange outside the source; natural and sequence with a negative size, start or stride or an entry outside int; unique of data holding both 0.0 and -0.0; normalizeArray with an infinite entry (the Javadoc names MathArithmeticException, the code throws MathIllegalArgumentException) or with a zero sum and an infinite or NaN target (both exceptions, no order)",
+      "arguments": "pinned: left as they were; scaleInPlace changes exactly its own array",
+      "exception message": "free (unobservable channel)",
+      "effects": "none"
+    }
+  }
+}

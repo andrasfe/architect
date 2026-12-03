@@ -1,0 +1,759 @@
+{
+ "_doc": "Cases for N18 (ArrayKernels): double arrays of length 0 to 5 over the edge values of W8, int arrays at the int limits (overflowing steps wrap around as in Java), pairs of equal and unequal lengths (unequal ones are not admitted), valid and invalid ranges, rows of arrays; written-out cases for adjacent doubles, duplicate zeros and NaN, and convolution shapes. Twelve more int pairs per int distance, of equal length with entries that keep every step inside 32 bits (seed 8). Five more for a zero length, a range starting at the end, wrapping sequences and int distances, and scaling by NaN.",
+ "domain": {
+  "doubles": [
+   "0.0",
+   "-0.0",
+   "1.0",
+   "-1.0",
+   "2.0",
+   "3.0",
+   "0.5",
+   "-2.5",
+   "0.1",
+   "1.0E300",
+   "-1.0E300",
+   "1.0E-300",
+   "4.9E-324",
+   "1.7976931348623157E308",
+   "NaN",
+   "Infinity",
+   "-Infinity"
+  ],
+  "ints": [
+   0,
+   1,
+   -1,
+   2,
+   5,
+   -7,
+   100,
+   2147483647,
+   -2147483648,
+   1073741824
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.allNear([D[DZ)Z",
+   "args": [
+    "VD{D3ff0000000000000,D0000000000000000,D0000000000000001}",
+    "VD{D3ff0000000000001,D8000000000000000,D8000000000000001}",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.allNear([D[DZ)Z",
+   "args": [
+    "VD{D7fefffffffffffff}",
+    "VD{D7ff0000000000000}",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.allNear([D[DZ)Z",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "VD{D7ff8000000000000}",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.allNear([D[DZ)Z",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "VD{D7ff8000000000000}",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.allNear([D[DZ)Z",
+   "args": [
+    "VD{D3ff0000000000000}",
+    "VD{D3ff0000000000002}",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.distinctDescending([D)[D",
+   "args": [
+    "VD{D0000000000000000,D8000000000000000,D7ff8000000000000,D7ff0000000000000,D3ff0000000000000,D3ff0000000000000,D7ff8000000000000,D8000000000000000,Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.range([DII)[D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "I3",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l1([I[I)I",
+   "args": [
+    "VI{I2147483647,I-5}",
+    "VI{I0,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.lInf([I[I)I",
+   "args": [
+    "VI{I1073741824,I-1073741824}",
+    "VI{I-1073741823,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.convolution([D[D)[D",
+   "args": [
+    "VD{D3fb999999999999a,D3fc999999999999a}",
+    "VD{D3fd3333333333333,D3fd999999999999a,D3fe0000000000000,D7e37e43c8800759c}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.normalized([DDD)[D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000,D8000000000000000}",
+    "D4000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l1([I[I)I",
+   "args": [
+    "VI{I-7}",
+    "VI{I100}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l1([I[I)I",
+   "args": [
+    "VI{I2}",
+    "VI{I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l1([I[I)I",
+   "args": [
+    "VI{}",
+    "VI{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l1([I[I)I",
+   "args": [
+    "VI{I2}",
+    "VI{I65536}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l1([I[I)I",
+   "args": [
+    "VI{I100}",
+    "VI{I-1073741823}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l1([I[I)I",
+   "args": [
+    "VI{}",
+    "VI{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l1([I[I)I",
+   "args": [
+    "VI{I-100000,I-100000,I100}",
+    "VI{I-100000,I1073741823,I2}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l1([I[I)I",
+   "args": [
+    "VI{I1,I-100000,I2}",
+    "VI{I0,I5,I65536}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l1([I[I)I",
+   "args": [
+    "VI{I-100000,I100,I1}",
+    "VI{I-1073741823,I5,I1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l1([I[I)I",
+   "args": [
+    "VI{}",
+    "VI{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l1([I[I)I",
+   "args": [
+    "VI{I1073741823,I100,I1}",
+    "VI{I-1073741823,I0,I-7}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l1([I[I)I",
+   "args": [
+    "VI{I1}",
+    "VI{I-100000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l2([I[I)D",
+   "args": [
+    "VI{I2,I1073741823,I-1,I1073741823}",
+    "VI{I1,I65536,I0,I-100000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l2([I[I)D",
+   "args": [
+    "VI{I-1}",
+    "VI{I1073741823}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l2([I[I)D",
+   "args": [
+    "VI{I1073741823,I-100000,I5}",
+    "VI{I65536,I-7,I100}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l2([I[I)D",
+   "args": [
+    "VI{I-1}",
+    "VI{I1073741823}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l2([I[I)D",
+   "args": [
+    "VI{}",
+    "VI{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l2([I[I)D",
+   "args": [
+    "VI{I-7,I-7,I-1073741823,I-100000}",
+    "VI{I65536,I1073741823,I2,I5}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l2([I[I)D",
+   "args": [
+    "VI{I-7}",
+    "VI{I65536}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l2([I[I)D",
+   "args": [
+    "VI{I65536,I-1073741823}",
+    "VI{I1,I65536}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l2([I[I)D",
+   "args": [
+    "VI{I2,I-7,I2,I0}",
+    "VI{I5,I-7,I2,I5}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l2([I[I)D",
+   "args": [
+    "VI{}",
+    "VI{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l2([I[I)D",
+   "args": [
+    "VI{I5,I100,I5}",
+    "VI{I100,I-1,I-1073741823}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l2([I[I)D",
+   "args": [
+    "VI{I1,I-1,I-1073741823}",
+    "VI{I0,I2,I-1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.lInf([I[I)I",
+   "args": [
+    "VI{I1,I0}",
+    "VI{I100,I-7}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.lInf([I[I)I",
+   "args": [
+    "VI{I1073741823}",
+    "VI{I100}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.lInf([I[I)I",
+   "args": [
+    "VI{I-1}",
+    "VI{I100}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.lInf([I[I)I",
+   "args": [
+    "VI{I-100000,I100,I100,I1}",
+    "VI{I1073741823,I1,I5,I1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.lInf([I[I)I",
+   "args": [
+    "VI{}",
+    "VI{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.lInf([I[I)I",
+   "args": [
+    "VI{}",
+    "VI{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.lInf([I[I)I",
+   "args": [
+    "VI{}",
+    "VI{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.lInf([I[I)I",
+   "args": [
+    "VI{I65536,I-7,I-1,I65536}",
+    "VI{I-100000,I-1,I1073741823,I1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.lInf([I[I)I",
+   "args": [
+    "VI{I0}",
+    "VI{I-1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.lInf([I[I)I",
+   "args": [
+    "VI{I100,I-1073741823}",
+    "VI{I1073741823,I1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.lInf([I[I)I",
+   "args": [
+    "VI{I-7,I-7}",
+    "VI{I-7,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.lInf([I[I)I",
+   "args": [
+    "VI{I2,I0,I1073741823}",
+    "VI{I0,I1073741823,I-1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.copy([DI)[D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.range([DII)[D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "I2",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.sequence(III)[I",
+   "args": [
+    "I4",
+    "I2147483646",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l1([I[I)I",
+   "args": [
+    "VI{I-2147483648}",
+    "VI{I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.scaleInto(D[D)V",
+   "args": [
+    "D7ff8000000000000",
+    "VD{D3ff0000000000000,D8000000000000000}"
+   ]
+  }
+ ],
+ "samples_per_entry": 50,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.scaled(D[D)[D",
+   "args": [
+    "double",
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 5
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.scaleInto(D[D)V",
+   "args": [
+    "double",
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 5
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.sum([D[D)[D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    },
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.difference([D[D)[D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    },
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.product([D[D)[D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    },
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.quotient([D[D)[D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    },
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l1([D[D)D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    },
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l2([D[D)D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    },
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.lInf([D[D)D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    },
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l1([I[I)I",
+   "args": [
+    {
+     "array": "int",
+     "min_len": 0,
+     "max_len": 4
+    },
+    {
+     "array": "int",
+     "min_len": 0,
+     "max_len": 4
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.l2([I[I)D",
+   "args": [
+    {
+     "array": "int",
+     "min_len": 0,
+     "max_len": 4
+    },
+    {
+     "array": "int",
+     "min_len": 0,
+     "max_len": 4
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.lInf([I[I)I",
+   "args": [
+    {
+     "array": "int",
+     "min_len": 0,
+     "max_len": 4
+    },
+    {
+     "array": "int",
+     "min_len": 0,
+     "max_len": 4
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.allNear([D[DZ)Z",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    },
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 3
+    },
+    "boolean"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.copy([DI)[D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 5
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I7"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.range([DII)[D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 5
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I7"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I7"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.sequence(III)[I",
+   "args": [
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I3",
+      "I5"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I-3",
+      "I2147483647",
+      "I-2147483648",
+      "I1000000000"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I-1",
+      "I2",
+      "I1073741824"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.convolution([D[D)[D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 1,
+     "max_len": 4
+    },
+    {
+     "array": "double",
+     "min_len": 1,
+     "max_len": 4
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.concat([[D)[D",
+   "args": [
+    {
+     "array": {
+      "array": "double",
+      "min_len": 0,
+      "max_len": 3
+     },
+     "min_len": 0,
+     "max_len": 3
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.distinctDescending([D)[D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 5
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.firstInfinite([D)I",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 5
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.sumOfNumbers([D)D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 5
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.ArrayKernels.normalized([DDD)[D",
+   "args": [
+    {
+     "array": "double",
+     "min_len": 0,
+     "max_len": 5
+    },
+    "double",
+    "double"
+   ]
+  }
+ ]
+}

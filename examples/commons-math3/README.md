@@ -14,6 +14,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W5 | `StatUtils`: sum, sumSq, product, mean, variance, populationVariance, max, min (whole arrays and ranges), paired differences, normalize | 24 | N11, split: N12 `Moments` |
 | W6 | `ArrayRealVector` against any `RealVector`: add, subtract, ebeMultiply, ebeDivide, dotProduct, distances, norms, combine, map*ToSelf, isNaN, isInfinite, equals, append, getEntry | 22 | N13, split: N14 `DenseOps` |
 | W7 | `Array2DRowRealMatrix`: add, subtract, multiply, operate, preMultiply, getEntry, setEntry, addToEntry, multiplyEntry, getData, copy, dimensions | 13 | N15, split: N16 `DenseMatrix` |
+| W8 | `MathArrays`: scale, element-wise arithmetic, distances on double[] and int[], equals within one ulp, copies, natural, sequence, convolve, concatenate, unique, normalizeArray, checkEqualLength | 24 | N17, split: N18 `ArrayKernels` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -185,6 +186,34 @@ moves the loops into one child with no objects, N16 `DenseMatrix`, which takes t
 explicitly. Results are the same bit for bit (9004 cases compared with the original, no
 difference): a product entry is the same left-to-right sum whichever order the entries are
 visited in, so the original's column copy is not needed.
+
+## Wave W8 (`waves/W8/`, split `scripted/N17-propose/`)
+
+R66–R76 (Javadoc of `MathArrays` and `Precision`, E701–E725) state the static array helpers
+bit for bit: `DimensionMismatchException` for arrays of different lengths, element-wise
+results and left-to-right sums from 0, distances with FastMath's `abs` and `max`, equality
+within one ulp on the bit patterns (both null counts as equal), copies padded with zeros,
+`natural` and `sequence`, the convolution sum with `NullArgumentException` and
+`NoDataException`, `concatenate` and `unique` with the `NullPointerException` their Javadoc
+names, distinct values in descending `Double.compare` order, and `normalizeArray`'s target,
+NaN and zero-sum rules. Every returned array is fresh and no argument changes, except the
+one `scaleInPlace` scales. Left open: a null array the Javadoc does not cover, int
+distances where a step overflows, `copyOf` with a negative length and `copyOfRange` outside
+the source, `natural` and `sequence` with a negative size, start or stride or an entry
+outside int, `unique` of data holding both 0.0 and -0.0, and in `normalizeArray` an
+infinite entry (the Javadoc names `MathArithmeticException`, the code throws
+`MathIllegalArgumentException`) or a zero sum with an infinite or NaN target (two
+exceptions, no order).
+
+The original mixes each helper's argument rules with its loop, compares entries through
+`Precision`, collects distinct values in a `TreeSet` of boxed doubles, and builds every
+message from `LocalizedFormats`. The split of N17 keeps every argument rule in the glue, in
+the entry it guards (equal lengths in one place, `ArgPolicy`, which also supplies a plain
+message pattern, and throws for null arrays and negative lengths before calling the child),
+and moves the loops into one child with no objects and no state, N18 `ArrayKernels`, whose
+int kernels are stated in Java's 32-bit arithmetic: the one-ulp comparison written out on the bit patterns, copies with explicit
+zero padding, the convolution sum, and the distinct values by sorting a copy. Results are
+the same bit for bit (10491 cases compared with the original, no difference).
 
 ## The first split (`scripted/N0-propose/`)
 
