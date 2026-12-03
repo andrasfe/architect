@@ -1,7 +1,7 @@
 {
   "_doc": "The first slice of a real refactoring: the Fraction class of Apache Commons Math 3.6.1 (Apache-2.0), whose overflow handling is spread over several hand-written checks.",
   "budget_per_node": 3,
-  "human_gate": "signed-commit",
+  "human_gate": "automatic",
   "inputs": {
     "jar": {
       "sha256": "1e56d7b058d28b65abd256b8458e3885b674c1d588fa43cd7d1cbb9c7ef2b308",

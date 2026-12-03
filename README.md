@@ -15,7 +15,7 @@ nogoods, budgets, climb, revisit, the set of legal actions):
   `architect next` is a pure function of them.
 * **Frozen statements**: digests of every root statement and child contract, and of the
   executable check that goes with it. `architect status --check` (the CI gate) recomputes
-  them, checks the human gate on `roots.lock` (a signed commit touching only that file), the
+  them, checks that `roots.lock` was approved by architect itself (in the run log; no person signs), the
   grade ratchet against the base branch, and the forbidden Lean constructs.
 * **Evidence grades and the ratchet** (DESIGN.md §8): a grade is computed from gate results,
   and a drop, a weaker sample, a vanished obligation or a removed downgrade entry fails.
@@ -40,8 +40,10 @@ nogoods, budgets, climb, revisit, the set of legal actions):
 * **Parallel siblings** (§16.8): `next` lists every independent open node; `assign` makes a
   git worktree per node, where the hook allows writes to that node's work only, and
   `submit --from` brings the result back so state changes stay serial.
-* **Human gates by declared file set** (§16.5): a gate commit must be signed and touch only
-  the files declared for its kind (`roots.lock`; `downgrades.json`; relaxations; triage).
+* **Automatic approvals** (§16.5): by default architect approves the roots itself after the
+  harvest and records who approved what (digests) in `roots.lock` and the run log; after
+  split work begins the roots never change and grades never drop. A run may opt into a
+  person's sign-off (a signed commit, or the merge of a pull request on GitHub).
 * **jvm2lean as a pinned, probed dependency** (`architect.lock`, `capabilities.json`):
   architect never changes jvm2lean. It probes the pinned checkout for each capability it
   needs; a gate whose capability is missing reports its obligation as unverified (G1) with

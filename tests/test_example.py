@@ -69,15 +69,12 @@ class Example(unittest.TestCase):
             os.remove(run.p(f))
         shutil.rmtree(run.p("hybrids"))
         shutil.rmtree(run.p("lessons"), ignore_errors=True)
-        machine.run_loop(run)
-        machine.approve_roots(run, "demo")
-        _, key = machine.run_loop(run)
+        _, key = machine.run_loop(run)                 # harvest, approved automatically
         self.assertEqual(key, "await-proposal")
         return run
 
     @classmethod
     def setUpClass(cls):
-        os.environ["ARCHITECT_ALLOW_TEST_POLICY"] = "1"
         cls.tmp = tempfile.mkdtemp(prefix="architect-test-")
         cls.code, cls.out = demo(cls.tmp)
         cls.dir = cls.out["final"]["dir"]
@@ -175,9 +172,6 @@ class Example(unittest.TestCase):
                     shutil.rmtree(os.path.join(d, "nodes", n, sub))
         run = Run(d)
         _, key = machine.run_loop(run)
-        self.assertEqual(key, "await-human")
-        machine.approve_roots(run, "demo")
-        _, key = machine.run_loop(run)
         self.assertEqual(key, "done")
         a, b = state_files(self.dir), state_files(d)
         self.assertEqual(sorted(a), sorted(b))
@@ -195,9 +189,7 @@ class Example(unittest.TestCase):
             os.remove(run.p(f))
         shutil.rmtree(run.p("hybrids"))
         os.remove(run.p("roots.lock"))
-        machine.run_loop(run)
-        machine.approve_roots(run, "demo")
-        _, key = machine.run_loop(run)
+        _, key = machine.run_loop(run)                 # harvest, approved automatically
         self.assertEqual(key, "await-proposal")
         bad = os.path.join(self.tmp, "bad-ci")
         shutil.copytree(os.path.join(SCRIPTED, "N2-implement"), bad)
@@ -274,11 +266,19 @@ final class CiMatcher implements Matcher {
         for n in os.listdir(run.p("nodes")):
             shutil.rmtree(run.p("nodes", n))
         shutil.rmtree(run.p("hybrids"))
-        machine.run_loop(run)                          # harvest; stops for the human
+        machine.run_loop(run)                          # harvest, approved automatically
+        roots = run.roots()
+        approval = roots.pop("approval")
+        run.write("roots.lock", roots)
         put_work(run, "N0", os.path.join(SCRIPTED, "N0-propose"))
         r = machine.submit(run, "N0", "propose")       # before roots.lock is approved
         self.assertEqual((r["result"], r["gate"]), ("rejected", "state"))
-        machine.approve_roots(run, "demo")
+        roots["approval"] = dict(approval, by="someone")   # a hand-written approval is not architect's
+        run.write("roots.lock", roots)
+        self.assertFalse(machine.roots_approved(run)[0])
+        roots["approval"] = approval
+        run.write("roots.lock", roots)
+        self.assertTrue(machine.roots_approved(run)[0])
         # glue that rewrites a method outside its interface
         w = os.path.join(self.tmp, "glue-outside")
         shutil.copytree(os.path.join(SCRIPTED, "N0-propose"), w)
@@ -441,29 +441,23 @@ MATH3 = os.path.join(HERE, "examples", "commons-math3-fraction")
 class CommonsMathHarvest(unittest.TestCase):
     """The first slice of the real refactoring: Fraction of Commons Math 3.6.1. Every root
     statement holds on the original program, none is vacuous, and the run waits for the
-    split of N0. The approval is the test policy's, standing in for Andras's signed commit."""
+    split of N0. The roots are approved automatically."""
 
     def test_roots_hold_on_the_original(self):
-        was = os.environ.get("ARCHITECT_ALLOW_TEST_POLICY")
-        os.environ["ARCHITECT_ALLOW_TEST_POLICY"] = "1"
-        self.addCleanup(lambda: os.environ.__setitem__("ARCHITECT_ALLOW_TEST_POLICY", was) if was is not None
-                        else os.environ.pop("ARCHITECT_ALLOW_TEST_POLICY", None))
         tmp = tempfile.mkdtemp(prefix="architect-math3-")
         self.addCleanup(shutil.rmtree, tmp, True)
         d = os.path.join(tmp, "run")
         shutil.copytree(MATH3, d, ignore=shutil.ignore_patterns(".cache", "scripted", "README.md"))
-        cfg = json.loads(read(os.path.join(d, "run.json")))
-        cfg["human_gate"] = "unsigned-for-tests"
-        write(os.path.join(d, "run.json"), json.dumps(cfg, indent=2) + "\n")
         old = os.environ.get("ARCHITECT_CACHE")
         os.environ["ARCHITECT_CACHE"] = old or os.path.join(MATH3, ".cache")
         self.addCleanup(lambda: os.environ.pop("ARCHITECT_CACHE", None) if old is None else None)
         run = Run(d)
         _, key = machine.run_loop(run)
-        self.assertEqual(key, "await-human")
-        machine.approve_roots(run, "test")
-        _, key = machine.run_loop(run)
         self.assertEqual(key, "await-proposal")
+        a = run.roots()["approval"]
+        self.assertEqual((a["by"], a["policy"]), ("architect", "automatic"))
+        self.assertEqual(sorted(a["statements"]), sorted(f"R{i}" for i in range(1, 11)))
+        self.assertEqual([e["cmd"] for e in run.log_entries()], ["harvest", "approve"])
         e2e = json.loads(read(run.p("hybrids", "0.json")))["gates"]
         on = e2e["roots_on_hotspot"]
         self.assertEqual(sorted(on), sorted(f"R{i}" for i in range(1, 11)))
@@ -496,6 +490,20 @@ class CommonsMathHarvest(unittest.TestCase):
         ins = machine.inputs(run)
         self.assertTrue(hotspot.is_throwable(ins["classes"], "org.apache.commons.math3.exception.MathArithmeticException"))
         self.assertFalse(hotspot.is_throwable(ins["classes"], "org.apache.commons.math3.fraction.Fraction"))
+        # every freeze records who approved it and on which gates
+        fr = [e for e in run.log_entries() if e["cmd"] in ("freeze", "leaf")]
+        self.assertTrue(fr and all(e["approved"]["by"] == "architect" and e["approved"]["gates"] for e in fr), fr)
+        # no person signs anything, and nothing drifts silently: once split work began, a
+        # change to the roots' inputs stops the run instead of being re-approved
+        write(run.p("downgrades.json"), json.dumps({"downgrades": []}))
+        self.assertTrue(any("downgrades.json" in p for p in verify.verify(run)["problems"]))
+        os.remove(run.p("downgrades.json"))
+        cfg = json.loads(read(run.p("run.json")))
+        write(run.p("run.json"), json.dumps(dict(cfg, seed=cfg["seed"] + 1), indent=2) + "\n")
+        run = Run(d)
+        self.assertEqual(machine.decide(run)["action"], "error")
+        with self.assertRaises(machine.Rejected):
+            machine.approve_roots(run, "architect")
 
 
 if __name__ == "__main__":
