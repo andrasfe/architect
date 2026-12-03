@@ -1,0 +1,473 @@
+{
+  "_doc": "Wave W3 of the Commons Math system run: BigFraction, exact rational arithmetic on BigInteger parts (the arithmetic with every operand type, negation, absolute value, reciprocal, powers, comparison, equality, formatting). The double-valued members (doubleValue, pow(double), the double constructors) come with the floating-point waves.",
+  "name": "W3",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.fraction.BigFraction.abs()Lorg/apache/commons/math3/fraction/BigFraction;",
+      "org.apache.commons.math3.fraction.BigFraction.add(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "org.apache.commons.math3.fraction.BigFraction.add(J)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "org.apache.commons.math3.fraction.BigFraction.add(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "org.apache.commons.math3.fraction.BigFraction.add(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "org.apache.commons.math3.fraction.BigFraction.compareTo(Lorg/apache/commons/math3/fraction/BigFraction;)I",
+      "org.apache.commons.math3.fraction.BigFraction.divide(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "org.apache.commons.math3.fraction.BigFraction.divide(J)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "org.apache.commons.math3.fraction.BigFraction.divide(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "org.apache.commons.math3.fraction.BigFraction.divide(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "org.apache.commons.math3.fraction.BigFraction.equals(Ljava/lang/Object;)Z",
+      "org.apache.commons.math3.fraction.BigFraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "org.apache.commons.math3.fraction.BigFraction.multiply(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "org.apache.commons.math3.fraction.BigFraction.multiply(J)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "org.apache.commons.math3.fraction.BigFraction.multiply(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "org.apache.commons.math3.fraction.BigFraction.multiply(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "org.apache.commons.math3.fraction.BigFraction.negate()Lorg/apache/commons/math3/fraction/BigFraction;",
+      "org.apache.commons.math3.fraction.BigFraction.pow(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "org.apache.commons.math3.fraction.BigFraction.pow(J)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "org.apache.commons.math3.fraction.BigFraction.pow(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "org.apache.commons.math3.fraction.BigFraction.reciprocal()Lorg/apache/commons/math3/fraction/BigFraction;",
+      "org.apache.commons.math3.fraction.BigFraction.reduce()Lorg/apache/commons/math3/fraction/BigFraction;",
+      "org.apache.commons.math3.fraction.BigFraction.subtract(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "org.apache.commons.math3.fraction.BigFraction.subtract(J)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "org.apache.commons.math3.fraction.BigFraction.subtract(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "org.apache.commons.math3.fraction.BigFraction.subtract(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+      "org.apache.commons.math3.fraction.BigFraction.toString()Ljava/lang/String;"
+    ],
+    "types": [
+      "org.apache.commons.math3.fraction.BigFraction",
+      "java.math.BigInteger",
+      "org.apache.commons.math3.exception.NullArgumentException",
+      "org.apache.commons.math3.exception.ZeroException"
+    ],
+    "observers": [
+      "org.apache.commons.math3.fraction.BigFraction.getNumerator()Ljava/math/BigInteger;",
+      "org.apache.commons.math3.fraction.BigFraction.getDenominator()Ljava/math/BigInteger;"
+    ],
+    "exceptions": [
+      "org.apache.commons.math3.exception.NullArgumentException",
+      "org.apache.commons.math3.exception.ZeroException"
+    ]
+  },
+  "group": {
+    "oracle_class": "examples.math3.w3.BigOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R22": {
+      "lean": "statements/R22.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "lean/BigFrac.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.BigFraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/BigFraction;"
+      ],
+      "evidence": [
+        "E200",
+        "E201"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w3/BigOracle.java"
+      ]
+    },
+    "R23": {
+      "lean": "statements/R23.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "lean/BigFrac.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.BigFraction.add(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.add(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.add(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.add(J)Lorg/apache/commons/math3/fraction/BigFraction;"
+      ],
+      "evidence": [
+        "E202",
+        "E203",
+        "E204"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w3/BigOracle.java"
+      ]
+    },
+    "R24": {
+      "lean": "statements/R24.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "lean/BigFrac.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.BigFraction.subtract(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.subtract(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.subtract(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.subtract(J)Lorg/apache/commons/math3/fraction/BigFraction;"
+      ],
+      "evidence": [
+        "E205",
+        "E206"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w3/BigOracle.java"
+      ]
+    },
+    "R25": {
+      "lean": "statements/R25.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "lean/BigFrac.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.BigFraction.multiply(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.multiply(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.multiply(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.multiply(J)Lorg/apache/commons/math3/fraction/BigFraction;"
+      ],
+      "evidence": [
+        "E207",
+        "E208"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w3/BigOracle.java"
+      ]
+    },
+    "R26": {
+      "lean": "statements/R26.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "lean/BigFrac.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.BigFraction.divide(Lorg/apache/commons/math3/fraction/BigFraction;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.divide(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.divide(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.divide(J)Lorg/apache/commons/math3/fraction/BigFraction;"
+      ],
+      "evidence": [
+        "E209",
+        "E210"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w3/BigOracle.java"
+      ]
+    },
+    "R27": {
+      "lean": "statements/R27.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "lean/BigFrac.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.BigFraction.negate()Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.abs()Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.reciprocal()Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.reduce()Lorg/apache/commons/math3/fraction/BigFraction;"
+      ],
+      "evidence": [
+        "E200",
+        "E211",
+        "E212",
+        "E213",
+        "E214"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w3/BigOracle.java"
+      ]
+    },
+    "R28": {
+      "lean": "statements/R28.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "lean/BigFrac.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.BigFraction.pow(I)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.pow(J)Lorg/apache/commons/math3/fraction/BigFraction;",
+        "org.apache.commons.math3.fraction.BigFraction.pow(Ljava/math/BigInteger;)Lorg/apache/commons/math3/fraction/BigFraction;"
+      ],
+      "evidence": [
+        "E215",
+        "E216",
+        "E217"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w3/BigOracle.java"
+      ]
+    },
+    "R29": {
+      "lean": "statements/R29.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "lean/BigFrac.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.BigFraction.compareTo(Lorg/apache/commons/math3/fraction/BigFraction;)I",
+        "org.apache.commons.math3.fraction.BigFraction.equals(Ljava/lang/Object;)Z"
+      ],
+      "evidence": [
+        "E218",
+        "E219"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w3/BigOracle.java"
+      ]
+    },
+    "R30": {
+      "lean": "statements/R30.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "lean/BigFrac.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.fraction.BigFraction.toString()Ljava/lang/String;"
+      ],
+      "evidence": [
+        "E220"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w3/BigOracle.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E200",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "lines": [
+        110,
+        118
+      ],
+      "quote": "@param num the numerator, must not be {@code null}. @param den the denominator, must not be {@code null}. @throws ZeroException if the denominator is zero. @throws NullArgumentException if either of the arguments is null"
+    },
+    {
+      "id": "E201",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "lines": [
+        417,
+        435
+      ],
+      "quote": "@param numerator the numerator, for example the three in 'three sevenths'. @param denominator the denominator, for example the seven in 'three sevenths'. @return a new fraction instance, with the numerator and denominator reduced. @throws ArithmeticException if the denominator is <code>zero</code>."
+    },
+    {
+      "id": "E202",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "lines": [
+        456,
+        467
+      ],
+      "quote": "@param bg the {@link BigInteger} to add, must'nt be <code>null</code>. @return a <code>BigFraction</code> instance with the resulting values. @throws NullArgumentException if the {@link BigInteger} is <code>null</code>."
+    },
+    {
+      "id": "E203",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "lines": [
+        509,
+        519
+      ],
+      "quote": "@param fraction the {@link BigFraction} to add, must not be <code>null</code>. @return a {@link BigFraction} instance with the resulting values. @throws NullArgumentException if the {@link BigFraction} is {@code null}."
+    },
+    {
+      "id": "E204",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "lines": [
+        481,
+        490
+      ],
+      "quote": "@param i the {@code integer} to add. @return a <code>BigFraction</code> instance with the resulting values."
+    },
+    {
+      "id": "E205",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "lines": [
+        1115,
+        1124
+      ],
+      "quote": "@param bg the {@link BigInteger} to subtract, cannot be {@code null}. @return a {@code BigFraction} instance with the resulting values. @throws NullArgumentException if the {@link BigInteger} is {@code null}."
+    },
+    {
+      "id": "E206",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "lines": [
+        1165,
+        1174
+      ],
+      "quote": "@param fraction {@link BigFraction} to subtract, must not be {@code null}. @return a {@link BigFraction} instance with the resulting values @throws NullArgumentException if the {@code fraction} is {@code null}."
+    },
+    {
+      "id": "E207",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "lines": [
+        891,
+        900
+      ],
+      "quote": "@param bg the {@code BigInteger} to multiply by. @return a {@code BigFraction} instance with the resulting values. @throws NullArgumentException if {@code bg} is {@code null}."
+    },
+    {
+      "id": "E208",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "lines": [
+        947,
+        956
+      ],
+      "quote": "@param fraction Fraction to multiply by, must not be {@code null}. @return a {@link BigFraction} instance with the resulting values. @throws NullArgumentException if {@code fraction} is {@code null}."
+    },
+    {
+      "id": "E209",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "lines": [
+        631,
+        641
+      ],
+      "quote": "@param bg the {@code BigInteger} to divide by, must not be {@code null} @return a {@link BigFraction} instance with the resulting values @throws NullArgumentException if the {@code BigInteger} is {@code null} @throws MathArithmeticException if the fraction to divide by is zero"
+    },
+    {
+      "id": "E210",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "lines": [
+        683,
+        693
+      ],
+      "quote": "@param fraction Fraction to divide by, must not be {@code null}. @return a {@link BigFraction} instance with the resulting values. @throws NullArgumentException if the {@code fraction} is {@code null}. @throws MathArithmeticException if the fraction to divide by is zero"
+    },
+    {
+      "id": "E211",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "lines": [
+        969,
+        976
+      ],
+      "quote": "@return the negation of this fraction."
+    },
+    {
+      "id": "E212",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "lines": [
+        445,
+        451
+      ],
+      "quote": "@return the absolute value as a {@link BigFraction}."
+    },
+    {
+      "id": "E213",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "lines": [
+        1086,
+        1092
+      ],
+      "quote": "@return the reciprocal fraction."
+    },
+    {
+      "id": "E214",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "lines": [
+        1097,
+        1104
+      ],
+      "quote": "@return the reduced <code>BigFraction</code>. It doesn't change anything if the fraction can be reduced."
+    },
+    {
+      "id": "E215",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "lines": [
+        993,
+        1003
+      ],
+      "quote": "@param exponent exponent to which this {@code BigFraction} is to be raised. @return <tt>this<sup>exponent</sup></tt>."
+    },
+    {
+      "id": "E216",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "lines": [
+        1018,
+        1027
+      ],
+      "quote": "@param exponent exponent to which this <code>BigFraction</code> is to be raised. @return <tt>this<sup>exponent</sup></tt> as a <code>BigFraction</code>."
+    },
+    {
+      "id": "E217",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "lines": [
+        1044,
+        1053
+      ],
+      "quote": "@param exponent exponent to which this <code>BigFraction</code> is to be raised. @return <tt>this<sup>exponent</sup></tt> as a <code>BigFraction</code>."
+    },
+    {
+      "id": "E218",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "lines": [
+        604,
+        614
+      ],
+      "quote": "@param object the object to compare to, must not be <code>null</code>. @return -1 if this is less than {@code object}, +1 if this is greater than {@code object}, 0 if they are equal."
+    },
+    {
+      "id": "E219",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "lines": [
+        731,
+        746
+      ],
+      "quote": "@param other fraction to test for equality to this fraction, can be <code>null</code>. @return true if two fractions are equal, false if object is <code>null</code>, not an instance of {@link BigFraction}, or not equal to this fraction instance."
+    },
+    {
+      "id": "E220",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "lines": [
+        1199,
+        1208
+      ],
+      "quote": "@return a string representation of the fraction."
+    }
+  ],
+  "observations": {
+    "BigFraction exact arithmetic (W3)": {
+      "value": "pinned: the exact value in lowest terms, sign on the numerator, read through getNumerator and getDenominator",
+      "identity": "not observed (a BigFraction is a Number): returning an operand or a fresh object is the same",
+      "exception type": "pinned exactly: NullArgumentException for a null operand, MathArithmeticException for division by zero, ZeroException for the reciprocal of 0",
+      "open": "getReducedFraction with a zero denominator (the Javadoc says ArithmeticException, the code throws ZeroException or returns 0), compareTo(null), a zero base with a negative exponent, exponents beyond 1000",
+      "exception message": "free (unobservable channel)",
+      "effects": "none"
+    }
+  }
+}

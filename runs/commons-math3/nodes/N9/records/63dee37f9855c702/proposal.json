@@ -1,0 +1,54 @@
+{
+  "kind": "split",
+  "rationale": "Complex mixes three things in each operation: the special-value policy of the Javadoc (NaN, infinities, zero divisors), the scaled numerical kernels that avoid overflow and underflow (Smith's division, and the same scaling written out again for the reciprocal and the modulus), and argument checks through the library's MathUtils. The split keeps the policy in the glue, where every rule of the Javadoc is now visible in one place per operation, replaces MathUtils.checkNotNull and MathUtils.equals with the JDK's own (same behaviour: NullArgumentException, Double.equals), and moves the three kernels into one child, N10 (Scaled), which works on finite doubles only. Results are the same bit for bit.",
+  "glue": {
+    "sources": [],
+    "classes": [],
+    "rewrites": {
+      "org.apache.commons.math3.complex.Complex": {
+        "public Complex add(Complex addend) throws NullArgumentException": "if (addend == null) {\n    throw new NullArgumentException();\n}\nif (isNaN || addend.isNaN) {\n    return NaN;\n}\nreturn createComplex(real + addend.getReal(), imaginary + addend.getImaginary());",
+        "public Complex subtract(Complex subtrahend)": "if (subtrahend == null) {\n    throw new NullArgumentException();\n}\nif (isNaN || subtrahend.isNaN) {\n    return NaN;\n}\nreturn createComplex(real - subtrahend.getReal(), imaginary - subtrahend.getImaginary());",
+        "public Complex multiply(Complex factor)": "if (factor == null) {\n    throw new NullArgumentException();\n}\nif (isNaN || factor.isNaN) {\n    return NaN;\n}\nif (Double.isInfinite(real) || Double.isInfinite(imaginary) || Double.isInfinite(factor.real) || Double.isInfinite(factor.imaginary)) {\n    return INF;\n}\nreturn createComplex(real * factor.real - imaginary * factor.imaginary, real * factor.imaginary + imaginary * factor.real);",
+        "public Complex divide(Complex divisor)": "if (divisor == null) {\n    throw new NullArgumentException();\n}\nif (isNaN || divisor.isNaN) {\n    return NaN;\n}\nfinal double c = divisor.getReal();\nfinal double d = divisor.getImaginary();\nif (c == 0.0 && d == 0.0) {\n    return NaN;\n}\nif (divisor.isInfinite() && !isInfinite()) {\n    return ZERO;\n}\nfinal double[] q = Scaled.quotient(real, imaginary, c, d);\nreturn createComplex(q[0], q[1]);",
+        "public Complex reciprocal()": "if (isNaN) {\n    return NaN;\n}\nif (real == 0.0 && imaginary == 0.0) {\n    return INF;\n}\nif (isInfinite) {\n    return ZERO;\n}\nfinal double[] r = Scaled.inverse(real, imaginary);\nreturn createComplex(r[0], r[1]);",
+        "public double abs()": "if (isNaN) {\n    return Double.NaN;\n}\nif (isInfinite()) {\n    return Double.POSITIVE_INFINITY;\n}\nreturn Scaled.modulus(real, imaginary);",
+        "public boolean equals(Object other)": "if (this == other) {\n    return true;\n}\nif (other instanceof Complex) {\n    final Complex c = (Complex) other;\n    if (c.isNaN) {\n        return isNaN;\n    }\n    return Double.doubleToLongBits(real) == Double.doubleToLongBits(c.real) &&\n           Double.doubleToLongBits(imaginary) == Double.doubleToLongBits(c.imaginary);\n}\nreturn false;"
+      }
+    }
+  },
+  "children": {
+    "N10": {
+      "interface": [
+        "org.apache.commons.math3.complex.Scaled.quotient(DDDD)[D",
+        "org.apache.commons.math3.complex.Scaled.inverse(DD)[D",
+        "org.apache.commons.math3.complex.Scaled.modulus(DD)D"
+      ],
+      "owns": [
+        "scaled division, reciprocal and modulus of finite complex values"
+      ],
+      "contract": {
+        "lean": "contracts/Scaled.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean"
+        ],
+        "cases": "contracts/scaled.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Scaled.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.complex.Scaled"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/ScaledOracle.java"
+    ],
+    "class": "examples.math3.w4.ScaledOracle"
+  }
+}

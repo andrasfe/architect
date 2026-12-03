@@ -592,6 +592,29 @@ class CommonsMathHarvest(unittest.TestCase):
         self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
         self.assertGreater(e2e["roots_on_hotspot"]["R18"]["free"], 0)     # stirlingS2, n >= 26
         self.assertEqual(e2e["compare_with_original"]["status"], "same")
+        # wave W3 (BigFraction): N7, split onto one normal form, N8 BigRationals.of
+        r = machine.grow(run, os.path.join(MATH3, "waves", "W3"))
+        self.assertEqual((r["node"], r["entries"]), ("N7", 27))
+        put_work(run, "N7", os.path.join(MATH3, "scripted", "N7-propose"))
+        r = machine.submit(run, "N7", "propose")
+        self.assertEqual(r["result"], "frozen", r)
+        self.assertEqual(machine.run_loop(run)[1], "done")
+        e2e = json.loads(read(run.p("hybrids", "7.json")))["gates"]
+        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 31)))
+        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
+        self.assertEqual(e2e["compare_with_original"]["status"], "same")
+        # wave W4 (Complex arithmetic): N9, the scaled kernels split off into N10 Scaled
+        r = machine.grow(run, os.path.join(MATH3, "waves", "W4"))
+        self.assertEqual(r["node"], "N9")
+        put_work(run, "N9", os.path.join(MATH3, "scripted", "N9-propose"))
+        r = machine.submit(run, "N9", "propose")
+        self.assertEqual(r["result"], "frozen", r)
+        self.assertEqual(machine.run_loop(run)[1], "done")
+        e2e = json.loads(read(run.p("hybrids", "9.json")))["gates"]
+        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 39)))
+        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
+        self.assertTrue(all(not e2e["roots_on_hotspot"][f"R{i}"].get("free") for i in range(31, 39)))
+        self.assertEqual(e2e["compare_with_original"]["status"], "same")
         # every freeze records who approved it and on which gates
         fr = [e for e in run.log_entries() if e["cmd"] in ("freeze", "leaf")]
         self.assertTrue(fr and all(e["approved"]["by"] == "architect" and e["approved"]["gates"] for e in fr), fr)

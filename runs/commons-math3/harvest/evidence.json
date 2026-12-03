@@ -407,6 +407,413 @@
       ],
       "quote": "Prime factors decomposition … @param n number to factorize: must be &ge; 2 @return list of prime factors of n @throws MathIllegalArgumentException if n &lt; 2.",
       "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "id": "E200",
+      "kind": "javadoc",
+      "lines": [
+        110,
+        118
+      ],
+      "quote": "@param num the numerator, must not be {@code null}. @param den the denominator, must not be {@code null}. @throws ZeroException if the denominator is zero. @throws NullArgumentException if either of the arguments is null",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "id": "E201",
+      "kind": "javadoc",
+      "lines": [
+        417,
+        435
+      ],
+      "quote": "@param numerator the numerator, for example the three in 'three sevenths'. @param denominator the denominator, for example the seven in 'three sevenths'. @return a new fraction instance, with the numerator and denominator reduced. @throws ArithmeticException if the denominator is <code>zero</code>.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "id": "E202",
+      "kind": "javadoc",
+      "lines": [
+        456,
+        467
+      ],
+      "quote": "@param bg the {@link BigInteger} to add, must'nt be <code>null</code>. @return a <code>BigFraction</code> instance with the resulting values. @throws NullArgumentException if the {@link BigInteger} is <code>null</code>.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "id": "E203",
+      "kind": "javadoc",
+      "lines": [
+        509,
+        519
+      ],
+      "quote": "@param fraction the {@link BigFraction} to add, must not be <code>null</code>. @return a {@link BigFraction} instance with the resulting values. @throws NullArgumentException if the {@link BigFraction} is {@code null}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "id": "E204",
+      "kind": "javadoc",
+      "lines": [
+        481,
+        490
+      ],
+      "quote": "@param i the {@code integer} to add. @return a <code>BigFraction</code> instance with the resulting values.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "id": "E205",
+      "kind": "javadoc",
+      "lines": [
+        1115,
+        1124
+      ],
+      "quote": "@param bg the {@link BigInteger} to subtract, cannot be {@code null}. @return a {@code BigFraction} instance with the resulting values. @throws NullArgumentException if the {@link BigInteger} is {@code null}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "id": "E206",
+      "kind": "javadoc",
+      "lines": [
+        1165,
+        1174
+      ],
+      "quote": "@param fraction {@link BigFraction} to subtract, must not be {@code null}. @return a {@link BigFraction} instance with the resulting values @throws NullArgumentException if the {@code fraction} is {@code null}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "id": "E207",
+      "kind": "javadoc",
+      "lines": [
+        891,
+        900
+      ],
+      "quote": "@param bg the {@code BigInteger} to multiply by. @return a {@code BigFraction} instance with the resulting values. @throws NullArgumentException if {@code bg} is {@code null}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "id": "E208",
+      "kind": "javadoc",
+      "lines": [
+        947,
+        956
+      ],
+      "quote": "@param fraction Fraction to multiply by, must not be {@code null}. @return a {@link BigFraction} instance with the resulting values. @throws NullArgumentException if {@code fraction} is {@code null}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "id": "E209",
+      "kind": "javadoc",
+      "lines": [
+        631,
+        641
+      ],
+      "quote": "@param bg the {@code BigInteger} to divide by, must not be {@code null} @return a {@link BigFraction} instance with the resulting values @throws NullArgumentException if the {@code BigInteger} is {@code null} @throws MathArithmeticException if the fraction to divide by is zero",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "id": "E210",
+      "kind": "javadoc",
+      "lines": [
+        683,
+        693
+      ],
+      "quote": "@param fraction Fraction to divide by, must not be {@code null}. @return a {@link BigFraction} instance with the resulting values. @throws NullArgumentException if the {@code fraction} is {@code null}. @throws MathArithmeticException if the fraction to divide by is zero",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "id": "E211",
+      "kind": "javadoc",
+      "lines": [
+        969,
+        976
+      ],
+      "quote": "@return the negation of this fraction.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "id": "E212",
+      "kind": "javadoc",
+      "lines": [
+        445,
+        451
+      ],
+      "quote": "@return the absolute value as a {@link BigFraction}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "id": "E213",
+      "kind": "javadoc",
+      "lines": [
+        1086,
+        1092
+      ],
+      "quote": "@return the reciprocal fraction.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "id": "E214",
+      "kind": "javadoc",
+      "lines": [
+        1097,
+        1104
+      ],
+      "quote": "@return the reduced <code>BigFraction</code>. It doesn't change anything if the fraction can be reduced.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "id": "E215",
+      "kind": "javadoc",
+      "lines": [
+        993,
+        1003
+      ],
+      "quote": "@param exponent exponent to which this {@code BigFraction} is to be raised. @return <tt>this<sup>exponent</sup></tt>.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "id": "E216",
+      "kind": "javadoc",
+      "lines": [
+        1018,
+        1027
+      ],
+      "quote": "@param exponent exponent to which this <code>BigFraction</code> is to be raised. @return <tt>this<sup>exponent</sup></tt> as a <code>BigFraction</code>.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "id": "E217",
+      "kind": "javadoc",
+      "lines": [
+        1044,
+        1053
+      ],
+      "quote": "@param exponent exponent to which this <code>BigFraction</code> is to be raised. @return <tt>this<sup>exponent</sup></tt> as a <code>BigFraction</code>.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "id": "E218",
+      "kind": "javadoc",
+      "lines": [
+        604,
+        614
+      ],
+      "quote": "@param object the object to compare to, must not be <code>null</code>. @return -1 if this is less than {@code object}, +1 if this is greater than {@code object}, 0 if they are equal.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "id": "E219",
+      "kind": "javadoc",
+      "lines": [
+        731,
+        746
+      ],
+      "quote": "@param other fraction to test for equality to this fraction, can be <code>null</code>. @return true if two fractions are equal, false if object is <code>null</code>, not an instance of {@link BigFraction}, or not equal to this fraction instance.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/fraction/BigFraction.java",
+      "id": "E220",
+      "kind": "javadoc",
+      "lines": [
+        1199,
+        1208
+      ],
+      "quote": "@return a string representation of the fraction.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/complex/Complex.java",
+      "id": "E301",
+      "kind": "javadoc",
+      "lines": [
+        135,
+        150
+      ],
+      "quote": "Returns a {@code Complex} whose value is {@code (this + addend)}. Uses the definitional formula <p> {@code (a + bi) + (c + di) = (a+c) + (b+d)i} </p> If either {@code this} or {@code addend} has a {@code NaN} value in either part, {@link #NaN} is returned; otherwise {@code Infinite} and {@code NaN} values are returned in the parts of the result according to the rules for {@link java.lang.Double} arithmetic. @param addend Value to be added to this {@code Complex}. @return {@code this + addend}. @throws NullArgumentException if {@code addend} is {@code",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/complex/Complex.java",
+      "id": "E302",
+      "kind": "javadoc",
+      "lines": [
+        161,
+        168
+      ],
+      "quote": "Returns a {@code Complex} whose value is {@code (this + addend)}, with {@code addend} interpreted as a real number. @param addend Value to be added to this {@code Complex}. @return {@code this + addend}. @see",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/complex/Complex.java",
+      "id": "E303",
+      "kind": "javadoc",
+      "lines": [
+        588,
+        603
+      ],
+      "quote": "Returns a {@code Complex} whose value is {@code (this - subtrahend)}. Uses the definitional formula <p> {@code (a + bi) - (c + di) = (a-c) + (b-d)i} </p> If either {@code this} or {@code subtrahend} has a {@code NaN]} value in either part, {@link #NaN} is returned; otherwise infinite and {@code NaN} values are returned in the parts of the result according to the rules for {@link java.lang.Double} arithmetic. @param subtrahend value to be subtracted from this {@code Complex}. @return {@code this - subtrahend}. @throws NullArgumentException if {@code subtrahend} is {@code",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/complex/Complex.java",
+      "id": "E304",
+      "kind": "javadoc",
+      "lines": [
+        615,
+        622
+      ],
+      "quote": "Returns a {@code Complex} whose value is {@code (this - subtrahend)}. @param subtrahend value to be subtracted from this {@code Complex}. @return {@code this - subtrahend}. @see",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/complex/Complex.java",
+      "id": "E305",
+      "kind": "javadoc",
+      "lines": [
+        494,
+        515
+      ],
+      "quote": "Returns a {@code Complex} whose value is {@code this * factor}. Implements preliminary checks for {@code NaN} and infinity followed by the definitional formula: <p> {@code (a + bi)(c + di) = (ac - bd) + (ad + bc)i} </p> Returns {@link #NaN} if either {@code this} or {@code factor} has one or more {@code NaN} parts. <p> Returns {@link #INF} if neither {@code this} nor {@code factor} has one or more {@code NaN} parts and if either {@code this} or {@code factor} has one or more infinite parts (same result is returned regardless of the sign of the components). </p><p> Returns finite values in components of the result per the definitional formula in all remaining cases.</p> @param factor value",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/complex/Complex.java",
+      "id": "E306",
+      "kind": "javadoc",
+      "lines": [
+        533,
+        540
+      ],
+      "quote": "Returns a {@code Complex} whose value is {@code this * factor}, with {@code factor} interpreted as a integer number. @param factor value to be multiplied by this {@code Complex}. @return {@code this * factor}. @see",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/complex/Complex.java",
+      "id": "E307",
+      "kind": "javadoc",
+      "lines": [
+        552,
+        559
+      ],
+      "quote": "Returns a {@code Complex} whose value is {@code this * factor}, with {@code factor} interpreted as a real number. @param factor value to be multiplied by this {@code Complex}. @return {@code this * factor}. @see",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/complex/Complex.java",
+      "id": "E308",
+      "kind": "javadoc",
+      "lines": [
+        199,
+        240
+      ],
+      "quote": "Returns a {@code Complex} whose value is {@code (this / divisor)}. Implements the definitional formula <pre> <code> a + bi ac + bd + (bc - ad)i ----------- = ------------------------- c + di c<sup>2</sup> + d<sup>2</sup> </code> </pre> but uses <a href=\"http://doi.acm.org/10.1145/1039813.1039814\"> prescaling of operands</a> to limit the effects of overflows and underflows in the computation. <p> {@code Infinite} and {@code NaN} values are handled according to the following rules, applied in the order presented: <ul> <li>If either {@code this} or {@code divisor} has a {@code NaN} value in either part, {@link #NaN} is returned. </li> <li>If {@code divisor} equals {@link #ZERO}, {@link #NaN}",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/complex/Complex.java",
+      "id": "E309",
+      "kind": "javadoc",
+      "lines": [
+        271,
+        278
+      ],
+      "quote": "Returns a {@code Complex} whose value is {@code (this / divisor)}, with {@code divisor} interpreted as a real number. @param divisor Value by which this {@code Complex} is to be divided. @return {@code this / divisor}. @see",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/complex/Complex.java",
+      "id": "E310",
+      "kind": "javadoc",
+      "lines": [
+        573,
+        579
+      ],
+      "quote": "Returns a {@code Complex} whose value is {@code (-this)}. Returns {@code NaN} if either real or imaginary part of this Complex number is {@code Double.NaN}. @return {@code",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/complex/Complex.java",
+      "id": "E311",
+      "kind": "javadoc",
+      "lines": [
+        177,
+        190
+      ],
+      "quote": "Returns the conjugate of this complex number. The conjugate of {@code a + bi} is {@code a - bi}. <p> {@link #NaN} is returned if either the real or imaginary part of this Complex number equals {@code Double.NaN}. </p><p> If the imaginary part is infinite, and the real part is not {@code NaN}, the returned value has infinite imaginary part of the opposite sign, e.g. the conjugate of {@code 1 + POSITIVE_INFINITY i} is {@code 1 - NEGATIVE_INFINITY i}. </p> @return the conjugate of this Complex",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/complex/ComplexTest.java",
+      "id": "E312",
+      "kind": "test",
+      "lines": [
+        323,
+        339
+      ],
+      "quote": "public void testReciprocalInf() { Complex z = new Complex(neginf, inf); Assert.assertTrue(z.reciprocal().equals(Complex.ZERO)); z = new Complex(1, inf).reciprocal(); Assert.assertEquals(z, Complex.ZERO); } @Test public void testReciprocalZero() { Assert.assertEquals(Complex.ZERO.reciprocal(), Complex.INF); } @Test public void testReciprocalNaN() { Assert.assertTrue(Complex.NaN.reciprocal().isNaN());",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/math3/complex/Complex.java",
+      "id": "E313",
+      "kind": "javadoc",
+      "lines": [
+        105,
+        112
+      ],
+      "quote": "Return the absolute value of this complex number. Returns {@code NaN} if either real or imaginary part is {@code NaN} and {@code Double.POSITIVE_INFINITY} if neither part is {@code NaN}, but at least one part is infinite. @return the absolute",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/complex/Complex.java",
+      "id": "E314",
+      "kind": "javadoc",
+      "lines": [
+        318,
+        342
+      ],
+      "quote": "Test for equality with another object. If both the real and imaginary parts of two complex numbers are exactly the same, and neither is {@code Double.NaN}, the two Complex objects are considered to be equal. The behavior is the same as for JDK's {@link Double#equals(Object) Double}: <ul> <li>All {@code NaN} values are considered to be equal, i.e, if either (or both) real and imaginary parts of the complex number are equal to {@code Double.NaN}, the complex number is equal to {@code NaN}. </li> <li> Instances constructed with different representations of zero (i.e. either \"0\" or \"-0\") are <em>not</em> considered to be equal. </li> </ul> @param other Object to test for equality with this",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/complex/Complex.java",
+      "id": "E315",
+      "kind": "javadoc",
+      "lines": [
+        470,
+        476
+      ],
+      "quote": "Checks whether either or both parts of this complex number is {@code NaN}. @return true if either or both parts of this complex number is {@code NaN}; false",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/complex/Complex.java",
+      "id": "E316",
+      "kind": "javadoc",
+      "lines": [
+        481,
+        489
+      ],
+      "quote": "Checks whether either the real or imaginary part of this complex number takes an infinite value (either {@code Double.POSITIVE_INFINITY} or {@code Double.NEGATIVE_INFINITY}) and neither part is {@code NaN}. @return true if one or both parts of this complex number are infinite and neither part is {@code",
+      "source": "main"
     }
   ]
 }

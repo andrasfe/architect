@@ -1,0 +1,123 @@
+{
+ "_doc": "Cases for N10 (Scaled): finite parts from zero and signed zero over subnormals to the largest doubles, where unscaled formulas overflow or underflow.",
+ "domain": {
+  "doubles": [
+   "0.0",
+   "-0.0",
+   "1.0",
+   "-1.0",
+   "0.5",
+   "3.0",
+   "4.0",
+   "-2.5",
+   "5.0",
+   "6.0",
+   "0.3333333333333333",
+   "1.0E300",
+   "-1.0E300",
+   "1.0E-300",
+   "4.9E-324",
+   "1.7976931348623157E308",
+   "-1.0E-310",
+   "2.0E-308",
+   "Infinity",
+   "-Infinity"
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.complex.Scaled.quotient(DDDD)[D",
+   "args": [
+    "d1.0E300",
+    "d1.0E300",
+    "d1.0E300",
+    "d1.0E300"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Scaled.inverse(DD)[D",
+   "args": [
+    "d5.0",
+    "d6.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Scaled.modulus(DD)D",
+   "args": [
+    "d3.0",
+    "d4.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Scaled.quotient(DDDD)[D",
+   "args": [
+    "dInfinity",
+    "d0.0",
+    "d1.0",
+    "d1.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Scaled.quotient(DDDD)[D",
+   "args": [
+    "dInfinity",
+    "d0.0",
+    "dInfinity",
+    "d0.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Scaled.quotient(DDDD)[D",
+   "args": [
+    "d-Infinity",
+    "dInfinity",
+    "d2.0",
+    "d-0.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Scaled.quotient(DDDD)[D",
+   "args": [
+    "d1.0",
+    "d1.0",
+    "d-0.0",
+    "d3.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Scaled.inverse(DD)[D",
+   "args": [
+    "d-0.0",
+    "d2.0"
+   ]
+  }
+ ],
+ "samples_per_entry": 250,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.complex.Scaled.quotient(DDDD)[D",
+   "args": [
+    "double",
+    "double",
+    "double",
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Scaled.inverse(DD)[D",
+   "args": [
+    "double",
+    "double"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.complex.Scaled.modulus(DD)D",
+   "args": [
+    "double",
+    "double"
+   ]
+  }
+ ]
+}

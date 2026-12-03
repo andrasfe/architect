@@ -9,6 +9,8 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | (harvest) | `Fraction`: arithmetic, comparison, formatting | 15 | N0, split: N1 `Rationals.of` |
 | W1 | `ArithmeticUtils`: checked add, subtract, multiply, gcd, lcm on int and long | 10 | N2, split: N3 `Exact` |
 | W2 | `CombinatoricsUtils` (binomial, factorial, Stirling on long) and `Primes` (test, next, factors) | 6 | N4, split: N5 `Counting`, N6 `IntPrimes` |
+| W3 | `BigFraction`: arithmetic with every operand type, negate, abs, reciprocal, reduce, pow, compare, equals, toString | 27 | N7, split: N8 `BigRationals.of` |
+| W4 | `Complex`: add, subtract, multiply, divide, negate, conjugate, reciprocal, abs, equals, isNaN, isInfinite | 16 | N9, split: N10 `Scaled` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -69,6 +71,44 @@ One change reaches outside the boundary on purpose: `binomialCoefficient(n, k)` 
 k < 0 ≤ n now throws `NotPositiveException` (the Javadoc's precondition is 0 ≤ k ≤ n; the
 original returned 1), which the old `binomialCoefficientDouble` and `binomialCoefficientLog`
 see for n < 67. The roots leave that region open.
+
+## Wave W3 (`waves/W3/`, split `scripted/N7-propose/`)
+
+R22–R30 (Javadoc, E200–E220) state `BigFraction` as exact rational arithmetic, read
+through `getNumerator()` and `getDenominator()` (now boundary observers): every result in
+lowest terms with the sign on the numerator, `NullArgumentException` for a null operand,
+`MathArithmeticException` for division by zero, `ZeroException` for the reciprocal of zero.
+Left open: `getReducedFraction` with a zero denominator (the Javadoc says it throws
+`ArithmeticException`; the code throws `ZeroException`, which is not one, or returns 0 for 0/0),
+`compareTo(null)`, a zero base with a negative exponent, and exponents beyond 1000.
+
+The original writes each of its sixteen arithmetic operations case by case, with
+shortcuts for zero operands, equal denominators and zero results, and two different power
+routines. The split of N7 computes every result in the glue as one unreduced pair of
+BigIntegers (the textbook formula, no shortcuts), and one child, N8 `BigRationals.of`,
+makes the normal form: the single place for reduction, sign and the zero-denominator
+policy. N8 still builds its result with the public `BigFraction(BigInteger, BigInteger)`
+constructor, which is not in this boundary and reduces again (a no-op on a reduced pair);
+that duplication goes when a later wave takes the constructors.
+
+## Wave W4 (`waves/W4/`, split `scripted/N9-propose/`)
+
+R31–R38 (Javadoc, E301–E316) state the arithmetic of `Complex` on doubles, read through
+`getReal()` and `getImaginary()` and compared bit for bit: the Javadoc's special-value rules
+(a NaN part makes the result NaN, an infinite divisor gives zero, a zero divisor gives NaN,
+`abs` of an infinite value is infinity, `equals` treats every NaN alike), and on finite
+values the prescaled formulas the class uses (Smith's division, the scaled reciprocal and
+modulus). Nothing is left open: on doubles the exact bits are the contract.
+
+The original mixes three things in each operation: that special-value policy, the scaled
+numerical kernels that avoid overflow and underflow (Smith's division written out once for
+`divide` and again for `reciprocal`, and the scaled modulus), and argument checks through
+the library's `MathUtils`. The split of N9 keeps the policy in the glue, one visible rule
+per Javadoc sentence, uses the JDK's own null check and `Double` comparison in place of
+`MathUtils`, and moves the three kernels into one child, N10 `Scaled`: the modulus and the
+reciprocal on finite doubles, and the quotient on any operands that are not NaN (an
+infinite receiver still goes through Smith's formula, as in the original). Results are the same bit for bit (4538 cases compared with the original, no
+difference).
 
 ## The first split (`scripted/N0-propose/`)
 
