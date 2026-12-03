@@ -36,14 +36,16 @@ def _at(run, base, name):
 
 
 def _gate_policy(run):
-    """A run on the weaker gate (`human_gate: github-merge`) must have been put on it by a
-    human gate: the commit that introduced that value in run.json is a signed commit or a
-    squash merge of a pull request on GitHub, touching only run.json and roots.lock
-    (DESIGN.md §16.5). Checked from history on every verify, approved or not."""
+    """A run on the weaker gate (`human_gate: github-merge`) must have been put on it by the
+    strong one: the commit that introduced that value in run.json (on the first-parent line)
+    is a signed commit touching only run.json and roots.lock (DESIGN.md §16.5). A merge on
+    GitHub cannot switch a run to merges, or the weak gate would authorise itself. Checked
+    from history on every verify, approved or not."""
     if run.config.get("human_gate") != "github-merge":
         return []
     rel = os.path.relpath(run.p("run.json"), _toplevel(run))
-    log = subprocess.run(["git", "-C", run.dir, "log", "--format=%H", "--", rel], capture_output=True, text=True)
+    log = subprocess.run(["git", "-C", run.dir, "log", "--first-parent", "--format=%H", "--", rel],
+                         capture_output=True, text=True)
     shas = log.stdout.split()
     if log.returncode or not shas:
         return ["run.json: human_gate is github-merge, but run.json is not committed, so no one signed that policy off"]
@@ -62,9 +64,7 @@ def _gate_policy(run):
     if intro is None:
         return ["run.json: cannot find the commit that set human_gate to github-merge"]
     ok, why = gates.git_human_gate(run.dir, run.p("run.json"), "gate-policy", at=intro)
-    if not ok:
-        ok, why = gates.github_merge_gate(run.dir, run.p("run.json"), "gate-policy", at=intro)
-    return [] if ok else [f"run.json: human_gate was set to github-merge in {intro[:12]} without a human gate ({why})"]
+    return [] if ok else [f"run.json: human_gate was set to github-merge in {intro[:12]} without a signed commit ({why})"]
 
 
 def verify(run, base=None, full=False):

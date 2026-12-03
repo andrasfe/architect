@@ -312,7 +312,9 @@ def _last_gate_commit(repo_dir, path, kind, at=None):
     path = os.path.realpath(path)
     git = ["git", "-c", "log.showSignature=false", "-C", repo_dir]
     which = ["-1", at] if at else ["-1"]
-    r = subprocess.run(git + ["log", *which, "--no-show-signature", "--format=%H%x00%G?%x00%P", "--", path],
+    # first-parent: a merge that brings back an older version of the file is itself the last
+    # change (and is rejected as a merge), not hidden by git's history simplification
+    r = subprocess.run(git + ["log", *which, "--first-parent", "--no-show-signature", "--format=%H%x00%G?%x00%P", "--", path],
                        capture_output=True, text=True)
     if r.returncode or not r.stdout.strip():
         return None, None, f"{path} is not committed"

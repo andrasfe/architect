@@ -693,31 +693,53 @@ class GithubMergeGate(unittest.TestCase):
         self.git("commit", "-q", "-m", "switch")
         return self.git("rev-parse", "HEAD").strip()
 
-    def policy_problems(self, merged_sha=None):
+    def policy_problems(self, signed_sha=None):
         from unittest import mock
         from architect import gates, verify
         from architect.state import Run
+        real = gates._last_gate_commit
 
-        def fake_merge(repo_dir, path, kind="roots", at=None):
-            return (at == merged_sha, "not a merge of a pull request")
-        with mock.patch.object(gates, "github_merge_gate", fake_merge):
+        def fake_signed(repo_dir, path, kind="roots", at=None):
+            sha, _, why = real(repo_dir, path, kind, at)
+            if sha is None:
+                return False, why
+            return (sha == signed_sha, "no good signature")
+        with mock.patch.object(gates, "git_human_gate", fake_signed), \
+                mock.patch.object(gates, "github_merge_gate", lambda *a, **k: (True, "a merge")):
             return verify._gate_policy(Run(self.d))
 
-    def test_switching_to_the_weak_gate_without_a_human_gate_is_a_problem(self):
-        self.switch_policy()
-        probs = self.policy_problems()
+    def test_switching_to_the_weak_gate_needs_a_signed_commit_not_a_merge(self):
+        self.switch_policy(with_roots=True)
+        probs = self.policy_problems()                 # a GitHub merge would pass; it does not count here
         self.assertEqual(len(probs), 1)
-        self.assertIn("without a human gate", probs[0])
+        self.assertIn("without a signed commit", probs[0])
 
-    def test_switching_to_the_weak_gate_by_a_merged_pr_passes_and_is_checked_from_history(self):
+    def test_a_signed_switch_passes_and_is_found_from_history(self):
         sha = self.switch_policy(with_roots=True)
-        self.assertEqual(self.policy_problems(merged_sha=sha), [])
-        # later commits to run.json that keep the value still point back at that switch
+        self.assertEqual(self.policy_problems(signed_sha=sha), [])
         import json as _json
         _put(os.path.join(self.d, "run.json"), _json.dumps({"human_gate": "github-merge", "seed": 1}))
         self.git("add", "-A")
         self.git("commit", "-q", "-m", "later")
-        self.assertEqual(self.policy_problems(merged_sha=sha), [])
+        self.assertEqual(self.policy_problems(signed_sha=sha), [])
+
+    def test_a_merge_that_restores_the_weak_gate_is_not_hidden(self):
+        import json as _json
+        signed = self.switch_policy()
+        self.git("checkout", "-q", "-b", "side")
+        _put(os.path.join(self.d, "other.txt"), "x")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "side work")
+        self.git("checkout", "-q", "-")
+        _put(os.path.join(self.d, "run.json"), _json.dumps({"human_gate": "signed-commit"}))
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "the person reverts")
+        self.git("merge", "-q", "--no-edit", "-s", "recursive", "-X", "theirs", "side")
+        # take side's run.json (the weak policy) in the merge
+        self.git("checkout", "side", "--", "run.json")
+        self.git("commit", "-q", "--amend", "--no-edit")
+        probs = self.policy_problems(signed_sha=signed)
+        self.assertEqual(len(probs), 1, probs)
 
     def test_the_gate_kinds_allow_the_switch_and_the_approval_in_one_commit(self):
         from architect.gates import outside_gate
