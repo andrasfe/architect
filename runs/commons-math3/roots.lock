@@ -1,7 +1,7 @@
 {
   "approval": {
     "by": "architect",
-    "digest": "bd11231bac48155fc5b95bf31f82c4715e8792c3d53f28f23978118e0aa1f9e6",
+    "digest": "cc349b2fed6e7dce554c799cace11b4845dd36db48e92645c7e7d1cbebac2b92",
     "policy": "automatic",
     "statements": {
       "R1": "ff617f231805e05862a4d4a9341f42489881f325f26252c2c6bbc2178a179933",
@@ -97,7 +97,11 @@
       "R91": "22f73b7bae1b839b45a23d0ab7e8a32a6e27615de19e761f7739f79ac81ef8de",
       "R92": "0faa5ee4ff1595395c6cb460c2a5627e3472d59bf3b1f414c1d68de615cba6ec",
       "R93": "807387a34762de1ec2553d5f84a6bfb5b243c0e93801085b2b74958eb4883bc4",
-      "R94": "5caa3a5e2ea0ad65836fcfcea2246af7d21bcfeb885f54877cb43a9c3ae58448"
+      "R94": "5caa3a5e2ea0ad65836fcfcea2246af7d21bcfeb885f54877cb43a9c3ae58448",
+      "R95": "8409f59845a11d3d1e0db0cf490060cdcb422596a9e6267f05b6ee4e0b3a97ac",
+      "R96": "39a9e90a6effd5de70dc2554bee24dd7b89c6f2a466c8ce20da968b1a2ae4125",
+      "R97": "a56087d9ec7d5d40f5b11298cee5723f53160ece06b361e6a668774f69e1ff9e",
+      "R98": "b7515f0d1ed4e8084810d300cd7b53c3ff8bd5ef4b37d387b01afc585201a95e"
     }
   },
   "case_groups": [
@@ -144,6 +148,10 @@
     {
       "cases": "harvest/waves/W11/cases.json",
       "oracle_class": "examples.math3.w11.FreqOracle"
+    },
+    {
+      "cases": "harvest/waves/W12/cases.json",
+      "oracle_class": "examples.math3.w12.MomentOracle"
     }
   ],
   "channels": {
@@ -374,7 +382,19 @@
         "org.apache.commons.math3.stat.Frequency.incrementValue(IJ)V",
         "org.apache.commons.math3.stat.Frequency.incrementValue(JJ)V",
         "org.apache.commons.math3.stat.Frequency.incrementValue(Ljava/lang/Comparable;J)V",
-        "org.apache.commons.math3.stat.Frequency.merge(Lorg/apache/commons/math3/stat/Frequency;)V"
+        "org.apache.commons.math3.stat.Frequency.merge(Lorg/apache/commons/math3/stat/Frequency;)V",
+        "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([DII)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([D[D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([D[DII)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([DD)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([DDII)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([DII)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DD)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DDII)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DII)D"
       ],
       "exceptions": [
         "org.apache.commons.math3.exception.MathArithmeticException",
@@ -424,7 +444,9 @@
         "org.apache.commons.math3.linear.Array2DRowRealMatrix",
         "org.apache.commons.math3.linear.MatrixDimensionMismatchException",
         "org.apache.commons.math3.exception.NotFiniteNumberException",
-        "org.apache.commons.math3.stat.Frequency"
+        "org.apache.commons.math3.stat.Frequency",
+        "org.apache.commons.math3.stat.descriptive.moment.Mean",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance"
       ]
     },
     "evidence": {
@@ -453,7 +475,19 @@
       "E109": "7a3b000dc72e71623371979479073f16944ab87b7d73b5e39c1382e70d145ea2",
       "E11": "f68a7664c98a042ca1654f3041646d419e4e38b83d211dfa70efcb22231146cf",
       "E110": "87b841683ced1296d53590a184cda990af0acf58c58bef2784bbae111d81059e",
+      "E1101": "371c363af3c6192e3bb0358b39c0e8e7de7a82ecd343bcd6a38bc21818ac55c4",
+      "E1102": "f82d8fdea5577a35fd588653712d99bd37d881b240aee88fd0d543850b1031b8",
+      "E1103": "d4a7bcc8ebb522b6ec3b60ee0c27538dda4ceba6ce491e94df13408c4874b08d",
+      "E1104": "0f4cddb6b579ce0a633cc6848c4f3387a806dcc26d074f2cb4c7ccc578001935",
+      "E1105": "06a7039ed5a47a64723b247316c0695493c0f5ab29b6233e423b953308347361",
+      "E1106": "5b1e5939ba8bedce7b1ae41ed84f43cb39b1ad67abcda951de62d9829b1a8900",
+      "E1107": "b09ce2e8deecb8aa1d2b81d38d4ec00bb744f26a015358c41dddd01e2f1612ec",
+      "E1108": "bbdbd970f636a76a5c5c67b4b934cd94034e992ef1d31457821de7c717eefb66",
+      "E1109": "70a921d12f4ab61b9b32e92b23cc2fd0ab5d79e9849692f3e7067847dc7bba3a",
       "E111": "a4c665d2640e06972574326e1fc0de343aa5156f2ef7baec584c6150b15fe3c2",
+      "E1110": "1e9f8b7fa1ed3179278206507ed72432ae71ea831f9e91d819d360aca149ac57",
+      "E1111": "f178e15a58a2cad9b50e203acafa3dc9032d3e9735d2436eba9e30db72fd7beb",
+      "E1112": "86e05cb95349e21b13e99de381cc38c7f83f7ad49221a0d6ee09eb49c1ecd4a8",
       "E112": "5b7bfd14ea96ce0ca8f87038d2291690dcf61ab099b3c6c501d6a2e7f44302a7",
       "E113": "7a6ce771004e014ed3c36cd987b14d40c18e7f0b3c7dd6135481f21382ed81b8",
       "E114": "ed189d5b25315ddf61b5eda30b715372c50f55a43463ab15336a7f2b1db45c75",
@@ -646,7 +680,7 @@
       "seed": 20261202
     }
   },
-  "decided_on": "442987ebf5e5a946ecf5ce930a24f7f386bc244fd7943a0e0ff79c8133cdbd28",
+  "decided_on": "099243e4acc42b8708a0057643c14b0d663dbead3fe2e8c165c2734960ae0a19",
   "digest_kind": "source-closure-v1",
   "harvest_gates": {
     "elaborate_statement": {
@@ -690,7 +724,19 @@
       "E109": "ok",
       "E11": "ok",
       "E110": "ok",
+      "E1101": "ok",
+      "E1102": "ok",
+      "E1103": "ok",
+      "E1104": "ok",
+      "E1105": "ok",
+      "E1106": "ok",
+      "E1107": "ok",
+      "E1108": "ok",
+      "E1109": "ok",
       "E111": "ok",
+      "E1110": "ok",
+      "E1111": "ok",
+      "E1112": "ok",
       "E112": "ok",
       "E113": "ok",
       "E114": "ok",
@@ -935,6 +981,13 @@
       "identity": "observed: returned arrays are fresh, never an argument or one of its rows",
       "open": "a null array the Javadoc does not cover; int distances where a step overflows; copyOf with a negative length, copyOfRange outside the source; natural and sequence with a negative size, start or stride or an entry outside int; unique of data holding both 0.0 and -0.0; normalizeArray with an infinite entry (the Javadoc names MathArithmeticException, the code throws MathIllegalArgumentException) or with a zero sum and an infinite or NaN target (both exceptions, no order)",
       "value": "pinned bit for bit (as Double.equals): element-wise formulas and left-to-right sums from 0 in Java double arithmetic, int results where no step overflows"
+    },
+    "Mean and Variance evaluate (W12)": {
+      "effects": "none on the arguments",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned exactly: NullArgumentException, NotPositiveException, NumberIsTooLargeException for the range; DimensionMismatchException and MathIllegalArgumentException for the weights",
+      "open": "a weighted call on an invalid range (the original reads the weights first); a null values array in the whole-array forms that dereference it (NullPointerException); a range end past Integer.MAX_VALUE; the receiver's state after the call (the Javadoc says unchanged, the original's Variance clears it)",
+      "value": "pinned bit for bit: the two-pass mean and the corrected two-pass variance, weighted and unweighted, NaN for an empty range, 0 for one value"
     },
     "Precision and MathUtils scalar helpers (W9)": {
       "arguments": "pinned: left as they were",
@@ -3254,6 +3307,114 @@
       "oracle_class": "examples.math3.w11.FreqOracle",
       "oracle_sources": [
         "harvest/waves/W11/oracle/examples/math3/w11/FreqOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R95": {
+      "cases": "harvest/waves/W12/cases.json",
+      "check_digest": "46044cecac1d18c779f2f702aef38aef31d4523a99e4ddae0e3bfab91d0cbdf0",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean"
+      ],
+      "digest": "8409f59845a11d3d1e0db0cf490060cdcb422596a9e6267f05b6ee4e0b3a97ac",
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([DII)D"
+      ],
+      "evidence": [
+        "E1101",
+        "E1102"
+      ],
+      "lean": "harvest/waves/W12/statements/R95.lean",
+      "oracle_class": "examples.math3.w12.MomentOracle",
+      "oracle_sources": [
+        "harvest/waves/W12/oracle/examples/math3/w12/MomentOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R96": {
+      "cases": "harvest/waves/W12/cases.json",
+      "check_digest": "46044cecac1d18c779f2f702aef38aef31d4523a99e4ddae0e3bfab91d0cbdf0",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean"
+      ],
+      "digest": "39a9e90a6effd5de70dc2554bee24dd7b89c6f2a466c8ce20da968b1a2ae4125",
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([D[D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([D[DII)D"
+      ],
+      "evidence": [
+        "E1103",
+        "E1104"
+      ],
+      "lean": "harvest/waves/W12/statements/R96.lean",
+      "oracle_class": "examples.math3.w12.MomentOracle",
+      "oracle_sources": [
+        "harvest/waves/W12/oracle/examples/math3/w12/MomentOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R97": {
+      "cases": "harvest/waves/W12/cases.json",
+      "check_digest": "46044cecac1d18c779f2f702aef38aef31d4523a99e4ddae0e3bfab91d0cbdf0",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean"
+      ],
+      "digest": "a56087d9ec7d5d40f5b11298cee5723f53160ece06b361e6a668774f69e1ff9e",
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([DII)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([DD)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([DDII)D"
+      ],
+      "evidence": [
+        "E1105",
+        "E1106",
+        "E1107",
+        "E1108"
+      ],
+      "lean": "harvest/waves/W12/statements/R97.lean",
+      "oracle_class": "examples.math3.w12.MomentOracle",
+      "oracle_sources": [
+        "harvest/waves/W12/oracle/examples/math3/w12/MomentOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R98": {
+      "cases": "harvest/waves/W12/cases.json",
+      "check_digest": "46044cecac1d18c779f2f702aef38aef31d4523a99e4ddae0e3bfab91d0cbdf0",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean"
+      ],
+      "digest": "b7515f0d1ed4e8084810d300cd7b53c3ff8bd5ef4b37d387b01afc585201a95e",
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DII)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DD)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DDII)D"
+      ],
+      "evidence": [
+        "E1109",
+        "E1110",
+        "E1111",
+        "E1112"
+      ],
+      "lean": "harvest/waves/W12/statements/R98.lean",
+      "oracle_class": "examples.math3.w12.MomentOracle",
+      "oracle_sources": [
+        "harvest/waves/W12/oracle/examples/math3/w12/MomentOracle.java"
       ],
       "tier": "check"
     }

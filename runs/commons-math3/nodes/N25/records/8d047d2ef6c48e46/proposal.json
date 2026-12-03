@@ -1,0 +1,65 @@
+{
+  "kind": "split",
+  "rationale": "Mean and Variance check their arguments through the inherited test(...) and MathArrays.verifyValues, build a Sum and a Mean object inside each evaluate, and repeat the two-pass formulas in each overload; the weighted forms read the weights before checking the range, and Variance's evaluate clears the statistic's running state although its Javadoc says it does not change it. The split keeps the argument rules in the glue, written once in MomentArgs (null array, then for the weighted forms equal lengths, then the range, then the weights; the original reads the weights before the range, see below) and called from each entry, together with the cases of each entry (NaN for an empty range, 0 for one value, the receiver's isBiasCorrected), and moves the arithmetic into one child with no state, N26 Spread: the two-pass mean, the weighted mean, the corrected variance around a mean and its weighted form, and the first unusable weight. The whole-array forms keep their bodies, which call the rewritten ones. Results are the same bit for bit on every case the roots pin. Two changes where the roots leave the outcome open, both toward the Javadoc: a weighted call checks the range before reading the weights (NotPositiveException or NumberIsTooLargeException, both MathIllegalArgumentException, where the original threw ArrayIndexOutOfBoundsException or a weight error), and Variance's evaluate no longer clears the receiver's running state ('Does not change the internal state of the statistic'). A range end past Integer.MAX_VALUE now throws NumberIsTooLargeException instead of overflowing. The exceptions carry the original's arguments, and their messages the original's English wording (MomentWording, which has no translations).",
+  "glue": {
+    "sources": [
+      "glue/MomentArgs.java",
+      "glue/MomentWording.java"
+    ],
+    "classes": [
+      "org.apache.commons.math3.stat.descriptive.moment.MomentArgs",
+      "org.apache.commons.math3.stat.descriptive.moment.MomentWording"
+    ],
+    "rewrites": {
+      "org.apache.commons.math3.stat.descriptive.moment.Mean": {
+        "public double evaluate(final double[] values,final int begin, final int length)": "if (!MomentArgs.range(values, begin, length)) {\n    return Double.NaN;\n}\nreturn Spread.mean(values, begin, length);",
+        "public double evaluate(final double[] values, final double[] weights,\n                           final int begin, final int length)": "MomentArgs.weighted(values, weights, begin, length);\nreturn Spread.weightedMean(values, weights, begin, length);"
+      },
+      "org.apache.commons.math3.stat.descriptive.moment.Variance": {
+        "public double evaluate(final double[] values, final int begin, final int length)": "if (!MomentArgs.range(values, begin, length)) {\n    return Double.NaN;\n}\nif (length == 1) {\n    return 0.0;\n}\nreturn Spread.variance(values, Spread.mean(values, begin, length), begin, length, isBiasCorrected);",
+        "public double evaluate(final double[] values, final double[] weights,\n                           final int begin, final int length)": "MomentArgs.weighted(values, weights, begin, length);\nif (length == 1) {\n    return 0.0;\n}\nreturn Spread.weightedVariance(values, weights, Spread.weightedMean(values, weights, begin, length),\n    begin, length, isBiasCorrected);",
+        "public double evaluate(final double[] values, final double mean,\n            final int begin, final int length)": "if (!MomentArgs.range(values, begin, length)) {\n    return Double.NaN;\n}\nif (length == 1) {\n    return 0.0;\n}\nreturn Spread.variance(values, mean, begin, length, isBiasCorrected);",
+        "public double evaluate(final double[] values, final double[] weights,\n    final double mean, final int begin, final int length)": "MomentArgs.weighted(values, weights, begin, length);\nif (length == 1) {\n    return 0.0;\n}\nreturn Spread.weightedVariance(values, weights, mean, begin, length, isBiasCorrected);"
+      }
+    }
+  },
+  "children": {
+    "N26": {
+      "interface": [
+        "org.apache.commons.math3.stat.descriptive.moment.Spread.mean([DII)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Spread.weightedMean([D[DII)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Spread.variance([DDIIZ)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Spread.weightedVariance([D[DDIIZ)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Spread.weightFault([DII)I"
+      ],
+      "owns": [
+        "the arithmetic of the mean and the variance on a range of a double array, unweighted and weighted, and the scan for an unusable weight"
+      ],
+      "contract": {
+        "lean": "contracts/Spread.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W12/lean/Mom.lean"
+        ],
+        "cases": "contracts/spread.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Spread.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.stat.descriptive.moment.Spread"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/SpreadOracle.java"
+    ],
+    "class": "examples.math3.w12.SpreadOracle"
+  }
+}

@@ -18,6 +18,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W9 | `Precision`: equals and equalsIncludingNaN (ulps, eps), equalsWithRelativeTolerance, compareTo, representableDelta; `MathUtils`: equals, reduce, copySign (int, long), checkFinite | 16 | N19, split: N20 `Closeness` |
 | W10 | `ArithmeticUtils`: pow on int, long and BigInteger (checked, deprecated wrapping, BigInteger exponents), isPowerOfTwo | 8 | N21, split: N22 `Exponentiation` |
 | W11 | `Frequency`: addValue, incrementValue (Comparable, int, long, char), getCount, getPct, getCumFreq, getCumPct, getUniqueCount, getSumFreq, getMode, merge, clear | 29 | N23, split: N24 `Tally` |
+| W12 | `Mean` and `Variance`: evaluate on a whole array or a range, weighted and unweighted, and Variance around a given mean | 12 | N25, split: N26 `Spread` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -287,6 +288,31 @@ keys of the largest count. Results are the same bit for bit (13872 cases compare
 original, no difference). A null key now throws `NullPointerException` everywhere; the
 original returned 0 for `getCount(null)` on an empty reverse-order table (null keys are
 open).
+
+## Wave W12 (`waves/W12/`, split `scripted/N25-propose/`)
+
+R95–R98 (Javadoc of `Mean`, `Variance` and `UnivariateStatistic`, E1101–E1112) state the
+evaluate methods bit for bit, reusing W5's formulas and range checks (Stats.lean): the
+two-pass mean, the corrected two-pass variance around the range's mean or a given one
+(divisor n - 1 or n by `isBiasCorrected`), NaN for an empty range and 0 for one value; and
+the weighted forms (Mom.lean), checked in the original's order: a null array, arrays of two
+lengths, then a NaN, infinite or negative weight or no positive one. An empty weighted range
+throws `MathIllegalArgumentException`, as the code does (the Javadoc says NaN). Left open: a
+weighted call on an invalid range (the original reads the weights first and may throw
+`ArrayIndexOutOfBoundsException`), a null values array in the whole-array forms that
+dereference it, a range end past Integer.MAX_VALUE, and the receiver's state after the call
+(the Javadoc says it is unchanged; the original's Variance clears it).
+
+The original checks its arguments through the inherited `test(...)` and
+`MathArrays.verifyValues`, builds a `Sum` and a `Mean` inside each call and repeats the
+two-pass formulas in every overload. The split of N25 writes the argument rules once in a
+glue class, `MomentArgs`, called from each entry, keeps each entry's cases (empty range, one
+value, the receiver's divisor) in the entry, and moves the formulas into one child with no
+state, N26 `Spread`. Results are the same bit for bit on every pinned case (15319 cases
+compared with the original, no difference). Where the roots leave the outcome open, the split
+follows the Javadoc: a weighted call checks the range before the weights, Variance no longer
+clears the statistic's running state, and a range end past Integer.MAX_VALUE throws
+`NumberIsTooLargeException`.
 
 ## The first split (`scripted/N0-propose/`)
 
