@@ -4,6 +4,10 @@
     "W1": {
       "cases": "harvest/waves/W1/cases.json",
       "oracle_class": "examples.math3.w1.CheckedOracle"
+    },
+    "W2": {
+      "cases": "harvest/waves/W2/cases.json",
+      "oracle_class": "examples.math3.w2.CountingOracle"
     }
   },
   "oracle_class": "examples.math3.RootOracle",
@@ -140,6 +144,78 @@
         "harvest/waves/W1/oracle/examples/math3/w1/CheckedOracle.java"
       ]
     },
+    "R16": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean",
+        "harvest/waves/W2/lean/Counting.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J"
+      ],
+      "evidence": [
+        "E111"
+      ],
+      "group": "W2",
+      "lean": "harvest/waves/W2/statements/R16.lean",
+      "oracle_sources": [
+        "harvest/waves/W2/oracle/examples/math3/w2/CountingOracle.java"
+      ]
+    },
+    "R17": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean",
+        "harvest/waves/W2/lean/Counting.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.CombinatoricsUtils.factorial(I)J"
+      ],
+      "evidence": [
+        "E112"
+      ],
+      "group": "W2",
+      "lean": "harvest/waves/W2/statements/R17.lean",
+      "oracle_sources": [
+        "harvest/waves/W2/oracle/examples/math3/w2/CountingOracle.java"
+      ]
+    },
+    "R18": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean",
+        "harvest/waves/W2/lean/Counting.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J"
+      ],
+      "evidence": [
+        "E113"
+      ],
+      "group": "W2",
+      "lean": "harvest/waves/W2/statements/R18.lean",
+      "oracle_sources": [
+        "harvest/waves/W2/oracle/examples/math3/w2/CountingOracle.java"
+      ]
+    },
+    "R19": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean",
+        "harvest/waves/W2/lean/Counting.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.primes.Primes.isPrime(I)Z"
+      ],
+      "evidence": [
+        "E114"
+      ],
+      "group": "W2",
+      "lean": "harvest/waves/W2/statements/R19.lean",
+      "oracle_sources": [
+        "harvest/waves/W2/oracle/examples/math3/w2/CountingOracle.java"
+      ]
+    },
     "R2": {
       "depends": [
         "harvest/lean/Fraction.lean"
@@ -154,6 +230,42 @@
       "lean": "harvest/statements/R2.lean",
       "oracle_sources": [
         "harvest/oracle/examples/math3/RootOracle.java"
+      ]
+    },
+    "R20": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean",
+        "harvest/waves/W2/lean/Counting.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.primes.Primes.nextPrime(I)I"
+      ],
+      "evidence": [
+        "E115"
+      ],
+      "group": "W2",
+      "lean": "harvest/waves/W2/statements/R20.lean",
+      "oracle_sources": [
+        "harvest/waves/W2/oracle/examples/math3/w2/CountingOracle.java"
+      ]
+    },
+    "R21": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean",
+        "harvest/waves/W2/lean/Counting.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.primes.Primes.primeFactors(I)Ljava/util/List;"
+      ],
+      "evidence": [
+        "E116"
+      ],
+      "group": "W2",
+      "lean": "harvest/waves/W2/statements/R21.lean",
+      "oracle_sources": [
+        "harvest/waves/W2/oracle/examples/math3/w2/CountingOracle.java"
       ]
     },
     "R3": {

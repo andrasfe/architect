@@ -8,6 +8,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 |---|---|---|---|
 | (harvest) | `Fraction`: arithmetic, comparison, formatting | 15 | N0, split: N1 `Rationals.of` |
 | W1 | `ArithmeticUtils`: checked add, subtract, multiply, gcd, lcm on int and long | 10 | N2, split: N3 `Exact` |
+| W2 | `CombinatoricsUtils` (binomial, factorial, Stirling on long) and `Primes` (test, next, factors) | 6 | N4, split: N5 `Counting`, N6 `IntPrimes` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -45,6 +46,29 @@ binary gcd with special cases for `MIN_VALUE` in two widths, a sign case analysi
 multiplication, ...). R11–R15 state each operation as exact or `MathArithmeticException`
 (Javadoc, E101–E110). The split of N2 rewrites the ten methods onto the JDK's exact
 operations and one child, N3 `Exact` (`toInt`, `gcd`), which holds the overflow policy.
+
+## Wave W2 (`waves/W2/`, split `scripted/N4-propose/`)
+
+R16–R21 (Javadoc, E111–E116) pin each count as exact or `MathArithmeticException`, the
+exact argument exceptions (`NotPositiveException`, `NumberIsTooLargeException`,
+`MathIllegalArgumentException`), primality, the next prime and the factorization (a
+`List`, compared by its elements). Two things the original does are left open on purpose:
+`stirlingS2` for n ≥ 26 may throw although S(n, k) fits (its alternating sum overflows in
+intermediate terms; the Javadoc allows it), and `stirlingS2(n, 2)` for n ≥ 65 returns a
+wrapped value (S(65, 2) gives 0), which the Javadoc does not describe.
+
+The split of N4 keeps the argument checks in the glue and moves the arithmetic into two
+children with no shared state: N5 `Counting` computes binomial coefficients, factorials and
+Stirling numbers exactly on long, with one overflow policy (it replaces three binomial
+regimes, a factorial table, a lazily filled shared cache and the alternating sum; Stirling
+numbers run along the diagonals with saturating arithmetic, so they are exact wherever they
+fit, and fast), and N6 `IntPrimes` decides primes of int by Miller-Rabin with the bases 2,
+7 and 61 (exact for every int) and factors by trial division. Where the roots leave
+`stirlingS2` open, the refactored code is now exact: no spurious overflow, no wraparound.
+One change reaches outside the boundary on purpose: `binomialCoefficient(n, k)` with
+k < 0 ≤ n now throws `NotPositiveException` (the Javadoc's precondition is 0 ≤ k ≤ n; the
+original returned 1), which the old `binomialCoefficientDouble` and `binomialCoefficientLog`
+see for n < 67. The roots leave that region open.
 
 ## The first split (`scripted/N0-propose/`)
 

@@ -1,0 +1,212 @@
+{
+  "_doc": "Wave W2 of the Commons Math system run: exact counting in CombinatoricsUtils (binomial coefficients, factorials, Stirling numbers of the second kind, on long) and the int primes of Primes (test, next prime, factorization). The double-valued variants (binomialCoefficientDouble, factorialLog, ...) come with the floating-point waves.",
+  "name": "W2",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.primes.Primes.isPrime(I)Z",
+      "org.apache.commons.math3.primes.Primes.nextPrime(I)I",
+      "org.apache.commons.math3.primes.Primes.primeFactors(I)Ljava/util/List;",
+      "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J",
+      "org.apache.commons.math3.util.CombinatoricsUtils.factorial(I)J",
+      "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J"
+    ],
+    "types": [
+      "org.apache.commons.math3.util.CombinatoricsUtils",
+      "org.apache.commons.math3.primes.Primes",
+      "org.apache.commons.math3.exception.NotPositiveException",
+      "org.apache.commons.math3.exception.NumberIsTooLargeException",
+      "org.apache.commons.math3.exception.MathIllegalArgumentException"
+    ],
+    "observers": [],
+    "exceptions": [
+      "org.apache.commons.math3.exception.NotPositiveException",
+      "org.apache.commons.math3.exception.NumberIsTooLargeException",
+      "org.apache.commons.math3.exception.MathIllegalArgumentException"
+    ]
+  },
+  "group": {
+    "oracle_class": "examples.math3.w2.CountingOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R16": {
+      "lean": "statements/R16.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean",
+        "lean/Counting.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J"
+      ],
+      "evidence": [
+        "E111"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w2/CountingOracle.java"
+      ]
+    },
+    "R17": {
+      "lean": "statements/R17.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean",
+        "lean/Counting.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.CombinatoricsUtils.factorial(I)J"
+      ],
+      "evidence": [
+        "E112"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w2/CountingOracle.java"
+      ]
+    },
+    "R18": {
+      "lean": "statements/R18.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean",
+        "lean/Counting.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J"
+      ],
+      "evidence": [
+        "E113"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w2/CountingOracle.java"
+      ]
+    },
+    "R19": {
+      "lean": "statements/R19.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean",
+        "lean/Counting.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.primes.Primes.isPrime(I)Z"
+      ],
+      "evidence": [
+        "E114"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w2/CountingOracle.java"
+      ]
+    },
+    "R20": {
+      "lean": "statements/R20.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean",
+        "lean/Counting.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.primes.Primes.nextPrime(I)I"
+      ],
+      "evidence": [
+        "E115"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w2/CountingOracle.java"
+      ]
+    },
+    "R21": {
+      "lean": "statements/R21.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean",
+        "lean/Counting.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.primes.Primes.primeFactors(I)Ljava/util/List;"
+      ],
+      "evidence": [
+        "E116"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w2/CountingOracle.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E111",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/CombinatoricsUtils.java",
+      "lines": [
+        51,
+        76
+      ],
+      "quote": "<li> {@code 0 <= k <= n } (otherwise {@code MathIllegalArgumentException} is thrown)</li> \u2026 If the computed value exceeds {@code Long.MAX_VALUE} a {@code MathArithMeticException} is thrown.</li> \u2026 @return {@code n choose k} @throws NotPositiveException if {@code n < 0}. @throws NumberIsTooLargeException if {@code k > n}. @throws MathArithmeticException if the result is too large to be represented by a long integer."
+    },
+    {
+      "id": "E112",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/CombinatoricsUtils.java",
+      "lines": [
+        251,
+        274
+      ],
+      "quote": "Returns n!. \u2026 @return {@code n!} @throws MathArithmeticException if the result is too large to be represented by a {@code long}. @throws NotPositiveException if {@code n < 0}. @throws MathArithmeticException if {@code n > 20}: The factorial value is too large to fit in a {@code long}."
+    },
+    {
+      "id": "E113",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/CombinatoricsUtils.java",
+      "lines": [
+        332,
+        350
+      ],
+      "quote": "Stirling number of the second kind</a>, \"{@code S(n,k)}\", the number of ways of partitioning an {@code n}-element set into {@code k} non-empty subsets. \u2026 @return {@code S(n,k)} @throws NotPositiveException if {@code k < 0}. @throws NumberIsTooLargeException if {@code k > n}. @throws MathArithmeticException if some overflow happens, typically for n exceeding 25 and k between 20 and n-2 (S(n,n-1) is handled specifically and does not overflow)"
+    },
+    {
+      "id": "E114",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/primes/Primes.java",
+      "lines": [
+        43,
+        52
+      ],
+      "quote": "Primality test: tells if the argument is a (provable) prime or not. \u2026 @return true if n is prime. (All numbers &lt; 2 return false)."
+    },
+    {
+      "id": "E115",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/primes/Primes.java",
+      "lines": [
+        66,
+        72
+      ],
+      "quote": "Return the smallest prime greater than or equal to n. \u2026 @return the smallest prime greater than or equal to n. @throws MathIllegalArgumentException if n &lt; 0."
+    },
+    {
+      "id": "E116",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/primes/Primes.java",
+      "lines": [
+        110,
+        116
+      ],
+      "quote": "Prime factors decomposition \u2026 @param n number to factorize: must be &ge; 2 @return list of prime factors of n @throws MathIllegalArgumentException if n &lt; 2."
+    }
+  ],
+  "observations": {
+    "CombinatoricsUtils exact counting and Primes (W2)": {
+      "value": "pinned: the exact value whenever it fits in a long; for stirlingS2 with n >= 26 the exact value or MathArithmeticException (the Javadoc allows overflow there), both open; stirlingS2(n, 2) for n >= 65 (the original wraps) open",
+      "exception type": "pinned exactly: NotPositiveException, NumberIsTooLargeException, MathArithmeticException, MathIllegalArgumentException as the Javadoc names them",
+      "exception message": "free (unobservable channel)",
+      "list": "pinned by its elements in order (the list's class is not observed)",
+      "effects": "none (the Stirling cache is internal and only memoizes)"
+    }
+  }
+}

@@ -33,10 +33,19 @@
     "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(II)I",
     "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(JJ)J",
     "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(II)I",
-    "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(JJ)J"
+    "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(JJ)J",
+    "org.apache.commons.math3.primes.Primes.isPrime(I)Z",
+    "org.apache.commons.math3.primes.Primes.nextPrime(I)I",
+    "org.apache.commons.math3.primes.Primes.primeFactors(I)Ljava/util/List;",
+    "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J",
+    "org.apache.commons.math3.util.CombinatoricsUtils.factorial(I)J",
+    "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J"
   ],
   "exceptions": [
-    "org.apache.commons.math3.exception.MathArithmeticException"
+    "org.apache.commons.math3.exception.MathArithmeticException",
+    "org.apache.commons.math3.exception.MathIllegalArgumentException",
+    "org.apache.commons.math3.exception.NotPositiveException",
+    "org.apache.commons.math3.exception.NumberIsTooLargeException"
   ],
   "observers": [
     "org.apache.commons.math3.fraction.Fraction.getNumerator()I",
@@ -46,6 +55,11 @@
     "java.lang.String",
     "org.apache.commons.math3.exception.MathArithmeticException",
     "org.apache.commons.math3.fraction.Fraction",
-    "org.apache.commons.math3.util.ArithmeticUtils"
+    "org.apache.commons.math3.util.ArithmeticUtils",
+    "org.apache.commons.math3.exception.MathIllegalArgumentException",
+    "org.apache.commons.math3.exception.NotPositiveException",
+    "org.apache.commons.math3.exception.NumberIsTooLargeException",
+    "org.apache.commons.math3.primes.Primes",
+    "org.apache.commons.math3.util.CombinatoricsUtils"
   ]
 }

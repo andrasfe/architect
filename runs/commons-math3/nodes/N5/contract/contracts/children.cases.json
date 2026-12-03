@@ -1,0 +1,864 @@
+{
+  "_doc": "Cases for N5 (Counting) and N6 (IntPrimes): counting with n up to 300 (where the oracle knows every S(n, k)) and near the long limits, primes as for R19-R21 but only inside each contract's precondition.",
+  "domain": {
+    "ints": [
+      -2147483648,
+      -7,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      9,
+      12,
+      25,
+      49,
+      91,
+      561,
+      1105,
+      2047,
+      3277,
+      4033,
+      8321,
+      41041,
+      46337,
+      46341,
+      65536,
+      104729,
+      370261,
+      999983,
+      1000000,
+      25326001,
+      1073741824,
+      2147395600,
+      2146654199,
+      2147483629,
+      2147483630,
+      2147483643,
+      2147483646,
+      2147483647
+    ],
+    "alphabet": "a",
+    "max_len": 0
+  },
+  "literal": [
+    {
+      "sig": "org.apache.commons.math3.util.Counting.binomial(II)J",
+      "args": [
+        "I66",
+        "I33"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.binomial(II)J",
+      "args": [
+        "I67",
+        "I33"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.binomial(II)J",
+      "args": [
+        "I2147483647",
+        "I2147483646"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.binomial(II)J",
+      "args": [
+        "I2147483647",
+        "I2"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.binomial(II)J",
+      "args": [
+        "I2147483647",
+        "I3"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.binomial(II)J",
+      "args": [
+        "I2147483647",
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.binomial(II)J",
+      "args": [
+        "I100000",
+        "I4"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.binomial(II)J",
+      "args": [
+        "I100000",
+        "I5"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.binomial(II)J",
+      "args": [
+        "I0",
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.binomial(II)J",
+      "args": [
+        "I1",
+        "I1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.factorial(I)J",
+      "args": [
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.factorial(I)J",
+      "args": [
+        "I1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.factorial(I)J",
+      "args": [
+        "I20"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.factorial(I)J",
+      "args": [
+        "I21"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.factorial(I)J",
+      "args": [
+        "I2147483647"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.stirling2(II)J",
+      "args": [
+        "I0",
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.stirling2(II)J",
+      "args": [
+        "I1",
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.stirling2(II)J",
+      "args": [
+        "I26",
+        "I3"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.stirling2(II)J",
+      "args": [
+        "I26",
+        "I6"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.stirling2(II)J",
+      "args": [
+        "I41",
+        "I3"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.stirling2(II)J",
+      "args": [
+        "I42",
+        "I3"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.stirling2(II)J",
+      "args": [
+        "I64",
+        "I2"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.stirling2(II)J",
+      "args": [
+        "I65",
+        "I2"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.stirling2(II)J",
+      "args": [
+        "I65",
+        "I64"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.stirling2(II)J",
+      "args": [
+        "I300",
+        "I150"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.stirling2(II)J",
+      "args": [
+        "I1000",
+        "I998"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.stirling2(II)J",
+      "args": [
+        "I1000",
+        "I999"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.stirling2(II)J",
+      "args": [
+        "I46341",
+        "I46339"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.stirling2(II)J",
+      "args": [
+        "I100000",
+        "I99998"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.stirling2(II)J",
+      "args": [
+        "I200000",
+        "I3"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.stirling2(II)J",
+      "args": [
+        "I200000",
+        "I199998"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.stirling2(II)J",
+      "args": [
+        "I2147483647",
+        "I2"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.stirling2(II)J",
+      "args": [
+        "I2147483647",
+        "I3"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.stirling2(II)J",
+      "args": [
+        "I2147483647",
+        "I2147483646"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.stirling2(II)J",
+      "args": [
+        "I2147483647",
+        "I2147483645"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.stirling2(II)J",
+      "args": [
+        "I2147483647",
+        "I2147483644"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.stirling2(II)J",
+      "args": [
+        "I2147483647",
+        "I2147483647"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.next(I)I",
+      "args": [
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.next(I)I",
+      "args": [
+        "I1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.next(I)I",
+      "args": [
+        "I2"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.next(I)I",
+      "args": [
+        "I3"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.next(I)I",
+      "args": [
+        "I2147483647"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.next(I)I",
+      "args": [
+        "I2147483629"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.next(I)I",
+      "args": [
+        "I370261"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.next(I)I",
+      "args": [
+        "I1327"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.factors(I)Ljava/util/List;",
+      "args": [
+        "I2"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.factors(I)Ljava/util/List;",
+      "args": [
+        "I3"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.factors(I)Ljava/util/List;",
+      "args": [
+        "I4"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.factors(I)Ljava/util/List;",
+      "args": [
+        "I2147483647"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.factors(I)Ljava/util/List;",
+      "args": [
+        "I2147483646"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.factors(I)Ljava/util/List;",
+      "args": [
+        "I2147395600"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.factors(I)Ljava/util/List;",
+      "args": [
+        "I2146654199"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.factors(I)Ljava/util/List;",
+      "args": [
+        "I1073741824"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.isPrime(I)Z",
+      "args": [
+        "I-2147483648"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.isPrime(I)Z",
+      "args": [
+        "I-1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.isPrime(I)Z",
+      "args": [
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.isPrime(I)Z",
+      "args": [
+        "I1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.isPrime(I)Z",
+      "args": [
+        "I2"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.isPrime(I)Z",
+      "args": [
+        "I2047"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.isPrime(I)Z",
+      "args": [
+        "I3277"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.isPrime(I)Z",
+      "args": [
+        "I4033"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.isPrime(I)Z",
+      "args": [
+        "I4681"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.isPrime(I)Z",
+      "args": [
+        "I25326001"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.isPrime(I)Z",
+      "args": [
+        "I2146654199"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.isPrime(I)Z",
+      "args": [
+        "I2147483647"
+      ]
+    }
+  ],
+  "samples_per_entry": 150,
+  "entries": [
+    {
+      "sig": "org.apache.commons.math3.util.Counting.binomial(II)J",
+      "args": [
+        {
+          "one_of": [
+            "I0",
+            "I1",
+            "I2",
+            "I3",
+            "I4",
+            "I5",
+            "I6",
+            "I7",
+            "I8",
+            "I9",
+            "I10",
+            "I11",
+            "I12",
+            "I13",
+            "I14",
+            "I15",
+            "I16",
+            "I17",
+            "I18",
+            "I19",
+            "I20",
+            "I21",
+            "I22",
+            "I23",
+            "I24",
+            "I25",
+            "I26",
+            "I27",
+            "I28",
+            "I29",
+            "I30",
+            "I31",
+            "I32",
+            "I33",
+            "I34",
+            "I35",
+            "I36",
+            "I37",
+            "I38",
+            "I39",
+            "I40",
+            "I41",
+            "I42",
+            "I43",
+            "I44",
+            "I45",
+            "I46",
+            "I47",
+            "I48",
+            "I49",
+            "I50",
+            "I51",
+            "I52",
+            "I53",
+            "I54",
+            "I55",
+            "I56",
+            "I57",
+            "I58",
+            "I59",
+            "I60",
+            "I61",
+            "I62",
+            "I63",
+            "I64",
+            "I65",
+            "I66",
+            "I67",
+            "I68",
+            "I69",
+            "I70",
+            "I100",
+            "I300",
+            "I1000",
+            "I2147483647"
+          ]
+        },
+        {
+          "one_of": [
+            "I0",
+            "I1",
+            "I2",
+            "I3",
+            "I4",
+            "I5",
+            "I6",
+            "I7",
+            "I8",
+            "I9",
+            "I10",
+            "I11",
+            "I12",
+            "I13",
+            "I14",
+            "I15",
+            "I16",
+            "I17",
+            "I18",
+            "I19",
+            "I20",
+            "I21",
+            "I22",
+            "I23",
+            "I24",
+            "I25",
+            "I26",
+            "I27",
+            "I28",
+            "I29",
+            "I30",
+            "I31",
+            "I32",
+            "I33",
+            "I34",
+            "I35",
+            "I36",
+            "I37",
+            "I38",
+            "I39",
+            "I40",
+            "I60",
+            "I66",
+            "I1000"
+          ]
+        }
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.factorial(I)J",
+      "args": [
+        {
+          "one_of": [
+            "I0",
+            "I1",
+            "I2",
+            "I3",
+            "I4",
+            "I5",
+            "I6",
+            "I7",
+            "I8",
+            "I9",
+            "I10",
+            "I11",
+            "I12",
+            "I13",
+            "I14",
+            "I15",
+            "I16",
+            "I17",
+            "I18",
+            "I19",
+            "I20",
+            "I21",
+            "I22",
+            "I23",
+            "I24",
+            "I25",
+            "I26",
+            "I27",
+            "I28",
+            "I29",
+            "I100",
+            "I2147483647"
+          ]
+        }
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.Counting.stirling2(II)J",
+      "args": [
+        {
+          "one_of": [
+            "I0",
+            "I1",
+            "I2",
+            "I3",
+            "I4",
+            "I5",
+            "I6",
+            "I7",
+            "I8",
+            "I9",
+            "I10",
+            "I11",
+            "I12",
+            "I13",
+            "I14",
+            "I15",
+            "I16",
+            "I17",
+            "I18",
+            "I19",
+            "I20",
+            "I21",
+            "I22",
+            "I23",
+            "I24",
+            "I25",
+            "I26",
+            "I27",
+            "I28",
+            "I29",
+            "I30",
+            "I31",
+            "I32",
+            "I33",
+            "I34",
+            "I35",
+            "I36",
+            "I37",
+            "I38",
+            "I39",
+            "I40",
+            "I41",
+            "I42",
+            "I43",
+            "I44",
+            "I45",
+            "I46",
+            "I47",
+            "I48",
+            "I49",
+            "I50",
+            "I51",
+            "I52",
+            "I53",
+            "I54",
+            "I55",
+            "I56",
+            "I57",
+            "I58",
+            "I59",
+            "I64",
+            "I65",
+            "I66",
+            "I100",
+            "I200",
+            "I300"
+          ]
+        },
+        {
+          "one_of": [
+            "I0",
+            "I1",
+            "I2",
+            "I3",
+            "I4",
+            "I5",
+            "I6",
+            "I7",
+            "I8",
+            "I9",
+            "I10",
+            "I11",
+            "I12",
+            "I13",
+            "I14",
+            "I15",
+            "I16",
+            "I17",
+            "I18",
+            "I19",
+            "I20",
+            "I21",
+            "I22",
+            "I23",
+            "I24",
+            "I25",
+            "I26",
+            "I27",
+            "I28",
+            "I29",
+            "I30",
+            "I31",
+            "I32",
+            "I33",
+            "I34",
+            "I35",
+            "I36",
+            "I37",
+            "I38",
+            "I39",
+            "I40",
+            "I41",
+            "I42",
+            "I43",
+            "I44",
+            "I60",
+            "I100",
+            "I150",
+            "I299"
+          ]
+        }
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.isPrime(I)Z",
+      "args": [
+        "int"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.next(I)I",
+      "args": [
+        {
+          "one_of": [
+            "I0",
+            "I1",
+            "I2",
+            "I3",
+            "I4",
+            "I5",
+            "I9",
+            "I12",
+            "I25",
+            "I49",
+            "I91",
+            "I561",
+            "I1105",
+            "I2047",
+            "I3277",
+            "I4033",
+            "I8321",
+            "I41041",
+            "I46337",
+            "I46341",
+            "I65536",
+            "I104729",
+            "I370261",
+            "I999983",
+            "I1000000",
+            "I25326001",
+            "I1073741824",
+            "I2147395600",
+            "I2146654199",
+            "I2147483629",
+            "I2147483630",
+            "I2147483643",
+            "I2147483646",
+            "I2147483647"
+          ]
+        }
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.primes.IntPrimes.factors(I)Ljava/util/List;",
+      "args": [
+        {
+          "one_of": [
+            "I2",
+            "I3",
+            "I4",
+            "I5",
+            "I9",
+            "I12",
+            "I25",
+            "I49",
+            "I91",
+            "I561",
+            "I1105",
+            "I2047",
+            "I3277",
+            "I4033",
+            "I8321",
+            "I41041",
+            "I46337",
+            "I46341",
+            "I65536",
+            "I104729",
+            "I370261",
+            "I999983",
+            "I1000000",
+            "I25326001",
+            "I1073741824",
+            "I2147395600",
+            "I2146654199",
+            "I2147483629",
+            "I2147483630",
+            "I2147483643",
+            "I2147483646",
+            "I2147483647"
+          ]
+        }
+      ]
+    }
+  ]
+}

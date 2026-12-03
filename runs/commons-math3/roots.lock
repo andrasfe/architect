@@ -1,7 +1,7 @@
 {
   "approval": {
     "by": "architect",
-    "digest": "38685bef3c6491b4c13957951382d293c5036939d57ffe1d5dd6baf8d57cc5b6",
+    "digest": "9af3f521909b9c200fd93e0af6abe8bda027be1b14306d989eef0b7cf64cc3c4",
     "policy": "automatic",
     "statements": {
       "R1": "ff617f231805e05862a4d4a9341f42489881f325f26252c2c6bbc2178a179933",
@@ -11,7 +11,13 @@
       "R13": "c9cd849b0f80b6ddb3f77f2a6f518664543ce208dc45146164b3f5d8d315d4e5",
       "R14": "8ec95c907ac658be7dc6937ecf7bb0273c356627010ef773433342e440bd559a",
       "R15": "afc10f04ab1bc917e41d9a35cd35e6a8ac192046f8654b5a3a537ec1ad55b672",
+      "R16": "ff2886eb86c9f89a783a3f1abe63dc72ed6b1e857fda54b211f9dc4ca2d9c6d2",
+      "R17": "5feab293850fe18021e3ebe6ad09e73341d4fb470cbda15ea07f2f75bc0b3108",
+      "R18": "fb10b08b7a6eb08ae1bf7e4840cfb5e3e417bb284dfbc65ea9014cc464660919",
+      "R19": "683cfc3a2f0f7d80edc6acbe12a9cc447a6062f6cbf71492692007d7c1e4e9f0",
       "R2": "eca213a525d01553a402eb196e24c6b73a8dc519bd47cb91eccbb833407d6260",
+      "R20": "f5b11d711de5a41e657b927f66c404f0298bac92324db084364dfc5055afd8ea",
+      "R21": "c0dd78cd12e5d451db4c50a3bff8b8d3803c32ad1c37318915e07bf922dfbb85",
       "R3": "9bb0ca1c0fe45f8426b017eecd1a0a6d71e9e1cd3cb6ee6bac1196d2fece5307",
       "R4": "529789e645a55e5cd3b1b616490e7f68262dbe19bc0e7e419e5ba549e401d7c3",
       "R5": "0530a77acfacb684a7d9394562db056745ec2af69d5d6a72fc4e6a72e57185ac",
@@ -25,6 +31,10 @@
     {
       "cases": "harvest/waves/W1/cases.json",
       "oracle_class": "examples.math3.w1.CheckedOracle"
+    },
+    {
+      "cases": "harvest/waves/W2/cases.json",
+      "oracle_class": "examples.math3.w2.CountingOracle"
     }
   ],
   "channels": {
@@ -70,10 +80,19 @@
         "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(II)I",
         "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(JJ)J",
         "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(II)I",
-        "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(JJ)J"
+        "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(JJ)J",
+        "org.apache.commons.math3.primes.Primes.isPrime(I)Z",
+        "org.apache.commons.math3.primes.Primes.nextPrime(I)I",
+        "org.apache.commons.math3.primes.Primes.primeFactors(I)Ljava/util/List;",
+        "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J",
+        "org.apache.commons.math3.util.CombinatoricsUtils.factorial(I)J",
+        "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J"
       ],
       "exceptions": [
-        "org.apache.commons.math3.exception.MathArithmeticException"
+        "org.apache.commons.math3.exception.MathArithmeticException",
+        "org.apache.commons.math3.exception.MathIllegalArgumentException",
+        "org.apache.commons.math3.exception.NotPositiveException",
+        "org.apache.commons.math3.exception.NumberIsTooLargeException"
       ],
       "observers": [
         "org.apache.commons.math3.fraction.Fraction.getNumerator()I",
@@ -83,7 +102,12 @@
         "java.lang.String",
         "org.apache.commons.math3.exception.MathArithmeticException",
         "org.apache.commons.math3.fraction.Fraction",
-        "org.apache.commons.math3.util.ArithmeticUtils"
+        "org.apache.commons.math3.util.ArithmeticUtils",
+        "org.apache.commons.math3.exception.MathIllegalArgumentException",
+        "org.apache.commons.math3.exception.NotPositiveException",
+        "org.apache.commons.math3.exception.NumberIsTooLargeException",
+        "org.apache.commons.math3.primes.Primes",
+        "org.apache.commons.math3.util.CombinatoricsUtils"
       ]
     },
     "evidence": {
@@ -100,6 +124,12 @@
       "E109": "7a3b000dc72e71623371979479073f16944ab87b7d73b5e39c1382e70d145ea2",
       "E11": "f68a7664c98a042ca1654f3041646d419e4e38b83d211dfa70efcb22231146cf",
       "E110": "87b841683ced1296d53590a184cda990af0acf58c58bef2784bbae111d81059e",
+      "E111": "a4c665d2640e06972574326e1fc0de343aa5156f2ef7baec584c6150b15fe3c2",
+      "E112": "5b7bfd14ea96ce0ca8f87038d2291690dcf61ab099b3c6c501d6a2e7f44302a7",
+      "E113": "7a6ce771004e014ed3c36cd987b14d40c18e7f0b3c7dd6135481f21382ed81b8",
+      "E114": "ed189d5b25315ddf61b5eda30b715372c50f55a43463ab15336a7f2b1db45c75",
+      "E115": "aaddf39e01e907cbb5ac00f03624091055d84e2c7b0466e36397b7ca183bfb8b",
+      "E116": "2e067c4898a03de302cabafaa86aba7df5f0911f83b7a08b69ef61d01a9bfd4b",
       "E12": "d6c664b5efdd12d10b8b2c4cfadd808ff5b871b801c423a1c587c874a65d3270",
       "E13": "b317beaaf79f1ecd58595058354de3b688e54732f22bfc322eb681260e24c238",
       "E14": "d09580a6a1bff4608445c22bdce7749c08f050c17b93b8c0f53e7f590021e903",
@@ -140,7 +170,7 @@
       "seed": 20261202
     }
   },
-  "decided_on": "539c5499f3c0aaac32a670225049c244a48cc78a83b749753d8a246b581b684b",
+  "decided_on": "6a2d3fd3d817789aa06ff606b087ba8ad7b310b037d0c33eb1a49cc927cf4d2c",
   "digest_kind": "source-closure-v1",
   "harvest_gates": {
     "elaborate_statement": {
@@ -172,6 +202,12 @@
       "E109": "ok",
       "E11": "ok",
       "E110": "ok",
+      "E111": "ok",
+      "E112": "ok",
+      "E113": "ok",
+      "E114": "ok",
+      "E115": "ok",
+      "E116": "ok",
       "E12": "ok",
       "E13": "ok",
       "E14": "ok",
@@ -200,6 +236,13 @@
       "exception message": "free (unobservable channel)",
       "exception type": "pinned: MathArithmeticException exactly when the result does not fit, no other exception",
       "value": "pinned: the exact result whenever it fits (gcd and lcm: as a non-negative value)"
+    },
+    "CombinatoricsUtils exact counting and Primes (W2)": {
+      "effects": "none (the Stirling cache is internal and only memoizes)",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned exactly: NotPositiveException, NumberIsTooLargeException, MathArithmeticException, MathIllegalArgumentException as the Javadoc names them",
+      "list": "pinned by its elements in order (the list's class is not observed)",
+      "value": "pinned: the exact value whenever it fits in a long; for stirlingS2 with n >= 26 the exact value or MathArithmeticException (the Javadoc allows overflow there), both open; stirlingS2(n, 2) for n >= 65 (the original wraps) open"
     },
     "_doc": "Observation completeness (DESIGN.md §7.2): per observation kind, whether a root statement pins it (pinned) or the refactoring may change it (free). Signed with roots.lock.",
     "add(int), subtract(int)": {
@@ -382,6 +425,94 @@
       ],
       "tier": "check"
     },
+    "R16": {
+      "cases": "harvest/waves/W2/cases.json",
+      "check_digest": "537ac7d2407725c513fcdcf67b2c26ca35691625448e0244e593e1fca33672b2",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean",
+        "harvest/waves/W2/lean/Counting.lean"
+      ],
+      "digest": "ff2886eb86c9f89a783a3f1abe63dc72ed6b1e857fda54b211f9dc4ca2d9c6d2",
+      "entries": [
+        "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J"
+      ],
+      "evidence": [
+        "E111"
+      ],
+      "lean": "harvest/waves/W2/statements/R16.lean",
+      "oracle_class": "examples.math3.w2.CountingOracle",
+      "oracle_sources": [
+        "harvest/waves/W2/oracle/examples/math3/w2/CountingOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R17": {
+      "cases": "harvest/waves/W2/cases.json",
+      "check_digest": "537ac7d2407725c513fcdcf67b2c26ca35691625448e0244e593e1fca33672b2",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean",
+        "harvest/waves/W2/lean/Counting.lean"
+      ],
+      "digest": "5feab293850fe18021e3ebe6ad09e73341d4fb470cbda15ea07f2f75bc0b3108",
+      "entries": [
+        "org.apache.commons.math3.util.CombinatoricsUtils.factorial(I)J"
+      ],
+      "evidence": [
+        "E112"
+      ],
+      "lean": "harvest/waves/W2/statements/R17.lean",
+      "oracle_class": "examples.math3.w2.CountingOracle",
+      "oracle_sources": [
+        "harvest/waves/W2/oracle/examples/math3/w2/CountingOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R18": {
+      "cases": "harvest/waves/W2/cases.json",
+      "check_digest": "537ac7d2407725c513fcdcf67b2c26ca35691625448e0244e593e1fca33672b2",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean",
+        "harvest/waves/W2/lean/Counting.lean"
+      ],
+      "digest": "fb10b08b7a6eb08ae1bf7e4840cfb5e3e417bb284dfbc65ea9014cc464660919",
+      "entries": [
+        "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J"
+      ],
+      "evidence": [
+        "E113"
+      ],
+      "lean": "harvest/waves/W2/statements/R18.lean",
+      "oracle_class": "examples.math3.w2.CountingOracle",
+      "oracle_sources": [
+        "harvest/waves/W2/oracle/examples/math3/w2/CountingOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R19": {
+      "cases": "harvest/waves/W2/cases.json",
+      "check_digest": "537ac7d2407725c513fcdcf67b2c26ca35691625448e0244e593e1fca33672b2",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean",
+        "harvest/waves/W2/lean/Counting.lean"
+      ],
+      "digest": "683cfc3a2f0f7d80edc6acbe12a9cc447a6062f6cbf71492692007d7c1e4e9f0",
+      "entries": [
+        "org.apache.commons.math3.primes.Primes.isPrime(I)Z"
+      ],
+      "evidence": [
+        "E114"
+      ],
+      "lean": "harvest/waves/W2/statements/R19.lean",
+      "oracle_class": "examples.math3.w2.CountingOracle",
+      "oracle_sources": [
+        "harvest/waves/W2/oracle/examples/math3/w2/CountingOracle.java"
+      ],
+      "tier": "check"
+    },
     "R2": {
       "check_digest": "059fb28fc92f5ec8dce6ef498c5750cd13bad5f6e4e97539464eb0512acdd0cf",
       "depends": [
@@ -398,6 +529,50 @@
       "lean": "harvest/statements/R2.lean",
       "oracle_sources": [
         "harvest/oracle/examples/math3/RootOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R20": {
+      "cases": "harvest/waves/W2/cases.json",
+      "check_digest": "537ac7d2407725c513fcdcf67b2c26ca35691625448e0244e593e1fca33672b2",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean",
+        "harvest/waves/W2/lean/Counting.lean"
+      ],
+      "digest": "f5b11d711de5a41e657b927f66c404f0298bac92324db084364dfc5055afd8ea",
+      "entries": [
+        "org.apache.commons.math3.primes.Primes.nextPrime(I)I"
+      ],
+      "evidence": [
+        "E115"
+      ],
+      "lean": "harvest/waves/W2/statements/R20.lean",
+      "oracle_class": "examples.math3.w2.CountingOracle",
+      "oracle_sources": [
+        "harvest/waves/W2/oracle/examples/math3/w2/CountingOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R21": {
+      "cases": "harvest/waves/W2/cases.json",
+      "check_digest": "537ac7d2407725c513fcdcf67b2c26ca35691625448e0244e593e1fca33672b2",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W1/lean/Checked.lean",
+        "harvest/waves/W2/lean/Counting.lean"
+      ],
+      "digest": "c0dd78cd12e5d451db4c50a3bff8b8d3803c32ad1c37318915e07bf922dfbb85",
+      "entries": [
+        "org.apache.commons.math3.primes.Primes.primeFactors(I)Ljava/util/List;"
+      ],
+      "evidence": [
+        "E116"
+      ],
+      "lean": "harvest/waves/W2/statements/R21.lean",
+      "oracle_class": "examples.math3.w2.CountingOracle",
+      "oracle_sources": [
+        "harvest/waves/W2/oracle/examples/math3/w2/CountingOracle.java"
       ],
       "tier": "check"
     },

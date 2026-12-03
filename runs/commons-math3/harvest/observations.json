@@ -5,6 +5,13 @@
     "exception type": "pinned: MathArithmeticException exactly when the result does not fit, no other exception",
     "value": "pinned: the exact result whenever it fits (gcd and lcm: as a non-negative value)"
   },
+  "CombinatoricsUtils exact counting and Primes (W2)": {
+    "effects": "none (the Stirling cache is internal and only memoizes)",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: NotPositiveException, NumberIsTooLargeException, MathArithmeticException, MathIllegalArgumentException as the Javadoc names them",
+    "list": "pinned by its elements in order (the list's class is not observed)",
+    "value": "pinned: the exact value whenever it fits in a long; for stirlingS2 with n >= 26 the exact value or MathArithmeticException (the Javadoc allows overflow there), both open; stirlingS2(n, 2) for n >= 65 (the original wraps) open"
+  },
   "_doc": "Observation completeness (DESIGN.md §7.2): per observation kind, whether a root statement pins it (pinned) or the refactoring may change it (free). Signed with roots.lock.",
   "add(int), subtract(int)": {
     "value beyond int range": "free (oracle verdict free, not compared with the original): the old code wraps silently when numerator ± i·denominator leaves int range (a latent bug); a refactoring may fix it by throwing MathArithmeticException or by returning the exact value, but must return a Fraction or throw that exception"

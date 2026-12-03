@@ -1,0 +1,98 @@
+{
+  "kind": "split",
+  "rationale": "CombinatoricsUtils computes binomial coefficients in three regimes (n <= 61, n <= 66, larger n with checked products), keeps a table for n! and a lazily filled shared cache plus an explicit alternating sum for Stirling numbers; that sum overflows in intermediate terms, so stirlingS2 throws for most n >= 26 even when the value fits, and for k = 2 and n >= 65 it returns a wrapped value. Primes rests on SmallPrimes' table, trial division and a Miller-Rabin variant with up to seven bases. The split separates argument checking (the glue, which keeps every exception type of the original) from the arithmetic: N5 (Counting) computes each count exactly on long, with one overflow policy (MathArithmeticException exactly when the value does not fit) and no shared state; N6 (IntPrimes) decides primes of int with the deterministic Miller-Rabin bases 2, 7, 61 and factors by trial division. Behaviour stays the same wherever the roots pin it; stirlingS2 becomes exact where the roots leave it open.",
+  "glue": {
+    "sources": [
+      "glue/TooSmall.java"
+    ],
+    "classes": [
+      "org.apache.commons.math3.primes.TooSmall"
+    ],
+    "rewrites": {
+      "org.apache.commons.math3.util.CombinatoricsUtils": {
+        "public static long binomialCoefficient(final int n, final int k)": "if (n < k) {\n    throw new NumberIsTooLargeException(k, n, true);\n}\nif (n < 0) {\n    throw new NotPositiveException(n);\n}\nif (k < 0) {\n    throw new NotPositiveException(k);\n}\nreturn Counting.binomial(n, k);",
+        "public static long factorial(final int n)": "if (n < 0) {\n    throw new NotPositiveException(n);\n}\nreturn Counting.factorial(n);",
+        "public static long stirlingS2(final int n, final int k)": "if (k < 0) {\n    throw new NotPositiveException(k);\n}\nif (k > n) {\n    throw new NumberIsTooLargeException(k, n, true);\n}\nreturn Counting.stirling2(n, k);"
+      },
+      "org.apache.commons.math3.primes.Primes": {
+        "public static boolean isPrime(int n)": "return IntPrimes.isPrime(n);",
+        "public static int nextPrime(int n)": "if (n < 0) {\n    throw new MathIllegalArgumentException(new TooSmall(), n, 0);\n}\nreturn IntPrimes.next(n);",
+        "public static List<Integer> primeFactors(int n)": "if (n < 2) {\n    throw new MathIllegalArgumentException(new TooSmall(), n, 2);\n}\nreturn IntPrimes.factors(n);"
+      }
+    }
+  },
+  "children": {
+    "N5": {
+      "interface": [
+        "org.apache.commons.math3.util.Counting.binomial(II)J",
+        "org.apache.commons.math3.util.Counting.factorial(I)J",
+        "org.apache.commons.math3.util.Counting.stirling2(II)J"
+      ],
+      "owns": [
+        "exact counting on long",
+        "overflow policy of counting"
+      ],
+      "contract": {
+        "lean": "contracts/Counting.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W1/lean/Checked.lean",
+          "harvest/waves/W2/lean/Counting.lean"
+        ],
+        "cases": "contracts/children.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Counting.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.util.Counting"
+        ]
+      },
+      "concerns": [
+        "env:default-locale",
+        "serialization:java-serialization"
+      ]
+    },
+    "N6": {
+      "interface": [
+        "org.apache.commons.math3.primes.IntPrimes.isPrime(I)Z",
+        "org.apache.commons.math3.primes.IntPrimes.next(I)I",
+        "org.apache.commons.math3.primes.IntPrimes.factors(I)Ljava/util/List;"
+      ],
+      "owns": [
+        "primality of int",
+        "factorization of int"
+      ],
+      "contract": {
+        "lean": "contracts/IntPrimes.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W1/lean/Checked.lean",
+          "harvest/waves/W2/lean/Counting.lean"
+        ],
+        "cases": "contracts/children.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/IntPrimes.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.primes.IntPrimes"
+        ]
+      },
+      "concerns": [
+        "env:default-locale",
+        "serialization:java-serialization"
+      ]
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/ChildOracle.java"
+    ],
+    "class": "examples.math3.w2.ChildOracle"
+  }
+}
