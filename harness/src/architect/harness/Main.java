@@ -177,6 +177,10 @@ public final class Main {
             case 'J': return long.class;
             case 'Z': return boolean.class;
             case 'C': return char.class;
+            case 'D': return double.class;
+            case 'F': return float.class;
+            case 'B': return byte.class;
+            case 'S': return short.class;
             case 'L': return Class.forName(d.substring(1, d.length() - 1).replace('/', '.'));
             case '[': return Class.forName(d.replace('/', '.'));
             default: throw new IllegalArgumentException("descriptor " + d);
@@ -198,6 +202,27 @@ public final class Main {
                 Field f = Class.forName(s.substring(1, h)).getDeclaredField(s.substring(h + 1));
                 f.setAccessible(true);
                 return f.get(null);
+            }
+            case 'D': return Double.longBitsToDouble(Long.parseUnsignedLong(s.substring(1), 16));
+            case 'Z': return s.charAt(1) == '1';
+            case 'G': return new java.math.BigInteger(s.substring(1));   // a BigInteger, in decimal
+            case 'V': {
+                // an array argument: V<component descriptor>{e1,e2,...}, elements in this same
+                // encoding (nested arrays as V... in braces), a new array per argument
+                int open = s.indexOf('{');
+                Class<?> comp = type(s.substring(1, open));
+                List<String> parts = new ArrayList<>();
+                int depth = 0, from = open + 1;
+                for (int i = open + 1; i < s.length() - 1; i++) {
+                    char c = s.charAt(i);
+                    if (c == '{') depth++;
+                    else if (c == '}') depth--;
+                    else if (c == ',' && depth == 0) { parts.add(s.substring(from, i)); from = i + 1; }
+                }
+                if (from < s.length() - 1) parts.add(s.substring(from, s.length() - 1));
+                Object arr = java.lang.reflect.Array.newInstance(comp, parts.size());
+                for (int i = 0; i < parts.size(); i++) java.lang.reflect.Array.set(arr, i, decode(parts.get(i), oracle));
+                return arr;
             }
             case 'X': {
                 Object o = oracle == null ? null : oracle.object(s.substring(1));
@@ -226,6 +251,14 @@ public final class Main {
         if (v instanceof Character) return "C" + String.format("%04x", (int) (Character) v);
         if (v instanceof Double) return "D" + Long.toHexString(Double.doubleToRawLongBits((Double) v));
         if (v instanceof Float) return "F" + Integer.toHexString(Float.floatToRawIntBits((Float) v));
+        if (v instanceof java.math.BigInteger) return "G" + v;
+        if (v instanceof java.util.List) {
+            // a list by its elements in order, Q<n>[e1,...]: the list's own class is not observed
+            List<?> l = (List<?>) v;
+            StringBuilder b = new StringBuilder("Q" + l.size() + "[");
+            for (int i = 0; i < l.size(); i++) b.append(i == 0 ? "" : ",").append(encode(l.get(i), depth + 1));
+            return b.append("]").toString();
+        }
         if (v instanceof String) {
             StringBuilder b = new StringBuilder("S");
             for (char c : ((String) v).toCharArray()) b.append(String.format("%04x", (int) c));

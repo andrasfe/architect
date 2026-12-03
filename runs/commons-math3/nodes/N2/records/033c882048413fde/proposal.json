@@ -1,0 +1,57 @@
+{
+  "kind": "split",
+  "rationale": "ArithmeticUtils re-implements overflow detection by hand in each of its checked operations (about 250 lines: a binary gcd with special cases for MIN_VALUE in two widths, a case analysis on signs for long multiplication, and so on). Since Java 8 the JDK has exact operations for long, and an int result can be computed exactly in long. So the glue does the arithmetic with those, and one child, N3 (Exact), holds the two things the JDK lacks: whether a long fits in an int, and a gcd that reports 2^63. Behaviour is unchanged: each operation returns the exact value or throws MathArithmeticException.",
+  "glue": {
+    "sources": [],
+    "classes": [],
+    "rewrites": {
+      "org.apache.commons.math3.util.ArithmeticUtils": {
+        "public static int addAndCheck(int x, int y)": "return Exact.toInt((long) x + y);",
+        "public static long addAndCheck(long a, long b)": "try { return Math.addExact(a, b); } catch (ArithmeticException e) { throw new MathArithmeticException(); }",
+        "public static int subAndCheck(int x, int y)": "return Exact.toInt((long) x - y);",
+        "public static long subAndCheck(long a, long b)": "try { return Math.subtractExact(a, b); } catch (ArithmeticException e) { throw new MathArithmeticException(); }",
+        "public static int mulAndCheck(int x, int y)": "return Exact.toInt((long) x * y);",
+        "public static long mulAndCheck(long a, long b)": "try { return Math.multiplyExact(a, b); } catch (ArithmeticException e) { throw new MathArithmeticException(); }",
+        "public static int gcd(int p, int q)": "return Exact.toInt(Exact.gcd(p, q));",
+        "public static long gcd(final long p, final long q)": "return Exact.gcd(p, q);",
+        "public static int lcm(int a, int b)": "if (a == 0 || b == 0) { return 0; } return Exact.toInt(Math.abs((long) a / Exact.gcd(a, b) * b));",
+        "public static long lcm(long a, long b)": "if (a == 0 || b == 0) { return 0; } long m; try { m = Math.multiplyExact(a / Exact.gcd(a, b), b); } catch (ArithmeticException e) { throw new MathArithmeticException(); } if (m == Long.MIN_VALUE) { throw new MathArithmeticException(); } return Math.abs(m);"
+      }
+    }
+  },
+  "children": {
+    "N3": {
+      "interface": [
+        "org.apache.commons.math3.util.Exact.toInt(J)I",
+        "org.apache.commons.math3.util.Exact.gcd(JJ)J"
+      ],
+      "owns": [
+        "overflow policy of checked arithmetic",
+        "gcd"
+      ],
+      "contract": {
+        "lean": "contracts/Exact.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W1/lean/Checked.lean"
+        ],
+        "cases": "contracts/exact.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Exact.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.util.Exact"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/ExactOracle.java"
+    ],
+    "class": "examples.math3.w1.ExactOracle"
+  }
+}

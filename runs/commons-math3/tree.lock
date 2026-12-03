@@ -1,0 +1,249 @@
+{
+  "format": 2,
+  "hybrid": 3,
+  "nodes": {
+    "N0": {
+      "contract": {
+        "kind": "root",
+        "statements": [
+          "R1",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8",
+          "R9"
+        ]
+      },
+      "glue": {
+        "classes": [],
+        "rewrites": {
+          "org.apache.commons.math3.fraction.Fraction": {
+            "public Fraction abs()": "return Rationals.of(Math.abs((long) numerator), denominator);",
+            "public Fraction add(Fraction fraction)": "return Rationals.of((long) numerator * fraction.denominator + (long) fraction.numerator * denominator, (long) denominator * fraction.denominator);",
+            "public Fraction add(final int i)": "return Rationals.of(numerator + (long) i * denominator, denominator);",
+            "public Fraction divide(Fraction fraction)": "return Rationals.of((long) numerator * fraction.denominator, (long) denominator * fraction.numerator);",
+            "public Fraction divide(final int i)": "return Rationals.of(numerator, (long) denominator * i);",
+            "public Fraction multiply(Fraction fraction)": "return Rationals.of((long) numerator * fraction.numerator, (long) denominator * fraction.denominator);",
+            "public Fraction multiply(final int i)": "return Rationals.of((long) numerator * i, denominator);",
+            "public Fraction negate()": "return Rationals.of(-(long) numerator, denominator);",
+            "public Fraction reciprocal()": "return Rationals.of(denominator, numerator);",
+            "public Fraction subtract(Fraction fraction)": "return Rationals.of((long) numerator * fraction.denominator - (long) fraction.numerator * denominator, (long) denominator * fraction.denominator);",
+            "public Fraction subtract(final int i)": "return Rationals.of(numerator - (long) i * denominator, denominator);",
+            "public int compareTo(Fraction object)": "return Long.compare((long) numerator * object.denominator, (long) object.numerator * denominator);",
+            "public static Fraction getReducedFraction(int numerator, int denominator)": "return Rationals.of(numerator, denominator);"
+          }
+        },
+        "source_digests": {},
+        "sources": []
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.fraction.Fraction.abs()Lorg/apache/commons/math3/fraction/Fraction;",
+        "org.apache.commons.math3.fraction.Fraction.add(I)Lorg/apache/commons/math3/fraction/Fraction;",
+        "org.apache.commons.math3.fraction.Fraction.add(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;",
+        "org.apache.commons.math3.fraction.Fraction.compareTo(Lorg/apache/commons/math3/fraction/Fraction;)I",
+        "org.apache.commons.math3.fraction.Fraction.divide(I)Lorg/apache/commons/math3/fraction/Fraction;",
+        "org.apache.commons.math3.fraction.Fraction.divide(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;",
+        "org.apache.commons.math3.fraction.Fraction.doubleValue()D",
+        "org.apache.commons.math3.fraction.Fraction.getReducedFraction(II)Lorg/apache/commons/math3/fraction/Fraction;",
+        "org.apache.commons.math3.fraction.Fraction.multiply(I)Lorg/apache/commons/math3/fraction/Fraction;",
+        "org.apache.commons.math3.fraction.Fraction.multiply(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;",
+        "org.apache.commons.math3.fraction.Fraction.negate()Lorg/apache/commons/math3/fraction/Fraction;",
+        "org.apache.commons.math3.fraction.Fraction.reciprocal()Lorg/apache/commons/math3/fraction/Fraction;",
+        "org.apache.commons.math3.fraction.Fraction.subtract(I)Lorg/apache/commons/math3/fraction/Fraction;",
+        "org.apache.commons.math3.fraction.Fraction.subtract(Lorg/apache/commons/math3/fraction/Fraction;)Lorg/apache/commons/math3/fraction/Fraction;",
+        "org.apache.commons.math3.fraction.Fraction.toString()Ljava/lang/String;",
+        "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(II)I",
+        "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(JJ)J",
+        "org.apache.commons.math3.util.ArithmeticUtils.gcd(II)I",
+        "org.apache.commons.math3.util.ArithmeticUtils.gcd(JJ)J",
+        "org.apache.commons.math3.util.ArithmeticUtils.lcm(II)I",
+        "org.apache.commons.math3.util.ArithmeticUtils.lcm(JJ)J",
+        "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(II)I",
+        "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(JJ)J",
+        "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(II)I",
+        "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(JJ)J"
+      ],
+      "parent": null,
+      "split": {
+        "children": [
+          "N1",
+          "N2"
+        ],
+        "digest": "2d11daf7f8d8256316c666cda14025314f649505b01b1604015b0a5a28fccfd8",
+        "proposal": "nodes/N0/records/30b222c5c2462b0d"
+      },
+      "status": "frozen"
+    },
+    "N1": {
+      "contract": {
+        "cases": "nodes/N1/contract/contracts/of.cases.json",
+        "check_digest": "78869ffcd5c6b5aa31fdf2a64f2692a2bd7e9f222426e09cb66db3a1c7e3a71d",
+        "depends": [
+          "harvest/lean/Fraction.lean"
+        ],
+        "digest": "cdb1a50015cd998af3fc18718a81928af975bb0abbe27d073ea766e2100b56c6",
+        "kind": "child",
+        "lean": "nodes/N1/contract/contracts/Of.lean",
+        "oracle_class": "examples.math3.ChildOracle",
+        "oracle_sources": [
+          "nodes/N1/contract/contracts/ChildOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.fraction.Rationals"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N1/impl/witness/Rationals.java": "117d5c41c2b2deaa908d7dbe5c71c2380e97df1b542f0f4f7927e29ea6a293eb"
+        },
+        "sources": [
+          "nodes/N1/impl/witness/Rationals.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.fraction.Rationals.of(JJ)Lorg/apache/commons/math3/fraction/Fraction;"
+      ],
+      "parent": "N0",
+      "status": "leaf"
+    },
+    "N2": {
+      "contract": {
+        "cases": "harvest/waves/W1/cases.json",
+        "check_digest": "3502f08efec0d7ddfdd575e204934b3b08af139d6ae3e3d904cacdb392f6983a",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W1/lean/Checked.lean",
+          "harvest/waves/W1/statements/R12.lean",
+          "harvest/waves/W1/statements/R13.lean",
+          "harvest/waves/W1/statements/R14.lean",
+          "harvest/waves/W1/statements/R15.lean"
+        ],
+        "digest": "a95484e23b51c8f52862e1aa03782d5868997c884014780149a1cc02e212e008",
+        "kind": "child",
+        "lean": "harvest/waves/W1/statements/R11.lean",
+        "oracle_class": "examples.math3.w1.CheckedOracle",
+        "oracle_sources": [
+          "harvest/waves/W1/oracle/examples/math3/w1/CheckedOracle.java"
+        ],
+        "statements": [
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R15"
+        ]
+      },
+      "extension": [
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "env:default-locale",
+          "serialization:java-serialization"
+        ],
+        "network": [],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [],
+        "rewrites": {
+          "org.apache.commons.math3.util.ArithmeticUtils": {
+            "public static int addAndCheck(int x, int y)": "return Exact.toInt((long) x + y);",
+            "public static int gcd(int p, int q)": "return Exact.toInt(Exact.gcd(p, q));",
+            "public static int lcm(int a, int b)": "if (a == 0 || b == 0) { return 0; } return Exact.toInt(Math.abs((long) a / Exact.gcd(a, b) * b));",
+            "public static int mulAndCheck(int x, int y)": "return Exact.toInt((long) x * y);",
+            "public static int subAndCheck(int x, int y)": "return Exact.toInt((long) x - y);",
+            "public static long addAndCheck(long a, long b)": "try { return Math.addExact(a, b); } catch (ArithmeticException e) { throw new MathArithmeticException(); }",
+            "public static long gcd(final long p, final long q)": "return Exact.gcd(p, q);",
+            "public static long lcm(long a, long b)": "if (a == 0 || b == 0) { return 0; } long m; try { m = Math.multiplyExact(a / Exact.gcd(a, b), b); } catch (ArithmeticException e) { throw new MathArithmeticException(); } if (m == Long.MIN_VALUE) { throw new MathArithmeticException(); } return Math.abs(m);",
+            "public static long mulAndCheck(long a, long b)": "try { return Math.multiplyExact(a, b); } catch (ArithmeticException e) { throw new MathArithmeticException(); }",
+            "public static long subAndCheck(long a, long b)": "try { return Math.subtractExact(a, b); } catch (ArithmeticException e) { throw new MathArithmeticException(); }"
+          }
+        },
+        "source_digests": {},
+        "sources": []
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(II)I",
+        "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(JJ)J",
+        "org.apache.commons.math3.util.ArithmeticUtils.gcd(II)I",
+        "org.apache.commons.math3.util.ArithmeticUtils.gcd(JJ)J",
+        "org.apache.commons.math3.util.ArithmeticUtils.lcm(II)I",
+        "org.apache.commons.math3.util.ArithmeticUtils.lcm(JJ)J",
+        "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(II)I",
+        "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(JJ)J",
+        "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(II)I",
+        "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(JJ)J"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N3"
+        ],
+        "digest": "2debbf599d352819f51842f30adf11fe519c8f5bcc3c9bed2fdbc3bf24f90081",
+        "proposal": "nodes/N2/records/033c882048413fde"
+      },
+      "status": "frozen"
+    },
+    "N3": {
+      "contract": {
+        "cases": "nodes/N3/contract/contracts/exact.cases.json",
+        "check_digest": "b8f5d2598cb07b46895c620a399622d8f9a007562f882d8e981962b798ee5981",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W1/lean/Checked.lean"
+        ],
+        "digest": "ac5ffcb7234e076abab9a251f4b67a4f7c192e6b1be736d41f8fe1fbf062a9d2",
+        "kind": "child",
+        "lean": "nodes/N3/contract/contracts/Exact.lean",
+        "oracle_class": "examples.math3.w1.ExactOracle",
+        "oracle_sources": [
+          "nodes/N3/contract/contracts/ExactOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.util.Exact"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N3/impl/witness/Exact.java": "e10b82a1c2a0b9ebafa8297e921e0dbf9895acb58d2fa9f616debfb76f3ec2f4"
+        },
+        "sources": [
+          "nodes/N3/impl/witness/Exact.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.util.Exact.toInt(J)I",
+        "org.apache.commons.math3.util.Exact.gcd(JJ)J"
+      ],
+      "parent": "N2",
+      "status": "leaf"
+    }
+  },
+  "seed": 20261202
+}

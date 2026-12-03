@@ -435,7 +435,7 @@ final class CiMatcher implements Matcher {
         self.assertTrue(v["ok"], v["problems"])
 
 
-MATH3 = os.path.join(HERE, "examples", "commons-math3-fraction")
+MATH3 = os.path.join(HERE, "examples", "commons-math3")
 
 
 class AutomaticApproval(unittest.TestCase):
@@ -504,7 +504,7 @@ class CommonsMathHarvest(unittest.TestCase):
         tmp = tempfile.mkdtemp(prefix="architect-math3-")
         self.addCleanup(shutil.rmtree, tmp, True)
         d = os.path.join(tmp, "run")
-        shutil.copytree(MATH3, d, ignore=shutil.ignore_patterns(".cache", "scripted", "README.md"))
+        shutil.copytree(MATH3, d, ignore=shutil.ignore_patterns(".cache", "scripted", "waves", "README.md"))
         old = os.environ.get("ARCHITECT_CACHE")
         os.environ["ARCHITECT_CACHE"] = old or os.path.join(MATH3, ".cache")
         self.addCleanup(lambda: os.environ.pop("ARCHITECT_CACHE", None) if old is None else None)
@@ -547,6 +547,39 @@ class CommonsMathHarvest(unittest.TestCase):
         ins = machine.inputs(run)
         self.assertTrue(hotspot.is_throwable(ins["classes"], "org.apache.commons.math3.exception.MathArithmeticException"))
         self.assertFalse(hotspot.is_throwable(ins["classes"], "org.apache.commons.math3.fraction.Fraction"))
+        # the system grows: wave W1 (ArithmeticUtils' checked arithmetic) adds entries and
+        # roots, decided on the original and on the current hybrid, as a new open node N2
+        w1 = os.path.join(MATH3, "waves", "W1")
+        bad = os.path.join(tempfile.mkdtemp(prefix="architect-wave-"), "W1")
+        self.addCleanup(shutil.rmtree, os.path.dirname(bad), True)
+        shutil.copytree(w1, bad)
+        wj = json.loads(read(os.path.join(bad, "wave.json")))
+        wj["roots"]["R11"]["entries"].append(
+            "org.apache.commons.math3.fraction.Fraction.abs()Lorg/apache/commons/math3/fraction/Fraction;")
+        write(os.path.join(bad, "wave.json"), json.dumps(wj))
+        before = state_files(d)
+        with self.assertRaises(machine.Rejected):       # a new root may not constrain old entries
+            machine.grow(run, bad)
+        self.assertEqual(state_files(d), before)
+        self.assertFalse(os.path.exists(run.p("harvest", "waves")))
+        key = machine.contract_key(run, run.tree(), "N0")
+        r = machine.grow(run, w1)
+        self.assertEqual((r["node"], r["entries"]), ("N2", 10))
+        # N0's contract now holds every root, under the same key (its budget and lessons stay)
+        self.assertEqual(machine.contract_key(run, run.tree(), "N0"), key)
+        self.assertEqual(len(run.tree()["nodes"]["N0"]["contract"]["statements"]), 15)
+        self.assertTrue(machine.roots_approved(run)[0])
+        self.assertEqual(machine.decide(run)["open"], ["N2"])
+        put_work(run, "N2", os.path.join(MATH3, "scripted", "N2-propose"))
+        r = machine.submit(run, "N2", "propose")
+        self.assertEqual(r["result"], "frozen", r)
+        self.assertEqual(machine.run_loop(run)[1], "done")
+        e2e = json.loads(read(run.p("hybrids", "3.json")))["gates"]
+        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
+        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 16)))
+        self.assertEqual(e2e["compare_with_original"]["status"], "same")
+        v = verify.verify(run, full=True)
+        self.assertTrue(v["ok"], v["problems"])
         # every freeze records who approved it and on which gates
         fr = [e for e in run.log_entries() if e["cmd"] in ("freeze", "leaf")]
         self.assertTrue(fr and all(e["approved"]["by"] == "architect" and e["approved"]["gates"] for e in fr), fr)

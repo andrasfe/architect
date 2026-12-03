@@ -1,0 +1,752 @@
+{
+  "_doc": "Cases for R11-R15 (wave W1): the edges the Javadoc names (MIN_VALUE with 0, -1, 1 and itself; powers of two for lcm), then a seeded sample per entry from values around the int and long limits and the square roots of the limits, where products overflow.",
+  "domain": {
+    "ints": [
+      -2147483648,
+      -2147483647,
+      -1073741824,
+      -65536,
+      -46341,
+      -46340,
+      -12,
+      -7,
+      -6,
+      -4,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      12,
+      46340,
+      46341,
+      65536,
+      1073741824,
+      2147483646,
+      2147483647
+    ],
+    "longs": [
+      -9223372036854775808,
+      -9223372036854775807,
+      -4611686018427387904,
+      -3037000500,
+      -3037000499,
+      -4294967296,
+      -2147483648,
+      -12,
+      -7,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      6,
+      12,
+      2147483647,
+      4294967296,
+      3037000499,
+      3037000500,
+      4611686018427387904,
+      9223372036854775806,
+      9223372036854775807
+    ],
+    "alphabet": "a",
+    "max_len": 0
+  },
+  "literal": [
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(II)I",
+      "args": [
+        "I-2147483648",
+        "I-2147483648"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(II)I",
+      "args": [
+        "I-2147483648",
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(II)I",
+      "args": [
+        "I0",
+        "I-2147483648"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(II)I",
+      "args": [
+        "I-2147483648",
+        "I-1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(II)I",
+      "args": [
+        "I2147483647",
+        "I1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(II)I",
+      "args": [
+        "I-2147483648",
+        "I1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(II)I",
+      "args": [
+        "I0",
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(II)I",
+      "args": [
+        "I2147483647",
+        "I2147483647"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(JJ)J",
+      "args": [
+        "J-9223372036854775808",
+        "J-9223372036854775808"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(JJ)J",
+      "args": [
+        "J-9223372036854775808",
+        "J0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(JJ)J",
+      "args": [
+        "J0",
+        "J-9223372036854775808"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(JJ)J",
+      "args": [
+        "J-9223372036854775808",
+        "J-1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(JJ)J",
+      "args": [
+        "J9223372036854775807",
+        "J1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(JJ)J",
+      "args": [
+        "J-9223372036854775808",
+        "J1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(JJ)J",
+      "args": [
+        "J0",
+        "J0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(JJ)J",
+      "args": [
+        "J9223372036854775807",
+        "J9223372036854775807"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(II)I",
+      "args": [
+        "I-2147483648",
+        "I-2147483648"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(II)I",
+      "args": [
+        "I-2147483648",
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(II)I",
+      "args": [
+        "I0",
+        "I-2147483648"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(II)I",
+      "args": [
+        "I-2147483648",
+        "I-1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(II)I",
+      "args": [
+        "I2147483647",
+        "I1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(II)I",
+      "args": [
+        "I-2147483648",
+        "I1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(II)I",
+      "args": [
+        "I0",
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(II)I",
+      "args": [
+        "I2147483647",
+        "I2147483647"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(JJ)J",
+      "args": [
+        "J-9223372036854775808",
+        "J-9223372036854775808"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(JJ)J",
+      "args": [
+        "J-9223372036854775808",
+        "J0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(JJ)J",
+      "args": [
+        "J0",
+        "J-9223372036854775808"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(JJ)J",
+      "args": [
+        "J-9223372036854775808",
+        "J-1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(JJ)J",
+      "args": [
+        "J9223372036854775807",
+        "J1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(JJ)J",
+      "args": [
+        "J-9223372036854775808",
+        "J1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(JJ)J",
+      "args": [
+        "J0",
+        "J0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(JJ)J",
+      "args": [
+        "J9223372036854775807",
+        "J9223372036854775807"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(II)I",
+      "args": [
+        "I-2147483648",
+        "I-2147483648"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(II)I",
+      "args": [
+        "I-2147483648",
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(II)I",
+      "args": [
+        "I0",
+        "I-2147483648"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(II)I",
+      "args": [
+        "I-2147483648",
+        "I-1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(II)I",
+      "args": [
+        "I2147483647",
+        "I1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(II)I",
+      "args": [
+        "I-2147483648",
+        "I1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(II)I",
+      "args": [
+        "I0",
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(II)I",
+      "args": [
+        "I2147483647",
+        "I2147483647"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(JJ)J",
+      "args": [
+        "J-9223372036854775808",
+        "J-9223372036854775808"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(JJ)J",
+      "args": [
+        "J-9223372036854775808",
+        "J0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(JJ)J",
+      "args": [
+        "J0",
+        "J-9223372036854775808"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(JJ)J",
+      "args": [
+        "J-9223372036854775808",
+        "J-1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(JJ)J",
+      "args": [
+        "J9223372036854775807",
+        "J1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(JJ)J",
+      "args": [
+        "J-9223372036854775808",
+        "J1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(JJ)J",
+      "args": [
+        "J0",
+        "J0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(JJ)J",
+      "args": [
+        "J9223372036854775807",
+        "J9223372036854775807"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.gcd(II)I",
+      "args": [
+        "I-2147483648",
+        "I-2147483648"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.gcd(II)I",
+      "args": [
+        "I-2147483648",
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.gcd(II)I",
+      "args": [
+        "I0",
+        "I-2147483648"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.gcd(II)I",
+      "args": [
+        "I-2147483648",
+        "I-1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.gcd(II)I",
+      "args": [
+        "I2147483647",
+        "I1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.gcd(II)I",
+      "args": [
+        "I-2147483648",
+        "I1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.gcd(II)I",
+      "args": [
+        "I0",
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.gcd(II)I",
+      "args": [
+        "I2147483647",
+        "I2147483647"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.gcd(JJ)J",
+      "args": [
+        "J-9223372036854775808",
+        "J-9223372036854775808"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.gcd(JJ)J",
+      "args": [
+        "J-9223372036854775808",
+        "J0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.gcd(JJ)J",
+      "args": [
+        "J0",
+        "J-9223372036854775808"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.gcd(JJ)J",
+      "args": [
+        "J-9223372036854775808",
+        "J-1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.gcd(JJ)J",
+      "args": [
+        "J9223372036854775807",
+        "J1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.gcd(JJ)J",
+      "args": [
+        "J-9223372036854775808",
+        "J1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.gcd(JJ)J",
+      "args": [
+        "J0",
+        "J0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.gcd(JJ)J",
+      "args": [
+        "J9223372036854775807",
+        "J9223372036854775807"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.lcm(II)I",
+      "args": [
+        "I-2147483648",
+        "I-2147483648"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.lcm(II)I",
+      "args": [
+        "I-2147483648",
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.lcm(II)I",
+      "args": [
+        "I0",
+        "I-2147483648"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.lcm(II)I",
+      "args": [
+        "I-2147483648",
+        "I-1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.lcm(II)I",
+      "args": [
+        "I2147483647",
+        "I1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.lcm(II)I",
+      "args": [
+        "I-2147483648",
+        "I1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.lcm(II)I",
+      "args": [
+        "I0",
+        "I0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.lcm(II)I",
+      "args": [
+        "I2147483647",
+        "I2147483647"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.lcm(JJ)J",
+      "args": [
+        "J-9223372036854775808",
+        "J-9223372036854775808"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.lcm(JJ)J",
+      "args": [
+        "J-9223372036854775808",
+        "J0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.lcm(JJ)J",
+      "args": [
+        "J0",
+        "J-9223372036854775808"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.lcm(JJ)J",
+      "args": [
+        "J-9223372036854775808",
+        "J-1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.lcm(JJ)J",
+      "args": [
+        "J9223372036854775807",
+        "J1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.lcm(JJ)J",
+      "args": [
+        "J-9223372036854775808",
+        "J1"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.lcm(JJ)J",
+      "args": [
+        "J0",
+        "J0"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.lcm(JJ)J",
+      "args": [
+        "J9223372036854775807",
+        "J9223372036854775807"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.lcm(II)I",
+      "args": [
+        "I-2147483648",
+        "I2"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.lcm(II)I",
+      "args": [
+        "I-2147483648",
+        "I3"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.lcm(II)I",
+      "args": [
+        "I65536",
+        "I32768"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.lcm(II)I",
+      "args": [
+        "I46341",
+        "I46340"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.lcm(JJ)J",
+      "args": [
+        "J-9223372036854775808",
+        "J2"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.lcm(JJ)J",
+      "args": [
+        "J-9223372036854775808",
+        "J3"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.gcd(JJ)J",
+      "args": [
+        "J4611686018427387904",
+        "J-9223372036854775808"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.gcd(II)I",
+      "args": [
+        "I-2147483648",
+        "I1073741824"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(II)I",
+      "args": [
+        "int",
+        "int"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(JJ)J",
+      "args": [
+        "long",
+        "long"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(II)I",
+      "args": [
+        "int",
+        "int"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.subAndCheck(JJ)J",
+      "args": [
+        "long",
+        "long"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(II)I",
+      "args": [
+        "int",
+        "int"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.mulAndCheck(JJ)J",
+      "args": [
+        "long",
+        "long"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.gcd(II)I",
+      "args": [
+        "int",
+        "int"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.gcd(JJ)J",
+      "args": [
+        "long",
+        "long"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.lcm(II)I",
+      "args": [
+        "int",
+        "int"
+      ]
+    },
+    {
+      "sig": "org.apache.commons.math3.util.ArithmeticUtils.lcm(JJ)J",
+      "args": [
+        "long",
+        "long"
+      ]
+    }
+  ],
+  "samples_per_entry": 80
+}

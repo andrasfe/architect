@@ -1,0 +1,28 @@
+{
+  "ArithmeticUtils checked arithmetic (W1)": {
+    "effects": "none",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned: MathArithmeticException exactly when the result does not fit, no other exception",
+    "value": "pinned: the exact result whenever it fits (gcd and lcm: as a non-negative value)"
+  },
+  "_doc": "Observation completeness (DESIGN.md §7.2): per observation kind, whether a root statement pins it (pinned) or the refactoring may change it (free). Signed with roots.lock.",
+  "add(int), subtract(int)": {
+    "value beyond int range": "free (oracle verdict free, not compared with the original): the old code wraps silently when numerator ± i·denominator leaves int range (a latent bug); a refactoring may fix it by throwing MathArithmeticException or by returning the exact value, but must return a Fraction or throw that exception"
+  },
+  "all fifteen entries": {
+    "effects": "none (no external effect channels)",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned: MathArithmeticException where a statement allows a throw, no other exception for non-null arguments",
+    "frame": "pinned: receivers and arguments read the same through the observers after the call (FrameKept; the oracle compares them before and after)",
+    "identity of returned fractions": "free (only getNumerator() and getDenominator() are observed; the old code returns this, or shared constants such as Fraction.ZERO, for some inputs; Fraction is a Number, whose identity the harness does not compare)",
+    "null arguments": "free (outside every statement; the old code throws NullArgumentException or NullPointerException)",
+    "spurious overflow": "free (oracle verdict free, not compared with the original) where the original throws although the result is representable (R1 MIN_VALUE/negative, R2 R3 the 32-bit branch, R5 R8 dividing by a MIN_VALUE numerator): a refactoring may throw there or return the exact value",
+    "value": "pinned through getNumerator() and getDenominator(), in lowest terms with a positive denominator"
+  },
+  "doubleValue()": {
+    "value": "pinned: (double) numerator / (double) denominator, bit for bit"
+  },
+  "outside this slice": {
+    "constructors, equals, hashCode, intValue, longValue, floatValue, the constants, the other entries of the package": "not in boundary.json, so no root pins them; the oracle makes its operands with new Fraction(n, d), so a split must keep that constructor working, and a later slice should bring these in"
+  }
+}

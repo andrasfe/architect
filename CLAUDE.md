@@ -28,6 +28,10 @@ approved what in `roots.lock` and `runlog.jsonl`; nobody signs anything. Read th
 | 20 | a gate rejected your work (state unchanged) | read the reasons (`--json`, and `nodes/<id>/work/check.json`), fix, `submit` again |
 | 1 | an error (tool missing, broken file, roots changed after split work began) | report it; do not work around it |
 
+To widen the system, write a wave and run `architect grow <wave-dir>` (AGENTS.md): it adds
+boundary entries and root statements, and a new open node for them. Never edit
+`boundary.json` or `harvest/` by hand.
+
 `architect check <node>` runs the same gates as `submit` without changing anything: use it
 while you iterate. `architect scan <node>` lists the concerns in the old code under a node
 (shared state, reflection, effects, network) that a split has to account for.

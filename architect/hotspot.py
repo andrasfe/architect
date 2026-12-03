@@ -6,6 +6,7 @@ on the same sample (grades.py). Results here are recorded either way.
 """
 import os
 import random
+import struct
 import re
 import shutil
 import subprocess
@@ -166,6 +167,16 @@ def compile_oracles(cache, oracle_srcs, classpath):
     return out
 
 
+def shadowing(odir, dirs):
+    """Classes an oracle directory defines that a program directory defines too: placed first
+    on the classpath, such an oracle class would replace the program's own, and every check
+    would test the oracle's code instead of the program's."""
+    if not odir:
+        return []
+    mine = {os.path.relpath(os.path.join(dp, f), odir) for dp, _, fs in os.walk(odir) for f in fs if f.endswith(".class")}
+    return sorted(c[:-6].replace(os.sep, ".") for c in mine if any(d and os.path.exists(os.path.join(d, c)) for d in dirs))
+
+
 # ---------------------------------------------------------------- invoking members (javap)
 
 _INVOKE = re.compile(r"\b(invoke\w+|getstatic|putstatic|getfield|putfield|new|anewarray|multianewarray|checkcast|instanceof|ldc_w|ldc2_w|ldc)\s+#\d+(?:,\s*\d+)?\s+//\s+(\w+)\s+(\S+)")
@@ -176,6 +187,24 @@ def _javap(path):
     if rc:
         raise GateError(f"javap failed on {path}:\n{out}")
     return out
+
+
+def constructor_types(classes_dir, cls):
+    """The classes the public constructors of `cls` take (from javap), so code that may throw
+    `cls` can build one: e.g. Commons Math's MathIllegalArgumentException(Localizable, Object...)."""
+    path = os.path.join(classes_dir, cls.replace(".", os.sep) + ".class")
+    if not os.path.exists(path):
+        return set()
+    rc, out = _run(["javap", "-public", path])
+    if rc:
+        raise GateError(f"javap failed on {path}:\n{out}")
+    types = set()
+    for m in re.finditer(r"public " + re.escape(cls) + r"\(([^)]*)\)", out):
+        for t in m.group(1).split(","):
+            t = t.strip().replace("...", "").replace("[]", "")
+            if "." in t:
+                types.add(t)
+    return types
 
 
 def is_throwable(classes_dir, cls):
@@ -317,9 +346,18 @@ def enc_str(s):
     return "S" + "".join(f"{ord(c):04x}" for c in s) if s is not None else "N"
 
 
+def enc_double(x):
+    """D + the raw IEEE bits in hex (as the harness writes doubles): exact, NaN and -0.0 too."""
+    return "D" + struct.pack(">d", float(x)).hex()
+
+
 def dec_value(v):
     if v == "N":
         return None
+    if re.fullmatch(r"D[0-9a-f]{1,16}", v):
+        return struct.unpack(">d", int(v[1:], 16).to_bytes(8, "big"))[0]
+    if re.fullmatch(r"G-?[0-9]+", v):
+        return int(v[1:])
     if v.startswith("I") or v.startswith("J"):
         return int(v[1:])
     if v.startswith("S"):
@@ -333,13 +371,52 @@ def _strings(alphabet, max_len, rnd):
     return "".join(rnd.choice(alphabet) for _ in range(n))
 
 
+_DESC = {"int": "I", "long": "J", "double": "D", "boolean": "Z"}
+
+
+def _desc(kind):
+    if isinstance(kind, dict) and "array" in kind:
+        return "[" + _desc(kind["array"])
+    if kind not in _DESC:
+        raise GateError(f"array of {kind}: arrays hold int, long, double, boolean or arrays of these")
+    return _DESC[kind]
+
+
+def _arg(kind, dom, rnd):
+    """One argument of a case: kinds int, long, double, boolean, str, str!, {"one_of": [...]}
+    bigint (a BigInteger drawn from domain bigints), (encoded values), and {"array": kind, "min_len": a, "max_len": b, "null_rate": r}."""
+    if isinstance(kind, dict) and "one_of" in kind:
+        return rnd.choice(kind["one_of"])
+    if isinstance(kind, dict) and "array" in kind:
+        if kind.get("null_rate") and rnd.random() < kind["null_rate"]:
+            return "N"
+        n = rnd.randint(kind.get("min_len", 0), kind.get("max_len", 8))
+        return "V" + _desc(kind["array"]) + "{" + ",".join(_arg(kind["array"], dom, rnd) for _ in range(n)) + "}"
+    if kind in ("str", "str!"):
+        if kind == "str" and dom.get("null") and rnd.random() < dom.get("null_rate", 0.1):
+            return "N"
+        return enc_str(_strings(dom["alphabet"], dom["max_len"], rnd))
+    if kind == "int":
+        return "I" + str(rnd.choice(dom["ints"]))
+    if kind == "long":
+        return "J" + str(rnd.choice(dom["longs"]))
+    if kind == "double":
+        return enc_double(rnd.choice(dom["doubles"]))
+    if kind == "boolean":
+        return "Z" + str(rnd.randint(0, 1))
+    if kind == "bigint":
+        return "G" + str(rnd.choice(dom["bigints"]))
+    raise GateError(f"unknown argument kind {kind}")
+
+
 def generate(spec, seed):
     """Cases from a spec (see examples/*/harvest/cases.json). A pure function of (spec, seed)."""
     rnd = random.Random(f"{seed}:{canon.digest_obj(spec)}")
     dom = spec["domain"]
     cases = []
     for lit in spec.get("literal", []):
-        cases.append([lit["sig"]] + list(lit["args"]))
+        # a literal double may be written d<decimal> (d0.1, dNaN, d-0.0, dInfinity)
+        cases.append([lit["sig"]] + [enc_double(x[1:]) if x[:1] == "d" else x for x in lit["args"]])
     for e in spec["entries"]:
         recvs = e.get("receivers", [None])
         for i in range(spec["samples_per_entry"]):
@@ -348,19 +425,7 @@ def generate(spec, seed):
             if r is not None:
                 row.append(r)
             for kind in e["args"]:
-                if isinstance(kind, dict):
-                    row.append(rnd.choice(kind["one_of"]))
-                elif kind in ("str", "str!"):
-                    if kind == "str" and dom.get("null") and rnd.random() < dom.get("null_rate", 0.1):
-                        row.append("N")
-                    else:
-                        row.append(enc_str(_strings(dom["alphabet"], dom["max_len"], rnd)))
-                elif kind == "int":
-                    row.append("I" + str(rnd.choice(dom["ints"])))
-                elif kind == "long":
-                    row.append("J" + str(rnd.choice(dom["longs"])))
-                else:
-                    raise GateError(f"unknown argument kind {kind}")
+                row.append(_arg(kind, dom, rnd))
             cases.append(row)
     return [[f"c{i}"] + row for i, row in enumerate(cases)]
 

@@ -56,6 +56,10 @@ def _human_action(a):
         return "next: `architect harvest` (or `architect run`)"
     if act == "approve":
         return f"next: architect approves the roots itself ({a['why']}); `architect run` does it"
+    if act == "extend":
+        return f"next: the run grows ({a['why']}); `architect run` does it"
+    if act == "extended":
+        return f"grew the run by {', '.join(a['roots'])}" + (f"; new open node {a['node']}" if a.get("node") else "")
     if act == "approved":
         return f"roots approved automatically by architect (digest {a['approval']['digest'][:12]})"
     if act == "error":
@@ -186,6 +190,14 @@ def cmd_climb(run, args):
     return _out(args, r, r["why"], 11)
 
 
+def cmd_grow(run, args):
+    r = machine.grow(run, os.path.abspath(args.wave))
+    _commit(run, args, f"architect grow: {', '.join(r['roots'])}")
+    return _out(args, dict(r, result="extended"),
+                f"grew the run by {', '.join(r['roots'])} ({r['entries']} new entries)"
+                + (f"; new open node {r['node']}" if r.get("node") else "") + f"; hybrid {r['hybrid']}", 0)
+
+
 def cmd_revisit(run, args):
     r = machine.revisit(run, args.node, args.why)
     _commit(run, args, f"architect: revisit {args.node} for cost")
@@ -212,7 +224,7 @@ def cmd_run(run, args):
         if not args.json:
             print("·", _short({k: v for k, v in r.items() if k not in ("contract", "lessons", "interface", "impl")}, 300))
     results, key = machine.run_loop(run, args.max_steps, show)
-    if any(r.get("result") in ("harvested", "approved", "frozen", "leaf") for r in results):
+    if any(r.get("result") in ("harvested", "approved", "extended", "frozen", "leaf") for r in results):
         _commit(run, args, f"architect run: {len(results)} step(s)")
     last = results[-1] if results else {}
     return _out(args, {"steps": results, "stopped": key}, _human_action(last) if "action" in last else f"stopped: {key}", machine.EXIT[key])
@@ -366,6 +378,9 @@ def main(argv=None):
     s = sub.add_parser("revisit", help="§14.5: withdraw a frozen split for cost; it becomes a nogood (revisit budget)")
     s.add_argument("node")
     s.add_argument("--why", required=True)
+    s = sub.add_parser("grow", help="§16.5: bring a wave (a directory with wave.json) into the run: new entries "
+                                    "and root statements, decided on the original and the current hybrid")
+    s.add_argument("wave")
     s = sub.add_parser("scan", help="§14.6: the concern scan of the old code under a node")
     s.add_argument("node")
     s = sub.add_parser("assign", help="§16.8: a git worktree for one open node, for a subagent")
@@ -395,7 +410,7 @@ def main(argv=None):
         run = Run(args.run) if args.cmd != "capabilities" or os.path.exists(os.path.join(args.run, "run.json")) else None
         return {"next": cmd_next, "status": cmd_status, "harvest": cmd_harvest, "approve": cmd_approve,
                 "check": cmd_check, "submit": cmd_submit, "explain": cmd_explain, "climb": cmd_climb, "run": cmd_run,
-                "revisit": cmd_revisit, "scan": cmd_scan, "assign": cmd_assign,
+                "revisit": cmd_revisit, "grow": cmd_grow, "scan": cmd_scan, "assign": cmd_assign,
                 "capabilities": cmd_capabilities}[args.cmd](run, args)
     except machine.Rejected as e:
         return _out(args, {"result": "rejected", "gate": e.gate, "explanation": e.detail}, f"REJECTED by {e.gate}: {_short(e.detail, 3000)}", 20)

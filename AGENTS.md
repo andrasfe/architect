@@ -82,6 +82,37 @@ The classes replace the node's witness under the same names. Gates: **build**,
 exception types: calling old code makes it an adapter, not a leaf), **contract** (the node's frozen oracle on HotSpot),
 **end-to-end** (as above), and the **ratchet** (the node's grade may not drop).
 
+## grow: add a wave to the run (`wave.json`, then `architect grow <dir>`)
+
+A wave widens the system's boundary by a group of entries and states what they must do. Write
+it in any directory (in this repository, `examples/<run>/waves/W<n>/`) and run
+`architect --run <run> grow <dir>`. Paths in `wave.json` are relative to the wave directory,
+except `depends` entries that start with `harvest/` (shared Lean definitions of the run).
+
+```json
+{
+  "name": "W1",
+  "boundary": {"entries": ["owner.method(desc)ret"], "types": ["fully.qualified.Type"],
+               "observers": [], "exceptions": []},
+  "group": {"oracle_class": "examples.math3.w1.CheckedOracle", "cases": "cases.json"},
+  "roots": {"R11": {"lean": "statements/R11.lean", "depends": ["harvest/lean/Fraction.lean", "lean/Checked.lean"],
+                    "entries": ["..."], "evidence": ["E101"], "oracle_sources": ["oracle/.../CheckedOracle.java"]}},
+  "evidence": [{"id": "E101", "kind": "javadoc", "source": "main", "file": "...", "lines": [39, 48], "quote": "..."}],
+  "observations": {"what this wave pins and leaves free": {"value": "pinned: ..."}}
+}
+```
+
+Rules, checked by `grow` (nothing changes if one fails):
+
+* Additions only: new entries, types, exceptions; an observer only for a type this wave adds;
+  new root ids, evidence ids and observation keys.
+* Each new root constrains only this wave's entries, and every new entry has a root.
+* The new roots hold on the original program (decided on HotSpot, as in the harvest), and
+  on the current hybrid, where every root still holds and nothing differs from the original.
+  A root that the original refutes is a wrong statement: fix it in the wave and grow again.
+
+The new roots become the contract of a new open child of N0, which `next` then lists.
+
 ## prove, formalise
 
 Both need Lean and jvm2lean features that are not there yet (`architect capabilities`).
