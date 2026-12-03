@@ -1,0 +1,225 @@
+{
+  "_doc": "Wave W13 of the Commons Math system run: the evaluate methods of Sum, SumOfSquares and Product (stat.descriptive.summary): whole arrays and ranges, and Sum's weighted forms.",
+  "name": "W13",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.stat.descriptive.summary.Product.evaluate([D)D",
+      "org.apache.commons.math3.stat.descriptive.summary.Product.evaluate([DII)D",
+      "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D)D",
+      "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([DII)D",
+      "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[D)D",
+      "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[DII)D",
+      "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares.evaluate([D)D",
+      "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares.evaluate([DII)D"
+    ],
+    "types": [
+      "org.apache.commons.math3.stat.descriptive.summary.Sum",
+      "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares",
+      "org.apache.commons.math3.stat.descriptive.summary.Product",
+      "org.apache.commons.math3.exception.NullArgumentException",
+      "org.apache.commons.math3.exception.NotPositiveException",
+      "org.apache.commons.math3.exception.NumberIsTooLargeException",
+      "org.apache.commons.math3.exception.DimensionMismatchException",
+      "org.apache.commons.math3.exception.MathIllegalArgumentException"
+    ],
+    "observers": [],
+    "exceptions": [
+      "org.apache.commons.math3.exception.NullArgumentException",
+      "org.apache.commons.math3.exception.NotPositiveException",
+      "org.apache.commons.math3.exception.NumberIsTooLargeException",
+      "org.apache.commons.math3.exception.DimensionMismatchException",
+      "org.apache.commons.math3.exception.MathIllegalArgumentException"
+    ]
+  },
+  "group": {
+    "oracle_class": "examples.math3.w13.SumOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R99": {
+      "lean": "statements/R99.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "lean/Sums.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([DII)D"
+      ],
+      "evidence": [
+        "E1201",
+        "E1202"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w13/SumOracle.java"
+      ]
+    },
+    "R100": {
+      "lean": "statements/R100.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "lean/Sums.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[D)D",
+        "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[DII)D"
+      ],
+      "evidence": [
+        "E1203",
+        "E1204"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w13/SumOracle.java"
+      ]
+    },
+    "R101": {
+      "lean": "statements/R101.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "lean/Sums.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares.evaluate([DII)D"
+      ],
+      "evidence": [
+        "E1201",
+        "E1205",
+        "E1207"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w13/SumOracle.java"
+      ]
+    },
+    "R102": {
+      "lean": "statements/R102.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "lean/Sums.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.summary.Product.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.summary.Product.evaluate([DII)D"
+      ],
+      "evidence": [
+        "E1201",
+        "E1206",
+        "E1208"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w13/SumOracle.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E1201",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/AbstractStorelessUnivariateStatistic.java",
+      "lines": [
+        39,
+        57
+      ],
+      "quote": "This default implementation calls {@link #clear}, then invokes {@link #increment} in a loop over the the input array, and then uses {@link #getResult} to compute the return value. <p> Note that this implementation changes the internal state of the statistic. Its side effects are the same as invoking {@link #clear} and then {@link #incrementAll(double[])}.</p> <p> Implementations may override this method with a more efficient and possibly more accurate implementation that works directly with the input array.</p> <p> If the array is null, a MathIllegalArgumentException is thrown.</p> @param values input array @return the value of the statistic applied to the input array @throws MathIllegalArgumentException if values is null @see org.apache.commons.math3.stat.descriptive.UnivariateStatistic#evaluate(double[])"
+    },
+    {
+      "id": "E1202",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/summary/Sum.java",
+      "lines": [
+        105,
+        118
+      ],
+      "quote": "The sum of the entries in the specified portion of the input array, or 0 if the designated subarray is empty. <p> Throws <code>MathIllegalArgumentException</code> if the array is null.</p> @param values the input array @param begin index of the first array element to include @param length the number of elements to include @return the sum of the values or 0 if length = 0 @throws MathIllegalArgumentException if the array is null or the array index parameters are not valid"
+    },
+    {
+      "id": "E1203",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/summary/Sum.java",
+      "lines": [
+        171,
+        192
+      ],
+      "quote": "The weighted sum of the entries in the the input array. <p> Throws <code>MathIllegalArgumentException</code> if any of the following are true: <ul><li>the values array is null</li> <li>the weights array is null</li> <li>the weights array does not have the same length as the values array</li> <li>the weights array contains one or more infinite values</li> <li>the weights array contains one or more NaN values</li> <li>the weights array contains negative values</li> </ul></p> <p> Uses the formula, <pre> weighted sum = &Sigma;(values[i] * weights[i]) </pre></p> @param values the input array @param weights the weights array @return the sum of the values or Double.NaN if length = 0 @throws MathIllegalArgumentException if the parameters are not valid @since 2.1"
+    },
+    {
+      "id": "E1204",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/summary/Sum.java",
+      "lines": [
+        132,
+        158
+      ],
+      "quote": "The weighted sum of the entries in the specified portion of the input array, or 0 if the designated subarray is empty. <p> Throws <code>MathIllegalArgumentException</code> if any of the following are true: <ul><li>the values array is null</li> <li>the weights array is null</li> <li>the weights array does not have the same length as the values array</li> <li>the weights array contains one or more infinite values</li> <li>the weights array contains one or more NaN values</li> <li>the weights array contains negative values</li> <li>the start and length arguments do not determine a valid array</li> </ul></p> <p> Uses the formula, <pre> weighted sum = &Sigma;(values[i] * weights[i]) </pre></p> @param values the input array @param weights the weights array @param begin index of the first array element to include @param length the number of elements to include @return the sum of the values or 0 if length = 0 @throws MathIllegalArgumentException if the parameters are not valid @since 2.1"
+    },
+    {
+      "id": "E1205",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/summary/SumOfSquares.java",
+      "lines": [
+        104,
+        117
+      ],
+      "quote": "Returns the sum of the squares of the entries in the specified portion of the input array, or <code>Double.NaN</code> if the designated subarray is empty. <p> Throws <code>MathIllegalArgumentException</code> if the array is null.</p> @param values the input array @param begin index of the first array element to include @param length the number of elements to include @return the sum of the squares of the values or 0 if length = 0 @throws MathIllegalArgumentException if the array is null or the array index parameters are not valid"
+    },
+    {
+      "id": "E1206",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/summary/Product.java",
+      "lines": [
+        106,
+        119
+      ],
+      "quote": "Returns the product of the entries in the specified portion of the input array, or <code>Double.NaN</code> if the designated subarray is empty. <p> Throws <code>MathIllegalArgumentException</code> if the array is null.</p> @param values the input array @param begin index of the first array element to include @param length the number of elements to include @return the product of the values or 1 if length = 0 @throws MathIllegalArgumentException if the array is null or the array index parameters are not valid"
+    },
+    {
+      "id": "E1207",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/summary/SumOfSquares.java",
+      "lines": [
+        26,
+        38
+      ],
+      "quote": "Returns the sum of the squares of the available values. <p> If there are no values in the dataset, then 0 is returned. If any of the values are <code>NaN</code>, then <code>NaN</code> is returned.</p> <p> <strong>Note that this implementation is not synchronized.</strong> If multiple threads access an instance of this class concurrently, and at least one of the threads invokes the <code>increment()</code> or <code>clear()</code> method, it must be synchronized externally.</p>"
+    },
+    {
+      "id": "E1208",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/summary/Product.java",
+      "lines": [
+        28,
+        40
+      ],
+      "quote": "Returns the product of the available values. <p> If there are no values in the dataset, then 1 is returned. If any of the values are <code>NaN</code>, then <code>NaN</code> is returned.</p> <p> <strong>Note that this implementation is not synchronized.</strong> If multiple threads access an instance of this class concurrently, and at least one of the threads invokes the <code>increment()</code> or <code>clear()</code> method, it must be synchronized externally.</p>"
+    }
+  ],
+  "observations": {
+    "Sum, SumOfSquares and Product evaluate (W13)": {
+      "value": "pinned bit for bit: the left-to-right sum from 0, sum of squares from 0, product from 1, and weighted sum; Sum of an empty range is 0, and SumOfSquares and Product of an empty whole array 0 and 1",
+      "exception type": "pinned exactly: NullArgumentException, NotPositiveException, NumberIsTooLargeException for the range; DimensionMismatchException and MathIllegalArgumentException for the weights; an invalid weighted range throws MathIllegalArgumentException or the range's subclasses of it",
+      "open": "SumOfSquares and Product of an empty range in the range form (its Javadoc says NaN and 0 or 1); a weighted call on an invalid range whose scan of the weights reads past the array, or on an empty range; a null values array in the weighted whole-array form (NullPointerException); a range end past Integer.MAX_VALUE; the receiver's state after the call",
+      "exception message": "free (unobservable channel)",
+      "effects": "none on the arguments"
+    }
+  }
+}

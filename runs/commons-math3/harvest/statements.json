@@ -17,6 +17,10 @@
       "cases": "harvest/waves/W12/cases.json",
       "oracle_class": "examples.math3.w12.MomentOracle"
     },
+    "W13": {
+      "cases": "harvest/waves/W13/cases.json",
+      "oracle_class": "examples.math3.w13.SumOracle"
+    },
     "W2": {
       "cases": "harvest/waves/W2/cases.json",
       "oracle_class": "examples.math3.w2.CountingOracle"
@@ -87,6 +91,74 @@
       "lean": "harvest/statements/R10.lean",
       "oracle_sources": [
         "harvest/oracle/examples/math3/RootOracle.java"
+      ]
+    },
+    "R100": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "harvest/waves/W13/lean/Sums.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[D)D",
+        "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[DII)D"
+      ],
+      "evidence": [
+        "E1203",
+        "E1204"
+      ],
+      "group": "W13",
+      "lean": "harvest/waves/W13/statements/R100.lean",
+      "oracle_sources": [
+        "harvest/waves/W13/oracle/examples/math3/w13/SumOracle.java"
+      ]
+    },
+    "R101": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "harvest/waves/W13/lean/Sums.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares.evaluate([DII)D"
+      ],
+      "evidence": [
+        "E1201",
+        "E1205",
+        "E1207"
+      ],
+      "group": "W13",
+      "lean": "harvest/waves/W13/statements/R101.lean",
+      "oracle_sources": [
+        "harvest/waves/W13/oracle/examples/math3/w13/SumOracle.java"
+      ]
+    },
+    "R102": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "harvest/waves/W13/lean/Sums.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.summary.Product.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.summary.Product.evaluate([DII)D"
+      ],
+      "evidence": [
+        "E1201",
+        "E1206",
+        "E1208"
+      ],
+      "group": "W13",
+      "lean": "harvest/waves/W13/statements/R102.lean",
+      "oracle_sources": [
+        "harvest/waves/W13/oracle/examples/math3/w13/SumOracle.java"
       ]
     },
     "R11": {
@@ -2057,6 +2129,28 @@
       "lean": "harvest/waves/W12/statements/R98.lean",
       "oracle_sources": [
         "harvest/waves/W12/oracle/examples/math3/w12/MomentOracle.java"
+      ]
+    },
+    "R99": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "harvest/waves/W13/lean/Sums.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([DII)D"
+      ],
+      "evidence": [
+        "E1201",
+        "E1202"
+      ],
+      "group": "W13",
+      "lean": "harvest/waves/W13/statements/R99.lean",
+      "oracle_sources": [
+        "harvest/waves/W13/oracle/examples/math3/w13/SumOracle.java"
       ]
     }
   }

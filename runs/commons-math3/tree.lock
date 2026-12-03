@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "hybrid": 25,
+  "hybrid": 27,
   "nodes": {
     "N0": {
       "contract": {
@@ -8,6 +8,9 @@
         "statements": [
           "R1",
           "R10",
+          "R100",
+          "R101",
+          "R102",
           "R11",
           "R12",
           "R13",
@@ -103,7 +106,8 @@
           "R95",
           "R96",
           "R97",
-          "R98"
+          "R98",
+          "R99"
         ]
       },
       "glue": {
@@ -295,6 +299,14 @@
         "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DD)D",
         "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DDII)D",
         "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DII)D",
+        "org.apache.commons.math3.stat.descriptive.summary.Product.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.summary.Product.evaluate([DII)D",
+        "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([DII)D",
+        "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[D)D",
+        "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[DII)D",
+        "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares.evaluate([DII)D",
         "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(II)I",
         "org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(JJ)J",
         "org.apache.commons.math3.util.ArithmeticUtils.gcd(II)I",
@@ -372,7 +384,8 @@
           "N19",
           "N21",
           "N23",
-          "N25"
+          "N25",
+          "N27"
         ],
         "digest": "2d11daf7f8d8256316c666cda14025314f649505b01b1604015b0a5a28fccfd8",
         "proposal": "nodes/N0/records/30b222c5c2462b0d"
@@ -2247,6 +2260,190 @@
         "org.apache.commons.math3.stat.descriptive.moment.Spread.weightFault([DII)I"
       ],
       "parent": "N25",
+      "status": "leaf"
+    },
+    "N27": {
+      "contract": {
+        "cases": "harvest/waves/W13/cases.json",
+        "check_digest": "633752baa9f97a25c76200e5988409b588a95c7a01844a91171ae9350b64e5e7",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W12/lean/Mom.lean",
+          "harvest/waves/W13/lean/Sums.lean",
+          "harvest/waves/W13/statements/R101.lean",
+          "harvest/waves/W13/statements/R102.lean",
+          "harvest/waves/W13/statements/R99.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean"
+        ],
+        "digest": "d28ea809ab6cde41a65752805eacc913731112041c3241235e262d5bcdb59304",
+        "kind": "child",
+        "lean": "harvest/waves/W13/statements/R100.lean",
+        "oracle_class": "examples.math3.w13.SumOracle",
+        "oracle_sources": [
+          "harvest/waves/W13/oracle/examples/math3/w13/SumOracle.java"
+        ],
+        "statements": [
+          "R100",
+          "R101",
+          "R102",
+          "R99"
+        ]
+      },
+      "extension": [
+        "R100",
+        "R101",
+        "R102",
+        "R99"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "env:clock",
+          "env:default-locale",
+          "env:identity-hash",
+          "env:randomness",
+          "serialization:java-serialization",
+          "static:org.apache.commons.math3.analysis.differentiation.DSCompiler.compilers",
+          "static:org.apache.commons.math3.analysis.solvers.AllowedSolution.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$BaseSecantSolver$Method",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$Method.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BracketingNthOrderBrentSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.distribution.ExponentialDistribution.EXPONENTIAL_SA_QI",
+          "static:org.apache.commons.math3.distribution.SaddlePointExpansion.EXACT_STIRLING_ERRORS",
+          "static:org.apache.commons.math3.ode.events.FilterType$3.$SwitchMap$org$apache$commons$math3$ode$events$Transformer",
+          "static:org.apache.commons.math3.ode.events.Transformer.$VALUES",
+          "static:org.apache.commons.math3.ode.nonstiff.DormandPrince853StepInterpolator.D",
+          "static:org.apache.commons.math3.random.MersenneTwister.MAG01",
+          "static:org.apache.commons.math3.special.BesselJ.FACT",
+          "static:org.apache.commons.math3.special.Beta.DELTA",
+          "static:org.apache.commons.math3.special.Gamma.LANCZOS",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.ranking.NaNStrategy.$VALUES",
+          "static:org.apache.commons.math3.util.CombinatoricsUtils.FACTORIALS",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$lnMant.LN_MANT",
+          "static:org.apache.commons.math3.util.FastMath.CBRTTWO",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.EIGHTHS",
+          "static:org.apache.commons.math3.util.FastMath.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.util.FastMath.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.util.FastMath.PI_O_4_BITS",
+          "static:org.apache.commons.math3.util.FastMath.RECIP_2PI",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.LN_MANT",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$1.$SwitchMap$org$apache$commons$math3$util$ResizableDoubleArray$ExpansionMode",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$ExpansionMode.$VALUES",
+          "sync:instance:org.apache.commons.math3.random.SynchronizedRandomGenerator",
+          "sync:instance:org.apache.commons.math3.stat.descriptive.SynchronizedSummaryStatistics",
+          "sync:instance:org.apache.commons.math3.util.ResizableDoubleArray",
+          "sync:unknown"
+        ],
+        "network": [],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [
+          "org.apache.commons.math3.stat.descriptive.summary.SumArgs",
+          "org.apache.commons.math3.stat.descriptive.summary.SumWording"
+        ],
+        "rewrites": {
+          "org.apache.commons.math3.stat.descriptive.summary.Product": {
+            "public double evaluate(final double[] values, final int begin, final int length)": "SumArgs.range(values, begin, length);\nreturn Totals.product(values, begin, length);"
+          },
+          "org.apache.commons.math3.stat.descriptive.summary.Sum": {
+            "public double evaluate(final double[] values, final double[] weights)": "return evaluate(values, weights, 0, values == null ? 0 : values.length);",
+            "public double evaluate(final double[] values, final double[] weights,\n        final int begin, final int length)": "if (!SumArgs.weighted(values, weights, begin, length)) {\n    return 0.0;\n}\nreturn Totals.weightedSum(values, weights, begin, length);",
+            "public double evaluate(final double[] values, final int begin, final int length)": "SumArgs.range(values, begin, length);\nreturn Totals.sum(values, begin, length);"
+          },
+          "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares": {
+            "public double evaluate(final double[] values,final int begin, final int length)": "SumArgs.range(values, begin, length);\nreturn Totals.sumSq(values, begin, length);"
+          }
+        },
+        "source_digests": {
+          "nodes/N27/glue/glue/SumArgs.java": "2339cca49227422453dbf39925605b3ff77aa3e2e61452db166f4e4901743544",
+          "nodes/N27/glue/glue/SumWording.java": "be25dd1c39ad9014248e2e914620a54405a45c3454d1500073d2b34154a98f03"
+        },
+        "sources": [
+          "nodes/N27/glue/glue/SumArgs.java",
+          "nodes/N27/glue/glue/SumWording.java"
+        ]
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.stat.descriptive.summary.Product.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.summary.Product.evaluate([DII)D",
+        "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([DII)D",
+        "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[D)D",
+        "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[DII)D",
+        "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares.evaluate([DII)D"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N28"
+        ],
+        "digest": "57e66a5a188e37e0c1ad347a4141e000cb47ae1c1f41c86552e1241424918ae9",
+        "proposal": "nodes/N27/records/64ef74f4d116be2a"
+      },
+      "status": "frozen"
+    },
+    "N28": {
+      "contract": {
+        "cases": "nodes/N28/contract/contracts/totals.cases.json",
+        "check_digest": "dc533794159f54eb4dc9b3b54e9e00c92927a23c6cd0f6a258ddbbb9d33e517e",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W12/lean/Mom.lean",
+          "harvest/waves/W13/lean/Sums.lean"
+        ],
+        "digest": "e3fd4f8db3616de7d17cb5a5aedfe1923ba570b3e3b2d830e3f63224988dc1a1",
+        "kind": "child",
+        "lean": "nodes/N28/contract/contracts/Totals.lean",
+        "oracle_class": "examples.math3.w13.TotalsOracle",
+        "oracle_sources": [
+          "nodes/N28/contract/contracts/TotalsOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.stat.descriptive.summary.Totals"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N28/impl/witness/Totals.java": "eaa87dea70a96b08fc3accbaa689fe22f3581eb0045f6b91a89122ac5e65eaff"
+        },
+        "sources": [
+          "nodes/N28/impl/witness/Totals.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.stat.descriptive.summary.Totals.sum([DII)D",
+        "org.apache.commons.math3.stat.descriptive.summary.Totals.sumSq([DII)D",
+        "org.apache.commons.math3.stat.descriptive.summary.Totals.product([DII)D",
+        "org.apache.commons.math3.stat.descriptive.summary.Totals.weightedSum([D[DII)D",
+        "org.apache.commons.math3.stat.descriptive.summary.Totals.weightFault([DII)I"
+      ],
+      "parent": "N27",
       "status": "leaf"
     },
     "N3": {

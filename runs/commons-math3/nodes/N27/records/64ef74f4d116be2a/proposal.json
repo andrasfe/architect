@@ -1,0 +1,67 @@
+{
+  "kind": "split",
+  "rationale": "Sum, SumOfSquares and Product each check their arguments through the inherited test(...) and MathArrays.verifyValues and repeat the same loop shape; Sum's weighted form reads the weights before checking the range, throws on an empty range although the range form's Javadoc says the weighted sum of an empty range is 0, and its whole-array form dereferences a null values array (NullPointerException) where the Javadoc promises MathIllegalArgumentException. The split keeps the argument rules in the glue, written once in SumArgs (null array, then for the weighted form equal lengths, then the range, then the weights of a nonempty range) and called from each entry, and moves the folds into one child with no state, N28 Totals: the sum, the sum of squares, the product, the weighted sum, and the first unusable weight. The whole-array evaluate(values) inherited from AbstractStorelessUnivariateStatistic keeps calling the rewritten range forms. Results are the same bit for bit on every case the roots pin; the empty-range results of SumOfSquares (0) and Product (1) stay as they were. Changes, all where the roots leave the outcome open or allow any MathIllegalArgumentException: a weighted call checks the range before reading the weights (NotPositiveException or NumberIsTooLargeException, both MathIllegalArgumentExceptions as the Javadoc says, where the original threw ArrayIndexOutOfBoundsException, a weight error or the bare class); the weighted sum of an empty range is 0 instead of a MathIllegalArgumentException (as the range form's Javadoc says; the whole-array form's says NaN); the weighted whole-array form with a null values array throws NullArgumentException instead of a NullPointerException (as the Javadoc says); and an unweighted range end past Integer.MAX_VALUE throws NumberIsTooLargeException instead of wrapping around. The exceptions carry the original's arguments, and their messages the original's English wording (SumWording, which has no translations).",
+  "glue": {
+    "sources": [
+      "glue/SumArgs.java",
+      "glue/SumWording.java"
+    ],
+    "classes": [
+      "org.apache.commons.math3.stat.descriptive.summary.SumArgs",
+      "org.apache.commons.math3.stat.descriptive.summary.SumWording"
+    ],
+    "rewrites": {
+      "org.apache.commons.math3.stat.descriptive.summary.Sum": {
+        "public double evaluate(final double[] values, final int begin, final int length)": "SumArgs.range(values, begin, length);\nreturn Totals.sum(values, begin, length);",
+        "public double evaluate(final double[] values, final double[] weights,\n        final int begin, final int length)": "if (!SumArgs.weighted(values, weights, begin, length)) {\n    return 0.0;\n}\nreturn Totals.weightedSum(values, weights, begin, length);",
+        "public double evaluate(final double[] values, final double[] weights)": "return evaluate(values, weights, 0, values == null ? 0 : values.length);"
+      },
+      "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares": {
+        "public double evaluate(final double[] values,final int begin, final int length)": "SumArgs.range(values, begin, length);\nreturn Totals.sumSq(values, begin, length);"
+      },
+      "org.apache.commons.math3.stat.descriptive.summary.Product": {
+        "public double evaluate(final double[] values, final int begin, final int length)": "SumArgs.range(values, begin, length);\nreturn Totals.product(values, begin, length);"
+      }
+    }
+  },
+  "children": {
+    "N28": {
+      "interface": [
+        "org.apache.commons.math3.stat.descriptive.summary.Totals.sum([DII)D",
+        "org.apache.commons.math3.stat.descriptive.summary.Totals.sumSq([DII)D",
+        "org.apache.commons.math3.stat.descriptive.summary.Totals.product([DII)D",
+        "org.apache.commons.math3.stat.descriptive.summary.Totals.weightedSum([D[DII)D",
+        "org.apache.commons.math3.stat.descriptive.summary.Totals.weightFault([DII)I"
+      ],
+      "owns": [
+        "the folds of the sum, the sum of squares, the product and the weighted sum on a range of a double array, and the scan for an unusable weight"
+      ],
+      "contract": {
+        "lean": "contracts/Totals.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W12/lean/Mom.lean",
+          "harvest/waves/W13/lean/Sums.lean"
+        ],
+        "cases": "contracts/totals.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Totals.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.stat.descriptive.summary.Totals"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/TotalsOracle.java"
+    ],
+    "class": "examples.math3.w13.TotalsOracle"
+  }
+}

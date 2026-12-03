@@ -19,6 +19,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W10 | `ArithmeticUtils`: pow on int, long and BigInteger (checked, deprecated wrapping, BigInteger exponents), isPowerOfTwo | 8 | N21, split: N22 `Exponentiation` |
 | W11 | `Frequency`: addValue, incrementValue (Comparable, int, long, char), getCount, getPct, getCumFreq, getCumPct, getUniqueCount, getSumFreq, getMode, merge, clear | 29 | N23, split: N24 `Tally` |
 | W12 | `Mean` and `Variance`: evaluate on a whole array or a range, weighted and unweighted, and Variance around a given mean | 12 | N25, split: N26 `Spread` |
+| W13 | `Sum`, `SumOfSquares` and `Product`: evaluate on a whole array or a range, and Sum's weighted forms | 8 | N27, split: N28 `Totals` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -313,6 +314,32 @@ compared with the original, no difference). Where the roots leave the outcome op
 follows the Javadoc: a weighted call checks the range before the weights, Variance no longer
 clears the statistic's running state, and a range end past Integer.MAX_VALUE throws
 `NumberIsTooLargeException`.
+
+## Wave W13 (`waves/W13/`, split `scripted/N27-propose/`)
+
+R99–R102 (Javadoc of `Sum`, `SumOfSquares`, `Product` and `UnivariateStatistic`,
+E1201–E1206) state the evaluate methods bit for bit with W5's folds and range checks
+(Stats.lean): the sum and the sum of squares from 0 and the product from 1, left to right;
+the sum of an empty range is 0, and the sum of squares and the product of an empty whole
+array 0 and 1, as the class Javadoc says. Sum's weighted forms (Sums.lean) are checked in the
+original's order: a null array, arrays of two lengths, then on a nonempty range a NaN,
+infinite or negative weight or no positive one; an invalid range throws a
+`MathIllegalArgumentException` (the class or the range's subclasses of it) wherever the
+original's scan of the weights stays inside the array. Left open: the empty-range results of
+SumOfSquares and Product in the range form (its Javadoc says both NaN and 0 or 1), a
+weighted call on an empty range (the Javadoc says 0 or NaN; the original throws) or on an
+invalid range whose scan reads past the array (`ArrayIndexOutOfBoundsException` in the
+original), a null values array in the weighted whole-array form (a `NullPointerException` in
+the original), an unweighted range end past Integer.MAX_VALUE, and the receiver's state after
+the call.
+
+The split of N27 writes the argument rules once in a glue class, `SumArgs`, called from each
+entry, and moves the folds into one child with no state, N28 `Totals`. Results are the same
+bit for bit on every pinned case (16532 cases compared with the original, no difference).
+Where the roots leave the outcome open, the split follows the Javadoc: a weighted call
+checks the range before the weights, the weighted sum of an empty range is 0, a null values
+array in the weighted whole-array form throws `NullArgumentException`, and an unweighted
+range end past Integer.MAX_VALUE throws `NumberIsTooLargeException`.
 
 ## The first split (`scripted/N0-propose/`)
 

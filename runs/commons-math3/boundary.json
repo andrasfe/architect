@@ -230,7 +230,15 @@
     "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[D)D",
     "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DD)D",
     "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DDII)D",
-    "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DII)D"
+    "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DII)D",
+    "org.apache.commons.math3.stat.descriptive.summary.Product.evaluate([D)D",
+    "org.apache.commons.math3.stat.descriptive.summary.Product.evaluate([DII)D",
+    "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D)D",
+    "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([DII)D",
+    "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[D)D",
+    "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[DII)D",
+    "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares.evaluate([D)D",
+    "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares.evaluate([DII)D"
   ],
   "exceptions": [
     "org.apache.commons.math3.exception.MathArithmeticException",
@@ -282,6 +290,9 @@
     "org.apache.commons.math3.exception.NotFiniteNumberException",
     "org.apache.commons.math3.stat.Frequency",
     "org.apache.commons.math3.stat.descriptive.moment.Mean",
-    "org.apache.commons.math3.stat.descriptive.moment.Variance"
+    "org.apache.commons.math3.stat.descriptive.moment.Variance",
+    "org.apache.commons.math3.stat.descriptive.summary.Product",
+    "org.apache.commons.math3.stat.descriptive.summary.Sum",
+    "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares"
   ]
 }
