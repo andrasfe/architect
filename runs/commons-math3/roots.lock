@@ -1,7 +1,7 @@
 {
   "approval": {
     "by": "architect",
-    "digest": "5d20626762c70da3f611feef31a2dab1b591be150993c8ce96411b4fda9dcf9d",
+    "digest": "9af3f521909b9c200fd93e0af6abe8bda027be1b14306d989eef0b7cf64cc3c4",
     "policy": "automatic",
     "statements": {
       "R1": "ff617f231805e05862a4d4a9341f42489881f325f26252c2c6bbc2178a179933",
@@ -11,13 +11,13 @@
       "R13": "c9cd849b0f80b6ddb3f77f2a6f518664543ce208dc45146164b3f5d8d315d4e5",
       "R14": "8ec95c907ac658be7dc6937ecf7bb0273c356627010ef773433342e440bd559a",
       "R15": "afc10f04ab1bc917e41d9a35cd35e6a8ac192046f8654b5a3a537ec1ad55b672",
-      "R16": "40fdca2b491500b41b3831ab60967bdc06c277067830eb5d2ed66e7e74613e2f",
-      "R17": "e2cfdefe9b3e644f47fa5cb27918a29e07773a38ece882689315db0dc8d04c8b",
-      "R18": "d4dbb45df38604de3b0ff05361559770c0853715b61b954b24caac0788c6968d",
-      "R19": "b2518442232fbca51aa99fe2cbf36212ccdf3cdb776d33991cae3e63c09b767b",
+      "R16": "ff2886eb86c9f89a783a3f1abe63dc72ed6b1e857fda54b211f9dc4ca2d9c6d2",
+      "R17": "5feab293850fe18021e3ebe6ad09e73341d4fb470cbda15ea07f2f75bc0b3108",
+      "R18": "fb10b08b7a6eb08ae1bf7e4840cfb5e3e417bb284dfbc65ea9014cc464660919",
+      "R19": "683cfc3a2f0f7d80edc6acbe12a9cc447a6062f6cbf71492692007d7c1e4e9f0",
       "R2": "eca213a525d01553a402eb196e24c6b73a8dc519bd47cb91eccbb833407d6260",
-      "R20": "6a05e19c72ff3b0bef4fc53cf099350dc4760bd4210726e852a63c3efc75abe4",
-      "R21": "be19e12731eac3609b646b8df3a3827d9b452d5842df2dec3cdc5c06f3772af8",
+      "R20": "f5b11d711de5a41e657b927f66c404f0298bac92324db084364dfc5055afd8ea",
+      "R21": "c0dd78cd12e5d451db4c50a3bff8b8d3803c32ad1c37318915e07bf922dfbb85",
       "R3": "9bb0ca1c0fe45f8426b017eecd1a0a6d71e9e1cd3cb6ee6bac1196d2fece5307",
       "R4": "529789e645a55e5cd3b1b616490e7f68262dbe19bc0e7e419e5ba549e401d7c3",
       "R5": "0530a77acfacb684a7d9394562db056745ec2af69d5d6a72fc4e6a72e57185ac",
@@ -170,7 +170,7 @@
       "seed": 20261202
     }
   },
-  "decided_on": "81fdfc4bae7fd60e81d5ffbd021061480246378d6de913c9849156518762eee0",
+  "decided_on": "6a2d3fd3d817789aa06ff606b087ba8ad7b310b037d0c33eb1a49cc927cf4d2c",
   "digest_kind": "source-closure-v1",
   "harvest_gates": {
     "elaborate_statement": {
@@ -427,13 +427,13 @@
     },
     "R16": {
       "cases": "harvest/waves/W2/cases.json",
-      "check_digest": "71c298f8edd6943561c28969d9d6bf0d93bc57a654e5f89511cde488d2309bd6",
+      "check_digest": "537ac7d2407725c513fcdcf67b2c26ca35691625448e0244e593e1fca33672b2",
       "depends": [
         "harvest/lean/Fraction.lean",
         "harvest/waves/W1/lean/Checked.lean",
         "harvest/waves/W2/lean/Counting.lean"
       ],
-      "digest": "40fdca2b491500b41b3831ab60967bdc06c277067830eb5d2ed66e7e74613e2f",
+      "digest": "ff2886eb86c9f89a783a3f1abe63dc72ed6b1e857fda54b211f9dc4ca2d9c6d2",
       "entries": [
         "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J"
       ],
@@ -449,13 +449,13 @@
     },
     "R17": {
       "cases": "harvest/waves/W2/cases.json",
-      "check_digest": "71c298f8edd6943561c28969d9d6bf0d93bc57a654e5f89511cde488d2309bd6",
+      "check_digest": "537ac7d2407725c513fcdcf67b2c26ca35691625448e0244e593e1fca33672b2",
       "depends": [
         "harvest/lean/Fraction.lean",
         "harvest/waves/W1/lean/Checked.lean",
         "harvest/waves/W2/lean/Counting.lean"
       ],
-      "digest": "e2cfdefe9b3e644f47fa5cb27918a29e07773a38ece882689315db0dc8d04c8b",
+      "digest": "5feab293850fe18021e3ebe6ad09e73341d4fb470cbda15ea07f2f75bc0b3108",
       "entries": [
         "org.apache.commons.math3.util.CombinatoricsUtils.factorial(I)J"
       ],
@@ -471,13 +471,13 @@
     },
     "R18": {
       "cases": "harvest/waves/W2/cases.json",
-      "check_digest": "71c298f8edd6943561c28969d9d6bf0d93bc57a654e5f89511cde488d2309bd6",
+      "check_digest": "537ac7d2407725c513fcdcf67b2c26ca35691625448e0244e593e1fca33672b2",
       "depends": [
         "harvest/lean/Fraction.lean",
         "harvest/waves/W1/lean/Checked.lean",
         "harvest/waves/W2/lean/Counting.lean"
       ],
-      "digest": "d4dbb45df38604de3b0ff05361559770c0853715b61b954b24caac0788c6968d",
+      "digest": "fb10b08b7a6eb08ae1bf7e4840cfb5e3e417bb284dfbc65ea9014cc464660919",
       "entries": [
         "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J"
       ],
@@ -493,13 +493,13 @@
     },
     "R19": {
       "cases": "harvest/waves/W2/cases.json",
-      "check_digest": "71c298f8edd6943561c28969d9d6bf0d93bc57a654e5f89511cde488d2309bd6",
+      "check_digest": "537ac7d2407725c513fcdcf67b2c26ca35691625448e0244e593e1fca33672b2",
       "depends": [
         "harvest/lean/Fraction.lean",
         "harvest/waves/W1/lean/Checked.lean",
         "harvest/waves/W2/lean/Counting.lean"
       ],
-      "digest": "b2518442232fbca51aa99fe2cbf36212ccdf3cdb776d33991cae3e63c09b767b",
+      "digest": "683cfc3a2f0f7d80edc6acbe12a9cc447a6062f6cbf71492692007d7c1e4e9f0",
       "entries": [
         "org.apache.commons.math3.primes.Primes.isPrime(I)Z"
       ],
@@ -534,13 +534,13 @@
     },
     "R20": {
       "cases": "harvest/waves/W2/cases.json",
-      "check_digest": "71c298f8edd6943561c28969d9d6bf0d93bc57a654e5f89511cde488d2309bd6",
+      "check_digest": "537ac7d2407725c513fcdcf67b2c26ca35691625448e0244e593e1fca33672b2",
       "depends": [
         "harvest/lean/Fraction.lean",
         "harvest/waves/W1/lean/Checked.lean",
         "harvest/waves/W2/lean/Counting.lean"
       ],
-      "digest": "6a05e19c72ff3b0bef4fc53cf099350dc4760bd4210726e852a63c3efc75abe4",
+      "digest": "f5b11d711de5a41e657b927f66c404f0298bac92324db084364dfc5055afd8ea",
       "entries": [
         "org.apache.commons.math3.primes.Primes.nextPrime(I)I"
       ],
@@ -556,13 +556,13 @@
     },
     "R21": {
       "cases": "harvest/waves/W2/cases.json",
-      "check_digest": "71c298f8edd6943561c28969d9d6bf0d93bc57a654e5f89511cde488d2309bd6",
+      "check_digest": "537ac7d2407725c513fcdcf67b2c26ca35691625448e0244e593e1fca33672b2",
       "depends": [
         "harvest/lean/Fraction.lean",
         "harvest/waves/W1/lean/Checked.lean",
         "harvest/waves/W2/lean/Counting.lean"
       ],
-      "digest": "be19e12731eac3609b646b8df3a3827d9b452d5842df2dec3cdc5c06f3772af8",
+      "digest": "c0dd78cd12e5d451db4c50a3bff8b8d3803c32ad1c37318915e07bf922dfbb85",
       "entries": [
         "org.apache.commons.math3.primes.Primes.primeFactors(I)Ljava/util/List;"
       ],

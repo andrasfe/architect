@@ -11,6 +11,6 @@ open JVM Architect.Fraction Architect.Checked Architect.Counting
 
 def R17 : (Env → Program) → Prop :=
   StaticI CU "factorial" "(I)J" (fun n o =>
-    (n < 0 → o.throws NPE) ∧ (0 ≤ n → LongOutcome (Nat.factorial n.toNat) o))
+    (n < 0 → o.throwsExactly NPE) ∧ (0 ≤ n → LongOutcomeX (Nat.factorial n.toNat) o))
 
 end Architect.Roots

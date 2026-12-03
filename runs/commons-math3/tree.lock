@@ -260,7 +260,7 @@
     "N4": {
       "contract": {
         "cases": "harvest/waves/W2/cases.json",
-        "check_digest": "71c298f8edd6943561c28969d9d6bf0d93bc57a654e5f89511cde488d2309bd6",
+        "check_digest": "537ac7d2407725c513fcdcf67b2c26ca35691625448e0244e593e1fca33672b2",
         "depends": [
           "harvest/lean/Fraction.lean",
           "harvest/waves/W1/lean/Checked.lean",
@@ -271,7 +271,7 @@
           "harvest/waves/W2/statements/R20.lean",
           "harvest/waves/W2/statements/R21.lean"
         ],
-        "digest": "dfe5f2ce315b121c71fc75db22fc0d2a1eee8d61ff6e71fa4e79329472fbebe6",
+        "digest": "123756b540a6daa821c2b2c4df870bbdb98702608239394f217333fea827b6e4",
         "kind": "child",
         "lean": "harvest/waves/W2/statements/R16.lean",
         "oracle_class": "examples.math3.w2.CountingOracle",
@@ -348,21 +348,21 @@
           "N5",
           "N6"
         ],
-        "digest": "4c522913ec77e542542784312270c8e2727fe20b798ab6dc2fe3b56408c9d761",
-        "proposal": "nodes/N4/records/76dd6002ad7e5492"
+        "digest": "e07fccb6b5180d8a7a063022787bde93cfc3fe7a483cf367448a869bbf00fb0c",
+        "proposal": "nodes/N4/records/2b62c6f8b0026821"
       },
       "status": "frozen"
     },
     "N5": {
       "contract": {
         "cases": "nodes/N5/contract/contracts/children.cases.json",
-        "check_digest": "52b73eb5a8120222101a50f3742879f76710a4cfe731ad1c49f42032a47a8f20",
+        "check_digest": "3851abb350668212e01205b2746a82f8bf1acefe7db1787d3fb24888942437c4",
         "depends": [
           "harvest/lean/Fraction.lean",
           "harvest/waves/W1/lean/Checked.lean",
           "harvest/waves/W2/lean/Counting.lean"
         ],
-        "digest": "95264fb6927f1c6dc466a0813dda9425f6c57c0fa3ca004eee748445950a80e1",
+        "digest": "3173f36c417e3e09cbbc4feb23ed71bdae9c232fc9cc6d84495a1ef5e1d176d5",
         "kind": "child",
         "lean": "nodes/N5/contract/contracts/Counting.lean",
         "oracle_class": "examples.math3.w2.ChildOracle",
@@ -393,13 +393,13 @@
     "N6": {
       "contract": {
         "cases": "nodes/N6/contract/contracts/children.cases.json",
-        "check_digest": "1e4f856999a8cae2af2adbf93afd3c56506220992b83f47f33901bab74a05a8a",
+        "check_digest": "e62e9ead80f3d54b215ac87449d00e2b9a3f3b2fa08133b34b68942fe8446c29",
         "depends": [
           "harvest/lean/Fraction.lean",
           "harvest/waves/W1/lean/Checked.lean",
           "harvest/waves/W2/lean/Counting.lean"
         ],
-        "digest": "b20d2e402c086e96c29db51faf640265a05a914059a6d2a4224effef1d9e478e",
+        "digest": "2eca975a5585f5134c0fc99a1010b72bff8dcbd9249c40207929a80879c44697",
         "kind": "child",
         "lean": "nodes/N6/contract/contracts/IntPrimes.lean",
         "oracle_class": "examples.math3.w2.ChildOracle",

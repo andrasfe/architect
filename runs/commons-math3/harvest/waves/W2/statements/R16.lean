@@ -13,7 +13,7 @@ open JVM Architect.Fraction Architect.Checked Architect.Counting
 
 def R16 : (Env → Program) → Prop :=
   StaticII CU "binomialCoefficient" "(II)J" (fun n k o =>
-    (k > n → o.throws NTL) ∧ (k ≤ n → n < 0 → o.throws NPE) ∧
-    (0 ≤ k → k ≤ n → LongOutcome (Nat.choose n.toNat k.toNat) o))
+    (k > n → o.throwsExactly NTL) ∧ (k ≤ n → n < 0 → o.throwsExactly NPE) ∧
+    (0 ≤ k → k ≤ n → LongOutcomeX (Nat.choose n.toNat k.toNat) o))
 
 end Architect.Roots

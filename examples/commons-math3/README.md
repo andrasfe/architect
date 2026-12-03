@@ -65,6 +65,10 @@ numbers run along the diagonals with saturating arithmetic, so they are exact wh
 fit, and fast), and N6 `IntPrimes` decides primes of int by Miller-Rabin with the bases 2,
 7 and 61 (exact for every int) and factors by trial division. Where the roots leave
 `stirlingS2` open, the refactored code is now exact: no spurious overflow, no wraparound.
+One change reaches outside the boundary on purpose: `binomialCoefficient(n, k)` with
+k < 0 ≤ n now throws `NotPositiveException` (the Javadoc's precondition is 0 ≤ k ≤ n; the
+original returned 1), which the old `binomialCoefficientDouble` and `binomialCoefficientLog`
+see for n < 67. The roots leave that region open.
 
 ## The first split (`scripted/N0-propose/`)
 

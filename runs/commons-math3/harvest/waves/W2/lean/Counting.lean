@@ -34,6 +34,11 @@ def StaticII (c m d : String) (spec : Int → Int → Outcome → Prop) : (Env �
   fun Q => ∀ env h n k, IntRange n → IntRange k →
     ∃ o, RunsEntry (Q env) ⟨c, m, d⟩ [.int n, .int k] h o ∧ spec n k o
 
+/-- `LongOutcome` with the exception class pinned exactly: x when it fits in a long, and
+    exactly MathArithmeticException (not a subclass) when it does not. -/
+def LongOutcomeX (x : Int) (o : Outcome) : Prop :=
+  (LongRange x ∧ ∃ h, o = .ret (.long x) h) ∨ (¬ LongRange x ∧ o.throwsExactly MAE)
+
 /-- Returns the boolean `b`. -/
 def RetBool (b : Bool) (o : Outcome) : Prop := ∃ h, o = .ret (.bool b) h
 

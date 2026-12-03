@@ -1,5 +1,5 @@
 {
-  "digest": "9c9124d160f2bbdab0a75fd5bf1c65e387f3acd35316b3b700b70a628d0bcc75",
+  "digest": "aac40a79e737406e95c0910286b6b0f8b2e00465f678ad8f204830884d916435",
   "gates": {
     "composition": {
       "issues": [
@@ -48,7 +48,7 @@
         "cases": 2625,
         "differences": 0,
         "examples": [],
-        "free": 76,
+        "free": 55,
         "status": "same",
         "unencodable": []
       },
@@ -212,8 +212,8 @@
         "R18": {
           "counterexamples": [],
           "failures": 0,
-          "free": 32,
-          "ok": 112,
+          "free": 11,
+          "ok": 133,
           "sample": {
             "cases": 148,
             "generator": "harvest/waves/W2/cases.json@89861df5cfd5",
@@ -629,5 +629,5 @@
   "kind": "split",
   "node": "N4",
   "passed": true,
-  "split_digest": "4c522913ec77e542542784312270c8e2727fe20b798ab6dc2fe3b56408c9d761"
+  "split_digest": "e07fccb6b5180d8a7a063022787bde93cfc3fe7a483cf367448a869bbf00fb0c"
 }

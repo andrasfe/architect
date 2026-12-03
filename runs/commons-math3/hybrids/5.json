@@ -35,7 +35,7 @@
       "cases": 2625,
       "differences": 0,
       "examples": [],
-      "free": 76,
+      "free": 55,
       "status": "same",
       "unencodable": []
     },
@@ -199,8 +199,8 @@
       "R18": {
         "counterexamples": [],
         "failures": 0,
-        "free": 32,
-        "ok": 112,
+        "free": 11,
+        "ok": 133,
         "sample": {
           "cases": 148,
           "generator": "harvest/waves/W2/cases.json@89861df5cfd5",
@@ -369,5 +369,5 @@
   "javac": "Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock",
   "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
   "k": 5,
-  "why": "split of N4 (nodes/N4/records/76dd6002ad7e5492)"
+  "why": "split of N4 (nodes/N4/records/2b62c6f8b0026821)"
 }

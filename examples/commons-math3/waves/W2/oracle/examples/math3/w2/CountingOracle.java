@@ -53,9 +53,7 @@ public final class CountingOracle implements Oracle {
             int n = (Integer) a[0], k = (Integer) a[1];
             if (k < 0) return throwsExactly(thrown, NPE);
             if (k > n) return throwsExactly(thrown, NTL);
-            BigInteger s = stirling(n, k);
-            if (s == null) return "oracle: S(" + n + "," + k + ") is not computed for this case";
-            return longOutcome(s, result, thrown, n >= 26);
+            return longOutcome(stirling(n, k), result, thrown, n >= 26 && 3 <= k && k <= n - 2);
         }
         if (entry.startsWith(PR + "isPrime")) {
             if (thrown != null) return "threw " + thrown;
@@ -118,8 +116,7 @@ public final class CountingOracle implements Oracle {
         return r;
     }
 
-    /** S(n, k) for 0 <= k <= n, or a value beyond Long.MAX_VALUE when it is known to be one;
-     *  null when this oracle does not compute it (n >= TABLE, 3 <= k <= n - 3). */
+    /** S(n, k) for 0 <= k <= n, exactly, or a value just past Long.MAX_VALUE when it is past it. */
     static synchronized BigInteger stirling(int n, int k) {
         if (n < TABLE) {
             if (S == null) {
@@ -138,9 +135,25 @@ public final class CountingOracle implements Oracle {
         if (k == 0) return BigInteger.ZERO;
         if (k == 1 || k == n) return BigInteger.ONE;
         if (k == n - 1) return choose(bn, 2);
-        if (k == 2) return BigInteger.ONE.shiftLeft(64);          // 2^(n-1) - 1 with n >= TABLE
-        if (k == n - 2) return choose(bn, 3).add(choose(bn, 4).multiply(BigInteger.valueOf(3)));
-        return null;
+        if (k == 2) return n >= 65 ? LMAX.add(BigInteger.ONE) : BigInteger.ONE.shiftLeft(n - 1).subtract(BigInteger.ONE);
+        // 3 <= k <= n-2, n >= TABLE: S(n, k) >= min(S(n, 3), S(n, n-2)) (rows are log-concave,
+        // so unimodal), and S(n, 3) > Long.MAX_VALUE for n >= 42; so once S(n, n-2) is past
+        // it, so is S(n, k). Otherwise walk the diagonals S(m, m-j), capped past MAX.
+        BigInteger d2 = choose(bn, 3).add(choose(bn, 4).multiply(BigInteger.valueOf(3)));
+        if (k == n - 2 || d2.compareTo(LMAX) > 0) return k == n - 2 ? d2 : LMAX.add(BigInteger.ONE);
+        BigInteger over = LMAX.add(BigInteger.ONE);
+        BigInteger[] prev = new BigInteger[n + 1], cur = new BigInteger[n + 1];
+        java.util.Arrays.fill(prev, BigInteger.ONE);
+        for (int j = 1; j <= n - k; j++) {
+            cur[j] = BigInteger.ZERO;
+            for (int m = j + 1; m <= n; m++) {
+                BigInteger v = BigInteger.valueOf(m - j).multiply(prev[m - 1]).add(cur[m - 1]);
+                cur[m] = v.compareTo(LMAX) > 0 ? over : v;
+            }
+            if (cur[n].equals(over)) return over;
+            BigInteger[] t = prev; prev = cur; cur = t;
+        }
+        return prev[n];
     }
 
     static BigInteger choose(BigInteger n, int k) {
@@ -150,7 +163,10 @@ public final class CountingOracle implements Oracle {
         return r;
     }
 
+    /** Trial division: deterministic, and at most 46341 steps for an int. */
     static boolean prime(long n) {
-        return n >= 2 && BigInteger.valueOf(n).isProbablePrime(100);
+        if (n < 2) return false;
+        for (long d = 2; d * d <= n; d++) if (n % d == 0) return false;
+        return true;
     }
 }
