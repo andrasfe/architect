@@ -35,18 +35,36 @@ def _at(run, base, name):
     return canon.json.loads(r.stdout) if r.returncode == 0 else None
 
 
-def _gate_policy_change(run, base):
-    """Weakening the human gate of a run must pass the strong gate: a change of `human_gate`
-    away from the signed commit, on a run whose roots were approved on the base, is accepted
-    only from a signed commit touching only run.json (DESIGN.md §16.5)."""
-    old_cfg, old_roots = _at(run, base, "run.json"), _at(run, base, "roots.lock")
-    if not old_cfg or not old_roots or not old_roots.get("approval"):
+def _gate_policy(run):
+    """A run on the weaker gate (`human_gate: github-merge`) must have been put on it by a
+    human gate: the commit that introduced that value in run.json is a signed commit or a
+    squash merge of a pull request on GitHub, touching only run.json and roots.lock
+    (DESIGN.md §16.5). Checked from history on every verify, approved or not."""
+    if run.config.get("human_gate") != "github-merge":
         return []
-    before, now = old_cfg.get("human_gate", "signed-commit"), run.config.get("human_gate", "signed-commit")
-    if before == now or now not in ("github-merge", "unsigned-for-tests"):
-        return []
-    ok, why = gates.git_human_gate(run.dir, run.p("run.json"), "gate-policy")
-    return [] if ok else [f"run.json: human_gate changed from {before} to {now} on an approved run without a signed commit ({why})"]
+    rel = os.path.relpath(run.p("run.json"), _toplevel(run))
+    log = subprocess.run(["git", "-C", run.dir, "log", "--format=%H", "--", rel], capture_output=True, text=True)
+    shas = log.stdout.split()
+    if log.returncode or not shas:
+        return ["run.json: human_gate is github-merge, but run.json is not committed, so no one signed that policy off"]
+
+    def value(rev):
+        r = subprocess.run(["git", "-C", run.dir, "show", f"{rev}:{rel}"], capture_output=True, text=True)
+        try:
+            return canon.json.loads(r.stdout).get("human_gate", "signed-commit") if r.returncode == 0 else None
+        except ValueError:
+            return None
+    intro = None
+    for sha in shas:                               # newest first: the last commit that set the value
+        if value(sha) == "github-merge" and value(sha + "^") != "github-merge":
+            intro = sha
+            break
+    if intro is None:
+        return ["run.json: cannot find the commit that set human_gate to github-merge"]
+    ok, why = gates.git_human_gate(run.dir, run.p("run.json"), "gate-policy", at=intro)
+    if not ok:
+        ok, why = gates.github_merge_gate(run.dir, run.p("run.json"), "gate-policy", at=intro)
+    return [] if ok else [f"run.json: human_gate was set to github-merge in {intro[:12]} without a human gate ({why})"]
 
 
 def verify(run, base=None, full=False):
@@ -68,6 +86,7 @@ def verify(run, base=None, full=False):
             problems.append(f"{rid}: statement changed (digest mismatch); only a signed relaxation may change it (§6.3)")
         if gates.check_digest(run.dir, st["oracle_sources"] + ["harvest/cases.json"]) != st["check_digest"]:
             problems.append(f"{rid}: its executable check (oracle or cases) changed")
+    problems += _gate_policy(run)
     ok, why = machine.roots_approved(run)
     notes.append(f"roots.lock: {why}")
     tree = run.tree() or {"nodes": {}, "hybrid": 0, "format": machine.STATE_FORMAT}
@@ -77,7 +96,7 @@ def verify(run, base=None, full=False):
     progressed = any(n["status"] != "open" for n in tree["nodes"].values()) or len(tree["nodes"]) > 1
     if (roots.get("approval") or progressed) and not ok:
         if (not progressed and run.config.get("human_gate") == "github-merge" and roots.get("approval")
-                and os.environ.get("GITHUB_EVENT_NAME") != "push"):
+                and os.environ.get("ARCHITECT_DEFAULT_BRANCH_PUSH") != "true"):
             notes.append(f"roots.lock: approval prepared, not yet signed off ({why}); "
                          "squash-merging its pull request on GitHub is the sign-off")
         else:
@@ -120,7 +139,6 @@ def verify(run, base=None, full=False):
     if run.hybrid(k) is None:
         problems.append(f"tree.lock names hybrid {k}, but hybrids/{k}.json is missing")
     if base:
-        problems += _gate_policy_change(run, base)
         old = _at(run, base, "grades.lock")
         if old is None:
             notes.append(f"no grades.lock on {base}: ratchet starts here")

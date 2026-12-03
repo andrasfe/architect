@@ -51,8 +51,9 @@ features this machine and pin have.
   through an entry in `downgrades.json`, which is itself a human file. The unsigned test
   policy (`ARCHITECT_ALLOW_TEST_POLICY=1`) is for the demo and tests only; CI refuses it.
   A run may instead choose `"human_gate": "github-merge"` in `run.json`: then you prepare the
-  approval (`approve roots --by NAME`) in a pull request that touches only `roots.lock`, and
-  the person's sign-off is merging that pull request on GitHub. architect cannot tell their
+  approval (`approve roots --by NAME`) in a pull request that touches only `roots.lock` (and
+  `run.json`, in the one that switches the run to this gate), and the person's sign-off is
+  squash-merging that pull request on GitHub. architect cannot tell their
   merge from yours, so **never merge a pull request that touches a human-gate file**, even
   where you merge your other pull requests.
 * Siblings of a frozen split are independent, and `next` lists all of them under `actions`.

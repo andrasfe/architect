@@ -285,12 +285,12 @@ def lean_gate(gate):
 # The files a human-gate commit may touch, per kind of gate (DESIGN.md §16.5), relative to the
 # run directory. A commit for that gate must touch the gate's own file and nothing outside its set.
 HUMAN_GATES = {
-    "roots": ["roots.lock"],
+    "roots": ["roots.lock", "run.json"],          # the approval covers run.json too
     "downgrade": ["downgrades.json"],
     "relaxation": ["roots.lock", "relaxations/*"],
     "new-root": ["roots.lock", "harvest/statements/*", "harvest/evidence.json", "harvest/statements.json"],
     "triage": ["triage/*"],
-    "gate-policy": ["run.json"],
+    "gate-policy": ["run.json", "roots.lock"],    # a new gate policy, alone or with the approval it covers
 }
 
 
@@ -304,13 +304,15 @@ def outside_gate(files, run_rel, kind):
     return [f for f in files if not any(fnmatch.fnmatchcase(f, a) for a in allowed)]
 
 
-def _last_gate_commit(repo_dir, path, kind):
-    """The last commit that changed `path`, checked to be one plain commit touching only the
-    files declared for this kind of gate. Returns (sha, sig, None) or (None, None, why)."""
+def _last_gate_commit(repo_dir, path, kind, at=None):
+    """The last commit that changed `path` (or the commit `at`), checked to be one plain
+    commit touching only the files declared for this kind of gate. Returns (sha, sig, None)
+    or (None, None, why)."""
     repo_dir = os.path.realpath(repo_dir)
     path = os.path.realpath(path)
     git = ["git", "-c", "log.showSignature=false", "-C", repo_dir]
-    r = subprocess.run(git + ["log", "-1", "--no-show-signature", "--format=%H%x00%G?%x00%P", "--", path],
+    which = ["-1", at] if at else ["-1"]
+    r = subprocess.run(git + ["log", *which, "--no-show-signature", "--format=%H%x00%G?%x00%P", "--", path],
                        capture_output=True, text=True)
     if r.returncode or not r.stdout.strip():
         return None, None, f"{path} is not committed"
@@ -334,11 +336,11 @@ def _last_gate_commit(repo_dir, path, kind):
     return sha, sig, None
 
 
-def git_human_gate(repo_dir, path, kind="roots"):
+def git_human_gate(repo_dir, path, kind="roots", at=None):
     """The last commit that changed `path` must have a good signature (git %G? = G), not be
     a merge, include `path`, and touch only files declared for this kind of gate (DESIGN.md
     §16.5). Returns (ok, why)."""
-    sha, sig, why = _last_gate_commit(repo_dir, path, kind)
+    sha, sig, why = _last_gate_commit(repo_dir, path, kind, at)
     if sha is None:
         return False, why
     if sig != "G":
@@ -381,14 +383,14 @@ def _gh_api(path):
         return None, f"GitHub's answer is not JSON ({e})"
 
 
-def github_merge_gate(repo_dir, path, kind="roots"):
+def github_merge_gate(repo_dir, path, kind="roots", at=None):
     """The weaker human gate a run may choose (`run.json` `human_gate: github-merge`): the last
     commit that changed `path` is one plain commit, touching only the gate's files, that GitHub
     made and signed when a pull request was merged (committer web-flow, verified). It shows
     that an account with merge rights merged it; it cannot tell a person from an agent holding
     that person's token, which is why the driving agent must never merge such a PR. A good
     local signature (%G? = G) is accepted too. Returns (ok, why)."""
-    sha, sig, why = _last_gate_commit(repo_dir, path, kind)
+    sha, sig, why = _last_gate_commit(repo_dir, path, kind, at)
     if sha is None:
         return False, why
     if sig == "G":
@@ -415,8 +417,6 @@ def github_merge_gate(repo_dir, path, kind="roots"):
         return False, f"pull request #{n} was merged into {pr.get('base', {}).get('ref')}, not the default branch"
     if (pr.get("head") or {}).get("sha") == sha:
         return False, f"pull request #{n} was not merged by GitHub (its merge commit is its own head, {sha[:12]})"
-    if pr.get("commits") != 1:
-        return False, f"pull request #{n} has {pr.get('commits')} commits; a human gate is one commit"
     files, err = _gh_api(f"repos/{repo}/pulls/{n}/files?per_page=100")
     if files is None:
         return False, f"pull request #{n}: its files could not be read ({err})"

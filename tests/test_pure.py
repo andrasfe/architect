@@ -663,8 +663,7 @@ class GithubMergeGate(unittest.TestCase):
             "not merged": {"pulls": [{"number": 7, "merged_at": None, "merge_commit_sha": self.sha}]},
             "other base": {"pr": {"number": 7, "base": {"ref": "side"}, "head": {"sha": "f" * 40}, "commits": 1}},
             "fast-forwarded head": {"pr": {"number": 7, "base": {"ref": "main"}, "head": {"sha": self.sha}, "commits": 1}},
-            "two commits": {"pr": {"number": 7, "base": {"ref": "main"}, "head": {"sha": "f" * 40}, "commits": 2}},
-            "pr touches more": {"files": [{"filename": "roots.lock"}, {"filename": "run.json"}]},
+            "pr touches more": {"files": [{"filename": "roots.lock"}, {"filename": "boundary.json"}]},
             "github unreachable": {"repo": None},
         }
         for name, over in bad.items():
@@ -672,7 +671,7 @@ class GithubMergeGate(unittest.TestCase):
             self.assertFalse(ok, f"{name}: {why}")
 
     def test_a_commit_touching_more_than_the_gate_fails(self):
-        self.commit_roots("{ }", extra="run.json")
+        self.commit_roots("{ }", extra="boundary.json")
         ok, why = self.gate()
         self.assertFalse(ok)
         self.assertIn("outside", why)
@@ -685,23 +684,46 @@ class GithubMergeGate(unittest.TestCase):
         for url in ["https://gitlab.com/git/o/r", "https://evil.example/github.com/x/y", "https://example.com/git/o/r"]:
             self.assertIsNone(github_repo_of(url), url)
 
-    def test_weakening_the_gate_of_an_approved_run_needs_a_signed_commit(self):
+    def switch_policy(self, with_roots=False):
         import json as _json
-        from architect import verify
+        _put(os.path.join(self.d, "run.json"), _json.dumps({"human_gate": "github-merge"}))
+        if with_roots:
+            _put(os.path.join(self.d, "roots.lock"), _json.dumps({"approval": {"by": "p"}}))
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "switch")
+        return self.git("rev-parse", "HEAD").strip()
+
+    def policy_problems(self, merged_sha=None):
+        from unittest import mock
+        from architect import gates, verify
         from architect.state import Run
-        cfg = {"human_gate": "signed-commit"}
-        _put(os.path.join(self.d, "run.json"), _json.dumps(cfg))
-        _put(os.path.join(self.d, "roots.lock"), _json.dumps({"approval": {"by": "p"}}))
-        self.git("add", "-A")
-        self.git("commit", "-q", "-m", "approved")
-        base = self.git("rev-parse", "HEAD").strip()
-        cfg["human_gate"] = "github-merge"
-        _put(os.path.join(self.d, "run.json"), _json.dumps(cfg))
-        self.git("add", "-A")
-        self.git("commit", "-q", "-m", "weaken")
-        probs = verify._gate_policy_change(Run(self.d), base)
+
+        def fake_merge(repo_dir, path, kind="roots", at=None):
+            return (at == merged_sha, "not a merge of a pull request")
+        with mock.patch.object(gates, "github_merge_gate", fake_merge):
+            return verify._gate_policy(Run(self.d))
+
+    def test_switching_to_the_weak_gate_without_a_human_gate_is_a_problem(self):
+        self.switch_policy()
+        probs = self.policy_problems()
         self.assertEqual(len(probs), 1)
-        self.assertIn("without a signed commit", probs[0])
+        self.assertIn("without a human gate", probs[0])
+
+    def test_switching_to_the_weak_gate_by_a_merged_pr_passes_and_is_checked_from_history(self):
+        sha = self.switch_policy(with_roots=True)
+        self.assertEqual(self.policy_problems(merged_sha=sha), [])
+        # later commits to run.json that keep the value still point back at that switch
+        import json as _json
+        _put(os.path.join(self.d, "run.json"), _json.dumps({"human_gate": "github-merge", "seed": 1}))
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "later")
+        self.assertEqual(self.policy_problems(merged_sha=sha), [])
+
+    def test_the_gate_kinds_allow_the_switch_and_the_approval_in_one_commit(self):
+        from architect.gates import outside_gate
+        self.assertEqual(outside_gate(["run.json", "roots.lock"], ".", "gate-policy"), [])
+        self.assertEqual(outside_gate(["run.json", "roots.lock"], ".", "roots"), [])
+        self.assertEqual(outside_gate(["boundary.json"], ".", "roots"), ["boundary.json"])
 
 
 if __name__ == "__main__":

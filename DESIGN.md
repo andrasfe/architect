@@ -2052,10 +2052,12 @@ declared set. Nothing else needs a human.
 A run may choose a lighter gate in `run.json`: `"human_gate": "github-merge"`. Then the
 agent prepares the approval in a pull request that touches only the gate's files, and the
 person signs off by squash-merging it. CI accepts the commit only when GitHub made and signed it
-(committer `web-flow`, verification valid) as the merge of a one-commit pull request into
-the default branch that touches only the gate's files, all of which it asks GitHub's API.
-The policy itself is covered by the approval, and weakening it on an approved run needs a
-signed commit. This is weaker than a signature from the person's own key. It shows that an
+(committer `web-flow`, verification valid) as the squash merge of a pull request into the
+default branch that touches only the gate's files, all of which it asks GitHub's API. The
+policy itself is covered by the approval, and the commit that put a run on this gate must
+itself pass a human gate (a signed commit, or such a merge touching only `run.json` and
+`roots.lock`, so the switch and the first approval can be one click). CI checks that from
+the history of `run.json` on every build. This is weaker than a signature from the person's own key. It shows that an
 account with merge rights merged the change, but an agent holding that person's GitHub
 token could do the same. So the agent must never merge such a pull request (CLAUDE.md), and
 that rule, not a key, is what separates the person's act from the agent's. The default
