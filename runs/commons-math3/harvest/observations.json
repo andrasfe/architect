@@ -104,6 +104,13 @@
     "open": "a weighted call on an invalid range (the original reads the weights first); a null values array in the whole-array forms that dereference it (NullPointerException); a range end past Integer.MAX_VALUE; the receiver's state after the call (the Javadoc says unchanged, the original's Variance clears it)",
     "value": "pinned bit for bit: the two-pass mean and the corrected two-pass variance, weighted and unweighted, NaN for an empty range, 0 for one value"
   },
+  "Percentile.evaluate, setQuantile (W23)": {
+    "effects": "the array and the quantile are left as they were, but for setQuantile",
+    "exception message": "free (unobservable channel)",
+    "exception type": "some MathIllegalArgumentException (the subclass is free) for a null array, a bad slice or p outside (0, 100]",
+    "open": "slices holding NaN (kept above +inf as the Javadoc's example, or removed as the original does), the sign of a zero estimate, a slice end beyond the int range, p NaN, the bits of NaN results",
+    "value": "pinned bit for bit where the slice has no NaN and the estimate is not zero: the LEGACY estimate on the sorted slice; NaN for an empty slice; the element for a slice of one"
+  },
   "Precision and MathUtils scalar helpers (W9)": {
     "arguments": "pinned: left as they were",
     "effects": "none",

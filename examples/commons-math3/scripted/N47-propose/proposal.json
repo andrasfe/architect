@@ -1,0 +1,50 @@
+{
+  "kind": "split",
+  "rationale": "Percentile.evaluate checks its arguments through AbstractUnivariateStatistic.test and MathArrays.verifyValues (the slice end in int arithmetic, so a slice end beyond the int range slips through and fails later, with OutOfMemoryError or a JDK exception), then builds a work array through a switch over the NaN strategy with a BitSet, takes a pivot cache (fresh, or the one setData keeps for the stored array) and runs the estimation type's KthSelector quickselect. The split keeps the checks in the glue, written out in the order the original makes them (null, begin, length, the slice end, now in long arithmetic, then p) with the same exception types, and the two short cases (an empty slice is NaN, a slice of one is its element for any p). Everything else goes to one child, N48 Quantiles, with no state of its own; the glue hands it the configuration, the pivot cache (getPivots, as before) and whether the array is the stored data. The child has one straight path for every configuration (the defaults every Percentile and Median in the system has, LEGACY estimation, NaNs removed and the default KthSelector, and the others, reachable only through withEstimationType, withNaNStrategy and withKthSelector, which are not entries): the work array the NaN strategy gives (with a plain loop instead of a BitSet; the stored data as it is, as the original uses it, NaNs included, reordering it in place), the estimation type's index and interpolation written out in one place instead of ten enum constant bodies (the class Javadoc's LEGACY formula and the nine Hyndman-Fan ones, in the original's IEEE operations, with Math.floor, ceil and rint, which give the same doubles as FastMath's here), and the order statistics picked by the KthSelector it is handed with the pivot cache it is handed, so the selection, and what it does with NaN under FIXED, stays the receiver's own. N48 is a direct leaf. Outcomes are the same wherever the roots pin them. One change, where the roots leave it open: a slice end beyond the int range now gives NumberIsTooLargeException at once.",
+  "glue": {
+    "sources": [],
+    "classes": [],
+    "rewrites": {
+      "org.apache.commons.math3.stat.descriptive.rank.Percentile": {
+        "public double evaluate(final double[] values, final int begin,\n                           final int length, final double p)": "if (values == null) {\n    throw new NullArgumentException();\n}\nif (begin < 0) {\n    throw new org.apache.commons.math3.exception.NotPositiveException(begin);\n}\nif (length < 0) {\n    throw new org.apache.commons.math3.exception.NotPositiveException(length);\n}\n// checked in long, so that a slice end beyond the int range is refused too\nif ((long) begin + length > values.length) {\n    throw new org.apache.commons.math3.exception.NumberIsTooLargeException((long) begin + length, values.length, true);\n}\nif (p > 100 || p <= 0) {\n    throw new OutOfRangeException(p, 0, 100);\n}\nif (length == 0) {\n    return Double.NaN;\n}\nif (length == 1) {\n    return values[begin]; // always the single value, for any p\n}\nreturn Quantiles.estimate(values, begin, length, p, estimationType, nanStrategy, kthSelector,\n    getPivots(values), values == getDataRef());"
+      }
+    }
+  },
+  "children": {
+    "N48": {
+      "interface": [
+        "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D"
+      ],
+      "owns": [
+        "the percentile estimate of a checked slice of a double array (NaN handling, ordering, the estimation formula)"
+      ],
+      "contract": {
+        "lean": "contracts/Quantiles.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W23/lean/Quant.lean"
+        ],
+        "cases": "contracts/quantiles.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Quantiles.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.stat.descriptive.rank.Quantiles"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/QuantOracle.java"
+    ],
+    "class": "examples.math3.w23.QuantOracle"
+  }
+}

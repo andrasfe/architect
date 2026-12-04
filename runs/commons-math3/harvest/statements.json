@@ -61,6 +61,10 @@
       "cases": "harvest/waves/W22/cases.json",
       "oracle_class": "examples.math3.w22.RoundOracle"
     },
+    "W23": {
+      "cases": "harvest/waves/W23/cases.json",
+      "oracle_class": "examples.math3.w23.PctOracle"
+    },
     "W3": {
       "cases": "harvest/waves/W3/cases.json",
       "oracle_class": "examples.math3.w3.BigOracle"
@@ -877,6 +881,53 @@
       "lean": "harvest/waves/W22/statements/R126.lean",
       "oracle_sources": [
         "harvest/waves/W22/oracle/examples/math3/w22/RoundOracle.java"
+      ]
+    },
+    "R127": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W23/lean/Quant.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile.evaluate([DIID)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile.evaluate([DD)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile.evaluate([DII)D"
+      ],
+      "evidence": [
+        "E2201",
+        "E2202",
+        "E2203",
+        "E2204"
+      ],
+      "group": "W23",
+      "lean": "harvest/waves/W23/statements/R127.lean",
+      "oracle_sources": [
+        "harvest/waves/W23/oracle/examples/math3/w23/PctOracle.java"
+      ]
+    },
+    "R128": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W23/lean/Quant.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile.setQuantile(D)V"
+      ],
+      "evidence": [
+        "E2205"
+      ],
+      "group": "W23",
+      "lean": "harvest/waves/W23/statements/R128.lean",
+      "oracle_sources": [
+        "harvest/waves/W23/oracle/examples/math3/w23/PctOracle.java"
       ]
     },
     "R13": {

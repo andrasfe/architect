@@ -29,6 +29,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W20 | `Vector3D`: norms, add and subtract (plain and scaled), negate, scalarMultiply, dot and cross products, distances (instance and static), normalize, isNaN, isInfinite, equals, hashCode | 28 | N41, split: N42 `Triples` |
 | W21 | `Vector2D`: norms, add and subtract (plain and scaled), negate, scalarMultiply, dot product, cross product of three points, distances (instance and static), normalize, isNaN, isInfinite, equals, hashCode | 25 | N43, split: N44 `Planar` |
 | W22 | `Precision.round` on doubles (all eight `BigDecimal` rounding modes) and `MathUtils.normalizeAngle` | 3 | N45, split: N46 `Decimals` |
+| W23 | `Percentile` and `Median` with the defaults: `evaluate` on an array, a slice, or a slice at the stored quantile, and `setQuantile` | 4 | N47, split: N48 `Quantiles` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -516,6 +517,35 @@ the rounding of a finite value into one child with no state, N46 `Decimals`;
 roots leave it open: beyond 400 places either way the glue rounds at 400, which gives the
 same result (a double's decimal has at most 341 places, and every double is below 10^309),
 where the original could run out of memory or overflow `BigDecimal`'s scale (37304 cases
+compared with the original, no difference).
+
+## Wave W23 (`waves/W23/`, split `scripted/N47-propose/`)
+
+R127 (Javadoc of `Percentile`, E2201–E2204) states `evaluate` on a slice for a `Percentile`
+or `Median` with the defaults the boundary's constructors give (LEGACY estimation, NaNs
+removed, the default `KthSelector`; Quant.lean): some `MathIllegalArgumentException` for a
+null array, a bad slice or p outside (0, 100]; NaN for an empty slice; the element itself
+for a slice of one; otherwise the class Javadoc's estimate (pos = p(n + 1)/100, then
+lower + d·(upper − lower), in the original's IEEE order). The Javadoc's own example keeps
+NaN, sorted above +∞ (the median of {0, 1, 2, 3, 4, NaN} is 2.5), while the original's
+default drops NaNs first (giving 2); the roots allow both readings and pin the result
+wherever they agree, that is on every slice without NaN, up to the sign of a zero (the
+original's quickselect may pick either). R128 pins `setQuantile` (E2205). Left open: a slice
+end beyond the int range, p NaN, NaN bits. The split of N47 writes the argument checks out
+in the rewritten `evaluate`, in the original's order and with its exception types, and moves
+the estimate into one child, N48 `Quantiles`, a direct leaf with one straight path for every
+configuration: the work array the NaN strategy gives (a plain loop where the original used a
+`BitSet`; stored data as it is), the index and interpolation of all ten estimation types
+written out in one place instead of ten enum constant bodies, in the original's IEEE
+operations, and the order statistics picked by the `KthSelector` it is handed, with the
+pivot cache it is handed. The review found that a first version, which sorted with
+`Arrays.sort` for the defaults and handed everything else to the old code, changed two
+things outside the roots: stored data had its NaNs removed, and the FIXED strategy lost its
+pivot cache, which changes what quickselect picks among NaNs. The version here matches the
+original on 300,000 random default calls, 3,000 for each of the 50 configurations, and on
+stored data. One
+change, where the roots leave it open: a slice end beyond the int range now gives
+`NumberIsTooLargeException` at once, where the original ran out of memory (40408 cases
 compared with the original, no difference).
 
 ## The first split (`scripted/N0-propose/`)

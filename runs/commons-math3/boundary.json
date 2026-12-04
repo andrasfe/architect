@@ -324,7 +324,11 @@
     "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.toArray()[D",
     "org.apache.commons.math3.util.MathUtils.normalizeAngle(DD)D",
     "org.apache.commons.math3.util.Precision.round(DI)D",
-    "org.apache.commons.math3.util.Precision.round(DII)D"
+    "org.apache.commons.math3.util.Precision.round(DII)D",
+    "org.apache.commons.math3.stat.descriptive.rank.Percentile.evaluate([DD)D",
+    "org.apache.commons.math3.stat.descriptive.rank.Percentile.evaluate([DII)D",
+    "org.apache.commons.math3.stat.descriptive.rank.Percentile.evaluate([DIID)D",
+    "org.apache.commons.math3.stat.descriptive.rank.Percentile.setQuantile(D)V"
   ],
   "exceptions": [
     "org.apache.commons.math3.exception.MathArithmeticException",
@@ -358,7 +362,12 @@
     "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.getY()D",
     "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.getZ()D",
     "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getX()D",
-    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getY()D"
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getY()D",
+    "org.apache.commons.math3.stat.descriptive.rank.Percentile$EstimationType.name()Ljava/lang/String;",
+    "org.apache.commons.math3.stat.descriptive.rank.Percentile.getEstimationType()Lorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;",
+    "org.apache.commons.math3.stat.descriptive.rank.Percentile.getNaNStrategy()Lorg/apache/commons/math3/stat/ranking/NaNStrategy;",
+    "org.apache.commons.math3.stat.descriptive.rank.Percentile.getQuantile()D",
+    "org.apache.commons.math3.stat.ranking.NaNStrategy.name()Ljava/lang/String;"
   ],
   "types": [
     "java.lang.String",
@@ -407,6 +416,10 @@
     "java.lang.ArithmeticException",
     "java.lang.IllegalArgumentException",
     "org.apache.commons.math3.util.MathUtils",
-    "org.apache.commons.math3.util.Precision"
+    "org.apache.commons.math3.util.Precision",
+    "org.apache.commons.math3.stat.descriptive.rank.Median",
+    "org.apache.commons.math3.stat.descriptive.rank.Percentile",
+    "org.apache.commons.math3.stat.descriptive.rank.Percentile$EstimationType",
+    "org.apache.commons.math3.stat.ranking.NaNStrategy"
   ]
 }

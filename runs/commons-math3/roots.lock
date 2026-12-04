@@ -1,7 +1,7 @@
 {
   "approval": {
     "by": "architect",
-    "digest": "6f6f84d70f96ef8dd7e63a50020ee9df17cfd1b9b1b521d8f7c6395761dc6369",
+    "digest": "91c078f1b5ffd5bc3b5f9665df0ddae1e23dc3c8ab400e80bf8759de501653d4",
     "policy": "automatic",
     "statements": {
       "R1": "ff617f231805e05862a4d4a9341f42489881f325f26252c2c6bbc2178a179933",
@@ -35,6 +35,8 @@
       "R124": "df3c9f6385b56bd7515a14bc0f8ab09bfc0d476b9b72b45d52d000270e1d33fc",
       "R125": "2d3e752eb5dcf23a0a203bebe47e700972fc06119c46bbd613148c343273c66d",
       "R126": "051dd5c30534225a03e6923f5782997e94aa04938ce17ca262c933650bf6bfe2",
+      "R127": "f3ee92525083cdeba5b9fedc165779aed1842a39bca2d8361ee312ba946b9186",
+      "R128": "9fe65050fbda444fcff3b2f88a1a510e457c5268a231694234ab0ead6e56aaa2",
       "R13": "c9cd849b0f80b6ddb3f77f2a6f518664543ce208dc45146164b3f5d8d315d4e5",
       "R14": "8ec95c907ac658be7dc6937ecf7bb0273c356627010ef773433342e440bd559a",
       "R15": "afc10f04ab1bc917e41d9a35cd35e6a8ac192046f8654b5a3a537ec1ad55b672",
@@ -220,6 +222,10 @@
     {
       "cases": "harvest/waves/W22/cases.json",
       "oracle_class": "examples.math3.w22.RoundOracle"
+    },
+    {
+      "cases": "harvest/waves/W23/cases.json",
+      "oracle_class": "examples.math3.w23.PctOracle"
     }
   ],
   "channels": {
@@ -556,7 +562,11 @@
         "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.toArray()[D",
         "org.apache.commons.math3.util.MathUtils.normalizeAngle(DD)D",
         "org.apache.commons.math3.util.Precision.round(DI)D",
-        "org.apache.commons.math3.util.Precision.round(DII)D"
+        "org.apache.commons.math3.util.Precision.round(DII)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile.evaluate([DD)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile.evaluate([DII)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile.evaluate([DIID)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile.setQuantile(D)V"
       ],
       "exceptions": [
         "org.apache.commons.math3.exception.MathArithmeticException",
@@ -590,7 +600,12 @@
         "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.getY()D",
         "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.getZ()D",
         "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getX()D",
-        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getY()D"
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getY()D",
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile$EstimationType.name()Ljava/lang/String;",
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile.getEstimationType()Lorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;",
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile.getNaNStrategy()Lorg/apache/commons/math3/stat/ranking/NaNStrategy;",
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile.getQuantile()D",
+        "org.apache.commons.math3.stat.ranking.NaNStrategy.name()Ljava/lang/String;"
       ],
       "types": [
         "java.lang.String",
@@ -639,7 +654,11 @@
         "java.lang.ArithmeticException",
         "java.lang.IllegalArgumentException",
         "org.apache.commons.math3.util.MathUtils",
-        "org.apache.commons.math3.util.Precision"
+        "org.apache.commons.math3.util.Precision",
+        "org.apache.commons.math3.stat.descriptive.rank.Median",
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile",
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile$EstimationType",
+        "org.apache.commons.math3.stat.ranking.NaNStrategy"
       ]
     },
     "evidence": {
@@ -810,6 +829,11 @@
       "E218": "0c5184603a4fa219f3da03297b67a1b12a0950e689f3345da39905d4ce9352f3",
       "E219": "b962c445e366a618c9c6c91e216804304e07c8b0bf8d20ddaab694c68838d299",
       "E220": "0eae644cc053ebc9b6f378b5197e904869152d2ce72aa2275228bef4f81bd2d4",
+      "E2201": "9d559117e7e6cc2525ad8e2cefb9e15431acb4c452193618c253c69e3d9275ea",
+      "E2202": "83eb57cf31692cc0b4e8c8b22e1655772d19045a6894b621a1421ca1ff099287",
+      "E2203": "a3f87eb52315c6fb69f265f4f21672777904aed06e307c4b46531915640ec9be",
+      "E2204": "a0f96d8dea345a86a18d5bee896a349d357bbc6a42b5c7f046edbf0eedabacac",
+      "E2205": "fc6bec84833494b6932c71c095f77a6c0f8854d91d070b7dcdb1568c1ac9cc08",
       "E3": "b310968355fe80160a22c9fc6ac0d670dde86a979fdda33bda47ec808f1cb705",
       "E301": "4ffedb459c5c0c31c5f735be4595ece7907f1d1a4060f407383babc15962b6d3",
       "E302": "0c850d518cd9d40a574b5e051198f03865e71c98d5e777170cae5b099a121580",
@@ -965,7 +989,7 @@
       "seed": 20261202
     }
   },
-  "decided_on": "464c74457dc4025881aaf088e08cf1bcbf54266808dae28af85a972deb320465",
+  "decided_on": "2ad161954195e243a6510c113c5860d8fe8461bf67d91c64d6ec242a7cebe60f",
   "digest_kind": "source-closure-v1",
   "harvest_gates": {
     "elaborate_statement": {
@@ -1151,6 +1175,11 @@
       "E218": "ok",
       "E219": "ok",
       "E220": "ok",
+      "E2201": "ok",
+      "E2202": "ok",
+      "E2203": "ok",
+      "E2204": "ok",
+      "E2205": "ok",
       "E3": "ok",
       "E301": "ok",
       "E302": "ok",
@@ -1393,6 +1422,13 @@
       "exception type": "pinned exactly: NullArgumentException, NotPositiveException, NumberIsTooLargeException for the range; DimensionMismatchException and MathIllegalArgumentException for the weights",
       "open": "a weighted call on an invalid range (the original reads the weights first); a null values array in the whole-array forms that dereference it (NullPointerException); a range end past Integer.MAX_VALUE; the receiver's state after the call (the Javadoc says unchanged, the original's Variance clears it)",
       "value": "pinned bit for bit: the two-pass mean and the corrected two-pass variance, weighted and unweighted, NaN for an empty range, 0 for one value"
+    },
+    "Percentile.evaluate, setQuantile (W23)": {
+      "effects": "the array and the quantile are left as they were, but for setQuantile",
+      "exception message": "free (unobservable channel)",
+      "exception type": "some MathIllegalArgumentException (the subclass is free) for a null array, a bad slice or p outside (0, 100]",
+      "open": "slices holding NaN (kept above +inf as the Javadoc's example, or removed as the original does), the sign of a zero estimate, a slice end beyond the int range, p NaN, the bits of NaN results",
+      "value": "pinned bit for bit where the slice has no NaN and the estimate is not zero: the LEGACY estimate on the sorted slice; NaN for an empty slice; the element for a slice of one"
     },
     "Precision and MathUtils scalar helpers (W9)": {
       "arguments": "pinned: left as they were",
@@ -2382,6 +2418,61 @@
       "oracle_class": "examples.math3.w22.RoundOracle",
       "oracle_sources": [
         "harvest/waves/W22/oracle/examples/math3/w22/RoundOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R127": {
+      "cases": "harvest/waves/W23/cases.json",
+      "check_digest": "59cf86d3bcb01c43a960544a1d670e20dc608879f342eb710746c0b08e3cf017",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W23/lean/Quant.lean"
+      ],
+      "digest": "f3ee92525083cdeba5b9fedc165779aed1842a39bca2d8361ee312ba946b9186",
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile.evaluate([DIID)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile.evaluate([DD)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile.evaluate([DII)D"
+      ],
+      "evidence": [
+        "E2201",
+        "E2202",
+        "E2203",
+        "E2204"
+      ],
+      "lean": "harvest/waves/W23/statements/R127.lean",
+      "oracle_class": "examples.math3.w23.PctOracle",
+      "oracle_sources": [
+        "harvest/waves/W23/oracle/examples/math3/w23/PctOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R128": {
+      "cases": "harvest/waves/W23/cases.json",
+      "check_digest": "59cf86d3bcb01c43a960544a1d670e20dc608879f342eb710746c0b08e3cf017",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W23/lean/Quant.lean"
+      ],
+      "digest": "9fe65050fbda444fcff3b2f88a1a510e457c5268a231694234ab0ead6e56aaa2",
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile.setQuantile(D)V"
+      ],
+      "evidence": [
+        "E2205"
+      ],
+      "lean": "harvest/waves/W23/statements/R128.lean",
+      "oracle_class": "examples.math3.w23.PctOracle",
+      "oracle_sources": [
+        "harvest/waves/W23/oracle/examples/math3/w23/PctOracle.java"
       ],
       "tier": "check"
     },

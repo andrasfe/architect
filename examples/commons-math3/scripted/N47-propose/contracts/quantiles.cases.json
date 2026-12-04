@@ -1,0 +1,3664 @@
+{
+ "_doc": "Cases for N48 (Quantiles): the value arrays of W23 (NaN, both infinities, MAX_VALUE, subnormals, signed zeros, ties and cancelling values; length 0 to 6, and 16 to 40 past KthSelector's small-array cutoff), slices with begin 0 to 3 and length 0 to 6, p from (0, 100] including 100, 1e-300 and the smallest subnormal, LEGACY with REMOVED, a new KthSelector, no pivot cache, not the stored data. Calls outside the precondition are drawn too and not run (null, slices outside, p 0, NaN or 101, R_1, MAXIMAL, a KthSelector with another pivoting strategy, the stored data). Written-out cases: every array on its whole slice at seven p, and the slice without its first element at 50.",
+ "domain": {
+  "doubles": [
+   "0.0"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{}",
+    "I0",
+    "I0",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{}",
+    "I0",
+    "I0",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{}",
+    "I0",
+    "I0",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{}",
+    "I0",
+    "I0",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{}",
+    "I0",
+    "I0",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{}",
+    "I0",
+    "I0",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{}",
+    "I0",
+    "I0",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4008000000000000}",
+    "I0",
+    "I1",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4008000000000000}",
+    "I0",
+    "I1",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4008000000000000}",
+    "I0",
+    "I1",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4008000000000000}",
+    "I0",
+    "I1",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4008000000000000}",
+    "I0",
+    "I1",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4008000000000000}",
+    "I0",
+    "I1",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4008000000000000}",
+    "I0",
+    "I1",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "I0",
+    "I1",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "I0",
+    "I1",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "I0",
+    "I1",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "I0",
+    "I1",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "I0",
+    "I1",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "I0",
+    "I1",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "I0",
+    "I1",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D8000000000000000}",
+    "I0",
+    "I1",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D8000000000000000}",
+    "I0",
+    "I1",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D8000000000000000}",
+    "I0",
+    "I1",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D8000000000000000}",
+    "I0",
+    "I1",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D8000000000000000}",
+    "I0",
+    "I1",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D8000000000000000}",
+    "I0",
+    "I1",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D8000000000000000}",
+    "I0",
+    "I1",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I2",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I2",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I2",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I2",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I2",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I2",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I2",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000}",
+    "I0",
+    "I2",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000}",
+    "I0",
+    "I2",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000}",
+    "I0",
+    "I2",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000}",
+    "I0",
+    "I2",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000}",
+    "I0",
+    "I2",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000}",
+    "I0",
+    "I2",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000}",
+    "I0",
+    "I2",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "I0",
+    "I2",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "I0",
+    "I2",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "I0",
+    "I2",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "I0",
+    "I2",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "I0",
+    "I2",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "I0",
+    "I2",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "I0",
+    "I2",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D8000000000000000,D0}",
+    "I0",
+    "I2",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D8000000000000000,D0}",
+    "I0",
+    "I2",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D8000000000000000,D0}",
+    "I0",
+    "I2",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D8000000000000000,D0}",
+    "I0",
+    "I2",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D8000000000000000,D0}",
+    "I0",
+    "I2",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D8000000000000000,D0}",
+    "I0",
+    "I2",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D8000000000000000,D0}",
+    "I0",
+    "I2",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "I0",
+    "I2",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "I0",
+    "I2",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "I0",
+    "I2",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "I0",
+    "I2",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "I0",
+    "I2",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "I0",
+    "I2",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "I0",
+    "I2",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D7ff8000000000000}",
+    "I0",
+    "I2",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D7ff8000000000000}",
+    "I0",
+    "I2",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D7ff8000000000000}",
+    "I0",
+    "I2",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D7ff8000000000000}",
+    "I0",
+    "I2",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D7ff8000000000000}",
+    "I0",
+    "I2",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D7ff8000000000000}",
+    "I0",
+    "I2",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D7ff8000000000000}",
+    "I0",
+    "I2",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I3",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I3",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I3",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I3",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I3",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I3",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I3",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4014000000000000,D3ff0000000000000,D4010000000000000,D4000000000000000,D4008000000000000}",
+    "I0",
+    "I5",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4014000000000000,D3ff0000000000000,D4010000000000000,D4000000000000000,D4008000000000000}",
+    "I0",
+    "I5",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4014000000000000,D3ff0000000000000,D4010000000000000,D4000000000000000,D4008000000000000}",
+    "I0",
+    "I5",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4014000000000000,D3ff0000000000000,D4010000000000000,D4000000000000000,D4008000000000000}",
+    "I0",
+    "I5",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4014000000000000,D3ff0000000000000,D4010000000000000,D4000000000000000,D4008000000000000}",
+    "I0",
+    "I5",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4014000000000000,D3ff0000000000000,D4010000000000000,D4000000000000000,D4008000000000000}",
+    "I0",
+    "I5",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4014000000000000,D3ff0000000000000,D4010000000000000,D4000000000000000,D4008000000000000}",
+    "I0",
+    "I5",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I4",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I4",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I4",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I4",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I4",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I4",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I4",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "I0",
+    "I2",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "I0",
+    "I2",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "I0",
+    "I2",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "I0",
+    "I2",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "I0",
+    "I2",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "I0",
+    "I2",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "I0",
+    "I2",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dfff0000000000000,D7ff0000000000000,D3ff0000000000000}",
+    "I0",
+    "I3",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dfff0000000000000,D7ff0000000000000,D3ff0000000000000}",
+    "I0",
+    "I3",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dfff0000000000000,D7ff0000000000000,D3ff0000000000000}",
+    "I0",
+    "I3",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dfff0000000000000,D7ff0000000000000,D3ff0000000000000}",
+    "I0",
+    "I3",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dfff0000000000000,D7ff0000000000000,D3ff0000000000000}",
+    "I0",
+    "I3",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dfff0000000000000,D7ff0000000000000,D3ff0000000000000}",
+    "I0",
+    "I3",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dfff0000000000000,D7ff0000000000000,D3ff0000000000000}",
+    "I0",
+    "I3",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff0000000000000,D7ff8000000000000}",
+    "I0",
+    "I2",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff0000000000000,D7ff8000000000000}",
+    "I0",
+    "I2",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff0000000000000,D7ff8000000000000}",
+    "I0",
+    "I2",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff0000000000000,D7ff8000000000000}",
+    "I0",
+    "I2",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff0000000000000,D7ff8000000000000}",
+    "I0",
+    "I2",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff0000000000000,D7ff8000000000000}",
+    "I0",
+    "I2",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff0000000000000,D7ff8000000000000}",
+    "I0",
+    "I2",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "I0",
+    "I2",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "I0",
+    "I2",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "I0",
+    "I2",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "I0",
+    "I2",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "I0",
+    "I2",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "I0",
+    "I2",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "I0",
+    "I2",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dffefffffffffffff,D7fefffffffffffff,D0}",
+    "I0",
+    "I3",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dffefffffffffffff,D7fefffffffffffff,D0}",
+    "I0",
+    "I3",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dffefffffffffffff,D7fefffffffffffff,D0}",
+    "I0",
+    "I3",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dffefffffffffffff,D7fefffffffffffff,D0}",
+    "I0",
+    "I3",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dffefffffffffffff,D7fefffffffffffff,D0}",
+    "I0",
+    "I3",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dffefffffffffffff,D7fefffffffffffff,D0}",
+    "I0",
+    "I3",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dffefffffffffffff,D7fefffffffffffff,D0}",
+    "I0",
+    "I3",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a,D3fe0000000000000,D3fe3333333333333}",
+    "I0",
+    "I6",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a,D3fe0000000000000,D3fe3333333333333}",
+    "I0",
+    "I6",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a,D3fe0000000000000,D3fe3333333333333}",
+    "I0",
+    "I6",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a,D3fe0000000000000,D3fe3333333333333}",
+    "I0",
+    "I6",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a,D3fe0000000000000,D3fe3333333333333}",
+    "I0",
+    "I6",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a,D3fe0000000000000,D3fe3333333333333}",
+    "I0",
+    "I6",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a,D3fe0000000000000,D3fe3333333333333}",
+    "I0",
+    "I6",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4008000000000000,D7ff8000000000000,Dbff0000000000000,D7ff8000000000000,D4000000000000000}",
+    "I0",
+    "I5",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4008000000000000,D7ff8000000000000,Dbff0000000000000,D7ff8000000000000,D4000000000000000}",
+    "I0",
+    "I5",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4008000000000000,D7ff8000000000000,Dbff0000000000000,D7ff8000000000000,D4000000000000000}",
+    "I0",
+    "I5",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4008000000000000,D7ff8000000000000,Dbff0000000000000,D7ff8000000000000,D4000000000000000}",
+    "I0",
+    "I5",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4008000000000000,D7ff8000000000000,Dbff0000000000000,D7ff8000000000000,D4000000000000000}",
+    "I0",
+    "I5",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4008000000000000,D7ff8000000000000,Dbff0000000000000,D7ff8000000000000,D4000000000000000}",
+    "I0",
+    "I5",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4008000000000000,D7ff8000000000000,Dbff0000000000000,D7ff8000000000000,D4000000000000000}",
+    "I0",
+    "I5",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D8000000000000000,D8000000000000000,D0,D0}",
+    "I0",
+    "I4",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D8000000000000000,D8000000000000000,D0,D0}",
+    "I0",
+    "I4",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D8000000000000000,D8000000000000000,D0,D0}",
+    "I0",
+    "I4",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D8000000000000000,D8000000000000000,D0,D0}",
+    "I0",
+    "I4",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D8000000000000000,D8000000000000000,D0,D0}",
+    "I0",
+    "I4",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D8000000000000000,D8000000000000000,D0,D0}",
+    "I0",
+    "I4",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D8000000000000000,D8000000000000000,D0,D0}",
+    "I0",
+    "I4",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D1,D8000000000000001}",
+    "I0",
+    "I3",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D1,D8000000000000001}",
+    "I0",
+    "I3",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D1,D8000000000000001}",
+    "I0",
+    "I3",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D1,D8000000000000001}",
+    "I0",
+    "I3",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D1,D8000000000000001}",
+    "I0",
+    "I3",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D1,D8000000000000001}",
+    "I0",
+    "I3",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D1,D8000000000000001}",
+    "I0",
+    "I3",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D401c000000000000,Dc004000000000000,D400a000000000000,D0,D4026000000000000,Dc020000000000000}",
+    "I0",
+    "I6",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D401c000000000000,Dc004000000000000,D400a000000000000,D0,D4026000000000000,Dc020000000000000}",
+    "I0",
+    "I6",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D401c000000000000,Dc004000000000000,D400a000000000000,D0,D4026000000000000,Dc020000000000000}",
+    "I0",
+    "I6",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D401c000000000000,Dc004000000000000,D400a000000000000,D0,D4026000000000000,Dc020000000000000}",
+    "I0",
+    "I6",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D401c000000000000,Dc004000000000000,D400a000000000000,D0,D4026000000000000,Dc020000000000000}",
+    "I0",
+    "I6",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D401c000000000000,Dc004000000000000,D400a000000000000,D0,D4026000000000000,Dc020000000000000}",
+    "I0",
+    "I6",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D401c000000000000,Dc004000000000000,D400a000000000000,D0,D4026000000000000,Dc020000000000000}",
+    "I0",
+    "I6",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4000000000000000,D4000000000000000}",
+    "I0",
+    "I2",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4000000000000000,D4000000000000000}",
+    "I0",
+    "I2",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4000000000000000,D4000000000000000}",
+    "I0",
+    "I2",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4000000000000000,D4000000000000000}",
+    "I0",
+    "I2",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4000000000000000,D4000000000000000}",
+    "I0",
+    "I2",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4000000000000000,D4000000000000000}",
+    "I0",
+    "I2",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4000000000000000,D4000000000000000}",
+    "I0",
+    "I2",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D8000000000000000,D0,D7ff8000000000000,D7ff0000000000000,Dfff0000000000000}",
+    "I0",
+    "I6",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D8000000000000000,D0,D7ff8000000000000,D7ff0000000000000,Dfff0000000000000}",
+    "I0",
+    "I6",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D8000000000000000,D0,D7ff8000000000000,D7ff0000000000000,Dfff0000000000000}",
+    "I0",
+    "I6",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D8000000000000000,D0,D7ff8000000000000,D7ff0000000000000,Dfff0000000000000}",
+    "I0",
+    "I6",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D8000000000000000,D0,D7ff8000000000000,D7ff0000000000000,Dfff0000000000000}",
+    "I0",
+    "I6",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D8000000000000000,D0,D7ff8000000000000,D7ff0000000000000,Dfff0000000000000}",
+    "I0",
+    "I6",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D8000000000000000,D0,D7ff8000000000000,D7ff0000000000000,Dfff0000000000000}",
+    "I0",
+    "I6",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dbff0000000000000,D3ff0000000000000}",
+    "I0",
+    "I2",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dbff0000000000000,D3ff0000000000000}",
+    "I0",
+    "I2",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dbff0000000000000,D3ff0000000000000}",
+    "I0",
+    "I2",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dbff0000000000000,D3ff0000000000000}",
+    "I0",
+    "I2",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dbff0000000000000,D3ff0000000000000}",
+    "I0",
+    "I2",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dbff0000000000000,D3ff0000000000000}",
+    "I0",
+    "I2",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dbff0000000000000,D3ff0000000000000}",
+    "I0",
+    "I2",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,Dbff0000000000000,D0}",
+    "I0",
+    "I3",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,Dbff0000000000000,D0}",
+    "I0",
+    "I3",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,Dbff0000000000000,D0}",
+    "I0",
+    "I3",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,Dbff0000000000000,D0}",
+    "I0",
+    "I3",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,Dbff0000000000000,D0}",
+    "I0",
+    "I3",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,Dbff0000000000000,D0}",
+    "I0",
+    "I3",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,Dbff0000000000000,D0}",
+    "I0",
+    "I3",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D0,Dc01c000000000000,Dc022000000000000,D4022000000000000,D0,D4010000000000000,D4008000000000000,D401c000000000000,D4000000000000000,Dc014000000000000,Dc008000000000000,Dbff0000000000000,D4014000000000000,Dc022000000000000,Dc000000000000000,D4014000000000000}",
+    "I0",
+    "I16",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D0,Dc01c000000000000,Dc022000000000000,D4022000000000000,D0,D4010000000000000,D4008000000000000,D401c000000000000,D4000000000000000,Dc014000000000000,Dc008000000000000,Dbff0000000000000,D4014000000000000,Dc022000000000000,Dc000000000000000,D4014000000000000}",
+    "I0",
+    "I16",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D0,Dc01c000000000000,Dc022000000000000,D4022000000000000,D0,D4010000000000000,D4008000000000000,D401c000000000000,D4000000000000000,Dc014000000000000,Dc008000000000000,Dbff0000000000000,D4014000000000000,Dc022000000000000,Dc000000000000000,D4014000000000000}",
+    "I0",
+    "I16",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D0,Dc01c000000000000,Dc022000000000000,D4022000000000000,D0,D4010000000000000,D4008000000000000,D401c000000000000,D4000000000000000,Dc014000000000000,Dc008000000000000,Dbff0000000000000,D4014000000000000,Dc022000000000000,Dc000000000000000,D4014000000000000}",
+    "I0",
+    "I16",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D0,Dc01c000000000000,Dc022000000000000,D4022000000000000,D0,D4010000000000000,D4008000000000000,D401c000000000000,D4000000000000000,Dc014000000000000,Dc008000000000000,Dbff0000000000000,D4014000000000000,Dc022000000000000,Dc000000000000000,D4014000000000000}",
+    "I0",
+    "I16",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D0,Dc01c000000000000,Dc022000000000000,D4022000000000000,D0,D4010000000000000,D4008000000000000,D401c000000000000,D4000000000000000,Dc014000000000000,Dc008000000000000,Dbff0000000000000,D4014000000000000,Dc022000000000000,Dc000000000000000,D4014000000000000}",
+    "I0",
+    "I16",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D0,Dc01c000000000000,Dc022000000000000,D4022000000000000,D0,D4010000000000000,D4008000000000000,D401c000000000000,D4000000000000000,Dc014000000000000,Dc008000000000000,Dbff0000000000000,D4014000000000000,Dc022000000000000,Dc000000000000000,D4014000000000000}",
+    "I0",
+    "I16",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D8000000000000000,D8000000000000000,D400c000000000000,Dfff0000000000000,D7ff8000000000000,Dc01d000000000000,Dfff0000000000000,D7ff0000000000000,D7ff8000000000000,D3ff0000000000000,D7ff8000000000000,D7ff0000000000000,D0,D3ff0000000000000,D7ff0000000000000,D7ff0000000000000,D4000000000000000,D7ff0000000000000,D8000000000000000,D400c000000000000,D0,D400c000000000000,D400c000000000000,D0}",
+    "I0",
+    "I25",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D8000000000000000,D8000000000000000,D400c000000000000,Dfff0000000000000,D7ff8000000000000,Dc01d000000000000,Dfff0000000000000,D7ff0000000000000,D7ff8000000000000,D3ff0000000000000,D7ff8000000000000,D7ff0000000000000,D0,D3ff0000000000000,D7ff0000000000000,D7ff0000000000000,D4000000000000000,D7ff0000000000000,D8000000000000000,D400c000000000000,D0,D400c000000000000,D400c000000000000,D0}",
+    "I0",
+    "I25",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D8000000000000000,D8000000000000000,D400c000000000000,Dfff0000000000000,D7ff8000000000000,Dc01d000000000000,Dfff0000000000000,D7ff0000000000000,D7ff8000000000000,D3ff0000000000000,D7ff8000000000000,D7ff0000000000000,D0,D3ff0000000000000,D7ff0000000000000,D7ff0000000000000,D4000000000000000,D7ff0000000000000,D8000000000000000,D400c000000000000,D0,D400c000000000000,D400c000000000000,D0}",
+    "I0",
+    "I25",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D8000000000000000,D8000000000000000,D400c000000000000,Dfff0000000000000,D7ff8000000000000,Dc01d000000000000,Dfff0000000000000,D7ff0000000000000,D7ff8000000000000,D3ff0000000000000,D7ff8000000000000,D7ff0000000000000,D0,D3ff0000000000000,D7ff0000000000000,D7ff0000000000000,D4000000000000000,D7ff0000000000000,D8000000000000000,D400c000000000000,D0,D400c000000000000,D400c000000000000,D0}",
+    "I0",
+    "I25",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D8000000000000000,D8000000000000000,D400c000000000000,Dfff0000000000000,D7ff8000000000000,Dc01d000000000000,Dfff0000000000000,D7ff0000000000000,D7ff8000000000000,D3ff0000000000000,D7ff8000000000000,D7ff0000000000000,D0,D3ff0000000000000,D7ff0000000000000,D7ff0000000000000,D4000000000000000,D7ff0000000000000,D8000000000000000,D400c000000000000,D0,D400c000000000000,D400c000000000000,D0}",
+    "I0",
+    "I25",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D8000000000000000,D8000000000000000,D400c000000000000,Dfff0000000000000,D7ff8000000000000,Dc01d000000000000,Dfff0000000000000,D7ff0000000000000,D7ff8000000000000,D3ff0000000000000,D7ff8000000000000,D7ff0000000000000,D0,D3ff0000000000000,D7ff0000000000000,D7ff0000000000000,D4000000000000000,D7ff0000000000000,D8000000000000000,D400c000000000000,D0,D400c000000000000,D400c000000000000,D0}",
+    "I0",
+    "I25",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D8000000000000000,D8000000000000000,D400c000000000000,Dfff0000000000000,D7ff8000000000000,Dc01d000000000000,Dfff0000000000000,D7ff0000000000000,D7ff8000000000000,D3ff0000000000000,D7ff8000000000000,D7ff0000000000000,D0,D3ff0000000000000,D7ff0000000000000,D7ff0000000000000,D4000000000000000,D7ff0000000000000,D8000000000000000,D400c000000000000,D0,D400c000000000000,D400c000000000000,D0}",
+    "I0",
+    "I25",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dc083df8854d1fd10,Dc084175c5cb4d39e,Dc07612ce09ba867e,D4083bdf9d3702294,Dc08306463c23677b,Dc0881b2e435b5883,Dc0891655347bb712,Dc08cd111bcbffad3,Dc07c0defee6f9fd4,D40623499ed04a5c0,D40840a9c638bed34,Dc075263eaf6bd0fa,Dc0704b12fd2f7fe2,Dc07a70806ac76008,Dc07866cd5785d7c6,D40815951eb4d74da,D40587f2a05a4b940,Dc07e329b73c9ddf2,Dc0888df6dc18b20c,D4081bcf1efeec9a4,D4079e4972d4c52f8,D4084890b92ca074a,Dc0805f93dfcf79cc,D4056bd50a0673380,D408a2be40ce2a0c6,D40672c86f0e2c8d8,D408bd77690de11c4,Dc084cbd809fd5f8c,D408db01a7f138ef0,Dc08bc14877024c3c,Dc064f1b51eb4f1f0,Dc08dca31f6dadc56,D408359032323441c,D407766924df2f198,D408d9bc535dc6796,D40830f6b76391786,D408c0d3ff711bf26,D40534c4dc28a3a40,D408e837b263a281a,D407f2075aa334230}",
+    "I0",
+    "I40",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dc083df8854d1fd10,Dc084175c5cb4d39e,Dc07612ce09ba867e,D4083bdf9d3702294,Dc08306463c23677b,Dc0881b2e435b5883,Dc0891655347bb712,Dc08cd111bcbffad3,Dc07c0defee6f9fd4,D40623499ed04a5c0,D40840a9c638bed34,Dc075263eaf6bd0fa,Dc0704b12fd2f7fe2,Dc07a70806ac76008,Dc07866cd5785d7c6,D40815951eb4d74da,D40587f2a05a4b940,Dc07e329b73c9ddf2,Dc0888df6dc18b20c,D4081bcf1efeec9a4,D4079e4972d4c52f8,D4084890b92ca074a,Dc0805f93dfcf79cc,D4056bd50a0673380,D408a2be40ce2a0c6,D40672c86f0e2c8d8,D408bd77690de11c4,Dc084cbd809fd5f8c,D408db01a7f138ef0,Dc08bc14877024c3c,Dc064f1b51eb4f1f0,Dc08dca31f6dadc56,D408359032323441c,D407766924df2f198,D408d9bc535dc6796,D40830f6b76391786,D408c0d3ff711bf26,D40534c4dc28a3a40,D408e837b263a281a,D407f2075aa334230}",
+    "I0",
+    "I40",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dc083df8854d1fd10,Dc084175c5cb4d39e,Dc07612ce09ba867e,D4083bdf9d3702294,Dc08306463c23677b,Dc0881b2e435b5883,Dc0891655347bb712,Dc08cd111bcbffad3,Dc07c0defee6f9fd4,D40623499ed04a5c0,D40840a9c638bed34,Dc075263eaf6bd0fa,Dc0704b12fd2f7fe2,Dc07a70806ac76008,Dc07866cd5785d7c6,D40815951eb4d74da,D40587f2a05a4b940,Dc07e329b73c9ddf2,Dc0888df6dc18b20c,D4081bcf1efeec9a4,D4079e4972d4c52f8,D4084890b92ca074a,Dc0805f93dfcf79cc,D4056bd50a0673380,D408a2be40ce2a0c6,D40672c86f0e2c8d8,D408bd77690de11c4,Dc084cbd809fd5f8c,D408db01a7f138ef0,Dc08bc14877024c3c,Dc064f1b51eb4f1f0,Dc08dca31f6dadc56,D408359032323441c,D407766924df2f198,D408d9bc535dc6796,D40830f6b76391786,D408c0d3ff711bf26,D40534c4dc28a3a40,D408e837b263a281a,D407f2075aa334230}",
+    "I0",
+    "I40",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dc083df8854d1fd10,Dc084175c5cb4d39e,Dc07612ce09ba867e,D4083bdf9d3702294,Dc08306463c23677b,Dc0881b2e435b5883,Dc0891655347bb712,Dc08cd111bcbffad3,Dc07c0defee6f9fd4,D40623499ed04a5c0,D40840a9c638bed34,Dc075263eaf6bd0fa,Dc0704b12fd2f7fe2,Dc07a70806ac76008,Dc07866cd5785d7c6,D40815951eb4d74da,D40587f2a05a4b940,Dc07e329b73c9ddf2,Dc0888df6dc18b20c,D4081bcf1efeec9a4,D4079e4972d4c52f8,D4084890b92ca074a,Dc0805f93dfcf79cc,D4056bd50a0673380,D408a2be40ce2a0c6,D40672c86f0e2c8d8,D408bd77690de11c4,Dc084cbd809fd5f8c,D408db01a7f138ef0,Dc08bc14877024c3c,Dc064f1b51eb4f1f0,Dc08dca31f6dadc56,D408359032323441c,D407766924df2f198,D408d9bc535dc6796,D40830f6b76391786,D408c0d3ff711bf26,D40534c4dc28a3a40,D408e837b263a281a,D407f2075aa334230}",
+    "I0",
+    "I40",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dc083df8854d1fd10,Dc084175c5cb4d39e,Dc07612ce09ba867e,D4083bdf9d3702294,Dc08306463c23677b,Dc0881b2e435b5883,Dc0891655347bb712,Dc08cd111bcbffad3,Dc07c0defee6f9fd4,D40623499ed04a5c0,D40840a9c638bed34,Dc075263eaf6bd0fa,Dc0704b12fd2f7fe2,Dc07a70806ac76008,Dc07866cd5785d7c6,D40815951eb4d74da,D40587f2a05a4b940,Dc07e329b73c9ddf2,Dc0888df6dc18b20c,D4081bcf1efeec9a4,D4079e4972d4c52f8,D4084890b92ca074a,Dc0805f93dfcf79cc,D4056bd50a0673380,D408a2be40ce2a0c6,D40672c86f0e2c8d8,D408bd77690de11c4,Dc084cbd809fd5f8c,D408db01a7f138ef0,Dc08bc14877024c3c,Dc064f1b51eb4f1f0,Dc08dca31f6dadc56,D408359032323441c,D407766924df2f198,D408d9bc535dc6796,D40830f6b76391786,D408c0d3ff711bf26,D40534c4dc28a3a40,D408e837b263a281a,D407f2075aa334230}",
+    "I0",
+    "I40",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dc083df8854d1fd10,Dc084175c5cb4d39e,Dc07612ce09ba867e,D4083bdf9d3702294,Dc08306463c23677b,Dc0881b2e435b5883,Dc0891655347bb712,Dc08cd111bcbffad3,Dc07c0defee6f9fd4,D40623499ed04a5c0,D40840a9c638bed34,Dc075263eaf6bd0fa,Dc0704b12fd2f7fe2,Dc07a70806ac76008,Dc07866cd5785d7c6,D40815951eb4d74da,D40587f2a05a4b940,Dc07e329b73c9ddf2,Dc0888df6dc18b20c,D4081bcf1efeec9a4,D4079e4972d4c52f8,D4084890b92ca074a,Dc0805f93dfcf79cc,D4056bd50a0673380,D408a2be40ce2a0c6,D40672c86f0e2c8d8,D408bd77690de11c4,Dc084cbd809fd5f8c,D408db01a7f138ef0,Dc08bc14877024c3c,Dc064f1b51eb4f1f0,Dc08dca31f6dadc56,D408359032323441c,D407766924df2f198,D408d9bc535dc6796,D40830f6b76391786,D408c0d3ff711bf26,D40534c4dc28a3a40,D408e837b263a281a,D407f2075aa334230}",
+    "I0",
+    "I40",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dc083df8854d1fd10,Dc084175c5cb4d39e,Dc07612ce09ba867e,D4083bdf9d3702294,Dc08306463c23677b,Dc0881b2e435b5883,Dc0891655347bb712,Dc08cd111bcbffad3,Dc07c0defee6f9fd4,D40623499ed04a5c0,D40840a9c638bed34,Dc075263eaf6bd0fa,Dc0704b12fd2f7fe2,Dc07a70806ac76008,Dc07866cd5785d7c6,D40815951eb4d74da,D40587f2a05a4b940,Dc07e329b73c9ddf2,Dc0888df6dc18b20c,D4081bcf1efeec9a4,D4079e4972d4c52f8,D4084890b92ca074a,Dc0805f93dfcf79cc,D4056bd50a0673380,D408a2be40ce2a0c6,D40672c86f0e2c8d8,D408bd77690de11c4,Dc084cbd809fd5f8c,D408db01a7f138ef0,Dc08bc14877024c3c,Dc064f1b51eb4f1f0,Dc08dca31f6dadc56,D408359032323441c,D407766924df2f198,D408d9bc535dc6796,D40830f6b76391786,D408c0d3ff711bf26,D40534c4dc28a3a40,D408e837b263a281a,D407f2075aa334230}",
+    "I0",
+    "I40",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D4000000000000000,D4014000000000000,D4028000000000000,D4028000000000000,D7ff8000000000000,D0,D402c000000000000,D3ff0000000000000,D402c000000000000,D7ff8000000000000,D4032000000000000,D4010000000000000,D7ff8000000000000,D7ff8000000000000,D4028000000000000,D7ff8000000000000,D401c000000000000,D0,D4008000000000000}",
+    "I0",
+    "I20",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D4000000000000000,D4014000000000000,D4028000000000000,D4028000000000000,D7ff8000000000000,D0,D402c000000000000,D3ff0000000000000,D402c000000000000,D7ff8000000000000,D4032000000000000,D4010000000000000,D7ff8000000000000,D7ff8000000000000,D4028000000000000,D7ff8000000000000,D401c000000000000,D0,D4008000000000000}",
+    "I0",
+    "I20",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D4000000000000000,D4014000000000000,D4028000000000000,D4028000000000000,D7ff8000000000000,D0,D402c000000000000,D3ff0000000000000,D402c000000000000,D7ff8000000000000,D4032000000000000,D4010000000000000,D7ff8000000000000,D7ff8000000000000,D4028000000000000,D7ff8000000000000,D401c000000000000,D0,D4008000000000000}",
+    "I0",
+    "I20",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D4000000000000000,D4014000000000000,D4028000000000000,D4028000000000000,D7ff8000000000000,D0,D402c000000000000,D3ff0000000000000,D402c000000000000,D7ff8000000000000,D4032000000000000,D4010000000000000,D7ff8000000000000,D7ff8000000000000,D4028000000000000,D7ff8000000000000,D401c000000000000,D0,D4008000000000000}",
+    "I0",
+    "I20",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D4000000000000000,D4014000000000000,D4028000000000000,D4028000000000000,D7ff8000000000000,D0,D402c000000000000,D3ff0000000000000,D402c000000000000,D7ff8000000000000,D4032000000000000,D4010000000000000,D7ff8000000000000,D7ff8000000000000,D4028000000000000,D7ff8000000000000,D401c000000000000,D0,D4008000000000000}",
+    "I0",
+    "I20",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D4000000000000000,D4014000000000000,D4028000000000000,D4028000000000000,D7ff8000000000000,D0,D402c000000000000,D3ff0000000000000,D402c000000000000,D7ff8000000000000,D4032000000000000,D4010000000000000,D7ff8000000000000,D7ff8000000000000,D4028000000000000,D7ff8000000000000,D401c000000000000,D0,D4008000000000000}",
+    "I0",
+    "I20",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D4000000000000000,D4014000000000000,D4028000000000000,D4028000000000000,D7ff8000000000000,D0,D402c000000000000,D3ff0000000000000,D402c000000000000,D7ff8000000000000,D4032000000000000,D4010000000000000,D7ff8000000000000,D7ff8000000000000,D4028000000000000,D7ff8000000000000,D401c000000000000,D0,D4008000000000000}",
+    "I0",
+    "I20",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000}",
+    "I0",
+    "I30",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000}",
+    "I0",
+    "I30",
+    "D4039000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000}",
+    "I0",
+    "I30",
+    "D4052c00000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000}",
+    "I0",
+    "I30",
+    "D4059000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000}",
+    "I0",
+    "I30",
+    "D1a56e1fc2f8f359",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000}",
+    "I0",
+    "I30",
+    "D4058f9999999999a",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000}",
+    "I0",
+    "I30",
+    "D4040a66666666666",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "I1",
+    "I1",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000}",
+    "I1",
+    "I1",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "I1",
+    "I1",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D8000000000000000,D0}",
+    "I1",
+    "I1",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "I1",
+    "I1",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D7ff8000000000000}",
+    "I1",
+    "I1",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000,D4000000000000000}",
+    "I1",
+    "I2",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4014000000000000,D3ff0000000000000,D4010000000000000,D4000000000000000,D4008000000000000}",
+    "I1",
+    "I4",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D4000000000000000}",
+    "I1",
+    "I3",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "I1",
+    "I1",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dfff0000000000000,D7ff0000000000000,D3ff0000000000000}",
+    "I1",
+    "I2",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff0000000000000,D7ff8000000000000}",
+    "I1",
+    "I1",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "I1",
+    "I1",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dffefffffffffffff,D7fefffffffffffff,D0}",
+    "I1",
+    "I2",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a,D3fe0000000000000,D3fe3333333333333}",
+    "I1",
+    "I5",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4008000000000000,D7ff8000000000000,Dbff0000000000000,D7ff8000000000000,D4000000000000000}",
+    "I1",
+    "I4",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D8000000000000000,D8000000000000000,D0,D0}",
+    "I1",
+    "I3",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D1,D8000000000000001}",
+    "I1",
+    "I2",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D401c000000000000,Dc004000000000000,D400a000000000000,D0,D4026000000000000,Dc020000000000000}",
+    "I1",
+    "I5",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D4000000000000000,D4000000000000000}",
+    "I1",
+    "I1",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D8000000000000000,D0,D7ff8000000000000,D7ff0000000000000,Dfff0000000000000}",
+    "I1",
+    "I5",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dbff0000000000000,D3ff0000000000000}",
+    "I1",
+    "I1",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D3ff0000000000000,Dbff0000000000000,D0}",
+    "I1",
+    "I2",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D0,Dc01c000000000000,Dc022000000000000,D4022000000000000,D0,D4010000000000000,D4008000000000000,D401c000000000000,D4000000000000000,Dc014000000000000,Dc008000000000000,Dbff0000000000000,D4014000000000000,Dc022000000000000,Dc000000000000000,D4014000000000000}",
+    "I1",
+    "I15",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D8000000000000000,D8000000000000000,D400c000000000000,Dfff0000000000000,D7ff8000000000000,Dc01d000000000000,Dfff0000000000000,D7ff0000000000000,D7ff8000000000000,D3ff0000000000000,D7ff8000000000000,D7ff0000000000000,D0,D3ff0000000000000,D7ff0000000000000,D7ff0000000000000,D4000000000000000,D7ff0000000000000,D8000000000000000,D400c000000000000,D0,D400c000000000000,D400c000000000000,D0}",
+    "I1",
+    "I24",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{Dc083df8854d1fd10,Dc084175c5cb4d39e,Dc07612ce09ba867e,D4083bdf9d3702294,Dc08306463c23677b,Dc0881b2e435b5883,Dc0891655347bb712,Dc08cd111bcbffad3,Dc07c0defee6f9fd4,D40623499ed04a5c0,D40840a9c638bed34,Dc075263eaf6bd0fa,Dc0704b12fd2f7fe2,Dc07a70806ac76008,Dc07866cd5785d7c6,D40815951eb4d74da,D40587f2a05a4b940,Dc07e329b73c9ddf2,Dc0888df6dc18b20c,D4081bcf1efeec9a4,D4079e4972d4c52f8,D4084890b92ca074a,Dc0805f93dfcf79cc,D4056bd50a0673380,D408a2be40ce2a0c6,D40672c86f0e2c8d8,D408bd77690de11c4,Dc084cbd809fd5f8c,D408db01a7f138ef0,Dc08bc14877024c3c,Dc064f1b51eb4f1f0,Dc08dca31f6dadc56,D408359032323441c,D407766924df2f198,D408d9bc535dc6796,D40830f6b76391786,D408c0d3ff711bf26,D40534c4dc28a3a40,D408e837b263a281a,D407f2075aa334230}",
+    "I1",
+    "I39",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D7ff8000000000000,D4000000000000000,D4014000000000000,D4028000000000000,D4028000000000000,D7ff8000000000000,D0,D402c000000000000,D3ff0000000000000,D402c000000000000,D7ff8000000000000,D4032000000000000,D4010000000000000,D7ff8000000000000,D7ff8000000000000,D4028000000000000,D7ff8000000000000,D401c000000000000,D0,D4008000000000000}",
+    "I1",
+    "I19",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000}",
+    "I1",
+    "I29",
+    "D4049000000000000",
+    "Xleg",
+    "Xrem",
+    "Xks",
+    "N",
+    "Z0"
+   ]
+  }
+ ],
+ "samples_per_entry": 1500,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D",
+   "args": [
+    {
+     "one_of": [
+      "N",
+      "VD{}",
+      "VD{D4008000000000000}",
+      "VD{D7ff8000000000000}",
+      "VD{D8000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000}",
+      "VD{D4000000000000000,D3ff0000000000000}",
+      "VD{D0,D8000000000000000}",
+      "VD{D8000000000000000,D0}",
+      "VD{D3ff0000000000000,D7ff8000000000000}",
+      "VD{D7ff8000000000000,D7ff8000000000000}",
+      "VD{D7ff8000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D4014000000000000,D3ff0000000000000,D4010000000000000,D4000000000000000,D4008000000000000}",
+      "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D7ff0000000000000,Dfff0000000000000}",
+      "VD{Dfff0000000000000,D7ff0000000000000,D3ff0000000000000}",
+      "VD{D7ff0000000000000,D7ff8000000000000}",
+      "VD{D7fefffffffffffff,D7fefffffffffffff}",
+      "VD{Dffefffffffffffff,D7fefffffffffffff,D0}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a,D3fe0000000000000,D3fe3333333333333}",
+      "VD{D4008000000000000,D7ff8000000000000,Dbff0000000000000,D7ff8000000000000,D4000000000000000}",
+      "VD{D8000000000000000,D8000000000000000,D0,D0}",
+      "VD{D1a56e1fc2f8f359,D1,D8000000000000001}",
+      "VD{D401c000000000000,Dc004000000000000,D400a000000000000,D0,D4026000000000000,Dc020000000000000}",
+      "VD{D4000000000000000,D4000000000000000}",
+      "VD{D7ff8000000000000,D8000000000000000,D0,D7ff8000000000000,D7ff0000000000000,Dfff0000000000000}",
+      "VD{Dbff0000000000000,D3ff0000000000000}",
+      "VD{D3ff0000000000000,Dbff0000000000000,D0}",
+      "VD{D0,Dc01c000000000000,Dc022000000000000,D4022000000000000,D0,D4010000000000000,D4008000000000000,D401c000000000000,D4000000000000000,Dc014000000000000,Dc008000000000000,Dbff0000000000000,D4014000000000000,Dc022000000000000,Dc000000000000000,D4014000000000000}",
+      "VD{D7ff8000000000000,D8000000000000000,D8000000000000000,D400c000000000000,Dfff0000000000000,D7ff8000000000000,Dc01d000000000000,Dfff0000000000000,D7ff0000000000000,D7ff8000000000000,D3ff0000000000000,D7ff8000000000000,D7ff0000000000000,D0,D3ff0000000000000,D7ff0000000000000,D7ff0000000000000,D4000000000000000,D7ff0000000000000,D8000000000000000,D400c000000000000,D0,D400c000000000000,D400c000000000000,D0}",
+      "VD{Dc083df8854d1fd10,Dc084175c5cb4d39e,Dc07612ce09ba867e,D4083bdf9d3702294,Dc08306463c23677b,Dc0881b2e435b5883,Dc0891655347bb712,Dc08cd111bcbffad3,Dc07c0defee6f9fd4,D40623499ed04a5c0,D40840a9c638bed34,Dc075263eaf6bd0fa,Dc0704b12fd2f7fe2,Dc07a70806ac76008,Dc07866cd5785d7c6,D40815951eb4d74da,D40587f2a05a4b940,Dc07e329b73c9ddf2,Dc0888df6dc18b20c,D4081bcf1efeec9a4,D4079e4972d4c52f8,D4084890b92ca074a,Dc0805f93dfcf79cc,D4056bd50a0673380,D408a2be40ce2a0c6,D40672c86f0e2c8d8,D408bd77690de11c4,Dc084cbd809fd5f8c,D408db01a7f138ef0,Dc08bc14877024c3c,Dc064f1b51eb4f1f0,Dc08dca31f6dadc56,D408359032323441c,D407766924df2f198,D408d9bc535dc6796,D40830f6b76391786,D408c0d3ff711bf26,D40534c4dc28a3a40,D408e837b263a281a,D407f2075aa334230}",
+      "VD{D7ff8000000000000,D4000000000000000,D4014000000000000,D4028000000000000,D4028000000000000,D7ff8000000000000,D0,D402c000000000000,D3ff0000000000000,D402c000000000000,D7ff8000000000000,D4032000000000000,D4010000000000000,D7ff8000000000000,D7ff8000000000000,D4028000000000000,D7ff8000000000000,D401c000000000000,D0,D4008000000000000}",
+      "VD{D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000,D0,D8000000000000000}"
+     ]
+    },
+    {
+     "one_of": [
+      "I-1",
+      "I0",
+      "I0",
+      "I1",
+      "I2",
+      "I3"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6"
+     ]
+    },
+    {
+     "one_of": [
+      "D4059000000000000",
+      "D1a56e1fc2f8f359",
+      "D1",
+      "D4049000000000000",
+      "D4039000000000000",
+      "D4052c00000000000",
+      "D4058f9999999999a",
+      "D4024000000000000",
+      "D4056800000000000",
+      "D4040a66666666666",
+      "D3ff0000000000000",
+      "D0",
+      "D7ff8000000000000",
+      "D4059400000000000"
+     ]
+    },
+    {
+     "one_of": [
+      "Xleg",
+      "Xleg",
+      "Xleg",
+      "Xr1"
+     ]
+    },
+    {
+     "one_of": [
+      "Xrem",
+      "Xrem",
+      "Xrem",
+      "Xmax"
+     ]
+    },
+    {
+     "one_of": [
+      "Xks",
+      "Xks",
+      "Xks",
+      "Xodd"
+     ]
+    },
+    {
+     "one_of": [
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "Z0",
+      "Z0",
+      "Z0",
+      "Z1"
+     ]
+    }
+   ]
+  }
+ ]
+}
