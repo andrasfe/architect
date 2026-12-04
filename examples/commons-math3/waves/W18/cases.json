@@ -1,0 +1,435 @@
+{
+ "_doc": "Cases for R110-R113 (wave W18): the order checks on double arrays of length 0 to 3 (sorted either way, ties, signed zeros, infinities, NaN, subnormals) and null, both directions and null, strict or not, abort or not; checkPositive and checkNotNaN on arrays with zeros of both signs, negatives, NaN, infinities, a subnormal; checkNonNegative on long arrays with Long.MIN_VALUE and MAX_VALUE; long[][] that are rectangular or not, empty, with empty rows, negatives and null rows; checkEqualLength on int and double arrays of lengths 0 to 3 and null. Written-out cases: ties, decreasing ties, signed zeros in strict order, a NaN before a positive, a negative zero, a null and a ragged long[][], a negative in a later row.",
+ "domain": {
+  "doubles": [
+   "0.0"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.checkOrder([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;ZZ)Z",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D7ff8000000000000}",
+    "Xinc",
+    "Z1",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.checkOrder([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;Z)V",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000,D3fe0000000000000}",
+    "Xinc",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.checkOrder([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;ZZ)Z",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4000000000000000}",
+    "Xinc",
+    "Z1",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.checkOrder([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;ZZ)Z",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4000000000000000}",
+    "Xinc",
+    "Z0",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.isMonotonic([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;Z)Z",
+   "args": [
+    "VD{D4008000000000000,D4000000000000000,D4000000000000000}",
+    "Xdec",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.checkOrder([D)V",
+   "args": [
+    "VD{D0,D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.checkPositive([D)V",
+   "args": [
+    "VD{D7ff8000000000000,D4000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.checkPositive([D)V",
+   "args": [
+    "VD{D3ff0000000000000,D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.checkRectangular([[J)V",
+   "args": [
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.checkRectangular([[J)V",
+   "args": [
+    "V[J{VJ{J1,J2},VJ{J3}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.checkNonNegative([[J)V",
+   "args": [
+    "V[J{VJ{J1,J2},VJ{J3,J-4}}"
+   ]
+  }
+ ],
+ "samples_per_entry": 120,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.checkOrder([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;ZZ)Z",
+   "args": [
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D3ff0000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{D4008000000000000,D4000000000000000,D3ff0000000000000}",
+      "VD{D3ff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D4000000000000000,D4000000000000000,D3ff0000000000000}",
+      "VD{D3ff0000000000000,D4008000000000000,D4000000000000000}",
+      "VD{D0,D8000000000000000}",
+      "VD{D8000000000000000,D0,D3ff0000000000000}",
+      "VD{Dfff0000000000000,D0,D7ff0000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000,Dfff0000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+      "VD{D7ff8000000000000}",
+      "VD{D1,D0}",
+      "VD{Dbff0000000000000,Dc000000000000000,Dc000000000000000,Dc008000000000000}",
+      "VD{D4014000000000000,D4014000000000000}",
+      "VD{D7e37e43c8800759c,D7e37e43c8800759c,Dfe37e43c8800759c}",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "Xinc",
+      "Xdec",
+      "Xinc",
+      "Xdec",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "Z0",
+      "Z1"
+     ]
+    },
+    {
+     "one_of": [
+      "Z0",
+      "Z1"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.isMonotonic([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;Z)Z",
+   "args": [
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D3ff0000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{D4008000000000000,D4000000000000000,D3ff0000000000000}",
+      "VD{D3ff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D4000000000000000,D4000000000000000,D3ff0000000000000}",
+      "VD{D3ff0000000000000,D4008000000000000,D4000000000000000}",
+      "VD{D0,D8000000000000000}",
+      "VD{D8000000000000000,D0,D3ff0000000000000}",
+      "VD{Dfff0000000000000,D0,D7ff0000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000,Dfff0000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+      "VD{D7ff8000000000000}",
+      "VD{D1,D0}",
+      "VD{Dbff0000000000000,Dc000000000000000,Dc000000000000000,Dc008000000000000}",
+      "VD{D4014000000000000,D4014000000000000}",
+      "VD{D7e37e43c8800759c,D7e37e43c8800759c,Dfe37e43c8800759c}",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "Xinc",
+      "Xdec",
+      "Xinc",
+      "Xdec",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "Z0",
+      "Z1"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.checkOrder([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;Z)V",
+   "args": [
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D3ff0000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{D4008000000000000,D4000000000000000,D3ff0000000000000}",
+      "VD{D3ff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D4000000000000000,D4000000000000000,D3ff0000000000000}",
+      "VD{D3ff0000000000000,D4008000000000000,D4000000000000000}",
+      "VD{D0,D8000000000000000}",
+      "VD{D8000000000000000,D0,D3ff0000000000000}",
+      "VD{Dfff0000000000000,D0,D7ff0000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000,Dfff0000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+      "VD{D7ff8000000000000}",
+      "VD{D1,D0}",
+      "VD{Dbff0000000000000,Dc000000000000000,Dc000000000000000,Dc008000000000000}",
+      "VD{D4014000000000000,D4014000000000000}",
+      "VD{D7e37e43c8800759c,D7e37e43c8800759c,Dfe37e43c8800759c}",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "Xinc",
+      "Xdec",
+      "Xinc",
+      "Xdec",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "Z0",
+      "Z1"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.checkOrder([D)V",
+   "args": [
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D3ff0000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{D4008000000000000,D4000000000000000,D3ff0000000000000}",
+      "VD{D3ff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D4000000000000000,D4000000000000000,D3ff0000000000000}",
+      "VD{D3ff0000000000000,D4008000000000000,D4000000000000000}",
+      "VD{D0,D8000000000000000}",
+      "VD{D8000000000000000,D0,D3ff0000000000000}",
+      "VD{Dfff0000000000000,D0,D7ff0000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000,Dfff0000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+      "VD{D7ff8000000000000}",
+      "VD{D1,D0}",
+      "VD{Dbff0000000000000,Dc000000000000000,Dc000000000000000,Dc008000000000000}",
+      "VD{D4014000000000000,D4014000000000000}",
+      "VD{D7e37e43c8800759c,D7e37e43c8800759c,Dfe37e43c8800759c}",
+      "N"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.checkPositive([D)V",
+   "args": [
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D3ff0000000000000,D4000000000000000}",
+      "VD{D3ff0000000000000,D0}",
+      "VD{D8000000000000000,D3ff0000000000000}",
+      "VD{D4000000000000000,Dbff0000000000000}",
+      "VD{D7ff8000000000000,D3ff0000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D0}",
+      "VD{D1}",
+      "VD{D7ff0000000000000,D3ff0000000000000}",
+      "VD{Dfff0000000000000}",
+      "VD{D7ff8000000000000}",
+      "N"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.checkNotNaN([D)V",
+   "args": [
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D3ff0000000000000,D4000000000000000}",
+      "VD{D3ff0000000000000,D0}",
+      "VD{D8000000000000000,D3ff0000000000000}",
+      "VD{D4000000000000000,Dbff0000000000000}",
+      "VD{D7ff8000000000000,D3ff0000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D0}",
+      "VD{D1}",
+      "VD{D7ff0000000000000,D3ff0000000000000}",
+      "VD{Dfff0000000000000}",
+      "VD{D7ff8000000000000}",
+      "N"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.checkNonNegative([J)V",
+   "args": [
+    {
+     "one_of": [
+      "VJ{}",
+      "VJ{J0}",
+      "VJ{J1,J2,J3}",
+      "VJ{J1,J-1}",
+      "VJ{J-9223372036854775808}",
+      "VJ{J9223372036854775807,J0}",
+      "N"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.checkNonNegative([[J)V",
+   "args": [
+    {
+     "one_of": [
+      "V[J{}",
+      "V[J{VJ{}}",
+      "V[J{VJ{J1,J2},VJ{J3,J4}}",
+      "V[J{VJ{J1,J2},VJ{J3}}",
+      "V[J{VJ{J1},VJ{J-1}}",
+      "V[J{VJ{J0,J0,J0}}",
+      "V[J{VJ{J1,J2},N}",
+      "V[J{N,VJ{J1}}",
+      "V[J{VJ{J5},VJ{J6},VJ{J7,J8}}",
+      "V[J{VJ{},VJ{}}",
+      "V[J{VJ{J-5,J1},VJ{J2,J3}}",
+      "N"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.checkRectangular([[J)V",
+   "args": [
+    {
+     "one_of": [
+      "V[J{}",
+      "V[J{VJ{}}",
+      "V[J{VJ{J1,J2},VJ{J3,J4}}",
+      "V[J{VJ{J1,J2},VJ{J3}}",
+      "V[J{VJ{J1},VJ{J-1}}",
+      "V[J{VJ{J0,J0,J0}}",
+      "V[J{VJ{J1,J2},N}",
+      "V[J{N,VJ{J1}}",
+      "V[J{VJ{J5},VJ{J6},VJ{J7,J8}}",
+      "V[J{VJ{},VJ{}}",
+      "V[J{VJ{J-5,J1},VJ{J2,J3}}",
+      "N"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.checkEqualLength([I[IZ)Z",
+   "args": [
+    {
+     "one_of": [
+      "VI{}",
+      "VI{I1}",
+      "VI{I1,I2}",
+      "VI{I1,I2,I3}",
+      "VI{I-1,I0,I1}",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "VI{}",
+      "VI{I1}",
+      "VI{I1,I2}",
+      "VI{I1,I2,I3}",
+      "VI{I-1,I0,I1}",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "Z0",
+      "Z1"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.checkEqualLength([I[I)V",
+   "args": [
+    {
+     "one_of": [
+      "VI{}",
+      "VI{I1}",
+      "VI{I1,I2}",
+      "VI{I1,I2,I3}",
+      "VI{I-1,I0,I1}",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "VI{}",
+      "VI{I1}",
+      "VI{I1,I2}",
+      "VI{I1,I2,I3}",
+      "VI{I-1,I0,I1}",
+      "N"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.checkEqualLength([D[D)V",
+   "args": [
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D3ff0000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000}",
+      "VD{D7ff8000000000000,D3ff0000000000000,D4000000000000000}",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D3ff0000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000}",
+      "VD{D7ff8000000000000,D3ff0000000000000,D4000000000000000}",
+      "N"
+     ]
+    }
+   ]
+  }
+ ]
+}

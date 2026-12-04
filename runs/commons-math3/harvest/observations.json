@@ -67,6 +67,13 @@
     "open": "a null key; a key of a class other than Long, Integer, Character, String, Double and BigInteger; a count or sum past the long range; every query but getCount and getUniqueCount on a table holding a zero or negative count (getMode on positive counts is pinned whatever the sum) (incrementValue accepts any increment; the Javadoc speaks of frequencies); the receiver after a merge that throws",
     "value": "pinned exactly: the table of keys and long counts after each mutation; counts, the number of keys, the sum, percentages as double quotients, cumulative counts in the table's order, the mode"
   },
+  "MathArrays argument checks (W18)": {
+    "effects": "none on the arguments",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: NonMonotonicSequenceException, NotStrictlyPositiveException, NotANumberException, NotPositiveException, NullArgumentException (checkRectangular), DimensionMismatchException",
+    "open": "an empty or null array, an array whose only breaks involve or follow a NaN, or a null direction in the order checks; a null array elsewhere except checkRectangular; a null row; checkPositive on a NaN with no entry at or below 0 (nothing or NotStrictlyPositiveException)",
+    "value": "pinned: whether the order checks pass (true or nothing) or fail (false; a break before the first NaN fails), whether the other checks pass"
+  },
   "MathArrays helpers (W8)": {
     "arguments": "pinned: left as they were; scaleInPlace changes exactly its own array",
     "effects": "none",

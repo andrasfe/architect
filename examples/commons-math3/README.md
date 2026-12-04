@@ -24,6 +24,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W15 | `SemiVariance`: evaluate, downside and upside, against the mean or a cutoff, on a whole array or a range | 6 | N31, split: N32 `Semis` |
 | W16 | `Covariance`: covariance of two arrays, bias-corrected or not | 2 | N33, split: N34 `CoMoments` |
 | W17 | `Skewness`: evaluate on a whole array or a range | 2 | N35, split: N36 `Skews` |
+| W18 | `MathArrays` argument checks: order, sign, NaN, shape, lengths | 12 | N37, split: N38 `Scans` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -413,6 +414,22 @@ end past `Integer.MAX_VALUE`, the bits of a NaN result, the receiver's state. Th
 the arithmetic into one child with no state, N36 `Skews`; nothing changes where R109 pins the
 outcome, and the per-call `Mean` object is gone (19074 cases compared with the original, no
 difference).
+
+## Wave W18 (`waves/W18/`, split `scripted/N37-propose/`)
+
+R110–R113 (Javadoc of `MathArrays`, E1701–E1712) state its argument checks (Mono.lean):
+`checkOrder` and `isMonotonic` give `NonMonotonicSequenceException` when the check aborts
+and false when not where two adjacent entries before the first NaN break the order asked,
+and on an array without NaN that nothing breaks, true (or nothing); `checkPositive` throws
+`NotStrictlyPositiveException` for an entry at or below 0 (on a NaN with none at or below 0,
+which the Javadoc rejects and the original lets pass, either is allowed); `checkNotNaN`,
+`checkNonNegative` on `long[]` and `long[][]`, `checkRectangular` (`NullArgumentException`
+for null) and the `int[]` and void `double[]` forms of `checkEqualLength`. Left open: empty
+or null arrays, breaks that involve or follow a NaN and null directions in the order checks,
+other null arrays, null rows. The split of N37 keeps every throw in the rewritten methods of
+`MathArrays` and moves the scans into one child with no state, N38 `Scans` (first entry out
+of order, at or below 0, NaN, or negative); outcomes are the same wherever the roots pin
+them (20525 cases compared with the original, no difference).
 
 ## The first split (`scripted/N0-propose/`)
 

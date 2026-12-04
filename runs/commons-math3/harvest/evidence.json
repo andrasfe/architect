@@ -2552,6 +2552,138 @@
       ],
       "quote": "This default implementation calls {@link #clear}, then invokes {@link #increment} in a loop over the the input array, and then uses {@link #getResult} to compute the return value. <p> Note that this implementation changes the internal state of the statistic. Its side effects are the same as invoking {@link #clear} and then {@link #incrementAll(double[])}.</p> <p> Implementations may override this method with a more efficient and possibly more accurate implementation that works directly with the input array.</p> <p> If the array is null, a MathIllegalArgumentException is thrown.</p> @param values input array @return the value of the statistic applied to the input array @throws MathIllegalArgumentException if values is null @see org.apache.commons.math3.stat.descriptive.UnivariateStatistic#evaluate(double[])",
       "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1701",
+      "kind": "javadoc",
+      "lines": [
+        463,
+        473
+      ],
+      "quote": "Check that the given array is sorted. @param val Values. @param dir Ordering direction. @param strict Whether the order should be strict. @param abort Whether to throw an exception if the check fails. @return {@code true} if the array is sorted. @throws NonMonotonicSequenceException if the array is not sorted and {@code abort} is {@code true}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1702",
+      "kind": "javadoc",
+      "lines": [
+        376,
+        383
+      ],
+      "quote": "Check that an array is monotonically increasing or decreasing. @param val Values. @param dir Ordering direction. @param strict Whether the order should be strict. @return {@code true} if sorted, {@code false} otherwise.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1703",
+      "kind": "javadoc",
+      "lines": [
+        527,
+        535
+      ],
+      "quote": "Check that the given array is sorted. @param val Values. @param dir Ordering direction. @param strict Whether the order should be strict. @throws NonMonotonicSequenceException if the array is not sorted. @since 2.2",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1704",
+      "kind": "javadoc",
+      "lines": [
+        541,
+        547
+      ],
+      "quote": "Check that the given array is sorted in strictly increasing order. @param val Values. @throws NonMonotonicSequenceException if the array is not sorted. @since 2.2",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1705",
+      "kind": "javadoc",
+      "lines": [
+        572,
+        579
+      ],
+      "quote": "Check that all entries of the input array are strictly positive. @param in Array to be tested @throws NotStrictlyPositiveException if any entries of the array are not strictly positive. @since 3.1",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1706",
+      "kind": "javadoc",
+      "lines": [
+        589,
+        595
+      ],
+      "quote": "Check that no entry of the input array is {@code NaN}. @param in Array to be tested. @throws NotANumberException if an entry is {@code NaN}. @since 3.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1707",
+      "kind": "javadoc",
+      "lines": [
+        605,
+        611
+      ],
+      "quote": "Check that all entries of the input array are >= 0. @param in Array to be tested @throws NotPositiveException if any array entries are less than 0. @since 3.1",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1708",
+      "kind": "javadoc",
+      "lines": [
+        621,
+        627
+      ],
+      "quote": "Check all entries of the input array are >= 0. @param in Array to be tested @throws NotPositiveException if any array entries are less than 0. @since 3.1",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1709",
+      "kind": "javadoc",
+      "lines": [
+        552,
+        559
+      ],
+      "quote": "Throws DimensionMismatchException if the input array is not rectangular. @param in array to be tested @throws NullArgumentException if input array is null @throws DimensionMismatchException if input array is not rectangular @since 3.1",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1710",
+      "kind": "javadoc",
+      "lines": [
+        426,
+        436
+      ],
+      "quote": "Check that both arrays have the same length. @param a Array. @param b Array. @param abort Whether to throw an exception if the check fails. @return {@code true} if the arrays have the same length. @throws DimensionMismatchException if the lengths differ and {@code abort} is {@code true}. @since 3.6",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1711",
+      "kind": "javadoc",
+      "lines": [
+        450,
+        457
+      ],
+      "quote": "Check that both arrays have the same length. @param a Array. @param b Array. @throws DimensionMismatchException if the lengths differ. @since 3.6",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1712",
+      "kind": "javadoc",
+      "lines": [
+        412,
+        419
+      ],
+      "quote": "Check that both arrays have the same length. @param a Array. @param b Array. @throws DimensionMismatchException if the lengths differ. @since 3.6",
+      "source": "main"
     }
   ]
 }

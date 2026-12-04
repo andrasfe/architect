@@ -37,6 +37,10 @@
       "cases": "harvest/waves/W17/cases.json",
       "oracle_class": "examples.math3.w17.SkewOracle"
     },
+    "W18": {
+      "cases": "harvest/waves/W18/cases.json",
+      "oracle_class": "examples.math3.w18.CheckOracle"
+    },
     "W2": {
       "cases": "harvest/waves/W2/cases.json",
       "oracle_class": "examples.math3.w2.CountingOracle"
@@ -360,6 +364,106 @@
       "lean": "harvest/waves/W1/statements/R11.lean",
       "oracle_sources": [
         "harvest/waves/W1/oracle/examples/math3/w1/CheckedOracle.java"
+      ]
+    },
+    "R110": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W18/lean/Mono.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.checkOrder([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;ZZ)Z",
+        "org.apache.commons.math3.util.MathArrays.isMonotonic([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;Z)Z",
+        "org.apache.commons.math3.util.MathArrays.checkOrder([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;Z)V",
+        "org.apache.commons.math3.util.MathArrays.checkOrder([D)V"
+      ],
+      "evidence": [
+        "E1701",
+        "E1702",
+        "E1703",
+        "E1704"
+      ],
+      "group": "W18",
+      "lean": "harvest/waves/W18/statements/R110.lean",
+      "oracle_sources": [
+        "harvest/waves/W18/oracle/examples/math3/w18/CheckOracle.java"
+      ]
+    },
+    "R111": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W18/lean/Mono.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.checkPositive([D)V",
+        "org.apache.commons.math3.util.MathArrays.checkNotNaN([D)V"
+      ],
+      "evidence": [
+        "E1705",
+        "E1706"
+      ],
+      "group": "W18",
+      "lean": "harvest/waves/W18/statements/R111.lean",
+      "oracle_sources": [
+        "harvest/waves/W18/oracle/examples/math3/w18/CheckOracle.java"
+      ]
+    },
+    "R112": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W18/lean/Mono.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.checkNonNegative([J)V",
+        "org.apache.commons.math3.util.MathArrays.checkNonNegative([[J)V",
+        "org.apache.commons.math3.util.MathArrays.checkRectangular([[J)V"
+      ],
+      "evidence": [
+        "E1707",
+        "E1708",
+        "E1709"
+      ],
+      "group": "W18",
+      "lean": "harvest/waves/W18/statements/R112.lean",
+      "oracle_sources": [
+        "harvest/waves/W18/oracle/examples/math3/w18/CheckOracle.java"
+      ]
+    },
+    "R113": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W18/lean/Mono.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.checkEqualLength([I[IZ)Z",
+        "org.apache.commons.math3.util.MathArrays.checkEqualLength([I[I)V",
+        "org.apache.commons.math3.util.MathArrays.checkEqualLength([D[D)V"
+      ],
+      "evidence": [
+        "E1710",
+        "E1711",
+        "E1712"
+      ],
+      "group": "W18",
+      "lean": "harvest/waves/W18/statements/R113.lean",
+      "oracle_sources": [
+        "harvest/waves/W18/oracle/examples/math3/w18/CheckOracle.java"
       ]
     },
     "R12": {

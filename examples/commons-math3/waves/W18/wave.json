@@ -1,0 +1,286 @@
+{
+  "_doc": "Wave W18 of the Commons Math system run: the argument checks of MathArrays (order, sign, NaN, shape, lengths).",
+  "name": "W18",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.util.MathArrays.checkEqualLength([D[D)V",
+      "org.apache.commons.math3.util.MathArrays.checkEqualLength([I[I)V",
+      "org.apache.commons.math3.util.MathArrays.checkEqualLength([I[IZ)Z",
+      "org.apache.commons.math3.util.MathArrays.checkNonNegative([J)V",
+      "org.apache.commons.math3.util.MathArrays.checkNonNegative([[J)V",
+      "org.apache.commons.math3.util.MathArrays.checkNotNaN([D)V",
+      "org.apache.commons.math3.util.MathArrays.checkOrder([D)V",
+      "org.apache.commons.math3.util.MathArrays.checkOrder([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;Z)V",
+      "org.apache.commons.math3.util.MathArrays.checkOrder([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;ZZ)Z",
+      "org.apache.commons.math3.util.MathArrays.checkPositive([D)V",
+      "org.apache.commons.math3.util.MathArrays.checkRectangular([[J)V",
+      "org.apache.commons.math3.util.MathArrays.isMonotonic([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;Z)Z"
+    ],
+    "types": [
+      "org.apache.commons.math3.util.MathArrays",
+      "org.apache.commons.math3.util.MathArrays$OrderDirection",
+      "org.apache.commons.math3.exception.NonMonotonicSequenceException",
+      "org.apache.commons.math3.exception.NotStrictlyPositiveException",
+      "org.apache.commons.math3.exception.NotANumberException",
+      "org.apache.commons.math3.exception.NotPositiveException",
+      "org.apache.commons.math3.exception.NullArgumentException",
+      "org.apache.commons.math3.exception.DimensionMismatchException",
+      "org.apache.commons.math3.exception.MathIllegalArgumentException"
+    ],
+    "observers": [],
+    "exceptions": [
+      "org.apache.commons.math3.exception.NonMonotonicSequenceException",
+      "org.apache.commons.math3.exception.NotStrictlyPositiveException",
+      "org.apache.commons.math3.exception.NotANumberException",
+      "org.apache.commons.math3.exception.NotPositiveException",
+      "org.apache.commons.math3.exception.NullArgumentException",
+      "org.apache.commons.math3.exception.DimensionMismatchException",
+      "org.apache.commons.math3.exception.MathIllegalArgumentException"
+    ]
+  },
+  "group": {
+    "oracle_class": "examples.math3.w18.CheckOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R110": {
+      "lean": "statements/R110.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "lean/Mono.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.checkOrder([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;ZZ)Z",
+        "org.apache.commons.math3.util.MathArrays.isMonotonic([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;Z)Z",
+        "org.apache.commons.math3.util.MathArrays.checkOrder([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;Z)V",
+        "org.apache.commons.math3.util.MathArrays.checkOrder([D)V"
+      ],
+      "evidence": [
+        "E1701",
+        "E1702",
+        "E1703",
+        "E1704"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w18/CheckOracle.java"
+      ]
+    },
+    "R111": {
+      "lean": "statements/R111.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "lean/Mono.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.checkPositive([D)V",
+        "org.apache.commons.math3.util.MathArrays.checkNotNaN([D)V"
+      ],
+      "evidence": [
+        "E1705",
+        "E1706"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w18/CheckOracle.java"
+      ]
+    },
+    "R112": {
+      "lean": "statements/R112.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "lean/Mono.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.checkNonNegative([J)V",
+        "org.apache.commons.math3.util.MathArrays.checkNonNegative([[J)V",
+        "org.apache.commons.math3.util.MathArrays.checkRectangular([[J)V"
+      ],
+      "evidence": [
+        "E1707",
+        "E1708",
+        "E1709"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w18/CheckOracle.java"
+      ]
+    },
+    "R113": {
+      "lean": "statements/R113.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "lean/Mono.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.checkEqualLength([I[IZ)Z",
+        "org.apache.commons.math3.util.MathArrays.checkEqualLength([I[I)V",
+        "org.apache.commons.math3.util.MathArrays.checkEqualLength([D[D)V"
+      ],
+      "evidence": [
+        "E1710",
+        "E1711",
+        "E1712"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w18/CheckOracle.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E1701",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        463,
+        473
+      ],
+      "quote": "Check that the given array is sorted. @param val Values. @param dir Ordering direction. @param strict Whether the order should be strict. @param abort Whether to throw an exception if the check fails. @return {@code true} if the array is sorted. @throws NonMonotonicSequenceException if the array is not sorted and {@code abort} is {@code true}."
+    },
+    {
+      "id": "E1702",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        376,
+        383
+      ],
+      "quote": "Check that an array is monotonically increasing or decreasing. @param val Values. @param dir Ordering direction. @param strict Whether the order should be strict. @return {@code true} if sorted, {@code false} otherwise."
+    },
+    {
+      "id": "E1703",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        527,
+        535
+      ],
+      "quote": "Check that the given array is sorted. @param val Values. @param dir Ordering direction. @param strict Whether the order should be strict. @throws NonMonotonicSequenceException if the array is not sorted. @since 2.2"
+    },
+    {
+      "id": "E1704",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        541,
+        547
+      ],
+      "quote": "Check that the given array is sorted in strictly increasing order. @param val Values. @throws NonMonotonicSequenceException if the array is not sorted. @since 2.2"
+    },
+    {
+      "id": "E1705",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        572,
+        579
+      ],
+      "quote": "Check that all entries of the input array are strictly positive. @param in Array to be tested @throws NotStrictlyPositiveException if any entries of the array are not strictly positive. @since 3.1"
+    },
+    {
+      "id": "E1706",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        589,
+        595
+      ],
+      "quote": "Check that no entry of the input array is {@code NaN}. @param in Array to be tested. @throws NotANumberException if an entry is {@code NaN}. @since 3.4"
+    },
+    {
+      "id": "E1707",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        605,
+        611
+      ],
+      "quote": "Check that all entries of the input array are >= 0. @param in Array to be tested @throws NotPositiveException if any array entries are less than 0. @since 3.1"
+    },
+    {
+      "id": "E1708",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        621,
+        627
+      ],
+      "quote": "Check all entries of the input array are >= 0. @param in Array to be tested @throws NotPositiveException if any array entries are less than 0. @since 3.1"
+    },
+    {
+      "id": "E1709",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        552,
+        559
+      ],
+      "quote": "Throws DimensionMismatchException if the input array is not rectangular. @param in array to be tested @throws NullArgumentException if input array is null @throws DimensionMismatchException if input array is not rectangular @since 3.1"
+    },
+    {
+      "id": "E1710",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        426,
+        436
+      ],
+      "quote": "Check that both arrays have the same length. @param a Array. @param b Array. @param abort Whether to throw an exception if the check fails. @return {@code true} if the arrays have the same length. @throws DimensionMismatchException if the lengths differ and {@code abort} is {@code true}. @since 3.6"
+    },
+    {
+      "id": "E1711",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        450,
+        457
+      ],
+      "quote": "Check that both arrays have the same length. @param a Array. @param b Array. @throws DimensionMismatchException if the lengths differ. @since 3.6"
+    },
+    {
+      "id": "E1712",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        412,
+        419
+      ],
+      "quote": "Check that both arrays have the same length. @param a Array. @param b Array. @throws DimensionMismatchException if the lengths differ. @since 3.6"
+    }
+  ],
+  "observations": {
+    "MathArrays argument checks (W18)": {
+      "value": "pinned: whether the order checks pass (true or nothing) or fail (false; a break before the first NaN fails), whether the other checks pass",
+      "exception type": "pinned exactly: NonMonotonicSequenceException, NotStrictlyPositiveException, NotANumberException, NotPositiveException, NullArgumentException (checkRectangular), DimensionMismatchException",
+      "open": "an empty or null array, an array whose only breaks involve or follow a NaN, or a null direction in the order checks; a null array elsewhere except checkRectangular; a null row; checkPositive on a NaN with no entry at or below 0 (nothing or NotStrictlyPositiveException)",
+      "exception message": "free (unobservable channel)",
+      "effects": "none on the arguments"
+    }
+  }
+}
