@@ -112,6 +112,13 @@
     "open": "maxUlps = 0 with the same double or the two zeros (the Javadoc counts -1 doubles between, so false; the code says true), checkFinite of a null array",
     "value": "pinned bit for bit (doubles as Double.equals, booleans and ints exactly; compareTo by the sign of its result): the distance in ulps on the bit patterns, |y - x| and the relative difference in Java double arithmetic, the reduce and representableDelta formulas"
   },
+  "Precision.round, MathUtils.normalizeAngle (W22)": {
+    "effects": "none",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: IllegalArgumentException for an invalid rounding mode on a finite x, ArithmeticException for ROUND_UNNECESSARY when rounding is needed",
+    "open": "where the exact value of x and the decimal Double.toString prints for it round differently, either; |scale| > 400; the bits of NaN results",
+    "value": "pinned bit for bit: round as BigDecimal's rounding of x at that scale and mode, a zero carrying the sign of x, NaN for NaN and x for an infinite x; normalizeAngle as a - 2π·floor((a + π - center)/2π)"
+  },
   "SemiVariance evaluate (W15)": {
     "effects": "none on the arguments",
     "exception message": "free (unobservable channel)",

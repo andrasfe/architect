@@ -1,0 +1,53 @@
+{
+  "kind": "split",
+  "rationale": "Precision.round on doubles builds a BigDecimal from Double.toString(x) inside a try block and tells NaN and infinity apart by catching the NumberFormatException that BigDecimal throws for them; the MATH-1089 sign fix sits after the conversion; an invalid rounding mode surfaces as BigDecimal's own IllegalArgumentException. MathUtils.normalizeAngle goes through FastMath for floor and \u03c0. The split moves the special cases into the glue, checked up front (NaN, infinity, the mode range, the sign of a zero result), and the decimal rounding of a finite value into one child with no state, N46 Decimals, which reads x as Double.toString prints it (the original's reading) and rounds with java.math.RoundingMode; normalizeAngle uses Math.floor and Math.PI, which are the same doubles. Beyond 400 places either way the glue passes 400 (the same rounding: a double's decimal has at most 341 places and every double is below 10^309), where the original built a decimal of that many digits or overflowed BigDecimal's scale. round(x, scale) keeps delegating with ROUND_HALF_UP. Outcomes are the same wherever the roots pin them. One change, where the roots leave it open (|scale| > 400): a huge scale now gives its rounding at once instead of running out of memory or throwing ArithmeticException for BigDecimal's scale overflow.",
+  "glue": {
+    "sources": [],
+    "classes": [],
+    "rewrites": {
+      "org.apache.commons.math3.util.Precision": {
+        "public static double round(double x, int scale, int roundingMethod)": "if (Double.isNaN(x)) {\n    return Double.NaN;\n}\nif (Double.isInfinite(x)) {\n    return x;\n}\nif (roundingMethod < 0 || roundingMethod > 7) {\n    throw new IllegalArgumentException(\"Invalid rounding mode\");\n}\n// beyond 400 places either way the rounding is the same as at 400: a double's decimal has\n// at most 341 places, and every double is below 10^309 in magnitude\nfinal double rounded = Decimals.round(x, Math.max(-400, Math.min(400, scale)), roundingMethod);\n// MATH-1089: a value rounded to zero keeps the sign of x\nreturn rounded == 0.0 ? 0.0 * x : rounded;"
+      },
+      "org.apache.commons.math3.util.MathUtils": {
+        "public static double normalizeAngle(double a, double center)": "return a - TWO_PI * Math.floor((a + Math.PI - center) / TWO_PI);"
+      }
+    }
+  },
+  "children": {
+    "N46": {
+      "interface": [
+        "org.apache.commons.math3.util.Decimals.round(DII)D"
+      ],
+      "owns": [
+        "the decimal rounding of a finite double (Double.toString's decimal, BigDecimal's rounding modes)"
+      ],
+      "contract": {
+        "lean": "contracts/Decimals.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W22/lean/Dec.lean"
+        ],
+        "cases": "contracts/decimals.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Decimals.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.util.Decimals"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/DecimalsOracle.java"
+    ],
+    "class": "examples.math3.w22.DecimalsOracle"
+  }
+}

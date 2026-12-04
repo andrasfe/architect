@@ -3267,6 +3267,39 @@
       ],
       "quote": "Get a hashCode for the 2D vector. <p> All NaN values have the same hash code.</p> @return a hash code value for this object",
       "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "id": "E2101",
+      "kind": "javadoc",
+      "lines": [
+        413,
+        421
+      ],
+      "quote": "Rounds the given value to the specified number of decimal places. The value is rounded using the {@link BigDecimal#ROUND_HALF_UP} method. @param x Value to round. @param scale Number of digits to the right of the decimal point. @return the rounded value. @since 1.1 (previously in {@code MathUtils}, moved as of version 3.0)",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "id": "E2102",
+      "kind": "javadoc",
+      "lines": [
+        426,
+        442
+      ],
+      "quote": "Rounds the given value to the specified number of decimal places. The value is rounded using the given method which is any method defined in {@link BigDecimal}. If {@code x} is infinite or {@code NaN}, then the value of {@code x} is returned unchanged, regardless of the other parameters. @param x Value to round. @param scale Number of digits to the right of the decimal point. @param roundingMethod Rounding method as defined in {@link BigDecimal}. @return the rounded value. @throws ArithmeticException if {@code roundingMethod == ROUND_UNNECESSARY} and the specified scaling operation would require rounding. @throws IllegalArgumentException if {@code roundingMethod} does not represent a valid rounding mode. @since 1.1 (previously in {@code MathUtils}, moved as of version 3.0)",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathUtils.java",
+      "id": "E2103",
+      "kind": "javadoc",
+      "lines": [
+        90,
+        108
+      ],
+      "quote": "Normalize an angle in a 2&pi; wide interval around a center value. <p>This method has three main uses:</p> <ul> <li>normalize an angle between 0 and 2&pi;:<br/> {@code a = MathUtils.normalizeAngle(a, FastMath.PI);}</li> <li>normalize an angle between -&pi; and +&pi;<br/> {@code a = MathUtils.normalizeAngle(a, 0.0);}</li> <li>compute the angle between two defining angular positions:<br> {@code angle = MathUtils.normalizeAngle(end, start) - start;}</li> </ul> <p>Note that due to numerical accuracy and since &pi; cannot be represented exactly, the result interval is <em>closed</em>, it cannot be half-closed as would be more satisfactory in a purely mathematical view.</p> @param a angle to normalize @param center center of the desired 2&pi; interval for the result @return a-2k&pi; with integer k and center-&pi; &lt;= a-2k&pi; &lt;= center+&pi; @since 1.2",
+      "source": "main"
     }
   ]
 }

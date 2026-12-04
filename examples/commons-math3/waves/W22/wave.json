@@ -1,0 +1,114 @@
+{
+  "_doc": "Wave W22 of the Commons Math system run: Precision.round on doubles (decimal rounding with BigDecimal's modes) and MathUtils.normalizeAngle.",
+  "name": "W22",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.util.MathUtils.normalizeAngle(DD)D",
+      "org.apache.commons.math3.util.Precision.round(DI)D",
+      "org.apache.commons.math3.util.Precision.round(DII)D"
+    ],
+    "types": [
+      "org.apache.commons.math3.util.Precision",
+      "org.apache.commons.math3.util.MathUtils",
+      "java.lang.ArithmeticException",
+      "java.lang.IllegalArgumentException"
+    ],
+    "observers": [],
+    "exceptions": [
+      "java.lang.ArithmeticException",
+      "java.lang.IllegalArgumentException"
+    ]
+  },
+  "group": {
+    "oracle_class": "examples.math3.w22.RoundOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R125": {
+      "lean": "statements/R125.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "lean/Dec.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.Precision.round(DII)D",
+        "org.apache.commons.math3.util.Precision.round(DI)D"
+      ],
+      "evidence": [
+        "E2101",
+        "E2102"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w22/RoundOracle.java"
+      ]
+    },
+    "R126": {
+      "lean": "statements/R126.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "lean/Dec.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathUtils.normalizeAngle(DD)D"
+      ],
+      "evidence": [
+        "E2103"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w22/RoundOracle.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E2101",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "lines": [
+        413,
+        421
+      ],
+      "quote": "Rounds the given value to the specified number of decimal places. The value is rounded using the {@link BigDecimal#ROUND_HALF_UP} method. @param x Value to round. @param scale Number of digits to the right of the decimal point. @return the rounded value. @since 1.1 (previously in {@code MathUtils}, moved as of version 3.0)"
+    },
+    {
+      "id": "E2102",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "lines": [
+        426,
+        442
+      ],
+      "quote": "Rounds the given value to the specified number of decimal places. The value is rounded using the given method which is any method defined in {@link BigDecimal}. If {@code x} is infinite or {@code NaN}, then the value of {@code x} is returned unchanged, regardless of the other parameters. @param x Value to round. @param scale Number of digits to the right of the decimal point. @param roundingMethod Rounding method as defined in {@link BigDecimal}. @return the rounded value. @throws ArithmeticException if {@code roundingMethod == ROUND_UNNECESSARY} and the specified scaling operation would require rounding. @throws IllegalArgumentException if {@code roundingMethod} does not represent a valid rounding mode. @since 1.1 (previously in {@code MathUtils}, moved as of version 3.0)"
+    },
+    {
+      "id": "E2103",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathUtils.java",
+      "lines": [
+        90,
+        108
+      ],
+      "quote": "Normalize an angle in a 2&pi; wide interval around a center value. <p>This method has three main uses:</p> <ul> <li>normalize an angle between 0 and 2&pi;:<br/> {@code a = MathUtils.normalizeAngle(a, FastMath.PI);}</li> <li>normalize an angle between -&pi; and +&pi;<br/> {@code a = MathUtils.normalizeAngle(a, 0.0);}</li> <li>compute the angle between two defining angular positions:<br> {@code angle = MathUtils.normalizeAngle(end, start) - start;}</li> </ul> <p>Note that due to numerical accuracy and since &pi; cannot be represented exactly, the result interval is <em>closed</em>, it cannot be half-closed as would be more satisfactory in a purely mathematical view.</p> @param a angle to normalize @param center center of the desired 2&pi; interval for the result @return a-2k&pi; with integer k and center-&pi; &lt;= a-2k&pi; &lt;= center+&pi; @since 1.2"
+    }
+  ],
+  "observations": {
+    "Precision.round, MathUtils.normalizeAngle (W22)": {
+      "value": "pinned bit for bit: round as BigDecimal's rounding of x at that scale and mode, a zero carrying the sign of x, NaN for NaN and x for an infinite x; normalizeAngle as a - 2\u03c0\u00b7floor((a + \u03c0 - center)/2\u03c0)",
+      "exception type": "pinned exactly: IllegalArgumentException for an invalid rounding mode on a finite x, ArithmeticException for ROUND_UNNECESSARY when rounding is needed",
+      "open": "where the exact value of x and the decimal Double.toString prints for it round differently, either; |scale| > 400; the bits of NaN results",
+      "exception message": "free (unobservable channel)",
+      "effects": "none"
+    }
+  }
+}
