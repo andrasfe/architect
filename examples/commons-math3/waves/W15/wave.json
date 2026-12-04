@@ -1,0 +1,190 @@
+{
+  "_doc": "Wave W15 of the Commons Math system run: the evaluate methods of SemiVariance (stat.descriptive.moment): downside and upside semivariance of a whole array or a range against its mean or a cutoff.",
+  "name": "W15",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([D)D",
+      "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DD)D",
+      "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DDLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;)D",
+      "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DDLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;ZII)D",
+      "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DII)D",
+      "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;)D"
+    ],
+    "types": [
+      "org.apache.commons.math3.stat.descriptive.moment.SemiVariance",
+      "org.apache.commons.math3.stat.descriptive.moment.SemiVariance$Direction",
+      "org.apache.commons.math3.exception.NullArgumentException",
+      "org.apache.commons.math3.exception.NotPositiveException",
+      "org.apache.commons.math3.exception.NumberIsTooLargeException"
+    ],
+    "observers": [],
+    "exceptions": [
+      "org.apache.commons.math3.exception.NullArgumentException",
+      "org.apache.commons.math3.exception.NotPositiveException",
+      "org.apache.commons.math3.exception.NumberIsTooLargeException"
+    ]
+  },
+  "group": {
+    "oracle_class": "examples.math3.w15.SemiOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R105": {
+      "lean": "statements/R105.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "harvest/waves/W13/lean/Sums.lean",
+        "lean/SemiV.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DII)D"
+      ],
+      "evidence": [
+        "E1401",
+        "E1402",
+        "E1407"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w15/SemiOracle.java"
+      ]
+    },
+    "R106": {
+      "lean": "statements/R106.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "harvest/waves/W13/lean/Sums.lean",
+        "lean/SemiV.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;)D",
+        "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DD)D",
+        "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DDLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;)D"
+      ],
+      "evidence": [
+        "E1403",
+        "E1404",
+        "E1405",
+        "E1407"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w15/SemiOracle.java"
+      ]
+    },
+    "R107": {
+      "lean": "statements/R107.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "harvest/waves/W13/lean/Sums.lean",
+        "lean/SemiV.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DDLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;ZII)D"
+      ],
+      "evidence": [
+        "E1406",
+        "E1407"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w15/SemiOracle.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E1401",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/UnivariateStatistic.java",
+      "lines": [
+        28,
+        34
+      ],
+      "quote": "Returns the result of evaluating the statistic over the input array. @param values input array @return the value of the statistic applied to the input array @throws MathIllegalArgumentException if values is null"
+    },
+    {
+      "id": "E1402",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/moment/SemiVariance.java",
+      "lines": [
+        172,
+        185
+      ],
+      "quote": "<p>Returns the {@link SemiVariance} of the designated values against the mean, using instance properties varianceDirection and biasCorrection.</p> <p>Returns <code>NaN</code> if the array is empty and throws <code>IllegalArgumentException</code> if the array is null.</p> @param values the input array @param start index of the first array element to include @param length the number of elements to include @return the SemiVariance @throws MathIllegalArgumentException if the parameters are not valid"
+    },
+    {
+      "id": "E1403",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/moment/SemiVariance.java",
+      "lines": [
+        194,
+        203
+      ],
+      "quote": "This method calculates {@link SemiVariance} for the entire array against the mean, using the current value of the biasCorrection instance property. @param values the input array @param direction the {@link Direction} of the semivariance @return the SemiVariance @throws MathIllegalArgumentException if values is null"
+    },
+    {
+      "id": "E1404",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/moment/SemiVariance.java",
+      "lines": [
+        210,
+        221
+      ],
+      "quote": "<p>Returns the {@link SemiVariance} of the designated values against the cutoff, using instance properties variancDirection and biasCorrection.</p> <p>Returns <code>NaN</code> if the array is empty and throws <code>MathIllegalArgumentException</code> if the array is null.</p> @param values the input array @param cutoff the reference point @return the SemiVariance @throws MathIllegalArgumentException if values is null"
+    },
+    {
+      "id": "E1405",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/moment/SemiVariance.java",
+      "lines": [
+        227,
+        239
+      ],
+      "quote": "<p>Returns the {@link SemiVariance} of the designated values against the cutoff in the given direction, using the current value of the biasCorrection instance property.</p> <p>Returns <code>NaN</code> if the array is empty and throws <code>MathIllegalArgumentException</code> if the array is null.</p> @param values the input array @param cutoff the reference point @param direction the {@link Direction} of the semivariance @return the SemiVariance @throws MathIllegalArgumentException if values is null"
+    },
+    {
+      "id": "E1406",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/moment/SemiVariance.java",
+      "lines": [
+        246,
+        262
+      ],
+      "quote": "<p>Returns the {@link SemiVariance} of the designated values against the cutoff in the given direction with the provided bias correction.</p> <p>Returns <code>NaN</code> if the array is empty and throws <code>IllegalArgumentException</code> if the array is null.</p> @param values the input array @param cutoff the reference point @param direction the {@link Direction} of the semivariance @param corrected the BiasCorrection flag @param start index of the first array element to include @param length the number of elements to include @return the SemiVariance @throws MathIllegalArgumentException if the parameters are not valid"
+    },
+    {
+      "id": "E1407",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/moment/SemiVariance.java",
+      "lines": [
+        27,
+        53
+      ],
+      "quote": "<p>Computes the semivariance of a set of values with respect to a given cutoff value. We define the <i>downside semivariance</i> of a set of values <code>x</code> against the <i>cutoff value</i> <code>cutoff</code> to be <br/> <code>&Sigma; (x[i] - target)<sup>2</sup> / df</code> <br/> where the sum is taken over all <code>i</code> such that <code>x[i] < cutoff</code> and <code>df</code> is the length of <code>x</code> (non-bias-corrected) or one less than this number (bias corrected). The <i>upside semivariance</i> is defined similarly, with the sum taken over values of <code>x</code> that exceed the cutoff value.</p> <p>The cutoff value defaults to the mean, bias correction defaults to <code>true</code> and the \"variance direction\" (upside or downside) defaults to downside. The variance direction and bias correction may be set using property setters or their values can provided as parameters to {@link #evaluate(double[], double, Direction, boolean, int, int)}.</p> <p>If the input array is null, <code>evaluate</code> methods throw <code>IllegalArgumentException.</code> If the array has length 1, <code>0</code> is returned, regardless of the value of the <code>cutoff.</code> <p><strong>Note that this class is not intended to be threadsafe.</strong> If multiple threads access an instance of this class concurrently, and one or more of these threads invoke property setters, external synchronization must be provided to ensure correct results.</p> @since 2.1"
+    }
+  ],
+  "observations": {
+    "SemiVariance evaluate (W15)": {
+      "value": "pinned bit for bit where the Javadoc's semivariance (the range only, values strictly below or above the cutoff, NaN for none, 0 for one) and the original's agree; either where they differ (the original reads start .. length - 1 of a range, takes the whole array in evaluate(values, start, length), takes values equal to the cutoff and NaN in the downside sum, and decides the NaN and 0 cases by the array's length)",
+      "exception type": "pinned exactly: NullArgumentException, NotPositiveException, NumberIsTooLargeException for the range",
+      "open": "the bits of a NaN result; a null array in the forms with a cutoff and no range; a null direction once the array and the range have passed their checks; a range end past Integer.MAX_VALUE; the receiver's state after the call",
+      "exception message": "free (unobservable channel)",
+      "effects": "none on the arguments"
+    }
+  }
+}

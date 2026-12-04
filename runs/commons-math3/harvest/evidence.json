@@ -2409,6 +2409,83 @@
       ],
       "quote": "Returns the minimum of the entries in the specified portion of the input array, or <code>Double.NaN</code> if the designated subarray is empty. <p> Throws <code>MathIllegalArgumentException</code> if the array is null or the array index parameters are not valid.</p> <p> <ul> <li>The result is <code>NaN</code> iff all values are <code>NaN</code> (i.e. <code>NaN</code> values have no impact on the value of the statistic).</li> <li>If any of the values equals <code>Double.NEGATIVE_INFINITY</code>, the result is <code>Double.NEGATIVE_INFINITY.</code></li> </ul> </p> @param values the input array @param begin index of the first array element to include @param length the number of elements to include @return the minimum of the values or Double.NaN if length = 0 @throws MathIllegalArgumentException if the array is null or the array index parameters are not valid",
       "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/descriptive/UnivariateStatistic.java",
+      "id": "E1401",
+      "kind": "javadoc",
+      "lines": [
+        28,
+        34
+      ],
+      "quote": "Returns the result of evaluating the statistic over the input array. @param values input array @return the value of the statistic applied to the input array @throws MathIllegalArgumentException if values is null",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/descriptive/moment/SemiVariance.java",
+      "id": "E1402",
+      "kind": "javadoc",
+      "lines": [
+        172,
+        185
+      ],
+      "quote": "<p>Returns the {@link SemiVariance} of the designated values against the mean, using instance properties varianceDirection and biasCorrection.</p> <p>Returns <code>NaN</code> if the array is empty and throws <code>IllegalArgumentException</code> if the array is null.</p> @param values the input array @param start index of the first array element to include @param length the number of elements to include @return the SemiVariance @throws MathIllegalArgumentException if the parameters are not valid",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/descriptive/moment/SemiVariance.java",
+      "id": "E1403",
+      "kind": "javadoc",
+      "lines": [
+        194,
+        203
+      ],
+      "quote": "This method calculates {@link SemiVariance} for the entire array against the mean, using the current value of the biasCorrection instance property. @param values the input array @param direction the {@link Direction} of the semivariance @return the SemiVariance @throws MathIllegalArgumentException if values is null",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/descriptive/moment/SemiVariance.java",
+      "id": "E1404",
+      "kind": "javadoc",
+      "lines": [
+        210,
+        221
+      ],
+      "quote": "<p>Returns the {@link SemiVariance} of the designated values against the cutoff, using instance properties variancDirection and biasCorrection.</p> <p>Returns <code>NaN</code> if the array is empty and throws <code>MathIllegalArgumentException</code> if the array is null.</p> @param values the input array @param cutoff the reference point @return the SemiVariance @throws MathIllegalArgumentException if values is null",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/descriptive/moment/SemiVariance.java",
+      "id": "E1405",
+      "kind": "javadoc",
+      "lines": [
+        227,
+        239
+      ],
+      "quote": "<p>Returns the {@link SemiVariance} of the designated values against the cutoff in the given direction, using the current value of the biasCorrection instance property.</p> <p>Returns <code>NaN</code> if the array is empty and throws <code>MathIllegalArgumentException</code> if the array is null.</p> @param values the input array @param cutoff the reference point @param direction the {@link Direction} of the semivariance @return the SemiVariance @throws MathIllegalArgumentException if values is null",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/descriptive/moment/SemiVariance.java",
+      "id": "E1406",
+      "kind": "javadoc",
+      "lines": [
+        246,
+        262
+      ],
+      "quote": "<p>Returns the {@link SemiVariance} of the designated values against the cutoff in the given direction with the provided bias correction.</p> <p>Returns <code>NaN</code> if the array is empty and throws <code>IllegalArgumentException</code> if the array is null.</p> @param values the input array @param cutoff the reference point @param direction the {@link Direction} of the semivariance @param corrected the BiasCorrection flag @param start index of the first array element to include @param length the number of elements to include @return the SemiVariance @throws MathIllegalArgumentException if the parameters are not valid",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/descriptive/moment/SemiVariance.java",
+      "id": "E1407",
+      "kind": "javadoc",
+      "lines": [
+        27,
+        53
+      ],
+      "quote": "<p>Computes the semivariance of a set of values with respect to a given cutoff value. We define the <i>downside semivariance</i> of a set of values <code>x</code> against the <i>cutoff value</i> <code>cutoff</code> to be <br/> <code>&Sigma; (x[i] - target)<sup>2</sup> / df</code> <br/> where the sum is taken over all <code>i</code> such that <code>x[i] < cutoff</code> and <code>df</code> is the length of <code>x</code> (non-bias-corrected) or one less than this number (bias corrected). The <i>upside semivariance</i> is defined similarly, with the sum taken over values of <code>x</code> that exceed the cutoff value.</p> <p>The cutoff value defaults to the mean, bias correction defaults to <code>true</code> and the \"variance direction\" (upside or downside) defaults to downside. The variance direction and bias correction may be set using property setters or their values can provided as parameters to {@link #evaluate(double[], double, Direction, boolean, int, int)}.</p> <p>If the input array is null, <code>evaluate</code> methods throw <code>IllegalArgumentException.</code> If the array has length 1, <code>0</code> is returned, regardless of the value of the <code>cutoff.</code> <p><strong>Note that this class is not intended to be threadsafe.</strong> If multiple threads access an instance of this class concurrently, and one or more of these threads invoke property setters, external synchronization must be provided to ensure correct results.</p> @since 2.1",
+      "source": "main"
     }
   ]
 }

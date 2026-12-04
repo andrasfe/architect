@@ -1,0 +1,61 @@
+{
+  "kind": "split",
+  "rationale": "SemiVariance's evaluate methods disagree with their own Javadoc: on a range the six-argument form reads the elements start .. length - 1 and divides by length, evaluate(values, start, length) takes the mean of the range and then the semivariance of the whole array, the NaN and 0 cases look at the array's length instead of the range's, and the downside sum also takes values equal to the cutoff (an infinite value against an equal cutoff gives NaN) and NaN values. The roots read the Javadoc's \"empty\" and \"length 1\" cases as the range's and allow either answer where the Javadoc's and the original's values differ, and pin the result where they agree. The split follows the Javadoc everywhere: the glue keeps the argument rules, written once in SemiArgs (null array, then the range as before, then a null direction; a null array, or a null direction after valid arguments, now throws NullArgumentException), and the cases of each entry (the receiver's direction and correction, the mean of the range as the default cutoff), and one child with no state, N32 Semis, computes the two-pass mean of a range and the semivariance of a range as the Javadoc defines it. The whole-array evaluate(values) inherited from AbstractUnivariateStatistic keeps calling the rewritten range form. Results are the same bit for bit wherever the roots pin them. Changes, all where the roots allow them: inner ranges use their own elements and length; values equal to the cutoff and NaN no longer enter the downside sum; the NaN and 0 cases follow the range's length; a null array in the forms with a cutoff throws NullArgumentException instead of a NullPointerException; a null direction throws NullArgumentException (the original threw NullPointerException, or ignored it for fewer than two values); a range end past Integer.MAX_VALUE throws NumberIsTooLargeException. The exceptions carry the original's arguments, and their messages the original's English wording (SemiWording, which has no translations; a null direction, which the original never reported, gets the exception's default message).",
+  "glue": {
+    "sources": [
+      "glue/SemiArgs.java",
+      "glue/SemiWording.java"
+    ],
+    "classes": [
+      "org.apache.commons.math3.stat.descriptive.moment.SemiArgs",
+      "org.apache.commons.math3.stat.descriptive.moment.SemiWording"
+    ],
+    "rewrites": {
+      "org.apache.commons.math3.stat.descriptive.moment.SemiVariance": {
+        "public double evaluate(final double[] values, final int start, final int length)": "SemiArgs.range(values, start, length);\nfinal double m = length > 0 ? Semis.mean(values, start, length) : Double.NaN;\nSemiArgs.present(values, varianceDirection);\nreturn Semis.semi(values, m, varianceDirection, biasCorrected, start, length);",
+        "public double evaluate(final double[] values, Direction direction)": "SemiArgs.present(values, direction);\nfinal double m = values.length > 0 ? Semis.mean(values, 0, values.length) : Double.NaN;\nreturn Semis.semi(values, m, direction, biasCorrected, 0, values.length);",
+        "public double evaluate(final double[] values, final double cutoff)": "SemiArgs.present(values, varianceDirection);\nreturn Semis.semi(values, cutoff, varianceDirection, biasCorrected, 0, values.length);",
+        "public double evaluate(final double[] values, final double cutoff, final Direction direction)": "SemiArgs.present(values, direction);\nreturn Semis.semi(values, cutoff, direction, biasCorrected, 0, values.length);",
+        "public double evaluate (final double[] values, final double cutoff, final Direction direction,\n            final boolean corrected, final int start, final int length)": "SemiArgs.range(values, start, length);\nSemiArgs.present(values, direction);\nreturn Semis.semi(values, cutoff, direction, corrected, start, length);"
+      }
+    }
+  },
+  "children": {
+    "N32": {
+      "interface": [
+        "org.apache.commons.math3.stat.descriptive.moment.Semis.mean([DII)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Semis.semi([DDLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;ZII)D"
+      ],
+      "owns": [
+        "the arithmetic of the semivariance of a range of a double array against a cutoff, and the mean of a range"
+      ],
+      "contract": {
+        "lean": "contracts/Semis.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W12/lean/Mom.lean",
+          "harvest/waves/W13/lean/Sums.lean",
+          "harvest/waves/W15/lean/SemiV.lean"
+        ],
+        "cases": "contracts/semis.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Semis.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.stat.descriptive.moment.Semis"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/SemisOracle.java"
+    ],
+    "class": "examples.math3.w15.SemisOracle"
+  }
+}

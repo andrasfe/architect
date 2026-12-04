@@ -1,0 +1,413 @@
+{
+ "_doc": "Cases for R105-R107 (wave W15): SemiVariance (bias-corrected or not, downside or upside receivers) on value arrays of length 0 to 5 (NaN, both infinities, equal values, values that cancel, 1e300, signed zeros) and null, cutoffs including NaN, both infinities and 1e300, both directions and null, both corrections, ranges with start and length from -1 to 6 and Integer.MAX_VALUE. Written-out cases: a range end past Integer.MAX_VALUE, inner ranges (where the original reads the wrong elements or the whole array), the whole array as a range, an infinite value against an equal cutoff, null arrays and directions, an empty array.",
+ "domain": {
+  "doubles": [
+   "0.0"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DII)D",
+   "args": [
+    "Xsv:1d",
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "I2147483647",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DII)D",
+   "args": [
+    "Xsv:1d",
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000,D4014000000000000}",
+    "I1",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DDLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;ZII)D",
+   "args": [
+    "Xsv:1d",
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000,D4014000000000000}",
+    "D4008000000000000",
+    "Xdown",
+    "Z1",
+    "I2",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DDLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;ZII)D",
+   "args": [
+    "Xsv:1d",
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000,D4014000000000000}",
+    "D4008000000000000",
+    "Xup",
+    "Z0",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DDLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;ZII)D",
+   "args": [
+    "Xsv:1d",
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000,D4014000000000000}",
+    "D4008000000000000",
+    "Xup",
+    "Z1",
+    "I0",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DD)D",
+   "args": [
+    "Xsv:1d",
+    "VD{D7ff0000000000000,D3ff0000000000000}",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DD)D",
+   "args": [
+    "Xsv:1u",
+    "N",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;)D",
+   "args": [
+    "Xsv:1u",
+    "N",
+    "Xdown"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;)D",
+   "args": [
+    "Xsv:1u",
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([D)D",
+   "args": [
+    "Xsv:0d",
+    "VD{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([D)D",
+   "args": [
+    "Xsv:0d",
+    "N"
+   ]
+  }
+ ],
+ "samples_per_entry": 150,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([D)D",
+   "receivers": [
+    "Xsv:1d",
+    "Xsv:0d",
+    "Xsv:1u",
+    "Xsv:0u"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D4004000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{D4008000000000000,D3ff0000000000000,D4000000000000000,D4018000000000000}",
+      "VD{D4000000000000000,D4000000000000000,D4000000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+      "VD{Dfff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a}",
+      "VD{D7e37e43c8800759c,Dfe37e43c8800759c,D7e37e43c8800759c}",
+      "VD{D8000000000000000,D0,D8000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000,D4014000000000000}",
+      "VD{D4014000000000000,Dbff0000000000000,D0,D4000000000000000,Dc008000000000000}",
+      "N"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DII)D",
+   "receivers": [
+    "Xsv:1d",
+    "Xsv:0d",
+    "Xsv:1u",
+    "Xsv:0u"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D4004000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{D4008000000000000,D3ff0000000000000,D4000000000000000,D4018000000000000}",
+      "VD{D4000000000000000,D4000000000000000,D4000000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+      "VD{Dfff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a}",
+      "VD{D7e37e43c8800759c,Dfe37e43c8800759c,D7e37e43c8800759c}",
+      "VD{D8000000000000000,D0,D8000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000,D4014000000000000}",
+      "VD{D4014000000000000,Dbff0000000000000,D0,D4000000000000000,Dc008000000000000}",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I1",
+      "I2",
+      "I-1",
+      "I6",
+      "I2147483647"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I1",
+      "I2",
+      "I-1",
+      "I6",
+      "I2147483647"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;)D",
+   "receivers": [
+    "Xsv:1d",
+    "Xsv:0d",
+    "Xsv:1u",
+    "Xsv:0u"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D4004000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{D4008000000000000,D3ff0000000000000,D4000000000000000,D4018000000000000}",
+      "VD{D4000000000000000,D4000000000000000,D4000000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+      "VD{Dfff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a}",
+      "VD{D7e37e43c8800759c,Dfe37e43c8800759c,D7e37e43c8800759c}",
+      "VD{D8000000000000000,D0,D8000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000,D4014000000000000}",
+      "VD{D4014000000000000,Dbff0000000000000,D0,D4000000000000000,Dc008000000000000}",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "Xup",
+      "Xdown",
+      "Xup",
+      "Xdown",
+      "N"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DD)D",
+   "receivers": [
+    "Xsv:1d",
+    "Xsv:0d",
+    "Xsv:1u",
+    "Xsv:0u"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D4004000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{D4008000000000000,D3ff0000000000000,D4000000000000000,D4018000000000000}",
+      "VD{D4000000000000000,D4000000000000000,D4000000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+      "VD{Dfff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a}",
+      "VD{D7e37e43c8800759c,Dfe37e43c8800759c,D7e37e43c8800759c}",
+      "VD{D8000000000000000,D0,D8000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000,D4014000000000000}",
+      "VD{D4014000000000000,Dbff0000000000000,D0,D4000000000000000,Dc008000000000000}",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D4000000000000000",
+      "D4004000000000000",
+      "Dbff0000000000000",
+      "D7ff8000000000000",
+      "D7ff0000000000000",
+      "Dfff0000000000000",
+      "D7e37e43c8800759c"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DDLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;)D",
+   "receivers": [
+    "Xsv:1d",
+    "Xsv:0d",
+    "Xsv:1u",
+    "Xsv:0u"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D4004000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{D4008000000000000,D3ff0000000000000,D4000000000000000,D4018000000000000}",
+      "VD{D4000000000000000,D4000000000000000,D4000000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+      "VD{Dfff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a}",
+      "VD{D7e37e43c8800759c,Dfe37e43c8800759c,D7e37e43c8800759c}",
+      "VD{D8000000000000000,D0,D8000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000,D4014000000000000}",
+      "VD{D4014000000000000,Dbff0000000000000,D0,D4000000000000000,Dc008000000000000}",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D4000000000000000",
+      "D4004000000000000",
+      "Dbff0000000000000",
+      "D7ff8000000000000",
+      "D7ff0000000000000",
+      "Dfff0000000000000",
+      "D7e37e43c8800759c"
+     ]
+    },
+    {
+     "one_of": [
+      "Xup",
+      "Xdown",
+      "Xup",
+      "Xdown",
+      "N"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DDLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;ZII)D",
+   "receivers": [
+    "Xsv:1d",
+    "Xsv:0d",
+    "Xsv:1u",
+    "Xsv:0u"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D4004000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{D4008000000000000,D3ff0000000000000,D4000000000000000,D4018000000000000}",
+      "VD{D4000000000000000,D4000000000000000,D4000000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+      "VD{Dfff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a}",
+      "VD{D7e37e43c8800759c,Dfe37e43c8800759c,D7e37e43c8800759c}",
+      "VD{D8000000000000000,D0,D8000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000,D4014000000000000}",
+      "VD{D4014000000000000,Dbff0000000000000,D0,D4000000000000000,Dc008000000000000}",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D4000000000000000",
+      "D4004000000000000",
+      "Dbff0000000000000",
+      "D7ff8000000000000",
+      "D7ff0000000000000",
+      "Dfff0000000000000",
+      "D7e37e43c8800759c"
+     ]
+    },
+    {
+     "one_of": [
+      "Xup",
+      "Xdown",
+      "Xup",
+      "Xdown",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "Z1",
+      "Z0"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I1",
+      "I2",
+      "I-1",
+      "I6",
+      "I2147483647"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I1",
+      "I2",
+      "I-1",
+      "I6",
+      "I2147483647"
+     ]
+    }
+   ]
+  }
+ ]
+}
