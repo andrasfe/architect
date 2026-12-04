@@ -28,6 +28,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W19 | `MathArrays.linearCombination` on arrays and on 2, 3 or 4 pairs | 4 | N39, split: N40 `Accurate` |
 | W20 | `Vector3D`: norms, add and subtract (plain and scaled), negate, scalarMultiply, dot and cross products, distances (instance and static), normalize, isNaN, isInfinite, equals, hashCode | 28 | N41, split: N42 `Triples` |
 | W21 | `Vector2D`: norms, add and subtract (plain and scaled), negate, scalarMultiply, dot product, cross product of three points, distances (instance and static), normalize, isNaN, isInfinite, equals, hashCode | 25 | N43, split: N44 `Planar` |
+| W22 | `Precision.round` on doubles (all eight `BigDecimal` rounding modes) and `MathUtils.normalizeAngle` | 3 | N45, split: N46 `Decimals` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -494,6 +495,28 @@ moves the arithmetic on two components into one child with no state, N44 `Planar
 the accurate combination of two products written out for two terms, the hash). Equal
 vectors now share a hash ((0, 0) and (−0, 0)) (35464 cases compared with the original, no
 difference).
+
+## Wave W22 (`waves/W22/`, split `scripted/N45-propose/`)
+
+R125 (Javadoc of `Precision.round`, E2101–E2102) states decimal rounding with
+`BigDecimal`'s eight modes (Dec.lean): NaN for NaN, x for an infinite x,
+`IllegalArgumentException` for an invalid mode on a finite x, `ArithmeticException` for
+`ROUND_UNNECESSARY` when rounding is needed, and a zero carrying the sign of x (MATH-1089).
+The Javadoc rounds "the given value"; the original rounds the decimal `Double.toString`
+prints for it. They part ways where x is a decimal tie in print but not in binary (2.675 is
+2.67499999999999982236431605997495353221893310546875, so 2 places give 2.68 or 2.67), and
+the roots allow both readings, pinning the result wherever they agree. R126 pins
+`MathUtils.normalizeAngle` as the original's formula, a − 2π·floor((a + π − center)/2π)
+(E2103; the Javadoc names no other algorithm, and its interval does not hold for huge
+angles). Left open: |scale| > 400, NaN bits. The split of N45 checks the special cases up
+front in the rewritten `Precision.round` (NaN, infinity, the mode range, the sign of a zero)
+instead of catching the `NumberFormatException` that `BigDecimal` throws for NaN, and moves
+the rounding of a finite value into one child with no state, N46 `Decimals`;
+`normalizeAngle` uses `Math.floor` and `Math.PI`, the same doubles. One change, where the
+roots leave it open: beyond 400 places either way the glue rounds at 400, which gives the
+same result (a double's decimal has at most 341 places, and every double is below 10^309),
+where the original could run out of memory or overflow `BigDecimal`'s scale (37304 cases
+compared with the original, no difference).
 
 ## The first split (`scripted/N0-propose/`)
 

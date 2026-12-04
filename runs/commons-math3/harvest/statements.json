@@ -57,6 +57,10 @@
       "cases": "harvest/waves/W21/cases.json",
       "oracle_class": "examples.math3.w21.V2Oracle"
     },
+    "W22": {
+      "cases": "harvest/waves/W22/cases.json",
+      "oracle_class": "examples.math3.w22.RoundOracle"
+    },
     "W3": {
       "cases": "harvest/waves/W3/cases.json",
       "oracle_class": "examples.math3.w3.BigOracle"
@@ -829,6 +833,50 @@
       "lean": "harvest/waves/W21/statements/R124.lean",
       "oracle_sources": [
         "harvest/waves/W21/oracle/examples/math3/w21/V2Oracle.java"
+      ]
+    },
+    "R125": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W22/lean/Dec.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.Precision.round(DII)D",
+        "org.apache.commons.math3.util.Precision.round(DI)D"
+      ],
+      "evidence": [
+        "E2101",
+        "E2102"
+      ],
+      "group": "W22",
+      "lean": "harvest/waves/W22/statements/R125.lean",
+      "oracle_sources": [
+        "harvest/waves/W22/oracle/examples/math3/w22/RoundOracle.java"
+      ]
+    },
+    "R126": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W22/lean/Dec.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathUtils.normalizeAngle(DD)D"
+      ],
+      "evidence": [
+        "E2103"
+      ],
+      "group": "W22",
+      "lean": "harvest/waves/W22/statements/R126.lean",
+      "oracle_sources": [
+        "harvest/waves/W22/oracle/examples/math3/w22/RoundOracle.java"
       ]
     },
     "R13": {
