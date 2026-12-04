@@ -1,0 +1,186 @@
+{
+ "_doc": "Cases for R109 (wave W17): Skewness.evaluate on arrays of length 0 to 8 (signed zeros, equal values, NaN, both infinities, 1e300 and 1e100, subnormals, values that cancel, negatives) and null, ranges with begin and length from -1 to 5 and Integer.MAX_VALUE. Written-out cases: range ends past Integer.MAX_VALUE, inner ranges, a null array with an empty range, deviations whose cubes overflow, nearly equal values, equal values whose mean is not exact; whole arrays where the range form and the increment path differ (three equal values, 1, 2, 4, 8).",
+ "domain": {
+  "doubles": [
+   "0.0"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Skewness.evaluate([DII)D",
+   "args": [
+    "Xskew:",
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "I2147483647",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Skewness.evaluate([DII)D",
+   "args": [
+    "Xskew:",
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "I1",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Skewness.evaluate([DII)D",
+   "args": [
+    "Xskew:",
+    "VD{D3ff0000000000000,D4000000000000000,D4010000000000000,D4020000000000000,D4030000000000000}",
+    "I1",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Skewness.evaluate([DII)D",
+   "args": [
+    "Xskew:",
+    "VD{D3ff0000000000000,D4000000000000000,D4010000000000000,D4020000000000000,D4030000000000000}",
+    "I0",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Skewness.evaluate([DII)D",
+   "args": [
+    "Xskew:",
+    "N",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Skewness.evaluate([D)D",
+   "args": [
+    "Xskew:",
+    "VD{D6974e718d7d7625a,De974e718d7d7625a,D6974e718d7d7625a,D0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Skewness.evaluate([D)D",
+   "args": [
+    "Xskew:",
+    "VD{D3ff0000000000000,D3ff0000000000001,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Skewness.evaluate([D)D",
+   "args": [
+    "Xskew:",
+    "VD{D3fb999999999999a,D3fb999999999999a,D3fb999999999999a,D3fb999999999999a}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Skewness.evaluate([D)D",
+   "args": [
+    "Xskew:",
+    "VD{D4000000000000000,D4000000000000000,D4000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Skewness.evaluate([D)D",
+   "args": [
+    "Xskew:",
+    "VD{D3ff0000000000000,D4000000000000000,D4010000000000000,D4020000000000000}"
+   ]
+  }
+ ],
+ "samples_per_entry": 250,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Skewness.evaluate([D)D",
+   "receivers": [
+    "Xskew:"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D4004000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4010000000000000}",
+      "VD{D4008000000000000,D3ff0000000000000,D4000000000000000,D4024000000000000}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fe6666666666666}",
+      "VD{D8000000000000000,D0,D8000000000000000}",
+      "VD{D4014000000000000,D4014000000000000,D4014000000000000}",
+      "VD{D4014000000000000,D4014000000000000,D4014000000000000,D4018000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{Dfff0000000000000,D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{D7e37e43c8800759c,Dfe37e43c8800759c,D7e37e43c8800759c}",
+      "VD{D54b249ad2594c37d,D3ff0000000000000,D4000000000000000}",
+      "VD{D1a56e1fc2f8f359,D1,D4000000000000000}",
+      "VD{D4341c37937e08000,D3ff0000000000000,Dc341c37937e08000,D4008000000000000}",
+      "VD{Dbff8000000000000,Dc000000000000000,D3fe0000000000000,D4020000000000000,D3ff0000000000000}",
+      "VD{D4000000000000000,D4010000000000000,D4010000000000000,D4010000000000000,D4014000000000000,D4014000000000000,D401c000000000000,D4022000000000000}",
+      "N"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Skewness.evaluate([DII)D",
+   "receivers": [
+    "Xskew:"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D4004000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4010000000000000}",
+      "VD{D4008000000000000,D3ff0000000000000,D4000000000000000,D4024000000000000}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fe6666666666666}",
+      "VD{D8000000000000000,D0,D8000000000000000}",
+      "VD{D4014000000000000,D4014000000000000,D4014000000000000}",
+      "VD{D4014000000000000,D4014000000000000,D4014000000000000,D4018000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{Dfff0000000000000,D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{D7e37e43c8800759c,Dfe37e43c8800759c,D7e37e43c8800759c}",
+      "VD{D54b249ad2594c37d,D3ff0000000000000,D4000000000000000}",
+      "VD{D1a56e1fc2f8f359,D1,D4000000000000000}",
+      "VD{D4341c37937e08000,D3ff0000000000000,Dc341c37937e08000,D4008000000000000}",
+      "VD{Dbff8000000000000,Dc000000000000000,D3fe0000000000000,D4020000000000000,D3ff0000000000000}",
+      "VD{D4000000000000000,D4010000000000000,D4010000000000000,D4010000000000000,D4014000000000000,D4014000000000000,D401c000000000000,D4022000000000000}",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I-1",
+      "I5",
+      "I2147483647"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I-1",
+      "I5",
+      "I2147483647"
+     ]
+    }
+   ]
+  }
+ ]
+}

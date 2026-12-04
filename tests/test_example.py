@@ -758,6 +758,18 @@ class CommonsMathHarvest(unittest.TestCase):
         self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
         self.assertGreater(e2e["roots_on_hotspot"]["R108"]["free"], 0)    # null arrays
         self.assertEqual(e2e["compare_with_original"]["status"], "same")
+        # wave W17 (Skewness evaluate): N35, argument rules in the glue, arithmetic in N36 Skews
+        r = machine.grow(run, os.path.join(MATH3, "waves", "W17"))
+        self.assertEqual((r["node"], r["entries"]), ("N35", 2))
+        put_work(run, "N35", os.path.join(MATH3, "scripted", "N35-propose"))
+        r = machine.submit(run, "N35", "propose")
+        self.assertEqual(r["result"], "frozen", r)
+        self.assertEqual(machine.run_loop(run)[1], "done")
+        e2e = json.loads(read(run.p("hybrids", "35.json")))["gates"]
+        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 110)))
+        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
+        self.assertGreater(e2e["roots_on_hotspot"]["R109"]["free"], 0)    # whole arrays where the two paths differ, NaN bits
+        self.assertEqual(e2e["compare_with_original"]["status"], "same")
         # every freeze records who approved it and on which gates
         fr = [e for e in run.log_entries() if e["cmd"] in ("freeze", "leaf")]
         self.assertTrue(fr and all(e["approved"]["by"] == "architect" and e["approved"]["gates"] for e in fr), fr)

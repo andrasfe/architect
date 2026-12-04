@@ -1,7 +1,7 @@
 {
   "approval": {
     "by": "architect",
-    "digest": "8841438f2f6cd1e769c4c7f9f37595c3b344d6df2c05bb509851f2eeb9bc88bf",
+    "digest": "a89f0b6425a9932ae94d35d7925f90398f2861eb121de31b1aad3314d336df49",
     "policy": "automatic",
     "statements": {
       "R1": "ff617f231805e05862a4d4a9341f42489881f325f26252c2c6bbc2178a179933",
@@ -15,6 +15,7 @@
       "R106": "f1ae6275c45a6de0765f8f4b1d8f5bdfaa14bf926aed4be3608788dac1970d3e",
       "R107": "ac20f974f3d3c5627b21a1bff2267d3fa84e09ab4825654eff14c547296034f0",
       "R108": "e8be129fe712ac01917a703f3fb937f4abefd85b9669c77553846acfeabb06c0",
+      "R109": "39e44c6399cbba64bb966761844a4e693d95209e4e10c040441e598e5dd8ec5b",
       "R11": "c4cde6e0c91c8130b513a251d3daa7bc8c82af6075162b1bccd66b3b6b4787ea",
       "R12": "281f58b02995a010c45b25df05b0a6a0b2eae20a1246f6392898513027098afa",
       "R13": "c9cd849b0f80b6ddb3f77f2a6f518664543ce208dc45146164b3f5d8d315d4e5",
@@ -178,6 +179,10 @@
     {
       "cases": "harvest/waves/W16/cases.json",
       "oracle_class": "examples.math3.w16.CovOracle"
+    },
+    {
+      "cases": "harvest/waves/W17/cases.json",
+      "oracle_class": "examples.math3.w17.SkewOracle"
     }
   ],
   "channels": {
@@ -440,7 +445,9 @@
         "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DII)D",
         "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;)D",
         "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[D)D",
-        "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[DZ)D"
+        "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[DZ)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Skewness.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Skewness.evaluate([DII)D"
       ],
       "exceptions": [
         "org.apache.commons.math3.exception.MathArithmeticException",
@@ -500,7 +507,8 @@
         "org.apache.commons.math3.stat.descriptive.rank.Min",
         "org.apache.commons.math3.stat.descriptive.moment.SemiVariance",
         "org.apache.commons.math3.stat.descriptive.moment.SemiVariance$Direction",
-        "org.apache.commons.math3.stat.correlation.Covariance"
+        "org.apache.commons.math3.stat.correlation.Covariance",
+        "org.apache.commons.math3.stat.descriptive.moment.Skewness"
       ]
     },
     "evidence": {
@@ -573,6 +581,9 @@
       "E1502": "2776bad2ae2a44105d3cc194011fedaaf325d7b5a2deb00ab20f5cd51467c3bb",
       "E1503": "6014b9b9f887146293c7bf48f2f0b157ab964121e7011ac1fa008cdbd4778e7e",
       "E16": "26a317df1e6fc110c9fd9b1515497e6f80c7bad0f3f928fd7949f6c91f4519c4",
+      "E1601": "716758442425258e0c663650651bb03ac99a7e831480d0b0f1680a489221f702",
+      "E1602": "ee21e78d42e136929f30118f2fbbb12a6fef75d79c2b4a8c3026fff937a2283d",
+      "E1603": "6a75f2c3b1bf42429d4f35ffdff289d675a5ff2bf12c58ef91a8006f89f41b7d",
       "E17": "66e5e70f089143db34d879d26b26ccb8a4d630e3fef53b4fc3f4b18445c441d0",
       "E18": "7d1ae93148f26ca3f3fe9697b2737e3b04d796afd4fba44237cdd70a6145f29c",
       "E19": "66f8d1fb0532269d81e770c46ce4a34e50bd4873adb7f2a251e5edab50f9b57c",
@@ -755,7 +766,7 @@
       "seed": 20261202
     }
   },
-  "decided_on": "173844e18fbae6f0941b30a7702bb17065aa48c060e040272ebd6c7598450fbc",
+  "decided_on": "1b1801201f433b0531ab477d67117d89612fcfcf78352cbe2e2dfe1f56a7ff60",
   "digest_kind": "source-closure-v1",
   "harvest_gates": {
     "elaborate_statement": {
@@ -843,6 +854,9 @@
       "E1502": "ok",
       "E1503": "ok",
       "E16": "ok",
+      "E1601": "ok",
+      "E1602": "ok",
+      "E1603": "ok",
       "E17": "ok",
       "E18": "ok",
       "E19": "ok",
@@ -1113,6 +1127,13 @@
       "exception type": "pinned exactly: NullArgumentException, NotPositiveException, NumberIsTooLargeException for the range",
       "open": "the bits of a NaN result; a null array in the forms with a cutoff and no range; a null direction once the array and the range have passed their checks; a range end past Integer.MAX_VALUE; the receiver's state after the call",
       "value": "pinned bit for bit where the Javadoc's semivariance (the range only, values strictly below or above the cutoff, NaN for none, 0 for one) and the original's agree; either where they differ (the original reads start .. length - 1 of a range, takes the whole array in evaluate(values, start, length), takes values equal to the cutoff and NaN in the downside sum, and decides the NaN and 0 cases by the array's length)"
+    },
+    "Skewness evaluate (W17)": {
+      "effects": "none on the arguments",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned exactly: NullArgumentException, NotPositiveException, NumberIsTooLargeException for the array and the range",
+      "open": "which of the two values on a whole array where they differ; the bits of a NaN result; a range end past Integer.MAX_VALUE; the receiver's state after the call",
+      "value": "pinned bit for bit on a range: NaN for fewer than three values; otherwise n / ((n - 1)(n - 2)) times the sum of the cubed deviations from the two-pass mean over v * sqrt(v), v the corrected two-pass variance; on a whole array, that value or the value of the increment path the inherited Javadoc describes (ThirdMoment, then getResult), pinned where the two are the same"
     },
     "StatUtils descriptive statistics (W5)": {
       "argument arrays": "pinned: left as they were",
@@ -1439,6 +1460,34 @@
       "oracle_class": "examples.math3.w16.CovOracle",
       "oracle_sources": [
         "harvest/waves/W16/oracle/examples/math3/w16/CovOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R109": {
+      "cases": "harvest/waves/W17/cases.json",
+      "check_digest": "b95e387181f2f908198cc231cf57c3bab1edf13c0142ab221e77a3435cc0896a",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "harvest/waves/W13/lean/Sums.lean",
+        "harvest/waves/W17/lean/Skew.lean"
+      ],
+      "digest": "39e44c6399cbba64bb966761844a4e693d95209e4e10c040441e598e5dd8ec5b",
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.moment.Skewness.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Skewness.evaluate([DII)D"
+      ],
+      "evidence": [
+        "E1601",
+        "E1602",
+        "E1603"
+      ],
+      "lean": "harvest/waves/W17/statements/R109.lean",
+      "oracle_class": "examples.math3.w17.SkewOracle",
+      "oracle_sources": [
+        "harvest/waves/W17/oracle/examples/math3/w17/SkewOracle.java"
       ],
       "tier": "check"
     },

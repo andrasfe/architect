@@ -23,6 +23,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W14 | `Max` and `Min`: evaluate on a whole array or a range | 4 | N29, split: N30 `Extremes` |
 | W15 | `SemiVariance`: evaluate, downside and upside, against the mean or a cutoff, on a whole array or a range | 6 | N31, split: N32 `Semis` |
 | W16 | `Covariance`: covariance of two arrays, bias-corrected or not | 2 | N33, split: N34 `CoMoments` |
+| W17 | `Skewness`: evaluate on a whole array or a range | 2 | N35, split: N36 `Skews` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -396,6 +397,22 @@ array (the Javadoc does not say) and the receiver's state. The split of
 N33 keeps the checks in a glue class, `CovArgs`, and moves the arithmetic into one child with
 no state, N34 `CoMoments`; nothing changes, and the per-call `Mean` object is gone (18564
 cases compared with the original, no difference).
+
+## Wave W17 (`waves/W17/`, split `scripted/N35-propose/`)
+
+R109 (Javadoc of `Skewness` and of the inherited `evaluate(values)`, E1601–E1603) states
+`evaluate(values)` and `evaluate(values, begin, length)` bit for bit as the original computes
+them (Skew.lean): the range checks of W5 (`NullArgumentException`, `NotPositiveException`,
+`NumberIsTooLargeException`), NaN for fewer than three values, otherwise n / ((n - 1)(n - 2))
+times the sum of the cubed deviations from the two-pass mean over v·sqrt(v), v the corrected
+two-pass variance. The inherited Javadoc of `evaluate(values)` describes another path (clear,
+`increment` on each value, `getResult`: ThirdMoment's one-pass moments, 0 below a variance of
+10E-20), which differs from the range form in the last bits and on equal values (NaN against
+0); there either value is allowed, and pinned where the two agree. Left open besides: a range
+end past `Integer.MAX_VALUE`, the bits of a NaN result, the receiver's state. The split of N35 keeps the checks in a glue class, `SkewArgs`, and moves
+the arithmetic into one child with no state, N36 `Skews`; nothing changes where R109 pins the
+outcome, and the per-call `Mean` object is gone (19074 cases compared with the original, no
+difference).
 
 ## The first split (`scripted/N0-propose/`)
 

@@ -105,6 +105,13 @@
     "open": "the bits of a NaN result; a null array in the forms with a cutoff and no range; a null direction once the array and the range have passed their checks; a range end past Integer.MAX_VALUE; the receiver's state after the call",
     "value": "pinned bit for bit where the Javadoc's semivariance (the range only, values strictly below or above the cutoff, NaN for none, 0 for one) and the original's agree; either where they differ (the original reads start .. length - 1 of a range, takes the whole array in evaluate(values, start, length), takes values equal to the cutoff and NaN in the downside sum, and decides the NaN and 0 cases by the array's length)"
   },
+  "Skewness evaluate (W17)": {
+    "effects": "none on the arguments",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: NullArgumentException, NotPositiveException, NumberIsTooLargeException for the array and the range",
+    "open": "which of the two values on a whole array where they differ; the bits of a NaN result; a range end past Integer.MAX_VALUE; the receiver's state after the call",
+    "value": "pinned bit for bit on a range: NaN for fewer than three values; otherwise n / ((n - 1)(n - 2)) times the sum of the cubed deviations from the two-pass mean over v * sqrt(v), v the corrected two-pass variance; on a whole array, that value or the value of the increment path the inherited Javadoc describes (ThirdMoment, then getResult), pinned where the two are the same"
+  },
   "StatUtils descriptive statistics (W5)": {
     "argument arrays": "pinned: left as they were",
     "effects": "none",
