@@ -394,7 +394,7 @@ Where the running mean overflows although every product of deviations is finite,
 Javadoc's formula (the sum of the products over n - 1 or n) is allowed too. Left open: a null
 array (the Javadoc does not say) and the receiver's state. The split of
 N33 keeps the checks in a glue class, `CovArgs`, and moves the arithmetic into one child with
-no state, N34 `CoMoments`; nothing changes, and the per-call `Mean` object is gone (18562
+no state, N34 `CoMoments`; nothing changes, and the per-call `Mean` object is gone (18564
 cases compared with the original, no difference).
 
 ## The first split (`scripted/N0-propose/`)
