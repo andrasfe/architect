@@ -21,6 +21,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W12 | `Mean` and `Variance`: evaluate on a whole array or a range, weighted and unweighted, and Variance around a given mean | 12 | N25, split: N26 `Spread` |
 | W13 | `Sum`, `SumOfSquares` and `Product`: evaluate on a whole array or a range, and Sum's weighted forms | 8 | N27, split: N28 `Totals` |
 | W14 | `Max` and `Min`: evaluate on a whole array or a range | 4 | N29, split: N30 `Extremes` |
+| W15 | `SemiVariance`: evaluate, downside and upside, against the mean or a cutoff, on a whole array or a range | 6 | N31, split: N32 `Semis` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -357,6 +358,30 @@ The split of N29 writes the argument rules once in a glue class, `RankArgs`, and
 fold into one child with no state, N30 `Extremes`. Results are the same bit for bit on every
 pinned case (17145 cases compared with the original, no difference). A range end past
 Integer.MAX_VALUE now throws `NumberIsTooLargeException`.
+
+## Wave W15 (`waves/W15/`, split `scripted/N31-propose/`)
+
+`SemiVariance` disagrees with its own Javadoc (E1401–E1407): on a range the six-argument
+evaluate reads the elements start .. length - 1 and divides by length,
+`evaluate(values, start, length)` takes the mean of the range and then the semivariance of
+the whole array, the NaN and 0 cases look at the array's length rather than the range's, and
+the downside sum also takes values equal to the cutoff (an infinite value against an equal
+cutoff gives NaN) and NaN values. R105–R107 (SemiV.lean) state both values, the Javadoc's
+(reading its "if the array is empty" and "length 1" cases as the designated range's) and the
+original's: where they are the same double the result is pinned (as `Double.equals`, so a
+NaN's bits are open), and where they differ either is allowed. The range checks are pinned as
+in W5. Left open: a null array in the forms with a cutoff and no range (the Javadoc says
+`MathIllegalArgumentException`, the original throws `NullPointerException`), a null
+direction once the array and the range have passed their checks, a range end past
+Integer.MAX_VALUE, and the receiver's state.
+
+The split of N31 follows the Javadoc everywhere: the glue keeps the argument rules
+(`SemiArgs`) and each entry's defaults (the receiver's direction and correction, the range's
+mean as the cutoff), and one child with no state, N32 `Semis`, computes the mean of a range
+and the semivariance of a range as the Javadoc defines it. Results are the same wherever the
+roots pin them (18056 cases compared with the original, no difference); inner ranges now use
+their own elements, values equal to the cutoff and NaN no longer enter the downside sum, and a
+null array or direction throws `NullArgumentException`.
 
 ## The first split (`scripted/N0-propose/`)
 

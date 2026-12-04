@@ -91,6 +91,13 @@
     "open": "maxUlps = 0 with the same double or the two zeros (the Javadoc counts -1 doubles between, so false; the code says true), checkFinite of a null array",
     "value": "pinned bit for bit (doubles as Double.equals, booleans and ints exactly; compareTo by the sign of its result): the distance in ulps on the bit patterns, |y - x| and the relative difference in Java double arithmetic, the reduce and representableDelta formulas"
   },
+  "SemiVariance evaluate (W15)": {
+    "effects": "none on the arguments",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: NullArgumentException, NotPositiveException, NumberIsTooLargeException for the range",
+    "open": "the bits of a NaN result; a null array in the forms with a cutoff and no range; a null direction once the array and the range have passed their checks; a range end past Integer.MAX_VALUE; the receiver's state after the call",
+    "value": "pinned bit for bit where the Javadoc's semivariance (the range only, values strictly below or above the cutoff, NaN for none, 0 for one) and the original's agree; either where they differ (the original reads start .. length - 1 of a range, takes the whole array in evaluate(values, start, length), takes values equal to the cutoff and NaN in the downside sum, and decides the NaN and 0 cases by the array's length)"
+  },
   "StatUtils descriptive statistics (W5)": {
     "argument arrays": "pinned: left as they were",
     "effects": "none",

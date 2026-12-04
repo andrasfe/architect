@@ -734,6 +734,18 @@ class CommonsMathHarvest(unittest.TestCase):
         self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
         self.assertGreater(e2e["roots_on_hotspot"]["R103"]["free"], 0)    # range ends past Integer.MAX_VALUE
         self.assertEqual(e2e["compare_with_original"]["status"], "same")
+        # wave W15 (SemiVariance evaluate): N31, the split follows the Javadoc where the original strays
+        r = machine.grow(run, os.path.join(MATH3, "waves", "W15"))
+        self.assertEqual((r["node"], r["entries"]), ("N31", 6))
+        put_work(run, "N31", os.path.join(MATH3, "scripted", "N31-propose"))
+        r = machine.submit(run, "N31", "propose")
+        self.assertEqual(r["result"], "frozen", r)
+        self.assertEqual(machine.run_loop(run)[1], "done")
+        e2e = json.loads(read(run.p("hybrids", "31.json")))["gates"]
+        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 108)))
+        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
+        self.assertGreater(e2e["roots_on_hotspot"]["R107"]["free"], 0)    # where the Javadoc and the original differ
+        self.assertEqual(e2e["compare_with_original"]["status"], "same")
         # every freeze records who approved it and on which gates
         fr = [e for e in run.log_entries() if e["cmd"] in ("freeze", "leaf")]
         self.assertTrue(fr and all(e["approved"]["by"] == "architect" and e["approved"]["gates"] for e in fr), fr)

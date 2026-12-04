@@ -25,6 +25,10 @@
       "cases": "harvest/waves/W14/cases.json",
       "oracle_class": "examples.math3.w14.ExtremeOracle"
     },
+    "W15": {
+      "cases": "harvest/waves/W15/cases.json",
+      "oracle_class": "examples.math3.w15.SemiOracle"
+    },
     "W2": {
       "cases": "harvest/waves/W2/cases.json",
       "oracle_class": "examples.math3.w2.CountingOracle"
@@ -209,6 +213,78 @@
       "lean": "harvest/waves/W14/statements/R104.lean",
       "oracle_sources": [
         "harvest/waves/W14/oracle/examples/math3/w14/ExtremeOracle.java"
+      ]
+    },
+    "R105": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "harvest/waves/W13/lean/Sums.lean",
+        "harvest/waves/W15/lean/SemiV.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DII)D"
+      ],
+      "evidence": [
+        "E1401",
+        "E1402",
+        "E1407"
+      ],
+      "group": "W15",
+      "lean": "harvest/waves/W15/statements/R105.lean",
+      "oracle_sources": [
+        "harvest/waves/W15/oracle/examples/math3/w15/SemiOracle.java"
+      ]
+    },
+    "R106": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "harvest/waves/W13/lean/Sums.lean",
+        "harvest/waves/W15/lean/SemiV.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;)D",
+        "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DD)D",
+        "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DDLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;)D"
+      ],
+      "evidence": [
+        "E1403",
+        "E1404",
+        "E1405",
+        "E1407"
+      ],
+      "group": "W15",
+      "lean": "harvest/waves/W15/statements/R106.lean",
+      "oracle_sources": [
+        "harvest/waves/W15/oracle/examples/math3/w15/SemiOracle.java"
+      ]
+    },
+    "R107": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "harvest/waves/W13/lean/Sums.lean",
+        "harvest/waves/W15/lean/SemiV.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DDLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;ZII)D"
+      ],
+      "evidence": [
+        "E1406",
+        "E1407"
+      ],
+      "group": "W15",
+      "lean": "harvest/waves/W15/statements/R107.lean",
+      "oracle_sources": [
+        "harvest/waves/W15/oracle/examples/math3/w15/SemiOracle.java"
       ]
     },
     "R11": {
