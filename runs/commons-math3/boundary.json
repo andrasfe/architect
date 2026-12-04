@@ -238,7 +238,11 @@
     "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[D)D",
     "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[DII)D",
     "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares.evaluate([D)D",
-    "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares.evaluate([DII)D"
+    "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares.evaluate([DII)D",
+    "org.apache.commons.math3.stat.descriptive.rank.Max.evaluate([D)D",
+    "org.apache.commons.math3.stat.descriptive.rank.Max.evaluate([DII)D",
+    "org.apache.commons.math3.stat.descriptive.rank.Min.evaluate([D)D",
+    "org.apache.commons.math3.stat.descriptive.rank.Min.evaluate([DII)D"
   ],
   "exceptions": [
     "org.apache.commons.math3.exception.MathArithmeticException",
@@ -293,6 +297,8 @@
     "org.apache.commons.math3.stat.descriptive.moment.Variance",
     "org.apache.commons.math3.stat.descriptive.summary.Product",
     "org.apache.commons.math3.stat.descriptive.summary.Sum",
-    "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares"
+    "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares",
+    "org.apache.commons.math3.stat.descriptive.rank.Max",
+    "org.apache.commons.math3.stat.descriptive.rank.Min"
   ]
 }

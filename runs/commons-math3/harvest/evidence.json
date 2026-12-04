@@ -2376,6 +2376,39 @@
       ],
       "quote": "Returns the product of the available values. <p> If there are no values in the dataset, then 1 is returned. If any of the values are <code>NaN</code>, then <code>NaN</code> is returned.</p> <p> <strong>Note that this implementation is not synchronized.</strong> If multiple threads access an instance of this class concurrently, and at least one of the threads invokes the <code>increment()</code> or <code>clear()</code> method, it must be synchronized externally.</p>",
       "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/descriptive/AbstractStorelessUnivariateStatistic.java",
+      "id": "E1301",
+      "kind": "javadoc",
+      "lines": [
+        39,
+        57
+      ],
+      "quote": "This default implementation calls {@link #clear}, then invokes {@link #increment} in a loop over the the input array, and then uses {@link #getResult} to compute the return value. <p> Note that this implementation changes the internal state of the statistic. Its side effects are the same as invoking {@link #clear} and then {@link #incrementAll(double[])}.</p> <p> Implementations may override this method with a more efficient and possibly more accurate implementation that works directly with the input array.</p> <p> If the array is null, a MathIllegalArgumentException is thrown.</p> @param values input array @return the value of the statistic applied to the input array @throws MathIllegalArgumentException if values is null @see org.apache.commons.math3.stat.descriptive.UnivariateStatistic#evaluate(double[])",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/descriptive/rank/Max.java",
+      "id": "E1302",
+      "kind": "javadoc",
+      "lines": [
+        107,
+        128
+      ],
+      "quote": "Returns the maximum of the entries in the specified portion of the input array, or <code>Double.NaN</code> if the designated subarray is empty. <p> Throws <code>MathIllegalArgumentException</code> if the array is null or the array index parameters are not valid.</p> <p> <ul> <li>The result is <code>NaN</code> iff all values are <code>NaN</code> (i.e. <code>NaN</code> values have no impact on the value of the statistic).</li> <li>If any of the values equals <code>Double.POSITIVE_INFINITY</code>, the result is <code>Double.POSITIVE_INFINITY.</code></li> </ul></p> @param values the input array @param begin index of the first array element to include @param length the number of elements to include @return the maximum of the values or Double.NaN if length = 0 @throws MathIllegalArgumentException if the array is null or the array index parameters are not valid",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/descriptive/rank/Min.java",
+      "id": "E1303",
+      "kind": "javadoc",
+      "lines": [
+        107,
+        128
+      ],
+      "quote": "Returns the minimum of the entries in the specified portion of the input array, or <code>Double.NaN</code> if the designated subarray is empty. <p> Throws <code>MathIllegalArgumentException</code> if the array is null or the array index parameters are not valid.</p> <p> <ul> <li>The result is <code>NaN</code> iff all values are <code>NaN</code> (i.e. <code>NaN</code> values have no impact on the value of the statistic).</li> <li>If any of the values equals <code>Double.NEGATIVE_INFINITY</code>, the result is <code>Double.NEGATIVE_INFINITY.</code></li> </ul> </p> @param values the input array @param begin index of the first array element to include @param length the number of elements to include @return the minimum of the values or Double.NaN if length = 0 @throws MathIllegalArgumentException if the array is null or the array index parameters are not valid",
+      "source": "main"
     }
   ]
 }

@@ -1,0 +1,119 @@
+{
+  "_doc": "Wave W14 of the Commons Math system run: the evaluate methods of Max and Min (stat.descriptive.rank) on a whole array or a range.",
+  "name": "W14",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.stat.descriptive.rank.Max.evaluate([D)D",
+      "org.apache.commons.math3.stat.descriptive.rank.Max.evaluate([DII)D",
+      "org.apache.commons.math3.stat.descriptive.rank.Min.evaluate([D)D",
+      "org.apache.commons.math3.stat.descriptive.rank.Min.evaluate([DII)D"
+    ],
+    "types": [
+      "org.apache.commons.math3.stat.descriptive.rank.Max",
+      "org.apache.commons.math3.stat.descriptive.rank.Min",
+      "org.apache.commons.math3.exception.NullArgumentException",
+      "org.apache.commons.math3.exception.NotPositiveException",
+      "org.apache.commons.math3.exception.NumberIsTooLargeException"
+    ],
+    "observers": [],
+    "exceptions": [
+      "org.apache.commons.math3.exception.NullArgumentException",
+      "org.apache.commons.math3.exception.NotPositiveException",
+      "org.apache.commons.math3.exception.NumberIsTooLargeException"
+    ]
+  },
+  "group": {
+    "oracle_class": "examples.math3.w14.ExtremeOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R103": {
+      "lean": "statements/R103.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "harvest/waves/W13/lean/Sums.lean",
+        "lean/Ext.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.rank.Max.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Max.evaluate([DII)D"
+      ],
+      "evidence": [
+        "E1301",
+        "E1302"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w14/ExtremeOracle.java"
+      ]
+    },
+    "R104": {
+      "lean": "statements/R104.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "harvest/waves/W13/lean/Sums.lean",
+        "lean/Ext.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.rank.Min.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Min.evaluate([DII)D"
+      ],
+      "evidence": [
+        "E1301",
+        "E1303"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w14/ExtremeOracle.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E1301",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/AbstractStorelessUnivariateStatistic.java",
+      "lines": [
+        39,
+        57
+      ],
+      "quote": "This default implementation calls {@link #clear}, then invokes {@link #increment} in a loop over the the input array, and then uses {@link #getResult} to compute the return value. <p> Note that this implementation changes the internal state of the statistic. Its side effects are the same as invoking {@link #clear} and then {@link #incrementAll(double[])}.</p> <p> Implementations may override this method with a more efficient and possibly more accurate implementation that works directly with the input array.</p> <p> If the array is null, a MathIllegalArgumentException is thrown.</p> @param values input array @return the value of the statistic applied to the input array @throws MathIllegalArgumentException if values is null @see org.apache.commons.math3.stat.descriptive.UnivariateStatistic#evaluate(double[])"
+    },
+    {
+      "id": "E1302",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/rank/Max.java",
+      "lines": [
+        107,
+        128
+      ],
+      "quote": "Returns the maximum of the entries in the specified portion of the input array, or <code>Double.NaN</code> if the designated subarray is empty. <p> Throws <code>MathIllegalArgumentException</code> if the array is null or the array index parameters are not valid.</p> <p> <ul> <li>The result is <code>NaN</code> iff all values are <code>NaN</code> (i.e. <code>NaN</code> values have no impact on the value of the statistic).</li> <li>If any of the values equals <code>Double.POSITIVE_INFINITY</code>, the result is <code>Double.POSITIVE_INFINITY.</code></li> </ul></p> @param values the input array @param begin index of the first array element to include @param length the number of elements to include @return the maximum of the values or Double.NaN if length = 0 @throws MathIllegalArgumentException if the array is null or the array index parameters are not valid"
+    },
+    {
+      "id": "E1303",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/rank/Min.java",
+      "lines": [
+        107,
+        128
+      ],
+      "quote": "Returns the minimum of the entries in the specified portion of the input array, or <code>Double.NaN</code> if the designated subarray is empty. <p> Throws <code>MathIllegalArgumentException</code> if the array is null or the array index parameters are not valid.</p> <p> <ul> <li>The result is <code>NaN</code> iff all values are <code>NaN</code> (i.e. <code>NaN</code> values have no impact on the value of the statistic).</li> <li>If any of the values equals <code>Double.NEGATIVE_INFINITY</code>, the result is <code>Double.NEGATIVE_INFINITY.</code></li> </ul> </p> @param values the input array @param begin index of the first array element to include @param length the number of elements to include @return the minimum of the values or Double.NaN if length = 0 @throws MathIllegalArgumentException if the array is null or the array index parameters are not valid"
+    }
+  ],
+  "observations": {
+    "Max and Min evaluate (W14)": {
+      "value": "pinned bit for bit: the fold from the first element skipping NaN, ties (0.0 and -0.0) to the later value in the range form; NaN for an empty range or a range of NaNs",
+      "exception type": "pinned exactly: NullArgumentException, NotPositiveException, NumberIsTooLargeException for the range",
+      "open": "in evaluate(values), a tie between 0.0 and -0.0 (its inherited Javadoc describes increment, which keeps the earlier); a range end past Integer.MAX_VALUE; the receiver's state after the call",
+      "exception message": "free (unobservable channel)",
+      "effects": "none on the arguments"
+    }
+  }
+}

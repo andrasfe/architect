@@ -1,0 +1,60 @@
+{
+  "kind": "split",
+  "rationale": "Max and Min check their arguments through the inherited test(...) and MathArrays.verifyValues and repeat one fold with the comparison flipped. The split keeps the argument rules in the glue, written once in RankArgs (null array, then a begin and a length that are not negative, then a range inside the array) and called from each entry with the empty-range case (NaN), and moves the fold into one child with no state, N30 Extremes: from the first element of a nonempty range, skipping NaN, ties to the later value. The whole-array evaluate(values) inherited from AbstractStorelessUnivariateStatistic keeps calling the rewritten range forms. Results are the same bit for bit on every case the roots pin. One change where the roots leave the outcome open: a range end past Integer.MAX_VALUE now throws NumberIsTooLargeException instead of wrapping around (the original then returned the first element of the range without reading the rest, or threw ArrayIndexOutOfBoundsException). The entries no longer consult the protected test(...) hook, so a subclass that overrides it is not asked (no such subclass exists in the library, and the roots' receivers are plain Max and Min). The exceptions carry the original's arguments, and their messages the original's English wording (RankWording, which has no translations).",
+  "glue": {
+    "sources": [
+      "glue/RankArgs.java",
+      "glue/RankWording.java"
+    ],
+    "classes": [
+      "org.apache.commons.math3.stat.descriptive.rank.RankArgs",
+      "org.apache.commons.math3.stat.descriptive.rank.RankWording"
+    ],
+    "rewrites": {
+      "org.apache.commons.math3.stat.descriptive.rank.Max": {
+        "public double evaluate(final double[] values, final int begin, final int length)": "if (!RankArgs.range(values, begin, length)) {\n    return Double.NaN;\n}\nreturn Extremes.max(values, begin, length);"
+      },
+      "org.apache.commons.math3.stat.descriptive.rank.Min": {
+        "public double evaluate(final double[] values,final int begin, final int length)": "if (!RankArgs.range(values, begin, length)) {\n    return Double.NaN;\n}\nreturn Extremes.min(values, begin, length);"
+      }
+    }
+  },
+  "children": {
+    "N30": {
+      "interface": [
+        "org.apache.commons.math3.stat.descriptive.rank.Extremes.max([DII)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Extremes.min([DII)D"
+      ],
+      "owns": [
+        "the folds of the maximum and the minimum on a nonempty range of a double array"
+      ],
+      "contract": {
+        "lean": "contracts/Extremes.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W12/lean/Mom.lean",
+          "harvest/waves/W13/lean/Sums.lean",
+          "harvest/waves/W14/lean/Ext.lean"
+        ],
+        "cases": "contracts/extremes.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Extremes.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.stat.descriptive.rank.Extremes"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/ExtremesOracle.java"
+    ],
+    "class": "examples.math3.w14.ExtremesOracle"
+  }
+}

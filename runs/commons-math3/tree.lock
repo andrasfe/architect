@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "hybrid": 27,
+  "hybrid": 29,
   "nodes": {
     "N0": {
       "contract": {
@@ -11,6 +11,8 @@
           "R100",
           "R101",
           "R102",
+          "R103",
+          "R104",
           "R11",
           "R12",
           "R13",
@@ -299,6 +301,10 @@
         "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DD)D",
         "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DDII)D",
         "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D[DII)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Max.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Max.evaluate([DII)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Min.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Min.evaluate([DII)D",
         "org.apache.commons.math3.stat.descriptive.summary.Product.evaluate([D)D",
         "org.apache.commons.math3.stat.descriptive.summary.Product.evaluate([DII)D",
         "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D)D",
@@ -385,7 +391,8 @@
           "N21",
           "N23",
           "N25",
-          "N27"
+          "N27",
+          "N29"
         ],
         "digest": "2d11daf7f8d8256316c666cda14025314f649505b01b1604015b0a5a28fccfd8",
         "proposal": "nodes/N0/records/30b222c5c2462b0d"
@@ -2446,6 +2453,135 @@
       "parent": "N27",
       "status": "leaf"
     },
+    "N29": {
+      "contract": {
+        "cases": "harvest/waves/W14/cases.json",
+        "check_digest": "64f1d0a5ae0d6f81b1e2e97ef0808fae1feb26576e7260eeeb8e6399adb6a3ac",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W12/lean/Mom.lean",
+          "harvest/waves/W13/lean/Sums.lean",
+          "harvest/waves/W14/lean/Ext.lean",
+          "harvest/waves/W14/statements/R104.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean"
+        ],
+        "digest": "19c06c901b2a95a900e57a0bcc0122acbfbb858f99282cea524dd6d0cac3818d",
+        "kind": "child",
+        "lean": "harvest/waves/W14/statements/R103.lean",
+        "oracle_class": "examples.math3.w14.ExtremeOracle",
+        "oracle_sources": [
+          "harvest/waves/W14/oracle/examples/math3/w14/ExtremeOracle.java"
+        ],
+        "statements": [
+          "R103",
+          "R104"
+        ]
+      },
+      "extension": [
+        "R103",
+        "R104"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "env:clock",
+          "env:default-locale",
+          "env:identity-hash",
+          "env:randomness",
+          "serialization:java-serialization",
+          "static:org.apache.commons.math3.analysis.differentiation.DSCompiler.compilers",
+          "static:org.apache.commons.math3.analysis.solvers.AllowedSolution.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$BaseSecantSolver$Method",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$Method.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BracketingNthOrderBrentSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.distribution.ExponentialDistribution.EXPONENTIAL_SA_QI",
+          "static:org.apache.commons.math3.distribution.SaddlePointExpansion.EXACT_STIRLING_ERRORS",
+          "static:org.apache.commons.math3.ode.events.FilterType$3.$SwitchMap$org$apache$commons$math3$ode$events$Transformer",
+          "static:org.apache.commons.math3.ode.events.Transformer.$VALUES",
+          "static:org.apache.commons.math3.ode.nonstiff.DormandPrince853StepInterpolator.D",
+          "static:org.apache.commons.math3.random.MersenneTwister.MAG01",
+          "static:org.apache.commons.math3.special.BesselJ.FACT",
+          "static:org.apache.commons.math3.special.Beta.DELTA",
+          "static:org.apache.commons.math3.special.Gamma.LANCZOS",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.ranking.NaNStrategy.$VALUES",
+          "static:org.apache.commons.math3.util.CombinatoricsUtils.FACTORIALS",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$lnMant.LN_MANT",
+          "static:org.apache.commons.math3.util.FastMath.CBRTTWO",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.EIGHTHS",
+          "static:org.apache.commons.math3.util.FastMath.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.util.FastMath.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.util.FastMath.PI_O_4_BITS",
+          "static:org.apache.commons.math3.util.FastMath.RECIP_2PI",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.LN_MANT",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$1.$SwitchMap$org$apache$commons$math3$util$ResizableDoubleArray$ExpansionMode",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$ExpansionMode.$VALUES",
+          "sync:instance:org.apache.commons.math3.random.SynchronizedRandomGenerator",
+          "sync:instance:org.apache.commons.math3.stat.descriptive.SynchronizedSummaryStatistics",
+          "sync:instance:org.apache.commons.math3.util.ResizableDoubleArray",
+          "sync:unknown"
+        ],
+        "network": [],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [
+          "org.apache.commons.math3.stat.descriptive.rank.RankArgs",
+          "org.apache.commons.math3.stat.descriptive.rank.RankWording"
+        ],
+        "rewrites": {
+          "org.apache.commons.math3.stat.descriptive.rank.Max": {
+            "public double evaluate(final double[] values, final int begin, final int length)": "if (!RankArgs.range(values, begin, length)) {\n    return Double.NaN;\n}\nreturn Extremes.max(values, begin, length);"
+          },
+          "org.apache.commons.math3.stat.descriptive.rank.Min": {
+            "public double evaluate(final double[] values,final int begin, final int length)": "if (!RankArgs.range(values, begin, length)) {\n    return Double.NaN;\n}\nreturn Extremes.min(values, begin, length);"
+          }
+        },
+        "source_digests": {
+          "nodes/N29/glue/glue/RankArgs.java": "ae79dc6202791b7d3b86ccab90e9a65c2be9ed6df9dad815c70521e5382908f3",
+          "nodes/N29/glue/glue/RankWording.java": "d0f061924a3906d2ab944591f3ad1ccc4292df6f89e1c4619ddfe6745bb0269a"
+        },
+        "sources": [
+          "nodes/N29/glue/glue/RankArgs.java",
+          "nodes/N29/glue/glue/RankWording.java"
+        ]
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.stat.descriptive.rank.Max.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Max.evaluate([DII)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Min.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Min.evaluate([DII)D"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N30"
+        ],
+        "digest": "1955958b446bf0c895eb49264ef807c64cd0e333f206db75ca5fa3fd9d872e88",
+        "proposal": "nodes/N29/records/e85a863386c1efe2"
+      },
+      "status": "frozen"
+    },
     "N3": {
       "contract": {
         "cases": "nodes/N3/contract/contracts/exact.cases.json",
@@ -2479,6 +2615,45 @@
         "org.apache.commons.math3.util.Exact.gcd(JJ)J"
       ],
       "parent": "N2",
+      "status": "leaf"
+    },
+    "N30": {
+      "contract": {
+        "cases": "nodes/N30/contract/contracts/extremes.cases.json",
+        "check_digest": "046610c1f9c137a924c620182aa0579cbeef6a5519483dd68f36cce8b8d24cd3",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W12/lean/Mom.lean",
+          "harvest/waves/W13/lean/Sums.lean",
+          "harvest/waves/W14/lean/Ext.lean"
+        ],
+        "digest": "797e5d3cb01775951c4c9f975d36c8ef928ef5f6ec5fd0f43fc7476ea289a526",
+        "kind": "child",
+        "lean": "nodes/N30/contract/contracts/Extremes.lean",
+        "oracle_class": "examples.math3.w14.ExtremesOracle",
+        "oracle_sources": [
+          "nodes/N30/contract/contracts/ExtremesOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.stat.descriptive.rank.Extremes"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N30/impl/witness/Extremes.java": "0b32afdeb130f4cd6854071d71f6e0fe87a8c36a37327c8db48adcb46d4e4e0f"
+        },
+        "sources": [
+          "nodes/N30/impl/witness/Extremes.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.stat.descriptive.rank.Extremes.max([DII)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Extremes.min([DII)D"
+      ],
+      "parent": "N29",
       "status": "leaf"
     },
     "N4": {
