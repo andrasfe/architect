@@ -2728,6 +2728,270 @@
       ],
       "quote": "Compute a linear combination accurately. <p> This method computes a<sub>1</sub>&times;b<sub>1</sub> + a<sub>2</sub>&times;b<sub>2</sub> + a<sub>3</sub>&times;b<sub>3</sub> + a<sub>4</sub>&times;b<sub>4</sub> to high accuracy. It does so by using specific multiplication and addition algorithms to preserve accuracy and reduce cancellation effects. It is based on the 2005 paper <a href=\"http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.2.1547\"> Accurate Sum and Dot Product</a> by Takeshi Ogita, Siegfried M. Rump, and Shin'ichi Oishi published in SIAM J. Sci. Comput. </p> @param a1 first factor of the first term @param b1 second factor of the first term @param a2 first factor of the second term @param b2 second factor of the second term @param a3 first factor of the third term @param b3 second factor of the third term @param a4 first factor of the third term @param b4 second factor of the third term @return a<sub>1</sub>&times;b<sub>1</sub> + a<sub>2</sub>&times;b<sub>2</sub> + a<sub>3</sub>&times;b<sub>3</sub> + a<sub>4</sub>&times;b<sub>4</sub> @see #linearCombination(double, double, double, double) @see #linearCombination(double, double, double, double, double, double)",
       "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E1901",
+      "kind": "javadoc",
+      "lines": [
+        36,
+        38
+      ],
+      "quote": "Get the L<sub>1</sub> norm for the vector. @return L<sub>1</sub> norm for the vector",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E1902",
+      "kind": "javadoc",
+      "lines": [
+        46,
+        48
+      ],
+      "quote": "Get the square of the norm for the vector. @return square of the Euclidean norm for the vector",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E1903",
+      "kind": "javadoc",
+      "lines": [
+        51,
+        53
+      ],
+      "quote": "Get the L<sub>&infin;</sub> norm for the vector. @return L<sub>&infin;</sub> norm for the vector",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E1904",
+      "kind": "javadoc",
+      "lines": [
+        41,
+        43
+      ],
+      "quote": "Get the L<sub>2</sub> norm for the vector. @return Euclidean norm for the vector",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/euclidean/threed/Vector3D.java",
+      "id": "E1905",
+      "kind": "javadoc",
+      "lines": [
+        217,
+        220
+      ],
+      "quote": "Get the vector coordinates as a dimension 3 array. @return vector coordinates @see #Vector3D(double[])",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E1906",
+      "kind": "javadoc",
+      "lines": [
+        56,
+        59
+      ],
+      "quote": "Add a vector to the instance. @param v vector to add @return a new vector",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E1907",
+      "kind": "javadoc",
+      "lines": [
+        69,
+        72
+      ],
+      "quote": "Subtract a vector from the instance. @param v vector to subtract @return a new vector",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E1908",
+      "kind": "javadoc",
+      "lines": [
+        62,
+        66
+      ],
+      "quote": "Add a scaled vector to the instance. @param factor scale factor to apply to v before adding it @param v vector to add @return a new vector",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E1909",
+      "kind": "javadoc",
+      "lines": [
+        75,
+        79
+      ],
+      "quote": "Subtract a scaled vector from the instance. @param factor scale factor to apply to v before subtracting it @param v vector to subtract @return a new vector",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E1910",
+      "kind": "javadoc",
+      "lines": [
+        82,
+        84
+      ],
+      "quote": "Get the opposite of the instance. @return a new vector which is opposite to the instance",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E1911",
+      "kind": "javadoc",
+      "lines": [
+        93,
+        96
+      ],
+      "quote": "Multiply the instance by a scalar. @param a scalar @return a new vector",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/euclidean/threed/Vector3D.java",
+      "id": "E1912",
+      "kind": "javadoc",
+      "lines": [
+        444,
+        451
+      ],
+      "quote": "{@inheritDoc} <p> The implementation uses specific multiplication and addition algorithms to preserve accuracy and reduce cancellation effects. It should be very accurate even for nearly orthogonal vectors. </p> @see MathArrays#linearCombination(double, double, double, double, double, double)",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/euclidean/threed/Vector3D.java",
+      "id": "E1913",
+      "kind": "javadoc",
+      "lines": [
+        457,
+        460
+      ],
+      "quote": "Compute the cross-product of the instance with another vector. @param v other vector @return the cross product this ^ v as a new Vector3D",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/euclidean/threed/Vector3D.java",
+      "id": "E1914",
+      "kind": "javadoc",
+      "lines": [
+        509,
+        513
+      ],
+      "quote": "Compute the dot-product of two vectors. @param v1 first vector @param v2 second vector @return the dot product v1.v2",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/euclidean/threed/Vector3D.java",
+      "id": "E1915",
+      "kind": "javadoc",
+      "lines": [
+        518,
+        522
+      ],
+      "quote": "Compute the cross-product of two vectors. @param v1 first vector @param v2 second vector @return the cross product v1 ^ v2 as a new Vector",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E1916",
+      "kind": "javadoc",
+      "lines": [
+        107,
+        113
+      ],
+      "quote": "Compute the distance between the instance and another vector according to the L<sub>1</sub> norm. <p>Calling this method is equivalent to calling: <code>q.subtract(p).getNorm1()</code> except that no intermediate vector is built</p> @param v second vector @return the distance between the instance and p according to the L<sub>1</sub> norm",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E1917",
+      "kind": "javadoc",
+      "lines": [
+        116,
+        122
+      ],
+      "quote": "Compute the distance between the instance and another vector according to the L<sub>2</sub> norm. <p>Calling this method is equivalent to calling: <code>q.subtract(p).getNorm()</code> except that no intermediate vector is built</p> @param v second vector @return the distance between the instance and p according to the L<sub>2</sub> norm",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E1918",
+      "kind": "javadoc",
+      "lines": [
+        125,
+        131
+      ],
+      "quote": "Compute the distance between the instance and another vector according to the L<sub>&infin;</sub> norm. <p>Calling this method is equivalent to calling: <code>q.subtract(p).getNormInf()</code> except that no intermediate vector is built</p> @param v second vector @return the distance between the instance and p according to the L<sub>&infin;</sub> norm",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E1919",
+      "kind": "javadoc",
+      "lines": [
+        134,
+        140
+      ],
+      "quote": "Compute the square of the distance between the instance and another vector. <p>Calling this method is equivalent to calling: <code>q.subtract(p).getNormSq()</code> except that no intermediate vector is built</p> @param v second vector @return the square of the distance between the instance and p",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E1920",
+      "kind": "javadoc",
+      "lines": [
+        87,
+        90
+      ],
+      "quote": "Get a normalized vector aligned with the instance. @return a new normalized vector @exception MathArithmeticException if the norm is zero",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Point.java",
+      "id": "E1921",
+      "kind": "javadoc",
+      "lines": [
+        34,
+        37
+      ],
+      "quote": "Returns true if any coordinate of this point is NaN; false otherwise @return true if any coordinate of this point is NaN; false otherwise",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E1922",
+      "kind": "javadoc",
+      "lines": [
+        99,
+        104
+      ],
+      "quote": "Returns true if any coordinate of this vector is infinite and none are NaN; false otherwise @return true if any coordinate of this vector is infinite and none are NaN; false otherwise",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/euclidean/threed/Vector3D.java",
+      "id": "E1923",
+      "kind": "javadoc",
+      "lines": [
+        392,
+        410
+      ],
+      "quote": "Test for the equality of two 3D vectors. <p> If all coordinates of two 3D vectors are exactly the same, and none are <code>Double.NaN</code>, the two 3D vectors are considered to be equal. </p> <p> <code>NaN</code> coordinates are considered to affect globally the vector and be equals to each other - i.e, if either (or all) coordinates of the 3D vector are equal to <code>Double.NaN</code>, the 3D vector is equal to {@link #NaN}. </p> @param other Object to test for equality to this @return true if two 3D vector objects are equal, false if object is null, not an instance of Vector3D, or not equal to this Vector3D instance",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/euclidean/threed/Vector3D.java",
+      "id": "E1924",
+      "kind": "javadoc",
+      "lines": [
+        429,
+        435
+      ],
+      "quote": "Get a hashCode for the 3D vector. <p> All NaN values have the same hash code.</p> @return a hash code value for this object",
+      "source": "main"
     }
   ]
 }

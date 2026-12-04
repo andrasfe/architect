@@ -268,7 +268,35 @@
     "org.apache.commons.math3.util.MathArrays.linearCombination(DDDD)D",
     "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDD)D",
     "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDDDD)D",
-    "org.apache.commons.math3.util.MathArrays.linearCombination([D[D)D"
+    "org.apache.commons.math3.util.MathArrays.linearCombination([D[D)D",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.add(DLorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.add(Lorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.crossProduct(Lorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.crossProduct(Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;)Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.distance(Lorg/apache/commons/math3/geometry/Vector;)D",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.distance(Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;)D",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.distance1(Lorg/apache/commons/math3/geometry/Vector;)D",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.distance1(Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;)D",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.distanceInf(Lorg/apache/commons/math3/geometry/Vector;)D",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.distanceInf(Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;)D",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.distanceSq(Lorg/apache/commons/math3/geometry/Vector;)D",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.distanceSq(Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;)D",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.dotProduct(Lorg/apache/commons/math3/geometry/Vector;)D",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.dotProduct(Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;)D",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.equals(Ljava/lang/Object;)Z",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.getNorm()D",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.getNorm1()D",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.getNormInf()D",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.getNormSq()D",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.hashCode()I",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.isInfinite()Z",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.isNaN()Z",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.negate()Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.normalize()Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.scalarMultiply(D)Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.subtract(DLorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.subtract(Lorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.toArray()[D"
   ],
   "exceptions": [
     "org.apache.commons.math3.exception.MathArithmeticException",
@@ -295,7 +323,10 @@
     "org.apache.commons.math3.complex.Complex.getImaginary()D",
     "org.apache.commons.math3.complex.Complex.getReal()D",
     "org.apache.commons.math3.linear.RealVector.toArray()[D",
-    "org.apache.commons.math3.linear.Array2DRowRealMatrix.getData()[[D"
+    "org.apache.commons.math3.linear.Array2DRowRealMatrix.getData()[[D",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.getX()D",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.getY()D",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.getZ()D"
   ],
   "types": [
     "java.lang.String",
@@ -337,6 +368,8 @@
     "org.apache.commons.math3.exception.NotANumberException",
     "org.apache.commons.math3.exception.NotStrictlyPositiveException",
     "org.apache.commons.math3.util.MathArrays",
-    "org.apache.commons.math3.util.MathArrays$OrderDirection"
+    "org.apache.commons.math3.util.MathArrays$OrderDirection",
+    "org.apache.commons.math3.geometry.Vector",
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D"
   ]
 }

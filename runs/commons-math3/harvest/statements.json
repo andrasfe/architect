@@ -49,6 +49,10 @@
       "cases": "harvest/waves/W2/cases.json",
       "oracle_class": "examples.math3.w2.CountingOracle"
     },
+    "W20": {
+      "cases": "harvest/waves/W20/cases.json",
+      "oracle_class": "examples.math3.w20.V3Oracle"
+    },
     "W3": {
       "cases": "harvest/waves/W3/cases.json",
       "oracle_class": "examples.math3.w3.BigOracle"
@@ -495,6 +499,158 @@
       "lean": "harvest/waves/W19/statements/R114.lean",
       "oracle_sources": [
         "harvest/waves/W19/oracle/examples/math3/w19/LinOracle.java"
+      ]
+    },
+    "R115": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W19/lean/Lin.lean",
+        "harvest/waves/W20/lean/V3.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.getNorm1()D",
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.getNormSq()D",
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.getNormInf()D",
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.getNorm()D",
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.toArray()[D"
+      ],
+      "evidence": [
+        "E1901",
+        "E1902",
+        "E1903",
+        "E1904",
+        "E1905"
+      ],
+      "group": "W20",
+      "lean": "harvest/waves/W20/statements/R115.lean",
+      "oracle_sources": [
+        "harvest/waves/W20/oracle/examples/math3/w20/V3Oracle.java"
+      ]
+    },
+    "R116": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W19/lean/Lin.lean",
+        "harvest/waves/W20/lean/V3.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.add(Lorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;",
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.subtract(Lorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;",
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.add(DLorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;",
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.subtract(DLorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;",
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.negate()Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;",
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.scalarMultiply(D)Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;"
+      ],
+      "evidence": [
+        "E1906",
+        "E1907",
+        "E1908",
+        "E1909",
+        "E1910",
+        "E1911"
+      ],
+      "group": "W20",
+      "lean": "harvest/waves/W20/statements/R116.lean",
+      "oracle_sources": [
+        "harvest/waves/W20/oracle/examples/math3/w20/V3Oracle.java"
+      ]
+    },
+    "R117": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W19/lean/Lin.lean",
+        "harvest/waves/W20/lean/V3.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.dotProduct(Lorg/apache/commons/math3/geometry/Vector;)D",
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.crossProduct(Lorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;",
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.dotProduct(Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;)D",
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.crossProduct(Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;)Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;"
+      ],
+      "evidence": [
+        "E1912",
+        "E1913",
+        "E1914",
+        "E1915"
+      ],
+      "group": "W20",
+      "lean": "harvest/waves/W20/statements/R117.lean",
+      "oracle_sources": [
+        "harvest/waves/W20/oracle/examples/math3/w20/V3Oracle.java"
+      ]
+    },
+    "R118": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W19/lean/Lin.lean",
+        "harvest/waves/W20/lean/V3.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.distance1(Lorg/apache/commons/math3/geometry/Vector;)D",
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.distance(Lorg/apache/commons/math3/geometry/Vector;)D",
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.distanceInf(Lorg/apache/commons/math3/geometry/Vector;)D",
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.distanceSq(Lorg/apache/commons/math3/geometry/Vector;)D",
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.distance1(Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;)D",
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.distance(Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;)D",
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.distanceInf(Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;)D",
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.distanceSq(Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;)D"
+      ],
+      "evidence": [
+        "E1916",
+        "E1917",
+        "E1918",
+        "E1919"
+      ],
+      "group": "W20",
+      "lean": "harvest/waves/W20/statements/R118.lean",
+      "oracle_sources": [
+        "harvest/waves/W20/oracle/examples/math3/w20/V3Oracle.java"
+      ]
+    },
+    "R119": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W19/lean/Lin.lean",
+        "harvest/waves/W20/lean/V3.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.normalize()Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;",
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.isNaN()Z",
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.isInfinite()Z",
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.equals(Ljava/lang/Object;)Z",
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.hashCode()I"
+      ],
+      "evidence": [
+        "E1920",
+        "E1921",
+        "E1922",
+        "E1923",
+        "E1924"
+      ],
+      "group": "W20",
+      "lean": "harvest/waves/W20/statements/R119.lean",
+      "oracle_sources": [
+        "harvest/waves/W20/oracle/examples/math3/w20/V3Oracle.java"
       ]
     },
     "R12": {

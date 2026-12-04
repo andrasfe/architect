@@ -26,6 +26,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W17 | `Skewness`: evaluate on a whole array or a range | 2 | N35, split: N36 `Skews` |
 | W18 | `MathArrays` argument checks: order, sign, NaN, shape, lengths | 12 | N37, split: N38 `Scans` |
 | W19 | `MathArrays.linearCombination` on arrays and on 2, 3 or 4 pairs | 4 | N39, split: N40 `Accurate` |
+| W20 | `Vector3D`: norms, add and subtract (plain and scaled), negate, scalarMultiply, dot and cross products, distances (instance and static), normalize, isNaN, isInfinite, equals, hashCode | 28 | N41, split: N42 `Triples` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -449,6 +450,32 @@ the length check in the rewritten methods and moves the algorithm, written out f
 the original, into one child with no state, N40 `Accurate` (`dot` for the array form,
 `terms` for the pairs); two empty arrays now give 0 (22135 cases compared with the original,
 no difference).
+
+## Wave W20 (`waves/W20/`, split `scripted/N41-propose/`)
+
+R115–R119 (Javadoc of `Vector3D` and of the `Vector` and `Point` interfaces, E1901–E1924)
+state `Vector3D` read through `getX`, `getY` and `getZ` (V3.lean): the three norms and the
+distances as the original's formulas (`FastMath.max` semantics for the L∞ forms), add,
+subtract, negate and scalarMultiply component by component, and dotProduct, crossProduct and
+the scaled add and subtract as W19's accurate linear combination (Lin.lean), with the exact
+value rounded allowed too where every factor is finite but the combination is not;
+normalize gives (1/s)·v or `MathArithmeticException` (exactly) for a zero norm; equals
+compares components with `==` under the NaN rule; hashCode is the original's. Two places
+where the Javadoc and the code part ways are written as such. Where the sum of squares
+overflows or falls below the smallest normal double although the components are finite and
+not all zero, the original loses the norm: getNorm and distance then only promise a double
+that is not NaN and not below 0, normalize a vector or `MathArithmeticException`, and the
+squared forms may also give the exact sum. And since equals holds between (0, 0, 0) and
+(−0, 0, 0) while the original hashes them differently (against `Object.hashCode`'s
+contract), hashCode may read −0.0 as +0.0. Left open: null vectors, a `Vector` that is not a
+`Vector3D`, the bits of NaN components. The split of N41 keeps the casts, the vector shape
+and the throw in the rewritten methods of `Vector3D` (with `VecWording` for the original's
+message, now in English only) and moves the arithmetic on three components into one child
+with no state, N42 `Triples` (norms, the accurate combination of two and three products, the
+hash). The combination is carried here, a copy of W19's `Accurate`, because that one lives in
+another package and another node. One change, where the root allows it: equal vectors now
+share a hash ((0, 0, 0) and (−0, 0, 0)) (29173 cases compared with the original, no
+difference).
 
 ## The first split (`scripted/N0-propose/`)
 
