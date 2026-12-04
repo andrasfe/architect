@@ -69,6 +69,13 @@
     "open": "a null array the Javadoc does not cover; int distances where a step overflows; copyOf with a negative length, copyOfRange outside the source; natural and sequence with a negative size, start or stride or an entry outside int; unique of data holding both 0.0 and -0.0; normalizeArray with an infinite entry (the Javadoc names MathArithmeticException, the code throws MathIllegalArgumentException) or with a zero sum and an infinite or NaN target (both exceptions, no order)",
     "value": "pinned bit for bit (as Double.equals): element-wise formulas and left-to-right sums from 0 in Java double arithmetic, int results where no step overflows"
   },
+  "Max and Min evaluate (W14)": {
+    "effects": "none on the arguments",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: NullArgumentException, NotPositiveException, NumberIsTooLargeException for the range",
+    "open": "in evaluate(values), a tie between 0.0 and -0.0 (its inherited Javadoc describes increment, which keeps the earlier); a range end past Integer.MAX_VALUE; the receiver's state after the call",
+    "value": "pinned bit for bit: the fold from the first element skipping NaN, ties (0.0 and -0.0) to the later value in the range form; NaN for an empty range or a range of NaNs"
+  },
   "Mean and Variance evaluate (W12)": {
     "effects": "none on the arguments",
     "exception message": "free (unobservable channel)",

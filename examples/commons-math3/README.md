@@ -20,6 +20,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W11 | `Frequency`: addValue, incrementValue (Comparable, int, long, char), getCount, getPct, getCumFreq, getCumPct, getUniqueCount, getSumFreq, getMode, merge, clear | 29 | N23, split: N24 `Tally` |
 | W12 | `Mean` and `Variance`: evaluate on a whole array or a range, weighted and unweighted, and Variance around a given mean | 12 | N25, split: N26 `Spread` |
 | W13 | `Sum`, `SumOfSquares` and `Product`: evaluate on a whole array or a range, and Sum's weighted forms | 8 | N27, split: N28 `Totals` |
+| W14 | `Max` and `Min`: evaluate on a whole array or a range | 4 | N29, split: N30 `Extremes` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -340,6 +341,22 @@ Where the roots leave the outcome open, the split follows the Javadoc: a weighte
 checks the range before the weights, the weighted sum of an empty range is 0, a null values
 array in the weighted whole-array form throws `NullArgumentException`, and an unweighted
 range end past Integer.MAX_VALUE throws `NumberIsTooLargeException`.
+
+## Wave W14 (`waves/W14/`, split `scripted/N29-propose/`)
+
+R103–R104 (Javadoc of `Max`, `Min` and `AbstractStorelessUnivariateStatistic`,
+E1301–E1303) state the evaluate methods bit for bit with W5's fold (Stats.lean,
+`extremeL`): from the first element of the range, skipping NaN (so NaN only when every value
+is NaN), the running value replaced by each later value it does not strictly exceed (Max) or
+is not strictly below (Min), so a tie between 0.0 and -0.0 goes to the later one; NaN for an
+empty range; W5's range checks. Left open: in `evaluate(values)`, that tie (its inherited
+Javadoc describes clear, increment and getResult, and increment keeps the earlier zero), a
+range end past Integer.MAX_VALUE, and the receiver's state after the call.
+
+The split of N29 writes the argument rules once in a glue class, `RankArgs`, and moves the
+fold into one child with no state, N30 `Extremes`. Results are the same bit for bit on every
+pinned case (17145 cases compared with the original, no difference). A range end past
+Integer.MAX_VALUE now throws `NumberIsTooLargeException`.
 
 ## The first split (`scripted/N0-propose/`)
 

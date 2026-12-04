@@ -1,7 +1,7 @@
 {
   "approval": {
     "by": "architect",
-    "digest": "e55c3b0c1813e63fb82e1c57dca03840aa3c99b77757d2282280d079db36d347",
+    "digest": "507b26987e25d8cc0994288535df99ddf7fbca54e4b97812680ce54e0a410e9f",
     "policy": "automatic",
     "statements": {
       "R1": "ff617f231805e05862a4d4a9341f42489881f325f26252c2c6bbc2178a179933",
@@ -9,6 +9,8 @@
       "R100": "108d2b69fd111e2724676855a62a456c8950294452e33b264370029570b9f542",
       "R101": "f30af21e49fd460778ec0aec5f727ba7c56302a517c57f77711342a3cde2dd10",
       "R102": "d857910a9eaba8634ac11e1b1fc8728a888ba46984ff8c112684959a98ba87f6",
+      "R103": "24b811e4d8c9c090dda449467d88f3d9736e569ae129eff0bc019716345e7187",
+      "R104": "e11e27dc10719b3b9fca4f38598caf05884623ccffc31d4873d9a41f065f35d6",
       "R11": "c4cde6e0c91c8130b513a251d3daa7bc8c82af6075162b1bccd66b3b6b4787ea",
       "R12": "281f58b02995a010c45b25df05b0a6a0b2eae20a1246f6392898513027098afa",
       "R13": "c9cd849b0f80b6ddb3f77f2a6f518664543ce208dc45146164b3f5d8d315d4e5",
@@ -160,6 +162,10 @@
     {
       "cases": "harvest/waves/W13/cases.json",
       "oracle_class": "examples.math3.w13.SumOracle"
+    },
+    {
+      "cases": "harvest/waves/W14/cases.json",
+      "oracle_class": "examples.math3.w14.ExtremeOracle"
     }
   ],
   "channels": {
@@ -410,7 +416,11 @@
         "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[D)D",
         "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[DII)D",
         "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares.evaluate([D)D",
-        "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares.evaluate([DII)D"
+        "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares.evaluate([DII)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Max.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Max.evaluate([DII)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Min.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Min.evaluate([DII)D"
       ],
       "exceptions": [
         "org.apache.commons.math3.exception.MathArithmeticException",
@@ -465,7 +475,9 @@
         "org.apache.commons.math3.stat.descriptive.moment.Variance",
         "org.apache.commons.math3.stat.descriptive.summary.Product",
         "org.apache.commons.math3.stat.descriptive.summary.Sum",
-        "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares"
+        "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares",
+        "org.apache.commons.math3.stat.descriptive.rank.Max",
+        "org.apache.commons.math3.stat.descriptive.rank.Min"
       ]
     },
     "evidence": {
@@ -522,6 +534,9 @@
       "E1207": "4b56724e5e21b79d1bc666c6da92e9b62b7065c03863f7a18bb81bd6553c6ac3",
       "E1208": "e426076ea35b6120a229284b483b83808dec342cb90098e3ceff2f0426464c47",
       "E13": "b317beaaf79f1ecd58595058354de3b688e54732f22bfc322eb681260e24c238",
+      "E1301": "10bc1f63be75e0e268a6d8373253fa2c6a3944e9b9ee1014e261ce6151e181c9",
+      "E1302": "bf664ef5e3ffc862c28d79663142e3be71f805d92c7cfa24cf34979b1078991d",
+      "E1303": "d7d0ed1e7eb7faea2825fb84fac57604308304c8cd3db0cd48ac354064e737be",
       "E14": "d09580a6a1bff4608445c22bdce7749c08f050c17b93b8c0f53e7f590021e903",
       "E15": "b40a4c95430968abd01c6f144d624096c7752d750cc9fea6eff241dbdaf9bdcc",
       "E16": "26a317df1e6fc110c9fd9b1515497e6f80c7bad0f3f928fd7949f6c91f4519c4",
@@ -707,7 +722,7 @@
       "seed": 20261202
     }
   },
-  "decided_on": "b75656c37e543beeac0337d9d517911ed1667e1e7381bb5eed6f09fd135bfd7f",
+  "decided_on": "06798121db3419c33e9a2e7bd5f46b8a011cf28c3917af550632d558a29e7dff",
   "digest_kind": "source-closure-v1",
   "harvest_gates": {
     "elaborate_statement": {
@@ -779,6 +794,9 @@
       "E1207": "ok",
       "E1208": "ok",
       "E13": "ok",
+      "E1301": "ok",
+      "E1302": "ok",
+      "E1303": "ok",
       "E14": "ok",
       "E15": "ok",
       "E16": "ok",
@@ -1017,6 +1035,13 @@
       "open": "a null array the Javadoc does not cover; int distances where a step overflows; copyOf with a negative length, copyOfRange outside the source; natural and sequence with a negative size, start or stride or an entry outside int; unique of data holding both 0.0 and -0.0; normalizeArray with an infinite entry (the Javadoc names MathArithmeticException, the code throws MathIllegalArgumentException) or with a zero sum and an infinite or NaN target (both exceptions, no order)",
       "value": "pinned bit for bit (as Double.equals): element-wise formulas and left-to-right sums from 0 in Java double arithmetic, int results where no step overflows"
     },
+    "Max and Min evaluate (W14)": {
+      "effects": "none on the arguments",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned exactly: NullArgumentException, NotPositiveException, NumberIsTooLargeException for the range",
+      "open": "in evaluate(values), a tie between 0.0 and -0.0 (its inherited Javadoc describes increment, which keeps the earlier); a range end past Integer.MAX_VALUE; the receiver's state after the call",
+      "value": "pinned bit for bit: the fold from the first element skipping NaN, ties (0.0 and -0.0) to the later value in the range form; NaN for an empty range or a range of NaNs"
+    },
     "Mean and Variance evaluate (W12)": {
       "effects": "none on the arguments",
       "exception message": "free (unobservable channel)",
@@ -1191,6 +1216,60 @@
       "oracle_class": "examples.math3.w13.SumOracle",
       "oracle_sources": [
         "harvest/waves/W13/oracle/examples/math3/w13/SumOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R103": {
+      "cases": "harvest/waves/W14/cases.json",
+      "check_digest": "64f1d0a5ae0d6f81b1e2e97ef0808fae1feb26576e7260eeeb8e6399adb6a3ac",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "harvest/waves/W13/lean/Sums.lean",
+        "harvest/waves/W14/lean/Ext.lean"
+      ],
+      "digest": "24b811e4d8c9c090dda449467d88f3d9736e569ae129eff0bc019716345e7187",
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.rank.Max.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Max.evaluate([DII)D"
+      ],
+      "evidence": [
+        "E1301",
+        "E1302"
+      ],
+      "lean": "harvest/waves/W14/statements/R103.lean",
+      "oracle_class": "examples.math3.w14.ExtremeOracle",
+      "oracle_sources": [
+        "harvest/waves/W14/oracle/examples/math3/w14/ExtremeOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R104": {
+      "cases": "harvest/waves/W14/cases.json",
+      "check_digest": "64f1d0a5ae0d6f81b1e2e97ef0808fae1feb26576e7260eeeb8e6399adb6a3ac",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "harvest/waves/W13/lean/Sums.lean",
+        "harvest/waves/W14/lean/Ext.lean"
+      ],
+      "digest": "e11e27dc10719b3b9fca4f38598caf05884623ccffc31d4873d9a41f065f35d6",
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.rank.Min.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Min.evaluate([DII)D"
+      ],
+      "evidence": [
+        "E1301",
+        "E1303"
+      ],
+      "lean": "harvest/waves/W14/statements/R104.lean",
+      "oracle_class": "examples.math3.w14.ExtremeOracle",
+      "oracle_sources": [
+        "harvest/waves/W14/oracle/examples/math3/w14/ExtremeOracle.java"
       ],
       "tier": "check"
     },

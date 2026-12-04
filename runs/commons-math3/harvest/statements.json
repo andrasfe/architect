@@ -21,6 +21,10 @@
       "cases": "harvest/waves/W13/cases.json",
       "oracle_class": "examples.math3.w13.SumOracle"
     },
+    "W14": {
+      "cases": "harvest/waves/W14/cases.json",
+      "oracle_class": "examples.math3.w14.ExtremeOracle"
+    },
     "W2": {
       "cases": "harvest/waves/W2/cases.json",
       "oracle_class": "examples.math3.w2.CountingOracle"
@@ -159,6 +163,52 @@
       "lean": "harvest/waves/W13/statements/R102.lean",
       "oracle_sources": [
         "harvest/waves/W13/oracle/examples/math3/w13/SumOracle.java"
+      ]
+    },
+    "R103": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "harvest/waves/W13/lean/Sums.lean",
+        "harvest/waves/W14/lean/Ext.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.rank.Max.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Max.evaluate([DII)D"
+      ],
+      "evidence": [
+        "E1301",
+        "E1302"
+      ],
+      "group": "W14",
+      "lean": "harvest/waves/W14/statements/R103.lean",
+      "oracle_sources": [
+        "harvest/waves/W14/oracle/examples/math3/w14/ExtremeOracle.java"
+      ]
+    },
+    "R104": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "harvest/waves/W13/lean/Sums.lean",
+        "harvest/waves/W14/lean/Ext.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.rank.Min.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Min.evaluate([DII)D"
+      ],
+      "evidence": [
+        "E1301",
+        "E1303"
+      ],
+      "group": "W14",
+      "lean": "harvest/waves/W14/statements/R104.lean",
+      "oracle_sources": [
+        "harvest/waves/W14/oracle/examples/math3/w14/ExtremeOracle.java"
       ]
     },
     "R11": {
