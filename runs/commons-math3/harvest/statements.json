@@ -29,6 +29,10 @@
       "cases": "harvest/waves/W15/cases.json",
       "oracle_class": "examples.math3.w15.SemiOracle"
     },
+    "W16": {
+      "cases": "harvest/waves/W16/cases.json",
+      "oracle_class": "examples.math3.w16.CovOracle"
+    },
     "W2": {
       "cases": "harvest/waves/W2/cases.json",
       "oracle_class": "examples.math3.w2.CountingOracle"
@@ -285,6 +289,30 @@
       "lean": "harvest/waves/W15/statements/R107.lean",
       "oracle_sources": [
         "harvest/waves/W15/oracle/examples/math3/w15/SemiOracle.java"
+      ]
+    },
+    "R108": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "harvest/waves/W13/lean/Sums.lean",
+        "harvest/waves/W16/lean/Cov.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[DZ)D",
+        "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[D)D"
+      ],
+      "evidence": [
+        "E1501",
+        "E1502",
+        "E1503"
+      ],
+      "group": "W16",
+      "lean": "harvest/waves/W16/statements/R108.lean",
+      "oracle_sources": [
+        "harvest/waves/W16/oracle/examples/math3/w16/CovOracle.java"
       ]
     },
     "R11": {

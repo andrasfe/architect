@@ -53,6 +53,13 @@
     "identity": "observed: a result is a fresh Complex or one of the constants (NaN, INF, ZERO), never an argument",
     "value": "pinned bit for bit (parts compared as Double.equals): the Javadoc's NaN, infinity and zero rules, and the formula it names for the rest, in Java double arithmetic"
   },
+  "Covariance of two arrays (W16)": {
+    "effects": "none on the arguments",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: MathIllegalArgumentException for arrays of two lengths and for fewer than two values",
+    "open": "the bits of a NaN result; where the running mean overflows although every product of deviations is finite, the class Javadoc's literal formula is allowed too; a null array; the receiver's state after the call",
+    "value": "pinned bit for bit: two-pass means, the running mean of the products of the deviations, times n / (n - 1) when bias-corrected"
+  },
   "Frequency (W11)": {
     "effects": "the receiver's table only",
     "exception message": "free (unobservable channel)",

@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "hybrid": 31,
+  "hybrid": 33,
   "nodes": {
     "N0": {
       "contract": {
@@ -16,6 +16,7 @@
           "R105",
           "R106",
           "R107",
+          "R108",
           "R11",
           "R12",
           "R13",
@@ -292,6 +293,8 @@
         "org.apache.commons.math3.stat.StatUtils.variance([DDII)D",
         "org.apache.commons.math3.stat.StatUtils.variance([DII)D",
         "org.apache.commons.math3.stat.StatUtils.varianceDifference([D[DD)D",
+        "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[D)D",
+        "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[DZ)D",
         "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([D)D",
         "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([DII)D",
         "org.apache.commons.math3.stat.descriptive.moment.Mean.evaluate([D[D)D",
@@ -402,7 +405,8 @@
           "N25",
           "N27",
           "N29",
-          "N31"
+          "N31",
+          "N33"
         ],
         "digest": "2d11daf7f8d8256316c666cda14025314f649505b01b1604015b0a5a28fccfd8",
         "proposal": "nodes/N0/records/30b222c5c2462b0d"
@@ -2838,6 +2842,165 @@
         "org.apache.commons.math3.stat.descriptive.moment.Semis.semi([DDLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;ZII)D"
       ],
       "parent": "N31",
+      "status": "leaf"
+    },
+    "N33": {
+      "contract": {
+        "cases": "harvest/waves/W16/cases.json",
+        "check_digest": "743af1dab2f41d29556070a096edd5622f39006b1d479a2c87e94c6faa4254fe",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W12/lean/Mom.lean",
+          "harvest/waves/W13/lean/Sums.lean",
+          "harvest/waves/W16/lean/Cov.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean"
+        ],
+        "digest": "e8be129fe712ac01917a703f3fb937f4abefd85b9669c77553846acfeabb06c0",
+        "kind": "child",
+        "lean": "harvest/waves/W16/statements/R108.lean",
+        "oracle_class": "examples.math3.w16.CovOracle",
+        "oracle_sources": [
+          "harvest/waves/W16/oracle/examples/math3/w16/CovOracle.java"
+        ],
+        "statements": [
+          "R108"
+        ]
+      },
+      "extension": [
+        "R108"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "env:clock",
+          "env:default-locale",
+          "env:identity-hash",
+          "env:randomness",
+          "serialization:java-serialization",
+          "static:org.apache.commons.math3.analysis.differentiation.DSCompiler.compilers",
+          "static:org.apache.commons.math3.analysis.solvers.AllowedSolution.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$BaseSecantSolver$Method",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$Method.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BracketingNthOrderBrentSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.distribution.ExponentialDistribution.EXPONENTIAL_SA_QI",
+          "static:org.apache.commons.math3.distribution.SaddlePointExpansion.EXACT_STIRLING_ERRORS",
+          "static:org.apache.commons.math3.ode.events.FilterType$3.$SwitchMap$org$apache$commons$math3$ode$events$Transformer",
+          "static:org.apache.commons.math3.ode.events.Transformer.$VALUES",
+          "static:org.apache.commons.math3.ode.nonstiff.DormandPrince853StepInterpolator.D",
+          "static:org.apache.commons.math3.random.MersenneTwister.MAG01",
+          "static:org.apache.commons.math3.special.BesselJ.FACT",
+          "static:org.apache.commons.math3.special.Beta.DELTA",
+          "static:org.apache.commons.math3.special.Gamma.LANCZOS",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.ranking.NaNStrategy.$VALUES",
+          "static:org.apache.commons.math3.util.CombinatoricsUtils.FACTORIALS",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$lnMant.LN_MANT",
+          "static:org.apache.commons.math3.util.FastMath.CBRTTWO",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.EIGHTHS",
+          "static:org.apache.commons.math3.util.FastMath.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.util.FastMath.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.util.FastMath.PI_O_4_BITS",
+          "static:org.apache.commons.math3.util.FastMath.RECIP_2PI",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.LN_MANT",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$1.$SwitchMap$org$apache$commons$math3$util$ResizableDoubleArray$ExpansionMode",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$ExpansionMode.$VALUES",
+          "sync:instance:org.apache.commons.math3.random.SynchronizedRandomGenerator",
+          "sync:instance:org.apache.commons.math3.stat.descriptive.SynchronizedSummaryStatistics",
+          "sync:instance:org.apache.commons.math3.util.ResizableDoubleArray",
+          "sync:unknown"
+        ],
+        "network": [],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [
+          "org.apache.commons.math3.stat.correlation.CovArgs",
+          "org.apache.commons.math3.stat.correlation.CovWording"
+        ],
+        "rewrites": {
+          "org.apache.commons.math3.stat.correlation.Covariance": {
+            "public double covariance(final double[] xArray, final double[] yArray, boolean biasCorrected)": "CovArgs.check(xArray, yArray);\nreturn CoMoments.covariance(xArray, yArray, biasCorrected);"
+          }
+        },
+        "source_digests": {
+          "nodes/N33/glue/glue/CovArgs.java": "4dddc43a923f1c65264b39f5cd5361cafc8a8a97f0816934843351e2f9b05cae",
+          "nodes/N33/glue/glue/CovWording.java": "ef48b27c402b82ab9e5aa27f0af299db8e1635faa1d6585882f40ca1faf1a52b"
+        },
+        "sources": [
+          "nodes/N33/glue/glue/CovArgs.java",
+          "nodes/N33/glue/glue/CovWording.java"
+        ]
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[D)D",
+        "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[DZ)D"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N34"
+        ],
+        "digest": "a864d94c893fa0965d03505e501cba9ff1394fa32cb48de77969580ab0483c0e",
+        "proposal": "nodes/N33/records/8d07b3e286115534"
+      },
+      "status": "frozen"
+    },
+    "N34": {
+      "contract": {
+        "cases": "nodes/N34/contract/contracts/comoments.cases.json",
+        "check_digest": "efb9d0bb4332d5dff2520fd791863a756f529febd6f604f89cddf3e223a24ec0",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W12/lean/Mom.lean",
+          "harvest/waves/W13/lean/Sums.lean",
+          "harvest/waves/W16/lean/Cov.lean"
+        ],
+        "digest": "edb3542e47597f80b68845f84147b561d1d447e1d7984925f1c4eb69bb76ecd3",
+        "kind": "child",
+        "lean": "nodes/N34/contract/contracts/CoMoments.lean",
+        "oracle_class": "examples.math3.w16.CoMomentsOracle",
+        "oracle_sources": [
+          "nodes/N34/contract/contracts/CoMomentsOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.stat.correlation.CoMoments"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N34/impl/witness/CoMoments.java": "5fa430d4a03ce6c1493f65f0b3d325be7728b0242c0b260b199f089f0c145083"
+        },
+        "sources": [
+          "nodes/N34/impl/witness/CoMoments.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.stat.correlation.CoMoments.covariance([D[DZ)D"
+      ],
+      "parent": "N33",
       "status": "leaf"
     },
     "N4": {

@@ -1,7 +1,7 @@
 {
   "approval": {
     "by": "architect",
-    "digest": "a9213b34a7442abc3cb8a6f9dd61dd0f220f502a600baee06c5c6c273a7515d4",
+    "digest": "8841438f2f6cd1e769c4c7f9f37595c3b344d6df2c05bb509851f2eeb9bc88bf",
     "policy": "automatic",
     "statements": {
       "R1": "ff617f231805e05862a4d4a9341f42489881f325f26252c2c6bbc2178a179933",
@@ -14,6 +14,7 @@
       "R105": "97e982ba892b69d65ab6f2a90970b075fb713b3958581dc9de535e548421add3",
       "R106": "f1ae6275c45a6de0765f8f4b1d8f5bdfaa14bf926aed4be3608788dac1970d3e",
       "R107": "ac20f974f3d3c5627b21a1bff2267d3fa84e09ab4825654eff14c547296034f0",
+      "R108": "e8be129fe712ac01917a703f3fb937f4abefd85b9669c77553846acfeabb06c0",
       "R11": "c4cde6e0c91c8130b513a251d3daa7bc8c82af6075162b1bccd66b3b6b4787ea",
       "R12": "281f58b02995a010c45b25df05b0a6a0b2eae20a1246f6392898513027098afa",
       "R13": "c9cd849b0f80b6ddb3f77f2a6f518664543ce208dc45146164b3f5d8d315d4e5",
@@ -173,6 +174,10 @@
     {
       "cases": "harvest/waves/W15/cases.json",
       "oracle_class": "examples.math3.w15.SemiOracle"
+    },
+    {
+      "cases": "harvest/waves/W16/cases.json",
+      "oracle_class": "examples.math3.w16.CovOracle"
     }
   ],
   "channels": {
@@ -433,7 +438,9 @@
         "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DDLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;)D",
         "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DDLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;ZII)D",
         "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DII)D",
-        "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;)D"
+        "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;)D",
+        "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[D)D",
+        "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[DZ)D"
       ],
       "exceptions": [
         "org.apache.commons.math3.exception.MathArithmeticException",
@@ -492,7 +499,8 @@
         "org.apache.commons.math3.stat.descriptive.rank.Max",
         "org.apache.commons.math3.stat.descriptive.rank.Min",
         "org.apache.commons.math3.stat.descriptive.moment.SemiVariance",
-        "org.apache.commons.math3.stat.descriptive.moment.SemiVariance$Direction"
+        "org.apache.commons.math3.stat.descriptive.moment.SemiVariance$Direction",
+        "org.apache.commons.math3.stat.correlation.Covariance"
       ]
     },
     "evidence": {
@@ -561,6 +569,9 @@
       "E1406": "ed086416742d6d9ba483e20d64e83fed3dcda7d524f7cb2bf8886cfe3ece2a93",
       "E1407": "58f2e20c85f8cfdfe279e81f15d43e5fce466b7b27a42e2bc69155cd1df47d66",
       "E15": "b40a4c95430968abd01c6f144d624096c7752d750cc9fea6eff241dbdaf9bdcc",
+      "E1501": "85a462e04933d9221f5e0e0472fb214e08ef178ee3f119f3720ce02630deccf6",
+      "E1502": "2776bad2ae2a44105d3cc194011fedaaf325d7b5a2deb00ab20f5cd51467c3bb",
+      "E1503": "6014b9b9f887146293c7bf48f2f0b157ab964121e7011ac1fa008cdbd4778e7e",
       "E16": "26a317df1e6fc110c9fd9b1515497e6f80c7bad0f3f928fd7949f6c91f4519c4",
       "E17": "66e5e70f089143db34d879d26b26ccb8a4d630e3fef53b4fc3f4b18445c441d0",
       "E18": "7d1ae93148f26ca3f3fe9697b2737e3b04d796afd4fba44237cdd70a6145f29c",
@@ -744,7 +755,7 @@
       "seed": 20261202
     }
   },
-  "decided_on": "6af848bb02c7da9b727e31d24ae9ad7e1e364b0a2b785c8a0cd77e5a5389eebe",
+  "decided_on": "173844e18fbae6f0941b30a7702bb17065aa48c060e040272ebd6c7598450fbc",
   "digest_kind": "source-closure-v1",
   "harvest_gates": {
     "elaborate_statement": {
@@ -828,6 +839,9 @@
       "E1406": "ok",
       "E1407": "ok",
       "E15": "ok",
+      "E1501": "ok",
+      "E1502": "ok",
+      "E1503": "ok",
       "E16": "ok",
       "E17": "ok",
       "E18": "ok",
@@ -1047,6 +1061,13 @@
       "exception type": "pinned: NullArgumentException for a null Complex operand",
       "identity": "observed: a result is a fresh Complex or one of the constants (NaN, INF, ZERO), never an argument",
       "value": "pinned bit for bit (parts compared as Double.equals): the Javadoc's NaN, infinity and zero rules, and the formula it names for the rest, in Java double arithmetic"
+    },
+    "Covariance of two arrays (W16)": {
+      "effects": "none on the arguments",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned exactly: MathIllegalArgumentException for arrays of two lengths and for fewer than two values",
+      "open": "the bits of a NaN result; where the running mean overflows although every product of deviations is finite, the class Javadoc's literal formula is allowed too; a null array; the receiver's state after the call",
+      "value": "pinned bit for bit: two-pass means, the running mean of the products of the deviations, times n / (n - 1) when bias-corrected"
     },
     "Frequency (W11)": {
       "effects": "the receiver's table only",
@@ -1390,6 +1411,34 @@
       "oracle_class": "examples.math3.w15.SemiOracle",
       "oracle_sources": [
         "harvest/waves/W15/oracle/examples/math3/w15/SemiOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R108": {
+      "cases": "harvest/waves/W16/cases.json",
+      "check_digest": "743af1dab2f41d29556070a096edd5622f39006b1d479a2c87e94c6faa4254fe",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "harvest/waves/W13/lean/Sums.lean",
+        "harvest/waves/W16/lean/Cov.lean"
+      ],
+      "digest": "e8be129fe712ac01917a703f3fb937f4abefd85b9669c77553846acfeabb06c0",
+      "entries": [
+        "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[DZ)D",
+        "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[D)D"
+      ],
+      "evidence": [
+        "E1501",
+        "E1502",
+        "E1503"
+      ],
+      "lean": "harvest/waves/W16/statements/R108.lean",
+      "oracle_class": "examples.math3.w16.CovOracle",
+      "oracle_sources": [
+        "harvest/waves/W16/oracle/examples/math3/w16/CovOracle.java"
       ],
       "tier": "check"
     },
