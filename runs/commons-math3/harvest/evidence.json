@@ -2992,6 +2992,281 @@
       ],
       "quote": "Get a hashCode for the 3D vector. <p> All NaN values have the same hash code.</p> @return a hash code value for this object",
       "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E2001",
+      "kind": "javadoc",
+      "lines": [
+        36,
+        38
+      ],
+      "quote": "Get the L<sub>1</sub> norm for the vector. @return L<sub>1</sub> norm for the vector",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E2002",
+      "kind": "javadoc",
+      "lines": [
+        46,
+        48
+      ],
+      "quote": "Get the square of the norm for the vector. @return square of the Euclidean norm for the vector",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E2003",
+      "kind": "javadoc",
+      "lines": [
+        51,
+        53
+      ],
+      "quote": "Get the L<sub>&infin;</sub> norm for the vector. @return L<sub>&infin;</sub> norm for the vector",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E2004",
+      "kind": "javadoc",
+      "lines": [
+        41,
+        43
+      ],
+      "quote": "Get the L<sub>2</sub> norm for the vector. @return Euclidean norm for the vector",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/euclidean/twod/Vector2D.java",
+      "id": "E2005",
+      "kind": "javadoc",
+      "lines": [
+        162,
+        165
+      ],
+      "quote": "Get the vector coordinates as a dimension 2 array. @return vector coordinates @see #Vector2D(double[])",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E2006",
+      "kind": "javadoc",
+      "lines": [
+        56,
+        59
+      ],
+      "quote": "Add a vector to the instance. @param v vector to add @return a new vector",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E2007",
+      "kind": "javadoc",
+      "lines": [
+        69,
+        72
+      ],
+      "quote": "Subtract a vector from the instance. @param v vector to subtract @return a new vector",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E2008",
+      "kind": "javadoc",
+      "lines": [
+        62,
+        66
+      ],
+      "quote": "Add a scaled vector to the instance. @param factor scale factor to apply to v before adding it @param v vector to add @return a new vector",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E2009",
+      "kind": "javadoc",
+      "lines": [
+        75,
+        79
+      ],
+      "quote": "Subtract a scaled vector from the instance. @param factor scale factor to apply to v before subtracting it @param v vector to subtract @return a new vector",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E2010",
+      "kind": "javadoc",
+      "lines": [
+        82,
+        84
+      ],
+      "quote": "Get the opposite of the instance. @return a new vector which is opposite to the instance",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E2011",
+      "kind": "javadoc",
+      "lines": [
+        93,
+        96
+      ],
+      "quote": "Multiply the instance by a scalar. @param a scalar @return a new vector",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E2012",
+      "kind": "javadoc",
+      "lines": [
+        143,
+        146
+      ],
+      "quote": "Compute the dot-product of the instance and another vector. @param v second vector @return the dot product this.v",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/euclidean/twod/Vector2D.java",
+      "id": "E2013",
+      "kind": "javadoc",
+      "lines": [
+        331,
+        350
+      ],
+      "quote": "Compute the cross-product of the instance and the given points. <p> The cross product can be used to determine the location of a point with regard to the line formed by (p1, p2) and is calculated as: \\[ P = (x_2 - x_1)(y_3 - y_1) - (y_2 - y_1)(x_3 - x_1) \\] with \\(p3 = (x_3, y_3)\\) being this instance. <p> If the result is 0, the points are collinear, i.e. lie on a single straight line L; if it is positive, this point lies to the left, otherwise to the right of the line formed by (p1, p2). @param p1 first point of the line @param p2 second point of the line @return the cross-product @see <a href=\"http://en.wikipedia.org/wiki/Cross_product\">Cross product (Wikipedia)</a>",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E2014",
+      "kind": "javadoc",
+      "lines": [
+        107,
+        113
+      ],
+      "quote": "Compute the distance between the instance and another vector according to the L<sub>1</sub> norm. <p>Calling this method is equivalent to calling: <code>q.subtract(p).getNorm1()</code> except that no intermediate vector is built</p> @param v second vector @return the distance between the instance and p according to the L<sub>1</sub> norm",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E2015",
+      "kind": "javadoc",
+      "lines": [
+        116,
+        122
+      ],
+      "quote": "Compute the distance between the instance and another vector according to the L<sub>2</sub> norm. <p>Calling this method is equivalent to calling: <code>q.subtract(p).getNorm()</code> except that no intermediate vector is built</p> @param v second vector @return the distance between the instance and p according to the L<sub>2</sub> norm",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E2016",
+      "kind": "javadoc",
+      "lines": [
+        125,
+        131
+      ],
+      "quote": "Compute the distance between the instance and another vector according to the L<sub>&infin;</sub> norm. <p>Calling this method is equivalent to calling: <code>q.subtract(p).getNormInf()</code> except that no intermediate vector is built</p> @param v second vector @return the distance between the instance and p according to the L<sub>&infin;</sub> norm",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E2017",
+      "kind": "javadoc",
+      "lines": [
+        134,
+        140
+      ],
+      "quote": "Compute the square of the distance between the instance and another vector. <p>Calling this method is equivalent to calling: <code>q.subtract(p).getNormSq()</code> except that no intermediate vector is built</p> @param v second vector @return the square of the distance between the instance and p",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/euclidean/twod/Vector2D.java",
+      "id": "E2018",
+      "kind": "javadoc",
+      "lines": [
+        359,
+        366
+      ],
+      "quote": "Compute the distance between two vectors according to the L<sub>2</sub> norm. <p>Calling this method is equivalent to calling: <code>p1.subtract(p2).getNorm()</code> except that no intermediate vector is built</p> @param p1 first vector @param p2 second vector @return the distance between p1 and p2 according to the L<sub>2</sub> norm",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/euclidean/twod/Vector2D.java",
+      "id": "E2019",
+      "kind": "javadoc",
+      "lines": [
+        371,
+        378
+      ],
+      "quote": "Compute the distance between two vectors according to the L<sub>&infin;</sub> norm. <p>Calling this method is equivalent to calling: <code>p1.subtract(p2).getNormInf()</code> except that no intermediate vector is built</p> @param p1 first vector @param p2 second vector @return the distance between p1 and p2 according to the L<sub>&infin;</sub> norm",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/euclidean/twod/Vector2D.java",
+      "id": "E2020",
+      "kind": "javadoc",
+      "lines": [
+        383,
+        390
+      ],
+      "quote": "Compute the square of the distance between two vectors. <p>Calling this method is equivalent to calling: <code>p1.subtract(p2).getNormSq()</code> except that no intermediate vector is built</p> @param p1 first vector @param p2 second vector @return the square of the distance between p1 and p2",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E2021",
+      "kind": "javadoc",
+      "lines": [
+        87,
+        90
+      ],
+      "quote": "Get a normalized vector aligned with the instance. @return a new normalized vector @exception MathArithmeticException if the norm is zero",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Point.java",
+      "id": "E2022",
+      "kind": "javadoc",
+      "lines": [
+        34,
+        37
+      ],
+      "quote": "Returns true if any coordinate of this point is NaN; false otherwise @return true if any coordinate of this point is NaN; false otherwise",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "id": "E2023",
+      "kind": "javadoc",
+      "lines": [
+        99,
+        104
+      ],
+      "quote": "Returns true if any coordinate of this vector is infinite and none are NaN; false otherwise @return true if any coordinate of this vector is infinite and none are NaN; false otherwise",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/euclidean/twod/Vector2D.java",
+      "id": "E2024",
+      "kind": "javadoc",
+      "lines": [
+        395,
+        413
+      ],
+      "quote": "Test for the equality of two 2D vectors. <p> If all coordinates of two 2D vectors are exactly the same, and none are <code>Double.NaN</code>, the two 2D vectors are considered to be equal. </p> <p> <code>NaN</code> coordinates are considered to affect globally the vector and be equals to each other - i.e, if either (or all) coordinates of the 2D vector are equal to <code>Double.NaN</code>, the 2D vector is equal to {@link #NaN}. </p> @param other Object to test for equality to this @return true if two 2D vector objects are equal, false if object is null, not an instance of Vector2D, or not equal to this Vector2D instance",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/geometry/euclidean/twod/Vector2D.java",
+      "id": "E2025",
+      "kind": "javadoc",
+      "lines": [
+        432,
+        438
+      ],
+      "quote": "Get a hashCode for the 2D vector. <p> All NaN values have the same hash code.</p> @return a hash code value for this object",
+      "source": "main"
     }
   ]
 }

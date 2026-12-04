@@ -296,7 +296,32 @@
     "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.scalarMultiply(D)Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;",
     "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.subtract(DLorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;",
     "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.subtract(Lorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;",
-    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.toArray()[D"
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.toArray()[D",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.add(DLorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.add(Lorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.crossProduct(Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;)D",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distance(Lorg/apache/commons/math3/geometry/Vector;)D",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distance(Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;)D",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distance1(Lorg/apache/commons/math3/geometry/Vector;)D",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distanceInf(Lorg/apache/commons/math3/geometry/Vector;)D",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distanceInf(Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;)D",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distanceSq(Lorg/apache/commons/math3/geometry/Vector;)D",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distanceSq(Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;)D",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.dotProduct(Lorg/apache/commons/math3/geometry/Vector;)D",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.equals(Ljava/lang/Object;)Z",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getNorm()D",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getNorm1()D",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getNormInf()D",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getNormSq()D",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.hashCode()I",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.isInfinite()Z",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.isNaN()Z",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.negate()Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.normalize()Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.scalarMultiply(D)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.subtract(DLorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.subtract(Lorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.toArray()[D"
   ],
   "exceptions": [
     "org.apache.commons.math3.exception.MathArithmeticException",
@@ -326,7 +351,9 @@
     "org.apache.commons.math3.linear.Array2DRowRealMatrix.getData()[[D",
     "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.getX()D",
     "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.getY()D",
-    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.getZ()D"
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.getZ()D",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getX()D",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getY()D"
   ],
   "types": [
     "java.lang.String",
@@ -370,6 +397,7 @@
     "org.apache.commons.math3.util.MathArrays",
     "org.apache.commons.math3.util.MathArrays$OrderDirection",
     "org.apache.commons.math3.geometry.Vector",
-    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D"
+    "org.apache.commons.math3.geometry.euclidean.threed.Vector3D",
+    "org.apache.commons.math3.geometry.euclidean.twod.Vector2D"
   ]
 }

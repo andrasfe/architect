@@ -1,0 +1,487 @@
+{
+  "_doc": "Wave W21 of the Commons Math system run: Vector2D (geometry.euclidean.twod) norms, sums and scaled sums, negate, scalarMultiply, dot and cross products, distances, normalize, isNaN, isInfinite, equals and hashCode.",
+  "name": "W21",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.add(DLorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.add(Lorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.crossProduct(Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;)D",
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distance(Lorg/apache/commons/math3/geometry/Vector;)D",
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distance(Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;)D",
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distance1(Lorg/apache/commons/math3/geometry/Vector;)D",
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distanceInf(Lorg/apache/commons/math3/geometry/Vector;)D",
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distanceInf(Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;)D",
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distanceSq(Lorg/apache/commons/math3/geometry/Vector;)D",
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distanceSq(Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;)D",
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.dotProduct(Lorg/apache/commons/math3/geometry/Vector;)D",
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.equals(Ljava/lang/Object;)Z",
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getNorm()D",
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getNorm1()D",
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getNormInf()D",
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getNormSq()D",
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.hashCode()I",
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.isInfinite()Z",
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.isNaN()Z",
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.negate()Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.normalize()Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.scalarMultiply(D)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.subtract(DLorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.subtract(Lorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.toArray()[D"
+    ],
+    "types": [
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D",
+      "org.apache.commons.math3.geometry.Vector",
+      "org.apache.commons.math3.exception.MathArithmeticException"
+    ],
+    "observers": [
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getX()D",
+      "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getY()D"
+    ],
+    "exceptions": [
+      "org.apache.commons.math3.exception.MathArithmeticException"
+    ]
+  },
+  "group": {
+    "oracle_class": "examples.math3.w21.V2Oracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R120": {
+      "lean": "statements/R120.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W19/lean/Lin.lean",
+        "harvest/waves/W20/lean/V3.lean",
+        "lean/V2.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getNorm1()D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getNormSq()D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getNormInf()D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getNorm()D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.toArray()[D"
+      ],
+      "evidence": [
+        "E2001",
+        "E2002",
+        "E2003",
+        "E2004",
+        "E2005"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w21/V2Oracle.java"
+      ]
+    },
+    "R121": {
+      "lean": "statements/R121.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W19/lean/Lin.lean",
+        "harvest/waves/W20/lean/V3.lean",
+        "lean/V2.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.add(Lorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.subtract(Lorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.add(DLorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.subtract(DLorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.negate()Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.scalarMultiply(D)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;"
+      ],
+      "evidence": [
+        "E2006",
+        "E2007",
+        "E2008",
+        "E2009",
+        "E2010",
+        "E2011"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w21/V2Oracle.java"
+      ]
+    },
+    "R122": {
+      "lean": "statements/R122.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W19/lean/Lin.lean",
+        "harvest/waves/W20/lean/V3.lean",
+        "lean/V2.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.dotProduct(Lorg/apache/commons/math3/geometry/Vector;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.crossProduct(Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;)D"
+      ],
+      "evidence": [
+        "E2012",
+        "E2013"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w21/V2Oracle.java"
+      ]
+    },
+    "R123": {
+      "lean": "statements/R123.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W19/lean/Lin.lean",
+        "harvest/waves/W20/lean/V3.lean",
+        "lean/V2.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distance1(Lorg/apache/commons/math3/geometry/Vector;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distance(Lorg/apache/commons/math3/geometry/Vector;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distanceInf(Lorg/apache/commons/math3/geometry/Vector;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distanceSq(Lorg/apache/commons/math3/geometry/Vector;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distance(Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distanceInf(Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distanceSq(Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;)D"
+      ],
+      "evidence": [
+        "E2014",
+        "E2015",
+        "E2016",
+        "E2017",
+        "E2018",
+        "E2019",
+        "E2020"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w21/V2Oracle.java"
+      ]
+    },
+    "R124": {
+      "lean": "statements/R124.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W19/lean/Lin.lean",
+        "harvest/waves/W20/lean/V3.lean",
+        "lean/V2.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.normalize()Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.isNaN()Z",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.isInfinite()Z",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.equals(Ljava/lang/Object;)Z",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.hashCode()I"
+      ],
+      "evidence": [
+        "E2021",
+        "E2022",
+        "E2023",
+        "E2024",
+        "E2025"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w21/V2Oracle.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E2001",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "lines": [
+        36,
+        38
+      ],
+      "quote": "Get the L<sub>1</sub> norm for the vector. @return L<sub>1</sub> norm for the vector"
+    },
+    {
+      "id": "E2002",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "lines": [
+        46,
+        48
+      ],
+      "quote": "Get the square of the norm for the vector. @return square of the Euclidean norm for the vector"
+    },
+    {
+      "id": "E2003",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "lines": [
+        51,
+        53
+      ],
+      "quote": "Get the L<sub>&infin;</sub> norm for the vector. @return L<sub>&infin;</sub> norm for the vector"
+    },
+    {
+      "id": "E2004",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "lines": [
+        41,
+        43
+      ],
+      "quote": "Get the L<sub>2</sub> norm for the vector. @return Euclidean norm for the vector"
+    },
+    {
+      "id": "E2005",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/geometry/euclidean/twod/Vector2D.java",
+      "lines": [
+        162,
+        165
+      ],
+      "quote": "Get the vector coordinates as a dimension 2 array. @return vector coordinates @see #Vector2D(double[])"
+    },
+    {
+      "id": "E2006",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "lines": [
+        56,
+        59
+      ],
+      "quote": "Add a vector to the instance. @param v vector to add @return a new vector"
+    },
+    {
+      "id": "E2007",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "lines": [
+        69,
+        72
+      ],
+      "quote": "Subtract a vector from the instance. @param v vector to subtract @return a new vector"
+    },
+    {
+      "id": "E2008",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "lines": [
+        62,
+        66
+      ],
+      "quote": "Add a scaled vector to the instance. @param factor scale factor to apply to v before adding it @param v vector to add @return a new vector"
+    },
+    {
+      "id": "E2009",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "lines": [
+        75,
+        79
+      ],
+      "quote": "Subtract a scaled vector from the instance. @param factor scale factor to apply to v before subtracting it @param v vector to subtract @return a new vector"
+    },
+    {
+      "id": "E2010",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "lines": [
+        82,
+        84
+      ],
+      "quote": "Get the opposite of the instance. @return a new vector which is opposite to the instance"
+    },
+    {
+      "id": "E2011",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "lines": [
+        93,
+        96
+      ],
+      "quote": "Multiply the instance by a scalar. @param a scalar @return a new vector"
+    },
+    {
+      "id": "E2012",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "lines": [
+        143,
+        146
+      ],
+      "quote": "Compute the dot-product of the instance and another vector. @param v second vector @return the dot product this.v"
+    },
+    {
+      "id": "E2013",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/geometry/euclidean/twod/Vector2D.java",
+      "lines": [
+        331,
+        350
+      ],
+      "quote": "Compute the cross-product of the instance and the given points. <p> The cross product can be used to determine the location of a point with regard to the line formed by (p1, p2) and is calculated as: \\[ P = (x_2 - x_1)(y_3 - y_1) - (y_2 - y_1)(x_3 - x_1) \\] with \\(p3 = (x_3, y_3)\\) being this instance. <p> If the result is 0, the points are collinear, i.e. lie on a single straight line L; if it is positive, this point lies to the left, otherwise to the right of the line formed by (p1, p2). @param p1 first point of the line @param p2 second point of the line @return the cross-product @see <a href=\"http://en.wikipedia.org/wiki/Cross_product\">Cross product (Wikipedia)</a>"
+    },
+    {
+      "id": "E2014",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "lines": [
+        107,
+        113
+      ],
+      "quote": "Compute the distance between the instance and another vector according to the L<sub>1</sub> norm. <p>Calling this method is equivalent to calling: <code>q.subtract(p).getNorm1()</code> except that no intermediate vector is built</p> @param v second vector @return the distance between the instance and p according to the L<sub>1</sub> norm"
+    },
+    {
+      "id": "E2015",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "lines": [
+        116,
+        122
+      ],
+      "quote": "Compute the distance between the instance and another vector according to the L<sub>2</sub> norm. <p>Calling this method is equivalent to calling: <code>q.subtract(p).getNorm()</code> except that no intermediate vector is built</p> @param v second vector @return the distance between the instance and p according to the L<sub>2</sub> norm"
+    },
+    {
+      "id": "E2016",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "lines": [
+        125,
+        131
+      ],
+      "quote": "Compute the distance between the instance and another vector according to the L<sub>&infin;</sub> norm. <p>Calling this method is equivalent to calling: <code>q.subtract(p).getNormInf()</code> except that no intermediate vector is built</p> @param v second vector @return the distance between the instance and p according to the L<sub>&infin;</sub> norm"
+    },
+    {
+      "id": "E2017",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "lines": [
+        134,
+        140
+      ],
+      "quote": "Compute the square of the distance between the instance and another vector. <p>Calling this method is equivalent to calling: <code>q.subtract(p).getNormSq()</code> except that no intermediate vector is built</p> @param v second vector @return the square of the distance between the instance and p"
+    },
+    {
+      "id": "E2018",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/geometry/euclidean/twod/Vector2D.java",
+      "lines": [
+        359,
+        366
+      ],
+      "quote": "Compute the distance between two vectors according to the L<sub>2</sub> norm. <p>Calling this method is equivalent to calling: <code>p1.subtract(p2).getNorm()</code> except that no intermediate vector is built</p> @param p1 first vector @param p2 second vector @return the distance between p1 and p2 according to the L<sub>2</sub> norm"
+    },
+    {
+      "id": "E2019",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/geometry/euclidean/twod/Vector2D.java",
+      "lines": [
+        371,
+        378
+      ],
+      "quote": "Compute the distance between two vectors according to the L<sub>&infin;</sub> norm. <p>Calling this method is equivalent to calling: <code>p1.subtract(p2).getNormInf()</code> except that no intermediate vector is built</p> @param p1 first vector @param p2 second vector @return the distance between p1 and p2 according to the L<sub>&infin;</sub> norm"
+    },
+    {
+      "id": "E2020",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/geometry/euclidean/twod/Vector2D.java",
+      "lines": [
+        383,
+        390
+      ],
+      "quote": "Compute the square of the distance between two vectors. <p>Calling this method is equivalent to calling: <code>p1.subtract(p2).getNormSq()</code> except that no intermediate vector is built</p> @param p1 first vector @param p2 second vector @return the square of the distance between p1 and p2"
+    },
+    {
+      "id": "E2021",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "lines": [
+        87,
+        90
+      ],
+      "quote": "Get a normalized vector aligned with the instance. @return a new normalized vector @exception MathArithmeticException if the norm is zero"
+    },
+    {
+      "id": "E2022",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/geometry/Point.java",
+      "lines": [
+        34,
+        37
+      ],
+      "quote": "Returns true if any coordinate of this point is NaN; false otherwise @return true if any coordinate of this point is NaN; false otherwise"
+    },
+    {
+      "id": "E2023",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/geometry/Vector.java",
+      "lines": [
+        99,
+        104
+      ],
+      "quote": "Returns true if any coordinate of this vector is infinite and none are NaN; false otherwise @return true if any coordinate of this vector is infinite and none are NaN; false otherwise"
+    },
+    {
+      "id": "E2024",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/geometry/euclidean/twod/Vector2D.java",
+      "lines": [
+        395,
+        413
+      ],
+      "quote": "Test for the equality of two 2D vectors. <p> If all coordinates of two 2D vectors are exactly the same, and none are <code>Double.NaN</code>, the two 2D vectors are considered to be equal. </p> <p> <code>NaN</code> coordinates are considered to affect globally the vector and be equals to each other - i.e, if either (or all) coordinates of the 2D vector are equal to <code>Double.NaN</code>, the 2D vector is equal to {@link #NaN}. </p> @param other Object to test for equality to this @return true if two 2D vector objects are equal, false if object is null, not an instance of Vector2D, or not equal to this Vector2D instance"
+    },
+    {
+      "id": "E2025",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/geometry/euclidean/twod/Vector2D.java",
+      "lines": [
+        432,
+        438
+      ],
+      "quote": "Get a hashCode for the 2D vector. <p> All NaN values have the same hash code.</p> @return a hash code value for this object"
+    }
+  ],
+  "observations": {
+    "Vector2D (W21)": {
+      "value": "pinned bit for bit through getX and getY: the original's formulas (norms, sums, plain scaled sums, FastMath.max, the accurate linear combination of W19 for dot and cross products, (1/s)\u00b7x for normalize), equals as == on components with the NaN rule, hashCode as the original's",
+      "exception type": "pinned exactly: MathArithmeticException when normalize meets a zero norm",
+      "open": "a null vector; a Vector that is not a Vector2D; the bits of NaN components; where the original loses the norm (finite components, not both zero, whose sum of squares overflows or falls below the smallest normal double) getNorm and distance give a double that is not NaN and not below 0, normalize a Vector2D or MathArithmeticException, and getNormSq and distanceSq may give the exact sum of squares rounded; where every factor is finite but a combination is not, the exact value rounded; for the cross product of finite points, the Javadoc's formula computed exactly; hashCode may treat -0.0 as +0.0 (equals holds between them)",
+      "exception message": "free (unobservable channel)",
+      "effects": "none on the vectors (Vector2D is immutable)"
+    }
+  }
+}
