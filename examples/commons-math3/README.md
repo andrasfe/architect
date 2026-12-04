@@ -22,6 +22,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W13 | `Sum`, `SumOfSquares` and `Product`: evaluate on a whole array or a range, and Sum's weighted forms | 8 | N27, split: N28 `Totals` |
 | W14 | `Max` and `Min`: evaluate on a whole array or a range | 4 | N29, split: N30 `Extremes` |
 | W15 | `SemiVariance`: evaluate, downside and upside, against the mean or a cutoff, on a whole array or a range | 6 | N31, split: N32 `Semis` |
+| W16 | `Covariance`: covariance of two arrays, bias-corrected or not | 2 | N33, split: N34 `CoMoments` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -382,6 +383,19 @@ and the semivariance of a range as the Javadoc defines it. Results are the same 
 roots pin them (18056 cases compared with the original, no difference); inner ranges now use
 their own elements, values equal to the cutoff and NaN no longer enter the downside sum, and a
 null array or direction throws `NullArgumentException`.
+
+## Wave W16 (`waves/W16/`, split `scripted/N33-propose/`)
+
+R108 (Javadoc of `Covariance`, E1501–E1503) states `covariance(x, y[, biasCorrected])` bit
+for bit as the original computes it (Cov.lean): `MathIllegalArgumentException` for arrays of
+two lengths, then for fewer than two values; otherwise the two-pass means, the running mean
+of the products of the deviations, and for the bias-corrected form that times n / (n - 1).
+Where the running mean overflows although every product of deviations is finite, the class
+Javadoc's formula (the sum of the products over n - 1 or n) is allowed too. Left open: a null
+array (the Javadoc does not say) and the receiver's state. The split of
+N33 keeps the checks in a glue class, `CovArgs`, and moves the arithmetic into one child with
+no state, N34 `CoMoments`; nothing changes, and the per-call `Mean` object is gone (18564
+cases compared with the original, no difference).
 
 ## The first split (`scripted/N0-propose/`)
 

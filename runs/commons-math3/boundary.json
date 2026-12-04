@@ -248,7 +248,9 @@
     "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DDLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;)D",
     "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DDLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;ZII)D",
     "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DII)D",
-    "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;)D"
+    "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;)D",
+    "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[D)D",
+    "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[DZ)D"
   ],
   "exceptions": [
     "org.apache.commons.math3.exception.MathArithmeticException",
@@ -307,6 +309,7 @@
     "org.apache.commons.math3.stat.descriptive.rank.Max",
     "org.apache.commons.math3.stat.descriptive.rank.Min",
     "org.apache.commons.math3.stat.descriptive.moment.SemiVariance",
-    "org.apache.commons.math3.stat.descriptive.moment.SemiVariance$Direction"
+    "org.apache.commons.math3.stat.descriptive.moment.SemiVariance$Direction",
+    "org.apache.commons.math3.stat.correlation.Covariance"
   ]
 }

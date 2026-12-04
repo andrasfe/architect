@@ -1,0 +1,204 @@
+{
+ "_doc": "Cases for R108 (wave W16): Covariance.covariance on pairs of arrays of length 0 to 4 (cancelling values, 1e300, subnormals, signed zeros, NaN, an infinity, equal values, values that overflow when multiplied, -infinity, values of 1e154 whose products are finite but whose running mean overflows) and null, both corrections. Written-out cases: arrays of two lengths, one value each, a perfectly correlated pair, products that overflow, a running mean that overflows on finite products, a null array, two empty arrays.",
+ "domain": {
+  "doubles": [
+   "0.0"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[D)D",
+   "args": [
+    "Xcov:",
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[D)D",
+   "args": [
+    "Xcov:",
+    "VD{D3ff0000000000000}",
+    "VD{D4000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[DZ)D",
+   "args": [
+    "Xcov:",
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+    "VD{D4000000000000000,D4010000000000000,D4018000000000000,D4020000000000000}",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[DZ)D",
+   "args": [
+    "Xcov:",
+    "VD{D7e37e43c8800759c,Dfe37e43c8800759c}",
+    "VD{D7e37e43c8800759c,Dfe37e43c8800759c}",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[D)D",
+   "args": [
+    "Xcov:",
+    "N",
+    "VD{D3ff0000000000000,D4000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[D)D",
+   "args": [
+    "Xcov:",
+    "VD{}",
+    "VD{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[DZ)D",
+   "args": [
+    "Xcov:",
+    "VD{D5fe7dddf6b095ff1,Ddfe7dddf6b095ff1,D0}",
+    "VD{Ddfe7dddf6b095ff1,Ddfe7dddf6b095ff1,D5ff7dddf6b095ff1}",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[DZ)D",
+   "args": [
+    "Xcov:",
+    "VD{D5fe7dddf6b095ff1,Ddfe7dddf6b095ff1,D0}",
+    "VD{Ddfe7dddf6b095ff1,Ddfe7dddf6b095ff1,D5ff7dddf6b095ff1}",
+    "Z0"
+   ]
+  }
+ ],
+ "samples_per_entry": 250,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[DZ)D",
+   "receivers": [
+    "Xcov:"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{D4008000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D7e37e43c8800759c,Dfe37e43c8800759c,D7e37e43c8800759c}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333}",
+      "VD{D8000000000000000,D0,D8000000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D4014000000000000,D4014000000000000,D4014000000000000}",
+      "VD{D1a56e1fc2f8f359,D1,D4000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000}",
+      "VD{D4000000000000000,Dc000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+      "VD{D4010000000000000,Dbff0000000000000,D3fe0000000000000,D4020000000000000}",
+      "VD{D4341c37937e08000,D3ff0000000000000,Dc341c37937e08000,D4008000000000000}",
+      "VD{Dfff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D5fe7dddf6b095ff1,Ddfe7dddf6b095ff1,D0}",
+      "VD{Ddfe7dddf6b095ff1,Ddfe7dddf6b095ff1,D5ff7dddf6b095ff1}",
+      "VD{}",
+      "VD{D401c000000000000}",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{D4008000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D7e37e43c8800759c,Dfe37e43c8800759c,D7e37e43c8800759c}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333}",
+      "VD{D8000000000000000,D0,D8000000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D4014000000000000,D4014000000000000,D4014000000000000}",
+      "VD{D1a56e1fc2f8f359,D1,D4000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000}",
+      "VD{D4000000000000000,Dc000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+      "VD{D4010000000000000,Dbff0000000000000,D3fe0000000000000,D4020000000000000}",
+      "VD{D4341c37937e08000,D3ff0000000000000,Dc341c37937e08000,D4008000000000000}",
+      "VD{Dfff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D5fe7dddf6b095ff1,Ddfe7dddf6b095ff1,D0}",
+      "VD{Ddfe7dddf6b095ff1,Ddfe7dddf6b095ff1,D5ff7dddf6b095ff1}",
+      "VD{}",
+      "VD{D401c000000000000}",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "Z1",
+      "Z0"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[D)D",
+   "receivers": [
+    "Xcov:"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{D4008000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D7e37e43c8800759c,Dfe37e43c8800759c,D7e37e43c8800759c}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333}",
+      "VD{D8000000000000000,D0,D8000000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D4014000000000000,D4014000000000000,D4014000000000000}",
+      "VD{D1a56e1fc2f8f359,D1,D4000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000}",
+      "VD{D4000000000000000,Dc000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+      "VD{D4010000000000000,Dbff0000000000000,D3fe0000000000000,D4020000000000000}",
+      "VD{D4341c37937e08000,D3ff0000000000000,Dc341c37937e08000,D4008000000000000}",
+      "VD{Dfff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D5fe7dddf6b095ff1,Ddfe7dddf6b095ff1,D0}",
+      "VD{Ddfe7dddf6b095ff1,Ddfe7dddf6b095ff1,D5ff7dddf6b095ff1}",
+      "VD{}",
+      "VD{D401c000000000000}",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{D4008000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D7e37e43c8800759c,Dfe37e43c8800759c,D7e37e43c8800759c}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333}",
+      "VD{D8000000000000000,D0,D8000000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D4014000000000000,D4014000000000000,D4014000000000000}",
+      "VD{D1a56e1fc2f8f359,D1,D4000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000}",
+      "VD{D4000000000000000,Dc000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+      "VD{D4010000000000000,Dbff0000000000000,D3fe0000000000000,D4020000000000000}",
+      "VD{D4341c37937e08000,D3ff0000000000000,Dc341c37937e08000,D4008000000000000}",
+      "VD{Dfff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D5fe7dddf6b095ff1,Ddfe7dddf6b095ff1,D0}",
+      "VD{Ddfe7dddf6b095ff1,Ddfe7dddf6b095ff1,D5ff7dddf6b095ff1}",
+      "VD{}",
+      "VD{D401c000000000000}",
+      "N"
+     ]
+    }
+   ]
+  }
+ ]
+}

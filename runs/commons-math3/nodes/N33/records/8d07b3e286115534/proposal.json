@@ -1,0 +1,56 @@
+{
+  "kind": "split",
+  "rationale": "Covariance.covariance on two arrays mixes its argument checks with a Mean object it builds per call and the running-mean loop. The split keeps the argument rules in the glue (CovArgs: arrays of two lengths, then fewer than two values, MathIllegalArgumentException with the original's arguments; a null array still throws NullPointerException), and moves the arithmetic into one child with no state, N34 CoMoments: the two-pass means, the running mean of the products of the deviations, and the bias correction. covariance(x, y) keeps calling the rewritten form. Results are the same bit for bit on every case the roots pin; nothing changes where they leave the outcome open. The exceptions carry the original's arguments, and their messages the original's English wording (CovWording, which has no translations).",
+  "glue": {
+    "sources": [
+      "glue/CovArgs.java",
+      "glue/CovWording.java"
+    ],
+    "classes": [
+      "org.apache.commons.math3.stat.correlation.CovArgs",
+      "org.apache.commons.math3.stat.correlation.CovWording"
+    ],
+    "rewrites": {
+      "org.apache.commons.math3.stat.correlation.Covariance": {
+        "public double covariance(final double[] xArray, final double[] yArray, boolean biasCorrected)": "CovArgs.check(xArray, yArray);\nreturn CoMoments.covariance(xArray, yArray, biasCorrected);"
+      }
+    }
+  },
+  "children": {
+    "N34": {
+      "interface": [
+        "org.apache.commons.math3.stat.correlation.CoMoments.covariance([D[DZ)D"
+      ],
+      "owns": [
+        "the arithmetic of the covariance of two double arrays of one length"
+      ],
+      "contract": {
+        "lean": "contracts/CoMoments.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W12/lean/Mom.lean",
+          "harvest/waves/W13/lean/Sums.lean",
+          "harvest/waves/W16/lean/Cov.lean"
+        ],
+        "cases": "contracts/comoments.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/CoMoments.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.stat.correlation.CoMoments"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/CoMomentsOracle.java"
+    ],
+    "class": "examples.math3.w16.CoMomentsOracle"
+  }
+}
