@@ -41,6 +41,10 @@
       "cases": "harvest/waves/W18/cases.json",
       "oracle_class": "examples.math3.w18.CheckOracle"
     },
+    "W19": {
+      "cases": "harvest/waves/W19/cases.json",
+      "oracle_class": "examples.math3.w19.LinOracle"
+    },
     "W2": {
       "cases": "harvest/waves/W2/cases.json",
       "oracle_class": "examples.math3.w2.CountingOracle"
@@ -464,6 +468,33 @@
       "lean": "harvest/waves/W18/statements/R113.lean",
       "oracle_sources": [
         "harvest/waves/W18/oracle/examples/math3/w18/CheckOracle.java"
+      ]
+    },
+    "R114": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W19/lean/Lin.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.linearCombination([D[D)D",
+        "org.apache.commons.math3.util.MathArrays.linearCombination(DDDD)D",
+        "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDD)D",
+        "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDDDD)D"
+      ],
+      "evidence": [
+        "E1801",
+        "E1802",
+        "E1803",
+        "E1804"
+      ],
+      "group": "W19",
+      "lean": "harvest/waves/W19/statements/R114.lean",
+      "oracle_sources": [
+        "harvest/waves/W19/oracle/examples/math3/w19/LinOracle.java"
       ]
     },
     "R12": {

@@ -25,6 +25,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W16 | `Covariance`: covariance of two arrays, bias-corrected or not | 2 | N33, split: N34 `CoMoments` |
 | W17 | `Skewness`: evaluate on a whole array or a range | 2 | N35, split: N36 `Skews` |
 | W18 | `MathArrays` argument checks: order, sign, NaN, shape, lengths | 12 | N37, split: N38 `Scans` |
+| W19 | `MathArrays.linearCombination` on arrays and on 2, 3 or 4 pairs | 4 | N39, split: N40 `Accurate` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -430,6 +431,24 @@ other null arrays, null rows. The split of N37 keeps every throw in the rewritte
 `MathArrays` and moves the scans into one child with no state, N38 `Scans` (first entry out
 of order, at or below 0, NaN, or negative); outcomes are the same wherever the roots pin
 them (20525 cases compared with the original, no difference).
+
+## Wave W19 (`waves/W19/`, split `scripted/N39-propose/`)
+
+R114 (Javadoc of `MathArrays.linearCombination`, E1801–E1804) states the four forms bit for
+bit as the original computes them (Lin.lean): each factor split into its high 26 bits and
+the rest, each product kept with its rounding error, the rounded products summed left to
+right keeping each addition's error, and the result the rounded sum plus all errors (in each
+form's own order); where that is NaN, the plain sum of the products. Arrays of two lengths
+throw `DimensionMismatchException`; two empty arrays give 0 (the Javadoc's empty sum) or the
+original's `ArrayIndexOutOfBoundsException`. Where every factor is finite but that result is
+not (a product or a partial sum overflowed; e.g. 1e300·1e10 − 1e300·1e10 + 1·1 gives NaN),
+the Javadoc's value, the exact sum rounded to a double, is allowed too. Left open: a null
+array, the bits of a NaN result. Elsewhere the Javadoc promises only high accuracy, so
+pinning the bits keeps every caller's results exactly as they were. The split of N39 keeps
+the length check in the rewritten methods and moves the algorithm, written out four times in
+the original, into one child with no state, N40 `Accurate` (`dot` for the array form,
+`terms` for the pairs); two empty arrays now give 0 (22135 cases compared with the original,
+no difference).
 
 ## The first split (`scripted/N0-propose/`)
 

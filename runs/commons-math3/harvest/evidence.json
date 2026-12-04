@@ -2684,6 +2684,50 @@
       ],
       "quote": "Check that both arrays have the same length. @param a Array. @param b Array. @throws DimensionMismatchException if the lengths differ. @since 3.6",
       "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1801",
+      "kind": "javadoc",
+      "lines": [
+        960,
+        976
+      ],
+      "quote": "Compute a linear combination accurately. This method computes the sum of the products <code>a<sub>i</sub> b<sub>i</sub></code> to high accuracy. It does so by using specific multiplication and addition algorithms to preserve accuracy and reduce cancellation effects. <br/> It is based on the 2005 paper <a href=\"http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.2.1547\"> Accurate Sum and Dot Product</a> by Takeshi Ogita, Siegfried M. Rump, and Shin'ichi Oishi published in SIAM J. Sci. Comput. @param a Factors. @param b Factors. @return <code>&Sigma;<sub>i</sub> a<sub>i</sub> b<sub>i</sub></code>. @throws DimensionMismatchException if arrays dimensions don't match",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1802",
+      "kind": "javadoc",
+      "lines": [
+        1036,
+        1056
+      ],
+      "quote": "Compute a linear combination accurately. <p> This method computes a<sub>1</sub>&times;b<sub>1</sub> + a<sub>2</sub>&times;b<sub>2</sub> to high accuracy. It does so by using specific multiplication and addition algorithms to preserve accuracy and reduce cancellation effects. It is based on the 2005 paper <a href=\"http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.2.1547\"> Accurate Sum and Dot Product</a> by Takeshi Ogita, Siegfried M. Rump, and Shin'ichi Oishi published in SIAM J. Sci. Comput. </p> @param a1 first factor of the first term @param b1 second factor of the first term @param a2 first factor of the second term @param b2 second factor of the second term @return a<sub>1</sub>&times;b<sub>1</sub> + a<sub>2</sub>&times;b<sub>2</sub> @see #linearCombination(double, double, double, double, double, double) @see #linearCombination(double, double, double, double, double, double, double, double)",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1803",
+      "kind": "javadoc",
+      "lines": [
+        1108,
+        1130
+      ],
+      "quote": "Compute a linear combination accurately. <p> This method computes a<sub>1</sub>&times;b<sub>1</sub> + a<sub>2</sub>&times;b<sub>2</sub> + a<sub>3</sub>&times;b<sub>3</sub> to high accuracy. It does so by using specific multiplication and addition algorithms to preserve accuracy and reduce cancellation effects. It is based on the 2005 paper <a href=\"http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.2.1547\"> Accurate Sum and Dot Product</a> by Takeshi Ogita, Siegfried M. Rump, and Shin'ichi Oishi published in SIAM J. Sci. Comput. </p> @param a1 first factor of the first term @param b1 second factor of the first term @param a2 first factor of the second term @param b2 second factor of the second term @param a3 first factor of the third term @param b3 second factor of the third term @return a<sub>1</sub>&times;b<sub>1</sub> + a<sub>2</sub>&times;b<sub>2</sub> + a<sub>3</sub>&times;b<sub>3</sub> @see #linearCombination(double, double, double, double) @see #linearCombination(double, double, double, double, double, double, double, double)",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1804",
+      "kind": "javadoc",
+      "lines": [
+        1198,
+        1224
+      ],
+      "quote": "Compute a linear combination accurately. <p> This method computes a<sub>1</sub>&times;b<sub>1</sub> + a<sub>2</sub>&times;b<sub>2</sub> + a<sub>3</sub>&times;b<sub>3</sub> + a<sub>4</sub>&times;b<sub>4</sub> to high accuracy. It does so by using specific multiplication and addition algorithms to preserve accuracy and reduce cancellation effects. It is based on the 2005 paper <a href=\"http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.2.1547\"> Accurate Sum and Dot Product</a> by Takeshi Ogita, Siegfried M. Rump, and Shin'ichi Oishi published in SIAM J. Sci. Comput. </p> @param a1 first factor of the first term @param b1 second factor of the first term @param a2 first factor of the second term @param b2 second factor of the second term @param a3 first factor of the third term @param b3 second factor of the third term @param a4 first factor of the third term @param b4 second factor of the third term @return a<sub>1</sub>&times;b<sub>1</sub> + a<sub>2</sub>&times;b<sub>2</sub> + a<sub>3</sub>&times;b<sub>3</sub> + a<sub>4</sub>&times;b<sub>4</sub> @see #linearCombination(double, double, double, double) @see #linearCombination(double, double, double, double, double, double)",
+      "source": "main"
     }
   ]
 }

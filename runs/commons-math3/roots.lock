@@ -1,7 +1,7 @@
 {
   "approval": {
     "by": "architect",
-    "digest": "4201431cab271072ff3b8ec82eb588624afe332d6e9f31b8abc18c3358020277",
+    "digest": "1447fc61de85d3d650c62ca85de8d4103c3e9f821630d67f752b32a3d64540ed",
     "policy": "automatic",
     "statements": {
       "R1": "ff617f231805e05862a4d4a9341f42489881f325f26252c2c6bbc2178a179933",
@@ -21,6 +21,7 @@
       "R111": "a76fed1a62b827a9e20be0e4bd423856c1d92fbef3625c79b2237b1545f2e176",
       "R112": "8a096bdf112822916df78602309acf97bbb429e638780f6fd73b19fa3fd087ce",
       "R113": "6c868ef0da096ce3bd3a5b8ca2329ca8407e5a44c1b0443e779ca9b5f5e61e18",
+      "R114": "fb7ef52f0521fa54720b456451c325b007a1e08adf5a10eb4fdcdb177aa209ae",
       "R12": "281f58b02995a010c45b25df05b0a6a0b2eae20a1246f6392898513027098afa",
       "R13": "c9cd849b0f80b6ddb3f77f2a6f518664543ce208dc45146164b3f5d8d315d4e5",
       "R14": "8ec95c907ac658be7dc6937ecf7bb0273c356627010ef773433342e440bd559a",
@@ -191,6 +192,10 @@
     {
       "cases": "harvest/waves/W18/cases.json",
       "oracle_class": "examples.math3.w18.CheckOracle"
+    },
+    {
+      "cases": "harvest/waves/W19/cases.json",
+      "oracle_class": "examples.math3.w19.LinOracle"
     }
   ],
   "channels": {
@@ -467,7 +472,11 @@
         "org.apache.commons.math3.util.MathArrays.checkOrder([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;ZZ)Z",
         "org.apache.commons.math3.util.MathArrays.checkPositive([D)V",
         "org.apache.commons.math3.util.MathArrays.checkRectangular([[J)V",
-        "org.apache.commons.math3.util.MathArrays.isMonotonic([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;Z)Z"
+        "org.apache.commons.math3.util.MathArrays.isMonotonic([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;Z)Z",
+        "org.apache.commons.math3.util.MathArrays.linearCombination(DDDD)D",
+        "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDD)D",
+        "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDDDD)D",
+        "org.apache.commons.math3.util.MathArrays.linearCombination([D[D)D"
       ],
       "exceptions": [
         "org.apache.commons.math3.exception.MathArithmeticException",
@@ -626,6 +635,10 @@
       "E1711": "42f8dc07d3757bcd289827ebd0ff72c7b9aa8858e21131e12170919e469e5a0a",
       "E1712": "5f0a2bd33254f162a1dcac2c9ae3eabc899113bd940519f430e1e272f537687a",
       "E18": "7d1ae93148f26ca3f3fe9697b2737e3b04d796afd4fba44237cdd70a6145f29c",
+      "E1801": "ade175c094d5866459c8f0628f20cfc632e5abfd5fa56d63b1d1b152596c89fa",
+      "E1802": "82ecde6439bf187cacaeed8055c26c5419e956040d10c56aea972870ffe2f089",
+      "E1803": "8d4e848b2a6c9dd0bdf6fdd07544a72173d669eb6bcda77df0bad180f28272dc",
+      "E1804": "3c462782e992bc10c18193ecc44c4a29d8900bb6fa1e9939b4c52370aefaf4f6",
       "E19": "66f8d1fb0532269d81e770c46ce4a34e50bd4873adb7f2a251e5edab50f9b57c",
       "E2": "ee8039ebacb851d9456c1de27ea140daab77621b8f21d9c095dba1d794ab338a",
       "E20": "20eecd0d1e8fe66ebb54a192caee4681d44173874dc3d53e6974f9280e2c9224",
@@ -806,7 +819,7 @@
       "seed": 20261202
     }
   },
-  "decided_on": "a42e6efa39cdd438be459d6042d8dde27faf6994d293e5882725f84cadcfcf44",
+  "decided_on": "d27dfb3a54f35da6a07b9ed02b34d4c4dd46375d3db218462a9b233f667c28f7",
   "digest_kind": "source-closure-v1",
   "harvest_gates": {
     "elaborate_statement": {
@@ -911,6 +924,10 @@
       "E1711": "ok",
       "E1712": "ok",
       "E18": "ok",
+      "E1801": "ok",
+      "E1802": "ok",
+      "E1803": "ok",
+      "E1804": "ok",
       "E19": "ok",
       "E2": "ok",
       "E20": "ok",
@@ -1157,6 +1174,13 @@
       "identity": "observed: returned arrays are fresh, never an argument or one of its rows",
       "open": "a null array the Javadoc does not cover; int distances where a step overflows; copyOf with a negative length, copyOfRange outside the source; natural and sequence with a negative size, start or stride or an entry outside int; unique of data holding both 0.0 and -0.0; normalizeArray with an infinite entry (the Javadoc names MathArithmeticException, the code throws MathIllegalArgumentException) or with a zero sum and an infinite or NaN target (both exceptions, no order)",
       "value": "pinned bit for bit (as Double.equals): element-wise formulas and left-to-right sums from 0 in Java double arithmetic, int results where no step overflows"
+    },
+    "MathArrays.linearCombination (W19)": {
+      "effects": "none on the arguments",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned exactly: DimensionMismatchException for arrays of two lengths",
+      "open": "a null array; the bits of a NaN result; where every factor is finite but the original's result is not, the Javadoc's exact sum rounded to a double is allowed too",
+      "value": "pinned bit for bit: the original's accurate dot product (split factors, product and addition errors), the plain sum of the products where that is NaN; for two empty arrays 0 or the original's ArrayIndexOutOfBoundsException"
     },
     "Max and Min evaluate (W14)": {
       "effects": "none on the arguments",
@@ -1686,6 +1710,37 @@
       "oracle_class": "examples.math3.w18.CheckOracle",
       "oracle_sources": [
         "harvest/waves/W18/oracle/examples/math3/w18/CheckOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R114": {
+      "cases": "harvest/waves/W19/cases.json",
+      "check_digest": "f1f280ce902b24de7c1eba9da3693a0c1a23b7bdeb39871d33c5b041864351dd",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W19/lean/Lin.lean"
+      ],
+      "digest": "fb7ef52f0521fa54720b456451c325b007a1e08adf5a10eb4fdcdb177aa209ae",
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.linearCombination([D[D)D",
+        "org.apache.commons.math3.util.MathArrays.linearCombination(DDDD)D",
+        "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDD)D",
+        "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDDDD)D"
+      ],
+      "evidence": [
+        "E1801",
+        "E1802",
+        "E1803",
+        "E1804"
+      ],
+      "lean": "harvest/waves/W19/statements/R114.lean",
+      "oracle_class": "examples.math3.w19.LinOracle",
+      "oracle_sources": [
+        "harvest/waves/W19/oracle/examples/math3/w19/LinOracle.java"
       ],
       "tier": "check"
     },

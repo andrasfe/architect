@@ -83,6 +83,13 @@
     "open": "a null array the Javadoc does not cover; int distances where a step overflows; copyOf with a negative length, copyOfRange outside the source; natural and sequence with a negative size, start or stride or an entry outside int; unique of data holding both 0.0 and -0.0; normalizeArray with an infinite entry (the Javadoc names MathArithmeticException, the code throws MathIllegalArgumentException) or with a zero sum and an infinite or NaN target (both exceptions, no order)",
     "value": "pinned bit for bit (as Double.equals): element-wise formulas and left-to-right sums from 0 in Java double arithmetic, int results where no step overflows"
   },
+  "MathArrays.linearCombination (W19)": {
+    "effects": "none on the arguments",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: DimensionMismatchException for arrays of two lengths",
+    "open": "a null array; the bits of a NaN result; where every factor is finite but the original's result is not, the Javadoc's exact sum rounded to a double is allowed too",
+    "value": "pinned bit for bit: the original's accurate dot product (split factors, product and addition errors), the plain sum of the products where that is NaN; for two empty arrays 0 or the original's ArrayIndexOutOfBoundsException"
+  },
   "Max and Min evaluate (W14)": {
     "effects": "none on the arguments",
     "exception message": "free (unobservable channel)",

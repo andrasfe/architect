@@ -264,7 +264,11 @@
     "org.apache.commons.math3.util.MathArrays.checkOrder([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;ZZ)Z",
     "org.apache.commons.math3.util.MathArrays.checkPositive([D)V",
     "org.apache.commons.math3.util.MathArrays.checkRectangular([[J)V",
-    "org.apache.commons.math3.util.MathArrays.isMonotonic([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;Z)Z"
+    "org.apache.commons.math3.util.MathArrays.isMonotonic([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;Z)Z",
+    "org.apache.commons.math3.util.MathArrays.linearCombination(DDDD)D",
+    "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDD)D",
+    "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDDDD)D",
+    "org.apache.commons.math3.util.MathArrays.linearCombination([D[D)D"
   ],
   "exceptions": [
     "org.apache.commons.math3.exception.MathArithmeticException",

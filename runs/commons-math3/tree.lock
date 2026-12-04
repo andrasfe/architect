@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "hybrid": 37,
+  "hybrid": 39,
   "nodes": {
     "N0": {
       "contract": {
@@ -23,6 +23,7 @@
           "R111",
           "R112",
           "R113",
+          "R114",
           "R12",
           "R13",
           "R14",
@@ -383,6 +384,10 @@
         "org.apache.commons.math3.util.MathArrays.equals([D[D)Z",
         "org.apache.commons.math3.util.MathArrays.equalsIncludingNaN([D[D)Z",
         "org.apache.commons.math3.util.MathArrays.isMonotonic([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;Z)Z",
+        "org.apache.commons.math3.util.MathArrays.linearCombination(DDDD)D",
+        "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDD)D",
+        "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDDDD)D",
+        "org.apache.commons.math3.util.MathArrays.linearCombination([D[D)D",
         "org.apache.commons.math3.util.MathArrays.natural(I)[I",
         "org.apache.commons.math3.util.MathArrays.normalizeArray([DD)[D",
         "org.apache.commons.math3.util.MathArrays.scale(D[D)[D",
@@ -427,7 +432,8 @@
           "N31",
           "N33",
           "N35",
-          "N37"
+          "N37",
+          "N39"
         ],
         "digest": "2d11daf7f8d8256316c666cda14025314f649505b01b1604015b0a5a28fccfd8",
         "proposal": "nodes/N0/records/30b222c5c2462b0d"
@@ -3366,6 +3372,123 @@
       "parent": "N37",
       "status": "leaf"
     },
+    "N39": {
+      "contract": {
+        "cases": "harvest/waves/W19/cases.json",
+        "check_digest": "f1f280ce902b24de7c1eba9da3693a0c1a23b7bdeb39871d33c5b041864351dd",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W19/lean/Lin.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean"
+        ],
+        "digest": "fb7ef52f0521fa54720b456451c325b007a1e08adf5a10eb4fdcdb177aa209ae",
+        "kind": "child",
+        "lean": "harvest/waves/W19/statements/R114.lean",
+        "oracle_class": "examples.math3.w19.LinOracle",
+        "oracle_sources": [
+          "harvest/waves/W19/oracle/examples/math3/w19/LinOracle.java"
+        ],
+        "statements": [
+          "R114"
+        ]
+      },
+      "extension": [
+        "R114"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "env:clock",
+          "env:default-locale",
+          "env:identity-hash",
+          "env:randomness",
+          "serialization:java-serialization",
+          "static:org.apache.commons.math3.analysis.differentiation.DSCompiler.compilers",
+          "static:org.apache.commons.math3.analysis.solvers.AllowedSolution.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$BaseSecantSolver$Method",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$Method.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BracketingNthOrderBrentSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.distribution.ExponentialDistribution.EXPONENTIAL_SA_QI",
+          "static:org.apache.commons.math3.distribution.SaddlePointExpansion.EXACT_STIRLING_ERRORS",
+          "static:org.apache.commons.math3.ode.events.FilterType$3.$SwitchMap$org$apache$commons$math3$ode$events$Transformer",
+          "static:org.apache.commons.math3.ode.events.Transformer.$VALUES",
+          "static:org.apache.commons.math3.ode.nonstiff.DormandPrince853StepInterpolator.D",
+          "static:org.apache.commons.math3.random.MersenneTwister.MAG01",
+          "static:org.apache.commons.math3.special.BesselJ.FACT",
+          "static:org.apache.commons.math3.special.Beta.DELTA",
+          "static:org.apache.commons.math3.special.Gamma.LANCZOS",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.ranking.NaNStrategy.$VALUES",
+          "static:org.apache.commons.math3.util.CombinatoricsUtils.FACTORIALS",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$lnMant.LN_MANT",
+          "static:org.apache.commons.math3.util.FastMath.CBRTTWO",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.EIGHTHS",
+          "static:org.apache.commons.math3.util.FastMath.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.util.FastMath.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.util.FastMath.PI_O_4_BITS",
+          "static:org.apache.commons.math3.util.FastMath.RECIP_2PI",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.LN_MANT",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$1.$SwitchMap$org$apache$commons$math3$util$ResizableDoubleArray$ExpansionMode",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$ExpansionMode.$VALUES",
+          "sync:instance:org.apache.commons.math3.random.SynchronizedRandomGenerator",
+          "sync:instance:org.apache.commons.math3.stat.descriptive.SynchronizedSummaryStatistics",
+          "sync:instance:org.apache.commons.math3.util.ResizableDoubleArray",
+          "sync:unknown"
+        ],
+        "network": [],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [],
+        "rewrites": {
+          "org.apache.commons.math3.util.MathArrays": {
+            "public static double linearCombination(final double a1, final double b1,\n                                           final double a2, final double b2)": "return Accurate.terms(new double[] {a1, a2}, new double[] {b1, b2});",
+            "public static double linearCombination(final double a1, final double b1,\n                                           final double a2, final double b2,\n                                           final double a3, final double b3)": "return Accurate.terms(new double[] {a1, a2, a3}, new double[] {b1, b2, b3});",
+            "public static double linearCombination(final double a1, final double b1,\n                                           final double a2, final double b2,\n                                           final double a3, final double b3,\n                                           final double a4, final double b4)": "return Accurate.terms(new double[] {a1, a2, a3, a4}, new double[] {b1, b2, b3, b4});",
+            "public static double linearCombination(final double[] a, final double[] b)": "checkEqualLength(a, b);\nif (a.length == 0) {\n    return 0.0;\n}\nreturn Accurate.dot(a, b);"
+          }
+        },
+        "source_digests": {},
+        "sources": []
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.util.MathArrays.linearCombination(DDDD)D",
+        "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDD)D",
+        "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDDDD)D",
+        "org.apache.commons.math3.util.MathArrays.linearCombination([D[D)D"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N40"
+        ],
+        "digest": "9959ee5ab1b0ccab59b84c4a69975bfc18724898fd6e1b8a974a11b1d2094a3a",
+        "proposal": "nodes/N39/records/f01b8e26d2660341"
+      },
+      "status": "frozen"
+    },
     "N4": {
       "contract": {
         "cases": "harvest/waves/W2/cases.json",
@@ -3461,6 +3584,45 @@
         "proposal": "nodes/N4/records/2b62c6f8b0026821"
       },
       "status": "frozen"
+    },
+    "N40": {
+      "contract": {
+        "cases": "nodes/N40/contract/contracts/accurate.cases.json",
+        "check_digest": "36114444cb6816ae6329d765da07392a9061472e8c2630c31f3ba2ffeab12173",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W19/lean/Lin.lean"
+        ],
+        "digest": "2b5067211d57cdec35be042c4493f9c301aad1aec3159752d318effd8f9b9bfa",
+        "kind": "child",
+        "lean": "nodes/N40/contract/contracts/Accurate.lean",
+        "oracle_class": "examples.math3.w19.AccurateOracle",
+        "oracle_sources": [
+          "nodes/N40/contract/contracts/AccurateOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.util.Accurate"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N40/impl/witness/Accurate.java": "028a1bdb8635f8bccbb57bc5f6aaeb056a2b91ad2d13bfec89bce6ba2fe451c5"
+        },
+        "sources": [
+          "nodes/N40/impl/witness/Accurate.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.util.Accurate.dot([D[D)D",
+        "org.apache.commons.math3.util.Accurate.terms([D[D)D"
+      ],
+      "parent": "N39",
+      "status": "leaf"
     },
     "N5": {
       "contract": {

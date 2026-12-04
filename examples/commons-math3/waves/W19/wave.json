@@ -1,0 +1,109 @@
+{
+  "_doc": "Wave W19 of the Commons Math system run: MathArrays.linearCombination on two arrays and on 2, 3 or 4 pairs of doubles.",
+  "name": "W19",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.util.MathArrays.linearCombination(DDDD)D",
+      "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDD)D",
+      "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDDDD)D",
+      "org.apache.commons.math3.util.MathArrays.linearCombination([D[D)D"
+    ],
+    "types": [
+      "org.apache.commons.math3.util.MathArrays",
+      "org.apache.commons.math3.exception.DimensionMismatchException",
+      "org.apache.commons.math3.exception.MathIllegalArgumentException"
+    ],
+    "observers": [],
+    "exceptions": [
+      "org.apache.commons.math3.exception.DimensionMismatchException",
+      "org.apache.commons.math3.exception.MathIllegalArgumentException"
+    ]
+  },
+  "group": {
+    "oracle_class": "examples.math3.w19.LinOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R114": {
+      "lean": "statements/R114.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "lean/Lin.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.linearCombination([D[D)D",
+        "org.apache.commons.math3.util.MathArrays.linearCombination(DDDD)D",
+        "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDD)D",
+        "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDDDD)D"
+      ],
+      "evidence": [
+        "E1801",
+        "E1802",
+        "E1803",
+        "E1804"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w19/LinOracle.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E1801",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        960,
+        976
+      ],
+      "quote": "Compute a linear combination accurately. This method computes the sum of the products <code>a<sub>i</sub> b<sub>i</sub></code> to high accuracy. It does so by using specific multiplication and addition algorithms to preserve accuracy and reduce cancellation effects. <br/> It is based on the 2005 paper <a href=\"http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.2.1547\"> Accurate Sum and Dot Product</a> by Takeshi Ogita, Siegfried M. Rump, and Shin'ichi Oishi published in SIAM J. Sci. Comput. @param a Factors. @param b Factors. @return <code>&Sigma;<sub>i</sub> a<sub>i</sub> b<sub>i</sub></code>. @throws DimensionMismatchException if arrays dimensions don't match"
+    },
+    {
+      "id": "E1802",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        1036,
+        1056
+      ],
+      "quote": "Compute a linear combination accurately. <p> This method computes a<sub>1</sub>&times;b<sub>1</sub> + a<sub>2</sub>&times;b<sub>2</sub> to high accuracy. It does so by using specific multiplication and addition algorithms to preserve accuracy and reduce cancellation effects. It is based on the 2005 paper <a href=\"http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.2.1547\"> Accurate Sum and Dot Product</a> by Takeshi Ogita, Siegfried M. Rump, and Shin'ichi Oishi published in SIAM J. Sci. Comput. </p> @param a1 first factor of the first term @param b1 second factor of the first term @param a2 first factor of the second term @param b2 second factor of the second term @return a<sub>1</sub>&times;b<sub>1</sub> + a<sub>2</sub>&times;b<sub>2</sub> @see #linearCombination(double, double, double, double, double, double) @see #linearCombination(double, double, double, double, double, double, double, double)"
+    },
+    {
+      "id": "E1803",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        1108,
+        1130
+      ],
+      "quote": "Compute a linear combination accurately. <p> This method computes a<sub>1</sub>&times;b<sub>1</sub> + a<sub>2</sub>&times;b<sub>2</sub> + a<sub>3</sub>&times;b<sub>3</sub> to high accuracy. It does so by using specific multiplication and addition algorithms to preserve accuracy and reduce cancellation effects. It is based on the 2005 paper <a href=\"http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.2.1547\"> Accurate Sum and Dot Product</a> by Takeshi Ogita, Siegfried M. Rump, and Shin'ichi Oishi published in SIAM J. Sci. Comput. </p> @param a1 first factor of the first term @param b1 second factor of the first term @param a2 first factor of the second term @param b2 second factor of the second term @param a3 first factor of the third term @param b3 second factor of the third term @return a<sub>1</sub>&times;b<sub>1</sub> + a<sub>2</sub>&times;b<sub>2</sub> + a<sub>3</sub>&times;b<sub>3</sub> @see #linearCombination(double, double, double, double) @see #linearCombination(double, double, double, double, double, double, double, double)"
+    },
+    {
+      "id": "E1804",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        1198,
+        1224
+      ],
+      "quote": "Compute a linear combination accurately. <p> This method computes a<sub>1</sub>&times;b<sub>1</sub> + a<sub>2</sub>&times;b<sub>2</sub> + a<sub>3</sub>&times;b<sub>3</sub> + a<sub>4</sub>&times;b<sub>4</sub> to high accuracy. It does so by using specific multiplication and addition algorithms to preserve accuracy and reduce cancellation effects. It is based on the 2005 paper <a href=\"http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.2.1547\"> Accurate Sum and Dot Product</a> by Takeshi Ogita, Siegfried M. Rump, and Shin'ichi Oishi published in SIAM J. Sci. Comput. </p> @param a1 first factor of the first term @param b1 second factor of the first term @param a2 first factor of the second term @param b2 second factor of the second term @param a3 first factor of the third term @param b3 second factor of the third term @param a4 first factor of the third term @param b4 second factor of the third term @return a<sub>1</sub>&times;b<sub>1</sub> + a<sub>2</sub>&times;b<sub>2</sub> + a<sub>3</sub>&times;b<sub>3</sub> + a<sub>4</sub>&times;b<sub>4</sub> @see #linearCombination(double, double, double, double) @see #linearCombination(double, double, double, double, double, double)"
+    }
+  ],
+  "observations": {
+    "MathArrays.linearCombination (W19)": {
+      "value": "pinned bit for bit: the original's accurate dot product (split factors, product and addition errors), the plain sum of the products where that is NaN; for two empty arrays 0 or the original's ArrayIndexOutOfBoundsException",
+      "exception type": "pinned exactly: DimensionMismatchException for arrays of two lengths",
+      "open": "a null array; the bits of a NaN result; where every factor is finite but the original's result is not, the Javadoc's exact sum rounded to a double is allowed too",
+      "exception message": "free (unobservable channel)",
+      "effects": "none on the arguments"
+    }
+  }
+}

@@ -1,0 +1,596 @@
+{
+ "_doc": "Cases for R114 (wave W19): linearCombination on pairs of arrays of length 0 to 4 (cancelling terms, values one ulp apart, 1e300 products that overflow, signed zeros, NaN, infinities, subnormals) and null, and on 2, 3 and 4 pairs of doubles drawn from zeros of both signs, ones, 0.1, 1e16, values one ulp above 1, 1e300, subnormals, MAX_VALUE, both infinities, NaN and ordinary values. Written-out cases: cancellation the plain sum loses, two empty arrays, arrays of two lengths, infinities that cancel (the NaN fallback), products that overflow and cancel, partial sums that overflow.",
+ "domain": {
+  "doubles": [
+   "0.0"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.linearCombination([D[D)D",
+   "args": [
+    "VD{D4341c37937e08000,D3ff0000000000000,Dc341c37937e08000}",
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.linearCombination([D[D)D",
+   "args": [
+    "VD{}",
+    "VD{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.linearCombination([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000}",
+    "VD{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.linearCombination(DDDD)D",
+   "args": [
+    "D4341c37937e08000",
+    "D3ff0000000000000",
+    "Dc341c37937e08000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.linearCombination(DDDD)D",
+   "args": [
+    "D7ff0000000000000",
+    "D3ff0000000000000",
+    "Dfff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.linearCombination(DDDD)D",
+   "args": [
+    "D3ff0000000000001",
+    "D3fefffffffffffff",
+    "Dbff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDD)D",
+   "args": [
+    "D7e37e43c8800759c",
+    "D4202a05f20000000",
+    "Dfe37e43c8800759c",
+    "D4202a05f20000000",
+    "D3ff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.linearCombination(DDDD)D",
+   "args": [
+    "D7fefffffffffffff",
+    "D4000000000000000",
+    "Dffefffffffffffff",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDD)D",
+   "args": [
+    "D7fefffffffffffff",
+    "D3ff0000000000000",
+    "D7fefffffffffffff",
+    "D3ff0000000000000",
+    "Dffefffffffffffff",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDDDD)D",
+   "args": [
+    "D3fb999999999999a",
+    "D4024000000000000",
+    "D3fc999999999999a",
+    "D4024000000000000",
+    "Dbfd3333333333333",
+    "D4024000000000000",
+    "D8000000000000000",
+    "D3ff0000000000000"
+   ]
+  }
+ ],
+ "samples_per_entry": 400,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.linearCombination([D[D)D",
+   "args": [
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D4000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000}",
+      "VD{D4341c37937e08000,D3ff0000000000000,Dc341c37937e08000}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333}",
+      "VD{D3ff0000000000000,D7ff8000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000}",
+      "VD{D7e37e43c8800759c,D7e37e43c8800759c}",
+      "VD{D8000000000000000,D0}",
+      "VD{D3ff0000000000001,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+      "VD{D4008000000000000,Dc008000000000000,D39b4484bfeebc2a0,D401c000000000000}",
+      "VD{D1,D3ff0000000000000}",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D4000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000}",
+      "VD{D4341c37937e08000,D3ff0000000000000,Dc341c37937e08000}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333}",
+      "VD{D3ff0000000000000,D7ff8000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000}",
+      "VD{D7e37e43c8800759c,D7e37e43c8800759c}",
+      "VD{D8000000000000000,D0}",
+      "VD{D3ff0000000000001,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+      "VD{D4008000000000000,Dc008000000000000,D39b4484bfeebc2a0,D401c000000000000}",
+      "VD{D1,D3ff0000000000000}",
+      "N"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.linearCombination(DDDD)D",
+   "args": [
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D4008000000000000",
+      "D4341c37937e08000",
+      "Dc341c37937e08000",
+      "D3ff0000000000001",
+      "D7e37e43c8800759c",
+      "Dfe37e43c8800759c",
+      "D1a56e1fc2f8f359",
+      "D1",
+      "D7fefffffffffffff",
+      "D7ff0000000000000",
+      "Dfff0000000000000",
+      "D7ff8000000000000",
+      "D40fe240c9fbe76c9",
+      "Dbe5ad7f29abcaf48",
+      "D44dfde9f10a8d361"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D4008000000000000",
+      "D4341c37937e08000",
+      "Dc341c37937e08000",
+      "D3ff0000000000001",
+      "D7e37e43c8800759c",
+      "Dfe37e43c8800759c",
+      "D1a56e1fc2f8f359",
+      "D1",
+      "D7fefffffffffffff",
+      "D7ff0000000000000",
+      "Dfff0000000000000",
+      "D7ff8000000000000",
+      "D40fe240c9fbe76c9",
+      "Dbe5ad7f29abcaf48",
+      "D44dfde9f10a8d361"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D4008000000000000",
+      "D4341c37937e08000",
+      "Dc341c37937e08000",
+      "D3ff0000000000001",
+      "D7e37e43c8800759c",
+      "Dfe37e43c8800759c",
+      "D1a56e1fc2f8f359",
+      "D1",
+      "D7fefffffffffffff",
+      "D7ff0000000000000",
+      "Dfff0000000000000",
+      "D7ff8000000000000",
+      "D40fe240c9fbe76c9",
+      "Dbe5ad7f29abcaf48",
+      "D44dfde9f10a8d361"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D4008000000000000",
+      "D4341c37937e08000",
+      "Dc341c37937e08000",
+      "D3ff0000000000001",
+      "D7e37e43c8800759c",
+      "Dfe37e43c8800759c",
+      "D1a56e1fc2f8f359",
+      "D1",
+      "D7fefffffffffffff",
+      "D7ff0000000000000",
+      "Dfff0000000000000",
+      "D7ff8000000000000",
+      "D40fe240c9fbe76c9",
+      "Dbe5ad7f29abcaf48",
+      "D44dfde9f10a8d361"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDD)D",
+   "args": [
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D4008000000000000",
+      "D4341c37937e08000",
+      "Dc341c37937e08000",
+      "D3ff0000000000001",
+      "D7e37e43c8800759c",
+      "Dfe37e43c8800759c",
+      "D1a56e1fc2f8f359",
+      "D1",
+      "D7fefffffffffffff",
+      "D7ff0000000000000",
+      "Dfff0000000000000",
+      "D7ff8000000000000",
+      "D40fe240c9fbe76c9",
+      "Dbe5ad7f29abcaf48",
+      "D44dfde9f10a8d361"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D4008000000000000",
+      "D4341c37937e08000",
+      "Dc341c37937e08000",
+      "D3ff0000000000001",
+      "D7e37e43c8800759c",
+      "Dfe37e43c8800759c",
+      "D1a56e1fc2f8f359",
+      "D1",
+      "D7fefffffffffffff",
+      "D7ff0000000000000",
+      "Dfff0000000000000",
+      "D7ff8000000000000",
+      "D40fe240c9fbe76c9",
+      "Dbe5ad7f29abcaf48",
+      "D44dfde9f10a8d361"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D4008000000000000",
+      "D4341c37937e08000",
+      "Dc341c37937e08000",
+      "D3ff0000000000001",
+      "D7e37e43c8800759c",
+      "Dfe37e43c8800759c",
+      "D1a56e1fc2f8f359",
+      "D1",
+      "D7fefffffffffffff",
+      "D7ff0000000000000",
+      "Dfff0000000000000",
+      "D7ff8000000000000",
+      "D40fe240c9fbe76c9",
+      "Dbe5ad7f29abcaf48",
+      "D44dfde9f10a8d361"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D4008000000000000",
+      "D4341c37937e08000",
+      "Dc341c37937e08000",
+      "D3ff0000000000001",
+      "D7e37e43c8800759c",
+      "Dfe37e43c8800759c",
+      "D1a56e1fc2f8f359",
+      "D1",
+      "D7fefffffffffffff",
+      "D7ff0000000000000",
+      "Dfff0000000000000",
+      "D7ff8000000000000",
+      "D40fe240c9fbe76c9",
+      "Dbe5ad7f29abcaf48",
+      "D44dfde9f10a8d361"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D4008000000000000",
+      "D4341c37937e08000",
+      "Dc341c37937e08000",
+      "D3ff0000000000001",
+      "D7e37e43c8800759c",
+      "Dfe37e43c8800759c",
+      "D1a56e1fc2f8f359",
+      "D1",
+      "D7fefffffffffffff",
+      "D7ff0000000000000",
+      "Dfff0000000000000",
+      "D7ff8000000000000",
+      "D40fe240c9fbe76c9",
+      "Dbe5ad7f29abcaf48",
+      "D44dfde9f10a8d361"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D4008000000000000",
+      "D4341c37937e08000",
+      "Dc341c37937e08000",
+      "D3ff0000000000001",
+      "D7e37e43c8800759c",
+      "Dfe37e43c8800759c",
+      "D1a56e1fc2f8f359",
+      "D1",
+      "D7fefffffffffffff",
+      "D7ff0000000000000",
+      "Dfff0000000000000",
+      "D7ff8000000000000",
+      "D40fe240c9fbe76c9",
+      "Dbe5ad7f29abcaf48",
+      "D44dfde9f10a8d361"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDDDD)D",
+   "args": [
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D4008000000000000",
+      "D4341c37937e08000",
+      "Dc341c37937e08000",
+      "D3ff0000000000001",
+      "D7e37e43c8800759c",
+      "Dfe37e43c8800759c",
+      "D1a56e1fc2f8f359",
+      "D1",
+      "D7fefffffffffffff",
+      "D7ff0000000000000",
+      "Dfff0000000000000",
+      "D7ff8000000000000",
+      "D40fe240c9fbe76c9",
+      "Dbe5ad7f29abcaf48",
+      "D44dfde9f10a8d361"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D4008000000000000",
+      "D4341c37937e08000",
+      "Dc341c37937e08000",
+      "D3ff0000000000001",
+      "D7e37e43c8800759c",
+      "Dfe37e43c8800759c",
+      "D1a56e1fc2f8f359",
+      "D1",
+      "D7fefffffffffffff",
+      "D7ff0000000000000",
+      "Dfff0000000000000",
+      "D7ff8000000000000",
+      "D40fe240c9fbe76c9",
+      "Dbe5ad7f29abcaf48",
+      "D44dfde9f10a8d361"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D4008000000000000",
+      "D4341c37937e08000",
+      "Dc341c37937e08000",
+      "D3ff0000000000001",
+      "D7e37e43c8800759c",
+      "Dfe37e43c8800759c",
+      "D1a56e1fc2f8f359",
+      "D1",
+      "D7fefffffffffffff",
+      "D7ff0000000000000",
+      "Dfff0000000000000",
+      "D7ff8000000000000",
+      "D40fe240c9fbe76c9",
+      "Dbe5ad7f29abcaf48",
+      "D44dfde9f10a8d361"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D4008000000000000",
+      "D4341c37937e08000",
+      "Dc341c37937e08000",
+      "D3ff0000000000001",
+      "D7e37e43c8800759c",
+      "Dfe37e43c8800759c",
+      "D1a56e1fc2f8f359",
+      "D1",
+      "D7fefffffffffffff",
+      "D7ff0000000000000",
+      "Dfff0000000000000",
+      "D7ff8000000000000",
+      "D40fe240c9fbe76c9",
+      "Dbe5ad7f29abcaf48",
+      "D44dfde9f10a8d361"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D4008000000000000",
+      "D4341c37937e08000",
+      "Dc341c37937e08000",
+      "D3ff0000000000001",
+      "D7e37e43c8800759c",
+      "Dfe37e43c8800759c",
+      "D1a56e1fc2f8f359",
+      "D1",
+      "D7fefffffffffffff",
+      "D7ff0000000000000",
+      "Dfff0000000000000",
+      "D7ff8000000000000",
+      "D40fe240c9fbe76c9",
+      "Dbe5ad7f29abcaf48",
+      "D44dfde9f10a8d361"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D4008000000000000",
+      "D4341c37937e08000",
+      "Dc341c37937e08000",
+      "D3ff0000000000001",
+      "D7e37e43c8800759c",
+      "Dfe37e43c8800759c",
+      "D1a56e1fc2f8f359",
+      "D1",
+      "D7fefffffffffffff",
+      "D7ff0000000000000",
+      "Dfff0000000000000",
+      "D7ff8000000000000",
+      "D40fe240c9fbe76c9",
+      "Dbe5ad7f29abcaf48",
+      "D44dfde9f10a8d361"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D4008000000000000",
+      "D4341c37937e08000",
+      "Dc341c37937e08000",
+      "D3ff0000000000001",
+      "D7e37e43c8800759c",
+      "Dfe37e43c8800759c",
+      "D1a56e1fc2f8f359",
+      "D1",
+      "D7fefffffffffffff",
+      "D7ff0000000000000",
+      "Dfff0000000000000",
+      "D7ff8000000000000",
+      "D40fe240c9fbe76c9",
+      "Dbe5ad7f29abcaf48",
+      "D44dfde9f10a8d361"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D4008000000000000",
+      "D4341c37937e08000",
+      "Dc341c37937e08000",
+      "D3ff0000000000001",
+      "D7e37e43c8800759c",
+      "Dfe37e43c8800759c",
+      "D1a56e1fc2f8f359",
+      "D1",
+      "D7fefffffffffffff",
+      "D7ff0000000000000",
+      "Dfff0000000000000",
+      "D7ff8000000000000",
+      "D40fe240c9fbe76c9",
+      "Dbe5ad7f29abcaf48",
+      "D44dfde9f10a8d361"
+     ]
+    }
+   ]
+  }
+ ]
+}
