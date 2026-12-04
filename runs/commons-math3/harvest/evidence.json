@@ -2288,6 +2288,94 @@
       ],
       "quote": "Returns the weighted variance of the entries in the specified portion of the input array, using the precomputed weighted mean value. Returns <code>Double.NaN</code> if the designated subarray is empty. <p> Uses the formula <pre> &Sigma;(weights[i]*(values[i] - mean)<sup>2</sup>)/(&Sigma;(weights[i]) - 1) </pre></p> <p> The formula used assumes that the supplied mean value is the weighted arithmetic mean of the sample data, not a known population parameter. This method is supplied only to save computation when the mean has already been computed.</p> <p> This formula will not return the same result as the unweighted variance when all weights are equal, unless all weights are equal to 1. The formula assumes that weights are to be treated as \"expansion values,\" as will be the case if for example the weights represent frequency counts. To normalize weights so that the denominator in the variance computation equals the length of the input vector minus one, use <pre> <code>evaluate(values, MathArrays.normalizeArray(weights, values.length), mean); </code> </pre> <p> Returns 0 for a single-value (i.e. length = 1) sample.</p> <p> Throws <code>MathIllegalArgumentException</code> if any of the following are true: <ul><li>the values array is null</li> <li>the weights array is null</li> <li>the weights array does not have the same length as the values array</li> <li>the weights array contains one or more infinite values</li> <li>the weights array contains one or more NaN values</li> <li>the weights array contains negative values</li> <li>the start and length arguments do not determine a valid array</li> </ul></p> <p> Does not change the internal state of the statistic.</p> @param values the input array @param weights the weights array @param mean the precomputed weighted mean value @param begin index of the first array element to include @param length the number of elements to include @return the variance of the values or Double.NaN if length = 0 @throws MathIllegalArgumentException if the parameters are not valid @since 2.1",
       "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/descriptive/AbstractStorelessUnivariateStatistic.java",
+      "id": "E1201",
+      "kind": "javadoc",
+      "lines": [
+        39,
+        57
+      ],
+      "quote": "This default implementation calls {@link #clear}, then invokes {@link #increment} in a loop over the the input array, and then uses {@link #getResult} to compute the return value. <p> Note that this implementation changes the internal state of the statistic. Its side effects are the same as invoking {@link #clear} and then {@link #incrementAll(double[])}.</p> <p> Implementations may override this method with a more efficient and possibly more accurate implementation that works directly with the input array.</p> <p> If the array is null, a MathIllegalArgumentException is thrown.</p> @param values input array @return the value of the statistic applied to the input array @throws MathIllegalArgumentException if values is null @see org.apache.commons.math3.stat.descriptive.UnivariateStatistic#evaluate(double[])",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/descriptive/summary/Sum.java",
+      "id": "E1202",
+      "kind": "javadoc",
+      "lines": [
+        105,
+        118
+      ],
+      "quote": "The sum of the entries in the specified portion of the input array, or 0 if the designated subarray is empty. <p> Throws <code>MathIllegalArgumentException</code> if the array is null.</p> @param values the input array @param begin index of the first array element to include @param length the number of elements to include @return the sum of the values or 0 if length = 0 @throws MathIllegalArgumentException if the array is null or the array index parameters are not valid",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/descriptive/summary/Sum.java",
+      "id": "E1203",
+      "kind": "javadoc",
+      "lines": [
+        171,
+        192
+      ],
+      "quote": "The weighted sum of the entries in the the input array. <p> Throws <code>MathIllegalArgumentException</code> if any of the following are true: <ul><li>the values array is null</li> <li>the weights array is null</li> <li>the weights array does not have the same length as the values array</li> <li>the weights array contains one or more infinite values</li> <li>the weights array contains one or more NaN values</li> <li>the weights array contains negative values</li> </ul></p> <p> Uses the formula, <pre> weighted sum = &Sigma;(values[i] * weights[i]) </pre></p> @param values the input array @param weights the weights array @return the sum of the values or Double.NaN if length = 0 @throws MathIllegalArgumentException if the parameters are not valid @since 2.1",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/descriptive/summary/Sum.java",
+      "id": "E1204",
+      "kind": "javadoc",
+      "lines": [
+        132,
+        158
+      ],
+      "quote": "The weighted sum of the entries in the specified portion of the input array, or 0 if the designated subarray is empty. <p> Throws <code>MathIllegalArgumentException</code> if any of the following are true: <ul><li>the values array is null</li> <li>the weights array is null</li> <li>the weights array does not have the same length as the values array</li> <li>the weights array contains one or more infinite values</li> <li>the weights array contains one or more NaN values</li> <li>the weights array contains negative values</li> <li>the start and length arguments do not determine a valid array</li> </ul></p> <p> Uses the formula, <pre> weighted sum = &Sigma;(values[i] * weights[i]) </pre></p> @param values the input array @param weights the weights array @param begin index of the first array element to include @param length the number of elements to include @return the sum of the values or 0 if length = 0 @throws MathIllegalArgumentException if the parameters are not valid @since 2.1",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/descriptive/summary/SumOfSquares.java",
+      "id": "E1205",
+      "kind": "javadoc",
+      "lines": [
+        104,
+        117
+      ],
+      "quote": "Returns the sum of the squares of the entries in the specified portion of the input array, or <code>Double.NaN</code> if the designated subarray is empty. <p> Throws <code>MathIllegalArgumentException</code> if the array is null.</p> @param values the input array @param begin index of the first array element to include @param length the number of elements to include @return the sum of the squares of the values or 0 if length = 0 @throws MathIllegalArgumentException if the array is null or the array index parameters are not valid",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/descriptive/summary/Product.java",
+      "id": "E1206",
+      "kind": "javadoc",
+      "lines": [
+        106,
+        119
+      ],
+      "quote": "Returns the product of the entries in the specified portion of the input array, or <code>Double.NaN</code> if the designated subarray is empty. <p> Throws <code>MathIllegalArgumentException</code> if the array is null.</p> @param values the input array @param begin index of the first array element to include @param length the number of elements to include @return the product of the values or 1 if length = 0 @throws MathIllegalArgumentException if the array is null or the array index parameters are not valid",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/descriptive/summary/SumOfSquares.java",
+      "id": "E1207",
+      "kind": "javadoc",
+      "lines": [
+        26,
+        38
+      ],
+      "quote": "Returns the sum of the squares of the available values. <p> If there are no values in the dataset, then 0 is returned. If any of the values are <code>NaN</code>, then <code>NaN</code> is returned.</p> <p> <strong>Note that this implementation is not synchronized.</strong> If multiple threads access an instance of this class concurrently, and at least one of the threads invokes the <code>increment()</code> or <code>clear()</code> method, it must be synchronized externally.</p>",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/descriptive/summary/Product.java",
+      "id": "E1208",
+      "kind": "javadoc",
+      "lines": [
+        28,
+        40
+      ],
+      "quote": "Returns the product of the available values. <p> If there are no values in the dataset, then 1 is returned. If any of the values are <code>NaN</code>, then <code>NaN</code> is returned.</p> <p> <strong>Note that this implementation is not synchronized.</strong> If multiple threads access an instance of this class concurrently, and at least one of the threads invokes the <code>increment()</code> or <code>clear()</code> method, it must be synchronized externally.</p>",
+      "source": "main"
     }
   ]
 }

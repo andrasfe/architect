@@ -1,0 +1,534 @@
+{
+ "_doc": "Cases for R99-R102 (wave W13): Sum, SumOfSquares and Product on value arrays of length 0 to 4 (signed zeros, NaN, both infinities, values that cancel, 1e300 and 1e200, subnormals, negatives) and null, ranges with begin and length from -1 to 5 and Integer.MAX_VALUE; Sum's weighted forms mostly on values and weights of three with ranges mostly inside them (begin and length also -1 and Integer.MAX_VALUE), weights of ones, fractions, -0.0, zeros, all zero, a negative, NaN, both infinite, 1e300 and subnormal ones, and null. Written-out cases: a range end past Integer.MAX_VALUE, weighted calls on a negative begin or length, on an end past Integer.MAX_VALUE and past the array (with and without a NaN weight before it), an empty weighted range, all-zero weights in a range, null values or weights, empty arrays, a product and a sum of squares that overflow.",
+ "domain": {
+  "doubles": [
+   "0.0"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([DII)D",
+   "args": [
+    "Xsum:",
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "I2147483647",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[DII)D",
+   "args": [
+    "Xsum:",
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "I-1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[DII)D",
+   "args": [
+    "Xsum:",
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[DII)D",
+   "args": [
+    "Xsum:",
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "VD{D0,D0,D3ff0000000000000}",
+    "I0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[DII)D",
+   "args": [
+    "Xsum:",
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "I0",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[DII)D",
+   "args": [
+    "Xsum:",
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "I-1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[DII)D",
+   "args": [
+    "Xsum:",
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "I1",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[DII)D",
+   "args": [
+    "Xsum:",
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "VD{D3ff0000000000000,D7ff8000000000000,D3ff0000000000000}",
+    "I0",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[DII)D",
+   "args": [
+    "Xsum:",
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "I0",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[DII)D",
+   "args": [
+    "Xsum:",
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "VD{D0,D0,D0}",
+    "I2",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[D)D",
+   "args": [
+    "Xsum:",
+    "N",
+    "VD{D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[D)D",
+   "args": [
+    "Xsum:",
+    "VD{D3ff0000000000000}",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[D)D",
+   "args": [
+    "Xsum:",
+    "VD{}",
+    "VD{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D)D",
+   "args": [
+    "Xsum:",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D)D",
+   "args": [
+    "Xsum:",
+    "VD{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares.evaluate([D)D",
+   "args": [
+    "Xsumsq:",
+    "VD{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.Product.evaluate([D)D",
+   "args": [
+    "Xprod:",
+    "VD{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.Product.evaluate([DII)D",
+   "args": [
+    "Xprod:",
+    "VD{D7e37e43c8800759c,D7e37e43c8800759c,D0}",
+    "I0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares.evaluate([DII)D",
+   "args": [
+    "Xsumsq:",
+    "VD{D6974e718d7d7625a,De974e718d7d7625a}",
+    "I0",
+    "I2"
+   ]
+  }
+ ],
+ "samples_per_entry": 150,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D)D",
+   "receivers": [
+    "Xsum:"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D4004000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{Dfff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a}",
+      "VD{D7e37e43c8800759c,Dfe37e43c8800759c,D7e37e43c8800759c}",
+      "VD{D4341c37937e08000,D3ff0000000000000,Dc341c37937e08000,D4008000000000000}",
+      "VD{D8000000000000000,D0,D8000000000000000}",
+      "VD{D8000000000000000,D8000000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000,Dfff0000000000000}",
+      "VD{D6974e718d7d7625a,D6974e718d7d7625a,D16687e92154ef7ac}",
+      "VD{D1a56e1fc2f8f359,D1,D4000000000000000}",
+      "VD{Dbff8000000000000,Dc000000000000000,D3fe0000000000000,D4020000000000000}",
+      "N"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([DII)D",
+   "receivers": [
+    "Xsum:"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D4004000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{Dfff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a}",
+      "VD{D7e37e43c8800759c,Dfe37e43c8800759c,D7e37e43c8800759c}",
+      "VD{D4341c37937e08000,D3ff0000000000000,Dc341c37937e08000,D4008000000000000}",
+      "VD{D8000000000000000,D0,D8000000000000000}",
+      "VD{D8000000000000000,D8000000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000,Dfff0000000000000}",
+      "VD{D6974e718d7d7625a,D6974e718d7d7625a,D16687e92154ef7ac}",
+      "VD{D1a56e1fc2f8f359,D1,D4000000000000000}",
+      "VD{Dbff8000000000000,Dc000000000000000,D3fe0000000000000,D4020000000000000}",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I-1",
+      "I5",
+      "I2147483647"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I-1",
+      "I5",
+      "I2147483647"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[D)D",
+   "receivers": [
+    "Xsum:"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{Dfff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D7e37e43c8800759c,Dfe37e43c8800759c,D7e37e43c8800759c}",
+      "VD{D8000000000000000,D0,D8000000000000000}",
+      "VD{D8000000000000000,D8000000000000000,D8000000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+      "VD{D1a56e1fc2f8f359,D1,D4000000000000000}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333}",
+      "VD{D7ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+      "VD{D3fe0000000000000,D4000000000000000,D3ff8000000000000}",
+      "VD{D8000000000000000,D4000000000000000,D3ff0000000000000}",
+      "VD{D0,D0,D3ff0000000000000}",
+      "VD{D4008000000000000,D0,D0}",
+      "VD{D7e37e43c8800759c,D7e37e43c8800759c,D3ff0000000000000}",
+      "VD{D3fd0000000000000,D3fd0000000000000,D3fd0000000000000}",
+      "VD{D3ff0000000000000,Dbff0000000000000,D4000000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D3ff0000000000000}",
+      "VD{D3ff0000000000000,Dfff0000000000000,D3ff0000000000000}",
+      "VD{D3ff0000000000000,D7ff0000000000000,D3ff0000000000000}",
+      "VD{D0,D0,D0}",
+      "VD{D1a56e1fc2f8f359,D3ff0000000000000,D1}",
+      "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+      "N"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D[DII)D",
+   "receivers": [
+    "Xsum:"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{Dfff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D7e37e43c8800759c,Dfe37e43c8800759c,D7e37e43c8800759c}",
+      "VD{D8000000000000000,D0,D8000000000000000}",
+      "VD{D8000000000000000,D8000000000000000,D8000000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+      "VD{D1a56e1fc2f8f359,D1,D4000000000000000}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333}",
+      "VD{D7ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+      "VD{D3fe0000000000000,D4000000000000000,D3ff8000000000000}",
+      "VD{D8000000000000000,D4000000000000000,D3ff0000000000000}",
+      "VD{D0,D0,D3ff0000000000000}",
+      "VD{D4008000000000000,D0,D0}",
+      "VD{D7e37e43c8800759c,D7e37e43c8800759c,D3ff0000000000000}",
+      "VD{D3fd0000000000000,D3fd0000000000000,D3fd0000000000000}",
+      "VD{D3ff0000000000000,Dbff0000000000000,D4000000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D3ff0000000000000}",
+      "VD{D3ff0000000000000,Dfff0000000000000,D3ff0000000000000}",
+      "VD{D3ff0000000000000,D7ff0000000000000,D3ff0000000000000}",
+      "VD{D0,D0,D0}",
+      "VD{D1a56e1fc2f8f359,D3ff0000000000000,D1}",
+      "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I0",
+      "I1",
+      "I-1",
+      "I2",
+      "I2147483647"
+     ]
+    },
+    {
+     "one_of": [
+      "I1",
+      "I2",
+      "I3",
+      "I2",
+      "I3",
+      "I0",
+      "I5",
+      "I-1",
+      "I2147483647"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares.evaluate([D)D",
+   "receivers": [
+    "Xsumsq:"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D4004000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{Dfff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a}",
+      "VD{D7e37e43c8800759c,Dfe37e43c8800759c,D7e37e43c8800759c}",
+      "VD{D4341c37937e08000,D3ff0000000000000,Dc341c37937e08000,D4008000000000000}",
+      "VD{D8000000000000000,D0,D8000000000000000}",
+      "VD{D8000000000000000,D8000000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000,Dfff0000000000000}",
+      "VD{D6974e718d7d7625a,D6974e718d7d7625a,D16687e92154ef7ac}",
+      "VD{D1a56e1fc2f8f359,D1,D4000000000000000}",
+      "VD{Dbff8000000000000,Dc000000000000000,D3fe0000000000000,D4020000000000000}",
+      "N"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares.evaluate([DII)D",
+   "receivers": [
+    "Xsumsq:"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D4004000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{Dfff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a}",
+      "VD{D7e37e43c8800759c,Dfe37e43c8800759c,D7e37e43c8800759c}",
+      "VD{D4341c37937e08000,D3ff0000000000000,Dc341c37937e08000,D4008000000000000}",
+      "VD{D8000000000000000,D0,D8000000000000000}",
+      "VD{D8000000000000000,D8000000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000,Dfff0000000000000}",
+      "VD{D6974e718d7d7625a,D6974e718d7d7625a,D16687e92154ef7ac}",
+      "VD{D1a56e1fc2f8f359,D1,D4000000000000000}",
+      "VD{Dbff8000000000000,Dc000000000000000,D3fe0000000000000,D4020000000000000}",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I-1",
+      "I5",
+      "I2147483647"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I-1",
+      "I5",
+      "I2147483647"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.Product.evaluate([D)D",
+   "receivers": [
+    "Xprod:"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D4004000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{Dfff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a}",
+      "VD{D7e37e43c8800759c,Dfe37e43c8800759c,D7e37e43c8800759c}",
+      "VD{D4341c37937e08000,D3ff0000000000000,Dc341c37937e08000,D4008000000000000}",
+      "VD{D8000000000000000,D0,D8000000000000000}",
+      "VD{D8000000000000000,D8000000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000,Dfff0000000000000}",
+      "VD{D6974e718d7d7625a,D6974e718d7d7625a,D16687e92154ef7ac}",
+      "VD{D1a56e1fc2f8f359,D1,D4000000000000000}",
+      "VD{Dbff8000000000000,Dc000000000000000,D3fe0000000000000,D4020000000000000}",
+      "N"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.summary.Product.evaluate([DII)D",
+   "receivers": [
+    "Xprod:"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D4004000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{Dfff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a}",
+      "VD{D7e37e43c8800759c,Dfe37e43c8800759c,D7e37e43c8800759c}",
+      "VD{D4341c37937e08000,D3ff0000000000000,Dc341c37937e08000,D4008000000000000}",
+      "VD{D8000000000000000,D0,D8000000000000000}",
+      "VD{D8000000000000000,D8000000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000,Dfff0000000000000}",
+      "VD{D6974e718d7d7625a,D6974e718d7d7625a,D16687e92154ef7ac}",
+      "VD{D1a56e1fc2f8f359,D1,D4000000000000000}",
+      "VD{Dbff8000000000000,Dc000000000000000,D3fe0000000000000,D4020000000000000}",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I-1",
+      "I5",
+      "I2147483647"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I-1",
+      "I5",
+      "I2147483647"
+     ]
+    }
+   ]
+  }
+ ]
+}

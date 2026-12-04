@@ -710,6 +710,18 @@ class CommonsMathHarvest(unittest.TestCase):
         self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
         self.assertGreater(e2e["roots_on_hotspot"]["R98"]["free"], 0)     # weighted calls on invalid ranges
         self.assertEqual(e2e["compare_with_original"]["status"], "same")
+        # wave W13 (Sum, SumOfSquares, Product evaluate): N27, argument rules in the glue, folds in N28 Totals
+        r = machine.grow(run, os.path.join(MATH3, "waves", "W13"))
+        self.assertEqual((r["node"], r["entries"]), ("N27", 8))
+        put_work(run, "N27", os.path.join(MATH3, "scripted", "N27-propose"))
+        r = machine.submit(run, "N27", "propose")
+        self.assertEqual(r["result"], "frozen", r)
+        self.assertEqual(machine.run_loop(run)[1], "done")
+        e2e = json.loads(read(run.p("hybrids", "27.json")))["gates"]
+        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 103)))
+        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
+        self.assertGreater(e2e["roots_on_hotspot"]["R100"]["free"], 0)    # weighted calls on invalid or empty ranges
+        self.assertEqual(e2e["compare_with_original"]["status"], "same")
         # every freeze records who approved it and on which gates
         fr = [e for e in run.log_entries() if e["cmd"] in ("freeze", "leaf")]
         self.assertTrue(fr and all(e["approved"]["by"] == "architect" and e["approved"]["gates"] for e in fr), fr)
