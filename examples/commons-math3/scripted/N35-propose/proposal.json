@@ -1,0 +1,56 @@
+{
+  "kind": "split",
+  "rationale": "Skewness.evaluate on a range checks its arguments through the inherited test(...) and MathArrays.verifyValues, then builds a Mean object for the two-pass mean and computes the variance and the sum of cubes inline. The split keeps the argument rules in the glue (SkewArgs: null array, then a negative begin or length, then a range past the end, the end computed without overflowing an int) and moves the arithmetic into one child with no state, N36 Skews: NaN for fewer than three values, else the two-pass mean, the corrected two-pass variance, the sum of cubed deviations over v * sqrt(v), times n / ((n - 1)(n - 2)), in the original's order of operations. The whole-array evaluate(values) inherited from AbstractStorelessUnivariateStatistic keeps calling the rewritten range form. Results are the same bit for bit wherever the root pins them, and the per-call Mean object is gone. One change, where the root leaves the outcome open: a range end past Integer.MAX_VALUE throws NumberIsTooLargeException instead of wrapping around. The exceptions carry the original's arguments, and their messages the original's English wording (SkewWording, which has no translations).",
+  "glue": {
+    "sources": [
+      "glue/SkewArgs.java",
+      "glue/SkewWording.java"
+    ],
+    "classes": [
+      "org.apache.commons.math3.stat.descriptive.moment.SkewArgs",
+      "org.apache.commons.math3.stat.descriptive.moment.SkewWording"
+    ],
+    "rewrites": {
+      "org.apache.commons.math3.stat.descriptive.moment.Skewness": {
+        "public double evaluate(final double[] values,final int begin,\n            final int length)": "SkewArgs.range(values, begin, length);\nreturn Skews.skewness(values, begin, length);"
+      }
+    }
+  },
+  "children": {
+    "N36": {
+      "interface": [
+        "org.apache.commons.math3.stat.descriptive.moment.Skews.skewness([DII)D"
+      ],
+      "owns": [
+        "the arithmetic of the skewness of a range of a double array"
+      ],
+      "contract": {
+        "lean": "contracts/Skews.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W12/lean/Mom.lean",
+          "harvest/waves/W13/lean/Sums.lean",
+          "harvest/waves/W17/lean/Skew.lean"
+        ],
+        "cases": "contracts/skews.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Skews.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.stat.descriptive.moment.Skews"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/SkewsOracle.java"
+    ],
+    "class": "examples.math3.w17.SkewsOracle"
+  }
+}

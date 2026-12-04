@@ -1,0 +1,62 @@
+{
+  "kind": "split",
+  "rationale": "MathArrays' argument checks each hand-write a scan and a throw: checkOrder switches on the direction inside its loop, keeps a running previous value and throws MathInternalError for an impossible direction; checkPositive, checkNotNaN and the two checkNonNegative repeat the same loop shape; checkRectangular goes through MathUtils.checkNotNull and LocalizedFormats. The split keeps every throw in the glue (the rewritten methods of MathArrays, with CheckWording for the original's message patterns) and moves the scans into one child with no state, N38 Scans: the first index that breaks the order, the first entry at or below 0, the first NaN, the first negative long, each -1 when there is none. isMonotonic, the shorter checkOrder forms and the int and double checkEqualLength forms keep delegating as before. Outcomes are the same wherever the roots pin them. Changes, all where the roots leave the outcome open: an empty array passes the order checks instead of throwing ArrayIndexOutOfBoundsException; a null array or direction, or a null row in checkNonNegative, throws NullArgumentException instead of NullPointerException (an array of one entry with a null direction used to pass); checkRectangular with a null row still throws NullPointerException. The exceptions carry the original's arguments.",
+  "glue": {
+    "sources": [
+      "glue/CheckWording.java"
+    ],
+    "classes": [
+      "org.apache.commons.math3.util.CheckWording"
+    ],
+    "rewrites": {
+      "org.apache.commons.math3.util.MathArrays": {
+        "public static boolean checkOrder(double[] val, OrderDirection dir,": "if (val == null) {\n    throw new NullArgumentException(CheckWording.INPUT_ARRAY);\n}\nif (dir == null) {\n    throw new NullArgumentException();\n}\nfinal int index = Scans.orderBreak(val, dir == OrderDirection.INCREASING, strict);\nif (index < 0) {\n    return true;\n}\nif (abort) {\n    throw new NonMonotonicSequenceException(val[index], val[index - 1], index, dir, strict);\n}\nreturn false;",
+        "public static void checkRectangular(final long[][] in)": "if (in == null) {\n    throw new NullArgumentException();\n}\nfor (int i = 1; i < in.length; i++) {\n    if (in[i].length != in[0].length) {\n        throw new DimensionMismatchException(CheckWording.DIFFERENT_ROWS_LENGTHS, in[i].length, in[0].length);\n    }\n}",
+        "public static void checkPositive(final double[] in)": "if (in == null) {\n    throw new NullArgumentException(CheckWording.INPUT_ARRAY);\n}\nfinal int i = Scans.firstNonPositive(in);\nif (i >= 0) {\n    throw new NotStrictlyPositiveException(in[i]);\n}",
+        "public static void checkNotNaN(final double[] in)": "if (in == null) {\n    throw new NullArgumentException(CheckWording.INPUT_ARRAY);\n}\nif (Scans.firstNaN(in) >= 0) {\n    throw new NotANumberException();\n}",
+        "public static void checkNonNegative(final long[] in)": "if (in == null) {\n    throw new NullArgumentException(CheckWording.INPUT_ARRAY);\n}\nfinal int i = Scans.firstNegative(in);\nif (i >= 0) {\n    throw new NotPositiveException(in[i]);\n}",
+        "public static void checkNonNegative(final long[][] in)": "if (in == null) {\n    throw new NullArgumentException(CheckWording.INPUT_ARRAY);\n}\nfor (int r = 0; r < in.length; r++) {\n    if (in[r] == null) {\n        throw new NullArgumentException(CheckWording.INPUT_ARRAY);\n    }\n    final int i = Scans.firstNegative(in[r]);\n    if (i >= 0) {\n        throw new NotPositiveException(in[r][i]);\n    }\n}"
+      }
+    }
+  },
+  "children": {
+    "N38": {
+      "interface": [
+        "org.apache.commons.math3.util.Scans.orderBreak([DZZ)I",
+        "org.apache.commons.math3.util.Scans.firstNonPositive([D)I",
+        "org.apache.commons.math3.util.Scans.firstNaN([D)I",
+        "org.apache.commons.math3.util.Scans.firstNegative([J)I"
+      ],
+      "owns": [
+        "the scans of MathArrays' argument checks: the first entry out of order, at or below 0, NaN, or negative"
+      ],
+      "contract": {
+        "lean": "contracts/Scans.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W18/lean/Mono.lean"
+        ],
+        "cases": "contracts/scans.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Scans.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.util.Scans"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/ScansOracle.java"
+    ],
+    "class": "examples.math3.w18.ScansOracle"
+  }
+}

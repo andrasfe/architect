@@ -758,6 +758,42 @@ class CommonsMathHarvest(unittest.TestCase):
         self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
         self.assertGreater(e2e["roots_on_hotspot"]["R108"]["free"], 0)    # null arrays
         self.assertEqual(e2e["compare_with_original"]["status"], "same")
+        # wave W17 (Skewness evaluate): N35, argument rules in the glue, arithmetic in N36 Skews
+        r = machine.grow(run, os.path.join(MATH3, "waves", "W17"))
+        self.assertEqual((r["node"], r["entries"]), ("N35", 2))
+        put_work(run, "N35", os.path.join(MATH3, "scripted", "N35-propose"))
+        r = machine.submit(run, "N35", "propose")
+        self.assertEqual(r["result"], "frozen", r)
+        self.assertEqual(machine.run_loop(run)[1], "done")
+        e2e = json.loads(read(run.p("hybrids", "35.json")))["gates"]
+        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 110)))
+        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
+        self.assertGreater(e2e["roots_on_hotspot"]["R109"]["free"], 0)    # whole arrays where the two paths differ, NaN bits
+        self.assertEqual(e2e["compare_with_original"]["status"], "same")
+        # wave W18 (MathArrays argument checks): N37, every throw in the glue, the scans in N38 Scans
+        r = machine.grow(run, os.path.join(MATH3, "waves", "W18"))
+        self.assertEqual((r["node"], r["entries"]), ("N37", 12))
+        put_work(run, "N37", os.path.join(MATH3, "scripted", "N37-propose"))
+        r = machine.submit(run, "N37", "propose")
+        self.assertEqual(r["result"], "frozen", r)
+        self.assertEqual(machine.run_loop(run)[1], "done")
+        e2e = json.loads(read(run.p("hybrids", "37.json")))["gates"]
+        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 114)))
+        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
+        self.assertGreater(e2e["roots_on_hotspot"]["R110"]["free"], 0)    # empty arrays, NaN, null directions
+        self.assertEqual(e2e["compare_with_original"]["status"], "same")
+        # wave W19 (MathArrays.linearCombination): N39, the length check in the glue, the algorithm in N40 Accurate
+        r = machine.grow(run, os.path.join(MATH3, "waves", "W19"))
+        self.assertEqual((r["node"], r["entries"]), ("N39", 4))
+        put_work(run, "N39", os.path.join(MATH3, "scripted", "N39-propose"))
+        r = machine.submit(run, "N39", "propose")
+        self.assertEqual(r["result"], "frozen", r)
+        self.assertEqual(machine.run_loop(run)[1], "done")
+        e2e = json.loads(read(run.p("hybrids", "39.json")))["gates"]
+        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 115)))
+        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
+        self.assertGreater(e2e["roots_on_hotspot"]["R114"]["free"], 0)    # NaN bits, null and empty arrays
+        self.assertEqual(e2e["compare_with_original"]["status"], "same")
         # every freeze records who approved it and on which gates
         fr = [e for e in run.log_entries() if e["cmd"] in ("freeze", "leaf")]
         self.assertTrue(fr and all(e["approved"]["by"] == "architect" and e["approved"]["gates"] for e in fr), fr)

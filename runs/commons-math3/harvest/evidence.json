@@ -2519,6 +2519,215 @@
       ],
       "quote": "Computes covariances for pairs of arrays or columns of a matrix. <p>The constructors that take <code>RealMatrix</code> or <code>double[][]</code> arguments generate covariance matrices. The columns of the input matrices are assumed to represent variable values.</p> <p>The constructor argument <code>biasCorrected</code> determines whether or not computed covariances are bias-corrected.</p> <p>Unbiased covariances are given by the formula</p> <code>cov(X, Y) = &Sigma;[(x<sub>i</sub> - E(X))(y<sub>i</sub> - E(Y))] / (n - 1)</code> where <code>E(X)</code> is the mean of <code>X</code> and <code>E(Y)</code> is the mean of the <code>Y</code> values. <p>Non-bias-corrected estimates use <code>n</code> in place of <code>n - 1</code> @since 2.0",
       "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/descriptive/moment/Skewness.java",
+      "id": "E1601",
+      "kind": "javadoc",
+      "lines": [
+        27,
+        47
+      ],
+      "quote": "Computes the skewness of the available values. <p> We use the following (unbiased) formula to define skewness:</p> <p> skewness = [n / (n -1) (n - 2)] sum[(x_i - mean)^3] / std^3 </p> <p> where n is the number of values, mean is the {@link Mean} and std is the {@link StandardDeviation} </p> <p> Note that this statistic is undefined for n < 3. <code>Double.Nan</code> is returned when there is not sufficient data to compute the statistic. Double.NaN may also be returned if the input includes NaN and / or infinite values.</p> <p> <strong>Note that this implementation is not synchronized.</strong> If multiple threads access an instance of this class concurrently, and at least one of the threads invokes the <code>increment()</code> or <code>clear()</code> method, it must be synchronized externally. </p>",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/descriptive/moment/Skewness.java",
+      "id": "E1602",
+      "kind": "javadoc",
+      "lines": [
+        145,
+        160
+      ],
+      "quote": "Returns the Skewness of the entries in the specifed portion of the input array. <p> See {@link Skewness} for the definition used in the computation.</p> <p> Throws <code>IllegalArgumentException</code> if the array is null.</p> @param values the input array @param begin the index of the first array element to include @param length the number of elements to include @return the skewness of the values or Double.NaN if length is less than 3 @throws MathIllegalArgumentException if the array is null or the array index parameters are not valid",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/descriptive/AbstractStorelessUnivariateStatistic.java",
+      "id": "E1603",
+      "kind": "javadoc",
+      "lines": [
+        39,
+        57
+      ],
+      "quote": "This default implementation calls {@link #clear}, then invokes {@link #increment} in a loop over the the input array, and then uses {@link #getResult} to compute the return value. <p> Note that this implementation changes the internal state of the statistic. Its side effects are the same as invoking {@link #clear} and then {@link #incrementAll(double[])}.</p> <p> Implementations may override this method with a more efficient and possibly more accurate implementation that works directly with the input array.</p> <p> If the array is null, a MathIllegalArgumentException is thrown.</p> @param values input array @return the value of the statistic applied to the input array @throws MathIllegalArgumentException if values is null @see org.apache.commons.math3.stat.descriptive.UnivariateStatistic#evaluate(double[])",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1701",
+      "kind": "javadoc",
+      "lines": [
+        463,
+        473
+      ],
+      "quote": "Check that the given array is sorted. @param val Values. @param dir Ordering direction. @param strict Whether the order should be strict. @param abort Whether to throw an exception if the check fails. @return {@code true} if the array is sorted. @throws NonMonotonicSequenceException if the array is not sorted and {@code abort} is {@code true}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1702",
+      "kind": "javadoc",
+      "lines": [
+        376,
+        383
+      ],
+      "quote": "Check that an array is monotonically increasing or decreasing. @param val Values. @param dir Ordering direction. @param strict Whether the order should be strict. @return {@code true} if sorted, {@code false} otherwise.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1703",
+      "kind": "javadoc",
+      "lines": [
+        527,
+        535
+      ],
+      "quote": "Check that the given array is sorted. @param val Values. @param dir Ordering direction. @param strict Whether the order should be strict. @throws NonMonotonicSequenceException if the array is not sorted. @since 2.2",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1704",
+      "kind": "javadoc",
+      "lines": [
+        541,
+        547
+      ],
+      "quote": "Check that the given array is sorted in strictly increasing order. @param val Values. @throws NonMonotonicSequenceException if the array is not sorted. @since 2.2",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1705",
+      "kind": "javadoc",
+      "lines": [
+        572,
+        579
+      ],
+      "quote": "Check that all entries of the input array are strictly positive. @param in Array to be tested @throws NotStrictlyPositiveException if any entries of the array are not strictly positive. @since 3.1",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1706",
+      "kind": "javadoc",
+      "lines": [
+        589,
+        595
+      ],
+      "quote": "Check that no entry of the input array is {@code NaN}. @param in Array to be tested. @throws NotANumberException if an entry is {@code NaN}. @since 3.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1707",
+      "kind": "javadoc",
+      "lines": [
+        605,
+        611
+      ],
+      "quote": "Check that all entries of the input array are >= 0. @param in Array to be tested @throws NotPositiveException if any array entries are less than 0. @since 3.1",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1708",
+      "kind": "javadoc",
+      "lines": [
+        621,
+        627
+      ],
+      "quote": "Check all entries of the input array are >= 0. @param in Array to be tested @throws NotPositiveException if any array entries are less than 0. @since 3.1",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1709",
+      "kind": "javadoc",
+      "lines": [
+        552,
+        559
+      ],
+      "quote": "Throws DimensionMismatchException if the input array is not rectangular. @param in array to be tested @throws NullArgumentException if input array is null @throws DimensionMismatchException if input array is not rectangular @since 3.1",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1710",
+      "kind": "javadoc",
+      "lines": [
+        426,
+        436
+      ],
+      "quote": "Check that both arrays have the same length. @param a Array. @param b Array. @param abort Whether to throw an exception if the check fails. @return {@code true} if the arrays have the same length. @throws DimensionMismatchException if the lengths differ and {@code abort} is {@code true}. @since 3.6",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1711",
+      "kind": "javadoc",
+      "lines": [
+        450,
+        457
+      ],
+      "quote": "Check that both arrays have the same length. @param a Array. @param b Array. @throws DimensionMismatchException if the lengths differ. @since 3.6",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1712",
+      "kind": "javadoc",
+      "lines": [
+        412,
+        419
+      ],
+      "quote": "Check that both arrays have the same length. @param a Array. @param b Array. @throws DimensionMismatchException if the lengths differ. @since 3.6",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1801",
+      "kind": "javadoc",
+      "lines": [
+        960,
+        976
+      ],
+      "quote": "Compute a linear combination accurately. This method computes the sum of the products <code>a<sub>i</sub> b<sub>i</sub></code> to high accuracy. It does so by using specific multiplication and addition algorithms to preserve accuracy and reduce cancellation effects. <br/> It is based on the 2005 paper <a href=\"http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.2.1547\"> Accurate Sum and Dot Product</a> by Takeshi Ogita, Siegfried M. Rump, and Shin'ichi Oishi published in SIAM J. Sci. Comput. @param a Factors. @param b Factors. @return <code>&Sigma;<sub>i</sub> a<sub>i</sub> b<sub>i</sub></code>. @throws DimensionMismatchException if arrays dimensions don't match",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1802",
+      "kind": "javadoc",
+      "lines": [
+        1036,
+        1056
+      ],
+      "quote": "Compute a linear combination accurately. <p> This method computes a<sub>1</sub>&times;b<sub>1</sub> + a<sub>2</sub>&times;b<sub>2</sub> to high accuracy. It does so by using specific multiplication and addition algorithms to preserve accuracy and reduce cancellation effects. It is based on the 2005 paper <a href=\"http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.2.1547\"> Accurate Sum and Dot Product</a> by Takeshi Ogita, Siegfried M. Rump, and Shin'ichi Oishi published in SIAM J. Sci. Comput. </p> @param a1 first factor of the first term @param b1 second factor of the first term @param a2 first factor of the second term @param b2 second factor of the second term @return a<sub>1</sub>&times;b<sub>1</sub> + a<sub>2</sub>&times;b<sub>2</sub> @see #linearCombination(double, double, double, double, double, double) @see #linearCombination(double, double, double, double, double, double, double, double)",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1803",
+      "kind": "javadoc",
+      "lines": [
+        1108,
+        1130
+      ],
+      "quote": "Compute a linear combination accurately. <p> This method computes a<sub>1</sub>&times;b<sub>1</sub> + a<sub>2</sub>&times;b<sub>2</sub> + a<sub>3</sub>&times;b<sub>3</sub> to high accuracy. It does so by using specific multiplication and addition algorithms to preserve accuracy and reduce cancellation effects. It is based on the 2005 paper <a href=\"http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.2.1547\"> Accurate Sum and Dot Product</a> by Takeshi Ogita, Siegfried M. Rump, and Shin'ichi Oishi published in SIAM J. Sci. Comput. </p> @param a1 first factor of the first term @param b1 second factor of the first term @param a2 first factor of the second term @param b2 second factor of the second term @param a3 first factor of the third term @param b3 second factor of the third term @return a<sub>1</sub>&times;b<sub>1</sub> + a<sub>2</sub>&times;b<sub>2</sub> + a<sub>3</sub>&times;b<sub>3</sub> @see #linearCombination(double, double, double, double) @see #linearCombination(double, double, double, double, double, double, double, double)",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E1804",
+      "kind": "javadoc",
+      "lines": [
+        1198,
+        1224
+      ],
+      "quote": "Compute a linear combination accurately. <p> This method computes a<sub>1</sub>&times;b<sub>1</sub> + a<sub>2</sub>&times;b<sub>2</sub> + a<sub>3</sub>&times;b<sub>3</sub> + a<sub>4</sub>&times;b<sub>4</sub> to high accuracy. It does so by using specific multiplication and addition algorithms to preserve accuracy and reduce cancellation effects. It is based on the 2005 paper <a href=\"http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.2.1547\"> Accurate Sum and Dot Product</a> by Takeshi Ogita, Siegfried M. Rump, and Shin'ichi Oishi published in SIAM J. Sci. Comput. </p> @param a1 first factor of the first term @param b1 second factor of the first term @param a2 first factor of the second term @param b2 second factor of the second term @param a3 first factor of the third term @param b3 second factor of the third term @param a4 first factor of the third term @param b4 second factor of the third term @return a<sub>1</sub>&times;b<sub>1</sub> + a<sub>2</sub>&times;b<sub>2</sub> + a<sub>3</sub>&times;b<sub>3</sub> + a<sub>4</sub>&times;b<sub>4</sub> @see #linearCombination(double, double, double, double) @see #linearCombination(double, double, double, double, double, double)",
+      "source": "main"
     }
   ]
 }

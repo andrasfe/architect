@@ -250,7 +250,25 @@
     "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DII)D",
     "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;)D",
     "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[D)D",
-    "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[DZ)D"
+    "org.apache.commons.math3.stat.correlation.Covariance.covariance([D[DZ)D",
+    "org.apache.commons.math3.stat.descriptive.moment.Skewness.evaluate([D)D",
+    "org.apache.commons.math3.stat.descriptive.moment.Skewness.evaluate([DII)D",
+    "org.apache.commons.math3.util.MathArrays.checkEqualLength([D[D)V",
+    "org.apache.commons.math3.util.MathArrays.checkEqualLength([I[I)V",
+    "org.apache.commons.math3.util.MathArrays.checkEqualLength([I[IZ)Z",
+    "org.apache.commons.math3.util.MathArrays.checkNonNegative([J)V",
+    "org.apache.commons.math3.util.MathArrays.checkNonNegative([[J)V",
+    "org.apache.commons.math3.util.MathArrays.checkNotNaN([D)V",
+    "org.apache.commons.math3.util.MathArrays.checkOrder([D)V",
+    "org.apache.commons.math3.util.MathArrays.checkOrder([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;Z)V",
+    "org.apache.commons.math3.util.MathArrays.checkOrder([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;ZZ)Z",
+    "org.apache.commons.math3.util.MathArrays.checkPositive([D)V",
+    "org.apache.commons.math3.util.MathArrays.checkRectangular([[J)V",
+    "org.apache.commons.math3.util.MathArrays.isMonotonic([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;Z)Z",
+    "org.apache.commons.math3.util.MathArrays.linearCombination(DDDD)D",
+    "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDD)D",
+    "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDDDD)D",
+    "org.apache.commons.math3.util.MathArrays.linearCombination([D[D)D"
   ],
   "exceptions": [
     "org.apache.commons.math3.exception.MathArithmeticException",
@@ -264,7 +282,10 @@
     "org.apache.commons.math3.exception.NumberIsTooSmallException",
     "org.apache.commons.math3.exception.OutOfRangeException",
     "org.apache.commons.math3.linear.MatrixDimensionMismatchException",
-    "org.apache.commons.math3.exception.NotFiniteNumberException"
+    "org.apache.commons.math3.exception.NotFiniteNumberException",
+    "org.apache.commons.math3.exception.NonMonotonicSequenceException",
+    "org.apache.commons.math3.exception.NotANumberException",
+    "org.apache.commons.math3.exception.NotStrictlyPositiveException"
   ],
   "observers": [
     "org.apache.commons.math3.fraction.Fraction.getNumerator()I",
@@ -310,6 +331,12 @@
     "org.apache.commons.math3.stat.descriptive.rank.Min",
     "org.apache.commons.math3.stat.descriptive.moment.SemiVariance",
     "org.apache.commons.math3.stat.descriptive.moment.SemiVariance$Direction",
-    "org.apache.commons.math3.stat.correlation.Covariance"
+    "org.apache.commons.math3.stat.correlation.Covariance",
+    "org.apache.commons.math3.stat.descriptive.moment.Skewness",
+    "org.apache.commons.math3.exception.NonMonotonicSequenceException",
+    "org.apache.commons.math3.exception.NotANumberException",
+    "org.apache.commons.math3.exception.NotStrictlyPositiveException",
+    "org.apache.commons.math3.util.MathArrays",
+    "org.apache.commons.math3.util.MathArrays$OrderDirection"
   ]
 }

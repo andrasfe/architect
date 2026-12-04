@@ -23,6 +23,9 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W14 | `Max` and `Min`: evaluate on a whole array or a range | 4 | N29, split: N30 `Extremes` |
 | W15 | `SemiVariance`: evaluate, downside and upside, against the mean or a cutoff, on a whole array or a range | 6 | N31, split: N32 `Semis` |
 | W16 | `Covariance`: covariance of two arrays, bias-corrected or not | 2 | N33, split: N34 `CoMoments` |
+| W17 | `Skewness`: evaluate on a whole array or a range | 2 | N35, split: N36 `Skews` |
+| W18 | `MathArrays` argument checks: order, sign, NaN, shape, lengths | 12 | N37, split: N38 `Scans` |
+| W19 | `MathArrays.linearCombination` on arrays and on 2, 3 or 4 pairs | 4 | N39, split: N40 `Accurate` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -396,6 +399,56 @@ array (the Javadoc does not say) and the receiver's state. The split of
 N33 keeps the checks in a glue class, `CovArgs`, and moves the arithmetic into one child with
 no state, N34 `CoMoments`; nothing changes, and the per-call `Mean` object is gone (18564
 cases compared with the original, no difference).
+
+## Wave W17 (`waves/W17/`, split `scripted/N35-propose/`)
+
+R109 (Javadoc of `Skewness` and of the inherited `evaluate(values)`, E1601–E1603) states
+`evaluate(values)` and `evaluate(values, begin, length)` bit for bit as the original computes
+them (Skew.lean): the range checks of W5 (`NullArgumentException`, `NotPositiveException`,
+`NumberIsTooLargeException`), NaN for fewer than three values, otherwise n / ((n - 1)(n - 2))
+times the sum of the cubed deviations from the two-pass mean over v·sqrt(v), v the corrected
+two-pass variance. The inherited Javadoc of `evaluate(values)` describes another path (clear,
+`increment` on each value, `getResult`: ThirdMoment's one-pass moments, 0 below a variance of
+10E-20), which differs from the range form in the last bits and on equal values (NaN against
+0); there either value is allowed, and pinned where the two agree. Left open besides: a range
+end past `Integer.MAX_VALUE`, the bits of a NaN result, the receiver's state. The split of N35 keeps the checks in a glue class, `SkewArgs`, and moves
+the arithmetic into one child with no state, N36 `Skews`; nothing changes where R109 pins the
+outcome, and the per-call `Mean` object is gone (19074 cases compared with the original, no
+difference).
+
+## Wave W18 (`waves/W18/`, split `scripted/N37-propose/`)
+
+R110–R113 (Javadoc of `MathArrays`, E1701–E1712) state its argument checks (Mono.lean):
+`checkOrder` and `isMonotonic` give `NonMonotonicSequenceException` when the check aborts
+and false when not where two adjacent entries before the first NaN break the order asked,
+and on an array without NaN that nothing breaks, true (or nothing); `checkPositive` throws
+`NotStrictlyPositiveException` for an entry at or below 0 (on a NaN with none at or below 0,
+which the Javadoc rejects and the original lets pass, either is allowed); `checkNotNaN`,
+`checkNonNegative` on `long[]` and `long[][]`, `checkRectangular` (`NullArgumentException`
+for null) and the `int[]` and void `double[]` forms of `checkEqualLength`. Left open: empty
+or null arrays, breaks that involve or follow a NaN and null directions in the order checks,
+other null arrays, null rows. The split of N37 keeps every throw in the rewritten methods of
+`MathArrays` and moves the scans into one child with no state, N38 `Scans` (first entry out
+of order, at or below 0, NaN, or negative); outcomes are the same wherever the roots pin
+them (20525 cases compared with the original, no difference).
+
+## Wave W19 (`waves/W19/`, split `scripted/N39-propose/`)
+
+R114 (Javadoc of `MathArrays.linearCombination`, E1801–E1804) states the four forms bit for
+bit as the original computes them (Lin.lean): each factor split into its high 26 bits and
+the rest, each product kept with its rounding error, the rounded products summed left to
+right keeping each addition's error, and the result the rounded sum plus all errors (in each
+form's own order); where that is NaN, the plain sum of the products. Arrays of two lengths
+throw `DimensionMismatchException`; two empty arrays give 0 (the Javadoc's empty sum) or the
+original's `ArrayIndexOutOfBoundsException`. Where every factor is finite but that result is
+not (a product or a partial sum overflowed; e.g. 1e300·1e10 − 1e300·1e10 + 1·1 gives NaN),
+the Javadoc's value, the exact sum rounded to a double, is allowed too. Left open: a null
+array, the bits of a NaN result. Elsewhere the Javadoc promises only high accuracy, so
+pinning the bits keeps every caller's results exactly as they were. The split of N39 keeps
+the length check in the rewritten methods and moves the algorithm, written out four times in
+the original, into one child with no state, N40 `Accurate` (`dot` for the array form,
+`terms` for the pairs); two empty arrays now give 0 (22135 cases compared with the original,
+no difference).
 
 ## The first split (`scripted/N0-propose/`)
 

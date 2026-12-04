@@ -67,6 +67,13 @@
     "open": "a null key; a key of a class other than Long, Integer, Character, String, Double and BigInteger; a count or sum past the long range; every query but getCount and getUniqueCount on a table holding a zero or negative count (getMode on positive counts is pinned whatever the sum) (incrementValue accepts any increment; the Javadoc speaks of frequencies); the receiver after a merge that throws",
     "value": "pinned exactly: the table of keys and long counts after each mutation; counts, the number of keys, the sum, percentages as double quotients, cumulative counts in the table's order, the mode"
   },
+  "MathArrays argument checks (W18)": {
+    "effects": "none on the arguments",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: NonMonotonicSequenceException, NotStrictlyPositiveException, NotANumberException, NotPositiveException, NullArgumentException (checkRectangular), DimensionMismatchException",
+    "open": "an empty or null array, an array whose only breaks involve or follow a NaN, or a null direction in the order checks; a null array elsewhere except checkRectangular; a null row; checkPositive on a NaN with no entry at or below 0 (nothing or NotStrictlyPositiveException)",
+    "value": "pinned: whether the order checks pass (true or nothing) or fail (false; a break before the first NaN fails), whether the other checks pass"
+  },
   "MathArrays helpers (W8)": {
     "arguments": "pinned: left as they were; scaleInPlace changes exactly its own array",
     "effects": "none",
@@ -75,6 +82,13 @@
     "identity": "observed: returned arrays are fresh, never an argument or one of its rows",
     "open": "a null array the Javadoc does not cover; int distances where a step overflows; copyOf with a negative length, copyOfRange outside the source; natural and sequence with a negative size, start or stride or an entry outside int; unique of data holding both 0.0 and -0.0; normalizeArray with an infinite entry (the Javadoc names MathArithmeticException, the code throws MathIllegalArgumentException) or with a zero sum and an infinite or NaN target (both exceptions, no order)",
     "value": "pinned bit for bit (as Double.equals): element-wise formulas and left-to-right sums from 0 in Java double arithmetic, int results where no step overflows"
+  },
+  "MathArrays.linearCombination (W19)": {
+    "effects": "none on the arguments",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: DimensionMismatchException for arrays of two lengths",
+    "open": "a null array; the bits of a NaN result; where every factor is finite but the original's result is not, the Javadoc's exact sum rounded to a double is allowed too",
+    "value": "pinned bit for bit: the original's accurate dot product (split factors, product and addition errors), the plain sum of the products where that is NaN; for two empty arrays 0 or the original's ArrayIndexOutOfBoundsException"
   },
   "Max and Min evaluate (W14)": {
     "effects": "none on the arguments",
@@ -104,6 +118,13 @@
     "exception type": "pinned exactly: NullArgumentException, NotPositiveException, NumberIsTooLargeException for the range",
     "open": "the bits of a NaN result; a null array in the forms with a cutoff and no range; a null direction once the array and the range have passed their checks; a range end past Integer.MAX_VALUE; the receiver's state after the call",
     "value": "pinned bit for bit where the Javadoc's semivariance (the range only, values strictly below or above the cutoff, NaN for none, 0 for one) and the original's agree; either where they differ (the original reads start .. length - 1 of a range, takes the whole array in evaluate(values, start, length), takes values equal to the cutoff and NaN in the downside sum, and decides the NaN and 0 cases by the array's length)"
+  },
+  "Skewness evaluate (W17)": {
+    "effects": "none on the arguments",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: NullArgumentException, NotPositiveException, NumberIsTooLargeException for the array and the range",
+    "open": "which of the two values on a whole array where they differ; the bits of a NaN result; a range end past Integer.MAX_VALUE; the receiver's state after the call",
+    "value": "pinned bit for bit on a range: NaN for fewer than three values; otherwise n / ((n - 1)(n - 2)) times the sum of the cubed deviations from the two-pass mean over v * sqrt(v), v the corrected two-pass variance; on a whole array, that value or the value of the increment path the inherited Javadoc describes (ThirdMoment, then getResult), pinned where the two are the same"
   },
   "StatUtils descriptive statistics (W5)": {
     "argument arrays": "pinned: left as they were",

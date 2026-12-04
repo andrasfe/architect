@@ -1,0 +1,54 @@
+{
+  "kind": "split",
+  "rationale": "MathArrays.linearCombination is written out four times: once on arrays and three times unrolled for 2, 3 and 4 pairs, each repeating the factor splitting, the error-free product, the error-keeping sum and the NaN fallback. The split keeps the length check in the glue (the rewritten methods of MathArrays) and moves the algorithm into one child with no state, N40 Accurate: `dot` (the array form's summation order, from 0) and `terms` (the unrolled forms' order, from the first term), sharing one error-free product. Results are the same bit for bit wherever the root pins them. One change, where the root allows it: two empty arrays give 0, the Javadoc's empty sum, instead of an ArrayIndexOutOfBoundsException.",
+  "glue": {
+    "sources": [],
+    "classes": [],
+    "rewrites": {
+      "org.apache.commons.math3.util.MathArrays": {
+        "public static double linearCombination(final double[] a, final double[] b)": "checkEqualLength(a, b);\nif (a.length == 0) {\n    return 0.0;\n}\nreturn Accurate.dot(a, b);",
+        "public static double linearCombination(final double a1, final double b1,\n                                           final double a2, final double b2)": "return Accurate.terms(new double[] {a1, a2}, new double[] {b1, b2});",
+        "public static double linearCombination(final double a1, final double b1,\n                                           final double a2, final double b2,\n                                           final double a3, final double b3)": "return Accurate.terms(new double[] {a1, a2, a3}, new double[] {b1, b2, b3});",
+        "public static double linearCombination(final double a1, final double b1,\n                                           final double a2, final double b2,\n                                           final double a3, final double b3,\n                                           final double a4, final double b4)": "return Accurate.terms(new double[] {a1, a2, a3, a4}, new double[] {b1, b2, b3, b4});"
+      }
+    }
+  },
+  "children": {
+    "N40": {
+      "interface": [
+        "org.apache.commons.math3.util.Accurate.dot([D[D)D",
+        "org.apache.commons.math3.util.Accurate.terms([D[D)D"
+      ],
+      "owns": [
+        "the accurate sum of products (error-free products and sums) of linearCombination"
+      ],
+      "contract": {
+        "lean": "contracts/Accurate.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W19/lean/Lin.lean"
+        ],
+        "cases": "contracts/accurate.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Accurate.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.util.Accurate"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/AccurateOracle.java"
+    ],
+    "class": "examples.math3.w19.AccurateOracle"
+  }
+}

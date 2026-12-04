@@ -33,6 +33,18 @@
       "cases": "harvest/waves/W16/cases.json",
       "oracle_class": "examples.math3.w16.CovOracle"
     },
+    "W17": {
+      "cases": "harvest/waves/W17/cases.json",
+      "oracle_class": "examples.math3.w17.SkewOracle"
+    },
+    "W18": {
+      "cases": "harvest/waves/W18/cases.json",
+      "oracle_class": "examples.math3.w18.CheckOracle"
+    },
+    "W19": {
+      "cases": "harvest/waves/W19/cases.json",
+      "oracle_class": "examples.math3.w19.LinOracle"
+    },
     "W2": {
       "cases": "harvest/waves/W2/cases.json",
       "oracle_class": "examples.math3.w2.CountingOracle"
@@ -315,6 +327,30 @@
         "harvest/waves/W16/oracle/examples/math3/w16/CovOracle.java"
       ]
     },
+    "R109": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "harvest/waves/W13/lean/Sums.lean",
+        "harvest/waves/W17/lean/Skew.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.moment.Skewness.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Skewness.evaluate([DII)D"
+      ],
+      "evidence": [
+        "E1601",
+        "E1602",
+        "E1603"
+      ],
+      "group": "W17",
+      "lean": "harvest/waves/W17/statements/R109.lean",
+      "oracle_sources": [
+        "harvest/waves/W17/oracle/examples/math3/w17/SkewOracle.java"
+      ]
+    },
     "R11": {
       "depends": [
         "harvest/lean/Fraction.lean",
@@ -332,6 +368,133 @@
       "lean": "harvest/waves/W1/statements/R11.lean",
       "oracle_sources": [
         "harvest/waves/W1/oracle/examples/math3/w1/CheckedOracle.java"
+      ]
+    },
+    "R110": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W18/lean/Mono.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.checkOrder([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;ZZ)Z",
+        "org.apache.commons.math3.util.MathArrays.isMonotonic([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;Z)Z",
+        "org.apache.commons.math3.util.MathArrays.checkOrder([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;Z)V",
+        "org.apache.commons.math3.util.MathArrays.checkOrder([D)V"
+      ],
+      "evidence": [
+        "E1701",
+        "E1702",
+        "E1703",
+        "E1704"
+      ],
+      "group": "W18",
+      "lean": "harvest/waves/W18/statements/R110.lean",
+      "oracle_sources": [
+        "harvest/waves/W18/oracle/examples/math3/w18/CheckOracle.java"
+      ]
+    },
+    "R111": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W18/lean/Mono.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.checkPositive([D)V",
+        "org.apache.commons.math3.util.MathArrays.checkNotNaN([D)V"
+      ],
+      "evidence": [
+        "E1705",
+        "E1706"
+      ],
+      "group": "W18",
+      "lean": "harvest/waves/W18/statements/R111.lean",
+      "oracle_sources": [
+        "harvest/waves/W18/oracle/examples/math3/w18/CheckOracle.java"
+      ]
+    },
+    "R112": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W18/lean/Mono.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.checkNonNegative([J)V",
+        "org.apache.commons.math3.util.MathArrays.checkNonNegative([[J)V",
+        "org.apache.commons.math3.util.MathArrays.checkRectangular([[J)V"
+      ],
+      "evidence": [
+        "E1707",
+        "E1708",
+        "E1709"
+      ],
+      "group": "W18",
+      "lean": "harvest/waves/W18/statements/R112.lean",
+      "oracle_sources": [
+        "harvest/waves/W18/oracle/examples/math3/w18/CheckOracle.java"
+      ]
+    },
+    "R113": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W18/lean/Mono.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.checkEqualLength([I[IZ)Z",
+        "org.apache.commons.math3.util.MathArrays.checkEqualLength([I[I)V",
+        "org.apache.commons.math3.util.MathArrays.checkEqualLength([D[D)V"
+      ],
+      "evidence": [
+        "E1710",
+        "E1711",
+        "E1712"
+      ],
+      "group": "W18",
+      "lean": "harvest/waves/W18/statements/R113.lean",
+      "oracle_sources": [
+        "harvest/waves/W18/oracle/examples/math3/w18/CheckOracle.java"
+      ]
+    },
+    "R114": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W19/lean/Lin.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.linearCombination([D[D)D",
+        "org.apache.commons.math3.util.MathArrays.linearCombination(DDDD)D",
+        "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDD)D",
+        "org.apache.commons.math3.util.MathArrays.linearCombination(DDDDDDDD)D"
+      ],
+      "evidence": [
+        "E1801",
+        "E1802",
+        "E1803",
+        "E1804"
+      ],
+      "group": "W19",
+      "lean": "harvest/waves/W19/statements/R114.lean",
+      "oracle_sources": [
+        "harvest/waves/W19/oracle/examples/math3/w19/LinOracle.java"
       ]
     },
     "R12": {
