@@ -1,0 +1,1809 @@
+{
+  "base_jar": "1e56d7b058d28b65abd256b8458e3885b674c1d588fa43cd7d1cbb9c7ef2b308",
+  "capabilities": {
+    "aliased_and_sequence_cases": false,
+    "blocksim_any_program": false,
+    "checkout": false,
+    "client_predicate": false,
+    "composition_instance_methods": false,
+    "entry_by_name": false,
+    "entry_instance": false,
+    "jdk_loop_lemmas": false,
+    "jvmrun": false,
+    "lean": false,
+    "pinned_jdk": false,
+    "recorded_network": false,
+    "spec_coverage": false,
+    "string_observers": false,
+    "subject_commons_lang3": false,
+    "traced_run": false,
+    "version_compare": false
+  },
+  "classes": {
+    "org.apache.commons.math3.complex.Complex": "fe03ea3b3f651cfc502203197e13802c2858b34b5105422f2ed72fe4c3d0cdf8",
+    "org.apache.commons.math3.complex.Scaled": "6b6844eceed4b4533a32451d876b6675f80d30bd5afadd5447f28c127e7e61d3",
+    "org.apache.commons.math3.fraction.BigFraction": "51204e58cec41549eb22b0dbf5cbccd23f70f1329cd38a3350c7197492d92134",
+    "org.apache.commons.math3.fraction.BigRationals": "5b8451545356785280d4009b7ce0b4fb63dea9189f72f9a626f606366587a2da",
+    "org.apache.commons.math3.fraction.Fraction": "b1c76fb173f3b8294afded9ba026d17a5cbc00a8e14b8a6f05b7f371f08c7860",
+    "org.apache.commons.math3.fraction.Rationals": "36e76060f8c77f59dc87f3a4634ba633e65916c601dcc9d18821804f2bc349c2",
+    "org.apache.commons.math3.linear.Array2DRowRealMatrix": "7c5f93939a34fd6291cec5cb5ef5559f8cae5b8e48f59af91a3840c4b55f2561",
+    "org.apache.commons.math3.linear.ArrayRealVector": "44940c6d72acce41a293962f7138e363bd4cf0606b469d9d1aa91bf590301236",
+    "org.apache.commons.math3.linear.Cell": "631ce2feb2a70f5fa5bcbe9e6a7dc71aed3eeb6bed8062e8c04ed2268caec9ff",
+    "org.apache.commons.math3.linear.DenseMatrix": "e29fe1fa0ef5f02579f0a644d07f37faafebb532e76dad18ea55b6c5af70f0ba",
+    "org.apache.commons.math3.linear.DenseOps": "1fe9a26fb9ae6f5f10cc4b41c042062a59b7a76e6975ea84f240f7604de129ea",
+    "org.apache.commons.math3.linear.Operand": "b11ba446700313d9a710b4a759d30ac00570270f88fcf72c629469038b524218",
+    "org.apache.commons.math3.primes.IntPrimes": "6c9b50c35b5b3227f8c32506186e6ea9afedf6af4db440189cae32eb6d1d33f5",
+    "org.apache.commons.math3.primes.Primes": "dee4465e4ae09c5052f11cd702bcd7c9ece8568f9c0f2611a5cf739bfff3f21a",
+    "org.apache.commons.math3.primes.TooSmall": "443d99d54f0ea7c38c3b26c426fcd3278b0f8475373b9ff4ef9a809edc940356",
+    "org.apache.commons.math3.stat.Frequency": "f264727979d8312931db391ada86d2404901ba11f60f3dca8dc0d4f62b874b1d",
+    "org.apache.commons.math3.stat.Frequency$NaturalComparator": "be6db512c0c6b2a6ab0813a78cde90bb338132494eb5cad2dd9ca6d83d4de5b0",
+    "org.apache.commons.math3.stat.FrequencyWording": "d2b779e321d525e5018ddb5e205cec3d2bf35cf0d1d813cd4319277819bb6fbb",
+    "org.apache.commons.math3.stat.Moments": "e62c1c826fcaf41864b0dd801115ae32fdadf06dd20918b72864b1056e77eee8",
+    "org.apache.commons.math3.stat.Slice": "32f03922356a7669769487314b858c89bbcd6759b88dfe183e6a16e3bc719447",
+    "org.apache.commons.math3.stat.StatUtils": "8991a2474354af4b927825212b05df9ea3f005f897c0fb1dafe1e74503c52397",
+    "org.apache.commons.math3.stat.Tally": "0791cc03151edaa463be91d0a3dc7f6562883ee31b87e2555f9ee90ff9caf011",
+    "org.apache.commons.math3.stat.correlation.CoMoments": "aa02c5746dacb6db921f8115e465db052b198d31442977c53f3fc44a12abcb81",
+    "org.apache.commons.math3.stat.correlation.CovArgs": "317ac6e57da351b20274ada735ed2a1fd29f607f505053e19d443f1d603c5d75",
+    "org.apache.commons.math3.stat.correlation.CovWording": "380f5ae2aef6776241f08856020b126ff3dfde48c4a475dd3a1cbb0eaffb92bf",
+    "org.apache.commons.math3.stat.correlation.Covariance": "0326fb01dd2900e572b8bedcafbcb92a21f02a80f33b0844d68613f1c2933d08",
+    "org.apache.commons.math3.stat.descriptive.moment.Mean": "99d25510aca1ad2b5aae17ed5437ca55b488360bda7a0b575412281a30646882",
+    "org.apache.commons.math3.stat.descriptive.moment.MomentArgs": "32a42d5efb04cef99dcf86e24ca3491b5da59f17b7ba4049bbf2d5583b79475a",
+    "org.apache.commons.math3.stat.descriptive.moment.MomentWording": "979da42cf47e45eece4476682e953b4aac6940f5802cd03940252b0f0595458f",
+    "org.apache.commons.math3.stat.descriptive.moment.SemiArgs": "7d12f0c9387dc95f09a663f8848b22e51865eb4737f47c2e5611176649a3cfa0",
+    "org.apache.commons.math3.stat.descriptive.moment.SemiVariance": "8307d7ba5348b25233997425305acf6dd2c9dedb7628a85f53fa741ff695134e",
+    "org.apache.commons.math3.stat.descriptive.moment.SemiVariance$Direction": "bdf3f4063598a4d3ae8811f30e1eb4219ea2ff4d7ac8222ee89e8eea0fdfb0cc",
+    "org.apache.commons.math3.stat.descriptive.moment.SemiWording": "28472f2e6f479a058aad3f14f5bf7002d676e3d58e033e42b9c8d521af845f61",
+    "org.apache.commons.math3.stat.descriptive.moment.Semis": "c5083c9587cf55acfbb195bb28535204b7c3baed4e3f5b7802024e0714181efa",
+    "org.apache.commons.math3.stat.descriptive.moment.SkewArgs": "522d5a57b3b77ed54121bf5fef27956b3a44f48e8134f748c8764be08c9522c7",
+    "org.apache.commons.math3.stat.descriptive.moment.SkewWording": "0740af8bd36276b9346cbad63e888c3eb425ebd7f56e18c249393d3ee07ad6d0",
+    "org.apache.commons.math3.stat.descriptive.moment.Skewness": "db93cbaa521d898bd396bf9899082a71c1266d5f0a3bd505b4f888b7b11b1f4f",
+    "org.apache.commons.math3.stat.descriptive.moment.Skews": "9ca36573ebafac69ba9de363483ef64795a86bc5a6c72343011bf40b98067b1b",
+    "org.apache.commons.math3.stat.descriptive.moment.Spread": "5782856e90781adbfb0b77cb0fbe254bc65e5a936d24d53648a3a9b407089624",
+    "org.apache.commons.math3.stat.descriptive.moment.Variance": "00a8e3e6fccb2fcf9b787a41ed77287fea0d9b3007303d44258c0fb89e704ad9",
+    "org.apache.commons.math3.stat.descriptive.rank.Extremes": "7161a6cc3e2823d56248db81cbfbeefd7aaf9595f596cc723f7a059469d6bac0",
+    "org.apache.commons.math3.stat.descriptive.rank.Max": "f6198084346fb3bb09e1769828ddf59f90361fe9240f2a80ef63c3ab6f51ef20",
+    "org.apache.commons.math3.stat.descriptive.rank.Min": "b411dc4a333fb09bcf8ee995ff118ae82beef4cfb67c3a3c41b30c86c753ab60",
+    "org.apache.commons.math3.stat.descriptive.rank.RankArgs": "97fda087eb0cb1466f4fe87f1c79dce7b871dfb94550b62320279632c9839324",
+    "org.apache.commons.math3.stat.descriptive.rank.RankWording": "1fc8e5c631655d9f500f9344c1645ef43ce4e02545292f1c09a2b4b93cb2e51e",
+    "org.apache.commons.math3.stat.descriptive.summary.Product": "fcab65f9f8fc2cade5fff55714ba699449e503d2936d1cbcd250b8ee262ba699",
+    "org.apache.commons.math3.stat.descriptive.summary.Sum": "4a56819c1b4ce6761f73dff484780f21b950eacf4824703fc3b7f7cadc913c1b",
+    "org.apache.commons.math3.stat.descriptive.summary.SumArgs": "023ff231bd5ddec839a485e00aba173a6c60848a60d0a51b84bc69f10319421a",
+    "org.apache.commons.math3.stat.descriptive.summary.SumOfSquares": "dd304866456072341e4b303dc41d6903d4144cbfa6439f49eef7af9fa5c3dfc7",
+    "org.apache.commons.math3.stat.descriptive.summary.SumWording": "bcb721deeba6531e04233e4a5039f5c956dfd0f3ad98bd70a324725272e4e644",
+    "org.apache.commons.math3.stat.descriptive.summary.Totals": "e5784f544791ed8485bc141b216ed41062243758ee289461f532d6a96b017cca",
+    "org.apache.commons.math3.util.Accurate": "c6a235ade20266298a455d8fd0a9b0fb1f5545849028d1469a3480b61b0ee454",
+    "org.apache.commons.math3.util.ArgPolicy": "8c7e0ca72fd4cb1a9dbb975449000a55cd5e7a2ee7402768445f6e93884dfc4b",
+    "org.apache.commons.math3.util.ArithmeticUtils": "8d15e2f23b0ea04c470ca5a1ad9fc3d12a5d0f0e396b14375749605baf667b19",
+    "org.apache.commons.math3.util.ArrayKernels": "fcd76826401ada121bee6a132e2909a782f524e7528d6c1e4654a1cc76176371",
+    "org.apache.commons.math3.util.CheckWording": "fc7ee5f4f9ae0e9b4501397587c1ee97b2276ce305ca411429a67364a99d5951",
+    "org.apache.commons.math3.util.Closeness": "db114972b4892a233212ddc38036fdb6d4bc825b45c3a87a47ce8a2b4632db49",
+    "org.apache.commons.math3.util.CombinatoricsUtils": "3e7c1ac76626729774371eba24bd5f1dc31b9fb5230c0deb2f233d7a02f6cb78",
+    "org.apache.commons.math3.util.Counting": "e852b953f39b160473bd91c00abc69348175b980aae0fff499bb56843a553e92",
+    "org.apache.commons.math3.util.Exact": "494f0fc805fbccf0876b7a7fb6eb2e2cabed4f51adc8b5d2f330ce68b3c31af6",
+    "org.apache.commons.math3.util.ExponentWording": "42f9ca5a4a8d2a1c34484293b1071b5ca7ff09d63943aaf761495ba6d66852d3",
+    "org.apache.commons.math3.util.Exponentiation": "556f1391aded703ea5b0a4daa76b2f63732a4d9fe408a792ee558fda235ababc",
+    "org.apache.commons.math3.util.MathArrays": "91c462f5ea88154569b1c78dc8f827f6645c3335638d474e484291436518340f",
+    "org.apache.commons.math3.util.MathArrays$1": "e28cd52280024946e634aeca7a56147621c5d45ef1e35edb570175e4f170d5bc",
+    "org.apache.commons.math3.util.MathArrays$2": "1eeb4431dbd9ebefd49ad72b3d8b97451ef95f8502acbcb3040727f0aca9de9f",
+    "org.apache.commons.math3.util.MathArrays$Function": "bc054ffdd56d71c7c6e9e229f783374a07c5b3bc9911d09eb5842a8f4171d035",
+    "org.apache.commons.math3.util.MathArrays$OrderDirection": "79fc91b27b2083238129206920b0c968f0aa8f07487c57beff0a694733e7554b",
+    "org.apache.commons.math3.util.MathArrays$PairDoubleInteger": "77b1c31a9be7eee71ea416d58ba5f8f4deaf0b6cbf054db00120574a8772962f",
+    "org.apache.commons.math3.util.MathArrays$Position": "722f9807dc9216fdd6026da314a0c65e238ff2cf4070f32609dcca3265b8109c",
+    "org.apache.commons.math3.util.MathUtils": "50d86a85ab6d849d8c6c76e699fc6e239bfdca6e5d153679dfb9f746ff142f28",
+    "org.apache.commons.math3.util.Precision": "e0f558647e6aa5f490374510d17c7b1a00f0a924a10945ef8982a2b274686471",
+    "org.apache.commons.math3.util.Scans": "4ac70f0c5d0dc75f90c8e80f76bd5ffcc6d9d59edf500f245f90f7e7be0dc862",
+    "org.apache.commons.math3.util.Wording": "3fac24342bff80b575c144e32637df12a52145a35def78a4ed0f8d655ebf6f7c"
+  },
+  "gates": {
+    "compare_with_original": {
+      "cases": 29173,
+      "differences": 0,
+      "examples": [],
+      "free": 4540,
+      "status": "same",
+      "unencodable": []
+    },
+    "end_to_end_proof": {
+      "issues": [
+        1,
+        2,
+        6,
+        8
+      ],
+      "missing": [
+        "lean",
+        "checkout",
+        "pinned_jdk",
+        "subject_commons_lang3",
+        "entry_by_name",
+        "entry_instance",
+        "client_predicate"
+      ],
+      "status": "unavailable"
+    },
+    "model_differential": {
+      "issues": [
+        5
+      ],
+      "missing": [
+        "checkout",
+        "pinned_jdk",
+        "jvmrun",
+        "version_compare"
+      ],
+      "status": "unavailable"
+    },
+    "roots_on_hotspot": {
+      "R1": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 1,
+        "ok": 67,
+        "sample": {
+          "cases": 68,
+          "generator": "harvest/cases.json@371d0a8a1684",
+          "satisfied_pre": 68,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R10": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 183,
+        "sample": {
+          "cases": 183,
+          "generator": "harvest/cases.json@371d0a8a1684",
+          "satisfied_pre": 183,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R100": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 109,
+        "ok": 203,
+        "sample": {
+          "cases": 312,
+          "generator": "harvest/waves/W13/cases.json@18fb5435215b",
+          "satisfied_pre": 312,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R101": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 33,
+        "ok": 269,
+        "sample": {
+          "cases": 302,
+          "generator": "harvest/waves/W13/cases.json@18fb5435215b",
+          "satisfied_pre": 302,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R102": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 35,
+        "ok": 267,
+        "sample": {
+          "cases": 302,
+          "generator": "harvest/waves/W13/cases.json@18fb5435215b",
+          "satisfied_pre": 302,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R103": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 44,
+        "ok": 260,
+        "sample": {
+          "cases": 304,
+          "generator": "harvest/waves/W14/cases.json@8145528f770f",
+          "satisfied_pre": 304,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R104": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 57,
+        "ok": 246,
+        "sample": {
+          "cases": 303,
+          "generator": "harvest/waves/W14/cases.json@8145528f770f",
+          "satisfied_pre": 303,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R105": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 76,
+        "ok": 228,
+        "sample": {
+          "cases": 304,
+          "generator": "harvest/waves/W15/cases.json@0c84a53f3496",
+          "satisfied_pre": 304,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R106": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 141,
+        "ok": 313,
+        "sample": {
+          "cases": 454,
+          "generator": "harvest/waves/W15/cases.json@0c84a53f3496",
+          "satisfied_pre": 454,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R107": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 49,
+        "ok": 104,
+        "sample": {
+          "cases": 153,
+          "generator": "harvest/waves/W15/cases.json@0c84a53f3496",
+          "satisfied_pre": 153,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R108": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 155,
+        "ok": 353,
+        "sample": {
+          "cases": 508,
+          "generator": "harvest/waves/W16/cases.json@54e677c6d883",
+          "satisfied_pre": 508,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R109": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 307,
+        "ok": 203,
+        "sample": {
+          "cases": 510,
+          "generator": "harvest/waves/W17/cases.json@c3652cbeb689",
+          "satisfied_pre": 510,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R11": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 176,
+        "sample": {
+          "cases": 176,
+          "generator": "harvest/waves/W1/cases.json@feb21bd3b709",
+          "satisfied_pre": 176,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R110": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 149,
+        "ok": 337,
+        "sample": {
+          "cases": 486,
+          "generator": "harvest/waves/W18/cases.json@de4d3683b054",
+          "satisfied_pre": 486,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R111": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 43,
+        "ok": 199,
+        "sample": {
+          "cases": 242,
+          "generator": "harvest/waves/W18/cases.json@de4d3683b054",
+          "satisfied_pre": 242,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R112": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 70,
+        "ok": 293,
+        "sample": {
+          "cases": 363,
+          "generator": "harvest/waves/W18/cases.json@de4d3683b054",
+          "satisfied_pre": 363,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R113": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 115,
+        "ok": 245,
+        "sample": {
+          "cases": 360,
+          "generator": "harvest/waves/W18/cases.json@de4d3683b054",
+          "satisfied_pre": 360,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R114": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 521,
+        "ok": 1089,
+        "sample": {
+          "cases": 1610,
+          "generator": "harvest/waves/W19/cases.json@de49961488a3",
+          "satisfied_pre": 1610,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R115": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 225,
+        "ok": 1032,
+        "sample": {
+          "cases": 1257,
+          "generator": "harvest/waves/W20/cases.json@4a2e967d0bd7",
+          "satisfied_pre": 1257,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R116": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 373,
+        "ok": 1132,
+        "sample": {
+          "cases": 1505,
+          "generator": "harvest/waves/W20/cases.json@4a2e967d0bd7",
+          "satisfied_pre": 1505,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R117": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 339,
+        "ok": 667,
+        "sample": {
+          "cases": 1006,
+          "generator": "harvest/waves/W20/cases.json@4a2e967d0bd7",
+          "satisfied_pre": 1006,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R118": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 605,
+        "ok": 1399,
+        "sample": {
+          "cases": 2004,
+          "generator": "harvest/waves/W20/cases.json@4a2e967d0bd7",
+          "satisfied_pre": 2004,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R119": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 150,
+        "ok": 1116,
+        "sample": {
+          "cases": 1266,
+          "generator": "harvest/waves/W20/cases.json@4a2e967d0bd7",
+          "satisfied_pre": 1266,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R12": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 176,
+        "sample": {
+          "cases": 176,
+          "generator": "harvest/waves/W1/cases.json@feb21bd3b709",
+          "satisfied_pre": 176,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R13": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 176,
+        "sample": {
+          "cases": 176,
+          "generator": "harvest/waves/W1/cases.json@feb21bd3b709",
+          "satisfied_pre": 176,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R14": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 178,
+        "sample": {
+          "cases": 178,
+          "generator": "harvest/waves/W1/cases.json@feb21bd3b709",
+          "satisfied_pre": 178,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R15": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 182,
+        "sample": {
+          "cases": 182,
+          "generator": "harvest/waves/W1/cases.json@feb21bd3b709",
+          "satisfied_pre": 182,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R16": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 123,
+        "sample": {
+          "cases": 135,
+          "generator": "harvest/waves/W2/cases.json@89861df5cfd5",
+          "satisfied_pre": 123,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 12
+      },
+      "R17": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 124,
+        "sample": {
+          "cases": 124,
+          "generator": "harvest/waves/W2/cases.json@89861df5cfd5",
+          "satisfied_pre": 124,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R18": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 11,
+        "ok": 133,
+        "sample": {
+          "cases": 148,
+          "generator": "harvest/waves/W2/cases.json@89861df5cfd5",
+          "satisfied_pre": 144,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 4
+      },
+      "R19": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 135,
+        "sample": {
+          "cases": 135,
+          "generator": "harvest/waves/W2/cases.json@89861df5cfd5",
+          "satisfied_pre": 135,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R2": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 2,
+        "ok": 63,
+        "sample": {
+          "cases": 65,
+          "generator": "harvest/cases.json@371d0a8a1684",
+          "satisfied_pre": 65,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R20": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 136,
+        "sample": {
+          "cases": 136,
+          "generator": "harvest/waves/W2/cases.json@89861df5cfd5",
+          "satisfied_pre": 136,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R21": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 132,
+        "sample": {
+          "cases": 132,
+          "generator": "harvest/waves/W2/cases.json@89861df5cfd5",
+          "satisfied_pre": 132,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R22": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 39,
+        "sample": {
+          "cases": 48,
+          "generator": "harvest/waves/W3/cases.json@6be878f66a01",
+          "satisfied_pre": 39,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 9
+      },
+      "R23": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 161,
+        "sample": {
+          "cases": 161,
+          "generator": "harvest/waves/W3/cases.json@6be878f66a01",
+          "satisfied_pre": 161,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R24": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 161,
+        "sample": {
+          "cases": 161,
+          "generator": "harvest/waves/W3/cases.json@6be878f66a01",
+          "satisfied_pre": 161,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R25": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 160,
+        "sample": {
+          "cases": 160,
+          "generator": "harvest/waves/W3/cases.json@6be878f66a01",
+          "satisfied_pre": 160,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R26": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 164,
+        "sample": {
+          "cases": 164,
+          "generator": "harvest/waves/W3/cases.json@6be878f66a01",
+          "satisfied_pre": 164,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R27": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 161,
+        "sample": {
+          "cases": 161,
+          "generator": "harvest/waves/W3/cases.json@6be878f66a01",
+          "satisfied_pre": 161,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R28": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 104,
+        "sample": {
+          "cases": 123,
+          "generator": "harvest/waves/W3/cases.json@6be878f66a01",
+          "satisfied_pre": 104,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 19
+      },
+      "R29": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 80,
+        "sample": {
+          "cases": 80,
+          "generator": "harvest/waves/W3/cases.json@6be878f66a01",
+          "satisfied_pre": 80,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R3": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 1,
+        "ok": 60,
+        "sample": {
+          "cases": 61,
+          "generator": "harvest/cases.json@371d0a8a1684",
+          "satisfied_pre": 61,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R30": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 40,
+        "sample": {
+          "cases": 40,
+          "generator": "harvest/waves/W3/cases.json@6be878f66a01",
+          "satisfied_pre": 40,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R31": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 100,
+        "sample": {
+          "cases": 100,
+          "generator": "harvest/waves/W4/cases.json@c02849bd9e99",
+          "satisfied_pre": 100,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R32": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 100,
+        "sample": {
+          "cases": 100,
+          "generator": "harvest/waves/W4/cases.json@c02849bd9e99",
+          "satisfied_pre": 100,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R33": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 151,
+        "sample": {
+          "cases": 151,
+          "generator": "harvest/waves/W4/cases.json@c02849bd9e99",
+          "satisfied_pre": 151,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R34": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 108,
+        "sample": {
+          "cases": 108,
+          "generator": "harvest/waves/W4/cases.json@c02849bd9e99",
+          "satisfied_pre": 108,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R35": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 100,
+        "sample": {
+          "cases": 100,
+          "generator": "harvest/waves/W4/cases.json@c02849bd9e99",
+          "satisfied_pre": 100,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R36": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 52,
+        "sample": {
+          "cases": 52,
+          "generator": "harvest/waves/W4/cases.json@c02849bd9e99",
+          "satisfied_pre": 52,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R37": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 53,
+        "sample": {
+          "cases": 53,
+          "generator": "harvest/waves/W4/cases.json@c02849bd9e99",
+          "satisfied_pre": 53,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R38": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 151,
+        "sample": {
+          "cases": 151,
+          "generator": "harvest/waves/W4/cases.json@c02849bd9e99",
+          "satisfied_pre": 151,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R39": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 22,
+        "ok": 145,
+        "sample": {
+          "cases": 167,
+          "generator": "harvest/waves/W5/cases.json@c201a0e4b712",
+          "satisfied_pre": 167,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R4": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 61,
+        "sample": {
+          "cases": 61,
+          "generator": "harvest/cases.json@371d0a8a1684",
+          "satisfied_pre": 61,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R40": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 25,
+        "ok": 140,
+        "sample": {
+          "cases": 165,
+          "generator": "harvest/waves/W5/cases.json@c201a0e4b712",
+          "satisfied_pre": 165,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R41": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 31,
+        "ok": 135,
+        "sample": {
+          "cases": 166,
+          "generator": "harvest/waves/W5/cases.json@c201a0e4b712",
+          "satisfied_pre": 166,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R42": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 13,
+        "ok": 155,
+        "sample": {
+          "cases": 168,
+          "generator": "harvest/waves/W5/cases.json@c201a0e4b712",
+          "satisfied_pre": 168,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R43": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 12,
+        "ok": 319,
+        "sample": {
+          "cases": 331,
+          "generator": "harvest/waves/W5/cases.json@c201a0e4b712",
+          "satisfied_pre": 331,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R44": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 15,
+        "ok": 311,
+        "sample": {
+          "cases": 326,
+          "generator": "harvest/waves/W5/cases.json@c201a0e4b712",
+          "satisfied_pre": 326,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R45": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 9,
+        "ok": 161,
+        "sample": {
+          "cases": 170,
+          "generator": "harvest/waves/W5/cases.json@c201a0e4b712",
+          "satisfied_pre": 170,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R46": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 10,
+        "ok": 158,
+        "sample": {
+          "cases": 168,
+          "generator": "harvest/waves/W5/cases.json@c201a0e4b712",
+          "satisfied_pre": 168,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R47": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 22,
+        "ok": 144,
+        "sample": {
+          "cases": 166,
+          "generator": "harvest/waves/W5/cases.json@c201a0e4b712",
+          "satisfied_pre": 166,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R48": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 6,
+        "ok": 77,
+        "sample": {
+          "cases": 83,
+          "generator": "harvest/waves/W5/cases.json@c201a0e4b712",
+          "satisfied_pre": 83,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R49": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 5,
+        "ok": 81,
+        "sample": {
+          "cases": 86,
+          "generator": "harvest/waves/W5/cases.json@c201a0e4b712",
+          "satisfied_pre": 86,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R5": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 2,
+        "ok": 60,
+        "sample": {
+          "cases": 62,
+          "generator": "harvest/cases.json@371d0a8a1684",
+          "satisfied_pre": 62,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R50": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 5,
+        "ok": 137,
+        "sample": {
+          "cases": 142,
+          "generator": "harvest/waves/W6/cases.json@e82fb0768d3c",
+          "satisfied_pre": 142,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R51": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 4,
+        "ok": 136,
+        "sample": {
+          "cases": 140,
+          "generator": "harvest/waves/W6/cases.json@e82fb0768d3c",
+          "satisfied_pre": 140,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R52": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 3,
+        "ok": 68,
+        "sample": {
+          "cases": 71,
+          "generator": "harvest/waves/W6/cases.json@e82fb0768d3c",
+          "satisfied_pre": 71,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R53": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 7,
+        "ok": 205,
+        "sample": {
+          "cases": 212,
+          "generator": "harvest/waves/W6/cases.json@e82fb0768d3c",
+          "satisfied_pre": 212,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R54": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 212,
+        "sample": {
+          "cases": 212,
+          "generator": "harvest/waves/W6/cases.json@e82fb0768d3c",
+          "satisfied_pre": 212,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R55": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 3,
+        "ok": 139,
+        "sample": {
+          "cases": 142,
+          "generator": "harvest/waves/W6/cases.json@e82fb0768d3c",
+          "satisfied_pre": 142,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R56": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 281,
+        "sample": {
+          "cases": 281,
+          "generator": "harvest/waves/W6/cases.json@e82fb0768d3c",
+          "satisfied_pre": 281,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R57": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 140,
+        "sample": {
+          "cases": 140,
+          "generator": "harvest/waves/W6/cases.json@e82fb0768d3c",
+          "satisfied_pre": 140,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R58": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 74,
+        "sample": {
+          "cases": 74,
+          "generator": "harvest/waves/W6/cases.json@e82fb0768d3c",
+          "satisfied_pre": 74,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R59": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 140,
+        "sample": {
+          "cases": 140,
+          "generator": "harvest/waves/W6/cases.json@e82fb0768d3c",
+          "satisfied_pre": 140,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R6": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 17,
+        "ok": 45,
+        "sample": {
+          "cases": 62,
+          "generator": "harvest/cases.json@371d0a8a1684",
+          "satisfied_pre": 62,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R60": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 13,
+        "ok": 127,
+        "sample": {
+          "cases": 140,
+          "generator": "harvest/waves/W7/cases.json@b6003ac3d09c",
+          "satisfied_pre": 140,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R61": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 6,
+        "ok": 66,
+        "sample": {
+          "cases": 72,
+          "generator": "harvest/waves/W7/cases.json@b6003ac3d09c",
+          "satisfied_pre": 72,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R62": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 4,
+        "ok": 137,
+        "sample": {
+          "cases": 141,
+          "generator": "harvest/waves/W7/cases.json@b6003ac3d09c",
+          "satisfied_pre": 141,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R63": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 283,
+        "sample": {
+          "cases": 283,
+          "generator": "harvest/waves/W7/cases.json@b6003ac3d09c",
+          "satisfied_pre": 283,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R64": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 140,
+        "sample": {
+          "cases": 140,
+          "generator": "harvest/waves/W7/cases.json@b6003ac3d09c",
+          "satisfied_pre": 140,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R65": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 140,
+        "sample": {
+          "cases": 140,
+          "generator": "harvest/waves/W7/cases.json@b6003ac3d09c",
+          "satisfied_pre": 140,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R66": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 4,
+        "ok": 117,
+        "sample": {
+          "cases": 121,
+          "generator": "harvest/waves/W8/cases.json@013b438eb114",
+          "satisfied_pre": 121,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R67": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 39,
+        "ok": 263,
+        "sample": {
+          "cases": 302,
+          "generator": "harvest/waves/W8/cases.json@013b438eb114",
+          "satisfied_pre": 302,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R68": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 22,
+        "ok": 158,
+        "sample": {
+          "cases": 180,
+          "generator": "harvest/waves/W8/cases.json@013b438eb114",
+          "satisfied_pre": 180,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R69": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 25,
+        "ok": 161,
+        "sample": {
+          "cases": 186,
+          "generator": "harvest/waves/W8/cases.json@013b438eb114",
+          "satisfied_pre": 186,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R7": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 19,
+        "ok": 42,
+        "sample": {
+          "cases": 61,
+          "generator": "harvest/cases.json@371d0a8a1684",
+          "satisfied_pre": 61,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R70": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 130,
+        "sample": {
+          "cases": 130,
+          "generator": "harvest/waves/W8/cases.json@013b438eb114",
+          "satisfied_pre": 130,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R71": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 61,
+        "ok": 122,
+        "sample": {
+          "cases": 183,
+          "generator": "harvest/waves/W8/cases.json@013b438eb114",
+          "satisfied_pre": 183,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R72": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 58,
+        "ok": 65,
+        "sample": {
+          "cases": 123,
+          "generator": "harvest/waves/W8/cases.json@013b438eb114",
+          "satisfied_pre": 123,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R73": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 65,
+        "sample": {
+          "cases": 65,
+          "generator": "harvest/waves/W8/cases.json@013b438eb114",
+          "satisfied_pre": 65,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R74": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 62,
+        "sample": {
+          "cases": 62,
+          "generator": "harvest/waves/W8/cases.json@013b438eb114",
+          "satisfied_pre": 62,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R75": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 2,
+        "ok": 62,
+        "sample": {
+          "cases": 64,
+          "generator": "harvest/waves/W8/cases.json@013b438eb114",
+          "satisfied_pre": 64,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R76": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 21,
+        "ok": 50,
+        "sample": {
+          "cases": 71,
+          "generator": "harvest/waves/W8/cases.json@013b438eb114",
+          "satisfied_pre": 71,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R77": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 1,
+        "ok": 296,
+        "sample": {
+          "cases": 297,
+          "generator": "harvest/waves/W9/cases.json@517f352ee9a3",
+          "satisfied_pre": 297,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R78": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 147,
+        "sample": {
+          "cases": 147,
+          "generator": "harvest/waves/W9/cases.json@517f352ee9a3",
+          "satisfied_pre": 147,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R79": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 75,
+        "sample": {
+          "cases": 75,
+          "generator": "harvest/waves/W9/cases.json@517f352ee9a3",
+          "satisfied_pre": 75,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R8": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 2,
+        "ok": 120,
+        "sample": {
+          "cases": 122,
+          "generator": "harvest/cases.json@371d0a8a1684",
+          "satisfied_pre": 122,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R80": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 146,
+        "sample": {
+          "cases": 146,
+          "generator": "harvest/waves/W9/cases.json@517f352ee9a3",
+          "satisfied_pre": 146,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R81": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 146,
+        "sample": {
+          "cases": 146,
+          "generator": "harvest/waves/W9/cases.json@517f352ee9a3",
+          "satisfied_pre": 146,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R82": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 217,
+        "sample": {
+          "cases": 217,
+          "generator": "harvest/waves/W9/cases.json@517f352ee9a3",
+          "satisfied_pre": 217,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R83": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 7,
+        "ok": 135,
+        "sample": {
+          "cases": 142,
+          "generator": "harvest/waves/W9/cases.json@517f352ee9a3",
+          "satisfied_pre": 142,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R84": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 149,
+        "sample": {
+          "cases": 149,
+          "generator": "harvest/waves/W10/cases.json@eca23870db53",
+          "satisfied_pre": 149,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R85": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 65,
+        "ok": 78,
+        "sample": {
+          "cases": 143,
+          "generator": "harvest/waves/W10/cases.json@eca23870db53",
+          "satisfied_pre": 143,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R86": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 2,
+        "ok": 213,
+        "sample": {
+          "cases": 215,
+          "generator": "harvest/waves/W10/cases.json@eca23870db53",
+          "satisfied_pre": 215,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R87": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 70,
+        "sample": {
+          "cases": 70,
+          "generator": "harvest/waves/W10/cases.json@eca23870db53",
+          "satisfied_pre": 70,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R88": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 4,
+        "ok": 502,
+        "sample": {
+          "cases": 506,
+          "generator": "harvest/waves/W11/cases.json@8aa487e45c2a",
+          "satisfied_pre": 506,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R89": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 9,
+        "ok": 328,
+        "sample": {
+          "cases": 337,
+          "generator": "harvest/waves/W11/cases.json@8aa487e45c2a",
+          "satisfied_pre": 337,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R9": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 182,
+        "sample": {
+          "cases": 182,
+          "generator": "harvest/cases.json@371d0a8a1684",
+          "satisfied_pre": 182,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R90": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 32,
+        "ok": 193,
+        "sample": {
+          "cases": 225,
+          "generator": "harvest/waves/W11/cases.json@8aa487e45c2a",
+          "satisfied_pre": 225,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R91": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 33,
+        "ok": 194,
+        "sample": {
+          "cases": 227,
+          "generator": "harvest/waves/W11/cases.json@8aa487e45c2a",
+          "satisfied_pre": 227,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R92": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 32,
+        "ok": 192,
+        "sample": {
+          "cases": 224,
+          "generator": "harvest/waves/W11/cases.json@8aa487e45c2a",
+          "satisfied_pre": 224,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R93": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 8,
+        "ok": 49,
+        "sample": {
+          "cases": 57,
+          "generator": "harvest/waves/W11/cases.json@8aa487e45c2a",
+          "satisfied_pre": 57,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R94": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 58,
+        "sample": {
+          "cases": 58,
+          "generator": "harvest/waves/W11/cases.json@8aa487e45c2a",
+          "satisfied_pre": 58,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R95": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 20,
+        "ok": 221,
+        "sample": {
+          "cases": 241,
+          "generator": "harvest/waves/W12/cases.json@67bf28ec67e1",
+          "satisfied_pre": 241,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R96": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 51,
+        "ok": 190,
+        "sample": {
+          "cases": 241,
+          "generator": "harvest/waves/W12/cases.json@67bf28ec67e1",
+          "satisfied_pre": 241,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R97": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 48,
+        "ok": 434,
+        "sample": {
+          "cases": 482,
+          "generator": "harvest/waves/W12/cases.json@67bf28ec67e1",
+          "satisfied_pre": 482,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R98": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 103,
+        "ok": 380,
+        "sample": {
+          "cases": 483,
+          "generator": "harvest/waves/W12/cases.json@67bf28ec67e1",
+          "satisfied_pre": 483,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R99": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 27,
+        "ok": 276,
+        "sample": {
+          "cases": 303,
+          "generator": "harvest/waves/W13/cases.json@18fb5435215b",
+          "satisfied_pre": 303,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      }
+    }
+  },
+  "javac": "Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock",
+  "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+  "k": 40,
+  "why": "extension by R115, R116, R117, R118, R119"
+}
