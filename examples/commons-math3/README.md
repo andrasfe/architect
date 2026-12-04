@@ -27,6 +27,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W18 | `MathArrays` argument checks: order, sign, NaN, shape, lengths | 12 | N37, split: N38 `Scans` |
 | W19 | `MathArrays.linearCombination` on arrays and on 2, 3 or 4 pairs | 4 | N39, split: N40 `Accurate` |
 | W20 | `Vector3D`: norms, add and subtract (plain and scaled), negate, scalarMultiply, dot and cross products, distances (instance and static), normalize, isNaN, isInfinite, equals, hashCode | 28 | N41, split: N42 `Triples` |
+| W21 | `Vector2D`: norms, add and subtract (plain and scaled), negate, scalarMultiply, dot product, cross product of three points, distances (instance and static), normalize, isNaN, isInfinite, equals, hashCode | 25 | N43, split: N44 `Planar` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -475,6 +476,23 @@ with no state, N42 `Triples` (norms, the accurate combination of two and three p
 hash). The combination is carried here, a copy of W19's `Accurate`, because that one lives in
 another package and another node. One change, where the root allows it: equal vectors now
 share a hash ((0, 0, 0) and (−0, 0, 0)) (29173 cases compared with the original, no
+difference).
+
+## Wave W21 (`waves/W21/`, split `scripted/N43-propose/`)
+
+R120–R124 (Javadoc of `Vector2D`, `Vector` and `Point`, E2001–E2025) state `Vector2D` read
+through `getX` and `getY` (V2.lean) on W20's pattern: norms and distances as the original's
+formulas, dotProduct and the cross product of three points ((p2 − p1) × (this − p1), each
+difference rounded first) as W19's accurate linear combination (for finite points the
+Javadoc's formula computed exactly is allowed too: where a difference overflows, the
+original gives NaN for (MAX, 1), (−MAX, 1), (0, 1) and the formula 0), normalize, equals with the
+NaN rule, and the same two places where the Javadoc and the code part ways (the lost norm of
+huge or tiny vectors, and the hash of −0.0). Unlike `Vector3D`, the scaled add and subtract
+are the plain x ± factor·v.x, so the roots pin that. The split of N43 keeps the vector shape,
+the casts and the throw in the rewritten methods of `Vector2D` (with `PlaneWording`) and
+moves the arithmetic on two components into one child with no state, N44 `Planar` (norms,
+the accurate combination of two products written out for two terms, the hash). Equal
+vectors now share a hash ((0, 0) and (−0, 0)) (35464 cases compared with the original, no
 difference).
 
 ## The first split (`scripted/N0-propose/`)

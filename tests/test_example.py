@@ -806,6 +806,18 @@ class CommonsMathHarvest(unittest.TestCase):
         self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
         self.assertGreater(e2e["roots_on_hotspot"]["R119"]["free"], 0)    # hashCode of -0.0, lost norms, NaN bits
         self.assertEqual(e2e["compare_with_original"]["status"], "same")
+        # wave W21 (Vector2D): N43, the vector shape in the glue, the arithmetic on two components in N44 Planar
+        r = machine.grow(run, os.path.join(MATH3, "waves", "W21"))
+        self.assertEqual((r["node"], r["entries"]), ("N43", 25))
+        put_work(run, "N43", os.path.join(MATH3, "scripted", "N43-propose"))
+        r = machine.submit(run, "N43", "propose")
+        self.assertEqual(r["result"], "frozen", r)
+        self.assertEqual(machine.run_loop(run)[1], "done")
+        e2e = json.loads(read(run.p("hybrids", "43.json")))["gates"]
+        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 125)))
+        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
+        self.assertGreater(e2e["roots_on_hotspot"]["R124"]["free"], 0)    # hashCode of -0.0, lost norms, NaN bits
+        self.assertEqual(e2e["compare_with_original"]["status"], "same")
         # every freeze records who approved it and on which gates
         fr = [e for e in run.log_entries() if e["cmd"] in ("freeze", "leaf")]
         self.assertTrue(fr and all(e["approved"]["by"] == "architect" and e["approved"]["gates"] for e in fr), fr)

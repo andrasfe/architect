@@ -1,7 +1,7 @@
 {
   "approval": {
     "by": "architect",
-    "digest": "74f5d46b283b7dd71e17b3c394aa6e5f960f736b3fefa084b66eab6c23262afe",
+    "digest": "027823e71ecf76a323871fd5e073d65e1d652c6eeec4fc394ebdd54822455277",
     "policy": "automatic",
     "statements": {
       "R1": "ff617f231805e05862a4d4a9341f42489881f325f26252c2c6bbc2178a179933",
@@ -28,6 +28,11 @@
       "R118": "80e8105989a0d92472531e886dacbc95b9c04ed2aeb9905b5a4c52bac9742669",
       "R119": "7acc9d6538c404767776eb33fa5de1f26cef0879e3ce2553ea43842bde71a0ae",
       "R12": "281f58b02995a010c45b25df05b0a6a0b2eae20a1246f6392898513027098afa",
+      "R120": "480c9fbe9a74236ae78d7949f21e48d25d47d83a28755721d1faf8552e0991d5",
+      "R121": "f1baeaa4892c73d1b60f499211cf3fa8e4c6d65e179bd1380d38cf0dfada84b4",
+      "R122": "c8e6a4371ccb87523d34f27c6f58d9cb13c9c7c06202dd9a115c9496a83070cd",
+      "R123": "e311362ddc4f1c58c787a5907326c87b57d6c5ed583a87003d07ec8bb01268a0",
+      "R124": "df3c9f6385b56bd7515a14bc0f8ab09bfc0d476b9b72b45d52d000270e1d33fc",
       "R13": "c9cd849b0f80b6ddb3f77f2a6f518664543ce208dc45146164b3f5d8d315d4e5",
       "R14": "8ec95c907ac658be7dc6937ecf7bb0273c356627010ef773433342e440bd559a",
       "R15": "afc10f04ab1bc917e41d9a35cd35e6a8ac192046f8654b5a3a537ec1ad55b672",
@@ -205,6 +210,10 @@
     {
       "cases": "harvest/waves/W20/cases.json",
       "oracle_class": "examples.math3.w20.V3Oracle"
+    },
+    {
+      "cases": "harvest/waves/W21/cases.json",
+      "oracle_class": "examples.math3.w21.V2Oracle"
     }
   ],
   "channels": {
@@ -513,7 +522,32 @@
         "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.scalarMultiply(D)Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;",
         "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.subtract(DLorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;",
         "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.subtract(Lorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/threed/Vector3D;",
-        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.toArray()[D"
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.toArray()[D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.add(DLorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.add(Lorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.crossProduct(Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distance(Lorg/apache/commons/math3/geometry/Vector;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distance(Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distance1(Lorg/apache/commons/math3/geometry/Vector;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distanceInf(Lorg/apache/commons/math3/geometry/Vector;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distanceInf(Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distanceSq(Lorg/apache/commons/math3/geometry/Vector;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distanceSq(Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.dotProduct(Lorg/apache/commons/math3/geometry/Vector;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.equals(Ljava/lang/Object;)Z",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getNorm()D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getNorm1()D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getNormInf()D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getNormSq()D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.hashCode()I",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.isInfinite()Z",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.isNaN()Z",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.negate()Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.normalize()Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.scalarMultiply(D)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.subtract(DLorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.subtract(Lorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.toArray()[D"
       ],
       "exceptions": [
         "org.apache.commons.math3.exception.MathArithmeticException",
@@ -543,7 +577,9 @@
         "org.apache.commons.math3.linear.Array2DRowRealMatrix.getData()[[D",
         "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.getX()D",
         "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.getY()D",
-        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.getZ()D"
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D.getZ()D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getX()D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getY()D"
       ],
       "types": [
         "java.lang.String",
@@ -587,7 +623,8 @@
         "org.apache.commons.math3.util.MathArrays",
         "org.apache.commons.math3.util.MathArrays$OrderDirection",
         "org.apache.commons.math3.geometry.Vector",
-        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D"
+        "org.apache.commons.math3.geometry.euclidean.threed.Vector3D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D"
       ]
     },
     "evidence": {
@@ -709,8 +746,33 @@
       "E2": "ee8039ebacb851d9456c1de27ea140daab77621b8f21d9c095dba1d794ab338a",
       "E20": "20eecd0d1e8fe66ebb54a192caee4681d44173874dc3d53e6974f9280e2c9224",
       "E200": "275171807bc41fd64a4044fb8edcdf36f189dbffad5ff5f39328bbdec835d51b",
+      "E2001": "f6ddca5f0307f2f281933a2eeec899c64c2329eced14a7f07e8323dec3c8f369",
+      "E2002": "08b26aaea7599f8780848b9e4ae993339eb6ee2cb2a3c0dea34fa236f70bf0f2",
+      "E2003": "a05c557e496c4ea582d006574b37330297fecb4aa56bcf4973f15ca34e6fd33c",
+      "E2004": "cd2d3beaf71753f752e70ac8cd5b4dc5d3be97e19ef35779c2429ca4e8f9f5d3",
+      "E2005": "39666b79b017f708fd7b7b1c2c90e16988ce2912681a0edd5245af24e66ee2fe",
+      "E2006": "77e56b71ccd93f51f4703c7e2b356492af432a2dcbc101d397abb77c78e7dad6",
+      "E2007": "b643028ad94259e3bbd4006934ca7b0b9bc352bde51f6cd309c8c7ae02ee49b6",
+      "E2008": "ec62364a6b2716f4abfd6313c32447b1a55958479bc2b4718e40d535f023cb79",
+      "E2009": "6e505ceb54158a4a9f84bcf3cf0aafb74d267cb2d018cfd88f6dfa41c2592ef0",
       "E201": "be32c175f29b382fe00f23387ca19b56cefae3dacd5ac6fa0e3c704aeb865c44",
+      "E2010": "e28a0001a9fd1f8437ad8d5343cf9e953582793e171af9deb68f460363de97d7",
+      "E2011": "2961284218ab01fa01b80b7fd014fcc544b8f2232949da891a00ba3c310bb59a",
+      "E2012": "636c7bed8de7e8c6812c90ceeb70f65443dbd5adac83d1841fd2f27710aeaeac",
+      "E2013": "7d5a87ba332366f8015f646417b949f32417bff5938e004e5d3980842248cd18",
+      "E2014": "9aea28017b605c92302740095d12c852429d395e527fe1724821f4e4dee277fd",
+      "E2015": "55510b0a799e8118f84140ea3a4f56193f5b245d7f9939572e0aef8f794e5f83",
+      "E2016": "cefe90c00d7489f02f46f125557bf7523ce1ab6568d2ac633f11ef21cc8b9cef",
+      "E2017": "609477b36361897f818e63ca4085b9d1d4d69f33043cea5caaea273e031ed152",
+      "E2018": "127f1b3ed8681fc4c900aa34b7ce4f17e0cc586ccafa356560f1a80c3955b310",
+      "E2019": "ed789f71dfa30d2111873499c36282cd81f681e253643442b5ad9e5042a0155d",
       "E202": "50e0eb88981c922de61dd3fd3915b1e51055c804211dbac95d6f22a12077a989",
+      "E2020": "5b8a4cd920bb1221a2ea2ec4fc766e874acf508ebbb457cec49600822910b82b",
+      "E2021": "b92ac85792889047f15f1c8905aa6f33186c0ec7f1a0341c0e9dce47fd5d4fd3",
+      "E2022": "549c5ecdd7a394154f8fe25885d8183a9c2a0058320c4992f87a8cfc40c207d7",
+      "E2023": "8e3dbb69b12e6fdd882ae5100ac0615525186b0467be91c081b143b984971d30",
+      "E2024": "e2dba1e8ee16d18d71034409cf1689b4169c7799f3aa147fd79920a7211ca3e7",
+      "E2025": "8face86060c83d8708e4d69831ea40dd2140497727baba8580b69d2ce178a921",
       "E203": "1edfe1f71591d76a8de1dbd58138fb5c0f6e88cb00d50b6ec9015615f315c10b",
       "E204": "bc300dfd29f4be6006a127168cf4802b687c486d69d3d72899e932dea0a35011",
       "E205": "f1bd43613057ed82c40b42c28994bf9053f806a82807a443e8f741f4a577d0b8",
@@ -885,7 +947,7 @@
       "seed": 20261202
     }
   },
-  "decided_on": "67ad04ca79faa438f57b71dc46483f31a1976f29362edbad9e1dbbddbe4b5dab",
+  "decided_on": "4c01ac4c56cbfdd97c3726eea07150f33c8e07ea9b67095fddd87a566b39d0d2",
   "digest_kind": "source-closure-v1",
   "harvest_gates": {
     "elaborate_statement": {
@@ -1022,8 +1084,33 @@
       "E2": "ok",
       "E20": "ok",
       "E200": "ok",
+      "E2001": "ok",
+      "E2002": "ok",
+      "E2003": "ok",
+      "E2004": "ok",
+      "E2005": "ok",
+      "E2006": "ok",
+      "E2007": "ok",
+      "E2008": "ok",
+      "E2009": "ok",
       "E201": "ok",
+      "E2010": "ok",
+      "E2011": "ok",
+      "E2012": "ok",
+      "E2013": "ok",
+      "E2014": "ok",
+      "E2015": "ok",
+      "E2016": "ok",
+      "E2017": "ok",
+      "E2018": "ok",
+      "E2019": "ok",
       "E202": "ok",
+      "E2020": "ok",
+      "E2021": "ok",
+      "E2022": "ok",
+      "E2023": "ok",
+      "E2024": "ok",
+      "E2025": "ok",
       "E203": "ok",
       "E204": "ok",
       "E205": "ok",
@@ -1323,6 +1410,13 @@
       "exception type": "pinned exactly: NullArgumentException, NotPositiveException, NumberIsTooLargeException for the range; DimensionMismatchException and MathIllegalArgumentException for the weights; an invalid weighted range throws MathIllegalArgumentException or the range's subclasses of it",
       "open": "SumOfSquares and Product of an empty range in the range form (its Javadoc says NaN and 0 or 1); a weighted call on an invalid range whose scan of the weights reads past the array, or on an empty range; a null values array in the weighted whole-array form (NullPointerException); a range end past Integer.MAX_VALUE; the receiver's state after the call",
       "value": "pinned bit for bit: the left-to-right sum from 0, sum of squares from 0, product from 1, and weighted sum; Sum of an empty range is 0, and SumOfSquares and Product of an empty whole array 0 and 1"
+    },
+    "Vector2D (W21)": {
+      "effects": "none on the vectors (Vector2D is immutable)",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned exactly: MathArithmeticException when normalize meets a zero norm",
+      "open": "a null vector; a Vector that is not a Vector2D; the bits of NaN components; where the original loses the norm (finite components, not both zero, whose sum of squares overflows or falls below the smallest normal double) getNorm and distance give a double that is not NaN and not below 0, normalize a Vector2D or MathArithmeticException, and getNormSq and distanceSq may give the exact sum of squares rounded; where every factor is finite but a combination is not, the exact value rounded; for the cross product of finite points, the Javadoc's formula computed exactly; hashCode may treat -0.0 as +0.0 (equals holds between them)",
+      "value": "pinned bit for bit through getX and getY: the original's formulas (norms, sums, plain scaled sums, FastMath.max, the accurate linear combination of W19 for dot and cross products, (1/s)·x for normalize), equals as == on components with the NaN rule, hashCode as the original's"
     },
     "Vector3D (W20)": {
       "effects": "none on the vectors (Vector3D is immutable)",
@@ -2033,6 +2127,181 @@
       "oracle_class": "examples.math3.w1.CheckedOracle",
       "oracle_sources": [
         "harvest/waves/W1/oracle/examples/math3/w1/CheckedOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R120": {
+      "cases": "harvest/waves/W21/cases.json",
+      "check_digest": "de737dca0696e8d2197fa7a982eb2950e90729e18b5f75a77a0a667c0d124688",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W19/lean/Lin.lean",
+        "harvest/waves/W20/lean/V3.lean",
+        "harvest/waves/W21/lean/V2.lean"
+      ],
+      "digest": "480c9fbe9a74236ae78d7949f21e48d25d47d83a28755721d1faf8552e0991d5",
+      "entries": [
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getNorm1()D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getNormSq()D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getNormInf()D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getNorm()D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.toArray()[D"
+      ],
+      "evidence": [
+        "E2001",
+        "E2002",
+        "E2003",
+        "E2004",
+        "E2005"
+      ],
+      "lean": "harvest/waves/W21/statements/R120.lean",
+      "oracle_class": "examples.math3.w21.V2Oracle",
+      "oracle_sources": [
+        "harvest/waves/W21/oracle/examples/math3/w21/V2Oracle.java"
+      ],
+      "tier": "check"
+    },
+    "R121": {
+      "cases": "harvest/waves/W21/cases.json",
+      "check_digest": "de737dca0696e8d2197fa7a982eb2950e90729e18b5f75a77a0a667c0d124688",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W19/lean/Lin.lean",
+        "harvest/waves/W20/lean/V3.lean",
+        "harvest/waves/W21/lean/V2.lean"
+      ],
+      "digest": "f1baeaa4892c73d1b60f499211cf3fa8e4c6d65e179bd1380d38cf0dfada84b4",
+      "entries": [
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.add(Lorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.subtract(Lorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.add(DLorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.subtract(DLorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.negate()Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.scalarMultiply(D)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;"
+      ],
+      "evidence": [
+        "E2006",
+        "E2007",
+        "E2008",
+        "E2009",
+        "E2010",
+        "E2011"
+      ],
+      "lean": "harvest/waves/W21/statements/R121.lean",
+      "oracle_class": "examples.math3.w21.V2Oracle",
+      "oracle_sources": [
+        "harvest/waves/W21/oracle/examples/math3/w21/V2Oracle.java"
+      ],
+      "tier": "check"
+    },
+    "R122": {
+      "cases": "harvest/waves/W21/cases.json",
+      "check_digest": "de737dca0696e8d2197fa7a982eb2950e90729e18b5f75a77a0a667c0d124688",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W19/lean/Lin.lean",
+        "harvest/waves/W20/lean/V3.lean",
+        "harvest/waves/W21/lean/V2.lean"
+      ],
+      "digest": "c8e6a4371ccb87523d34f27c6f58d9cb13c9c7c06202dd9a115c9496a83070cd",
+      "entries": [
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.dotProduct(Lorg/apache/commons/math3/geometry/Vector;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.crossProduct(Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;)D"
+      ],
+      "evidence": [
+        "E2012",
+        "E2013"
+      ],
+      "lean": "harvest/waves/W21/statements/R122.lean",
+      "oracle_class": "examples.math3.w21.V2Oracle",
+      "oracle_sources": [
+        "harvest/waves/W21/oracle/examples/math3/w21/V2Oracle.java"
+      ],
+      "tier": "check"
+    },
+    "R123": {
+      "cases": "harvest/waves/W21/cases.json",
+      "check_digest": "de737dca0696e8d2197fa7a982eb2950e90729e18b5f75a77a0a667c0d124688",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W19/lean/Lin.lean",
+        "harvest/waves/W20/lean/V3.lean",
+        "harvest/waves/W21/lean/V2.lean"
+      ],
+      "digest": "e311362ddc4f1c58c787a5907326c87b57d6c5ed583a87003d07ec8bb01268a0",
+      "entries": [
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distance1(Lorg/apache/commons/math3/geometry/Vector;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distance(Lorg/apache/commons/math3/geometry/Vector;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distanceInf(Lorg/apache/commons/math3/geometry/Vector;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distanceSq(Lorg/apache/commons/math3/geometry/Vector;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distance(Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distanceInf(Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distanceSq(Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;)D"
+      ],
+      "evidence": [
+        "E2014",
+        "E2015",
+        "E2016",
+        "E2017",
+        "E2018",
+        "E2019",
+        "E2020"
+      ],
+      "lean": "harvest/waves/W21/statements/R123.lean",
+      "oracle_class": "examples.math3.w21.V2Oracle",
+      "oracle_sources": [
+        "harvest/waves/W21/oracle/examples/math3/w21/V2Oracle.java"
+      ],
+      "tier": "check"
+    },
+    "R124": {
+      "cases": "harvest/waves/W21/cases.json",
+      "check_digest": "de737dca0696e8d2197fa7a982eb2950e90729e18b5f75a77a0a667c0d124688",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W19/lean/Lin.lean",
+        "harvest/waves/W20/lean/V3.lean",
+        "harvest/waves/W21/lean/V2.lean"
+      ],
+      "digest": "df3c9f6385b56bd7515a14bc0f8ab09bfc0d476b9b72b45d52d000270e1d33fc",
+      "entries": [
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.normalize()Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.isNaN()Z",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.isInfinite()Z",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.equals(Ljava/lang/Object;)Z",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.hashCode()I"
+      ],
+      "evidence": [
+        "E2021",
+        "E2022",
+        "E2023",
+        "E2024",
+        "E2025"
+      ],
+      "lean": "harvest/waves/W21/statements/R124.lean",
+      "oracle_class": "examples.math3.w21.V2Oracle",
+      "oracle_sources": [
+        "harvest/waves/W21/oracle/examples/math3/w21/V2Oracle.java"
       ],
       "tier": "check"
     },

@@ -142,6 +142,13 @@
     "open": "SumOfSquares and Product of an empty range in the range form (its Javadoc says NaN and 0 or 1); a weighted call on an invalid range whose scan of the weights reads past the array, or on an empty range; a null values array in the weighted whole-array form (NullPointerException); a range end past Integer.MAX_VALUE; the receiver's state after the call",
     "value": "pinned bit for bit: the left-to-right sum from 0, sum of squares from 0, product from 1, and weighted sum; Sum of an empty range is 0, and SumOfSquares and Product of an empty whole array 0 and 1"
   },
+  "Vector2D (W21)": {
+    "effects": "none on the vectors (Vector2D is immutable)",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: MathArithmeticException when normalize meets a zero norm",
+    "open": "a null vector; a Vector that is not a Vector2D; the bits of NaN components; where the original loses the norm (finite components, not both zero, whose sum of squares overflows or falls below the smallest normal double) getNorm and distance give a double that is not NaN and not below 0, normalize a Vector2D or MathArithmeticException, and getNormSq and distanceSq may give the exact sum of squares rounded; where every factor is finite but a combination is not, the exact value rounded; for the cross product of finite points, the Javadoc's formula computed exactly; hashCode may treat -0.0 as +0.0 (equals holds between them)",
+    "value": "pinned bit for bit through getX and getY: the original's formulas (norms, sums, plain scaled sums, FastMath.max, the accurate linear combination of W19 for dot and cross products, (1/s)·x for normalize), equals as == on components with the NaN rule, hashCode as the original's"
+  },
   "Vector3D (W20)": {
     "effects": "none on the vectors (Vector3D is immutable)",
     "exception message": "free (unobservable channel)",

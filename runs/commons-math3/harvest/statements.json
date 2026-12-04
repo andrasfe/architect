@@ -53,6 +53,10 @@
       "cases": "harvest/waves/W20/cases.json",
       "oracle_class": "examples.math3.w20.V3Oracle"
     },
+    "W21": {
+      "cases": "harvest/waves/W21/cases.json",
+      "oracle_class": "examples.math3.w21.V2Oracle"
+    },
     "W3": {
       "cases": "harvest/waves/W3/cases.json",
       "oracle_class": "examples.math3.w3.BigOracle"
@@ -670,6 +674,161 @@
       "lean": "harvest/waves/W1/statements/R12.lean",
       "oracle_sources": [
         "harvest/waves/W1/oracle/examples/math3/w1/CheckedOracle.java"
+      ]
+    },
+    "R120": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W19/lean/Lin.lean",
+        "harvest/waves/W20/lean/V3.lean",
+        "harvest/waves/W21/lean/V2.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getNorm1()D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getNormSq()D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getNormInf()D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.getNorm()D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.toArray()[D"
+      ],
+      "evidence": [
+        "E2001",
+        "E2002",
+        "E2003",
+        "E2004",
+        "E2005"
+      ],
+      "group": "W21",
+      "lean": "harvest/waves/W21/statements/R120.lean",
+      "oracle_sources": [
+        "harvest/waves/W21/oracle/examples/math3/w21/V2Oracle.java"
+      ]
+    },
+    "R121": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W19/lean/Lin.lean",
+        "harvest/waves/W20/lean/V3.lean",
+        "harvest/waves/W21/lean/V2.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.add(Lorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.subtract(Lorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.add(DLorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.subtract(DLorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.negate()Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.scalarMultiply(D)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;"
+      ],
+      "evidence": [
+        "E2006",
+        "E2007",
+        "E2008",
+        "E2009",
+        "E2010",
+        "E2011"
+      ],
+      "group": "W21",
+      "lean": "harvest/waves/W21/statements/R121.lean",
+      "oracle_sources": [
+        "harvest/waves/W21/oracle/examples/math3/w21/V2Oracle.java"
+      ]
+    },
+    "R122": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W19/lean/Lin.lean",
+        "harvest/waves/W20/lean/V3.lean",
+        "harvest/waves/W21/lean/V2.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.dotProduct(Lorg/apache/commons/math3/geometry/Vector;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.crossProduct(Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;)D"
+      ],
+      "evidence": [
+        "E2012",
+        "E2013"
+      ],
+      "group": "W21",
+      "lean": "harvest/waves/W21/statements/R122.lean",
+      "oracle_sources": [
+        "harvest/waves/W21/oracle/examples/math3/w21/V2Oracle.java"
+      ]
+    },
+    "R123": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W19/lean/Lin.lean",
+        "harvest/waves/W20/lean/V3.lean",
+        "harvest/waves/W21/lean/V2.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distance1(Lorg/apache/commons/math3/geometry/Vector;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distance(Lorg/apache/commons/math3/geometry/Vector;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distanceInf(Lorg/apache/commons/math3/geometry/Vector;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distanceSq(Lorg/apache/commons/math3/geometry/Vector;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distance(Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distanceInf(Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;)D",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.distanceSq(Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;)D"
+      ],
+      "evidence": [
+        "E2014",
+        "E2015",
+        "E2016",
+        "E2017",
+        "E2018",
+        "E2019",
+        "E2020"
+      ],
+      "group": "W21",
+      "lean": "harvest/waves/W21/statements/R123.lean",
+      "oracle_sources": [
+        "harvest/waves/W21/oracle/examples/math3/w21/V2Oracle.java"
+      ]
+    },
+    "R124": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W19/lean/Lin.lean",
+        "harvest/waves/W20/lean/V3.lean",
+        "harvest/waves/W21/lean/V2.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.normalize()Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.isNaN()Z",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.isInfinite()Z",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.equals(Ljava/lang/Object;)Z",
+        "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.hashCode()I"
+      ],
+      "evidence": [
+        "E2021",
+        "E2022",
+        "E2023",
+        "E2024",
+        "E2025"
+      ],
+      "group": "W21",
+      "lean": "harvest/waves/W21/statements/R124.lean",
+      "oracle_sources": [
+        "harvest/waves/W21/oracle/examples/math3/w21/V2Oracle.java"
       ]
     },
     "R13": {
