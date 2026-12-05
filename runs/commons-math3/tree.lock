@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "hybrid": 45,
+  "hybrid": 47,
   "nodes": {
     "N0": {
       "contract": {
@@ -37,6 +37,8 @@
           "R124",
           "R125",
           "R126",
+          "R127",
+          "R128",
           "R13",
           "R14",
           "R15",
@@ -390,6 +392,10 @@
         "org.apache.commons.math3.stat.descriptive.rank.Max.evaluate([DII)D",
         "org.apache.commons.math3.stat.descriptive.rank.Min.evaluate([D)D",
         "org.apache.commons.math3.stat.descriptive.rank.Min.evaluate([DII)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile.evaluate([DD)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile.evaluate([DII)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile.evaluate([DIID)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile.setQuantile(D)V",
         "org.apache.commons.math3.stat.descriptive.summary.Product.evaluate([D)D",
         "org.apache.commons.math3.stat.descriptive.summary.Product.evaluate([DII)D",
         "org.apache.commons.math3.stat.descriptive.summary.Sum.evaluate([D)D",
@@ -504,7 +510,8 @@
           "N39",
           "N41",
           "N43",
-          "N45"
+          "N45",
+          "N47"
         ],
         "digest": "2d11daf7f8d8256316c666cda14025314f649505b01b1604015b0a5a28fccfd8",
         "proposal": "nodes/N0/records/30b222c5c2462b0d"
@@ -4274,6 +4281,161 @@
         "org.apache.commons.math3.util.Decimals.round(DII)D"
       ],
       "parent": "N45",
+      "status": "leaf"
+    },
+    "N47": {
+      "contract": {
+        "cases": "harvest/waves/W23/cases.json",
+        "check_digest": "59cf86d3bcb01c43a960544a1d670e20dc608879f342eb710746c0b08e3cf017",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W23/lean/Quant.lean",
+          "harvest/waves/W23/statements/R128.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean"
+        ],
+        "digest": "7fe1dbadafd8886b86384e2b409ed5a471d273bf51fe0301a02819576cb36469",
+        "kind": "child",
+        "lean": "harvest/waves/W23/statements/R127.lean",
+        "oracle_class": "examples.math3.w23.PctOracle",
+        "oracle_sources": [
+          "harvest/waves/W23/oracle/examples/math3/w23/PctOracle.java"
+        ],
+        "statements": [
+          "R127",
+          "R128"
+        ]
+      },
+      "extension": [
+        "R127",
+        "R128"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "env:clock",
+          "env:default-locale",
+          "env:identity-hash",
+          "env:randomness",
+          "serialization:java-serialization",
+          "static:org.apache.commons.math3.analysis.differentiation.DSCompiler.compilers",
+          "static:org.apache.commons.math3.analysis.solvers.AllowedSolution.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$BaseSecantSolver$Method",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$Method.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BracketingNthOrderBrentSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.distribution.ExponentialDistribution.EXPONENTIAL_SA_QI",
+          "static:org.apache.commons.math3.distribution.SaddlePointExpansion.EXACT_STIRLING_ERRORS",
+          "static:org.apache.commons.math3.ode.events.FilterType$3.$SwitchMap$org$apache$commons$math3$ode$events$Transformer",
+          "static:org.apache.commons.math3.ode.events.Transformer.$VALUES",
+          "static:org.apache.commons.math3.ode.nonstiff.DormandPrince853StepInterpolator.D",
+          "static:org.apache.commons.math3.random.MersenneTwister.MAG01",
+          "static:org.apache.commons.math3.special.BesselJ.FACT",
+          "static:org.apache.commons.math3.special.Beta.DELTA",
+          "static:org.apache.commons.math3.special.Gamma.LANCZOS",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.ranking.NaNStrategy.$VALUES",
+          "static:org.apache.commons.math3.util.CombinatoricsUtils.FACTORIALS",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$lnMant.LN_MANT",
+          "static:org.apache.commons.math3.util.FastMath.CBRTTWO",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.EIGHTHS",
+          "static:org.apache.commons.math3.util.FastMath.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.util.FastMath.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.util.FastMath.PI_O_4_BITS",
+          "static:org.apache.commons.math3.util.FastMath.RECIP_2PI",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.LN_MANT",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$1.$SwitchMap$org$apache$commons$math3$util$ResizableDoubleArray$ExpansionMode",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$ExpansionMode.$VALUES",
+          "sync:instance:org.apache.commons.math3.random.SynchronizedRandomGenerator",
+          "sync:instance:org.apache.commons.math3.stat.descriptive.SynchronizedSummaryStatistics",
+          "sync:instance:org.apache.commons.math3.util.ResizableDoubleArray",
+          "sync:unknown"
+        ],
+        "network": [],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [],
+        "rewrites": {
+          "org.apache.commons.math3.stat.descriptive.rank.Percentile": {
+            "public double evaluate(final double[] values, final int begin,\n                           final int length, final double p)": "if (values == null) {\n    throw new NullArgumentException();\n}\nif (begin < 0) {\n    throw new org.apache.commons.math3.exception.NotPositiveException(begin);\n}\nif (length < 0) {\n    throw new org.apache.commons.math3.exception.NotPositiveException(length);\n}\n// checked in long, so that a slice end beyond the int range is refused too\nif ((long) begin + length > values.length) {\n    throw new org.apache.commons.math3.exception.NumberIsTooLargeException((long) begin + length, values.length, true);\n}\nif (p > 100 || p <= 0) {\n    throw new OutOfRangeException(p, 0, 100);\n}\nif (length == 0) {\n    return Double.NaN;\n}\nif (length == 1) {\n    return values[begin]; // always the single value, for any p\n}\nreturn Quantiles.estimate(values, begin, length, p, estimationType, nanStrategy, kthSelector,\n    getPivots(values), values == getDataRef());"
+          }
+        },
+        "source_digests": {},
+        "sources": []
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile.evaluate([DD)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile.evaluate([DII)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile.evaluate([DIID)D",
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile.setQuantile(D)V"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N48"
+        ],
+        "digest": "fccfcb3b931e3f21fb41b72d66ba32816c85f8c5d9e14789b06a25a7e470dac3",
+        "proposal": "nodes/N47/records/e6389ceb2453173f"
+      },
+      "status": "frozen"
+    },
+    "N48": {
+      "contract": {
+        "cases": "nodes/N48/contract/contracts/quantiles.cases.json",
+        "check_digest": "48fe175c046428eaf55e5bb30bd9cdacb2cdaa8bc30cc1b177b9aefc120aac57",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W23/lean/Quant.lean"
+        ],
+        "digest": "51ea8a6bbf42d2809ae48fdf4cd437e627650aba85932fa78df2794a8702641b",
+        "kind": "child",
+        "lean": "nodes/N48/contract/contracts/Quantiles.lean",
+        "oracle_class": "examples.math3.w23.QuantOracle",
+        "oracle_sources": [
+          "nodes/N48/contract/contracts/QuantOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.stat.descriptive.rank.Quantiles"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N48/impl/witness/Quantiles.java": "faeda8dabe8dd5e58f687473722177315457496e16f332ada38afb6038e2753f"
+        },
+        "sources": [
+          "nodes/N48/impl/witness/Quantiles.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.stat.descriptive.rank.Quantiles.estimate([DIIDLorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;Lorg/apache/commons/math3/stat/ranking/NaNStrategy;Lorg/apache/commons/math3/util/KthSelector;[IZ)D"
+      ],
+      "parent": "N47",
       "status": "leaf"
     },
     "N5": {
