@@ -1,0 +1,117 @@
+{
+  "_doc": "Wave W25 of the Commons Math system run: StandardDeviation.evaluate on a double array or a range of it, around its mean or a given one (stat.descriptive.moment).",
+  "name": "W25",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([D)D",
+      "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DD)D",
+      "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DDII)D",
+      "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DII)D"
+    ],
+    "types": [
+      "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation"
+    ],
+    "observers": [
+      "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.isBiasCorrected()Z"
+    ],
+    "exceptions": []
+  },
+  "group": {
+    "oracle_class": "examples.math3.w25.SdOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R130": {
+      "lean": "statements/R130.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "lean/Sd.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DII)D",
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DD)D",
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DDII)D"
+      ],
+      "evidence": [
+        "E2401",
+        "E2402",
+        "E2403",
+        "E2404",
+        "E2405"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w25/SdOracle.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E2401",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/moment/StandardDeviation.java",
+      "lines": [
+        27,
+        42
+      ],
+      "quote": "Computes the sample standard deviation. The standard deviation is the positive square root of the variance. This implementation wraps a {@link Variance} instance. The <code>isBiasCorrected</code> property of the wrapped Variance instance is exposed, so that this class can be used to compute both the \"sample standard deviation\" (the square root of the bias-corrected \"sample variance\") or the \"population standard deviation\" (the square root of the non-bias-corrected \"population variance\"). See {@link Variance} for more information. <p> <strong>Note that this implementation is not synchronized.</strong> If multiple threads access an instance of this class concurrently, and at least one of the threads invokes the <code>increment()</code> or <code>clear()</code> method, it must be synchronized externally.</p>"
+    },
+    {
+      "id": "E2402",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/moment/StandardDeviation.java",
+      "lines": [
+        140,
+        153
+      ],
+      "quote": "Returns the Standard Deviation of the entries in the input array, or <code>Double.NaN</code> if the array is empty. <p> Returns 0 for a single-value (i.e. length = 1) sample.</p> <p> Throws <code>MathIllegalArgumentException</code> if the array is null.</p> <p> Does not change the internal state of the statistic.</p> @param values the input array @return the standard deviation of the values or Double.NaN if length = 0 @throws MathIllegalArgumentException if the array is null"
+    },
+    {
+      "id": "E2403",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/moment/StandardDeviation.java",
+      "lines": [
+        159,
+        176
+      ],
+      "quote": "Returns the Standard Deviation of the entries in the specified portion of the input array, or <code>Double.NaN</code> if the designated subarray is empty. <p> Returns 0 for a single-value (i.e. length = 1) sample. </p> <p> Throws <code>MathIllegalArgumentException</code> if the array is null.</p> <p> Does not change the internal state of the statistic.</p> @param values the input array @param begin index of the first array element to include @param length the number of elements to include @return the standard deviation of the values or Double.NaN if length = 0 @throws MathIllegalArgumentException if the array is null or the array index parameters are not valid"
+    },
+    {
+      "id": "E2404",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/moment/StandardDeviation.java",
+      "lines": [
+        183,
+        206
+      ],
+      "quote": "Returns the Standard Deviation of the entries in the specified portion of the input array, using the precomputed mean value. Returns <code>Double.NaN</code> if the designated subarray is empty. <p> Returns 0 for a single-value (i.e. length = 1) sample.</p> <p> The formula used assumes that the supplied mean value is the arithmetic mean of the sample data, not a known population parameter. This method is supplied only to save computation when the mean has already been computed.</p> <p> Throws <code>IllegalArgumentException</code> if the array is null.</p> <p> Does not change the internal state of the statistic.</p> @param values the input array @param mean the precomputed mean value @param begin index of the first array element to include @param length the number of elements to include @return the standard deviation of the values or Double.NaN if length = 0 @throws MathIllegalArgumentException if the array is null or the array index parameters are not valid"
+    },
+    {
+      "id": "E2405",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/stat/descriptive/moment/StandardDeviation.java",
+      "lines": [
+        212,
+        232
+      ],
+      "quote": "Returns the Standard Deviation of the entries in the input array, using the precomputed mean value. Returns <code>Double.NaN</code> if the designated subarray is empty. <p> Returns 0 for a single-value (i.e. length = 1) sample.</p> <p> The formula used assumes that the supplied mean value is the arithmetic mean of the sample data, not a known population parameter. This method is supplied only to save computation when the mean has already been computed.</p> <p> Throws <code>MathIllegalArgumentException</code> if the array is null.</p> <p> Does not change the internal state of the statistic.</p> @param values the input array @param mean the precomputed mean value @return the standard deviation of the values or Double.NaN if length = 0 @throws MathIllegalArgumentException if the array is null"
+    }
+  ],
+  "observations": {
+    "StandardDeviation evaluate (W25)": {
+      "value": "pinned bit for bit: Math.sqrt of Variance's value on the same arguments (NaN for an empty range, 0 for one value, else the corrected two-pass variance around the two-pass mean or the given mean, divisor n - 1 or n by isBiasCorrected)",
+      "exception type": "pinned exactly: NullArgumentException, NotPositiveException, NumberIsTooLargeException for the array and the range",
+      "open": "evaluate(values, mean) with a null array; a range end past Integer.MAX_VALUE; the bits of a NaN result; the receiver's state after the call",
+      "exception message": "free (unobservable channel)",
+      "effects": "none on the arguments"
+    }
+  }
+}

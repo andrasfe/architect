@@ -330,7 +330,11 @@
     "org.apache.commons.math3.stat.descriptive.rank.Percentile.evaluate([DIID)D",
     "org.apache.commons.math3.stat.descriptive.rank.Percentile.setQuantile(D)V",
     "org.apache.commons.math3.stat.descriptive.moment.Kurtosis.evaluate([D)D",
-    "org.apache.commons.math3.stat.descriptive.moment.Kurtosis.evaluate([DII)D"
+    "org.apache.commons.math3.stat.descriptive.moment.Kurtosis.evaluate([DII)D",
+    "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([D)D",
+    "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DD)D",
+    "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DDII)D",
+    "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DII)D"
   ],
   "exceptions": [
     "org.apache.commons.math3.exception.MathArithmeticException",
@@ -369,7 +373,8 @@
     "org.apache.commons.math3.stat.descriptive.rank.Percentile.getEstimationType()Lorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;",
     "org.apache.commons.math3.stat.descriptive.rank.Percentile.getNaNStrategy()Lorg/apache/commons/math3/stat/ranking/NaNStrategy;",
     "org.apache.commons.math3.stat.descriptive.rank.Percentile.getQuantile()D",
-    "org.apache.commons.math3.stat.ranking.NaNStrategy.name()Ljava/lang/String;"
+    "org.apache.commons.math3.stat.ranking.NaNStrategy.name()Ljava/lang/String;",
+    "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.isBiasCorrected()Z"
   ],
   "types": [
     "java.lang.String",
@@ -423,6 +428,7 @@
     "org.apache.commons.math3.stat.descriptive.rank.Percentile",
     "org.apache.commons.math3.stat.descriptive.rank.Percentile$EstimationType",
     "org.apache.commons.math3.stat.ranking.NaNStrategy",
-    "org.apache.commons.math3.stat.descriptive.moment.Kurtosis"
+    "org.apache.commons.math3.stat.descriptive.moment.Kurtosis",
+    "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation"
   ]
 }

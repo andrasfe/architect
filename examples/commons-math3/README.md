@@ -31,6 +31,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W22 | `Precision.round` on doubles (all eight `BigDecimal` rounding modes) and `MathUtils.normalizeAngle` | 3 | N45, split: N46 `Decimals` |
 | W23 | `Percentile` and `Median` with the defaults: `evaluate` on an array, a slice, or a slice at the stored quantile, and `setQuantile` | 4 | N47, split: N48 `Quantiles` |
 | W24 | `Kurtosis`: evaluate on a whole array or a range | 2 | N49, split: N50 `Kurts` |
+| W25 | `StandardDeviation`: evaluate on a whole array or a range, around its mean or a given one | 4 | N51, split: N52 `Deviations` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -566,6 +567,26 @@ state, N50 `Kurts`, which carries its own copy of the double-double power (a lea
 5.78}, {−14.6, −19.7, −12.67, 13.62}) were added to both case files. One change, where the roots leave it open: a range end beyond the int range now
 gives `NumberIsTooLargeException` instead of NaN (41021 cases compared with the original, no
 difference; 1.5 million random ranges, extreme magnitudes included, give the same doubles).
+
+## Wave W25 (`waves/W25/`, split `scripted/N51-propose/`)
+
+R130 (Javadoc of `StandardDeviation`, E2401–E2405) pins the four `evaluate` forms as the
+square root of what `Variance` gives on the same arguments (W12's R97): the range checks,
+NaN for an empty range, 0 for one value, otherwise `Math.sqrt` of the corrected two-pass
+variance around the two-pass mean or the given mean, divisor n − 1 or n by the receiver's
+`isBiasCorrected()` (Sd.lean). Left open, as for `Variance`: a null array with a given mean,
+a range end past `Integer.MAX_VALUE`, NaN bits. The original keeps a `Variance` object and
+delegates every call to it; the split of N51 writes the range checks out in the glue
+(`SdArgs`, worded by `SdWording`) and moves the arithmetic into one child with no state,
+N52 `Deviations`. Three changes, where the roots leave them open: a null array with a given
+mean now gives `NullArgumentException` instead of `NullPointerException`; a range end
+beyond the int range gives `NumberIsTooLargeException`, where the original's end wrapped
+negative and it returned 0; and `evaluate` no longer resets the receiver's own running
+state, as its Javadoc says, where the original's `Variance` cleared it. The review also
+showed that a subclass overriding `isBiasCorrected()` would get another answer, so R130
+speaks of receivers of exactly this class, and the cases now build receivers with every
+public constructor (42315 cases compared with the
+original, no difference).
 
 ## The first split (`scripted/N0-propose/`)
 

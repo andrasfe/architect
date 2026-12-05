@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "hybrid": 49,
+  "hybrid": 51,
   "nodes": {
     "N0": {
       "contract": {
@@ -41,6 +41,7 @@
           "R128",
           "R129",
           "R13",
+          "R130",
           "R14",
           "R15",
           "R16",
@@ -383,6 +384,10 @@
         "org.apache.commons.math3.stat.descriptive.moment.SemiVariance.evaluate([DLorg/apache/commons/math3/stat/descriptive/moment/SemiVariance$Direction;)D",
         "org.apache.commons.math3.stat.descriptive.moment.Skewness.evaluate([D)D",
         "org.apache.commons.math3.stat.descriptive.moment.Skewness.evaluate([DII)D",
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DD)D",
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DDII)D",
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DII)D",
         "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([D)D",
         "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([DD)D",
         "org.apache.commons.math3.stat.descriptive.moment.Variance.evaluate([DDII)D",
@@ -515,7 +520,8 @@
           "N43",
           "N45",
           "N47",
-          "N49"
+          "N49",
+          "N51"
         ],
         "digest": "2d11daf7f8d8256316c666cda14025314f649505b01b1604015b0a5a28fccfd8",
         "proposal": "nodes/N0/records/30b222c5c2462b0d"
@@ -4630,6 +4636,172 @@
         "org.apache.commons.math3.stat.descriptive.moment.Kurts.kurtosis([DII)D"
       ],
       "parent": "N49",
+      "status": "leaf"
+    },
+    "N51": {
+      "contract": {
+        "cases": "harvest/waves/W25/cases.json",
+        "check_digest": "5e97139c85169425216fc23509890e961b189bbdddf63e84102937303c8c3a75",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W12/lean/Mom.lean",
+          "harvest/waves/W25/lean/Sd.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean"
+        ],
+        "digest": "992e092c40647f0f701c3cc4933d5902149f9fe881f756c4ec3eafd5bd4c909d",
+        "kind": "child",
+        "lean": "harvest/waves/W25/statements/R130.lean",
+        "oracle_class": "examples.math3.w25.SdOracle",
+        "oracle_sources": [
+          "harvest/waves/W25/oracle/examples/math3/w25/SdOracle.java"
+        ],
+        "statements": [
+          "R130"
+        ]
+      },
+      "extension": [
+        "R130"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "env:clock",
+          "env:default-locale",
+          "env:identity-hash",
+          "env:randomness",
+          "serialization:java-serialization",
+          "static:org.apache.commons.math3.analysis.differentiation.DSCompiler.compilers",
+          "static:org.apache.commons.math3.analysis.solvers.AllowedSolution.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$BaseSecantSolver$Method",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$Method.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BracketingNthOrderBrentSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.distribution.ExponentialDistribution.EXPONENTIAL_SA_QI",
+          "static:org.apache.commons.math3.distribution.SaddlePointExpansion.EXACT_STIRLING_ERRORS",
+          "static:org.apache.commons.math3.ode.events.FilterType$3.$SwitchMap$org$apache$commons$math3$ode$events$Transformer",
+          "static:org.apache.commons.math3.ode.events.Transformer.$VALUES",
+          "static:org.apache.commons.math3.ode.nonstiff.DormandPrince853StepInterpolator.D",
+          "static:org.apache.commons.math3.random.MersenneTwister.MAG01",
+          "static:org.apache.commons.math3.special.BesselJ.FACT",
+          "static:org.apache.commons.math3.special.Beta.DELTA",
+          "static:org.apache.commons.math3.special.Gamma.LANCZOS",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$EstimationType.$VALUES",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Quantiles$1.$SwitchMap$org$apache$commons$math3$stat$descriptive$rank$Percentile$EstimationType",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Quantiles$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.ranking.NaNStrategy.$VALUES",
+          "static:org.apache.commons.math3.util.CombinatoricsUtils.FACTORIALS",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$lnMant.LN_MANT",
+          "static:org.apache.commons.math3.util.FastMath.CBRTTWO",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.EIGHTHS",
+          "static:org.apache.commons.math3.util.FastMath.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.util.FastMath.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.util.FastMath.PI_O_4_BITS",
+          "static:org.apache.commons.math3.util.FastMath.RECIP_2PI",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.LN_MANT",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$1.$SwitchMap$org$apache$commons$math3$util$ResizableDoubleArray$ExpansionMode",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$ExpansionMode.$VALUES",
+          "sync:instance:org.apache.commons.math3.random.SynchronizedRandomGenerator",
+          "sync:instance:org.apache.commons.math3.stat.descriptive.SynchronizedSummaryStatistics",
+          "sync:instance:org.apache.commons.math3.util.ResizableDoubleArray",
+          "sync:unknown"
+        ],
+        "network": [],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [
+          "org.apache.commons.math3.stat.descriptive.moment.SdArgs",
+          "org.apache.commons.math3.stat.descriptive.moment.SdWording"
+        ],
+        "rewrites": {
+          "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation": {
+            "public double evaluate(final double[] values) throws MathIllegalArgumentException": "if (values == null) {\n    throw new org.apache.commons.math3.exception.NullArgumentException(SdWording.INPUT_ARRAY);\n}\nreturn Deviations.sd(values, 0, values.length, isBiasCorrected());",
+            "public double evaluate(final double[] values, final double mean)": "if (values == null) {\n    throw new org.apache.commons.math3.exception.NullArgumentException(SdWording.INPUT_ARRAY);\n}\nreturn Deviations.around(values, mean, 0, values.length, isBiasCorrected());",
+            "public double evaluate(final double[] values, final double mean,": "SdArgs.range(values, begin, length);\nreturn Deviations.around(values, mean, begin, length, isBiasCorrected());",
+            "public double evaluate(final double[] values, final int begin, final int length)": "SdArgs.range(values, begin, length);\nreturn Deviations.sd(values, begin, length, isBiasCorrected());"
+          }
+        },
+        "source_digests": {
+          "nodes/N51/glue/glue/SdArgs.java": "b5086fb9728079385748bd2782d84cdf7b95e5c3cc2a1e027cd7ce4557dcea90",
+          "nodes/N51/glue/glue/SdWording.java": "458022dd352a34e277863abbeb90c7324c8fa06ea59ab2df4307330a7883db8f"
+        },
+        "sources": [
+          "nodes/N51/glue/glue/SdArgs.java",
+          "nodes/N51/glue/glue/SdWording.java"
+        ]
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DD)D",
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DDII)D",
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DII)D"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N52"
+        ],
+        "digest": "1fadfcf1fdfe2ca1b1fdf668e982777c2b980275ab3c5d5db0f4b57d5160b92a",
+        "proposal": "nodes/N51/records/5254d7a1d302b47c"
+      },
+      "status": "frozen"
+    },
+    "N52": {
+      "contract": {
+        "cases": "nodes/N52/contract/contracts/deviations.cases.json",
+        "check_digest": "1917c07a88935be71cc353db1316cb663a3167b50da3d71bc52bfff07cb67b96",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W12/lean/Mom.lean",
+          "harvest/waves/W25/lean/Sd.lean"
+        ],
+        "digest": "3f6e6b1351fa8a6c0ea62be3ad648cb18f743485013305d08e210c74233aea97",
+        "kind": "child",
+        "lean": "nodes/N52/contract/contracts/Deviations.lean",
+        "oracle_class": "examples.math3.w25.DeviationsOracle",
+        "oracle_sources": [
+          "nodes/N52/contract/contracts/DeviationsOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.stat.descriptive.moment.Deviations"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N52/impl/witness/Deviations.java": "3766fabac01af67a468bc5ff20a96f7eacf5dac8a35f45b40dc945e9587e1bce"
+        },
+        "sources": [
+          "nodes/N52/impl/witness/Deviations.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Deviations.around([DDIIZ)D"
+      ],
+      "parent": "N51",
       "status": "leaf"
     },
     "N6": {
