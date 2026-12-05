@@ -30,6 +30,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W21 | `Vector2D`: norms, add and subtract (plain and scaled), negate, scalarMultiply, dot product, cross product of three points, distances (instance and static), normalize, isNaN, isInfinite, equals, hashCode | 25 | N43, split: N44 `Planar` |
 | W22 | `Precision.round` on doubles (all eight `BigDecimal` rounding modes) and `MathUtils.normalizeAngle` | 3 | N45, split: N46 `Decimals` |
 | W23 | `Percentile` and `Median` with the defaults: `evaluate` on an array, a slice, or a slice at the stored quantile, and `setQuantile` | 4 | N47, split: N48 `Quantiles` |
+| W24 | `Kurtosis`: evaluate on a whole array or a range | 2 | N49, split: N50 `Kurts` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -547,6 +548,24 @@ stored data. One
 change, where the roots leave it open: a slice end beyond the int range now gives
 `NumberIsTooLargeException` at once, where the original ran out of memory (40408 cases
 compared with the original, no difference).
+
+## Wave W24 (`waves/W24/`, split `scripted/N49-propose/`)
+
+R129 (Javadoc of `Kurtosis`, E2301–E2303) follows W17's Skewness: the range checks, NaN for
+fewer than four values, and otherwise the class Javadoc's formula as the original computes
+it (Kurt.lean), bit for bit: the mean and corrected variance from `Variance`'s one-pass
+updates, std = sqrt(v), and every fourth power through `FastMath.pow(x, 4.0)`, which for an
+integral exponent is a double-double square and multiply on Veltkamp splits (neither
+x·x·x·x nor the correctly rounded power). The whole-array form may instead give the value of
+the increment path its inherited Javadoc describes (`FourthMoment`, then `getResult`).
+Left open: a range end past `Integer.MAX_VALUE`, NaN bits. The split of N49 writes the range
+checks out in the rewritten `evaluate` and moves the arithmetic into one child with no
+state, N50 `Kurts`, which carries its own copy of the double-double power (a leaf may not call
+`FastMath`). The review found that the first cases could not tell that power from
+`Math.pow`'s correctly rounded one, so arrays where the two differ ({6.13, 13.07, −10.14,
+5.78}, {−14.6, −19.7, −12.67, 13.62}) were added to both case files. One change, where the roots leave it open: a range end beyond the int range now
+gives `NumberIsTooLargeException` instead of NaN (41021 cases compared with the original, no
+difference; 1.5 million random ranges, extreme magnitudes included, give the same doubles).
 
 ## The first split (`scripted/N0-propose/`)
 

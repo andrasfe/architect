@@ -1,0 +1,246 @@
+{
+ "_doc": "Cases for N50 (Kurts): arrays of length 0 to 6 (signed zeros, equal values, NaN, an infinity, 1e300 and 1e80 whose fourth powers overflow, 1e-100 whose fourth powers underflow, subnormals, values that cancel, negatives) with begin 0 to 3 and length 0 to 6; ranges past the end are drawn too and not run. Written-out cases: every array whole, an inner range of five, powers that overflow in an intermediate, arrays where FastMath.pow's fourth power differs from the correctly rounded one (whole and as inner ranges).",
+ "domain": {
+  "doubles": [
+   "0.0"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Kurts.kurtosis([DII)D",
+   "args": [
+    "VD{}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Kurts.kurtosis([DII)D",
+   "args": [
+    "VD{D4004000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Kurts.kurtosis([DII)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "I0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Kurts.kurtosis([DII)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+    "I0",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Kurts.kurtosis([DII)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4010000000000000,D4020000000000000,D4030000000000000}",
+    "I0",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Kurts.kurtosis([DII)D",
+   "args": [
+    "VD{D4008000000000000,D3ff0000000000000,D4000000000000000,D4024000000000000,Dc010000000000000}",
+    "I0",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Kurts.kurtosis([DII)D",
+   "args": [
+    "VD{D8000000000000000,D0,D8000000000000000,D0}",
+    "I0",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Kurts.kurtosis([DII)D",
+   "args": [
+    "VD{D4014000000000000,D4014000000000000,D4014000000000000,D4014000000000000,D4018000000000000}",
+    "I0",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Kurts.kurtosis([DII)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000,D4010000000000000}",
+    "I0",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Kurts.kurtosis([DII)D",
+   "args": [
+    "VD{D7ff0000000000000,D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "I0",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Kurts.kurtosis([DII)D",
+   "args": [
+    "VD{D7e37e43c8800759c,Dfe37e43c8800759c,D7e37e43c8800759c,D0}",
+    "I0",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Kurts.kurtosis([DII)D",
+   "args": [
+    "VD{D508afcef51f0fb5f,Dd08afcef51f0fb5f,D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Kurts.kurtosis([DII)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D1,D4000000000000000,D81a56e1fc2f8f359}",
+    "I0",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Kurts.kurtosis([DII)D",
+   "args": [
+    "VD{D2b2bff2ee48e0530,D2b3bff2ee48e0530,D2b44ff632b6a83e4,D2b517f7d4ed8c33e}",
+    "I0",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Kurts.kurtosis([DII)D",
+   "args": [
+    "VD{D3fb999999999999a,D3fb999999999999a,D3fb999999999999a,D3fb999999999999a,D3fb999999999999a}",
+    "I0",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Kurts.kurtosis([DII)D",
+   "args": [
+    "VD{D4341c37937e08000,D3ff0000000000000,Dc341c37937e08000,D4008000000000000}",
+    "I0",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Kurts.kurtosis([DII)D",
+   "args": [
+    "VD{D401d000000000000,Dc00c000000000000,D40f86a0000000000,D3f50624dd2f1a9fc,Dc0d3880000000000,D4018000000000000}",
+    "I0",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Kurts.kurtosis([DII)D",
+   "args": [
+    "VD{D4022000000000000,D3ff0000000000000,D4000000000000000,D4010000000000000,D4020000000000000,D4030000000000000}",
+    "I1",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Kurts.kurtosis([DII)D",
+   "args": [
+    "VD{D4feba2bfd0d5ff5b,Dcfeba2bfd0d5ff5b,D4feba2bfd0d5ff5b,D0,D4008000000000000}",
+    "I0",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Kurts.kurtosis([DII)D",
+   "args": [
+    "VD{D4018851eb851eb85,D402a23d70a3d70a4,Dc02447ae147ae148,D40171eb851eb851f}",
+    "I0",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Kurts.kurtosis([DII)D",
+   "args": [
+    "VD{Dc02d333333333333,Dc033b33333333333,Dc029570a3d70a3d7,D402b3d70a3d70a3d}",
+    "I0",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Kurts.kurtosis([DII)D",
+   "args": [
+    "VD{D3fe0000000000000,D4018851eb851eb85,D402a23d70a3d70a4,Dc02447ae147ae148,D40171eb851eb851f,D4000000000000000}",
+    "I1",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Kurts.kurtosis([DII)D",
+   "args": [
+    "VD{D4008000000000000,Dc02d333333333333,Dc033b33333333333,Dc029570a3d70a3d7,D402b3d70a3d70a3d}",
+    "I1",
+    "I4"
+   ]
+  }
+ ],
+ "samples_per_entry": 600,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Kurts.kurtosis([DII)D",
+   "args": [
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D4004000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4010000000000000,D4020000000000000,D4030000000000000}",
+      "VD{D4008000000000000,D3ff0000000000000,D4000000000000000,D4024000000000000,Dc010000000000000}",
+      "VD{D8000000000000000,D0,D8000000000000000,D0}",
+      "VD{D4014000000000000,D4014000000000000,D4014000000000000,D4014000000000000,D4018000000000000}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000,D4010000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{D7e37e43c8800759c,Dfe37e43c8800759c,D7e37e43c8800759c,D0}",
+      "VD{D508afcef51f0fb5f,Dd08afcef51f0fb5f,D3ff0000000000000,D4000000000000000}",
+      "VD{D1a56e1fc2f8f359,D1,D4000000000000000,D81a56e1fc2f8f359}",
+      "VD{D2b2bff2ee48e0530,D2b3bff2ee48e0530,D2b44ff632b6a83e4,D2b517f7d4ed8c33e}",
+      "VD{D3fb999999999999a,D3fb999999999999a,D3fb999999999999a,D3fb999999999999a,D3fb999999999999a}",
+      "VD{D4341c37937e08000,D3ff0000000000000,Dc341c37937e08000,D4008000000000000}",
+      "VD{D401d000000000000,Dc00c000000000000,D40f86a0000000000,D3f50624dd2f1a9fc,Dc0d3880000000000,D4018000000000000}"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I2",
+      "I3"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I3",
+      "I4",
+      "I5",
+      "I6"
+     ]
+    }
+   ]
+  }
+ ]
+}
