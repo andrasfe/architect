@@ -328,7 +328,9 @@
     "org.apache.commons.math3.stat.descriptive.rank.Percentile.evaluate([DD)D",
     "org.apache.commons.math3.stat.descriptive.rank.Percentile.evaluate([DII)D",
     "org.apache.commons.math3.stat.descriptive.rank.Percentile.evaluate([DIID)D",
-    "org.apache.commons.math3.stat.descriptive.rank.Percentile.setQuantile(D)V"
+    "org.apache.commons.math3.stat.descriptive.rank.Percentile.setQuantile(D)V",
+    "org.apache.commons.math3.stat.descriptive.moment.Kurtosis.evaluate([D)D",
+    "org.apache.commons.math3.stat.descriptive.moment.Kurtosis.evaluate([DII)D"
   ],
   "exceptions": [
     "org.apache.commons.math3.exception.MathArithmeticException",
@@ -420,6 +422,7 @@
     "org.apache.commons.math3.stat.descriptive.rank.Median",
     "org.apache.commons.math3.stat.descriptive.rank.Percentile",
     "org.apache.commons.math3.stat.descriptive.rank.Percentile$EstimationType",
-    "org.apache.commons.math3.stat.ranking.NaNStrategy"
+    "org.apache.commons.math3.stat.ranking.NaNStrategy",
+    "org.apache.commons.math3.stat.descriptive.moment.Kurtosis"
   ]
 }

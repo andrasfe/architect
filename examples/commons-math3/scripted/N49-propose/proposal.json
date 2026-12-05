@@ -1,0 +1,50 @@
+{
+  "kind": "split",
+  "rationale": "Kurtosis.evaluate on a range checks its arguments through the inherited test(...) and MathArrays.verifyValues (the range end in int arithmetic, so an end beyond the int range slips through), then builds a Variance object and feeds it every value for the mean and the variance, takes the standard deviation through FastMath.sqrt and every fourth power through FastMath.pow. The split keeps the argument rules in the glue, written out in the original's order with its exception types (null, a negative begin or length, a range past the end, now in long arithmetic), and moves the arithmetic into one child with no state, N50 Kurts: NaN for fewer than four values, else the same one-pass mean and variance updates in a plain loop, Math.sqrt (the same correctly rounded square root), and the fourth powers through FastMath.pow's double-double square and multiply written out in the leaf (the same doubles: neither x*x*x*x nor the correctly rounded power, so it has to be the same algorithm), then the two terms of the class Javadoc's formula in the original's order. evaluate(values) is inherited and calls the range form, so it goes through the glue too. Outcomes are the same wherever the roots pin them. One change, where the roots leave it open: a range end beyond the int range now gives NumberIsTooLargeException instead of NaN.",
+  "glue": {
+    "sources": [],
+    "classes": [],
+    "rewrites": {
+      "org.apache.commons.math3.stat.descriptive.moment.Kurtosis": {
+        "public double evaluate(final double[] values,final int begin, final int length)": "if (values == null) {\n    throw new NullArgumentException();\n}\nif (begin < 0) {\n    throw new org.apache.commons.math3.exception.NotPositiveException(begin);\n}\nif (length < 0) {\n    throw new org.apache.commons.math3.exception.NotPositiveException(length);\n}\n// checked in long, so that a range end beyond the int range is refused too\nif ((long) begin + length > values.length) {\n    throw new org.apache.commons.math3.exception.NumberIsTooLargeException((long) begin + length, values.length, true);\n}\nreturn Kurts.kurtosis(values, begin, length);"
+      }
+    }
+  },
+  "children": {
+    "N50": {
+      "interface": [
+        "org.apache.commons.math3.stat.descriptive.moment.Kurts.kurtosis([DII)D"
+      ],
+      "owns": [
+        "the arithmetic of the kurtosis of a range of a double array (one-pass moments, the fourth powers, the formula)"
+      ],
+      "contract": {
+        "lean": "contracts/Kurts.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W12/lean/Mom.lean",
+          "harvest/waves/W13/lean/Sums.lean",
+          "harvest/waves/W24/lean/Kurt.lean"
+        ],
+        "cases": "contracts/kurts.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Kurts.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.stat.descriptive.moment.Kurts"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/KurtsOracle.java"
+    ],
+    "class": "examples.math3.w24.KurtsOracle"
+  }
+}

@@ -65,6 +65,10 @@
       "cases": "harvest/waves/W23/cases.json",
       "oracle_class": "examples.math3.w23.PctOracle"
     },
+    "W24": {
+      "cases": "harvest/waves/W24/cases.json",
+      "oracle_class": "examples.math3.w24.KurtOracle"
+    },
     "W3": {
       "cases": "harvest/waves/W3/cases.json",
       "oracle_class": "examples.math3.w3.BigOracle"
@@ -928,6 +932,30 @@
       "lean": "harvest/waves/W23/statements/R128.lean",
       "oracle_sources": [
         "harvest/waves/W23/oracle/examples/math3/w23/PctOracle.java"
+      ]
+    },
+    "R129": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "harvest/waves/W13/lean/Sums.lean",
+        "harvest/waves/W24/lean/Kurt.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.moment.Kurtosis.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Kurtosis.evaluate([DII)D"
+      ],
+      "evidence": [
+        "E2301",
+        "E2302",
+        "E2303"
+      ],
+      "group": "W24",
+      "lean": "harvest/waves/W24/statements/R129.lean",
+      "oracle_sources": [
+        "harvest/waves/W24/oracle/examples/math3/w24/KurtOracle.java"
       ]
     },
     "R13": {

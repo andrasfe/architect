@@ -1,7 +1,7 @@
 {
   "approval": {
     "by": "architect",
-    "digest": "91c078f1b5ffd5bc3b5f9665df0ddae1e23dc3c8ab400e80bf8759de501653d4",
+    "digest": "50232a085d79ca2a024a6c24ba806b4afdd20642a61521950248e9c36792881e",
     "policy": "automatic",
     "statements": {
       "R1": "ff617f231805e05862a4d4a9341f42489881f325f26252c2c6bbc2178a179933",
@@ -37,6 +37,7 @@
       "R126": "051dd5c30534225a03e6923f5782997e94aa04938ce17ca262c933650bf6bfe2",
       "R127": "f3ee92525083cdeba5b9fedc165779aed1842a39bca2d8361ee312ba946b9186",
       "R128": "9fe65050fbda444fcff3b2f88a1a510e457c5268a231694234ab0ead6e56aaa2",
+      "R129": "5528eb6d798f1f4f2546c6e86db36be86c73e8d42451114bb6dc5e3c48b3c546",
       "R13": "c9cd849b0f80b6ddb3f77f2a6f518664543ce208dc45146164b3f5d8d315d4e5",
       "R14": "8ec95c907ac658be7dc6937ecf7bb0273c356627010ef773433342e440bd559a",
       "R15": "afc10f04ab1bc917e41d9a35cd35e6a8ac192046f8654b5a3a537ec1ad55b672",
@@ -226,6 +227,10 @@
     {
       "cases": "harvest/waves/W23/cases.json",
       "oracle_class": "examples.math3.w23.PctOracle"
+    },
+    {
+      "cases": "harvest/waves/W24/cases.json",
+      "oracle_class": "examples.math3.w24.KurtOracle"
     }
   ],
   "channels": {
@@ -566,7 +571,9 @@
         "org.apache.commons.math3.stat.descriptive.rank.Percentile.evaluate([DD)D",
         "org.apache.commons.math3.stat.descriptive.rank.Percentile.evaluate([DII)D",
         "org.apache.commons.math3.stat.descriptive.rank.Percentile.evaluate([DIID)D",
-        "org.apache.commons.math3.stat.descriptive.rank.Percentile.setQuantile(D)V"
+        "org.apache.commons.math3.stat.descriptive.rank.Percentile.setQuantile(D)V",
+        "org.apache.commons.math3.stat.descriptive.moment.Kurtosis.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Kurtosis.evaluate([DII)D"
       ],
       "exceptions": [
         "org.apache.commons.math3.exception.MathArithmeticException",
@@ -658,7 +665,8 @@
         "org.apache.commons.math3.stat.descriptive.rank.Median",
         "org.apache.commons.math3.stat.descriptive.rank.Percentile",
         "org.apache.commons.math3.stat.descriptive.rank.Percentile$EstimationType",
-        "org.apache.commons.math3.stat.ranking.NaNStrategy"
+        "org.apache.commons.math3.stat.ranking.NaNStrategy",
+        "org.apache.commons.math3.stat.descriptive.moment.Kurtosis"
       ]
     },
     "evidence": {
@@ -834,6 +842,9 @@
       "E2203": "a3f87eb52315c6fb69f265f4f21672777904aed06e307c4b46531915640ec9be",
       "E2204": "a0f96d8dea345a86a18d5bee896a349d357bbc6a42b5c7f046edbf0eedabacac",
       "E2205": "fc6bec84833494b6932c71c095f77a6c0f8854d91d070b7dcdb1568c1ac9cc08",
+      "E2301": "85fabb2e052fb88788203898f064ee2caa587981ea0f96c7b18a49263d05e877",
+      "E2302": "2fda98542a00169154454a18ae21f2847f76854fd7d65edb000af60e716448fe",
+      "E2303": "e17791e3100d03d00c60ef0d3ba2a4cf50601bfc33462476a2ddf70597467e1d",
       "E3": "b310968355fe80160a22c9fc6ac0d670dde86a979fdda33bda47ec808f1cb705",
       "E301": "4ffedb459c5c0c31c5f735be4595ece7907f1d1a4060f407383babc15962b6d3",
       "E302": "0c850d518cd9d40a574b5e051198f03865e71c98d5e777170cae5b099a121580",
@@ -989,7 +1000,7 @@
       "seed": 20261202
     }
   },
-  "decided_on": "2ad161954195e243a6510c113c5860d8fe8461bf67d91c64d6ec242a7cebe60f",
+  "decided_on": "1d62808ce7bb5f9e0c33f2352fd66063b42267a7da12d43c2ec0ed088cdd3c55",
   "digest_kind": "source-closure-v1",
   "harvest_gates": {
     "elaborate_statement": {
@@ -1180,6 +1191,9 @@
       "E2203": "ok",
       "E2204": "ok",
       "E2205": "ok",
+      "E2301": "ok",
+      "E2302": "ok",
+      "E2303": "ok",
       "E3": "ok",
       "E301": "ok",
       "E302": "ok",
@@ -1385,6 +1399,13 @@
       "exception type": "pinned exactly: MathIllegalArgumentException for a key that does not compare with the table, NullArgumentException for a null Frequency to merge",
       "open": "a null key; a key of a class other than Long, Integer, Character, String, Double and BigInteger; a count or sum past the long range; every query but getCount and getUniqueCount on a table holding a zero or negative count (getMode on positive counts is pinned whatever the sum) (incrementValue accepts any increment; the Javadoc speaks of frequencies); the receiver after a merge that throws",
       "value": "pinned exactly: the table of keys and long counts after each mutation; counts, the number of keys, the sum, percentages as double quotients, cumulative counts in the table's order, the mode"
+    },
+    "Kurtosis evaluate (W24)": {
+      "effects": "none on the arguments",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned exactly: NullArgumentException, NotPositiveException, NumberIsTooLargeException for the array and the range",
+      "open": "which of the two values on a whole array where they differ; the bits of a NaN result; a range end past Integer.MAX_VALUE; the receiver's state after the call",
+      "value": "pinned bit for bit on a range: NaN for fewer than four values; otherwise the class Javadoc's formula with Variance's one-pass mean and corrected variance, std = sqrt(v), and fourth powers as FastMath.pow computes them; on a whole array, that value or the value of the increment path the inherited Javadoc describes (FourthMoment, then getResult), pinned where the two are the same"
     },
     "MathArrays argument checks (W18)": {
       "effects": "none on the arguments",
@@ -2473,6 +2494,34 @@
       "oracle_class": "examples.math3.w23.PctOracle",
       "oracle_sources": [
         "harvest/waves/W23/oracle/examples/math3/w23/PctOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R129": {
+      "cases": "harvest/waves/W24/cases.json",
+      "check_digest": "e817c442c414e03d2fe4d713474c9678af9a18b14315962b81397ecf67314150",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "harvest/waves/W13/lean/Sums.lean",
+        "harvest/waves/W24/lean/Kurt.lean"
+      ],
+      "digest": "5528eb6d798f1f4f2546c6e86db36be86c73e8d42451114bb6dc5e3c48b3c546",
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.moment.Kurtosis.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Kurtosis.evaluate([DII)D"
+      ],
+      "evidence": [
+        "E2301",
+        "E2302",
+        "E2303"
+      ],
+      "lean": "harvest/waves/W24/statements/R129.lean",
+      "oracle_class": "examples.math3.w24.KurtOracle",
+      "oracle_sources": [
+        "harvest/waves/W24/oracle/examples/math3/w24/KurtOracle.java"
       ],
       "tier": "check"
     },

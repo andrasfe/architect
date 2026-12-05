@@ -3355,6 +3355,39 @@
       ],
       "quote": "Sets the value of the quantile field (determines what percentile is computed when evaluate() is called with no quantile argument). @param p a value between 0 < p <= 100 @throws MathIllegalArgumentException if p is not greater than 0 and less than or equal to 100",
       "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/descriptive/moment/Kurtosis.java",
+      "id": "E2301",
+      "kind": "javadoc",
+      "lines": [
+        28,
+        48
+      ],
+      "quote": "Computes the Kurtosis of the available values. <p> We use the following (unbiased) formula to define kurtosis:</p> <p> kurtosis = { [n(n+1) / (n -1)(n - 2)(n-3)] sum[(x_i - mean)^4] / std^4 } - [3(n-1)^2 / (n-2)(n-3)] </p><p> where n is the number of values, mean is the {@link Mean} and std is the {@link StandardDeviation}</p> <p> Note that this statistic is undefined for n < 4. <code>Double.Nan</code> is returned when there is not sufficient data to compute the statistic. Note that Double.NaN may also be returned if the input includes NaN and / or infinite values.</p> <p> <strong>Note that this implementation is not synchronized.</strong> If multiple threads access an instance of this class concurrently, and at least one of the threads invokes the <code>increment()</code> or <code>clear()</code> method, it must be synchronized externally.</p>",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/descriptive/moment/Kurtosis.java",
+      "id": "E2302",
+      "kind": "javadoc",
+      "lines": [
+        147,
+        161
+      ],
+      "quote": "Returns the kurtosis of the entries in the specified portion of the input array. <p> See {@link Kurtosis} for details on the computing algorithm.</p> <p> Throws <code>IllegalArgumentException</code> if the array is null.</p> @param values the input array @param begin index of the first array element to include @param length the number of elements to include @return the kurtosis of the values or Double.NaN if length is less than 4 @throws MathIllegalArgumentException if the input array is null or the array index parameters are not valid",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/descriptive/AbstractStorelessUnivariateStatistic.java",
+      "id": "E2303",
+      "kind": "javadoc",
+      "lines": [
+        39,
+        57
+      ],
+      "quote": "This default implementation calls {@link #clear}, then invokes {@link #increment} in a loop over the the input array, and then uses {@link #getResult} to compute the return value. <p> Note that this implementation changes the internal state of the statistic. Its side effects are the same as invoking {@link #clear} and then {@link #incrementAll(double[])}.</p> <p> Implementations may override this method with a more efficient and possibly more accurate implementation that works directly with the input array.</p> <p> If the array is null, a MathIllegalArgumentException is thrown.</p> @param values input array @return the value of the statistic applied to the input array @throws MathIllegalArgumentException if values is null @see org.apache.commons.math3.stat.descriptive.UnivariateStatistic#evaluate(double[])",
+      "source": "main"
     }
   ]
 }
