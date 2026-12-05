@@ -1,7 +1,7 @@
 {
   "approval": {
     "by": "architect",
-    "digest": "50232a085d79ca2a024a6c24ba806b4afdd20642a61521950248e9c36792881e",
+    "digest": "b3255fd93fb02e8a271263b5d5795e0a17f697a48ee891b1fd9947d4b88e6809",
     "policy": "automatic",
     "statements": {
       "R1": "ff617f231805e05862a4d4a9341f42489881f325f26252c2c6bbc2178a179933",
@@ -39,6 +39,7 @@
       "R128": "9fe65050fbda444fcff3b2f88a1a510e457c5268a231694234ab0ead6e56aaa2",
       "R129": "5528eb6d798f1f4f2546c6e86db36be86c73e8d42451114bb6dc5e3c48b3c546",
       "R13": "c9cd849b0f80b6ddb3f77f2a6f518664543ce208dc45146164b3f5d8d315d4e5",
+      "R130": "992e092c40647f0f701c3cc4933d5902149f9fe881f756c4ec3eafd5bd4c909d",
       "R14": "8ec95c907ac658be7dc6937ecf7bb0273c356627010ef773433342e440bd559a",
       "R15": "afc10f04ab1bc917e41d9a35cd35e6a8ac192046f8654b5a3a537ec1ad55b672",
       "R16": "ff2886eb86c9f89a783a3f1abe63dc72ed6b1e857fda54b211f9dc4ca2d9c6d2",
@@ -231,6 +232,10 @@
     {
       "cases": "harvest/waves/W24/cases.json",
       "oracle_class": "examples.math3.w24.KurtOracle"
+    },
+    {
+      "cases": "harvest/waves/W25/cases.json",
+      "oracle_class": "examples.math3.w25.SdOracle"
     }
   ],
   "channels": {
@@ -573,7 +578,11 @@
         "org.apache.commons.math3.stat.descriptive.rank.Percentile.evaluate([DIID)D",
         "org.apache.commons.math3.stat.descriptive.rank.Percentile.setQuantile(D)V",
         "org.apache.commons.math3.stat.descriptive.moment.Kurtosis.evaluate([D)D",
-        "org.apache.commons.math3.stat.descriptive.moment.Kurtosis.evaluate([DII)D"
+        "org.apache.commons.math3.stat.descriptive.moment.Kurtosis.evaluate([DII)D",
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DD)D",
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DDII)D",
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DII)D"
       ],
       "exceptions": [
         "org.apache.commons.math3.exception.MathArithmeticException",
@@ -612,7 +621,8 @@
         "org.apache.commons.math3.stat.descriptive.rank.Percentile.getEstimationType()Lorg/apache/commons/math3/stat/descriptive/rank/Percentile$EstimationType;",
         "org.apache.commons.math3.stat.descriptive.rank.Percentile.getNaNStrategy()Lorg/apache/commons/math3/stat/ranking/NaNStrategy;",
         "org.apache.commons.math3.stat.descriptive.rank.Percentile.getQuantile()D",
-        "org.apache.commons.math3.stat.ranking.NaNStrategy.name()Ljava/lang/String;"
+        "org.apache.commons.math3.stat.ranking.NaNStrategy.name()Ljava/lang/String;",
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.isBiasCorrected()Z"
       ],
       "types": [
         "java.lang.String",
@@ -666,7 +676,8 @@
         "org.apache.commons.math3.stat.descriptive.rank.Percentile",
         "org.apache.commons.math3.stat.descriptive.rank.Percentile$EstimationType",
         "org.apache.commons.math3.stat.ranking.NaNStrategy",
-        "org.apache.commons.math3.stat.descriptive.moment.Kurtosis"
+        "org.apache.commons.math3.stat.descriptive.moment.Kurtosis",
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation"
       ]
     },
     "evidence": {
@@ -845,6 +856,11 @@
       "E2301": "85fabb2e052fb88788203898f064ee2caa587981ea0f96c7b18a49263d05e877",
       "E2302": "2fda98542a00169154454a18ae21f2847f76854fd7d65edb000af60e716448fe",
       "E2303": "e17791e3100d03d00c60ef0d3ba2a4cf50601bfc33462476a2ddf70597467e1d",
+      "E2401": "7e15ebf20c2fe863bb05cc887aac13724896836c8a85a691b276600e0e807d2e",
+      "E2402": "a71c63e8774a693937a3a532fc4f80254bc534b0a17e14dbce3d2acae534675b",
+      "E2403": "ec3b608684ab79209cd02cbecb8f0e31115ac72614f6dbd8afde67832c91355d",
+      "E2404": "5de77d7393369ac2a40eb9fa9f2cf079cf18a9615fae48572bc36669b34cc046",
+      "E2405": "9c0fcab4c4b01e9baea69ad2c16c41e3fc450216ea1bb303b01bd700ce0fe039",
       "E3": "b310968355fe80160a22c9fc6ac0d670dde86a979fdda33bda47ec808f1cb705",
       "E301": "4ffedb459c5c0c31c5f735be4595ece7907f1d1a4060f407383babc15962b6d3",
       "E302": "0c850d518cd9d40a574b5e051198f03865e71c98d5e777170cae5b099a121580",
@@ -1000,7 +1016,7 @@
       "seed": 20261202
     }
   },
-  "decided_on": "1d62808ce7bb5f9e0c33f2352fd66063b42267a7da12d43c2ec0ed088cdd3c55",
+  "decided_on": "9dfe5642ad3e3c87bf8086264d9470386aff81f54b7f21de8d984546a37aab49",
   "digest_kind": "source-closure-v1",
   "harvest_gates": {
     "elaborate_statement": {
@@ -1194,6 +1210,11 @@
       "E2301": "ok",
       "E2302": "ok",
       "E2303": "ok",
+      "E2401": "ok",
+      "E2402": "ok",
+      "E2403": "ok",
+      "E2404": "ok",
+      "E2405": "ok",
       "E3": "ok",
       "E301": "ok",
       "E302": "ok",
@@ -1479,6 +1500,13 @@
       "exception type": "pinned exactly: NullArgumentException, NotPositiveException, NumberIsTooLargeException for the array and the range",
       "open": "which of the two values on a whole array where they differ; the bits of a NaN result; a range end past Integer.MAX_VALUE; the receiver's state after the call",
       "value": "pinned bit for bit on a range: NaN for fewer than three values; otherwise n / ((n - 1)(n - 2)) times the sum of the cubed deviations from the two-pass mean over v * sqrt(v), v the corrected two-pass variance; on a whole array, that value or the value of the increment path the inherited Javadoc describes (ThirdMoment, then getResult), pinned where the two are the same"
+    },
+    "StandardDeviation evaluate (W25)": {
+      "effects": "none on the arguments",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned exactly: NullArgumentException, NotPositiveException, NumberIsTooLargeException for the array and the range",
+      "open": "evaluate(values, mean) with a null array; a range end past Integer.MAX_VALUE; the bits of a NaN result; the receiver's state after the call",
+      "value": "pinned bit for bit: Math.sqrt of Variance's value on the same arguments (NaN for an empty range, 0 for one value, else the corrected two-pass variance around the two-pass mean or the given mean, divisor n - 1 or n by isBiasCorrected)"
     },
     "StatUtils descriptive statistics (W5)": {
       "argument arrays": "pinned: left as they were",
@@ -2545,6 +2573,37 @@
       "oracle_class": "examples.math3.w1.CheckedOracle",
       "oracle_sources": [
         "harvest/waves/W1/oracle/examples/math3/w1/CheckedOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R130": {
+      "cases": "harvest/waves/W25/cases.json",
+      "check_digest": "5e97139c85169425216fc23509890e961b189bbdddf63e84102937303c8c3a75",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "harvest/waves/W25/lean/Sd.lean"
+      ],
+      "digest": "992e092c40647f0f701c3cc4933d5902149f9fe881f756c4ec3eafd5bd4c909d",
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DII)D",
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DD)D",
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DDII)D"
+      ],
+      "evidence": [
+        "E2401",
+        "E2402",
+        "E2403",
+        "E2404",
+        "E2405"
+      ],
+      "lean": "harvest/waves/W25/statements/R130.lean",
+      "oracle_class": "examples.math3.w25.SdOracle",
+      "oracle_sources": [
+        "harvest/waves/W25/oracle/examples/math3/w25/SdOracle.java"
       ],
       "tier": "check"
     },

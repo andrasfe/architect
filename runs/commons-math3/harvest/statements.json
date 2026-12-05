@@ -69,6 +69,10 @@
       "cases": "harvest/waves/W24/cases.json",
       "oracle_class": "examples.math3.w24.KurtOracle"
     },
+    "W25": {
+      "cases": "harvest/waves/W25/cases.json",
+      "oracle_class": "examples.math3.w25.SdOracle"
+    },
     "W3": {
       "cases": "harvest/waves/W3/cases.json",
       "oracle_class": "examples.math3.w3.BigOracle"
@@ -975,6 +979,33 @@
       "lean": "harvest/waves/W1/statements/R13.lean",
       "oracle_sources": [
         "harvest/waves/W1/oracle/examples/math3/w1/CheckedOracle.java"
+      ]
+    },
+    "R130": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W12/lean/Mom.lean",
+        "harvest/waves/W25/lean/Sd.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([D)D",
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DII)D",
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DD)D",
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DDII)D"
+      ],
+      "evidence": [
+        "E2401",
+        "E2402",
+        "E2403",
+        "E2404",
+        "E2405"
+      ],
+      "group": "W25",
+      "lean": "harvest/waves/W25/statements/R130.lean",
+      "oracle_sources": [
+        "harvest/waves/W25/oracle/examples/math3/w25/SdOracle.java"
       ]
     },
     "R14": {

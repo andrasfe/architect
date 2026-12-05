@@ -1,0 +1,59 @@
+{
+  "kind": "split",
+  "rationale": "StandardDeviation keeps a Variance object and hands every evaluate call to it, taking FastMath.sqrt of the result; Variance itself goes through the inherited test(...), MathArrays.verifyValues and a Mean object. The split keeps the argument rules in the glue (SdArgs, worded by SdWording as the original's messages: a null array, then a negative begin or length, then a range past the end, the end computed without overflowing an int) and moves the arithmetic into one child with no state, N52 Deviations: NaN for an empty range, 0 for one value, else Math.sqrt (which is what FastMath.sqrt calls) of the corrected two-pass variance around the range's two-pass mean or the given mean, divisor n - 1 or n by the receiver's isBiasCorrected(). Outcomes are the same wherever the roots pin them. Three changes, where the roots leave them open: evaluate(values, mean) on a null array now throws NullArgumentException instead of NullPointerException; a range end beyond the int range now throws NumberIsTooLargeException, where the original's end wrapped negative and it returned 0.0 (or threw from deep inside); and evaluate(values) and evaluate(values, begin, length) no longer reset the receiver's own storeless state, as the Javadoc says (that it does not change the internal state), where the original's Variance cleared it. The receiver's bias setting is read through isBiasCorrected(), which on a StandardDeviation (the class the roots speak of) gives the field the original read.",
+  "glue": {
+    "sources": [
+      "glue/SdArgs.java",
+      "glue/SdWording.java"
+    ],
+    "classes": [
+      "org.apache.commons.math3.stat.descriptive.moment.SdArgs",
+      "org.apache.commons.math3.stat.descriptive.moment.SdWording"
+    ],
+    "rewrites": {
+      "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation": {
+        "public double evaluate(final double[] values) throws MathIllegalArgumentException": "if (values == null) {\n    throw new org.apache.commons.math3.exception.NullArgumentException(SdWording.INPUT_ARRAY);\n}\nreturn Deviations.sd(values, 0, values.length, isBiasCorrected());",
+        "public double evaluate(final double[] values, final int begin, final int length)": "SdArgs.range(values, begin, length);\nreturn Deviations.sd(values, begin, length, isBiasCorrected());",
+        "public double evaluate(final double[] values, final double mean,": "SdArgs.range(values, begin, length);\nreturn Deviations.around(values, mean, begin, length, isBiasCorrected());",
+        "public double evaluate(final double[] values, final double mean)": "if (values == null) {\n    throw new org.apache.commons.math3.exception.NullArgumentException(SdWording.INPUT_ARRAY);\n}\nreturn Deviations.around(values, mean, 0, values.length, isBiasCorrected());"
+      }
+    }
+  },
+  "children": {
+    "N52": {
+      "interface": [
+        "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+        "org.apache.commons.math3.stat.descriptive.moment.Deviations.around([DDIIZ)D"
+      ],
+      "owns": [
+        "the arithmetic of the standard deviation of a range of a double array (two-pass mean, corrected two-pass variance, square root)"
+      ],
+      "contract": {
+        "lean": "contracts/Deviations.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W12/lean/Mom.lean",
+          "harvest/waves/W25/lean/Sd.lean"
+        ],
+        "cases": "contracts/deviations.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Deviations.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.stat.descriptive.moment.Deviations"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/DeviationsOracle.java"
+    ],
+    "class": "examples.math3.w25.DeviationsOracle"
+  }
+}

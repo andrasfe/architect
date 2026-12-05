@@ -1,0 +1,432 @@
+{
+ "_doc": "Cases for N52 (Deviations): arrays of length 0 to 4 (signed zeros, equal values, NaN, an infinity, 1e300 and 1e155 whose squares overflow, 1e-160 whose squares underflow, subnormals, MAX_VALUE, values that cancel, values one ulp apart) with begin 0 to 2, length 0 to 4, both corrections, and given means from zeros, ordinary values, 1e300, 1e16, NaN and infinity; ranges past the end are drawn too and not run. Written-out cases: every array whole with both corrections, a given mean far from the data, an inner range.",
+ "domain": {
+  "doubles": [
+   "0.0"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{}",
+    "I0",
+    "I0",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{}",
+    "I0",
+    "I0",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D4004000000000000}",
+    "I0",
+    "I1",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D4004000000000000}",
+    "I0",
+    "I1",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I2",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I2",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4010000000000000}",
+    "I0",
+    "I3",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4010000000000000}",
+    "I0",
+    "I3",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D8000000000000000,D0}",
+    "I0",
+    "I2",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D8000000000000000,D0}",
+    "I0",
+    "I2",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D4014000000000000,D4014000000000000,D4014000000000000}",
+    "I0",
+    "I3",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D4014000000000000,D4014000000000000,D4014000000000000}",
+    "I0",
+    "I3",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fe6666666666666}",
+    "I0",
+    "I4",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fe6666666666666}",
+    "I0",
+    "I4",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+    "I0",
+    "I3",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+    "I0",
+    "I3",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D7ff0000000000000,D3ff0000000000000}",
+    "I0",
+    "I2",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D7ff0000000000000,D3ff0000000000000}",
+    "I0",
+    "I2",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D7e37e43c8800759c,Dfe37e43c8800759c,D7e37e43c8800759c}",
+    "I0",
+    "I3",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D7e37e43c8800759c,Dfe37e43c8800759c,D7e37e43c8800759c}",
+    "I0",
+    "I3",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D601dd55745cbb7ed,De01dd55745cbb7ed}",
+    "I0",
+    "I2",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D601dd55745cbb7ed,De01dd55745cbb7ed}",
+    "I0",
+    "I2",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D1eb67e9c127b6e74,D1ed0def50ddc92d7}",
+    "I0",
+    "I2",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D1eb67e9c127b6e74,D1ed0def50ddc92d7}",
+    "I0",
+    "I2",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D1,D4000000000000000}",
+    "I0",
+    "I3",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D1,D4000000000000000}",
+    "I0",
+    "I3",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D4341c37937e08000,D3ff0000000000000,Dc341c37937e08000,D4008000000000000}",
+    "I0",
+    "I4",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D4341c37937e08000,D3ff0000000000000,Dc341c37937e08000,D4008000000000000}",
+    "I0",
+    "I4",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "I0",
+    "I2",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "I0",
+    "I2",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000001}",
+    "I0",
+    "I2",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000001}",
+    "I0",
+    "I2",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.around([DDIIZ)D",
+   "args": [
+    "VD{D3ff0000000000000,D4008000000000000}",
+    "D6974e718d7d7625a",
+    "I0",
+    "I2",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.around([DDIIZ)D",
+   "args": [
+    "VD{D4022000000000000,D3ff0000000000000,D4008000000000000,D401c000000000000}",
+    "D4000000000000000",
+    "I1",
+    "I2",
+    "Z0"
+   ]
+  }
+ ],
+ "samples_per_entry": 500,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.sd([DIIZ)D",
+   "args": [
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D4004000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4010000000000000}",
+      "VD{D8000000000000000,D0}",
+      "VD{D4014000000000000,D4014000000000000,D4014000000000000}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fe6666666666666}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000}",
+      "VD{D7e37e43c8800759c,Dfe37e43c8800759c,D7e37e43c8800759c}",
+      "VD{D601dd55745cbb7ed,De01dd55745cbb7ed}",
+      "VD{D1eb67e9c127b6e74,D1ed0def50ddc92d7}",
+      "VD{D1a56e1fc2f8f359,D1,D4000000000000000}",
+      "VD{D4341c37937e08000,D3ff0000000000000,Dc341c37937e08000,D4008000000000000}",
+      "VD{D7fefffffffffffff,D7fefffffffffffff}",
+      "VD{D3ff0000000000000,D3ff0000000000001}"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I2"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I4"
+     ]
+    },
+    {
+     "one_of": [
+      "Z0",
+      "Z1"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.descriptive.moment.Deviations.around([DDIIZ)D",
+   "args": [
+    {
+     "one_of": [
+      "VD{}",
+      "VD{D4004000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4010000000000000}",
+      "VD{D8000000000000000,D0}",
+      "VD{D4014000000000000,D4014000000000000,D4014000000000000}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fe6666666666666}",
+      "VD{D3ff0000000000000,D7ff8000000000000,D4008000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000}",
+      "VD{D7e37e43c8800759c,Dfe37e43c8800759c,D7e37e43c8800759c}",
+      "VD{D601dd55745cbb7ed,De01dd55745cbb7ed}",
+      "VD{D1eb67e9c127b6e74,D1ed0def50ddc92d7}",
+      "VD{D1a56e1fc2f8f359,D1,D4000000000000000}",
+      "VD{D4341c37937e08000,D3ff0000000000000,Dc341c37937e08000,D4008000000000000}",
+      "VD{D7fefffffffffffff,D7fefffffffffffff}",
+      "VD{D3ff0000000000000,D3ff0000000000001}"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "D4004000000000000",
+      "D7e37e43c8800759c",
+      "D7ff8000000000000",
+      "D7ff0000000000000",
+      "D4341c37937e08000"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I2"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I4"
+     ]
+    },
+    {
+     "one_of": [
+      "Z0",
+      "Z1"
+     ]
+    }
+   ]
+  }
+ ]
+}
