@@ -163,6 +163,13 @@
     "open": "sum, sumSq and product of an empty range (the Javadoc says NaN, the code returns 0.0 and 1.0), a range end past Integer.MAX_VALUE (the original's check wraps around), variance(null, mean) and populationVariance(null, mean) (the Javadoc says MathIllegalArgumentException, the code throws NullPointerException), a null array for sumDifference, meanDifference, varianceDifference and normalize (not covered by the Javadoc)",
     "value": "pinned bit for bit (as Double.equals): the left-to-right folds, the two-pass mean of Mean and the corrected two-pass variance of Variance, in Java double arithmetic"
   },
+  "StatUtils.mode (W27)": {
+    "effects": "the array is left as it was",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: NullArgumentException for a null array, NotPositiveException for a negative begin or length; a slice past the end: some MathIllegalArgumentException or the original's ArrayIndexOutOfBoundsException (an empty array for an empty slice)",
+    "open": "slices holding both zeros (the zeros may also be counted as one value, reported as 0.0 or -0.0), a slice end beyond the int range",
+    "value": "pinned bit for bit where the slice does not hold zeros of both signs: a new array of the values occurring most often, NaN ignored, ascending, values told apart as Double.compareTo does"
+  },
   "StatUtils.percentile (W26)": {
     "effects": "the array is left as it was",
     "exception message": "free (unobservable channel)",
