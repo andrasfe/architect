@@ -104,12 +104,26 @@
     "open": "null arrays, two empty arrays for cosAngle, the exact sum where the accurate one overflows with finite factors (as W19), the bits of a NaN result",
     "value": "pinned bit for bit: MINPACK's enorm as the original translates it; cosAngle is the accurate sum of products over the product of the two norms"
   },
+  "MathArrays.sortInPlace (W30)": {
+    "effects": "x and the arrays of the list, as above; nothing else",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly (unless the direction is null): NullArgumentException for a null x or y, DimensionMismatchException for a y of another length, nothing changed",
+    "open": "a null list, a null direction, an array given twice",
+    "value": "pinned bit for bit, through the oracle (the call returns nothing): x sorted stably by Double.compare in the given direction, every y reordered the same way"
+  },
   "MathArrays.verifyValues (W29)": {
     "effects": "none on the arguments",
     "exception message": "free (unobservable channel)",
     "exception type": "pinned exactly: NullArgumentException, NotPositiveException, NumberIsTooLargeException (no weights); NullArgumentException, DimensionMismatchException, MathIllegalArgumentException for a bad or no positive weight (weights)",
     "open": "without weights, a slice end beyond the int range; with weights, a slice outside the arrays (some MathIllegalArgumentException or ArrayIndexOutOfBoundsException) and an empty slice (MathIllegalArgumentException exactly, or a boolean)",
     "value": "pinned: true for a valid slice, false for an empty one unless allowEmpty (no weights); true for a nonempty valid slice with admissible weights and one positive"
+  },
+  "MathUtils.hash (W30)": {
+    "effects": "none on the argument",
+    "exception message": "none",
+    "exception type": "none",
+    "open": "nothing",
+    "value": "pinned: Double.hashCode and Arrays.hashCode (0 for null)"
   },
   "Max and Min evaluate (W14)": {
     "effects": "none on the arguments",

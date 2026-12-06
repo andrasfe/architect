@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "hybrid": 59,
+  "hybrid": 61,
   "nodes": {
     "N0": {
       "contract": {
@@ -46,6 +46,8 @@
           "R132",
           "R133",
           "R134",
+          "R135",
+          "R136",
           "R14",
           "R15",
           "R16",
@@ -482,6 +484,8 @@
         "org.apache.commons.math3.util.MathArrays.scale(D[D)[D",
         "org.apache.commons.math3.util.MathArrays.scaleInPlace(D[D)V",
         "org.apache.commons.math3.util.MathArrays.sequence(III)[I",
+        "org.apache.commons.math3.util.MathArrays.sortInPlace([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;[[D)V",
+        "org.apache.commons.math3.util.MathArrays.sortInPlace([D[[D)V",
         "org.apache.commons.math3.util.MathArrays.unique([D)[D",
         "org.apache.commons.math3.util.MathArrays.verifyValues([DII)Z",
         "org.apache.commons.math3.util.MathArrays.verifyValues([DIIZ)Z",
@@ -492,6 +496,8 @@
         "org.apache.commons.math3.util.MathUtils.copySign(II)I",
         "org.apache.commons.math3.util.MathUtils.copySign(JJ)J",
         "org.apache.commons.math3.util.MathUtils.equals(DD)Z",
+        "org.apache.commons.math3.util.MathUtils.hash(D)I",
+        "org.apache.commons.math3.util.MathUtils.hash([D)I",
         "org.apache.commons.math3.util.MathUtils.normalizeAngle(DD)D",
         "org.apache.commons.math3.util.MathUtils.reduce(DDD)D",
         "org.apache.commons.math3.util.Precision.compareTo(DDD)I",
@@ -539,7 +545,8 @@
           "N53",
           "N55",
           "N57",
-          "N59"
+          "N59",
+          "N61"
         ],
         "digest": "2d11daf7f8d8256316c666cda14025314f649505b01b1604015b0a5a28fccfd8",
         "proposal": "nodes/N0/records/30b222c5c2462b0d"
@@ -5480,6 +5487,178 @@
         "org.apache.commons.math3.util.Weights.firstProblem([DII)I"
       ],
       "parent": "N59",
+      "status": "leaf"
+    },
+    "N61": {
+      "contract": {
+        "cases": "harvest/waves/W30/cases.json",
+        "check_digest": "4f4507ab4966a171c75abd4683799c3b9731dc86cb7d47219b3417ccbd3dc785",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W18/lean/Mono.lean",
+          "harvest/waves/W23/lean/Quant.lean",
+          "harvest/waves/W30/statements/R136.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W9/lean/Cmp.lean"
+        ],
+        "digest": "59290359bc00c8580198a87c1cb54d191dba12cb2ac8f268f51e084b880161f8",
+        "kind": "child",
+        "lean": "harvest/waves/W30/statements/R135.lean",
+        "oracle_class": "examples.math3.w30.SortHashOracle",
+        "oracle_sources": [
+          "harvest/waves/W30/oracle/examples/math3/w30/SortHashOracle.java"
+        ],
+        "statements": [
+          "R135",
+          "R136"
+        ]
+      },
+      "extension": [
+        "R135",
+        "R136"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "env:clock",
+          "env:default-locale",
+          "env:identity-hash",
+          "env:randomness",
+          "serialization:java-serialization",
+          "static:org.apache.commons.math3.analysis.differentiation.DSCompiler.compilers",
+          "static:org.apache.commons.math3.analysis.solvers.AllowedSolution.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$BaseSecantSolver$Method",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$Method.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BracketingNthOrderBrentSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.distribution.ExponentialDistribution.EXPONENTIAL_SA_QI",
+          "static:org.apache.commons.math3.distribution.SaddlePointExpansion.EXACT_STIRLING_ERRORS",
+          "static:org.apache.commons.math3.ode.events.FilterType$3.$SwitchMap$org$apache$commons$math3$ode$events$Transformer",
+          "static:org.apache.commons.math3.ode.events.Transformer.$VALUES",
+          "static:org.apache.commons.math3.ode.nonstiff.DormandPrince853StepInterpolator.D",
+          "static:org.apache.commons.math3.random.MersenneTwister.MAG01",
+          "static:org.apache.commons.math3.special.BesselJ.FACT",
+          "static:org.apache.commons.math3.special.Beta.DELTA",
+          "static:org.apache.commons.math3.special.Gamma.LANCZOS",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$EstimationType.$VALUES",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Quantiles$1.$SwitchMap$org$apache$commons$math3$stat$descriptive$rank$Percentile$EstimationType",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Quantiles$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.ranking.NaNStrategy.$VALUES",
+          "static:org.apache.commons.math3.util.CombinatoricsUtils.FACTORIALS",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$lnMant.LN_MANT",
+          "static:org.apache.commons.math3.util.FastMath.CBRTTWO",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.EIGHTHS",
+          "static:org.apache.commons.math3.util.FastMath.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.util.FastMath.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.util.FastMath.PI_O_4_BITS",
+          "static:org.apache.commons.math3.util.FastMath.RECIP_2PI",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.LN_MANT",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$1.$SwitchMap$org$apache$commons$math3$util$ResizableDoubleArray$ExpansionMode",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$ExpansionMode.$VALUES",
+          "sync:instance:org.apache.commons.math3.random.SynchronizedRandomGenerator",
+          "sync:instance:org.apache.commons.math3.stat.descriptive.SynchronizedSummaryStatistics",
+          "sync:instance:org.apache.commons.math3.util.ResizableDoubleArray",
+          "sync:unknown"
+        ],
+        "network": [],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [],
+        "rewrites": {
+          "org.apache.commons.math3.util.MathArrays": {
+            "public static void sortInPlace(double[] x,\n                                   final OrderDirection dir,": "if (x == null) {\n    throw new org.apache.commons.math3.exception.NullArgumentException();\n}\nfinal int len = x.length;\nfor (int j = 0; j < yList.length; j++) {\n    final double[] y = yList[j];\n    if (y == null) {\n        throw new org.apache.commons.math3.exception.NullArgumentException();\n    }\n    if (y.length != len) {\n        throw new org.apache.commons.math3.exception.DimensionMismatchException(y.length, len);\n    }\n}\n// a null direction sorts decreasing, as in the original\nfinal int[] order = Orders.permutation(x, dir == OrderDirection.INCREASING);\nOrders.permute(x, order);\nfor (int j = 0; j < yList.length; j++) {\n    Orders.permute(yList[j], order);\n}",
+            "public static void sortInPlace(double[] x, double[] ... yList)": "sortInPlace(x, OrderDirection.INCREASING, yList);"
+          },
+          "org.apache.commons.math3.util.MathUtils": {
+            "public static int hash(double value)": "return Hashes.of(value);",
+            "public static int hash(double[] value)": "return Hashes.of(value);"
+          }
+        },
+        "source_digests": {},
+        "sources": []
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.util.MathArrays.sortInPlace([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;[[D)V",
+        "org.apache.commons.math3.util.MathArrays.sortInPlace([D[[D)V",
+        "org.apache.commons.math3.util.MathUtils.hash(D)I",
+        "org.apache.commons.math3.util.MathUtils.hash([D)I"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N62"
+        ],
+        "digest": "bee0416499191e4a9cf951d06b5f664c98508875c3d6c66487509015a36a8334",
+        "proposal": "nodes/N61/records/c44c857a3a434acb"
+      },
+      "status": "frozen"
+    },
+    "N62": {
+      "contract": {
+        "cases": "nodes/N62/contract/contracts/children.cases.json",
+        "check_digest": "8499a419d18d6d5cee77f2191047f63e88bacedddb32d9b9a5453c0b5bbe59ac",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W23/lean/Quant.lean",
+          "harvest/waves/W9/lean/Cmp.lean"
+        ],
+        "digest": "e4cfacde748b8dfe4e63de611df419205d709043ba8764108c26e3f7b5dc7fd2",
+        "kind": "child",
+        "lean": "nodes/N62/contract/contracts/Keys.lean",
+        "oracle_class": "examples.math3.w30.ChildOracle",
+        "oracle_sources": [
+          "nodes/N62/contract/contracts/ChildOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.util.Orders",
+          "org.apache.commons.math3.util.Hashes"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N62/impl/witness/Hashes.java": "b6d9dd5db2a7ea783f9d03fee3fbc591e70aaee38a9d692bff74eab0b953b3b0",
+          "nodes/N62/impl/witness/Orders.java": "c4fc464431afc1e76fe04f4e7e3e3618770fb0acfe26fc7aa2e3d976f32af906"
+        },
+        "sources": [
+          "nodes/N62/impl/witness/Orders.java",
+          "nodes/N62/impl/witness/Hashes.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+        "org.apache.commons.math3.util.Orders.permute([D[I)V",
+        "org.apache.commons.math3.util.Hashes.of(D)I",
+        "org.apache.commons.math3.util.Hashes.of([D)I"
+      ],
+      "parent": "N61",
       "status": "leaf"
     },
     "N7": {
