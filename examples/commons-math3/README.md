@@ -33,6 +33,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W24 | `Kurtosis`: evaluate on a whole array or a range | 2 | N49, split: N50 `Kurts` |
 | W25 | `StandardDeviation`: evaluate on a whole array or a range, around its mean or a given one | 4 | N51, split: N52 `Deviations` |
 | W26 | `StatUtils.percentile` on a whole array or a slice | 2 | N53, split: N54 `Pcts` |
+| W27 | `StatUtils.mode` on a whole array or a slice | 2 | N55, split: N56 `Modes` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -606,6 +607,26 @@ beyond the int range now gives `NumberIsTooLargeException` at once, and a NaN p 
 `OutOfRangeException`, where the original returned NaN for an empty slice or one of only NaNs, the
 element of a slice of one, and threw `ArrayIndexOutOfBoundsException` otherwise (43900 cases compared with the original, no
 difference).
+
+## Wave W27 (`waves/W27/`, split `scripted/N55-propose/`)
+
+R132 (Javadoc of `StatUtils.mode`, E2601–E2602) pins both forms: `NullArgumentException`
+for a null array, `NotPositiveException` for a negative begin, then a negative length, and
+otherwise a new array of the values that occur most often in the slice, NaN ignored, in
+increasing order. Values are told apart as the original's `Frequency` tells them apart
+(`Double.compareTo`, so 0.0 and −0.0 are two values); since the Javadoc does not say,
+where a slice holds zeros of both signs the zeros may also be counted as one value,
+reported as 0.0 or as −0.0. A slice past the end may give a `MathIllegalArgumentException`
+(the Javadoc) or what the original does (`ArrayIndexOutOfBoundsException`, or an empty
+array for an empty slice); a slice end beyond the int range is left open. The original
+builds a `Frequency` table of boxed `Double`s for every call. The split of N55 writes the
+checks out in the glue and moves the count into one child with no state, N56 `Modes`: the
+slice without its NaNs, sorted with `Arrays.sort` (the order and equality of the original's
+`TreeMap`), and the longest runs of equal values, once each. `StatUtils` no longer uses
+`Frequency`. Two changes, where the roots leave them open: a slice past the end, or with an
+end beyond the int range, now gives `NumberIsTooLargeException`. The review found the first
+rules too loose on slices with both zeros (any ascending array of the slice's values was
+accepted) and a freshness check that never fired; both were tightened before the split.
 
 ## The first split (`scripted/N0-propose/`)
 

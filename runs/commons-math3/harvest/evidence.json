@@ -3465,6 +3465,28 @@
       ],
       "quote": "Returns an estimate of the <code>p</code>th percentile of the values in the <code>values</code> array, starting with the element in (0-based) position <code>begin</code> in the array and including <code>length</code> values. <p> <ul> <li>Returns <code>Double.NaN</code> if <code>length = 0</code></li> <li>Returns (for any value of <code>p</code>) <code>values[begin]</code> if <code>length = 1 </code></li> <li>Throws <code>MathIllegalArgumentException</code> if <code>values</code> is null , <code>begin</code> or <code>length</code> is invalid, or <code>p</code> is not a valid quantile value (p must be greater than 0 and less than or equal to 100)</li> </ul></p> <p> See {@link org.apache.commons.math3.stat.descriptive.rank.Percentile} for a description of the percentile estimation algorithm used.</p> @param values array of input values @param p the percentile to compute @param begin the first (0-based) element to include in the computation @param length the number of array elements to include @return the percentile value @throws MathIllegalArgumentException if the parameters are not valid or the input array is null",
       "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "id": "E2601",
+      "kind": "javadoc",
+      "lines": [
+        798,
+        815
+      ],
+      "quote": "Returns the sample mode(s). The mode is the most frequently occurring value in the sample. If there is a unique value with maximum frequency, this value is returned as the only element of the output array. Otherwise, the returned array contains the maximum frequency elements in increasing order. For example, if {@code sample} is {0, 12, 5, 6, 0, 13, 5, 17}, the returned array will have length two, with 0 in the first element and 5 in the second. <p>NaN values are ignored when computing the mode - i.e., NaNs will never appear in the output array. If the sample includes only NaNs or has length 0, an empty array is returned.</p> @param sample input data @return array of array of the most frequently occurring element(s) sorted in ascending order. @throws MathIllegalArgumentException if the indices are invalid or the array is null @since 3.3",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "id": "E2602",
+      "kind": "javadoc",
+      "lines": [
+        823,
+        843
+      ],
+      "quote": "Returns the sample mode(s). The mode is the most frequently occurring value in the sample. If there is a unique value with maximum frequency, this value is returned as the only element of the output array. Otherwise, the returned array contains the maximum frequency elements in increasing order. For example, if {@code sample} is {0, 12, 5, 6, 0, 13, 5, 17}, the returned array will have length two, with 0 in the first element and 5 in the second. <p>NaN values are ignored when computing the mode - i.e., NaNs will never appear in the output array. If the sample includes only NaNs or has length 0, an empty array is returned.</p> @param sample input data @param begin index (0-based) of the first array element to include @param length the number of elements to include @return array of array of the most frequently occurring element(s) sorted in ascending order. @throws MathIllegalArgumentException if the indices are invalid or the array is null @since 3.3",
+      "source": "main"
     }
   ]
 }

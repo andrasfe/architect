@@ -1,7 +1,7 @@
 {
   "approval": {
     "by": "architect",
-    "digest": "79a63f6ad6b2f0f5e139bc6316e18edc93c73161fa5e55b3de982b543160a59a",
+    "digest": "b6802a00a50dcdd776f04f64b75a9164e07d9f7d4182cf7c191a4f9c6da668b8",
     "policy": "automatic",
     "statements": {
       "R1": "ff617f231805e05862a4d4a9341f42489881f325f26252c2c6bbc2178a179933",
@@ -41,6 +41,7 @@
       "R13": "c9cd849b0f80b6ddb3f77f2a6f518664543ce208dc45146164b3f5d8d315d4e5",
       "R130": "992e092c40647f0f701c3cc4933d5902149f9fe881f756c4ec3eafd5bd4c909d",
       "R131": "d23336f06a3011c097ea461c5196805112a3e6162189833ffecdacddc384c789",
+      "R132": "d05a045957c2bf067d7d7883153ab977b7eb42ba1fe0fc31cafd779fa5ddcbef",
       "R14": "8ec95c907ac658be7dc6937ecf7bb0273c356627010ef773433342e440bd559a",
       "R15": "afc10f04ab1bc917e41d9a35cd35e6a8ac192046f8654b5a3a537ec1ad55b672",
       "R16": "ff2886eb86c9f89a783a3f1abe63dc72ed6b1e857fda54b211f9dc4ca2d9c6d2",
@@ -241,6 +242,10 @@
     {
       "cases": "harvest/waves/W26/cases.json",
       "oracle_class": "examples.math3.w26.StatPctOracle"
+    },
+    {
+      "cases": "harvest/waves/W27/cases.json",
+      "oracle_class": "examples.math3.w27.ModeOracle"
     }
   ],
   "channels": {
@@ -589,7 +594,9 @@
         "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DDII)D",
         "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DII)D",
         "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
-        "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D"
+        "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D",
+        "org.apache.commons.math3.stat.StatUtils.mode([D)[D",
+        "org.apache.commons.math3.stat.StatUtils.mode([DII)[D"
       ],
       "exceptions": [
         "org.apache.commons.math3.exception.MathArithmeticException",
@@ -870,6 +877,8 @@
       "E2405": "9c0fcab4c4b01e9baea69ad2c16c41e3fc450216ea1bb303b01bd700ce0fe039",
       "E2501": "378865a6fd5ee11ec474ca937511b6f27632cdbfdcdce7eed7df0d09990cf6fe",
       "E2502": "a0a46957d4a295db8911663d9b7d13ad5311d33af76c8d60c0e059b4b387c988",
+      "E2601": "6be2f084c41e4103a9760680ca1ceef546fe7043feecfa4d5a23a89530814633",
+      "E2602": "575e2424945c952b1ec66d0d01b73be15087b7ff3718193e31f0f72c1acf469d",
       "E3": "b310968355fe80160a22c9fc6ac0d670dde86a979fdda33bda47ec808f1cb705",
       "E301": "4ffedb459c5c0c31c5f735be4595ece7907f1d1a4060f407383babc15962b6d3",
       "E302": "0c850d518cd9d40a574b5e051198f03865e71c98d5e777170cae5b099a121580",
@@ -1025,7 +1034,7 @@
       "seed": 20261202
     }
   },
-  "decided_on": "3faa298bc4b1edfc4d22f1683318906c28177747d9c85e789d60346731b9bc56",
+  "decided_on": "caaa9b887ea47b16305b404772e58f122df795f234cd55ddda81a39160e9cf2d",
   "digest_kind": "source-closure-v1",
   "harvest_gates": {
     "elaborate_statement": {
@@ -1226,6 +1235,8 @@
       "E2405": "ok",
       "E2501": "ok",
       "E2502": "ok",
+      "E2601": "ok",
+      "E2602": "ok",
       "E3": "ok",
       "E301": "ok",
       "E302": "ok",
@@ -1527,6 +1538,13 @@
       "identity": "observed for normalize: a fresh array, never the argument",
       "open": "sum, sumSq and product of an empty range (the Javadoc says NaN, the code returns 0.0 and 1.0), a range end past Integer.MAX_VALUE (the original's check wraps around), variance(null, mean) and populationVariance(null, mean) (the Javadoc says MathIllegalArgumentException, the code throws NullPointerException), a null array for sumDifference, meanDifference, varianceDifference and normalize (not covered by the Javadoc)",
       "value": "pinned bit for bit (as Double.equals): the left-to-right folds, the two-pass mean of Mean and the corrected two-pass variance of Variance, in Java double arithmetic"
+    },
+    "StatUtils.mode (W27)": {
+      "effects": "the array is left as it was",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned exactly: NullArgumentException for a null array, NotPositiveException for a negative begin or length; a slice past the end: some MathIllegalArgumentException or the original's ArrayIndexOutOfBoundsException (an empty array for an empty slice)",
+      "open": "slices holding both zeros (the zeros may also be counted as one value, reported as 0.0 or -0.0), a slice end beyond the int range",
+      "value": "pinned bit for bit where the slice does not hold zeros of both signs: a new array of the values occurring most often, NaN ignored, ascending, values told apart as Double.compareTo does"
     },
     "StatUtils.percentile (W26)": {
       "effects": "the array is left as it was",
@@ -2650,6 +2668,33 @@
       "oracle_class": "examples.math3.w26.StatPctOracle",
       "oracle_sources": [
         "harvest/waves/W26/oracle/examples/math3/w26/StatPctOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R132": {
+      "cases": "harvest/waves/W27/cases.json",
+      "check_digest": "3d049ac9252f7e36c54880019626a2f6b84b0994569f9a105577f18d99e94136",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W23/lean/Quant.lean"
+      ],
+      "digest": "d05a045957c2bf067d7d7883153ab977b7eb42ba1fe0fc31cafd779fa5ddcbef",
+      "entries": [
+        "org.apache.commons.math3.stat.StatUtils.mode([D)[D",
+        "org.apache.commons.math3.stat.StatUtils.mode([DII)[D"
+      ],
+      "evidence": [
+        "E2601",
+        "E2602"
+      ],
+      "lean": "harvest/waves/W27/statements/R132.lean",
+      "oracle_class": "examples.math3.w27.ModeOracle",
+      "oracle_sources": [
+        "harvest/waves/W27/oracle/examples/math3/w27/ModeOracle.java"
       ],
       "tier": "check"
     },
