@@ -1,0 +1,50 @@
+{
+  "kind": "split",
+  "rationale": "MathArrays.safeNorm holds MINPACK's enorm inline, between the class's other array helpers, and calls FastMath for its absolute value; cosAngle reaches it twice through the public entry. The split moves the norm into one child with no state, N58 Norms.safe, the same algorithm step for step (the absolute value clears the sign bit, as FastMath.abs does), and rewrites safeNorm to check for null and call it. cosAngle checks for null, takes the accurate sum of products from MathArrays' own linearCombination (W19's rewrite, which checks the lengths first, as before) and divides by the product of the two norms from N58. Outcomes are the same wherever the roots pin them. Two changes from the original, where the roots leave them open: a null array now gives NullArgumentException where the original threw NullPointerException (for cosAngle also when the other array has another length, since the null check comes first); and two empty arrays now give NaN (0 / (0 * 0)) where the original threw ArrayIndexOutOfBoundsException, because W19's rewritten linearCombination returns 0 for them.",
+  "glue": {
+    "sources": [],
+    "classes": [],
+    "rewrites": {
+      "org.apache.commons.math3.util.MathArrays": {
+        "public static double safeNorm(double[] v)": "if (v == null) {\n    throw new org.apache.commons.math3.exception.NullArgumentException();\n}\nreturn Norms.safe(v);",
+        "public static double cosAngle(double[] v1, double[] v2)": "if (v1 == null || v2 == null) {\n    throw new org.apache.commons.math3.exception.NullArgumentException();\n}\n// linearCombination checks the lengths first, as in the original\nfinal double dot = linearCombination(v1, v2);\nreturn dot / (Norms.safe(v1) * Norms.safe(v2));"
+      }
+    }
+  },
+  "children": {
+    "N58": {
+      "interface": [
+        "org.apache.commons.math3.util.Norms.safe([D)D"
+      ],
+      "owns": [
+        "the 2-norm of a double array, guarded against overflow and underflow (MINPACK's enorm)"
+      ],
+      "contract": {
+        "lean": "contracts/Norms.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean"
+        ],
+        "cases": "contracts/norms.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Norms.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.util.Norms"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/NormsOracle.java"
+    ],
+    "class": "examples.math3.w28.NormsOracle"
+  }
+}

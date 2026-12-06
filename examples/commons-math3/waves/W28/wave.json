@@ -1,0 +1,75 @@
+{
+  "_doc": "Wave W28 of the Commons Math system run: MathArrays.safeNorm and cosAngle.",
+  "name": "W28",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+      "org.apache.commons.math3.util.MathArrays.safeNorm([D)D"
+    ],
+    "types": [],
+    "observers": [],
+    "exceptions": []
+  },
+  "group": {
+    "oracle_class": "examples.math3.w28.NormOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R133": {
+      "lean": "statements/R133.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W19/lean/Lin.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+        "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D"
+      ],
+      "evidence": [
+        "E2701",
+        "E2702",
+        "E1801"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w28/NormOracle.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E2701",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        639,
+        698
+      ],
+      "quote": "Returns the Cartesian norm (2-norm), handling both overflow and underflow. Translation of the minpack enorm subroutine. \u2026 @param v Vector of doubles. @return the 2-norm of the vector. @since 2.2"
+    },
+    {
+      "id": "E2702",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        248,
+        255
+      ],
+      "quote": "Calculates the cosine of the angle between two vectors. @param v1 Cartesian coordinates of the first vector. @param v2 Cartesian coordinates of the second vector. @return the cosine of the angle between the vectors. @since 3.6"
+    }
+  ],
+  "observations": {
+    "MathArrays.safeNorm and cosAngle (W28)": {
+      "value": "pinned bit for bit: MINPACK's enorm as the original translates it; cosAngle is the accurate sum of products over the product of the two norms",
+      "exception type": "pinned exactly: DimensionMismatchException for two lengths (cosAngle)",
+      "open": "null arrays, two empty arrays for cosAngle, the exact sum where the accurate one overflows with finite factors (as W19), the bits of a NaN result",
+      "exception message": "free (unobservable channel)",
+      "effects": "none on the arguments"
+    }
+  }
+}

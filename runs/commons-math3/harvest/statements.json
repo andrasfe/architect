@@ -81,6 +81,10 @@
       "cases": "harvest/waves/W27/cases.json",
       "oracle_class": "examples.math3.w27.ModeOracle"
     },
+    "W28": {
+      "cases": "harvest/waves/W28/cases.json",
+      "oracle_class": "examples.math3.w28.NormOracle"
+    },
     "W3": {
       "cases": "harvest/waves/W3/cases.json",
       "oracle_class": "examples.math3.w3.BigOracle"
@@ -1061,6 +1065,30 @@
       "lean": "harvest/waves/W27/statements/R132.lean",
       "oracle_sources": [
         "harvest/waves/W27/oracle/examples/math3/w27/ModeOracle.java"
+      ]
+    },
+    "R133": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W19/lean/Lin.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+        "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D"
+      ],
+      "evidence": [
+        "E2701",
+        "E2702",
+        "E1801"
+      ],
+      "group": "W28",
+      "lean": "harvest/waves/W28/statements/R133.lean",
+      "oracle_sources": [
+        "harvest/waves/W28/oracle/examples/math3/w28/NormOracle.java"
       ]
     },
     "R14": {
