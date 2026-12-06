@@ -118,6 +118,13 @@
     "open": "without weights, a slice end beyond the int range; with weights, a slice outside the arrays (some MathIllegalArgumentException or ArrayIndexOutOfBoundsException) and an empty slice (MathIllegalArgumentException exactly, or a boolean)",
     "value": "pinned: true for a valid slice, false for an empty one unless allowEmpty (no weights); true for a nonempty valid slice with admissible weights and one positive"
   },
+  "MathUtils.copySign byte and short (W31)": {
+    "effects": "none",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: MathArithmeticException for the minimum value with a sign >= 0",
+    "open": "nothing",
+    "value": "pinned: the byte or short"
+  },
   "MathUtils.hash (W30)": {
     "effects": "none on the argument",
     "exception message": "none",
@@ -153,6 +160,13 @@
     "exception type": "pinned exactly: MathArithmeticException for copySign of the minimum value with a non-negative sign, NotFiniteNumberException for an infinite or NaN value",
     "open": "maxUlps = 0 with the same double or the two zeros (the Javadoc counts -1 doubles between, so false; the code says true), checkFinite of a null array",
     "value": "pinned bit for bit (doubles as Double.equals, booleans and ints exactly; compareTo by the sign of its result): the distance in ulps on the bit patterns, |y - x| and the relative difference in Java double arithmetic, the reduce and representableDelta formulas"
+  },
+  "Precision float comparisons (W31)": {
+    "effects": "none",
+    "exception message": "none",
+    "exception type": "none",
+    "open": "maxUlps = 0 with the same float or the two zeros",
+    "value": "pinned: the boolean"
   },
   "Precision.round, MathUtils.normalizeAngle (W22)": {
     "effects": "none",

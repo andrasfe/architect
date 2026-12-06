@@ -1,0 +1,69 @@
+{
+  "kind": "split",
+  "rationale": "The float comparisons of Precision repeat the double ones of wave W9 on raw int bits, against two private constants and a sign mask, each built on another (equals(x, y, eps) on equals(x, y, 1) on equals(x, y, maxUlps)), and MathUtils.copySign on byte and short mixes the overflow rule with the arithmetic and words its message from LocalizedFormats. The split keeps the rules in the glue, visible in each entry (the NaN handling of the IncludingNaN variants, the copySign overflow, with the original's English wording through SignWording), and moves the arithmetic into one child with no state, N64, in two classes: FloatCloseness, the distance in ulps written out once (adjacent floats 1 apart, the two zeros 0 apart, computed in long so it holds for any maxUlps) and the absolute tolerance in float arithmetic; and NarrowSigns, the sign copy in int arithmetic, whose result the glue narrows back to byte or short. Results are the same bit for bit, also where the roots leave the outcome open (maxUlps = 0 for the same float or the two zeros): the child computes the original's distance for every maxUlps.",
+  "glue": {
+    "sources": [
+      "glue/SignWording.java"
+    ],
+    "classes": [
+      "org.apache.commons.math3.util.SignWording"
+    ],
+    "rewrites": {
+      "org.apache.commons.math3.util.Precision": {
+        "public static boolean equals(float x, float y)": "return FloatCloseness.withinUlps(x, y, 1);",
+        "public static boolean equalsIncludingNaN(float x, float y)": "if (Float.isNaN(x) || Float.isNaN(y)) {\n    return Float.isNaN(x) && Float.isNaN(y);\n}\nreturn FloatCloseness.withinUlps(x, y, 1);",
+        "public static boolean equals(float x, float y, float eps)": "return FloatCloseness.withinUlps(x, y, 1) || FloatCloseness.absWithin(x, y, eps);",
+        "public static boolean equalsIncludingNaN(float x, float y, float eps)": "if (Float.isNaN(x) && Float.isNaN(y)) {\n    return true;\n}\nreturn FloatCloseness.withinUlps(x, y, 1) || FloatCloseness.absWithin(x, y, eps);",
+        "public static boolean equals(final float x, final float y, final int maxUlps)": "return FloatCloseness.withinUlps(x, y, maxUlps);",
+        "public static boolean equalsIncludingNaN(float x, float y, int maxUlps)": "if (Float.isNaN(x) || Float.isNaN(y)) {\n    return Float.isNaN(x) && Float.isNaN(y);\n}\nreturn FloatCloseness.withinUlps(x, y, maxUlps);"
+      },
+      "org.apache.commons.math3.util.MathUtils": {
+        "public static byte copySign(byte magnitude, byte sign)": "if (magnitude == Byte.MIN_VALUE && sign >= 0) {\n    throw new MathArithmeticException(SignWording.OVERFLOW);\n}\nreturn (byte) NarrowSigns.signed(magnitude, sign);",
+        "public static short copySign(short magnitude, short sign)": "if (magnitude == Short.MIN_VALUE && sign >= 0) {\n    throw new MathArithmeticException(SignWording.OVERFLOW);\n}\nreturn (short) NarrowSigns.signed(magnitude, sign);"
+      }
+    }
+  },
+  "children": {
+    "N64": {
+      "interface": [
+        "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+        "org.apache.commons.math3.util.FloatCloseness.absWithin(FFF)Z",
+        "org.apache.commons.math3.util.NarrowSigns.signed(II)I"
+      ],
+      "owns": [
+        "comparison of floats in ulps and within an absolute tolerance",
+        "the sign copy of byte and short magnitudes"
+      ],
+      "contract": {
+        "lean": "contracts/Floats.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W9/lean/Cmp.lean",
+          "harvest/waves/W31/lean/Flt.lean"
+        ],
+        "cases": "contracts/children.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/FloatCloseness.java",
+          "witness/NarrowSigns.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.util.FloatCloseness",
+          "org.apache.commons.math3.util.NarrowSigns"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/ChildOracle.java"
+    ],
+    "class": "examples.math3.w31.ChildOracle"
+  }
+}

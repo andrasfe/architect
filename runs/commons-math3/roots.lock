@@ -1,7 +1,7 @@
 {
   "approval": {
     "by": "architect",
-    "digest": "32680fc8e6612ae302a6e9ea2115f980c031f84407bfa6813800193da8c09a2a",
+    "digest": "3c8c094265565ece38962f6687189bd5b78c69a06a9e7b124c2f84425e97f2d0",
     "policy": "automatic",
     "statements": {
       "R1": "ff617f231805e05862a4d4a9341f42489881f325f26252c2c6bbc2178a179933",
@@ -46,6 +46,9 @@
       "R134": "0f67945a9a307fc2a8e307bb29df40fb0590cca682611ad222dbe7e4df4e8fbe",
       "R135": "ebce4a19485da7f7eda2dd8927a7f5d03c08edfe06364a9519c432fcff9b40e1",
       "R136": "6f23b9ca3804b4340f76bab940370c5df70ff182573895a555e5dbfb4fce8454",
+      "R137": "8ab48df46aa06ad2e2938195fd9663ad61926247a0ca7fe74fa2c14e8bdbcac5",
+      "R138": "433e85c0dc09102072301ec305916221f8126736bc8f21333885ed09613432dc",
+      "R139": "e82255578530967c2ef8b0a936842ddf4cc509f2f4bbf468436b90318c63177a",
       "R14": "8ec95c907ac658be7dc6937ecf7bb0273c356627010ef773433342e440bd559a",
       "R15": "afc10f04ab1bc917e41d9a35cd35e6a8ac192046f8654b5a3a537ec1ad55b672",
       "R16": "ff2886eb86c9f89a783a3f1abe63dc72ed6b1e857fda54b211f9dc4ca2d9c6d2",
@@ -262,6 +265,10 @@
     {
       "cases": "harvest/waves/W30/cases.json",
       "oracle_class": "examples.math3.w30.SortHashOracle"
+    },
+    {
+      "cases": "harvest/waves/W31/cases.json",
+      "oracle_class": "examples.math3.w31.FloatOracle"
     }
   ],
   "channels": {
@@ -622,7 +629,15 @@
         "org.apache.commons.math3.util.MathArrays.sortInPlace([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;[[D)V",
         "org.apache.commons.math3.util.MathArrays.sortInPlace([D[[D)V",
         "org.apache.commons.math3.util.MathUtils.hash(D)I",
-        "org.apache.commons.math3.util.MathUtils.hash([D)I"
+        "org.apache.commons.math3.util.MathUtils.hash([D)I",
+        "org.apache.commons.math3.util.MathUtils.copySign(BB)B",
+        "org.apache.commons.math3.util.MathUtils.copySign(SS)S",
+        "org.apache.commons.math3.util.Precision.equals(FF)Z",
+        "org.apache.commons.math3.util.Precision.equals(FFF)Z",
+        "org.apache.commons.math3.util.Precision.equals(FFI)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FF)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FFF)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FFI)Z"
       ],
       "exceptions": [
         "org.apache.commons.math3.exception.MathArithmeticException",
@@ -916,6 +931,14 @@
       "E2903": "dd3e66e377d55e7c5b1b20ef8bf9bafce3861483045296bce3473c7edf039861",
       "E2904": "08e030481bf088d7bd58a49960abcea75bf22cbd998d5f6036a9ca8467c32576",
       "E3": "b310968355fe80160a22c9fc6ac0d670dde86a979fdda33bda47ec808f1cb705",
+      "E3001": "054688f8b1050656751a9fa1188f4880b60749efcab2f3c9e7ddcc28e87237fc",
+      "E3002": "72563d0c8cc4724c20b51148560fa687f9d6f32fcbfe49436fd6165c8805aefb",
+      "E3003": "c9c99c41925fc2c1860ff72f7c451d098c499191f8c95b89b09583187558e057",
+      "E3004": "d5b87dd56faa1b0eae1c96f9cac859c3f566d48c71ae52b0e2099bb84b88330b",
+      "E3005": "dcf2082b3110611d15bf5500efcb5d0fe6435698efddab8081c901fcfb65007e",
+      "E3006": "9748bb6bdcb8d389c000746414e8f4c6fb5a2da3a1660220cebd6fd91c95a0f3",
+      "E3007": "fe980eb961cd1a494f03372275e9f82150b6752fd8a8bb8c95ca0502d090eb98",
+      "E3008": "0752adaf58eaa1be2b328ce988e5984af4bc9d77e81137f5744add2859b73c39",
       "E301": "4ffedb459c5c0c31c5f735be4595ece7907f1d1a4060f407383babc15962b6d3",
       "E302": "0c850d518cd9d40a574b5e051198f03865e71c98d5e777170cae5b099a121580",
       "E303": "61a2c5160a1f65bea0b861516e3508a005b086b1e1b27ed01841c24f4ec235c7",
@@ -1070,7 +1093,7 @@
       "seed": 20261202
     }
   },
-  "decided_on": "e29c815188a1640374087c318af4278d842d9d14843ce399730f2c413373083f",
+  "decided_on": "57bc76e90ddda9fe0a657b242abf06b492bdc51494bde949053df84e2f043b8f",
   "digest_kind": "source-closure-v1",
   "harvest_gates": {
     "elaborate_statement": {
@@ -1284,6 +1307,14 @@
       "E2903": "ok",
       "E2904": "ok",
       "E3": "ok",
+      "E3001": "ok",
+      "E3002": "ok",
+      "E3003": "ok",
+      "E3004": "ok",
+      "E3005": "ok",
+      "E3006": "ok",
+      "E3007": "ok",
+      "E3008": "ok",
       "E301": "ok",
       "E302": "ok",
       "E303": "ok",
@@ -1540,6 +1571,13 @@
       "open": "without weights, a slice end beyond the int range; with weights, a slice outside the arrays (some MathIllegalArgumentException or ArrayIndexOutOfBoundsException) and an empty slice (MathIllegalArgumentException exactly, or a boolean)",
       "value": "pinned: true for a valid slice, false for an empty one unless allowEmpty (no weights); true for a nonempty valid slice with admissible weights and one positive"
     },
+    "MathUtils.copySign byte and short (W31)": {
+      "effects": "none",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned exactly: MathArithmeticException for the minimum value with a sign >= 0",
+      "open": "nothing",
+      "value": "pinned: the byte or short"
+    },
     "MathUtils.hash (W30)": {
       "effects": "none on the argument",
       "exception message": "none",
@@ -1575,6 +1613,13 @@
       "exception type": "pinned exactly: MathArithmeticException for copySign of the minimum value with a non-negative sign, NotFiniteNumberException for an infinite or NaN value",
       "open": "maxUlps = 0 with the same double or the two zeros (the Javadoc counts -1 doubles between, so false; the code says true), checkFinite of a null array",
       "value": "pinned bit for bit (doubles as Double.equals, booleans and ints exactly; compareTo by the sign of its result): the distance in ulps on the bit patterns, |y - x| and the relative difference in Java double arithmetic, the reduce and representableDelta formulas"
+    },
+    "Precision float comparisons (W31)": {
+      "effects": "none",
+      "exception message": "none",
+      "exception type": "none",
+      "open": "maxUlps = 0 with the same float or the two zeros",
+      "value": "pinned: the boolean"
     },
     "Precision.round, MathUtils.normalizeAngle (W22)": {
       "effects": "none",
@@ -2882,6 +2927,94 @@
       "oracle_class": "examples.math3.w30.SortHashOracle",
       "oracle_sources": [
         "harvest/waves/W30/oracle/examples/math3/w30/SortHashOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R137": {
+      "cases": "harvest/waves/W31/cases.json",
+      "check_digest": "28242f22c36258f01b0ce1a33750823d2588ec154805233b4c5f903cba4ce7fc",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W9/lean/Cmp.lean",
+        "harvest/waves/W31/lean/Flt.lean"
+      ],
+      "digest": "8ab48df46aa06ad2e2938195fd9663ad61926247a0ca7fe74fa2c14e8bdbcac5",
+      "entries": [
+        "org.apache.commons.math3.util.Precision.equals(FFI)Z",
+        "org.apache.commons.math3.util.Precision.equals(FF)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FFI)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FF)Z"
+      ],
+      "evidence": [
+        "E3005",
+        "E3001",
+        "E3006",
+        "E3002"
+      ],
+      "lean": "harvest/waves/W31/statements/R137.lean",
+      "oracle_class": "examples.math3.w31.FloatOracle",
+      "oracle_sources": [
+        "harvest/waves/W31/oracle/examples/math3/w31/FloatOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R138": {
+      "cases": "harvest/waves/W31/cases.json",
+      "check_digest": "28242f22c36258f01b0ce1a33750823d2588ec154805233b4c5f903cba4ce7fc",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W9/lean/Cmp.lean",
+        "harvest/waves/W31/lean/Flt.lean"
+      ],
+      "digest": "433e85c0dc09102072301ec305916221f8126736bc8f21333885ed09613432dc",
+      "entries": [
+        "org.apache.commons.math3.util.Precision.equals(FFF)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FFF)Z"
+      ],
+      "evidence": [
+        "E3003",
+        "E3004"
+      ],
+      "lean": "harvest/waves/W31/statements/R138.lean",
+      "oracle_class": "examples.math3.w31.FloatOracle",
+      "oracle_sources": [
+        "harvest/waves/W31/oracle/examples/math3/w31/FloatOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R139": {
+      "cases": "harvest/waves/W31/cases.json",
+      "check_digest": "28242f22c36258f01b0ce1a33750823d2588ec154805233b4c5f903cba4ce7fc",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W9/lean/Cmp.lean",
+        "harvest/waves/W31/lean/Flt.lean"
+      ],
+      "digest": "e82255578530967c2ef8b0a936842ddf4cc509f2f4bbf468436b90318c63177a",
+      "entries": [
+        "org.apache.commons.math3.util.MathUtils.copySign(BB)B",
+        "org.apache.commons.math3.util.MathUtils.copySign(SS)S"
+      ],
+      "evidence": [
+        "E3007",
+        "E3008"
+      ],
+      "lean": "harvest/waves/W31/statements/R139.lean",
+      "oracle_class": "examples.math3.w31.FloatOracle",
+      "oracle_sources": [
+        "harvest/waves/W31/oracle/examples/math3/w31/FloatOracle.java"
       ],
       "tier": "check"
     },

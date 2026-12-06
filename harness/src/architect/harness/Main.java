@@ -206,6 +206,9 @@ public final class Main {
             case 'D': return Double.longBitsToDouble(Long.parseUnsignedLong(s.substring(1), 16));
             case 'Z': return s.charAt(1) == '1';
             case 'C': return (char) Integer.parseInt(s.substring(1), 16);   // a char, as encode writes it (C%04x)
+            case 'W': return Float.intBitsToFloat(Integer.parseUnsignedInt(s.substring(1), 16));   // a float by its raw bits ('F' names a static field here)
+            case 'B': return Byte.parseByte(s.substring(1));     // a byte, as encode writes it
+            case 'H': return Short.parseShort(s.substring(1));   // a short, as encode writes it
             case 'G': return new java.math.BigInteger(s.substring(1));   // a BigInteger, in decimal
             case 'V': {
                 // an array argument: V<component descriptor>{e1,e2,...}, elements in this same

@@ -97,6 +97,10 @@
       "cases": "harvest/waves/W30/cases.json",
       "oracle_class": "examples.math3.w30.SortHashOracle"
     },
+    "W31": {
+      "cases": "harvest/waves/W31/cases.json",
+      "oracle_class": "examples.math3.w31.FloatOracle"
+    },
     "W4": {
       "cases": "harvest/waves/W4/cases.json",
       "oracle_class": "examples.math3.w4.ComplexOracle"
@@ -1170,6 +1174,82 @@
       "lean": "harvest/waves/W30/statements/R136.lean",
       "oracle_sources": [
         "harvest/waves/W30/oracle/examples/math3/w30/SortHashOracle.java"
+      ]
+    },
+    "R137": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W9/lean/Cmp.lean",
+        "harvest/waves/W31/lean/Flt.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.Precision.equals(FFI)Z",
+        "org.apache.commons.math3.util.Precision.equals(FF)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FFI)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FF)Z"
+      ],
+      "evidence": [
+        "E3005",
+        "E3001",
+        "E3006",
+        "E3002"
+      ],
+      "group": "W31",
+      "lean": "harvest/waves/W31/statements/R137.lean",
+      "oracle_sources": [
+        "harvest/waves/W31/oracle/examples/math3/w31/FloatOracle.java"
+      ]
+    },
+    "R138": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W9/lean/Cmp.lean",
+        "harvest/waves/W31/lean/Flt.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.Precision.equals(FFF)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FFF)Z"
+      ],
+      "evidence": [
+        "E3003",
+        "E3004"
+      ],
+      "group": "W31",
+      "lean": "harvest/waves/W31/statements/R138.lean",
+      "oracle_sources": [
+        "harvest/waves/W31/oracle/examples/math3/w31/FloatOracle.java"
+      ]
+    },
+    "R139": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W9/lean/Cmp.lean",
+        "harvest/waves/W31/lean/Flt.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathUtils.copySign(BB)B",
+        "org.apache.commons.math3.util.MathUtils.copySign(SS)S"
+      ],
+      "evidence": [
+        "E3007",
+        "E3008"
+      ],
+      "group": "W31",
+      "lean": "harvest/waves/W31/statements/R139.lean",
+      "oracle_sources": [
+        "harvest/waves/W31/oracle/examples/math3/w31/FloatOracle.java"
       ]
     },
     "R14": {

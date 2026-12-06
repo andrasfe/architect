@@ -1,0 +1,204 @@
+{
+  "_doc": "Wave W31 of the Commons Math system run: Precision's comparisons of floats (within ulps, within an absolute tolerance, with and without NaN) and MathUtils.copySign on byte and short, the float and narrow-integer variants that wave W9 left for later.",
+  "name": "W31",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.util.MathUtils.copySign(BB)B",
+      "org.apache.commons.math3.util.MathUtils.copySign(SS)S",
+      "org.apache.commons.math3.util.Precision.equals(FF)Z",
+      "org.apache.commons.math3.util.Precision.equals(FFF)Z",
+      "org.apache.commons.math3.util.Precision.equals(FFI)Z",
+      "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FF)Z",
+      "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FFF)Z",
+      "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FFI)Z"
+    ],
+    "types": [],
+    "observers": [],
+    "exceptions": []
+  },
+  "group": {
+    "oracle_class": "examples.math3.w31.FloatOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R137": {
+      "lean": "statements/R137.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W9/lean/Cmp.lean",
+        "lean/Flt.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.Precision.equals(FFI)Z",
+        "org.apache.commons.math3.util.Precision.equals(FF)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FFI)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FF)Z"
+      ],
+      "evidence": [
+        "E3005",
+        "E3001",
+        "E3006",
+        "E3002"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w31/FloatOracle.java"
+      ]
+    },
+    "R138": {
+      "lean": "statements/R138.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W9/lean/Cmp.lean",
+        "lean/Flt.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.Precision.equals(FFF)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FFF)Z"
+      ],
+      "evidence": [
+        "E3003",
+        "E3004"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w31/FloatOracle.java"
+      ]
+    },
+    "R139": {
+      "lean": "statements/R139.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W9/lean/Cmp.lean",
+        "lean/Flt.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathUtils.copySign(BB)B",
+        "org.apache.commons.math3.util.MathUtils.copySign(SS)S"
+      ],
+      "evidence": [
+        "E3007",
+        "E3008"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w31/FloatOracle.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E3001",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "lines": [
+        141,
+        148
+      ],
+      "quote": "Returns true iff they are equal as defined by {@link #equals(float,float,int) equals(x, y, 1)}. @param x first value @param y second value @return {@code true} if the values are equal."
+    },
+    {
+      "id": "E3002",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "lines": [
+        153,
+        161
+      ],
+      "quote": "Returns true if both arguments are NaN or they are equal as defined by {@link #equals(float,float) equals(x, y, 1)}. @param x first value @param y second value @return {@code true} if the values are equal or both are NaN. @since 2.2"
+    },
+    {
+      "id": "E3003",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "lines": [
+        166,
+        176
+      ],
+      "quote": "Returns true if the arguments are equal or within the range of allowed error (inclusive). Returns {@code false} if either of the arguments is NaN. @param x first value @param y second value @param eps the amount of absolute error to allow. @return {@code true} if the values are equal or within range of each other. @since 2.2"
+    },
+    {
+      "id": "E3004",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "lines": [
+        181,
+        191
+      ],
+      "quote": "Returns true if the arguments are both NaN, are equal, or are within the range of allowed error (inclusive). @param x first value @param y second value @param eps the amount of absolute error to allow. @return {@code true} if the values are equal or within range of each other, or both are NaN. @since 2.2"
+    },
+    {
+      "id": "E3005",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "lines": [
+        196,
+        213
+      ],
+      "quote": "Returns true if the arguments are equal or within the range of allowed error (inclusive). Two float numbers are considered equal if there are {@code (maxUlps - 1)} (or fewer) floating point numbers between them, i.e. two adjacent floating point numbers are considered equal. Adapted from <a href=\"http://randomascii.wordpress.com/2012/02/25/comparing-floating-point-numbers-2012-edition/\"> Bruce Dawson</a>. Returns {@code false} if either of the arguments is NaN. @param x first value @param y second value @param maxUlps {@code (maxUlps - 1)} is the number of floating point values between {@code x} and {@code y}. @return {@code true} if there are fewer than {@code maxUlps} floating point values between {@code x} and {@code y}. @since 2.2"
+    },
+    {
+      "id": "E3006",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "lines": [
+        247,
+        258
+      ],
+      "quote": "Returns true if the arguments are both NaN or if they are equal as defined by {@link #equals(float,float,int) equals(x, y, maxUlps)}. @param x first value @param y second value @param maxUlps {@code (maxUlps - 1)} is the number of floating point values between {@code x} and {@code y}. @return {@code true} if both arguments are NaN or if there are less than {@code maxUlps} floating point values between {@code x} and {@code y}. @since 2.2"
+    },
+    {
+      "id": "E3007",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathUtils.java",
+      "lines": [
+        158,
+        167
+      ],
+      "quote": "Returns the first argument with the sign of the second argument. @param magnitude Magnitude of the returned value. @param sign Sign of the returned value. @return a value with magnitude equal to {@code magnitude} and with the same sign as the {@code sign} argument. @throws MathArithmeticException if {@code magnitude == Byte.MIN_VALUE} and {@code sign >= 0}."
+    },
+    {
+      "id": "E3008",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathUtils.java",
+      "lines": [
+        181,
+        190
+      ],
+      "quote": "Returns the first argument with the sign of the second argument. @param magnitude Magnitude of the returned value. @param sign Sign of the returned value. @return a value with magnitude equal to {@code magnitude} and with the same sign as the {@code sign} argument. @throws MathArithmeticException if {@code magnitude == Short.MIN_VALUE} and {@code sign >= 0}."
+    }
+  ],
+  "observations": {
+    "Precision float comparisons (W31)": {
+      "value": "pinned: the boolean",
+      "exception type": "none",
+      "open": "maxUlps = 0 with the same float or the two zeros",
+      "exception message": "none",
+      "effects": "none"
+    },
+    "MathUtils.copySign byte and short (W31)": {
+      "value": "pinned: the byte or short",
+      "exception type": "pinned exactly: MathArithmeticException for the minimum value with a sign >= 0",
+      "open": "nothing",
+      "exception message": "free (unobservable channel)",
+      "effects": "none"
+    }
+  }
+}
