@@ -1,0 +1,1493 @@
+{
+ "_doc": "Cases for R131 (wave W26): StatUtils.percentile on null and arrays of length 0 to 6, 16, 25 and 40 (past KthSelector's small-array cutoff) drawn from zeros of both signs, NaN, both infinities, MAX_VALUE, subnormals, ties and ordinary values, on slices with begin -1 to 3 and MAX_VALUE and length -1 to 6 and MAX_VALUE, at p from 0, -0.0, subnormals, 1e-300, 25, 50, 75, 99.9, 100, one ulp above 100, NaN, -1, 101 and infinity. Written-out cases: every array whole at six p, inner slices, slice ends beyond the int range, null arrays for both forms, negative begin and length, a slice past the end, p 0 and NaN, the Javadoc's example {0, 1, 2, 3, 4, NaN}.",
+ "domain": {
+  "doubles": [
+   "0.0"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D4008000000000000}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D4008000000000000}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D4008000000000000}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D4008000000000000}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D4008000000000000}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D4008000000000000}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D8000000000000000}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D8000000000000000}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D8000000000000000}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D8000000000000000}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D8000000000000000}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D8000000000000000}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D8000000000000000,D0}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D8000000000000000,D0}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D8000000000000000,D0}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D8000000000000000,D0}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D8000000000000000,D0}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D8000000000000000,D0}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff8000000000000,D7ff8000000000000}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff8000000000000,D7ff8000000000000}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff8000000000000,D7ff8000000000000}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff8000000000000,D7ff8000000000000}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff8000000000000,D7ff8000000000000}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff8000000000000,D7ff8000000000000}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000,D4000000000000000}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000,D4000000000000000}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000,D4000000000000000}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000,D4000000000000000}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000,D4000000000000000}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000,D4000000000000000}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000,D4000000000000000}",
+    "I1",
+    "I2",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D4014000000000000,D3ff0000000000000,D4010000000000000,D4000000000000000,D4008000000000000}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D4014000000000000,D3ff0000000000000,D4010000000000000,D4000000000000000,D4008000000000000}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D4014000000000000,D3ff0000000000000,D4010000000000000,D4000000000000000,D4008000000000000}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D4014000000000000,D3ff0000000000000,D4010000000000000,D4000000000000000,D4008000000000000}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D4014000000000000,D3ff0000000000000,D4010000000000000,D4000000000000000,D4008000000000000}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D4014000000000000,D3ff0000000000000,D4010000000000000,D4000000000000000,D4008000000000000}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D",
+   "args": [
+    "VD{D4014000000000000,D3ff0000000000000,D4010000000000000,D4000000000000000,D4008000000000000}",
+    "I1",
+    "I4",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D4000000000000000}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D4000000000000000}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D4000000000000000}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D4000000000000000}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D4000000000000000}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D4000000000000000}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D4000000000000000}",
+    "I1",
+    "I3",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{Dfff0000000000000,D7ff0000000000000,D3ff0000000000000}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{Dfff0000000000000,D7ff0000000000000,D3ff0000000000000}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{Dfff0000000000000,D7ff0000000000000,D3ff0000000000000}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{Dfff0000000000000,D7ff0000000000000,D3ff0000000000000}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{Dfff0000000000000,D7ff0000000000000,D3ff0000000000000}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{Dfff0000000000000,D7ff0000000000000,D3ff0000000000000}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D",
+   "args": [
+    "VD{Dfff0000000000000,D7ff0000000000000,D3ff0000000000000}",
+    "I1",
+    "I2",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff0000000000000,D7ff8000000000000}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff0000000000000,D7ff8000000000000}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff0000000000000,D7ff8000000000000}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff0000000000000,D7ff8000000000000}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff0000000000000,D7ff8000000000000}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7ff0000000000000,D7ff8000000000000}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{Dffefffffffffffff,D7fefffffffffffff,D0}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{Dffefffffffffffff,D7fefffffffffffff,D0}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{Dffefffffffffffff,D7fefffffffffffff,D0}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{Dffefffffffffffff,D7fefffffffffffff,D0}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{Dffefffffffffffff,D7fefffffffffffff,D0}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{Dffefffffffffffff,D7fefffffffffffff,D0}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D",
+   "args": [
+    "VD{Dffefffffffffffff,D7fefffffffffffff,D0}",
+    "I1",
+    "I2",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a,D3fe0000000000000,D3fe3333333333333}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a,D3fe0000000000000,D3fe3333333333333}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a,D3fe0000000000000,D3fe3333333333333}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a,D3fe0000000000000,D3fe3333333333333}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a,D3fe0000000000000,D3fe3333333333333}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a,D3fe0000000000000,D3fe3333333333333}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D",
+   "args": [
+    "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a,D3fe0000000000000,D3fe3333333333333}",
+    "I1",
+    "I5",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D4008000000000000,D7ff8000000000000,Dbff0000000000000,D7ff8000000000000,D4000000000000000}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D4008000000000000,D7ff8000000000000,Dbff0000000000000,D7ff8000000000000,D4000000000000000}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D4008000000000000,D7ff8000000000000,Dbff0000000000000,D7ff8000000000000,D4000000000000000}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D4008000000000000,D7ff8000000000000,Dbff0000000000000,D7ff8000000000000,D4000000000000000}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D4008000000000000,D7ff8000000000000,Dbff0000000000000,D7ff8000000000000,D4000000000000000}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D4008000000000000,D7ff8000000000000,Dbff0000000000000,D7ff8000000000000,D4000000000000000}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D",
+   "args": [
+    "VD{D4008000000000000,D7ff8000000000000,Dbff0000000000000,D7ff8000000000000,D4000000000000000}",
+    "I1",
+    "I4",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D8000000000000000,D8000000000000000,D0,D0}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D8000000000000000,D8000000000000000,D0,D0}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D8000000000000000,D8000000000000000,D0,D0}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D8000000000000000,D8000000000000000,D0,D0}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D8000000000000000,D8000000000000000,D0,D0}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D8000000000000000,D8000000000000000,D0,D0}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D",
+   "args": [
+    "VD{D8000000000000000,D8000000000000000,D0,D0}",
+    "I1",
+    "I3",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D1,D8000000000000001}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D1,D8000000000000001}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D1,D8000000000000001}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D1,D8000000000000001}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D1,D8000000000000001}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D1,D8000000000000001}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D1,D8000000000000001}",
+    "I1",
+    "I2",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D401c000000000000,Dc004000000000000,D400a000000000000,D0,D4026000000000000,Dc020000000000000}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D401c000000000000,Dc004000000000000,D400a000000000000,D0,D4026000000000000,Dc020000000000000}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D401c000000000000,Dc004000000000000,D400a000000000000,D0,D4026000000000000,Dc020000000000000}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D401c000000000000,Dc004000000000000,D400a000000000000,D0,D4026000000000000,Dc020000000000000}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D401c000000000000,Dc004000000000000,D400a000000000000,D0,D4026000000000000,Dc020000000000000}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D401c000000000000,Dc004000000000000,D400a000000000000,D0,D4026000000000000,Dc020000000000000}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D",
+   "args": [
+    "VD{D401c000000000000,Dc004000000000000,D400a000000000000,D0,D4026000000000000,Dc020000000000000}",
+    "I1",
+    "I5",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D0,D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000,D7ff8000000000000}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D0,D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000,D7ff8000000000000}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D0,D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000,D7ff8000000000000}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D0,D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000,D7ff8000000000000}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D0,D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000,D7ff8000000000000}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D0,D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000,D7ff8000000000000}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D",
+   "args": [
+    "VD{D0,D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000,D7ff8000000000000}",
+    "I1",
+    "I5",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{Dc008000000000000,Dc008000000000000,D4010000000000000,D4020000000000000,Dc020000000000000,Dc014000000000000,D4018000000000000,Dc020000000000000,D401c000000000000,Dc010000000000000,D4010000000000000,Dc000000000000000,D4010000000000000,Dc008000000000000,Dc022000000000000,Dc000000000000000}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{Dc008000000000000,Dc008000000000000,D4010000000000000,D4020000000000000,Dc020000000000000,Dc014000000000000,D4018000000000000,Dc020000000000000,D401c000000000000,Dc010000000000000,D4010000000000000,Dc000000000000000,D4010000000000000,Dc008000000000000,Dc022000000000000,Dc000000000000000}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{Dc008000000000000,Dc008000000000000,D4010000000000000,D4020000000000000,Dc020000000000000,Dc014000000000000,D4018000000000000,Dc020000000000000,D401c000000000000,Dc010000000000000,D4010000000000000,Dc000000000000000,D4010000000000000,Dc008000000000000,Dc022000000000000,Dc000000000000000}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{Dc008000000000000,Dc008000000000000,D4010000000000000,D4020000000000000,Dc020000000000000,Dc014000000000000,D4018000000000000,Dc020000000000000,D401c000000000000,Dc010000000000000,D4010000000000000,Dc000000000000000,D4010000000000000,Dc008000000000000,Dc022000000000000,Dc000000000000000}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{Dc008000000000000,Dc008000000000000,D4010000000000000,D4020000000000000,Dc020000000000000,Dc014000000000000,D4018000000000000,Dc020000000000000,D401c000000000000,Dc010000000000000,D4010000000000000,Dc000000000000000,D4010000000000000,Dc008000000000000,Dc022000000000000,Dc000000000000000}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{Dc008000000000000,Dc008000000000000,D4010000000000000,D4020000000000000,Dc020000000000000,Dc014000000000000,D4018000000000000,Dc020000000000000,D401c000000000000,Dc010000000000000,D4010000000000000,Dc000000000000000,D4010000000000000,Dc008000000000000,Dc022000000000000,Dc000000000000000}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D",
+   "args": [
+    "VD{Dc008000000000000,Dc008000000000000,D4010000000000000,D4020000000000000,Dc020000000000000,Dc014000000000000,D4018000000000000,Dc020000000000000,D401c000000000000,Dc010000000000000,D4010000000000000,Dc000000000000000,D4010000000000000,Dc008000000000000,Dc022000000000000,Dc000000000000000}",
+    "I1",
+    "I15",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D0,D0,D3ff0000000000000,D400c000000000000,Dfff0000000000000,D7ff0000000000000,D3ff0000000000000,D7ff8000000000000,D7ff8000000000000,D4000000000000000,D8000000000000000,D7ff8000000000000,D7ff8000000000000,D400c000000000000,D7ff0000000000000,D7ff0000000000000,Dfff0000000000000,Dfff0000000000000,D3ff0000000000000,D7ff8000000000000,D4000000000000000,D3ff0000000000000,Dfff0000000000000,Dfff0000000000000,D0}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D0,D0,D3ff0000000000000,D400c000000000000,Dfff0000000000000,D7ff0000000000000,D3ff0000000000000,D7ff8000000000000,D7ff8000000000000,D4000000000000000,D8000000000000000,D7ff8000000000000,D7ff8000000000000,D400c000000000000,D7ff0000000000000,D7ff0000000000000,Dfff0000000000000,Dfff0000000000000,D3ff0000000000000,D7ff8000000000000,D4000000000000000,D3ff0000000000000,Dfff0000000000000,Dfff0000000000000,D0}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D0,D0,D3ff0000000000000,D400c000000000000,Dfff0000000000000,D7ff0000000000000,D3ff0000000000000,D7ff8000000000000,D7ff8000000000000,D4000000000000000,D8000000000000000,D7ff8000000000000,D7ff8000000000000,D400c000000000000,D7ff0000000000000,D7ff0000000000000,Dfff0000000000000,Dfff0000000000000,D3ff0000000000000,D7ff8000000000000,D4000000000000000,D3ff0000000000000,Dfff0000000000000,Dfff0000000000000,D0}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D0,D0,D3ff0000000000000,D400c000000000000,Dfff0000000000000,D7ff0000000000000,D3ff0000000000000,D7ff8000000000000,D7ff8000000000000,D4000000000000000,D8000000000000000,D7ff8000000000000,D7ff8000000000000,D400c000000000000,D7ff0000000000000,D7ff0000000000000,Dfff0000000000000,Dfff0000000000000,D3ff0000000000000,D7ff8000000000000,D4000000000000000,D3ff0000000000000,Dfff0000000000000,Dfff0000000000000,D0}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D0,D0,D3ff0000000000000,D400c000000000000,Dfff0000000000000,D7ff0000000000000,D3ff0000000000000,D7ff8000000000000,D7ff8000000000000,D4000000000000000,D8000000000000000,D7ff8000000000000,D7ff8000000000000,D400c000000000000,D7ff0000000000000,D7ff0000000000000,Dfff0000000000000,Dfff0000000000000,D3ff0000000000000,D7ff8000000000000,D4000000000000000,D3ff0000000000000,Dfff0000000000000,Dfff0000000000000,D0}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D0,D0,D3ff0000000000000,D400c000000000000,Dfff0000000000000,D7ff0000000000000,D3ff0000000000000,D7ff8000000000000,D7ff8000000000000,D4000000000000000,D8000000000000000,D7ff8000000000000,D7ff8000000000000,D400c000000000000,D7ff0000000000000,D7ff0000000000000,Dfff0000000000000,Dfff0000000000000,D3ff0000000000000,D7ff8000000000000,D4000000000000000,D3ff0000000000000,Dfff0000000000000,Dfff0000000000000,D0}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D",
+   "args": [
+    "VD{D0,D0,D3ff0000000000000,D400c000000000000,Dfff0000000000000,D7ff0000000000000,D3ff0000000000000,D7ff8000000000000,D7ff8000000000000,D4000000000000000,D8000000000000000,D7ff8000000000000,D7ff8000000000000,D400c000000000000,D7ff0000000000000,D7ff0000000000000,Dfff0000000000000,Dfff0000000000000,D3ff0000000000000,D7ff8000000000000,D4000000000000000,D3ff0000000000000,Dfff0000000000000,Dfff0000000000000,D0}",
+    "I1",
+    "I24",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{Dc08b9154a9c925d0,Dc08a91bf016457f7,D405678047dca7920,D407ac2f38daca3b8,Dc08c74050b41fa87,Dc0674fee032fa6d8,Dc0704105950f5398,D40819278fa5e6faa,D408ea6fdcd0254ba,Dc0899696b0234f92,D4055d80ef96ca490,Dc088bd0976e18357,D4081bbd7ccca0d10,D408ba37906f8f344,D4079cf348c058070,D406462a7f616a410,Dc08cb79da93f6c56,Dc0893bcad3d912c4,Dc08045323a7d6ccc,Dc08a243913bda8ab,Dc086e36e529290f3,D408cb5045dd8ef78,Dc0730275d99e3534,D40896dbe41bf12be,D40804d5c3caa1358,D40813669e63e5d38,D4089cdbe2e43e222,D4078bd2369b103f0,Dc0730b4f40bb15d0,Dc04e5446fa9e7650,Dc06b7b6eb6c800a8,Dc08d3b44e3b30325,Dc08c7e987fd02037,D4060e5fe58c13ae0,D4046bd9d8cf13b40,D408d86d2c691da72,D406e26f1eb86ca40,D4083eb02b35fe9ee,Dc0477e42dcd76de0,D406480f7213847a8}",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{Dc08b9154a9c925d0,Dc08a91bf016457f7,D405678047dca7920,D407ac2f38daca3b8,Dc08c74050b41fa87,Dc0674fee032fa6d8,Dc0704105950f5398,D40819278fa5e6faa,D408ea6fdcd0254ba,Dc0899696b0234f92,D4055d80ef96ca490,Dc088bd0976e18357,D4081bbd7ccca0d10,D408ba37906f8f344,D4079cf348c058070,D406462a7f616a410,Dc08cb79da93f6c56,Dc0893bcad3d912c4,Dc08045323a7d6ccc,Dc08a243913bda8ab,Dc086e36e529290f3,D408cb5045dd8ef78,Dc0730275d99e3534,D40896dbe41bf12be,D40804d5c3caa1358,D40813669e63e5d38,D4089cdbe2e43e222,D4078bd2369b103f0,Dc0730b4f40bb15d0,Dc04e5446fa9e7650,Dc06b7b6eb6c800a8,Dc08d3b44e3b30325,Dc08c7e987fd02037,D4060e5fe58c13ae0,D4046bd9d8cf13b40,D408d86d2c691da72,D406e26f1eb86ca40,D4083eb02b35fe9ee,Dc0477e42dcd76de0,D406480f7213847a8}",
+    "D4039000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{Dc08b9154a9c925d0,Dc08a91bf016457f7,D405678047dca7920,D407ac2f38daca3b8,Dc08c74050b41fa87,Dc0674fee032fa6d8,Dc0704105950f5398,D40819278fa5e6faa,D408ea6fdcd0254ba,Dc0899696b0234f92,D4055d80ef96ca490,Dc088bd0976e18357,D4081bbd7ccca0d10,D408ba37906f8f344,D4079cf348c058070,D406462a7f616a410,Dc08cb79da93f6c56,Dc0893bcad3d912c4,Dc08045323a7d6ccc,Dc08a243913bda8ab,Dc086e36e529290f3,D408cb5045dd8ef78,Dc0730275d99e3534,D40896dbe41bf12be,D40804d5c3caa1358,D40813669e63e5d38,D4089cdbe2e43e222,D4078bd2369b103f0,Dc0730b4f40bb15d0,Dc04e5446fa9e7650,Dc06b7b6eb6c800a8,Dc08d3b44e3b30325,Dc08c7e987fd02037,D4060e5fe58c13ae0,D4046bd9d8cf13b40,D408d86d2c691da72,D406e26f1eb86ca40,D4083eb02b35fe9ee,Dc0477e42dcd76de0,D406480f7213847a8}",
+    "D4052c00000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{Dc08b9154a9c925d0,Dc08a91bf016457f7,D405678047dca7920,D407ac2f38daca3b8,Dc08c74050b41fa87,Dc0674fee032fa6d8,Dc0704105950f5398,D40819278fa5e6faa,D408ea6fdcd0254ba,Dc0899696b0234f92,D4055d80ef96ca490,Dc088bd0976e18357,D4081bbd7ccca0d10,D408ba37906f8f344,D4079cf348c058070,D406462a7f616a410,Dc08cb79da93f6c56,Dc0893bcad3d912c4,Dc08045323a7d6ccc,Dc08a243913bda8ab,Dc086e36e529290f3,D408cb5045dd8ef78,Dc0730275d99e3534,D40896dbe41bf12be,D40804d5c3caa1358,D40813669e63e5d38,D4089cdbe2e43e222,D4078bd2369b103f0,Dc0730b4f40bb15d0,Dc04e5446fa9e7650,Dc06b7b6eb6c800a8,Dc08d3b44e3b30325,Dc08c7e987fd02037,D4060e5fe58c13ae0,D4046bd9d8cf13b40,D408d86d2c691da72,D406e26f1eb86ca40,D4083eb02b35fe9ee,Dc0477e42dcd76de0,D406480f7213847a8}",
+    "D4059000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{Dc08b9154a9c925d0,Dc08a91bf016457f7,D405678047dca7920,D407ac2f38daca3b8,Dc08c74050b41fa87,Dc0674fee032fa6d8,Dc0704105950f5398,D40819278fa5e6faa,D408ea6fdcd0254ba,Dc0899696b0234f92,D4055d80ef96ca490,Dc088bd0976e18357,D4081bbd7ccca0d10,D408ba37906f8f344,D4079cf348c058070,D406462a7f616a410,Dc08cb79da93f6c56,Dc0893bcad3d912c4,Dc08045323a7d6ccc,Dc08a243913bda8ab,Dc086e36e529290f3,D408cb5045dd8ef78,Dc0730275d99e3534,D40896dbe41bf12be,D40804d5c3caa1358,D40813669e63e5d38,D4089cdbe2e43e222,D4078bd2369b103f0,Dc0730b4f40bb15d0,Dc04e5446fa9e7650,Dc06b7b6eb6c800a8,Dc08d3b44e3b30325,Dc08c7e987fd02037,D4060e5fe58c13ae0,D4046bd9d8cf13b40,D408d86d2c691da72,D406e26f1eb86ca40,D4083eb02b35fe9ee,Dc0477e42dcd76de0,D406480f7213847a8}",
+    "D1a56e1fc2f8f359"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{Dc08b9154a9c925d0,Dc08a91bf016457f7,D405678047dca7920,D407ac2f38daca3b8,Dc08c74050b41fa87,Dc0674fee032fa6d8,Dc0704105950f5398,D40819278fa5e6faa,D408ea6fdcd0254ba,Dc0899696b0234f92,D4055d80ef96ca490,Dc088bd0976e18357,D4081bbd7ccca0d10,D408ba37906f8f344,D4079cf348c058070,D406462a7f616a410,Dc08cb79da93f6c56,Dc0893bcad3d912c4,Dc08045323a7d6ccc,Dc08a243913bda8ab,Dc086e36e529290f3,D408cb5045dd8ef78,Dc0730275d99e3534,D40896dbe41bf12be,D40804d5c3caa1358,D40813669e63e5d38,D4089cdbe2e43e222,D4078bd2369b103f0,Dc0730b4f40bb15d0,Dc04e5446fa9e7650,Dc06b7b6eb6c800a8,Dc08d3b44e3b30325,Dc08c7e987fd02037,D4060e5fe58c13ae0,D4046bd9d8cf13b40,D408d86d2c691da72,D406e26f1eb86ca40,D4083eb02b35fe9ee,Dc0477e42dcd76de0,D406480f7213847a8}",
+    "D4058f9999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D",
+   "args": [
+    "VD{Dc08b9154a9c925d0,Dc08a91bf016457f7,D405678047dca7920,D407ac2f38daca3b8,Dc08c74050b41fa87,Dc0674fee032fa6d8,Dc0704105950f5398,D40819278fa5e6faa,D408ea6fdcd0254ba,Dc0899696b0234f92,D4055d80ef96ca490,Dc088bd0976e18357,D4081bbd7ccca0d10,D408ba37906f8f344,D4079cf348c058070,D406462a7f616a410,Dc08cb79da93f6c56,Dc0893bcad3d912c4,Dc08045323a7d6ccc,Dc08a243913bda8ab,Dc086e36e529290f3,D408cb5045dd8ef78,Dc0730275d99e3534,D40896dbe41bf12be,D40804d5c3caa1358,D40813669e63e5d38,D4089cdbe2e43e222,D4078bd2369b103f0,Dc0730b4f40bb15d0,Dc04e5446fa9e7650,Dc06b7b6eb6c800a8,Dc08d3b44e3b30325,Dc08c7e987fd02037,D4060e5fe58c13ae0,D4046bd9d8cf13b40,D408d86d2c691da72,D406e26f1eb86ca40,D4083eb02b35fe9ee,Dc0477e42dcd76de0,D406480f7213847a8}",
+    "I1",
+    "I39",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "I1",
+    "I2147483647",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "I2147483647",
+    "I1",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "N",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D",
+   "args": [
+    "N",
+    "I0",
+    "I0",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "I-1",
+    "I1",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I-1",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "I1",
+    "I2",
+    "D4049000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "D0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "D7ff8000000000000"
+   ]
+  }
+ ],
+ "samples_per_entry": 700,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D",
+   "args": [
+    {
+     "one_of": [
+      "N",
+      "VD{}",
+      "VD{D4008000000000000}",
+      "VD{D7ff8000000000000}",
+      "VD{D8000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000}",
+      "VD{D4000000000000000,D3ff0000000000000}",
+      "VD{D0,D8000000000000000}",
+      "VD{D8000000000000000,D0}",
+      "VD{D3ff0000000000000,D7ff8000000000000}",
+      "VD{D7ff8000000000000,D7ff8000000000000}",
+      "VD{D7ff8000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D4014000000000000,D3ff0000000000000,D4010000000000000,D4000000000000000,D4008000000000000}",
+      "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D7ff0000000000000,Dfff0000000000000}",
+      "VD{Dfff0000000000000,D7ff0000000000000,D3ff0000000000000}",
+      "VD{D7ff0000000000000,D7ff8000000000000}",
+      "VD{D7fefffffffffffff,D7fefffffffffffff}",
+      "VD{Dffefffffffffffff,D7fefffffffffffff,D0}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a,D3fe0000000000000,D3fe3333333333333}",
+      "VD{D4008000000000000,D7ff8000000000000,Dbff0000000000000,D7ff8000000000000,D4000000000000000}",
+      "VD{D8000000000000000,D8000000000000000,D0,D0}",
+      "VD{D1a56e1fc2f8f359,D1,D8000000000000001}",
+      "VD{D401c000000000000,Dc004000000000000,D400a000000000000,D0,D4026000000000000,Dc020000000000000}",
+      "VD{D0,D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000,D7ff8000000000000}",
+      "VD{Dc008000000000000,Dc008000000000000,D4010000000000000,D4020000000000000,Dc020000000000000,Dc014000000000000,D4018000000000000,Dc020000000000000,D401c000000000000,Dc010000000000000,D4010000000000000,Dc000000000000000,D4010000000000000,Dc008000000000000,Dc022000000000000,Dc000000000000000}",
+      "VD{D0,D0,D3ff0000000000000,D400c000000000000,Dfff0000000000000,D7ff0000000000000,D3ff0000000000000,D7ff8000000000000,D7ff8000000000000,D4000000000000000,D8000000000000000,D7ff8000000000000,D7ff8000000000000,D400c000000000000,D7ff0000000000000,D7ff0000000000000,Dfff0000000000000,Dfff0000000000000,D3ff0000000000000,D7ff8000000000000,D4000000000000000,D3ff0000000000000,Dfff0000000000000,Dfff0000000000000,D0}",
+      "VD{Dc08b9154a9c925d0,Dc08a91bf016457f7,D405678047dca7920,D407ac2f38daca3b8,Dc08c74050b41fa87,Dc0674fee032fa6d8,Dc0704105950f5398,D40819278fa5e6faa,D408ea6fdcd0254ba,Dc0899696b0234f92,D4055d80ef96ca490,Dc088bd0976e18357,D4081bbd7ccca0d10,D408ba37906f8f344,D4079cf348c058070,D406462a7f616a410,Dc08cb79da93f6c56,Dc0893bcad3d912c4,Dc08045323a7d6ccc,Dc08a243913bda8ab,Dc086e36e529290f3,D408cb5045dd8ef78,Dc0730275d99e3534,D40896dbe41bf12be,D40804d5c3caa1358,D40813669e63e5d38,D4089cdbe2e43e222,D4078bd2369b103f0,Dc0730b4f40bb15d0,Dc04e5446fa9e7650,Dc06b7b6eb6c800a8,Dc08d3b44e3b30325,Dc08c7e987fd02037,D4060e5fe58c13ae0,D4046bd9d8cf13b40,D408d86d2c691da72,D406e26f1eb86ca40,D4083eb02b35fe9ee,Dc0477e42dcd76de0,D406480f7213847a8}"
+     ]
+    },
+    {
+     "one_of": [
+      "I-1",
+      "I0",
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I2147483647"
+     ]
+    },
+    {
+     "one_of": [
+      "I-1",
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I2147483647"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D4059000000000000",
+      "D1a56e1fc2f8f359",
+      "D1",
+      "D4049000000000000",
+      "D4039000000000000",
+      "D4052c00000000000",
+      "D4058f9999999999a",
+      "D4024000000000000",
+      "D4056800000000000",
+      "D4040a66666666666",
+      "D4059000000000001",
+      "D7ff8000000000000",
+      "Dbff0000000000000",
+      "D4059400000000000",
+      "D7ff0000000000000"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+   "args": [
+    {
+     "one_of": [
+      "N",
+      "VD{}",
+      "VD{D4008000000000000}",
+      "VD{D7ff8000000000000}",
+      "VD{D8000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000}",
+      "VD{D4000000000000000,D3ff0000000000000}",
+      "VD{D0,D8000000000000000}",
+      "VD{D8000000000000000,D0}",
+      "VD{D3ff0000000000000,D7ff8000000000000}",
+      "VD{D7ff8000000000000,D7ff8000000000000}",
+      "VD{D7ff8000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D4014000000000000,D3ff0000000000000,D4010000000000000,D4000000000000000,D4008000000000000}",
+      "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D7ff0000000000000,Dfff0000000000000}",
+      "VD{Dfff0000000000000,D7ff0000000000000,D3ff0000000000000}",
+      "VD{D7ff0000000000000,D7ff8000000000000}",
+      "VD{D7fefffffffffffff,D7fefffffffffffff}",
+      "VD{Dffefffffffffffff,D7fefffffffffffff,D0}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a,D3fe0000000000000,D3fe3333333333333}",
+      "VD{D4008000000000000,D7ff8000000000000,Dbff0000000000000,D7ff8000000000000,D4000000000000000}",
+      "VD{D8000000000000000,D8000000000000000,D0,D0}",
+      "VD{D1a56e1fc2f8f359,D1,D8000000000000001}",
+      "VD{D401c000000000000,Dc004000000000000,D400a000000000000,D0,D4026000000000000,Dc020000000000000}",
+      "VD{D0,D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000,D7ff8000000000000}",
+      "VD{Dc008000000000000,Dc008000000000000,D4010000000000000,D4020000000000000,Dc020000000000000,Dc014000000000000,D4018000000000000,Dc020000000000000,D401c000000000000,Dc010000000000000,D4010000000000000,Dc000000000000000,D4010000000000000,Dc008000000000000,Dc022000000000000,Dc000000000000000}",
+      "VD{D0,D0,D3ff0000000000000,D400c000000000000,Dfff0000000000000,D7ff0000000000000,D3ff0000000000000,D7ff8000000000000,D7ff8000000000000,D4000000000000000,D8000000000000000,D7ff8000000000000,D7ff8000000000000,D400c000000000000,D7ff0000000000000,D7ff0000000000000,Dfff0000000000000,Dfff0000000000000,D3ff0000000000000,D7ff8000000000000,D4000000000000000,D3ff0000000000000,Dfff0000000000000,Dfff0000000000000,D0}",
+      "VD{Dc08b9154a9c925d0,Dc08a91bf016457f7,D405678047dca7920,D407ac2f38daca3b8,Dc08c74050b41fa87,Dc0674fee032fa6d8,Dc0704105950f5398,D40819278fa5e6faa,D408ea6fdcd0254ba,Dc0899696b0234f92,D4055d80ef96ca490,Dc088bd0976e18357,D4081bbd7ccca0d10,D408ba37906f8f344,D4079cf348c058070,D406462a7f616a410,Dc08cb79da93f6c56,Dc0893bcad3d912c4,Dc08045323a7d6ccc,Dc08a243913bda8ab,Dc086e36e529290f3,D408cb5045dd8ef78,Dc0730275d99e3534,D40896dbe41bf12be,D40804d5c3caa1358,D40813669e63e5d38,D4089cdbe2e43e222,D4078bd2369b103f0,Dc0730b4f40bb15d0,Dc04e5446fa9e7650,Dc06b7b6eb6c800a8,Dc08d3b44e3b30325,Dc08c7e987fd02037,D4060e5fe58c13ae0,D4046bd9d8cf13b40,D408d86d2c691da72,D406e26f1eb86ca40,D4083eb02b35fe9ee,Dc0477e42dcd76de0,D406480f7213847a8}"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D4059000000000000",
+      "D1a56e1fc2f8f359",
+      "D1",
+      "D4049000000000000",
+      "D4039000000000000",
+      "D4052c00000000000",
+      "D4058f9999999999a",
+      "D4024000000000000",
+      "D4056800000000000",
+      "D4040a66666666666",
+      "D4059000000000001",
+      "D7ff8000000000000",
+      "Dbff0000000000000",
+      "D4059400000000000",
+      "D7ff0000000000000"
+     ]
+    }
+   ]
+  }
+ ]
+}

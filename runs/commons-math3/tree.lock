@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "hybrid": 51,
+  "hybrid": 53,
   "nodes": {
     "N0": {
       "contract": {
@@ -42,6 +42,7 @@
           "R129",
           "R13",
           "R130",
+          "R131",
           "R14",
           "R15",
           "R16",
@@ -352,6 +353,8 @@
         "org.apache.commons.math3.stat.StatUtils.min([D)D",
         "org.apache.commons.math3.stat.StatUtils.min([DII)D",
         "org.apache.commons.math3.stat.StatUtils.normalize([D)[D",
+        "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+        "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D",
         "org.apache.commons.math3.stat.StatUtils.populationVariance([D)D",
         "org.apache.commons.math3.stat.StatUtils.populationVariance([DD)D",
         "org.apache.commons.math3.stat.StatUtils.populationVariance([DDII)D",
@@ -521,7 +524,8 @@
           "N45",
           "N47",
           "N49",
-          "N51"
+          "N51",
+          "N53"
         ],
         "digest": "2d11daf7f8d8256316c666cda14025314f649505b01b1604015b0a5a28fccfd8",
         "proposal": "nodes/N0/records/30b222c5c2462b0d"
@@ -4802,6 +4806,160 @@
         "org.apache.commons.math3.stat.descriptive.moment.Deviations.around([DDIIZ)D"
       ],
       "parent": "N51",
+      "status": "leaf"
+    },
+    "N53": {
+      "contract": {
+        "cases": "harvest/waves/W26/cases.json",
+        "check_digest": "62ad3282b15d4c9bcd4f1044eeef2031483fbbdae1445c2a62791c5970757571",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W23/lean/Quant.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean"
+        ],
+        "digest": "d23336f06a3011c097ea461c5196805112a3e6162189833ffecdacddc384c789",
+        "kind": "child",
+        "lean": "harvest/waves/W26/statements/R131.lean",
+        "oracle_class": "examples.math3.w26.StatPctOracle",
+        "oracle_sources": [
+          "harvest/waves/W26/oracle/examples/math3/w26/StatPctOracle.java"
+        ],
+        "statements": [
+          "R131"
+        ]
+      },
+      "extension": [
+        "R131"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "env:clock",
+          "env:default-locale",
+          "env:identity-hash",
+          "env:randomness",
+          "serialization:java-serialization",
+          "static:org.apache.commons.math3.analysis.differentiation.DSCompiler.compilers",
+          "static:org.apache.commons.math3.analysis.solvers.AllowedSolution.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$BaseSecantSolver$Method",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$Method.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BracketingNthOrderBrentSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.distribution.ExponentialDistribution.EXPONENTIAL_SA_QI",
+          "static:org.apache.commons.math3.distribution.SaddlePointExpansion.EXACT_STIRLING_ERRORS",
+          "static:org.apache.commons.math3.ode.events.FilterType$3.$SwitchMap$org$apache$commons$math3$ode$events$Transformer",
+          "static:org.apache.commons.math3.ode.events.Transformer.$VALUES",
+          "static:org.apache.commons.math3.ode.nonstiff.DormandPrince853StepInterpolator.D",
+          "static:org.apache.commons.math3.random.MersenneTwister.MAG01",
+          "static:org.apache.commons.math3.special.BesselJ.FACT",
+          "static:org.apache.commons.math3.special.Beta.DELTA",
+          "static:org.apache.commons.math3.special.Gamma.LANCZOS",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$EstimationType.$VALUES",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Quantiles$1.$SwitchMap$org$apache$commons$math3$stat$descriptive$rank$Percentile$EstimationType",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Quantiles$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.ranking.NaNStrategy.$VALUES",
+          "static:org.apache.commons.math3.util.CombinatoricsUtils.FACTORIALS",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$lnMant.LN_MANT",
+          "static:org.apache.commons.math3.util.FastMath.CBRTTWO",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.EIGHTHS",
+          "static:org.apache.commons.math3.util.FastMath.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.util.FastMath.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.util.FastMath.PI_O_4_BITS",
+          "static:org.apache.commons.math3.util.FastMath.RECIP_2PI",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.LN_MANT",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$1.$SwitchMap$org$apache$commons$math3$util$ResizableDoubleArray$ExpansionMode",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$ExpansionMode.$VALUES",
+          "sync:instance:org.apache.commons.math3.random.SynchronizedRandomGenerator",
+          "sync:instance:org.apache.commons.math3.stat.descriptive.SynchronizedSummaryStatistics",
+          "sync:instance:org.apache.commons.math3.util.ResizableDoubleArray",
+          "sync:unknown"
+        ],
+        "network": [],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [],
+        "rewrites": {
+          "org.apache.commons.math3.stat.StatUtils": {
+            "public static double percentile(final double[] values, final double p)": "if (values == null) {\n    throw new org.apache.commons.math3.exception.NullArgumentException();\n}\nreturn percentile(values, 0, values.length, p);",
+            "public static double percentile(final double[] values, final int begin,": "if (values == null) {\n    throw new org.apache.commons.math3.exception.NullArgumentException();\n}\nif (begin < 0) {\n    throw new org.apache.commons.math3.exception.NotPositiveException(begin);\n}\nif (length < 0) {\n    throw new org.apache.commons.math3.exception.NotPositiveException(length);\n}\n// checked in long, so that a slice end beyond the int range is refused too\nif ((long) begin + length > values.length) {\n    throw new org.apache.commons.math3.exception.NumberIsTooLargeException((long) begin + length, values.length, true);\n}\n// a NaN p is refused too (the Javadoc's valid quantiles are in (0, 100])\nif (!(p > 0 && p <= 100)) {\n    throw new org.apache.commons.math3.exception.OutOfRangeException(p, 0, 100);\n}\nif (length == 0) {\n    return Double.NaN;\n}\nif (length == 1) {\n    return values[begin]; // the single value, for any p\n}\nreturn Pcts.legacy(values, begin, length, p);"
+          }
+        },
+        "source_digests": {},
+        "sources": []
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+        "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N54"
+        ],
+        "digest": "b112e0c9eaf3fe656563e2429c1a3d8d06f33be25e9d7af47ddd3b2d84d73b48",
+        "proposal": "nodes/N53/records/b0ca0eb733dffcc5"
+      },
+      "status": "frozen"
+    },
+    "N54": {
+      "contract": {
+        "cases": "nodes/N54/contract/contracts/pcts.cases.json",
+        "check_digest": "e8d186e1907c5b4d8334287acbbab17de6510dd838da29083eb78743093257b2",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W23/lean/Quant.lean"
+        ],
+        "digest": "2443dd901d71c0b3d437be0c38d4770b61974a9918a2f2ed2ffbb2521b7eb58e",
+        "kind": "child",
+        "lean": "nodes/N54/contract/contracts/Pcts.lean",
+        "oracle_class": "examples.math3.w26.PctsOracle",
+        "oracle_sources": [
+          "nodes/N54/contract/contracts/PctsOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.stat.Pcts"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N54/impl/witness/Pcts.java": "dc39cc587ee3b35a2475c60245d02c2d55ab684c725d293f3880cf81afc56b11"
+        },
+        "sources": [
+          "nodes/N54/impl/witness/Pcts.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.stat.Pcts.legacy([DIID)D"
+      ],
+      "parent": "N53",
       "status": "leaf"
     },
     "N6": {

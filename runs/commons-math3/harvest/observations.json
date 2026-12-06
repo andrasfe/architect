@@ -163,6 +163,13 @@
     "open": "sum, sumSq and product of an empty range (the Javadoc says NaN, the code returns 0.0 and 1.0), a range end past Integer.MAX_VALUE (the original's check wraps around), variance(null, mean) and populationVariance(null, mean) (the Javadoc says MathIllegalArgumentException, the code throws NullPointerException), a null array for sumDifference, meanDifference, varianceDifference and normalize (not covered by the Javadoc)",
     "value": "pinned bit for bit (as Double.equals): the left-to-right folds, the two-pass mean of Mean and the corrected two-pass variance of Variance, in Java double arithmetic"
   },
+  "StatUtils.percentile (W26)": {
+    "effects": "the array is left as it was",
+    "exception message": "free (unobservable channel)",
+    "exception type": "some MathIllegalArgumentException (the subclass is free) for a null array, a bad slice or p outside (0, 100]",
+    "open": "slices holding NaN (kept above +inf or removed), the sign of a zero estimate, a slice end beyond the int range, p NaN, the bits of NaN results",
+    "value": "pinned bit for bit where the slice has no NaN and the estimate is not zero: the LEGACY estimate on the sorted slice; NaN for an empty slice; the element for a slice of one"
+  },
   "Sum, SumOfSquares and Product evaluate (W13)": {
     "effects": "none on the arguments",
     "exception message": "free (unobservable channel)",

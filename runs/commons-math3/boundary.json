@@ -334,7 +334,9 @@
     "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([D)D",
     "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DD)D",
     "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DDII)D",
-    "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DII)D"
+    "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.evaluate([DII)D",
+    "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
+    "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D"
   ],
   "exceptions": [
     "org.apache.commons.math3.exception.MathArithmeticException",

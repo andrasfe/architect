@@ -3443,6 +3443,28 @@
       ],
       "quote": "Returns the Standard Deviation of the entries in the input array, using the precomputed mean value. Returns <code>Double.NaN</code> if the designated subarray is empty. <p> Returns 0 for a single-value (i.e. length = 1) sample.</p> <p> The formula used assumes that the supplied mean value is the arithmetic mean of the sample data, not a known population parameter. This method is supplied only to save computation when the mean has already been computed.</p> <p> Throws <code>MathIllegalArgumentException</code> if the array is null.</p> <p> Does not change the internal state of the statistic.</p> @param values the input array @param mean the precomputed mean value @return the standard deviation of the values or Double.NaN if length = 0 @throws MathIllegalArgumentException if the array is null",
       "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "id": "E2501",
+      "kind": "javadoc",
+      "lines": [
+        632,
+        654
+      ],
+      "quote": "Returns an estimate of the <code>p</code>th percentile of the values in the <code>values</code> array. <p> <ul> <li>Returns <code>Double.NaN</code> if <code>values</code> has length <code>0</code></li></p> <li>Returns (for any value of <code>p</code>) <code>values[0]</code> if <code>values</code> has length <code>1</code></li> <li>Throws <code>IllegalArgumentException</code> if <code>values</code> is null or p is not a valid quantile value (p must be greater than 0 and less than or equal to 100)</li> </ul></p> <p> See {@link org.apache.commons.math3.stat.descriptive.rank.Percentile} for a description of the percentile estimation algorithm used.</p> @param values input array of values @param p the percentile value to compute @return the percentile value or Double.NaN if the array is empty @throws MathIllegalArgumentException if <code>values</code> is null or p is invalid",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/stat/StatUtils.java",
+      "id": "E2502",
+      "kind": "javadoc",
+      "lines": [
+        660,
+        686
+      ],
+      "quote": "Returns an estimate of the <code>p</code>th percentile of the values in the <code>values</code> array, starting with the element in (0-based) position <code>begin</code> in the array and including <code>length</code> values. <p> <ul> <li>Returns <code>Double.NaN</code> if <code>length = 0</code></li> <li>Returns (for any value of <code>p</code>) <code>values[begin]</code> if <code>length = 1 </code></li> <li>Throws <code>MathIllegalArgumentException</code> if <code>values</code> is null , <code>begin</code> or <code>length</code> is invalid, or <code>p</code> is not a valid quantile value (p must be greater than 0 and less than or equal to 100)</li> </ul></p> <p> See {@link org.apache.commons.math3.stat.descriptive.rank.Percentile} for a description of the percentile estimation algorithm used.</p> @param values array of input values @param p the percentile to compute @param begin the first (0-based) element to include in the computation @param length the number of array elements to include @return the percentile value @throws MathIllegalArgumentException if the parameters are not valid or the input array is null",
+      "source": "main"
     }
   ]
 }
