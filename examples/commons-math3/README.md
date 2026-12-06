@@ -32,6 +32,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W23 | `Percentile` and `Median` with the defaults: `evaluate` on an array, a slice, or a slice at the stored quantile, and `setQuantile` | 4 | N47, split: N48 `Quantiles` |
 | W24 | `Kurtosis`: evaluate on a whole array or a range | 2 | N49, split: N50 `Kurts` |
 | W25 | `StandardDeviation`: evaluate on a whole array or a range, around its mean or a given one | 4 | N51, split: N52 `Deviations` |
+| W26 | `StatUtils.percentile` on a whole array or a slice | 2 | N53, split: N54 `Pcts` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -587,6 +588,24 @@ showed that a subclass overriding `isBiasCorrected()` would get another answer, 
 speaks of receivers of exactly this class, and the cases now build receivers with every
 public constructor (42315 cases compared with the
 original, no difference).
+
+## Wave W26 (`waves/W26/`, split `scripted/N53-propose/`)
+
+R131 (Javadoc of `StatUtils.percentile`, E2501–E2502, with `Percentile`'s class Javadoc
+E2201) pins both forms as W23's estimate with the defaults (Quant.lean's `Eval`): the slice
+checks and the range check on p, NaN for an empty slice, the element of a slice of one,
+otherwise the LEGACY estimate. As in W23, NaNs in the data may be kept (the Javadoc's
+example) or removed (the original); NaN bits, a NaN p and a slice end past the int range
+are left open. The original hands every call to a shared static `Percentile`, with its
+pivot cache and quickselect. The split of N53 writes the checks out in the rewritten
+`percentile(values, begin, length, p)` in `Percentile`'s order and with its exception
+types, and moves the estimate into one child with no state, N54 `Pcts`: the slice without
+its NaNs, sorted, and the LEGACY formula in the original's IEEE operations. `StatUtils` no
+longer touches the shared object. Two changes, where the roots leave them open: a slice end
+beyond the int range now gives `NumberIsTooLargeException` at once, and a NaN p gives
+`OutOfRangeException`, where the original returned NaN for an empty slice or one of only NaNs, the
+element of a slice of one, and threw `ArrayIndexOutOfBoundsException` otherwise (43900 cases compared with the original, no
+difference).
 
 ## The first split (`scripted/N0-propose/`)
 
