@@ -34,6 +34,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W25 | `StandardDeviation`: evaluate on a whole array or a range, around its mean or a given one | 4 | N51, split: N52 `Deviations` |
 | W26 | `StatUtils.percentile` on a whole array or a slice | 2 | N53, split: N54 `Pcts` |
 | W27 | `StatUtils.mode` on a whole array or a slice | 2 | N55, split: N56 `Modes` |
+| W28 | `MathArrays.safeNorm` and `cosAngle` | 2 | N57, split: N58 `Norms` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -627,6 +628,24 @@ slice without its NaNs, sorted with `Arrays.sort` (the order and equality of the
 end beyond the int range, now gives `NumberIsTooLargeException`. The review found the first
 rules too loose on slices with both zeros (any ascending array of the slice's values was
 accepted) and a freshness check that never fired; both were tightened before the split.
+
+## Wave W28 (`waves/W28/`, split `scripted/N57-propose/`)
+
+R133 (Javadoc of `MathArrays.safeNorm` and `cosAngle`, E2701–E2702, with W19's E1801) pins
+`safeNorm` as the Javadoc's reference, MINPACK's enorm, step for step as the original
+translates it: magnitudes below rdwarf = 3.834e-20 or above rgiant / n (rgiant = 1.304e19)
+summed scaled by their running maximum, the others plainly, combined with `Math.sqrt`; 0 for
+an empty array. `cosAngle` is W19's accurate sum of products over the product of the two
+norms, with `DimensionMismatchException` for two lengths; where every factor is finite but
+the accurate sum overflows, W19's exact sum is allowed too. Left open: null arrays, two
+empty arrays for `cosAngle` (the original throws `ArrayIndexOutOfBoundsException`), NaN bits.
+The split of N57 moves the norm into one child with no state, N58 `Norms`, the same
+algorithm (the absolute value clears the sign bit, as `FastMath.abs` does); the glue checks
+for null, and `cosAngle` takes the sum of products from `MathArrays.linearCombination`
+(W19's rewrite) and the norms from N58. Two changes, where the roots leave them open: a null
+array gives `NullArgumentException` instead of `NullPointerException`, and two empty arrays
+give NaN for `cosAngle` (W19's `linearCombination` now returns 0 for them) where the original
+threw `ArrayIndexOutOfBoundsException` (47816 cases compared with the original, no difference).
 
 ## The first split (`scripted/N0-propose/`)
 

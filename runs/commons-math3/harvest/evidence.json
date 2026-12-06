@@ -3487,6 +3487,28 @@
       ],
       "quote": "Returns the sample mode(s). The mode is the most frequently occurring value in the sample. If there is a unique value with maximum frequency, this value is returned as the only element of the output array. Otherwise, the returned array contains the maximum frequency elements in increasing order. For example, if {@code sample} is {0, 12, 5, 6, 0, 13, 5, 17}, the returned array will have length two, with 0 in the first element and 5 in the second. <p>NaN values are ignored when computing the mode - i.e., NaNs will never appear in the output array. If the sample includes only NaNs or has length 0, an empty array is returned.</p> @param sample input data @param begin index (0-based) of the first array element to include @param length the number of elements to include @return array of array of the most frequently occurring element(s) sorted in ascending order. @throws MathIllegalArgumentException if the indices are invalid or the array is null @since 3.3",
       "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E2701",
+      "kind": "javadoc",
+      "lines": [
+        639,
+        698
+      ],
+      "quote": "Returns the Cartesian norm (2-norm), handling both overflow and underflow. Translation of the minpack enorm subroutine. … @param v Vector of doubles. @return the 2-norm of the vector. @since 2.2",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E2702",
+      "kind": "javadoc",
+      "lines": [
+        248,
+        255
+      ],
+      "quote": "Calculates the cosine of the angle between two vectors. @param v1 Cartesian coordinates of the first vector. @param v2 Cartesian coordinates of the second vector. @return the cosine of the angle between the vectors. @since 3.6",
+      "source": "main"
     }
   ]
 }

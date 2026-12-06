@@ -1,0 +1,4357 @@
+{
+ "_doc": "Cases for R133 (wave W28): MathArrays.safeNorm and cosAngle on null and arrays of length 0 to 7 and 12 drawn from zeros of both signs, NaN, both infinities, MAX_VALUE, subnormals, magnitudes on both sides of MINPACK's thresholds (rdwarf = 3.834e-20, rgiant / n with rgiant = 1.304e19, and one ulp-scale step around them), mixtures of small, intermediate and large magnitudes, and ordinary values. Written-out cases: every array's norm; cosAngle on every pair of arrays of one length; products that overflow with finite factors; two lengths; two empty arrays; null in either position.",
+ "domain": {
+  "doubles": [
+   "0.0"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D4008000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{Dc010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D7ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D4008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{Dc008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D0,D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D6974e718d7d7625a,D6974e718d7d7625a,D16687e92154ef7ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D1,D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D12688b70e62b,D800012688b70e62b,D7e8}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D3be6a1c8648cf2da}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D43e69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D43f69eec5d27e300,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D3acef2d0f5da7dd9,D46293e5939a08cea,D4642eec2eb3869af,D3ff0000000000000,D4000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D39b4484bfeebc2a0,D0,D3b92e3b40a0e9b4f}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D7ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D7e37e43c8800759c,D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a,D3fe0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D401c000000000000,Dc004000000000000,D400a000000000000,D0,D4026000000000000,Dc020000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{Dc015e33156accef4,D400611caad482f40,D401517b40a2cf958}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{Dc004000000000000,Dc004000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{Dc00154e6c8be15e0,D401b6190bf8d57cc,Dc01d8306a7ef9c2a,Dc018fe3c09fcdb46}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,Dc5208b2a2c280291,Dc004000000000000,Dbb76aad80c11872c}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{Dc020335a14e5e594,D402363bcd57d49ee,Dc00dabd22e11c770,D40238f77802065a6,Dc01da51a623c7082,D402028f5dfaa12e2,D3fc0855e264ffd00}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{D7e37e43c8800759c,D43d8493fba64ef00,D1a56e1fc2f8f359,Dc004000000000000,D7e37e43c8800759c,D0,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{Dc017fee5adde1f1a,D402162240cdaf278,Dc0114181d9ab6b4f,D400c17f12133c7a0,Dc020da89b565f698,D3fe583ca08cb06d0,D4020851466650106,D40120d4dad3cfa16,D3ff8493308b082a8,D401ee3e217ace6a4,Dc017d4a50651a4e5,Dc0213b2bc8d63e8e}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "VD{Dc5208b2a2c280291,D0,D444b1ae4d6e2ef50,D3ff0000000000000,Dc5208b2a2c280291,D43d8493fba64ef00,Dc5208b2a2c280291,D1,D7e37e43c8800759c,D7e37e43c8800759c,D3ff0000000000000,Dc004000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{}",
+    "VD{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0}",
+    "VD{D0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0}",
+    "VD{D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0}",
+    "VD{D4008000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0}",
+    "VD{Dc010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0}",
+    "VD{D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0}",
+    "VD{D7ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0}",
+    "VD{Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0}",
+    "VD{D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0}",
+    "VD{D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0}",
+    "VD{D3be6a1c8648cf2da}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0}",
+    "VD{D43e69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D8000000000000000}",
+    "VD{D0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D8000000000000000}",
+    "VD{D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D8000000000000000}",
+    "VD{D4008000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D8000000000000000}",
+    "VD{Dc010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D8000000000000000}",
+    "VD{D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D8000000000000000}",
+    "VD{D7ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D8000000000000000}",
+    "VD{Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D8000000000000000}",
+    "VD{D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D8000000000000000}",
+    "VD{D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D8000000000000000}",
+    "VD{D3be6a1c8648cf2da}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D8000000000000000}",
+    "VD{D43e69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000}",
+    "VD{D0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000}",
+    "VD{D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000}",
+    "VD{D4008000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000}",
+    "VD{Dc010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000}",
+    "VD{D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000}",
+    "VD{D7ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000}",
+    "VD{Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000}",
+    "VD{D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000}",
+    "VD{D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000}",
+    "VD{D3be6a1c8648cf2da}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000}",
+    "VD{D43e69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc010000000000000}",
+    "VD{D0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc010000000000000}",
+    "VD{D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc010000000000000}",
+    "VD{D4008000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc010000000000000}",
+    "VD{Dc010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc010000000000000}",
+    "VD{D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc010000000000000}",
+    "VD{D7ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc010000000000000}",
+    "VD{Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc010000000000000}",
+    "VD{D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc010000000000000}",
+    "VD{D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc010000000000000}",
+    "VD{D3be6a1c8648cf2da}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc010000000000000}",
+    "VD{D43e69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "VD{D0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "VD{D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "VD{D4008000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "VD{Dc010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "VD{D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "VD{D7ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "VD{Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "VD{D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "VD{D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "VD{D3be6a1c8648cf2da}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "VD{D43e69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000}",
+    "VD{D0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000}",
+    "VD{D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000}",
+    "VD{D4008000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000}",
+    "VD{Dc010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000}",
+    "VD{D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000}",
+    "VD{D7ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000}",
+    "VD{Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000}",
+    "VD{D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000}",
+    "VD{D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000}",
+    "VD{D3be6a1c8648cf2da}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000}",
+    "VD{D43e69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dfff0000000000000}",
+    "VD{D0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dfff0000000000000}",
+    "VD{D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dfff0000000000000}",
+    "VD{D4008000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dfff0000000000000}",
+    "VD{Dc010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dfff0000000000000}",
+    "VD{D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dfff0000000000000}",
+    "VD{D7ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dfff0000000000000}",
+    "VD{Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dfff0000000000000}",
+    "VD{D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dfff0000000000000}",
+    "VD{D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dfff0000000000000}",
+    "VD{D3be6a1c8648cf2da}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dfff0000000000000}",
+    "VD{D43e69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1}",
+    "VD{D0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1}",
+    "VD{D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1}",
+    "VD{D4008000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1}",
+    "VD{Dc010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1}",
+    "VD{D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1}",
+    "VD{D7ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1}",
+    "VD{Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1}",
+    "VD{D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1}",
+    "VD{D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1}",
+    "VD{D3be6a1c8648cf2da}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1}",
+    "VD{D43e69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c6e8d98029}",
+    "VD{D0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c6e8d98029}",
+    "VD{D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c6e8d98029}",
+    "VD{D4008000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c6e8d98029}",
+    "VD{Dc010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c6e8d98029}",
+    "VD{D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c6e8d98029}",
+    "VD{D7ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c6e8d98029}",
+    "VD{Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c6e8d98029}",
+    "VD{D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c6e8d98029}",
+    "VD{D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c6e8d98029}",
+    "VD{D3be6a1c8648cf2da}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c6e8d98029}",
+    "VD{D43e69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c8648cf2da}",
+    "VD{D0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c8648cf2da}",
+    "VD{D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c8648cf2da}",
+    "VD{D4008000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c8648cf2da}",
+    "VD{Dc010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c8648cf2da}",
+    "VD{D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c8648cf2da}",
+    "VD{D7ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c8648cf2da}",
+    "VD{Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c8648cf2da}",
+    "VD{D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c8648cf2da}",
+    "VD{D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c8648cf2da}",
+    "VD{D3be6a1c8648cf2da}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c8648cf2da}",
+    "VD{D43e69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e69eec5d27e300}",
+    "VD{D0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e69eec5d27e300}",
+    "VD{D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e69eec5d27e300}",
+    "VD{D4008000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e69eec5d27e300}",
+    "VD{Dc010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e69eec5d27e300}",
+    "VD{D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e69eec5d27e300}",
+    "VD{D7ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e69eec5d27e300}",
+    "VD{Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e69eec5d27e300}",
+    "VD{D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e69eec5d27e300}",
+    "VD{D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e69eec5d27e300}",
+    "VD{D3be6a1c8648cf2da}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e69eec5d27e300}",
+    "VD{D43e69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000,D4010000000000000}",
+    "VD{D4008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000,D4010000000000000}",
+    "VD{Dc008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000,D4010000000000000}",
+    "VD{D0,D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000,D4010000000000000}",
+    "VD{D7fefffffffffffff,D7fefffffffffffff}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000,D4010000000000000}",
+    "VD{D7fefffffffffffff,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000,D4010000000000000}",
+    "VD{D1,D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000,D4010000000000000}",
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000,D4010000000000000}",
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000,D4010000000000000}",
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000,D4010000000000000}",
+    "VD{D43f69eec5d27e300,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000,D4010000000000000}",
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000,D4010000000000000}",
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000,D4010000000000000}",
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000,D4010000000000000}",
+    "VD{D3ff0000000000000,D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000,D4010000000000000}",
+    "VD{D7ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000,D4010000000000000}",
+    "VD{D7ff0000000000000,Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000,D4010000000000000}",
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000,D4010000000000000}",
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D4008000000000000,D4010000000000000}",
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc008000000000000,D4010000000000000}",
+    "VD{D4008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc008000000000000,D4010000000000000}",
+    "VD{Dc008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc008000000000000,D4010000000000000}",
+    "VD{D0,D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc008000000000000,D4010000000000000}",
+    "VD{D7fefffffffffffff,D7fefffffffffffff}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc008000000000000,D4010000000000000}",
+    "VD{D7fefffffffffffff,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc008000000000000,D4010000000000000}",
+    "VD{D1,D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc008000000000000,D4010000000000000}",
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc008000000000000,D4010000000000000}",
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc008000000000000,D4010000000000000}",
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc008000000000000,D4010000000000000}",
+    "VD{D43f69eec5d27e300,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc008000000000000,D4010000000000000}",
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc008000000000000,D4010000000000000}",
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc008000000000000,D4010000000000000}",
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc008000000000000,D4010000000000000}",
+    "VD{D3ff0000000000000,D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc008000000000000,D4010000000000000}",
+    "VD{D7ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc008000000000000,D4010000000000000}",
+    "VD{D7ff0000000000000,Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc008000000000000,D4010000000000000}",
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc008000000000000,D4010000000000000}",
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc008000000000000,D4010000000000000}",
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "VD{D4008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "VD{Dc008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "VD{D0,D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "VD{D7fefffffffffffff,D7fefffffffffffff}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "VD{D7fefffffffffffff,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "VD{D1,D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "VD{D43f69eec5d27e300,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "VD{D3ff0000000000000,D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "VD{D7ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "VD{D7ff0000000000000,Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D0,D8000000000000000}",
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "VD{D4008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "VD{Dc008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "VD{D0,D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "VD{D7fefffffffffffff,D7fefffffffffffff}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "VD{D7fefffffffffffff,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "VD{D1,D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "VD{D43f69eec5d27e300,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "VD{D3ff0000000000000,D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "VD{D7ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "VD{D7ff0000000000000,Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}",
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D3ff0000000000000}",
+    "VD{D4008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D3ff0000000000000}",
+    "VD{Dc008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D3ff0000000000000}",
+    "VD{D0,D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D3ff0000000000000}",
+    "VD{D7fefffffffffffff,D7fefffffffffffff}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D3ff0000000000000}",
+    "VD{D7fefffffffffffff,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D3ff0000000000000}",
+    "VD{D1,D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D3ff0000000000000}",
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D3ff0000000000000}",
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D3ff0000000000000}",
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D3ff0000000000000}",
+    "VD{D43f69eec5d27e300,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D3ff0000000000000}",
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D3ff0000000000000}",
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D3ff0000000000000}",
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D3ff0000000000000}",
+    "VD{D3ff0000000000000,D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D3ff0000000000000}",
+    "VD{D7ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D3ff0000000000000}",
+    "VD{D7ff0000000000000,Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D3ff0000000000000}",
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D3ff0000000000000}",
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D3ff0000000000000}",
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1,D1}",
+    "VD{D4008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1,D1}",
+    "VD{Dc008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1,D1}",
+    "VD{D0,D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1,D1}",
+    "VD{D7fefffffffffffff,D7fefffffffffffff}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1,D1}",
+    "VD{D7fefffffffffffff,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1,D1}",
+    "VD{D1,D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1,D1}",
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1,D1}",
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1,D1}",
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1,D1}",
+    "VD{D43f69eec5d27e300,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1,D1}",
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1,D1}",
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1,D1}",
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1,D1}",
+    "VD{D3ff0000000000000,D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1,D1}",
+    "VD{D7ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1,D1}",
+    "VD{D7ff0000000000000,Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1,D1}",
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1,D1}",
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1,D1}",
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}",
+    "VD{D4008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}",
+    "VD{Dc008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}",
+    "VD{D0,D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}",
+    "VD{D7fefffffffffffff,D7fefffffffffffff}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}",
+    "VD{D7fefffffffffffff,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}",
+    "VD{D1,D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}",
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}",
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}",
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}",
+    "VD{D43f69eec5d27e300,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}",
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}",
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}",
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}",
+    "VD{D3ff0000000000000,D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}",
+    "VD{D7ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}",
+    "VD{D7ff0000000000000,Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}",
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}",
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}",
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}",
+    "VD{D4008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}",
+    "VD{Dc008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}",
+    "VD{D0,D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}",
+    "VD{D7fefffffffffffff,D7fefffffffffffff}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}",
+    "VD{D7fefffffffffffff,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}",
+    "VD{D1,D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}",
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}",
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}",
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}",
+    "VD{D43f69eec5d27e300,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}",
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}",
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}",
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}",
+    "VD{D3ff0000000000000,D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}",
+    "VD{D7ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}",
+    "VD{D7ff0000000000000,Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}",
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}",
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}",
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}",
+    "VD{D4008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}",
+    "VD{Dc008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}",
+    "VD{D0,D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}",
+    "VD{D7fefffffffffffff,D7fefffffffffffff}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}",
+    "VD{D7fefffffffffffff,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}",
+    "VD{D1,D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}",
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}",
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}",
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}",
+    "VD{D43f69eec5d27e300,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}",
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}",
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}",
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}",
+    "VD{D3ff0000000000000,D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}",
+    "VD{D7ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}",
+    "VD{D7ff0000000000000,Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}",
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}",
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}",
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43f69eec5d27e300,D3ff0000000000000}",
+    "VD{D4008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43f69eec5d27e300,D3ff0000000000000}",
+    "VD{Dc008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43f69eec5d27e300,D3ff0000000000000}",
+    "VD{D0,D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43f69eec5d27e300,D3ff0000000000000}",
+    "VD{D7fefffffffffffff,D7fefffffffffffff}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43f69eec5d27e300,D3ff0000000000000}",
+    "VD{D7fefffffffffffff,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43f69eec5d27e300,D3ff0000000000000}",
+    "VD{D1,D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43f69eec5d27e300,D3ff0000000000000}",
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43f69eec5d27e300,D3ff0000000000000}",
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43f69eec5d27e300,D3ff0000000000000}",
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43f69eec5d27e300,D3ff0000000000000}",
+    "VD{D43f69eec5d27e300,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43f69eec5d27e300,D3ff0000000000000}",
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43f69eec5d27e300,D3ff0000000000000}",
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43f69eec5d27e300,D3ff0000000000000}",
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43f69eec5d27e300,D3ff0000000000000}",
+    "VD{D3ff0000000000000,D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43f69eec5d27e300,D3ff0000000000000}",
+    "VD{D7ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43f69eec5d27e300,D3ff0000000000000}",
+    "VD{D7ff0000000000000,Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43f69eec5d27e300,D3ff0000000000000}",
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43f69eec5d27e300,D3ff0000000000000}",
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43f69eec5d27e300,D3ff0000000000000}",
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}",
+    "VD{D4008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}",
+    "VD{Dc008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}",
+    "VD{D0,D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}",
+    "VD{D7fefffffffffffff,D7fefffffffffffff}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}",
+    "VD{D7fefffffffffffff,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}",
+    "VD{D1,D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}",
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}",
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}",
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}",
+    "VD{D43f69eec5d27e300,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}",
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}",
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}",
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}",
+    "VD{D3ff0000000000000,D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}",
+    "VD{D7ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}",
+    "VD{D7ff0000000000000,Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}",
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}",
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}",
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}",
+    "VD{D4008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}",
+    "VD{Dc008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}",
+    "VD{D0,D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}",
+    "VD{D7fefffffffffffff,D7fefffffffffffff}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}",
+    "VD{D7fefffffffffffff,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}",
+    "VD{D1,D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}",
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}",
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}",
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}",
+    "VD{D43f69eec5d27e300,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}",
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}",
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}",
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}",
+    "VD{D3ff0000000000000,D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}",
+    "VD{D7ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}",
+    "VD{D7ff0000000000000,Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}",
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}",
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}",
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}",
+    "VD{D4008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}",
+    "VD{Dc008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}",
+    "VD{D0,D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}",
+    "VD{D7fefffffffffffff,D7fefffffffffffff}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}",
+    "VD{D7fefffffffffffff,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}",
+    "VD{D1,D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}",
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}",
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}",
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}",
+    "VD{D43f69eec5d27e300,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}",
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}",
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}",
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}",
+    "VD{D3ff0000000000000,D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}",
+    "VD{D7ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}",
+    "VD{D7ff0000000000000,Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}",
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}",
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}",
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "VD{D4008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "VD{Dc008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "VD{D0,D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "VD{D7fefffffffffffff,D7fefffffffffffff}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "VD{D7fefffffffffffff,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "VD{D1,D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "VD{D43f69eec5d27e300,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "VD{D3ff0000000000000,D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "VD{D7ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "VD{D7ff0000000000000,Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}",
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,D3ff0000000000000}",
+    "VD{D4008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,D3ff0000000000000}",
+    "VD{Dc008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,D3ff0000000000000}",
+    "VD{D0,D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,D3ff0000000000000}",
+    "VD{D7fefffffffffffff,D7fefffffffffffff}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,D3ff0000000000000}",
+    "VD{D7fefffffffffffff,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,D3ff0000000000000}",
+    "VD{D1,D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,D3ff0000000000000}",
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,D3ff0000000000000}",
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,D3ff0000000000000}",
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,D3ff0000000000000}",
+    "VD{D43f69eec5d27e300,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,D3ff0000000000000}",
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,D3ff0000000000000}",
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,D3ff0000000000000}",
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,D3ff0000000000000}",
+    "VD{D3ff0000000000000,D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,D3ff0000000000000}",
+    "VD{D7ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,D3ff0000000000000}",
+    "VD{D7ff0000000000000,Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,D3ff0000000000000}",
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,D3ff0000000000000}",
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,D3ff0000000000000}",
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "VD{D4008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "VD{Dc008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "VD{D0,D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "VD{D7fefffffffffffff,D7fefffffffffffff}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "VD{D7fefffffffffffff,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "VD{D1,D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "VD{D43f69eec5d27e300,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "VD{D3ff0000000000000,D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "VD{D7ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "VD{D7ff0000000000000,Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}",
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}",
+    "VD{D4008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}",
+    "VD{Dc008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}",
+    "VD{D0,D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}",
+    "VD{D7fefffffffffffff,D7fefffffffffffff}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}",
+    "VD{D7fefffffffffffff,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}",
+    "VD{D1,D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}",
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}",
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}",
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}",
+    "VD{D43f69eec5d27e300,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}",
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}",
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}",
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}",
+    "VD{D3ff0000000000000,D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}",
+    "VD{D7ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}",
+    "VD{D7ff0000000000000,Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}",
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}",
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}",
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}",
+    "VD{D4008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}",
+    "VD{Dc008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}",
+    "VD{D0,D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}",
+    "VD{D7fefffffffffffff,D7fefffffffffffff}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}",
+    "VD{D7fefffffffffffff,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}",
+    "VD{D1,D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}",
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}",
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}",
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}",
+    "VD{D43f69eec5d27e300,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}",
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}",
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}",
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}",
+    "VD{D3ff0000000000000,D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}",
+    "VD{D7ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}",
+    "VD{D7ff0000000000000,Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}",
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}",
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}",
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{D4008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{Dc008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{D0,D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{D7fefffffffffffff,D7fefffffffffffff}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{D7fefffffffffffff,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{D1,D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{D43f69eec5d27e300,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{D3ff0000000000000,D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{D7ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{D7ff0000000000000,Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "VD{D6974e718d7d7625a,D6974e718d7d7625a,D16687e92154ef7ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "VD{D12688b70e62b,D800012688b70e62b,D7e8}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "VD{D39b4484bfeebc2a0,D0,D3b92e3b40a0e9b4f}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "VD{D7e37e43c8800759c,D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "VD{Dc015e33156accef4,D400611caad482f40,D401517b40a2cf958}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "VD{Dc004000000000000,Dc004000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D6974e718d7d7625a,D6974e718d7d7625a,D16687e92154ef7ac}",
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D6974e718d7d7625a,D6974e718d7d7625a,D16687e92154ef7ac}",
+    "VD{D6974e718d7d7625a,D6974e718d7d7625a,D16687e92154ef7ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D6974e718d7d7625a,D6974e718d7d7625a,D16687e92154ef7ac}",
+    "VD{D12688b70e62b,D800012688b70e62b,D7e8}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D6974e718d7d7625a,D6974e718d7d7625a,D16687e92154ef7ac}",
+    "VD{D39b4484bfeebc2a0,D0,D3b92e3b40a0e9b4f}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D6974e718d7d7625a,D6974e718d7d7625a,D16687e92154ef7ac}",
+    "VD{D7e37e43c8800759c,D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D6974e718d7d7625a,D6974e718d7d7625a,D16687e92154ef7ac}",
+    "VD{Dc015e33156accef4,D400611caad482f40,D401517b40a2cf958}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D6974e718d7d7625a,D6974e718d7d7625a,D16687e92154ef7ac}",
+    "VD{Dc004000000000000,Dc004000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D12688b70e62b,D800012688b70e62b,D7e8}",
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D12688b70e62b,D800012688b70e62b,D7e8}",
+    "VD{D6974e718d7d7625a,D6974e718d7d7625a,D16687e92154ef7ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D12688b70e62b,D800012688b70e62b,D7e8}",
+    "VD{D12688b70e62b,D800012688b70e62b,D7e8}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D12688b70e62b,D800012688b70e62b,D7e8}",
+    "VD{D39b4484bfeebc2a0,D0,D3b92e3b40a0e9b4f}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D12688b70e62b,D800012688b70e62b,D7e8}",
+    "VD{D7e37e43c8800759c,D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D12688b70e62b,D800012688b70e62b,D7e8}",
+    "VD{Dc015e33156accef4,D400611caad482f40,D401517b40a2cf958}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D12688b70e62b,D800012688b70e62b,D7e8}",
+    "VD{Dc004000000000000,Dc004000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D39b4484bfeebc2a0,D0,D3b92e3b40a0e9b4f}",
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D39b4484bfeebc2a0,D0,D3b92e3b40a0e9b4f}",
+    "VD{D6974e718d7d7625a,D6974e718d7d7625a,D16687e92154ef7ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D39b4484bfeebc2a0,D0,D3b92e3b40a0e9b4f}",
+    "VD{D12688b70e62b,D800012688b70e62b,D7e8}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D39b4484bfeebc2a0,D0,D3b92e3b40a0e9b4f}",
+    "VD{D39b4484bfeebc2a0,D0,D3b92e3b40a0e9b4f}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D39b4484bfeebc2a0,D0,D3b92e3b40a0e9b4f}",
+    "VD{D7e37e43c8800759c,D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D39b4484bfeebc2a0,D0,D3b92e3b40a0e9b4f}",
+    "VD{Dc015e33156accef4,D400611caad482f40,D401517b40a2cf958}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D39b4484bfeebc2a0,D0,D3b92e3b40a0e9b4f}",
+    "VD{Dc004000000000000,Dc004000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7e37e43c8800759c,D1a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7e37e43c8800759c,D1a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{D6974e718d7d7625a,D6974e718d7d7625a,D16687e92154ef7ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7e37e43c8800759c,D1a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{D12688b70e62b,D800012688b70e62b,D7e8}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7e37e43c8800759c,D1a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{D39b4484bfeebc2a0,D0,D3b92e3b40a0e9b4f}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7e37e43c8800759c,D1a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{D7e37e43c8800759c,D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7e37e43c8800759c,D1a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{Dc015e33156accef4,D400611caad482f40,D401517b40a2cf958}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7e37e43c8800759c,D1a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{Dc004000000000000,Dc004000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc015e33156accef4,D400611caad482f40,D401517b40a2cf958}",
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc015e33156accef4,D400611caad482f40,D401517b40a2cf958}",
+    "VD{D6974e718d7d7625a,D6974e718d7d7625a,D16687e92154ef7ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc015e33156accef4,D400611caad482f40,D401517b40a2cf958}",
+    "VD{D12688b70e62b,D800012688b70e62b,D7e8}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc015e33156accef4,D400611caad482f40,D401517b40a2cf958}",
+    "VD{D39b4484bfeebc2a0,D0,D3b92e3b40a0e9b4f}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc015e33156accef4,D400611caad482f40,D401517b40a2cf958}",
+    "VD{D7e37e43c8800759c,D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc015e33156accef4,D400611caad482f40,D401517b40a2cf958}",
+    "VD{Dc015e33156accef4,D400611caad482f40,D401517b40a2cf958}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc015e33156accef4,D400611caad482f40,D401517b40a2cf958}",
+    "VD{Dc004000000000000,Dc004000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc004000000000000,Dc004000000000000,D3ff0000000000000}",
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc004000000000000,Dc004000000000000,D3ff0000000000000}",
+    "VD{D6974e718d7d7625a,D6974e718d7d7625a,D16687e92154ef7ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc004000000000000,Dc004000000000000,D3ff0000000000000}",
+    "VD{D12688b70e62b,D800012688b70e62b,D7e8}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc004000000000000,Dc004000000000000,D3ff0000000000000}",
+    "VD{D39b4484bfeebc2a0,D0,D3b92e3b40a0e9b4f}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc004000000000000,Dc004000000000000,D3ff0000000000000}",
+    "VD{D7e37e43c8800759c,D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc004000000000000,Dc004000000000000,D3ff0000000000000}",
+    "VD{Dc015e33156accef4,D400611caad482f40,D401517b40a2cf958}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc004000000000000,Dc004000000000000,D3ff0000000000000}",
+    "VD{Dc004000000000000,Dc004000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D3acef2d0f5da7dd9,D46293e5939a08cea,D4642eec2eb3869af,D3ff0000000000000,D4000000000000000}",
+    "VD{D3abef2d0f5da7dd9,D3acef2d0f5da7dd9,D46293e5939a08cea,D4642eec2eb3869af,D3ff0000000000000,D4000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D3acef2d0f5da7dd9,D46293e5939a08cea,D4642eec2eb3869af,D3ff0000000000000,D4000000000000000}",
+    "VD{D401c000000000000,Dc004000000000000,D400a000000000000,D0,D4026000000000000,Dc020000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D401c000000000000,Dc004000000000000,D400a000000000000,D0,D4026000000000000,Dc020000000000000}",
+    "VD{D3abef2d0f5da7dd9,D3acef2d0f5da7dd9,D46293e5939a08cea,D4642eec2eb3869af,D3ff0000000000000,D4000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D401c000000000000,Dc004000000000000,D400a000000000000,D0,D4026000000000000,Dc020000000000000}",
+    "VD{D401c000000000000,Dc004000000000000,D400a000000000000,D0,D4026000000000000,Dc020000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a,D3fe0000000000000}",
+    "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a,D3fe0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc00154e6c8be15e0,D401b6190bf8d57cc,Dc01d8306a7ef9c2a,Dc018fe3c09fcdb46}",
+    "VD{Dc00154e6c8be15e0,D401b6190bf8d57cc,Dc01d8306a7ef9c2a,Dc018fe3c09fcdb46}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc00154e6c8be15e0,D401b6190bf8d57cc,Dc01d8306a7ef9c2a,Dc018fe3c09fcdb46}",
+    "VD{D3abef2d0f5da7dd9,Dc5208b2a2c280291,Dc004000000000000,Dbb76aad80c11872c}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,Dc5208b2a2c280291,Dc004000000000000,Dbb76aad80c11872c}",
+    "VD{Dc00154e6c8be15e0,D401b6190bf8d57cc,Dc01d8306a7ef9c2a,Dc018fe3c09fcdb46}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,Dc5208b2a2c280291,Dc004000000000000,Dbb76aad80c11872c}",
+    "VD{D3abef2d0f5da7dd9,Dc5208b2a2c280291,Dc004000000000000,Dbb76aad80c11872c}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc020335a14e5e594,D402363bcd57d49ee,Dc00dabd22e11c770,D40238f77802065a6,Dc01da51a623c7082,D402028f5dfaa12e2,D3fc0855e264ffd00}",
+    "VD{Dc020335a14e5e594,D402363bcd57d49ee,Dc00dabd22e11c770,D40238f77802065a6,Dc01da51a623c7082,D402028f5dfaa12e2,D3fc0855e264ffd00}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc020335a14e5e594,D402363bcd57d49ee,Dc00dabd22e11c770,D40238f77802065a6,Dc01da51a623c7082,D402028f5dfaa12e2,D3fc0855e264ffd00}",
+    "VD{D7e37e43c8800759c,D43d8493fba64ef00,D1a56e1fc2f8f359,Dc004000000000000,D7e37e43c8800759c,D0,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7e37e43c8800759c,D43d8493fba64ef00,D1a56e1fc2f8f359,Dc004000000000000,D7e37e43c8800759c,D0,D3ff0000000000000}",
+    "VD{Dc020335a14e5e594,D402363bcd57d49ee,Dc00dabd22e11c770,D40238f77802065a6,Dc01da51a623c7082,D402028f5dfaa12e2,D3fc0855e264ffd00}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7e37e43c8800759c,D43d8493fba64ef00,D1a56e1fc2f8f359,Dc004000000000000,D7e37e43c8800759c,D0,D3ff0000000000000}",
+    "VD{D7e37e43c8800759c,D43d8493fba64ef00,D1a56e1fc2f8f359,Dc004000000000000,D7e37e43c8800759c,D0,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc017fee5adde1f1a,D402162240cdaf278,Dc0114181d9ab6b4f,D400c17f12133c7a0,Dc020da89b565f698,D3fe583ca08cb06d0,D4020851466650106,D40120d4dad3cfa16,D3ff8493308b082a8,D401ee3e217ace6a4,Dc017d4a50651a4e5,Dc0213b2bc8d63e8e}",
+    "VD{Dc017fee5adde1f1a,D402162240cdaf278,Dc0114181d9ab6b4f,D400c17f12133c7a0,Dc020da89b565f698,D3fe583ca08cb06d0,D4020851466650106,D40120d4dad3cfa16,D3ff8493308b082a8,D401ee3e217ace6a4,Dc017d4a50651a4e5,Dc0213b2bc8d63e8e}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc017fee5adde1f1a,D402162240cdaf278,Dc0114181d9ab6b4f,D400c17f12133c7a0,Dc020da89b565f698,D3fe583ca08cb06d0,D4020851466650106,D40120d4dad3cfa16,D3ff8493308b082a8,D401ee3e217ace6a4,Dc017d4a50651a4e5,Dc0213b2bc8d63e8e}",
+    "VD{Dc5208b2a2c280291,D0,D444b1ae4d6e2ef50,D3ff0000000000000,Dc5208b2a2c280291,D43d8493fba64ef00,Dc5208b2a2c280291,D1,D7e37e43c8800759c,D7e37e43c8800759c,D3ff0000000000000,Dc004000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc5208b2a2c280291,D0,D444b1ae4d6e2ef50,D3ff0000000000000,Dc5208b2a2c280291,D43d8493fba64ef00,Dc5208b2a2c280291,D1,D7e37e43c8800759c,D7e37e43c8800759c,D3ff0000000000000,Dc004000000000000}",
+    "VD{Dc017fee5adde1f1a,D402162240cdaf278,Dc0114181d9ab6b4f,D400c17f12133c7a0,Dc020da89b565f698,D3fe583ca08cb06d0,D4020851466650106,D40120d4dad3cfa16,D3ff8493308b082a8,D401ee3e217ace6a4,Dc017d4a50651a4e5,Dc0213b2bc8d63e8e}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{Dc5208b2a2c280291,D0,D444b1ae4d6e2ef50,D3ff0000000000000,Dc5208b2a2c280291,D43d8493fba64ef00,Dc5208b2a2c280291,D1,D7e37e43c8800759c,D7e37e43c8800759c,D3ff0000000000000,Dc004000000000000}",
+    "VD{Dc5208b2a2c280291,D0,D444b1ae4d6e2ef50,D3ff0000000000000,Dc5208b2a2c280291,D43d8493fba64ef00,Dc5208b2a2c280291,D1,D7e37e43c8800759c,D7e37e43c8800759c,D3ff0000000000000,Dc004000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D7e37e43c8800759c,D7e37e43c8800759c}",
+    "VD{D7e37e43c8800759c,Dfe37e43c8800759c}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D6974e718d7d7625a,D6974e718d7d7625a}",
+    "VD{D6974e718d7d7625a,D6974e718d7d7625a}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "VD{D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{}",
+    "VD{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "N",
+    "VD{D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    "VD{D3ff0000000000000}",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    "N"
+   ]
+  }
+ ],
+ "samples_per_entry": 700,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+   "args": [
+    {
+     "one_of": [
+      "N",
+      "VD{}",
+      "VD{D0}",
+      "VD{D8000000000000000}",
+      "VD{D4008000000000000}",
+      "VD{Dc010000000000000}",
+      "VD{D7ff8000000000000}",
+      "VD{D7ff0000000000000}",
+      "VD{Dfff0000000000000}",
+      "VD{D4008000000000000,D4010000000000000}",
+      "VD{Dc008000000000000,D4010000000000000}",
+      "VD{D0,D8000000000000000}",
+      "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+      "VD{D7fefffffffffffff,D7fefffffffffffff}",
+      "VD{D7fefffffffffffff,D3ff0000000000000}",
+      "VD{D6974e718d7d7625a,D6974e718d7d7625a,D16687e92154ef7ac}",
+      "VD{D1}",
+      "VD{D1,D1}",
+      "VD{D12688b70e62b,D800012688b70e62b,D7e8}",
+      "VD{D3be6a1c6e8d98029}",
+      "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}",
+      "VD{D3be6a1c8648cf2da}",
+      "VD{D43e69eec5d27e300}",
+      "VD{D43d69eec5d27e300,D43d69eec5d27e300}",
+      "VD{D43d69eedd8ab752b,D43d69eec5d27e300}",
+      "VD{D43f69eec5d27e300,D3ff0000000000000}",
+      "VD{D3abef2d0f5da7dd9,D3ff0000000000000}",
+      "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}",
+      "VD{D3abef2d0f5da7dd9,D3acef2d0f5da7dd9,D46293e5939a08cea,D4642eec2eb3869af,D3ff0000000000000,D4000000000000000}",
+      "VD{D39b4484bfeebc2a0,D0,D3b92e3b40a0e9b4f}",
+      "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}",
+      "VD{D3ff0000000000000,D7ff8000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000}",
+      "VD{D7ff0000000000000,Dfff0000000000000}",
+      "VD{D7ff8000000000000,D39b4484bfeebc2a0}",
+      "VD{D7e37e43c8800759c,D1a56e1fc2f8f359,D3ff0000000000000}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a,D3fe0000000000000}",
+      "VD{D401c000000000000,Dc004000000000000,D400a000000000000,D0,D4026000000000000,Dc020000000000000}",
+      "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}",
+      "VD{D1a56e1fc2f8f359,D3ff0000000000000}",
+      "VD{Dc015e33156accef4,D400611caad482f40,D401517b40a2cf958}",
+      "VD{Dc004000000000000,Dc004000000000000,D3ff0000000000000}",
+      "VD{Dc00154e6c8be15e0,D401b6190bf8d57cc,Dc01d8306a7ef9c2a,Dc018fe3c09fcdb46}",
+      "VD{D3abef2d0f5da7dd9,Dc5208b2a2c280291,Dc004000000000000,Dbb76aad80c11872c}",
+      "VD{Dc020335a14e5e594,D402363bcd57d49ee,Dc00dabd22e11c770,D40238f77802065a6,Dc01da51a623c7082,D402028f5dfaa12e2,D3fc0855e264ffd00}",
+      "VD{D7e37e43c8800759c,D43d8493fba64ef00,D1a56e1fc2f8f359,Dc004000000000000,D7e37e43c8800759c,D0,D3ff0000000000000}",
+      "VD{Dc017fee5adde1f1a,D402162240cdaf278,Dc0114181d9ab6b4f,D400c17f12133c7a0,Dc020da89b565f698,D3fe583ca08cb06d0,D4020851466650106,D40120d4dad3cfa16,D3ff8493308b082a8,D401ee3e217ace6a4,Dc017d4a50651a4e5,Dc0213b2bc8d63e8e}",
+      "VD{Dc5208b2a2c280291,D0,D444b1ae4d6e2ef50,D3ff0000000000000,Dc5208b2a2c280291,D43d8493fba64ef00,Dc5208b2a2c280291,D1,D7e37e43c8800759c,D7e37e43c8800759c,D3ff0000000000000,Dc004000000000000}"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+   "args": [
+    {
+     "one_of": [
+      "N",
+      "VD{}",
+      "VD{D0}",
+      "VD{D8000000000000000}",
+      "VD{D4008000000000000}",
+      "VD{Dc010000000000000}",
+      "VD{D7ff8000000000000}",
+      "VD{D7ff0000000000000}",
+      "VD{Dfff0000000000000}",
+      "VD{D4008000000000000,D4010000000000000}",
+      "VD{Dc008000000000000,D4010000000000000}",
+      "VD{D0,D8000000000000000}",
+      "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+      "VD{D7fefffffffffffff,D7fefffffffffffff}",
+      "VD{D7fefffffffffffff,D3ff0000000000000}",
+      "VD{D6974e718d7d7625a,D6974e718d7d7625a,D16687e92154ef7ac}",
+      "VD{D1}",
+      "VD{D1,D1}",
+      "VD{D12688b70e62b,D800012688b70e62b,D7e8}",
+      "VD{D3be6a1c6e8d98029}",
+      "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}",
+      "VD{D3be6a1c8648cf2da}",
+      "VD{D43e69eec5d27e300}",
+      "VD{D43d69eec5d27e300,D43d69eec5d27e300}",
+      "VD{D43d69eedd8ab752b,D43d69eec5d27e300}",
+      "VD{D43f69eec5d27e300,D3ff0000000000000}",
+      "VD{D3abef2d0f5da7dd9,D3ff0000000000000}",
+      "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}",
+      "VD{D3abef2d0f5da7dd9,D3acef2d0f5da7dd9,D46293e5939a08cea,D4642eec2eb3869af,D3ff0000000000000,D4000000000000000}",
+      "VD{D39b4484bfeebc2a0,D0,D3b92e3b40a0e9b4f}",
+      "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}",
+      "VD{D3ff0000000000000,D7ff8000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000}",
+      "VD{D7ff0000000000000,Dfff0000000000000}",
+      "VD{D7ff8000000000000,D39b4484bfeebc2a0}",
+      "VD{D7e37e43c8800759c,D1a56e1fc2f8f359,D3ff0000000000000}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a,D3fe0000000000000}",
+      "VD{D401c000000000000,Dc004000000000000,D400a000000000000,D0,D4026000000000000,Dc020000000000000}",
+      "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}",
+      "VD{D1a56e1fc2f8f359,D3ff0000000000000}",
+      "VD{Dc015e33156accef4,D400611caad482f40,D401517b40a2cf958}",
+      "VD{Dc004000000000000,Dc004000000000000,D3ff0000000000000}",
+      "VD{Dc00154e6c8be15e0,D401b6190bf8d57cc,Dc01d8306a7ef9c2a,Dc018fe3c09fcdb46}",
+      "VD{D3abef2d0f5da7dd9,Dc5208b2a2c280291,Dc004000000000000,Dbb76aad80c11872c}",
+      "VD{Dc020335a14e5e594,D402363bcd57d49ee,Dc00dabd22e11c770,D40238f77802065a6,Dc01da51a623c7082,D402028f5dfaa12e2,D3fc0855e264ffd00}",
+      "VD{D7e37e43c8800759c,D43d8493fba64ef00,D1a56e1fc2f8f359,Dc004000000000000,D7e37e43c8800759c,D0,D3ff0000000000000}",
+      "VD{Dc017fee5adde1f1a,D402162240cdaf278,Dc0114181d9ab6b4f,D400c17f12133c7a0,Dc020da89b565f698,D3fe583ca08cb06d0,D4020851466650106,D40120d4dad3cfa16,D3ff8493308b082a8,D401ee3e217ace6a4,Dc017d4a50651a4e5,Dc0213b2bc8d63e8e}",
+      "VD{Dc5208b2a2c280291,D0,D444b1ae4d6e2ef50,D3ff0000000000000,Dc5208b2a2c280291,D43d8493fba64ef00,Dc5208b2a2c280291,D1,D7e37e43c8800759c,D7e37e43c8800759c,D3ff0000000000000,Dc004000000000000}"
+     ]
+    },
+    {
+     "one_of": [
+      "N",
+      "VD{}",
+      "VD{D0}",
+      "VD{D8000000000000000}",
+      "VD{D4008000000000000}",
+      "VD{Dc010000000000000}",
+      "VD{D7ff8000000000000}",
+      "VD{D7ff0000000000000}",
+      "VD{Dfff0000000000000}",
+      "VD{D4008000000000000,D4010000000000000}",
+      "VD{Dc008000000000000,D4010000000000000}",
+      "VD{D0,D8000000000000000}",
+      "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+      "VD{D7fefffffffffffff,D7fefffffffffffff}",
+      "VD{D7fefffffffffffff,D3ff0000000000000}",
+      "VD{D6974e718d7d7625a,D6974e718d7d7625a,D16687e92154ef7ac}",
+      "VD{D1}",
+      "VD{D1,D1}",
+      "VD{D12688b70e62b,D800012688b70e62b,D7e8}",
+      "VD{D3be6a1c6e8d98029}",
+      "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}",
+      "VD{D3be6a1c8648cf2da}",
+      "VD{D43e69eec5d27e300}",
+      "VD{D43d69eec5d27e300,D43d69eec5d27e300}",
+      "VD{D43d69eedd8ab752b,D43d69eec5d27e300}",
+      "VD{D43f69eec5d27e300,D3ff0000000000000}",
+      "VD{D3abef2d0f5da7dd9,D3ff0000000000000}",
+      "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}",
+      "VD{D3abef2d0f5da7dd9,D3acef2d0f5da7dd9,D46293e5939a08cea,D4642eec2eb3869af,D3ff0000000000000,D4000000000000000}",
+      "VD{D39b4484bfeebc2a0,D0,D3b92e3b40a0e9b4f}",
+      "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}",
+      "VD{D3ff0000000000000,D7ff8000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000}",
+      "VD{D7ff0000000000000,Dfff0000000000000}",
+      "VD{D7ff8000000000000,D39b4484bfeebc2a0}",
+      "VD{D7e37e43c8800759c,D1a56e1fc2f8f359,D3ff0000000000000}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a,D3fe0000000000000}",
+      "VD{D401c000000000000,Dc004000000000000,D400a000000000000,D0,D4026000000000000,Dc020000000000000}",
+      "VD{Dc01ef6a31c9392e8,Dc01d8825ca8b1f36}",
+      "VD{D1a56e1fc2f8f359,D3ff0000000000000}",
+      "VD{Dc015e33156accef4,D400611caad482f40,D401517b40a2cf958}",
+      "VD{Dc004000000000000,Dc004000000000000,D3ff0000000000000}",
+      "VD{Dc00154e6c8be15e0,D401b6190bf8d57cc,Dc01d8306a7ef9c2a,Dc018fe3c09fcdb46}",
+      "VD{D3abef2d0f5da7dd9,Dc5208b2a2c280291,Dc004000000000000,Dbb76aad80c11872c}",
+      "VD{Dc020335a14e5e594,D402363bcd57d49ee,Dc00dabd22e11c770,D40238f77802065a6,Dc01da51a623c7082,D402028f5dfaa12e2,D3fc0855e264ffd00}",
+      "VD{D7e37e43c8800759c,D43d8493fba64ef00,D1a56e1fc2f8f359,Dc004000000000000,D7e37e43c8800759c,D0,D3ff0000000000000}",
+      "VD{Dc017fee5adde1f1a,D402162240cdaf278,Dc0114181d9ab6b4f,D400c17f12133c7a0,Dc020da89b565f698,D3fe583ca08cb06d0,D4020851466650106,D40120d4dad3cfa16,D3ff8493308b082a8,D401ee3e217ace6a4,Dc017d4a50651a4e5,Dc0213b2bc8d63e8e}",
+      "VD{Dc5208b2a2c280291,D0,D444b1ae4d6e2ef50,D3ff0000000000000,Dc5208b2a2c280291,D43d8493fba64ef00,Dc5208b2a2c280291,D1,D7e37e43c8800759c,D7e37e43c8800759c,D3ff0000000000000,Dc004000000000000}"
+     ]
+    }
+   ]
+  }
+ ]
+}

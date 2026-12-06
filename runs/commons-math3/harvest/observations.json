@@ -97,6 +97,13 @@
     "open": "a null array; the bits of a NaN result; where every factor is finite but the original's result is not, the Javadoc's exact sum rounded to a double is allowed too",
     "value": "pinned bit for bit: the original's accurate dot product (split factors, product and addition errors), the plain sum of the products where that is NaN; for two empty arrays 0 or the original's ArrayIndexOutOfBoundsException"
   },
+  "MathArrays.safeNorm and cosAngle (W28)": {
+    "effects": "none on the arguments",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: DimensionMismatchException for two lengths (cosAngle)",
+    "open": "null arrays, two empty arrays for cosAngle, the exact sum where the accurate one overflows with finite factors (as W19), the bits of a NaN result",
+    "value": "pinned bit for bit: MINPACK's enorm as the original translates it; cosAngle is the accurate sum of products over the product of the two norms"
+  },
   "Max and Min evaluate (W14)": {
     "effects": "none on the arguments",
     "exception message": "free (unobservable channel)",

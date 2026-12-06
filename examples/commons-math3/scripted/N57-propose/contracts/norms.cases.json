@@ -1,0 +1,329 @@
+{
+ "_doc": "Cases for N58 (Norms): the arrays of W28 (zeros of both signs, NaN, both infinities, MAX_VALUE, subnormals, magnitudes on both sides of rdwarf and rgiant / n, mixtures of the three ranges; length 0 to 3, 5, 6, 9 and 20). A null array is drawn too and not run. Written-out cases: every array.",
+ "domain": {
+  "doubles": [
+   "0.0"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D4008000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{Dc010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D7ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D4008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{Dc008000000000000,D4010000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D0,D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D7fefffffffffffff}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D7fefffffffffffff,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D6974e718d7d7625a,D6974e718d7d7625a,D16687e92154ef7ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D1,D1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D12688b70e62b,D800012688b70e62b,D7e8}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D3be6a1c8648cf2da}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D43e69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D43d69eec5d27e300,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D43d69eedd8ab752b,D43d69eec5d27e300}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D43f69eec5d27e300,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D3abef2d0f5da7dd9,D3acef2d0f5da7dd9,D46293e5939a08cea,D4642eec2eb3869af,D3ff0000000000000,D4000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D39b4484bfeebc2a0,D0,D3b92e3b40a0e9b4f}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D3ff0000000000000,D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D7ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D7ff0000000000000,Dfff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D7ff8000000000000,D39b4484bfeebc2a0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D7e37e43c8800759c,D1a56e1fc2f8f359,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{Dbabef2d0f5da7dd9,D8000000000000000,Dc5208b2a2c280291}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D45208b2a2c280291,D3abef2d0f5da7dd9,D45208b2a2c280291}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a,D3fe0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,Dc004000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{Dc004000000000000,D3be6a1c6e8d98029,D7e37e43c8800759c}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{Dc004000000000000,D3abef2d0f5da7dd9,Dc004000000000000,D0,Dc5208b2a2c280291}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D444b1ae4d6e2ef50,D43d8493fba64ef00,D43b41b7cc4953b8e,D43d8493fba64ef00,D0,D43b41b7cc4953b8e,D1a56e1fc2f8f359,Dc5208b2a2c280291,D43d8493fba64ef00}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    "VD{D1a56e1fc2f8f359,Dbb76aad80c11872c,D3abef2d0f5da7dd9,D0,Dc004000000000000,D0,D43a218bd17531c00,Dbb76aad80c11872c,D0,D1,D7e37e43c8800759c,Dc5208b2a2c280291,D7e37e43c8800759c,D444b1ae4d6e2ef50,D3abef2d0f5da7dd9,Dbb76aad80c11872c,D43a218bd17531c00,D7e37e43c8800759c,D43a218bd17531c00,D3ff0000000000000}"
+   ]
+  }
+ ],
+ "samples_per_entry": 400,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.util.Norms.safe([D)D",
+   "args": [
+    {
+     "one_of": [
+      "N",
+      "VD{}",
+      "VD{D0}",
+      "VD{D8000000000000000}",
+      "VD{D4008000000000000}",
+      "VD{Dc010000000000000}",
+      "VD{D7ff8000000000000}",
+      "VD{D7ff0000000000000}",
+      "VD{Dfff0000000000000}",
+      "VD{D4008000000000000,D4010000000000000}",
+      "VD{Dc008000000000000,D4010000000000000}",
+      "VD{D0,D8000000000000000}",
+      "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+      "VD{D7fefffffffffffff,D7fefffffffffffff}",
+      "VD{D7fefffffffffffff,D3ff0000000000000}",
+      "VD{D6974e718d7d7625a,D6974e718d7d7625a,D16687e92154ef7ac}",
+      "VD{D1}",
+      "VD{D1,D1}",
+      "VD{D12688b70e62b,D800012688b70e62b,D7e8}",
+      "VD{D3be6a1c6e8d98029}",
+      "VD{D3be6a1c56d260d77,D3be6a1c6e8d98029}",
+      "VD{D3be6a1c8648cf2da}",
+      "VD{D43e69eec5d27e300}",
+      "VD{D43d69eec5d27e300,D43d69eec5d27e300}",
+      "VD{D43d69eedd8ab752b,D43d69eec5d27e300}",
+      "VD{D43f69eec5d27e300,D3ff0000000000000}",
+      "VD{D3abef2d0f5da7dd9,D3ff0000000000000}",
+      "VD{D3abef2d0f5da7dd9,D4415af1d78b58c40}",
+      "VD{D3abef2d0f5da7dd9,D3acef2d0f5da7dd9,D46293e5939a08cea,D4642eec2eb3869af,D3ff0000000000000,D4000000000000000}",
+      "VD{D39b4484bfeebc2a0,D0,D3b92e3b40a0e9b4f}",
+      "VD{D43e158e460913d00,D3bfd83c94fb6d2ac}",
+      "VD{D3ff0000000000000,D7ff8000000000000}",
+      "VD{D7ff0000000000000,D3ff0000000000000}",
+      "VD{D7ff0000000000000,Dfff0000000000000}",
+      "VD{D7ff8000000000000,D39b4484bfeebc2a0}",
+      "VD{D7e37e43c8800759c,D1a56e1fc2f8f359,D3ff0000000000000}",
+      "VD{Dbabef2d0f5da7dd9,D8000000000000000,Dc5208b2a2c280291}",
+      "VD{D45208b2a2c280291,D3abef2d0f5da7dd9,D45208b2a2c280291}",
+      "VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333,D3fd999999999999a,D3fe0000000000000}",
+      "VD{D1a56e1fc2f8f359,Dc004000000000000}",
+      "VD{Dc004000000000000,D3be6a1c6e8d98029,D7e37e43c8800759c}",
+      "VD{Dc004000000000000,D3abef2d0f5da7dd9,Dc004000000000000,D0,Dc5208b2a2c280291}",
+      "VD{D444b1ae4d6e2ef50,D43d8493fba64ef00,D43b41b7cc4953b8e,D43d8493fba64ef00,D0,D43b41b7cc4953b8e,D1a56e1fc2f8f359,Dc5208b2a2c280291,D43d8493fba64ef00}",
+      "VD{D1a56e1fc2f8f359,Dbb76aad80c11872c,D3abef2d0f5da7dd9,D0,Dc004000000000000,D0,D43a218bd17531c00,Dbb76aad80c11872c,D0,D1,D7e37e43c8800759c,Dc5208b2a2c280291,D7e37e43c8800759c,D444b1ae4d6e2ef50,D3abef2d0f5da7dd9,Dbb76aad80c11872c,D43a218bd17531c00,D7e37e43c8800759c,D43a218bd17531c00,D3ff0000000000000}"
+     ]
+    }
+   ]
+  }
+ ]
+}

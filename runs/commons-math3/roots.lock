@@ -1,7 +1,7 @@
 {
   "approval": {
     "by": "architect",
-    "digest": "b6802a00a50dcdd776f04f64b75a9164e07d9f7d4182cf7c191a4f9c6da668b8",
+    "digest": "e607088cbd0fcd7567d88ad73db7a99f1910c8420861858715fabd24519358db",
     "policy": "automatic",
     "statements": {
       "R1": "ff617f231805e05862a4d4a9341f42489881f325f26252c2c6bbc2178a179933",
@@ -42,6 +42,7 @@
       "R130": "992e092c40647f0f701c3cc4933d5902149f9fe881f756c4ec3eafd5bd4c909d",
       "R131": "d23336f06a3011c097ea461c5196805112a3e6162189833ffecdacddc384c789",
       "R132": "d05a045957c2bf067d7d7883153ab977b7eb42ba1fe0fc31cafd779fa5ddcbef",
+      "R133": "73ac47bae3a40b4c51950773123395a93be706ae8caac1e0e2fa958e6c64a962",
       "R14": "8ec95c907ac658be7dc6937ecf7bb0273c356627010ef773433342e440bd559a",
       "R15": "afc10f04ab1bc917e41d9a35cd35e6a8ac192046f8654b5a3a537ec1ad55b672",
       "R16": "ff2886eb86c9f89a783a3f1abe63dc72ed6b1e857fda54b211f9dc4ca2d9c6d2",
@@ -246,6 +247,10 @@
     {
       "cases": "harvest/waves/W27/cases.json",
       "oracle_class": "examples.math3.w27.ModeOracle"
+    },
+    {
+      "cases": "harvest/waves/W28/cases.json",
+      "oracle_class": "examples.math3.w28.NormOracle"
     }
   ],
   "channels": {
@@ -596,7 +601,9 @@
         "org.apache.commons.math3.stat.StatUtils.percentile([DD)D",
         "org.apache.commons.math3.stat.StatUtils.percentile([DIID)D",
         "org.apache.commons.math3.stat.StatUtils.mode([D)[D",
-        "org.apache.commons.math3.stat.StatUtils.mode([DII)[D"
+        "org.apache.commons.math3.stat.StatUtils.mode([DII)[D",
+        "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
+        "org.apache.commons.math3.util.MathArrays.safeNorm([D)D"
       ],
       "exceptions": [
         "org.apache.commons.math3.exception.MathArithmeticException",
@@ -879,6 +886,8 @@
       "E2502": "a0a46957d4a295db8911663d9b7d13ad5311d33af76c8d60c0e059b4b387c988",
       "E2601": "6be2f084c41e4103a9760680ca1ceef546fe7043feecfa4d5a23a89530814633",
       "E2602": "575e2424945c952b1ec66d0d01b73be15087b7ff3718193e31f0f72c1acf469d",
+      "E2701": "ad208017bc8c8cafb1dc23f341652636b44190f139b30fc90b1bca5dc31ad483",
+      "E2702": "ffcd7b8d91df2edba3e01b4d3f18bb237cb17098484d34fb695bcae2a2a2666c",
       "E3": "b310968355fe80160a22c9fc6ac0d670dde86a979fdda33bda47ec808f1cb705",
       "E301": "4ffedb459c5c0c31c5f735be4595ece7907f1d1a4060f407383babc15962b6d3",
       "E302": "0c850d518cd9d40a574b5e051198f03865e71c98d5e777170cae5b099a121580",
@@ -1034,7 +1043,7 @@
       "seed": 20261202
     }
   },
-  "decided_on": "caaa9b887ea47b16305b404772e58f122df795f234cd55ddda81a39160e9cf2d",
+  "decided_on": "527c9210d5c7416a192961450eb991cdb3cbf0bb2392296be573ee1e281aa949",
   "digest_kind": "source-closure-v1",
   "harvest_gates": {
     "elaborate_statement": {
@@ -1237,6 +1246,8 @@
       "E2502": "ok",
       "E2601": "ok",
       "E2602": "ok",
+      "E2701": "ok",
+      "E2702": "ok",
       "E3": "ok",
       "E301": "ok",
       "E302": "ok",
@@ -1472,6 +1483,13 @@
       "exception type": "pinned exactly: DimensionMismatchException for arrays of two lengths",
       "open": "a null array; the bits of a NaN result; where every factor is finite but the original's result is not, the Javadoc's exact sum rounded to a double is allowed too",
       "value": "pinned bit for bit: the original's accurate dot product (split factors, product and addition errors), the plain sum of the products where that is NaN; for two empty arrays 0 or the original's ArrayIndexOutOfBoundsException"
+    },
+    "MathArrays.safeNorm and cosAngle (W28)": {
+      "effects": "none on the arguments",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned exactly: DimensionMismatchException for two lengths (cosAngle)",
+      "open": "null arrays, two empty arrays for cosAngle, the exact sum where the accurate one overflows with finite factors (as W19), the bits of a NaN result",
+      "value": "pinned bit for bit: MINPACK's enorm as the original translates it; cosAngle is the accurate sum of products over the product of the two norms"
     },
     "Max and Min evaluate (W14)": {
       "effects": "none on the arguments",
@@ -2695,6 +2713,34 @@
       "oracle_class": "examples.math3.w27.ModeOracle",
       "oracle_sources": [
         "harvest/waves/W27/oracle/examples/math3/w27/ModeOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R133": {
+      "cases": "harvest/waves/W28/cases.json",
+      "check_digest": "529e9a437a3ca21ab9f0b5346ed7dd5d444014cb1909a30346ee0bc877d7af9d",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W19/lean/Lin.lean"
+      ],
+      "digest": "73ac47bae3a40b4c51950773123395a93be706ae8caac1e0e2fa958e6c64a962",
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+        "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D"
+      ],
+      "evidence": [
+        "E2701",
+        "E2702",
+        "E1801"
+      ],
+      "lean": "harvest/waves/W28/statements/R133.lean",
+      "oracle_class": "examples.math3.w28.NormOracle",
+      "oracle_sources": [
+        "harvest/waves/W28/oracle/examples/math3/w28/NormOracle.java"
       ],
       "tier": "check"
     },
