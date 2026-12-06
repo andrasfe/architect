@@ -3509,6 +3509,50 @@
       ],
       "quote": "Calculates the cosine of the angle between two vectors. @param v1 Cartesian coordinates of the first vector. @param v2 Cartesian coordinates of the second vector. @return the cosine of the angle between the vectors. @since 3.6",
       "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E2801",
+      "kind": "javadoc",
+      "lines": [
+        1703,
+        1722
+      ],
+      "quote": "This method is used to verify that the input parameters designate a subarray of positive length. <p> <ul> <li>returns <code>true</code> iff the parameters designate a subarray of positive length</li> <li>throws <code>MathIllegalArgumentException</code> if the array is null or or the indices are invalid</li> <li>returns <code>false</li> if the array is non-null, but <code>length</code> is 0. </ul></p> @param values the input array @param begin index of the first array element to include @param length the number of elements to include @return true if the parameters are valid and designate a subarray of positive length @throws MathIllegalArgumentException if the indices are invalid or the array is null @since 3.3",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E2802",
+      "kind": "javadoc",
+      "lines": [
+        1728,
+        1748
+      ],
+      "quote": "This method is used to verify that the input parameters designate a subarray of positive length. <p> <ul> <li>returns <code>true</code> iff the parameters designate a subarray of non-negative length</li> <li>throws <code>IllegalArgumentException</code> if the array is null or or the indices are invalid</li> <li>returns <code>false</li> if the array is non-null, but <code>length</code> is 0 unless <code>allowEmpty</code> is <code>true</code> </ul></p> @param values the input array @param begin index of the first array element to include @param length the number of elements to include @param allowEmpty if <code>true</code> then zero length arrays are allowed @return true if the parameters are valid @throws MathIllegalArgumentException if the indices are invalid or the array is null @since 3.3",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E2803",
+      "kind": "javadoc",
+      "lines": [
+        1777,
+        1805
+      ],
+      "quote": "This method is used to verify that the begin and length parameters designate a subarray of positive length and the weights are all non-negative, non-NaN, finite, and not all zero. <p> <ul> <li>returns <code>true</code> iff the parameters designate a subarray of positive length and the weights array contains legitimate values.</li> <li>throws <code>IllegalArgumentException</code> if any of the following are true: <ul><li>the values array is null</li> <li>the weights array is null</li> <li>the weights array does not have the same length as the values array</li> <li>the weights array contains one or more infinite values</li> <li>the weights array contains one or more NaN values</li> <li>the weights array contains negative values</li> <li>the start and length arguments do not determine a valid array</li></ul> </li> <li>returns <code>false</li> if the array is non-null, but <code>length</code> is 0. </ul></p> @param values the input array @param weights the weights array @param begin index of the first array element to include @param length the number of elements to include @return true if the parameters are valid and designate a subarray of positive length @throws MathIllegalArgumentException if the indices are invalid or the array is null @since 3.3",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E2804",
+      "kind": "javadoc",
+      "lines": [
+        1814,
+        1846
+      ],
+      "quote": "This method is used to verify that the begin and length parameters designate a subarray of positive length and the weights are all non-negative, non-NaN, finite, and not all zero. <p> <ul> <li>returns <code>true</code> iff the parameters designate a subarray of non-negative length and the weights array contains legitimate values.</li> <li>throws <code>MathIllegalArgumentException</code> if any of the following are true: <ul><li>the values array is null</li> <li>the weights array is null</li> <li>the weights array does not have the same length as the values array</li> <li>the weights array contains one or more infinite values</li> <li>the weights array contains one or more NaN values</li> <li>the weights array contains negative values</li> <li>the start and length arguments do not determine a valid array</li></ul> </li> <li>returns <code>false</li> if the array is non-null, but <code>length</code> is 0 unless <code>allowEmpty</code> is <code>true</code>. </ul></p> @param values the input array. @param weights the weights array. @param begin index of the first array element to include. @param length the number of elements to include. @param allowEmpty if {@code true} than allow zero length arrays to pass. @return {@code true} if the parameters are valid. @throws NullArgumentException if either of the arrays are null @throws MathIllegalArgumentException if the array indices are not valid, the weights array contains NaN, infinite or negative elements, or there are no positive weights. @since 3.3",
+      "source": "main"
     }
   ]
 }

@@ -1,0 +1,56 @@
+{
+  "kind": "split",
+  "rationale": "MathArrays.verifyValues mixes three jobs in one method family: the slice checks, the scan of the weights, and the messages, and its weighted form scans the weights from begin before it checks the slice, so a slice outside the arrays reaches ArrayIndexOutOfBoundsException, and the slice end is summed in int. The split writes the slice checks out in the rewritten four-argument form, in the original's order and with its exception types and messages (VerifyWording), with the end in long arithmetic; the weighted five-argument form checks for null and for two lengths as before, then refuses a slice outside the arrays through the checks without weights (a MathIllegalArgumentException, as the Javadoc says), and asks one child with no state, N60 Weights, for the first problem with the weights of the slice: the index of the first NaN, infinite or negative weight, or the slice end when none is positive. The glue throws the original's exception with the original's message for each. The three-argument form and the four-argument weighted form delegate as before. Outcomes are the same wherever the roots pin them, and an empty slice with weights still throws, as in the original. Two changes, where the roots leave them open: without weights, a slice end beyond the int range now gives NumberIsTooLargeException, where the original's wrapped sum let it pass (true); and with weights, a slice outside the arrays (an end beyond the int range included) gives NotPositiveException or NumberIsTooLargeException, where the original threw ArrayIndexOutOfBoundsException when its scan read outside the weights, and otherwise MathIllegalArgumentException (a bad weight met first, or no positive weight, also when the scan never ran).",
+  "glue": {
+    "sources": [
+      "glue/VerifyWording.java"
+    ],
+    "classes": [
+      "org.apache.commons.math3.util.VerifyWording"
+    ],
+    "rewrites": {
+      "org.apache.commons.math3.util.MathArrays": {
+        "public static boolean verifyValues(final double[] values, final int begin, final int length)": "return verifyValues(values, begin, length, false);",
+        "public static boolean verifyValues(final double[] values, final int begin,\n            final int length, final boolean allowEmpty)": "if (values == null) {\n    throw new org.apache.commons.math3.exception.NullArgumentException(VerifyWording.INPUT_ARRAY);\n}\nif (begin < 0) {\n    throw new org.apache.commons.math3.exception.NotPositiveException(VerifyWording.START_POSITION, Integer.valueOf(begin));\n}\nif (length < 0) {\n    throw new org.apache.commons.math3.exception.NotPositiveException(VerifyWording.LENGTH, Integer.valueOf(length));\n}\n// checked in long, so that a slice end beyond the int range is refused too\nif ((long) begin + length > values.length) {\n    throw new org.apache.commons.math3.exception.NumberIsTooLargeException(VerifyWording.SUBARRAY_ENDS_AFTER_ARRAY_END,\n            Long.valueOf((long) begin + length), Integer.valueOf(values.length), true);\n}\nreturn length != 0 || allowEmpty;",
+        "public static boolean verifyValues(\n        final double[] values,": "return verifyValues(values, weights, begin, length, false);",
+        "public static boolean verifyValues(final double[] values, final double[] weights,": "if (weights == null || values == null) {\n    throw new org.apache.commons.math3.exception.NullArgumentException(VerifyWording.INPUT_ARRAY);\n}\ncheckEqualLength(weights, values);\nif (begin < 0 || length < 0 || (long) begin + length > values.length) {\n    // a slice outside the arrays: the checks without weights throw, as the Javadoc says\n    verifyValues(values, begin, length, allowEmpty);\n}\nfinal int i = Weights.firstProblem(weights, begin, length);\nif (i < 0) {\n    return verifyValues(values, begin, length, allowEmpty);\n}\nif (i == begin + length) {\n    throw new org.apache.commons.math3.exception.MathIllegalArgumentException(VerifyWording.WEIGHT_AT_LEAST_ONE_NON_ZERO);\n}\nfinal double weight = weights[i];\nif (Double.isNaN(weight)) {\n    throw new org.apache.commons.math3.exception.MathIllegalArgumentException(VerifyWording.NAN_ELEMENT_AT_INDEX, Integer.valueOf(i));\n}\nif (Double.isInfinite(weight)) {\n    throw new org.apache.commons.math3.exception.MathIllegalArgumentException(VerifyWording.INFINITE_ARRAY_ELEMENT, Double.valueOf(weight), Integer.valueOf(i));\n}\nthrow new org.apache.commons.math3.exception.MathIllegalArgumentException(VerifyWording.NEGATIVE_ELEMENT_AT_INDEX, Integer.valueOf(i), Double.valueOf(weight));"
+      }
+    }
+  },
+  "children": {
+    "N60": {
+      "interface": [
+        "org.apache.commons.math3.util.Weights.firstProblem([DII)I"
+      ],
+      "owns": [
+        "the scan of the weights of a checked slice (the first NaN, infinite or negative weight, or no positive one)"
+      ],
+      "contract": {
+        "lean": "contracts/Weights.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean"
+        ],
+        "cases": "contracts/weights.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Weights.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.util.Weights"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/WeightsOracle.java"
+    ],
+    "class": "examples.math3.w29.WeightsOracle"
+  }
+}
