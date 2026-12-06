@@ -85,6 +85,10 @@
       "cases": "harvest/waves/W28/cases.json",
       "oracle_class": "examples.math3.w28.NormOracle"
     },
+    "W29": {
+      "cases": "harvest/waves/W29/cases.json",
+      "oracle_class": "examples.math3.w29.VerifyOracle"
+    },
     "W3": {
       "cases": "harvest/waves/W3/cases.json",
       "oracle_class": "examples.math3.w3.BigOracle"
@@ -1089,6 +1093,32 @@
       "lean": "harvest/waves/W28/statements/R133.lean",
       "oracle_sources": [
         "harvest/waves/W28/oracle/examples/math3/w28/NormOracle.java"
+      ]
+    },
+    "R134": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.verifyValues([DII)Z",
+        "org.apache.commons.math3.util.MathArrays.verifyValues([DIIZ)Z",
+        "org.apache.commons.math3.util.MathArrays.verifyValues([D[DII)Z",
+        "org.apache.commons.math3.util.MathArrays.verifyValues([D[DIIZ)Z"
+      ],
+      "evidence": [
+        "E2801",
+        "E2802",
+        "E2803",
+        "E2804"
+      ],
+      "group": "W29",
+      "lean": "harvest/waves/W29/statements/R134.lean",
+      "oracle_sources": [
+        "harvest/waves/W29/oracle/examples/math3/w29/VerifyOracle.java"
       ]
     },
     "R14": {

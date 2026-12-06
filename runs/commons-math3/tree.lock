@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "hybrid": 57,
+  "hybrid": 59,
   "nodes": {
     "N0": {
       "contract": {
@@ -45,6 +45,7 @@
           "R131",
           "R132",
           "R133",
+          "R134",
           "R14",
           "R15",
           "R16",
@@ -482,6 +483,10 @@
         "org.apache.commons.math3.util.MathArrays.scaleInPlace(D[D)V",
         "org.apache.commons.math3.util.MathArrays.sequence(III)[I",
         "org.apache.commons.math3.util.MathArrays.unique([D)[D",
+        "org.apache.commons.math3.util.MathArrays.verifyValues([DII)Z",
+        "org.apache.commons.math3.util.MathArrays.verifyValues([DIIZ)Z",
+        "org.apache.commons.math3.util.MathArrays.verifyValues([D[DII)Z",
+        "org.apache.commons.math3.util.MathArrays.verifyValues([D[DIIZ)Z",
         "org.apache.commons.math3.util.MathUtils.checkFinite(D)V",
         "org.apache.commons.math3.util.MathUtils.checkFinite([D)V",
         "org.apache.commons.math3.util.MathUtils.copySign(II)I",
@@ -533,7 +538,8 @@
           "N51",
           "N53",
           "N55",
-          "N57"
+          "N57",
+          "N59"
         ],
         "digest": "2d11daf7f8d8256316c666cda14025314f649505b01b1604015b0a5a28fccfd8",
         "proposal": "nodes/N0/records/30b222c5c2462b0d"
@@ -5277,6 +5283,131 @@
       "parent": "N57",
       "status": "leaf"
     },
+    "N59": {
+      "contract": {
+        "cases": "harvest/waves/W29/cases.json",
+        "check_digest": "d51d7b5e7675d280d12e93eb423faebca27e06e5e80eada192eea6affc20f1d7",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean"
+        ],
+        "digest": "0f67945a9a307fc2a8e307bb29df40fb0590cca682611ad222dbe7e4df4e8fbe",
+        "kind": "child",
+        "lean": "harvest/waves/W29/statements/R134.lean",
+        "oracle_class": "examples.math3.w29.VerifyOracle",
+        "oracle_sources": [
+          "harvest/waves/W29/oracle/examples/math3/w29/VerifyOracle.java"
+        ],
+        "statements": [
+          "R134"
+        ]
+      },
+      "extension": [
+        "R134"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "env:clock",
+          "env:default-locale",
+          "env:identity-hash",
+          "env:randomness",
+          "serialization:java-serialization",
+          "static:org.apache.commons.math3.analysis.differentiation.DSCompiler.compilers",
+          "static:org.apache.commons.math3.analysis.solvers.AllowedSolution.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$BaseSecantSolver$Method",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$Method.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BracketingNthOrderBrentSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.distribution.ExponentialDistribution.EXPONENTIAL_SA_QI",
+          "static:org.apache.commons.math3.distribution.SaddlePointExpansion.EXACT_STIRLING_ERRORS",
+          "static:org.apache.commons.math3.ode.events.FilterType$3.$SwitchMap$org$apache$commons$math3$ode$events$Transformer",
+          "static:org.apache.commons.math3.ode.events.Transformer.$VALUES",
+          "static:org.apache.commons.math3.ode.nonstiff.DormandPrince853StepInterpolator.D",
+          "static:org.apache.commons.math3.random.MersenneTwister.MAG01",
+          "static:org.apache.commons.math3.special.BesselJ.FACT",
+          "static:org.apache.commons.math3.special.Beta.DELTA",
+          "static:org.apache.commons.math3.special.Gamma.LANCZOS",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$EstimationType.$VALUES",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Quantiles$1.$SwitchMap$org$apache$commons$math3$stat$descriptive$rank$Percentile$EstimationType",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Quantiles$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.ranking.NaNStrategy.$VALUES",
+          "static:org.apache.commons.math3.util.CombinatoricsUtils.FACTORIALS",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$lnMant.LN_MANT",
+          "static:org.apache.commons.math3.util.FastMath.CBRTTWO",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.EIGHTHS",
+          "static:org.apache.commons.math3.util.FastMath.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.util.FastMath.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.util.FastMath.PI_O_4_BITS",
+          "static:org.apache.commons.math3.util.FastMath.RECIP_2PI",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.LN_MANT",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$1.$SwitchMap$org$apache$commons$math3$util$ResizableDoubleArray$ExpansionMode",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$ExpansionMode.$VALUES",
+          "sync:instance:org.apache.commons.math3.random.SynchronizedRandomGenerator",
+          "sync:instance:org.apache.commons.math3.stat.descriptive.SynchronizedSummaryStatistics",
+          "sync:instance:org.apache.commons.math3.util.ResizableDoubleArray",
+          "sync:unknown"
+        ],
+        "network": [],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [
+          "org.apache.commons.math3.util.VerifyWording"
+        ],
+        "rewrites": {
+          "org.apache.commons.math3.util.MathArrays": {
+            "public static boolean verifyValues(\n        final double[] values,": "return verifyValues(values, weights, begin, length, false);",
+            "public static boolean verifyValues(final double[] values, final double[] weights,": "if (weights == null || values == null) {\n    throw new org.apache.commons.math3.exception.NullArgumentException(VerifyWording.INPUT_ARRAY);\n}\ncheckEqualLength(weights, values);\nif (begin < 0 || length < 0 || (long) begin + length > values.length) {\n    // a slice outside the arrays: the checks without weights throw, as the Javadoc says\n    verifyValues(values, begin, length, allowEmpty);\n}\nfinal int i = Weights.firstProblem(weights, begin, length);\nif (i < 0) {\n    return verifyValues(values, begin, length, allowEmpty);\n}\nif (i == begin + length) {\n    throw new org.apache.commons.math3.exception.MathIllegalArgumentException(VerifyWording.WEIGHT_AT_LEAST_ONE_NON_ZERO);\n}\nfinal double weight = weights[i];\nif (Double.isNaN(weight)) {\n    throw new org.apache.commons.math3.exception.MathIllegalArgumentException(VerifyWording.NAN_ELEMENT_AT_INDEX, Integer.valueOf(i));\n}\nif (Double.isInfinite(weight)) {\n    throw new org.apache.commons.math3.exception.MathIllegalArgumentException(VerifyWording.INFINITE_ARRAY_ELEMENT, Double.valueOf(weight), Integer.valueOf(i));\n}\nthrow new org.apache.commons.math3.exception.MathIllegalArgumentException(VerifyWording.NEGATIVE_ELEMENT_AT_INDEX, Integer.valueOf(i), Double.valueOf(weight));",
+            "public static boolean verifyValues(final double[] values, final int begin,\n            final int length, final boolean allowEmpty)": "if (values == null) {\n    throw new org.apache.commons.math3.exception.NullArgumentException(VerifyWording.INPUT_ARRAY);\n}\nif (begin < 0) {\n    throw new org.apache.commons.math3.exception.NotPositiveException(VerifyWording.START_POSITION, Integer.valueOf(begin));\n}\nif (length < 0) {\n    throw new org.apache.commons.math3.exception.NotPositiveException(VerifyWording.LENGTH, Integer.valueOf(length));\n}\n// checked in long, so that a slice end beyond the int range is refused too\nif ((long) begin + length > values.length) {\n    throw new org.apache.commons.math3.exception.NumberIsTooLargeException(VerifyWording.SUBARRAY_ENDS_AFTER_ARRAY_END,\n            Long.valueOf((long) begin + length), Integer.valueOf(values.length), true);\n}\nreturn length != 0 || allowEmpty;",
+            "public static boolean verifyValues(final double[] values, final int begin, final int length)": "return verifyValues(values, begin, length, false);"
+          }
+        },
+        "source_digests": {
+          "nodes/N59/glue/glue/VerifyWording.java": "347184687a27f985f14791aa5fcf23313f655fb7f33584a56bff1b93f8a7c222"
+        },
+        "sources": [
+          "nodes/N59/glue/glue/VerifyWording.java"
+        ]
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.util.MathArrays.verifyValues([DII)Z",
+        "org.apache.commons.math3.util.MathArrays.verifyValues([DIIZ)Z",
+        "org.apache.commons.math3.util.MathArrays.verifyValues([D[DII)Z",
+        "org.apache.commons.math3.util.MathArrays.verifyValues([D[DIIZ)Z"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N60"
+        ],
+        "digest": "37c4f8d256a155a2f35cc94a7ff4009a7d99240467cf51f676fc65af56539fcc",
+        "proposal": "nodes/N59/records/9461264003a83fb1"
+      },
+      "status": "frozen"
+    },
     "N6": {
       "contract": {
         "cases": "nodes/N6/contract/contracts/children.cases.json",
@@ -5312,6 +5443,43 @@
         "org.apache.commons.math3.primes.IntPrimes.factors(I)Ljava/util/List;"
       ],
       "parent": "N4",
+      "status": "leaf"
+    },
+    "N60": {
+      "contract": {
+        "cases": "nodes/N60/contract/contracts/weights.cases.json",
+        "check_digest": "e7d1e4947f5abf99f909a747be5bff0838ee8c5293fbfa2edbdf9c1223bf95ea",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean"
+        ],
+        "digest": "37a0043f5811f6736e054b8c06da9e37fb135bc02bf68de341c0f72811fe6794",
+        "kind": "child",
+        "lean": "nodes/N60/contract/contracts/Weights.lean",
+        "oracle_class": "examples.math3.w29.WeightsOracle",
+        "oracle_sources": [
+          "nodes/N60/contract/contracts/WeightsOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.util.Weights"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N60/impl/witness/Weights.java": "743f9ede434bf706113dee08727c1ac614b306dce7f4dd19af705490e8e2ec40"
+        },
+        "sources": [
+          "nodes/N60/impl/witness/Weights.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.util.Weights.firstProblem([DII)I"
+      ],
+      "parent": "N59",
       "status": "leaf"
     },
     "N7": {

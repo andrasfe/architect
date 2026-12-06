@@ -1,0 +1,101 @@
+{
+  "_doc": "Wave W29 of the Commons Math system run: MathArrays.verifyValues without and with weights.",
+  "name": "W29",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.util.MathArrays.verifyValues([DII)Z",
+      "org.apache.commons.math3.util.MathArrays.verifyValues([DIIZ)Z",
+      "org.apache.commons.math3.util.MathArrays.verifyValues([D[DII)Z",
+      "org.apache.commons.math3.util.MathArrays.verifyValues([D[DIIZ)Z"
+    ],
+    "types": [],
+    "observers": [],
+    "exceptions": []
+  },
+  "group": {
+    "oracle_class": "examples.math3.w29.VerifyOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R134": {
+      "lean": "statements/R134.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.verifyValues([DII)Z",
+        "org.apache.commons.math3.util.MathArrays.verifyValues([DIIZ)Z",
+        "org.apache.commons.math3.util.MathArrays.verifyValues([D[DII)Z",
+        "org.apache.commons.math3.util.MathArrays.verifyValues([D[DIIZ)Z"
+      ],
+      "evidence": [
+        "E2801",
+        "E2802",
+        "E2803",
+        "E2804"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w29/VerifyOracle.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E2801",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        1703,
+        1722
+      ],
+      "quote": "This method is used to verify that the input parameters designate a subarray of positive length. <p> <ul> <li>returns <code>true</code> iff the parameters designate a subarray of positive length</li> <li>throws <code>MathIllegalArgumentException</code> if the array is null or or the indices are invalid</li> <li>returns <code>false</li> if the array is non-null, but <code>length</code> is 0. </ul></p> @param values the input array @param begin index of the first array element to include @param length the number of elements to include @return true if the parameters are valid and designate a subarray of positive length @throws MathIllegalArgumentException if the indices are invalid or the array is null @since 3.3"
+    },
+    {
+      "id": "E2802",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        1728,
+        1748
+      ],
+      "quote": "This method is used to verify that the input parameters designate a subarray of positive length. <p> <ul> <li>returns <code>true</code> iff the parameters designate a subarray of non-negative length</li> <li>throws <code>IllegalArgumentException</code> if the array is null or or the indices are invalid</li> <li>returns <code>false</li> if the array is non-null, but <code>length</code> is 0 unless <code>allowEmpty</code> is <code>true</code> </ul></p> @param values the input array @param begin index of the first array element to include @param length the number of elements to include @param allowEmpty if <code>true</code> then zero length arrays are allowed @return true if the parameters are valid @throws MathIllegalArgumentException if the indices are invalid or the array is null @since 3.3"
+    },
+    {
+      "id": "E2803",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        1777,
+        1805
+      ],
+      "quote": "This method is used to verify that the begin and length parameters designate a subarray of positive length and the weights are all non-negative, non-NaN, finite, and not all zero. <p> <ul> <li>returns <code>true</code> iff the parameters designate a subarray of positive length and the weights array contains legitimate values.</li> <li>throws <code>IllegalArgumentException</code> if any of the following are true: <ul><li>the values array is null</li> <li>the weights array is null</li> <li>the weights array does not have the same length as the values array</li> <li>the weights array contains one or more infinite values</li> <li>the weights array contains one or more NaN values</li> <li>the weights array contains negative values</li> <li>the start and length arguments do not determine a valid array</li></ul> </li> <li>returns <code>false</li> if the array is non-null, but <code>length</code> is 0. </ul></p> @param values the input array @param weights the weights array @param begin index of the first array element to include @param length the number of elements to include @return true if the parameters are valid and designate a subarray of positive length @throws MathIllegalArgumentException if the indices are invalid or the array is null @since 3.3"
+    },
+    {
+      "id": "E2804",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        1814,
+        1846
+      ],
+      "quote": "This method is used to verify that the begin and length parameters designate a subarray of positive length and the weights are all non-negative, non-NaN, finite, and not all zero. <p> <ul> <li>returns <code>true</code> iff the parameters designate a subarray of non-negative length and the weights array contains legitimate values.</li> <li>throws <code>MathIllegalArgumentException</code> if any of the following are true: <ul><li>the values array is null</li> <li>the weights array is null</li> <li>the weights array does not have the same length as the values array</li> <li>the weights array contains one or more infinite values</li> <li>the weights array contains one or more NaN values</li> <li>the weights array contains negative values</li> <li>the start and length arguments do not determine a valid array</li></ul> </li> <li>returns <code>false</li> if the array is non-null, but <code>length</code> is 0 unless <code>allowEmpty</code> is <code>true</code>. </ul></p> @param values the input array. @param weights the weights array. @param begin index of the first array element to include. @param length the number of elements to include. @param allowEmpty if {@code true} than allow zero length arrays to pass. @return {@code true} if the parameters are valid. @throws NullArgumentException if either of the arrays are null @throws MathIllegalArgumentException if the array indices are not valid, the weights array contains NaN, infinite or negative elements, or there are no positive weights. @since 3.3"
+    }
+  ],
+  "observations": {
+    "MathArrays.verifyValues (W29)": {
+      "value": "pinned: true for a valid slice, false for an empty one unless allowEmpty (no weights); true for a nonempty valid slice with admissible weights and one positive",
+      "exception type": "pinned exactly: NullArgumentException, NotPositiveException, NumberIsTooLargeException (no weights); NullArgumentException, DimensionMismatchException, MathIllegalArgumentException for a bad or no positive weight (weights)",
+      "open": "without weights, a slice end beyond the int range; with weights, a slice outside the arrays (some MathIllegalArgumentException or ArrayIndexOutOfBoundsException) and an empty slice (MathIllegalArgumentException exactly, or a boolean)",
+      "exception message": "free (unobservable channel)",
+      "effects": "none on the arguments"
+    }
+  }
+}

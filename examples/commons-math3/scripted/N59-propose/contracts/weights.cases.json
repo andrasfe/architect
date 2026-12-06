@@ -1,0 +1,1202 @@
+{
+ "_doc": "Cases for N60 (Weights): weight arrays of length 0 to 5 holding zeros of both signs, positive and subnormal weights of both signs, NaN, both infinities and negative weights, on slices with begin 0 to 4 and length 0 to 5. Calls outside the precondition are drawn too and not run (null, negative begin or length, slices past the end). Written-out cases: every array whole, empty at the start and the end, without its first element, its first and its last element alone.",
+ "domain": {
+  "doubles": [
+   "0.0"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D8000000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D8000000000000000}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D8000000000000000}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D8000000000000000}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D8000000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D8000000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D7ff8000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D7ff0000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D7ff0000000000000}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D7ff0000000000000}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D7ff0000000000000}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D7ff0000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D7ff0000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{Dfff0000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{Dfff0000000000000}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{Dfff0000000000000}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{Dfff0000000000000}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{Dfff0000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{Dfff0000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{Dbff0000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{Dbff0000000000000}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{Dbff0000000000000}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{Dbff0000000000000}",
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{Dbff0000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{Dbff0000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "I2",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D0}",
+    "I0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D0}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D0}",
+    "I2",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D0}",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D0}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D0}",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D3ff0000000000000}",
+    "I0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D3ff0000000000000}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D3ff0000000000000}",
+    "I2",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D3ff0000000000000}",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D3ff0000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D3ff0000000000000}",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,Dbff0000000000000}",
+    "I0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,Dbff0000000000000}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,Dbff0000000000000}",
+    "I2",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,Dbff0000000000000}",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,Dbff0000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,Dbff0000000000000}",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000}",
+    "I0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000}",
+    "I2",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000}",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000}",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,D7ff0000000000000}",
+    "I0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,D7ff0000000000000}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,D7ff0000000000000}",
+    "I2",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,D7ff0000000000000}",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,D7ff0000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,D7ff0000000000000}",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D8000000000000000,D0}",
+    "I0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D8000000000000000,D0}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D8000000000000000,D0}",
+    "I3",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D8000000000000000,D0}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D8000000000000000,D0}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D8000000000000000,D0}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D3fe0000000000000,D0}",
+    "I0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D3fe0000000000000,D0}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D3fe0000000000000,D0}",
+    "I3",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D3fe0000000000000,D0}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D3fe0000000000000,D0}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D3fe0000000000000,D0}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D4000000000000000,D7ff8000000000000,Dbff0000000000000}",
+    "I0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D4000000000000000,D7ff8000000000000,Dbff0000000000000}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D4000000000000000,D7ff8000000000000,Dbff0000000000000}",
+    "I3",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D4000000000000000,D7ff8000000000000,Dbff0000000000000}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D4000000000000000,D7ff8000000000000,Dbff0000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D4000000000000000,D7ff8000000000000,Dbff0000000000000}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D8000000000000001,D3ff0000000000000}",
+    "I0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D8000000000000001,D3ff0000000000000}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D8000000000000001,D3ff0000000000000}",
+    "I2",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D8000000000000001,D3ff0000000000000}",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D8000000000000001,D3ff0000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D8000000000000001,D3ff0000000000000}",
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D1,D0,D0}",
+    "I0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D1,D0,D0}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D1,D0,D0}",
+    "I3",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D1,D0,D0}",
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D1,D0,D0}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D1,D0,D0}",
+    "I2",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D0,D0,D3ff0000000000000}",
+    "I0",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D0,D0,D3ff0000000000000}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D0,D0,D3ff0000000000000}",
+    "I4",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D0,D0,D3ff0000000000000}",
+    "I1",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D0,D0,D3ff0000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D0,D0,D3ff0000000000000}",
+    "I3",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,D0,Dc000000000000000,D0}",
+    "I0",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,D0,Dc000000000000000,D0}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,D0,Dc000000000000000,D0}",
+    "I4",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,D0,Dc000000000000000,D0}",
+    "I1",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,D0,Dc000000000000000,D0}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,D0,Dc000000000000000,D0}",
+    "I3",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000,D4014000000000000}",
+    "I0",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000,D4014000000000000}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000,D4014000000000000}",
+    "I5",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000,D4014000000000000}",
+    "I1",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000,D4014000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000,D4014000000000000}",
+    "I4",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D0,D0,D0,D0}",
+    "I0",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D0,D0,D0,D0}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D0,D0,D0,D0}",
+    "I5",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D0,D0,D0,D0}",
+    "I1",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D0,D0,D0,D0}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D0,D0,D0,D0}",
+    "I4",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D0,D7ff8000000000000,D0,D3ff0000000000000}",
+    "I0",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D0,D7ff8000000000000,D0,D3ff0000000000000}",
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D0,D7ff8000000000000,D0,D3ff0000000000000}",
+    "I5",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D0,D7ff8000000000000,D0,D3ff0000000000000}",
+    "I1",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D0,D7ff8000000000000,D0,D3ff0000000000000}",
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    "VD{D0,D0,D7ff8000000000000,D0,D3ff0000000000000}",
+    "I4",
+    "I1"
+   ]
+  }
+ ],
+ "samples_per_entry": 800,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.util.Weights.firstProblem([DII)I",
+   "args": [
+    {
+     "one_of": [
+      "N",
+      "VD{}",
+      "VD{D3ff0000000000000}",
+      "VD{D0}",
+      "VD{D8000000000000000}",
+      "VD{D7ff8000000000000}",
+      "VD{D7ff0000000000000}",
+      "VD{Dfff0000000000000}",
+      "VD{Dbff0000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000}",
+      "VD{D0,D0}",
+      "VD{D0,D3ff0000000000000}",
+      "VD{D3ff0000000000000,Dbff0000000000000}",
+      "VD{D7ff8000000000000,D3ff0000000000000}",
+      "VD{D3ff0000000000000,D7ff0000000000000}",
+      "VD{D0,D8000000000000000,D0}",
+      "VD{D0,D3fe0000000000000,D0}",
+      "VD{D4000000000000000,D7ff8000000000000,Dbff0000000000000}",
+      "VD{D8000000000000001,D3ff0000000000000}",
+      "VD{D1,D0,D0}",
+      "VD{D0,D0,D0,D3ff0000000000000}",
+      "VD{D3ff0000000000000,D0,Dc000000000000000,D0}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000,D4014000000000000}",
+      "VD{D0,D0,D0,D0,D0}",
+      "VD{D0,D0,D7ff8000000000000,D0,D3ff0000000000000}"
+     ]
+    },
+    {
+     "one_of": [
+      "I-1",
+      "I0",
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I4"
+     ]
+    },
+    {
+     "one_of": [
+      "I-1",
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5"
+     ]
+    }
+   ]
+  }
+ ]
+}

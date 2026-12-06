@@ -340,7 +340,11 @@
     "org.apache.commons.math3.stat.StatUtils.mode([D)[D",
     "org.apache.commons.math3.stat.StatUtils.mode([DII)[D",
     "org.apache.commons.math3.util.MathArrays.cosAngle([D[D)D",
-    "org.apache.commons.math3.util.MathArrays.safeNorm([D)D"
+    "org.apache.commons.math3.util.MathArrays.safeNorm([D)D",
+    "org.apache.commons.math3.util.MathArrays.verifyValues([DII)Z",
+    "org.apache.commons.math3.util.MathArrays.verifyValues([DIIZ)Z",
+    "org.apache.commons.math3.util.MathArrays.verifyValues([D[DII)Z",
+    "org.apache.commons.math3.util.MathArrays.verifyValues([D[DIIZ)Z"
   ],
   "exceptions": [
     "org.apache.commons.math3.exception.MathArithmeticException",

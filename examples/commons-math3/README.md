@@ -35,6 +35,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W26 | `StatUtils.percentile` on a whole array or a slice | 2 | N53, split: N54 `Pcts` |
 | W27 | `StatUtils.mode` on a whole array or a slice | 2 | N55, split: N56 `Modes` |
 | W28 | `MathArrays.safeNorm` and `cosAngle` | 2 | N57, split: N58 `Norms` |
+| W29 | `MathArrays.verifyValues`, without and with weights | 4 | N59, split: N60 `Weights` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -646,6 +647,27 @@ for null, and `cosAngle` takes the sum of products from `MathArrays.linearCombin
 array gives `NullArgumentException` instead of `NullPointerException`, and two empty arrays
 give NaN for `cosAngle` (W19's `linearCombination` now returns 0 for them) where the original
 threw `ArrayIndexOutOfBoundsException` (47816 cases compared with the original, no difference).
+
+## Wave W29 (`waves/W29/`, split `scripted/N59-propose/`)
+
+R134 (Javadoc of the four `MathArrays.verifyValues`, E2801–E2804) pins, without weights,
+`NullArgumentException`, `NotPositiveException` for a negative begin, then a negative
+length, `NumberIsTooLargeException` for a slice past the end (each exactly), and otherwise
+true, false for an empty slice unless allowEmpty. With weights: `NullArgumentException`
+when either array is null, `DimensionMismatchException` for two lengths, and for a nonempty
+slice inside the arrays `MathIllegalArgumentException` (exactly) when a weight is NaN,
+infinite or negative or none is positive, true otherwise. Left open: a slice end beyond the
+int range; with weights, a slice outside the arrays (the original scans the weights from
+begin first) and an empty slice (the Javadoc says false or true; the original finds no
+positive weight and throws). The split of N59 writes the slice checks out in the glue, in
+the original's order, with its messages (`VerifyWording`) and the end in long arithmetic;
+the weighted form refuses a slice outside the arrays through those checks and asks one
+child with no state, N60 `Weights`, for the first problem with the weights of the slice
+(the index of the first bad weight, or the slice end when none is positive), then throws
+the original's exception and message for it. Two changes, where the roots leave them open:
+a slice end beyond the int range gives `NumberIsTooLargeException`, and a weighted slice
+outside the arrays gives `NotPositiveException` or `NumberIsTooLargeException` instead of
+`ArrayIndexOutOfBoundsException` (50780 cases compared with the original, no difference).
 
 ## The first split (`scripted/N0-propose/`)
 
