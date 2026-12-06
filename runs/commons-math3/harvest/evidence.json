@@ -3597,6 +3597,94 @@
       ],
       "quote": "Returns an integer hash code representing the given double array. @param value the value to be hashed (may be null) @return the hash code @since 1.2",
       "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "id": "E3001",
+      "kind": "javadoc",
+      "lines": [
+        141,
+        148
+      ],
+      "quote": "Returns true iff they are equal as defined by {@link #equals(float,float,int) equals(x, y, 1)}. @param x first value @param y second value @return {@code true} if the values are equal.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "id": "E3002",
+      "kind": "javadoc",
+      "lines": [
+        153,
+        161
+      ],
+      "quote": "Returns true if both arguments are NaN or they are equal as defined by {@link #equals(float,float) equals(x, y, 1)}. @param x first value @param y second value @return {@code true} if the values are equal or both are NaN. @since 2.2",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "id": "E3003",
+      "kind": "javadoc",
+      "lines": [
+        166,
+        176
+      ],
+      "quote": "Returns true if the arguments are equal or within the range of allowed error (inclusive). Returns {@code false} if either of the arguments is NaN. @param x first value @param y second value @param eps the amount of absolute error to allow. @return {@code true} if the values are equal or within range of each other. @since 2.2",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "id": "E3004",
+      "kind": "javadoc",
+      "lines": [
+        181,
+        191
+      ],
+      "quote": "Returns true if the arguments are both NaN, are equal, or are within the range of allowed error (inclusive). @param x first value @param y second value @param eps the amount of absolute error to allow. @return {@code true} if the values are equal or within range of each other, or both are NaN. @since 2.2",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "id": "E3005",
+      "kind": "javadoc",
+      "lines": [
+        196,
+        213
+      ],
+      "quote": "Returns true if the arguments are equal or within the range of allowed error (inclusive). Two float numbers are considered equal if there are {@code (maxUlps - 1)} (or fewer) floating point numbers between them, i.e. two adjacent floating point numbers are considered equal. Adapted from <a href=\"http://randomascii.wordpress.com/2012/02/25/comparing-floating-point-numbers-2012-edition/\"> Bruce Dawson</a>. Returns {@code false} if either of the arguments is NaN. @param x first value @param y second value @param maxUlps {@code (maxUlps - 1)} is the number of floating point values between {@code x} and {@code y}. @return {@code true} if there are fewer than {@code maxUlps} floating point values between {@code x} and {@code y}. @since 2.2",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/Precision.java",
+      "id": "E3006",
+      "kind": "javadoc",
+      "lines": [
+        247,
+        258
+      ],
+      "quote": "Returns true if the arguments are both NaN or if they are equal as defined by {@link #equals(float,float,int) equals(x, y, maxUlps)}. @param x first value @param y second value @param maxUlps {@code (maxUlps - 1)} is the number of floating point values between {@code x} and {@code y}. @return {@code true} if both arguments are NaN or if there are less than {@code maxUlps} floating point values between {@code x} and {@code y}. @since 2.2",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathUtils.java",
+      "id": "E3007",
+      "kind": "javadoc",
+      "lines": [
+        158,
+        167
+      ],
+      "quote": "Returns the first argument with the sign of the second argument. @param magnitude Magnitude of the returned value. @param sign Sign of the returned value. @return a value with magnitude equal to {@code magnitude} and with the same sign as the {@code sign} argument. @throws MathArithmeticException if {@code magnitude == Byte.MIN_VALUE} and {@code sign >= 0}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathUtils.java",
+      "id": "E3008",
+      "kind": "javadoc",
+      "lines": [
+        181,
+        190
+      ],
+      "quote": "Returns the first argument with the sign of the second argument. @param magnitude Magnitude of the returned value. @param sign Sign of the returned value. @return a value with magnitude equal to {@code magnitude} and with the same sign as the {@code sign} argument. @throws MathArithmeticException if {@code magnitude == Short.MIN_VALUE} and {@code sign >= 0}.",
+      "source": "main"
     }
   ]
 }

@@ -37,6 +37,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W28 | `MathArrays.safeNorm` and `cosAngle` | 2 | N57, split: N58 `Norms` |
 | W29 | `MathArrays.verifyValues`, without and with weights | 4 | N59, split: N60 `Weights` |
 | W30 | `MathArrays.sortInPlace` (with and without a direction) and `MathUtils.hash` of a double and of a double array | 4 | N61, split: N62 `Orders` and `Hashes` |
+| W31 | `Precision` comparisons of floats (within ulps or a tolerance, with and without NaN) and `MathUtils.copySign` on byte and short | 8 | N63, split: N64 `FloatCloseness` and `NarrowSigns` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -669,6 +670,22 @@ the original's exception and message for it. Two changes, where the roots leave 
 a slice end beyond the int range gives `NumberIsTooLargeException`, and a weighted slice
 outside the arrays gives `NotPositiveException` or `NumberIsTooLargeException` instead of
 `ArrayIndexOutOfBoundsException` (50780 cases compared with the original, no difference).
+
+## Wave W31 (`waves/W31/`, split `scripted/N63-propose/`)
+
+The float and narrow-integer variants that W9 left for later. R137 (E3001, E3002, E3005,
+E3006) pins `Precision.equals(x, y[, maxUlps])` on floats: false if either is NaN, otherwise
+true iff at most maxUlps − 1 floats lie strictly between them, and the `IncludingNaN`
+variants also true when both are NaN; left open, as R77 for doubles, maxUlps = 0 for the
+same float or the two zeros. R138 (E3003, E3004) pins the tolerance forms (|y − x| ≤ eps in
+float arithmetic), and R139 (E3007, E3008) `copySign` on byte and short, with
+`MathArithmeticException` for the minimum value and a sign ≥ 0. The harness now takes float,
+byte and short arguments (`W` with the raw bits in hex, `B` and `H` with the decimal value,
+as it already printed byte and short results). The split of N63 keeps the rules in the glue
+and moves the arithmetic into one child with no state, N64: `FloatCloseness` (the distance
+in ulps, in long, and the tolerance) and `NarrowSigns` (the sign copy in int, which the glue
+narrows back). No change in behaviour (58586 cases compared with the original, no
+difference).
 
 ## Wave W30 (`waves/W30/`, split `scripted/N61-propose/`)
 

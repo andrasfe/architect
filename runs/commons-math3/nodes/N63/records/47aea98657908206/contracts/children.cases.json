@@ -1,0 +1,4489 @@
+{
+ "_doc": "Cases for N64 (FloatCloseness and NarrowSigns): floats at zero of both signs, the smallest subnormals, the smallest normal, ordinary values and their neighbours, MAX_VALUE, both infinities, NaN with four bit patterns and random bit patterns; maxUlps from Integer.MIN_VALUE to MAX_VALUE with the distances across zero and to the infinities; tolerances at the boundary of float subtraction, NaN and infinite; signed on the byte, short and int ranges' ends. Integer.MIN_VALUE as m is drawn too and not run (outside the precondition).",
+ "domain": {
+  "doubles": [
+   "0.0"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W00000000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W00000000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W00000000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W00000000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W00000000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W00000000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W00000000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W00000000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W00000000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W00000000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W80000000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W80000000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W80000000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W80000000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W80000000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W80000000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W80000000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W80000000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W80000000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W80000000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W00000001",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W00000001",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W00000001",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W00000001",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W00000001",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W00000001",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W00000001",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W00000001",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W00000001",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W00000001",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W80000002",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W80000002",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W80000002",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W80000002",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W80000002",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W80000002",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W80000002",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W80000002",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W80000002",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W80000002",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W7f800000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W7f800000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W7f800000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W7f800000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W7f800000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W7f800000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W7f800000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W7f800000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W7f800000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W7f800000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "Wff800000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "Wff800000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "Wff800000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "Wff800000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "Wff800000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "Wff800000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "Wff800000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "Wff800000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "Wff800000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "Wff800000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W3f800000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W3f800000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W3f800000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W3f800000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W3f800000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W3f800000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W3f800000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W3f800000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W3f800000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "W3f800000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "Wbf800000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "Wbf800000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "Wbf800000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "Wbf800000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "Wbf800000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "Wbf800000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "Wbf800000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "Wbf800000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "Wbf800000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W00000003",
+    "Wbf800000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W00000000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W00000000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W00000000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W00000000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W00000000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W00000000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W00000000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W00000000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W00000000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W00000000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W80000000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W80000000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W80000000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W80000000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W80000000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W80000000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W80000000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W80000000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W80000000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W80000000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W00000001",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W00000001",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W00000001",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W00000001",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W00000001",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W00000001",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W00000001",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W00000001",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W00000001",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W00000001",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W80000002",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W80000002",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W80000002",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W80000002",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W80000002",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W80000002",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W80000002",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W80000002",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W80000002",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W80000002",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W7f800000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W7f800000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W7f800000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W7f800000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W7f800000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W7f800000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W7f800000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W7f800000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W7f800000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W7f800000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "Wff800000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "Wff800000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "Wff800000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "Wff800000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "Wff800000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "Wff800000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "Wff800000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "Wff800000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "Wff800000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "Wff800000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W3f800000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W3f800000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W3f800000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W3f800000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W3f800000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W3f800000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W3f800000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W3f800000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W3f800000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "W3f800000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "Wbf800000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "Wbf800000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "Wbf800000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "Wbf800000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "Wbf800000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "Wbf800000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "Wbf800000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "Wbf800000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "Wbf800000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W80000003",
+    "Wbf800000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W00000000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W00000000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W00000000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W00000000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W00000000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W00000000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W00000000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W00000000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W00000000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W00000000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W80000000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W80000000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W80000000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W80000000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W80000000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W80000000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W80000000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W80000000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W80000000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W80000000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W00000001",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W00000001",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W00000001",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W00000001",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W00000001",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W00000001",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W00000001",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W00000001",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W00000001",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W00000001",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W80000002",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W80000002",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W80000002",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W80000002",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W80000002",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W80000002",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W80000002",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W80000002",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W80000002",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W80000002",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W7f800000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W7f800000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W7f800000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W7f800000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W7f800000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W7f800000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W7f800000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W7f800000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W7f800000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W7f800000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "Wff800000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "Wff800000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "Wff800000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "Wff800000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "Wff800000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "Wff800000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "Wff800000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "Wff800000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "Wff800000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "Wff800000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W3f800000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W3f800000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W3f800000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W3f800000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W3f800000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W3f800000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W3f800000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W3f800000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W3f800000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "W3f800000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "Wbf800000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "Wbf800000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "Wbf800000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "Wbf800000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "Wbf800000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "Wbf800000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "Wbf800000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "Wbf800000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "Wbf800000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W7f7fffff",
+    "Wbf800000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W00000000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W00000000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W00000000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W00000000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W00000000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W00000000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W00000000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W00000000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W00000000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W00000000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W80000000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W80000000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W80000000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W80000000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W80000000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W80000000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W80000000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W80000000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W80000000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W80000000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W00000001",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W00000001",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W00000001",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W00000001",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W00000001",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W00000001",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W00000001",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W00000001",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W00000001",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W00000001",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W80000002",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W80000002",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W80000002",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W80000002",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W80000002",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W80000002",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W80000002",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W80000002",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W80000002",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W80000002",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W7f800000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W7f800000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W7f800000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W7f800000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W7f800000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W7f800000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W7f800000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W7f800000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W7f800000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W7f800000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "Wff800000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "Wff800000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "Wff800000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "Wff800000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "Wff800000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "Wff800000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "Wff800000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "Wff800000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "Wff800000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "Wff800000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W3f800000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W3f800000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W3f800000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W3f800000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W3f800000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W3f800000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W3f800000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W3f800000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W3f800000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "W3f800000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "Wbf800000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "Wbf800000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "Wbf800000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "Wbf800000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "Wbf800000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "Wbf800000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "Wbf800000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "Wbf800000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "Wbf800000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wff7fffff",
+    "Wbf800000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W00000000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W00000000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W00000000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W00000000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W00000000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W00000000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W00000000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W00000000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W00000000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W00000000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W80000000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W80000000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W80000000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W80000000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W80000000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W80000000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W80000000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W80000000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W80000000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W80000000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W00000001",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W00000001",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W00000001",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W00000001",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W00000001",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W00000001",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W00000001",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W00000001",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W00000001",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W00000001",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W80000002",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W80000002",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W80000002",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W80000002",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W80000002",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W80000002",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W80000002",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W80000002",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W80000002",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W80000002",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W7f800000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W7f800000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W7f800000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W7f800000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W7f800000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W7f800000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W7f800000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W7f800000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W7f800000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W7f800000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "Wff800000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "Wff800000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "Wff800000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "Wff800000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "Wff800000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "Wff800000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "Wff800000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "Wff800000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "Wff800000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "Wff800000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W3f800000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W3f800000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W3f800000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W3f800000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W3f800000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W3f800000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W3f800000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W3f800000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W3f800000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "W3f800000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "Wbf800000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "Wbf800000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "Wbf800000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "Wbf800000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "Wbf800000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "Wbf800000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "Wbf800000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "Wbf800000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "Wbf800000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "W3f800000",
+    "Wbf800000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W00000000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W00000000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W00000000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W00000000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W00000000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W00000000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W00000000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W00000000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W00000000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W00000000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W80000000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W80000000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W80000000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W80000000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W80000000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W80000000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W80000000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W80000000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W80000000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W80000000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W00000001",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W00000001",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W00000001",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W00000001",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W00000001",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W00000001",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W00000001",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W00000001",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W00000001",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W00000001",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W80000002",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W80000002",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W80000002",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W80000002",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W80000002",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W80000002",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W80000002",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W80000002",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W80000002",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W80000002",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W7f800000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W7f800000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W7f800000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W7f800000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W7f800000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W7f800000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W7f800000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W7f800000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W7f800000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W7f800000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "Wff800000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "Wff800000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "Wff800000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "Wff800000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "Wff800000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "Wff800000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "Wff800000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "Wff800000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "Wff800000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "Wff800000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W3f800000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W3f800000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W3f800000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W3f800000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W3f800000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W3f800000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W3f800000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W3f800000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W3f800000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "W3f800000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "Wbf800000",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "Wbf800000",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "Wbf800000",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "Wbf800000",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "Wbf800000",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "Wbf800000",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "Wbf800000",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "Wbf800000",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "Wbf800000",
+    "I1065353216"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    "Wbf800000",
+    "Wbf800000",
+    "I2130706432"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.absWithin(FFF)Z",
+   "args": [
+    "W3f800000",
+    "W3f8ccccd",
+    "W3dcccccd"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.absWithin(FFF)Z",
+   "args": [
+    "W3f800000",
+    "W3f8ccccd",
+    "W3dccccce"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.absWithin(FFF)Z",
+   "args": [
+    "W00000000",
+    "W80000000",
+    "W00000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.absWithin(FFF)Z",
+   "args": [
+    "W7f7fc99e",
+    "Wff7fc99e",
+    "W7f7fffff"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.absWithin(FFF)Z",
+   "args": [
+    "W3f800000",
+    "W40000000",
+    "W3f800000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.absWithin(FFF)Z",
+   "args": [
+    "Wbf800000",
+    "Wc0000000",
+    "W3f7fffff"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I-32768",
+    "I-32768"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I-32768",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I-32768",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I-32768",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I-32768",
+    "I32767"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I-128",
+    "I-32768"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I-128",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I-128",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I-128",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I-128",
+    "I32767"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I-127",
+    "I-32768"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I-127",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I-127",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I-127",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I-127",
+    "I32767"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I-1",
+    "I-32768"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I-1",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I-1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I-1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I-1",
+    "I32767"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I0",
+    "I-32768"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I0",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I0",
+    "I32767"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I1",
+    "I-32768"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I1",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I1",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I1",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I1",
+    "I32767"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I127",
+    "I-32768"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I127",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I127",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I127",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I127",
+    "I32767"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I32767",
+    "I-32768"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I32767",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I32767",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I32767",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I32767",
+    "I32767"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I-2147483647",
+    "I-32768"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I-2147483647",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I-2147483647",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I-2147483647",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I-2147483647",
+    "I32767"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I2147483647",
+    "I-32768"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I2147483647",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I2147483647",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I2147483647",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    "I2147483647",
+    "I32767"
+   ]
+  }
+ ],
+ "samples_per_entry": 500,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+   "args": [
+    {
+     "one_of": [
+      "W00000000",
+      "W80000000",
+      "W3f800000",
+      "Wbf800000",
+      "W3dcccccd",
+      "Wbdcccccd",
+      "W40000000",
+      "W7f7fffff",
+      "Wff7fffff",
+      "W006ce3ee",
+      "Wc0200000",
+      "W42c80000",
+      "W00000001",
+      "W80000001",
+      "W00000002",
+      "W80000002",
+      "W7f800000",
+      "Wff800000",
+      "W7fc00000",
+      "W7fc00001",
+      "Wffc00000",
+      "W7f800001",
+      "W3f800001",
+      "W3f7fffff",
+      "Wbf800001",
+      "W007fffff",
+      "W00800000",
+      "W7f7fffff",
+      "Wff7fffff",
+      "W79e58218",
+      "W1ff63c01",
+      "Wa1560927",
+      "W9cecdeee",
+      "W6769fc6f",
+      "W89419f93"
+     ]
+    },
+    {
+     "one_of": [
+      "W00000000",
+      "W80000000",
+      "W3f800000",
+      "Wbf800000",
+      "W3dcccccd",
+      "Wbdcccccd",
+      "W40000000",
+      "W7f7fffff",
+      "Wff7fffff",
+      "W006ce3ee",
+      "Wc0200000",
+      "W42c80000",
+      "W00000001",
+      "W80000001",
+      "W00000002",
+      "W80000002",
+      "W7f800000",
+      "Wff800000",
+      "W7fc00000",
+      "W7fc00001",
+      "Wffc00000",
+      "W7f800001",
+      "W3f800001",
+      "W3f7fffff",
+      "Wbf800001",
+      "W007fffff",
+      "W00800000",
+      "W7f7fffff",
+      "Wff7fffff",
+      "W79e58218",
+      "W1ff63c01",
+      "Wa1560927",
+      "W9cecdeee",
+      "W6769fc6f",
+      "W89419f93"
+     ]
+    },
+    {
+     "one_of": [
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I-1",
+      "I-2",
+      "I10",
+      "I100",
+      "I8388608",
+      "I2139095040",
+      "I2147483647",
+      "I-2147483648",
+      "I2139095041"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.FloatCloseness.absWithin(FFF)Z",
+   "args": [
+    {
+     "one_of": [
+      "W00000000",
+      "W80000000",
+      "W3f800000",
+      "Wbf800000",
+      "W3dcccccd",
+      "Wbdcccccd",
+      "W40000000",
+      "W7f7fffff",
+      "Wff7fffff",
+      "W006ce3ee",
+      "Wc0200000",
+      "W42c80000",
+      "W00000001",
+      "W80000001",
+      "W00000002",
+      "W80000002",
+      "W7f800000",
+      "Wff800000",
+      "W7fc00000",
+      "W7fc00001",
+      "Wffc00000",
+      "W7f800001",
+      "W3f800001",
+      "W3f7fffff",
+      "Wbf800001",
+      "W007fffff",
+      "W00800000",
+      "W7f7fffff",
+      "Wff7fffff",
+      "W79e58218",
+      "W1ff63c01",
+      "Wa1560927",
+      "W9cecdeee",
+      "W6769fc6f",
+      "W89419f93"
+     ]
+    },
+    {
+     "one_of": [
+      "W00000000",
+      "W80000000",
+      "W3f800000",
+      "Wbf800000",
+      "W3dcccccd",
+      "Wbdcccccd",
+      "W40000000",
+      "W7f7fffff",
+      "Wff7fffff",
+      "W006ce3ee",
+      "Wc0200000",
+      "W42c80000",
+      "W00000001",
+      "W80000001",
+      "W00000002",
+      "W80000002",
+      "W7f800000",
+      "Wff800000",
+      "W7fc00000",
+      "W7fc00001",
+      "Wffc00000",
+      "W7f800001",
+      "W3f800001",
+      "W3f7fffff",
+      "Wbf800001",
+      "W007fffff",
+      "W00800000",
+      "W7f7fffff",
+      "Wff7fffff",
+      "W79e58218",
+      "W1ff63c01",
+      "Wa1560927",
+      "W9cecdeee",
+      "W6769fc6f",
+      "W89419f93"
+     ]
+    },
+    {
+     "one_of": [
+      "W00000000",
+      "W80000000",
+      "W3dcccccd",
+      "W3f800000",
+      "W33d6bf95",
+      "W00000001",
+      "W7f7fffff",
+      "Wbf800000",
+      "W7f800000",
+      "Wff800000",
+      "W7fc00000"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.NarrowSigns.signed(II)I",
+   "args": [
+    {
+     "one_of": [
+      "I-2147483647",
+      "I-32768",
+      "I-128",
+      "I-127",
+      "I-1",
+      "I0",
+      "I1",
+      "I127",
+      "I32767",
+      "I2147483647",
+      "I-2147483648"
+     ]
+    },
+    {
+     "one_of": [
+      "I-2147483647",
+      "I-32768",
+      "I-128",
+      "I-127",
+      "I-1",
+      "I0",
+      "I1",
+      "I127",
+      "I32767",
+      "I2147483647",
+      "I-2147483648"
+     ]
+    }
+   ]
+  }
+ ]
+}

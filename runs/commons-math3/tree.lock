@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "hybrid": 61,
+  "hybrid": 63,
   "nodes": {
     "N0": {
       "contract": {
@@ -48,6 +48,9 @@
           "R134",
           "R135",
           "R136",
+          "R137",
+          "R138",
+          "R139",
           "R14",
           "R15",
           "R16",
@@ -493,8 +496,10 @@
         "org.apache.commons.math3.util.MathArrays.verifyValues([D[DIIZ)Z",
         "org.apache.commons.math3.util.MathUtils.checkFinite(D)V",
         "org.apache.commons.math3.util.MathUtils.checkFinite([D)V",
+        "org.apache.commons.math3.util.MathUtils.copySign(BB)B",
         "org.apache.commons.math3.util.MathUtils.copySign(II)I",
         "org.apache.commons.math3.util.MathUtils.copySign(JJ)J",
+        "org.apache.commons.math3.util.MathUtils.copySign(SS)S",
         "org.apache.commons.math3.util.MathUtils.equals(DD)Z",
         "org.apache.commons.math3.util.MathUtils.hash(D)I",
         "org.apache.commons.math3.util.MathUtils.hash([D)I",
@@ -505,9 +510,15 @@
         "org.apache.commons.math3.util.Precision.equals(DD)Z",
         "org.apache.commons.math3.util.Precision.equals(DDD)Z",
         "org.apache.commons.math3.util.Precision.equals(DDI)Z",
+        "org.apache.commons.math3.util.Precision.equals(FF)Z",
+        "org.apache.commons.math3.util.Precision.equals(FFF)Z",
+        "org.apache.commons.math3.util.Precision.equals(FFI)Z",
         "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DD)Z",
         "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DDD)Z",
         "org.apache.commons.math3.util.Precision.equalsIncludingNaN(DDI)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FF)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FFF)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FFI)Z",
         "org.apache.commons.math3.util.Precision.equalsWithRelativeTolerance(DDD)Z",
         "org.apache.commons.math3.util.Precision.representableDelta(DD)D",
         "org.apache.commons.math3.util.Precision.round(DI)D",
@@ -546,7 +557,8 @@
           "N55",
           "N57",
           "N59",
-          "N61"
+          "N61",
+          "N63"
         ],
         "digest": "2d11daf7f8d8256316c666cda14025314f649505b01b1604015b0a5a28fccfd8",
         "proposal": "nodes/N0/records/30b222c5c2462b0d"
@@ -5659,6 +5671,193 @@
         "org.apache.commons.math3.util.Hashes.of([D)I"
       ],
       "parent": "N61",
+      "status": "leaf"
+    },
+    "N63": {
+      "contract": {
+        "cases": "harvest/waves/W31/cases.json",
+        "check_digest": "28242f22c36258f01b0ce1a33750823d2588ec154805233b4c5f903cba4ce7fc",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W31/lean/Flt.lean",
+          "harvest/waves/W31/statements/R138.lean",
+          "harvest/waves/W31/statements/R139.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W9/lean/Cmp.lean"
+        ],
+        "digest": "10da10c087c844e726289681d7933a39349a4bf21985ec37017582fd8f656646",
+        "kind": "child",
+        "lean": "harvest/waves/W31/statements/R137.lean",
+        "oracle_class": "examples.math3.w31.FloatOracle",
+        "oracle_sources": [
+          "harvest/waves/W31/oracle/examples/math3/w31/FloatOracle.java"
+        ],
+        "statements": [
+          "R137",
+          "R138",
+          "R139"
+        ]
+      },
+      "extension": [
+        "R137",
+        "R138",
+        "R139"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "env:clock",
+          "env:default-locale",
+          "env:identity-hash",
+          "env:randomness",
+          "serialization:java-serialization",
+          "static:org.apache.commons.math3.analysis.differentiation.DSCompiler.compilers",
+          "static:org.apache.commons.math3.analysis.solvers.AllowedSolution.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$BaseSecantSolver$Method",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$Method.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BracketingNthOrderBrentSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.distribution.ExponentialDistribution.EXPONENTIAL_SA_QI",
+          "static:org.apache.commons.math3.distribution.SaddlePointExpansion.EXACT_STIRLING_ERRORS",
+          "static:org.apache.commons.math3.ode.events.FilterType$3.$SwitchMap$org$apache$commons$math3$ode$events$Transformer",
+          "static:org.apache.commons.math3.ode.events.Transformer.$VALUES",
+          "static:org.apache.commons.math3.ode.nonstiff.DormandPrince853StepInterpolator.D",
+          "static:org.apache.commons.math3.random.MersenneTwister.MAG01",
+          "static:org.apache.commons.math3.special.BesselJ.FACT",
+          "static:org.apache.commons.math3.special.Beta.DELTA",
+          "static:org.apache.commons.math3.special.Gamma.LANCZOS",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$EstimationType.$VALUES",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Quantiles$1.$SwitchMap$org$apache$commons$math3$stat$descriptive$rank$Percentile$EstimationType",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Quantiles$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.ranking.NaNStrategy.$VALUES",
+          "static:org.apache.commons.math3.util.CombinatoricsUtils.FACTORIALS",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$lnMant.LN_MANT",
+          "static:org.apache.commons.math3.util.FastMath.CBRTTWO",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.EIGHTHS",
+          "static:org.apache.commons.math3.util.FastMath.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.util.FastMath.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.util.FastMath.PI_O_4_BITS",
+          "static:org.apache.commons.math3.util.FastMath.RECIP_2PI",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.LN_MANT",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$1.$SwitchMap$org$apache$commons$math3$util$ResizableDoubleArray$ExpansionMode",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$ExpansionMode.$VALUES",
+          "sync:instance:org.apache.commons.math3.random.SynchronizedRandomGenerator",
+          "sync:instance:org.apache.commons.math3.stat.descriptive.SynchronizedSummaryStatistics",
+          "sync:instance:org.apache.commons.math3.util.ResizableDoubleArray",
+          "sync:unknown"
+        ],
+        "network": [],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [
+          "org.apache.commons.math3.util.SignWording"
+        ],
+        "rewrites": {
+          "org.apache.commons.math3.util.MathUtils": {
+            "public static byte copySign(byte magnitude, byte sign)": "if (magnitude == Byte.MIN_VALUE && sign >= 0) {\n    throw new MathArithmeticException(SignWording.OVERFLOW);\n}\nreturn (byte) NarrowSigns.signed(magnitude, sign);",
+            "public static short copySign(short magnitude, short sign)": "if (magnitude == Short.MIN_VALUE && sign >= 0) {\n    throw new MathArithmeticException(SignWording.OVERFLOW);\n}\nreturn (short) NarrowSigns.signed(magnitude, sign);"
+          },
+          "org.apache.commons.math3.util.Precision": {
+            "public static boolean equals(final float x, final float y, final int maxUlps)": "return FloatCloseness.withinUlps(x, y, maxUlps);",
+            "public static boolean equals(float x, float y)": "return FloatCloseness.withinUlps(x, y, 1);",
+            "public static boolean equals(float x, float y, float eps)": "return FloatCloseness.withinUlps(x, y, 1) || FloatCloseness.absWithin(x, y, eps);",
+            "public static boolean equalsIncludingNaN(float x, float y)": "if (Float.isNaN(x) || Float.isNaN(y)) {\n    return Float.isNaN(x) && Float.isNaN(y);\n}\nreturn FloatCloseness.withinUlps(x, y, 1);",
+            "public static boolean equalsIncludingNaN(float x, float y, float eps)": "if (Float.isNaN(x) && Float.isNaN(y)) {\n    return true;\n}\nreturn FloatCloseness.withinUlps(x, y, 1) || FloatCloseness.absWithin(x, y, eps);",
+            "public static boolean equalsIncludingNaN(float x, float y, int maxUlps)": "if (Float.isNaN(x) || Float.isNaN(y)) {\n    return Float.isNaN(x) && Float.isNaN(y);\n}\nreturn FloatCloseness.withinUlps(x, y, maxUlps);"
+          }
+        },
+        "source_digests": {
+          "nodes/N63/glue/glue/SignWording.java": "0f3baf4c54a6ecd8c2cfaf1b90d0263a3ca5b116d41085a4ea055428190a89bf"
+        },
+        "sources": [
+          "nodes/N63/glue/glue/SignWording.java"
+        ]
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.util.MathUtils.copySign(BB)B",
+        "org.apache.commons.math3.util.MathUtils.copySign(SS)S",
+        "org.apache.commons.math3.util.Precision.equals(FF)Z",
+        "org.apache.commons.math3.util.Precision.equals(FFF)Z",
+        "org.apache.commons.math3.util.Precision.equals(FFI)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FF)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FFF)Z",
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FFI)Z"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N64"
+        ],
+        "digest": "49ae574f0223f42d6aa22712eb40c6472a0e3c8c431b6ee24e23cda29e8c1138",
+        "proposal": "nodes/N63/records/47aea98657908206"
+      },
+      "status": "frozen"
+    },
+    "N64": {
+      "contract": {
+        "cases": "nodes/N64/contract/contracts/children.cases.json",
+        "check_digest": "8cb592cec07eb5ec2bdd47207ce3e01503c486d3541486140a0e5e1ba21bc1e4",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W9/lean/Cmp.lean",
+          "harvest/waves/W31/lean/Flt.lean"
+        ],
+        "digest": "b24dee331a9203ac9a1f9076207c8fb7d2fc82f4d2838d5ad9849eba8e794bd4",
+        "kind": "child",
+        "lean": "nodes/N64/contract/contracts/Floats.lean",
+        "oracle_class": "examples.math3.w31.ChildOracle",
+        "oracle_sources": [
+          "nodes/N64/contract/contracts/ChildOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.util.FloatCloseness",
+          "org.apache.commons.math3.util.NarrowSigns"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N64/impl/witness/FloatCloseness.java": "2c76f9b03ce13a192284c122493db571ec234e2562542edb6819fa368522839f",
+          "nodes/N64/impl/witness/NarrowSigns.java": "dfb6c83b9a4513fefedc07f2176b5fdba01e720fd53d1fb98101d0a6e15d15fb"
+        },
+        "sources": [
+          "nodes/N64/impl/witness/FloatCloseness.java",
+          "nodes/N64/impl/witness/NarrowSigns.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.util.FloatCloseness.withinUlps(FFI)Z",
+        "org.apache.commons.math3.util.FloatCloseness.absWithin(FFF)Z",
+        "org.apache.commons.math3.util.NarrowSigns.signed(II)I"
+      ],
+      "parent": "N63",
       "status": "leaf"
     },
     "N7": {
