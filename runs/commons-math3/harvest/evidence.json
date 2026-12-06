@@ -3553,6 +3553,50 @@
       ],
       "quote": "This method is used to verify that the begin and length parameters designate a subarray of positive length and the weights are all non-negative, non-NaN, finite, and not all zero. <p> <ul> <li>returns <code>true</code> iff the parameters designate a subarray of non-negative length and the weights array contains legitimate values.</li> <li>throws <code>MathIllegalArgumentException</code> if any of the following are true: <ul><li>the values array is null</li> <li>the weights array is null</li> <li>the weights array does not have the same length as the values array</li> <li>the weights array contains one or more infinite values</li> <li>the weights array contains one or more NaN values</li> <li>the weights array contains negative values</li> <li>the start and length arguments do not determine a valid array</li></ul> </li> <li>returns <code>false</li> if the array is non-null, but <code>length</code> is 0 unless <code>allowEmpty</code> is <code>true</code>. </ul></p> @param values the input array. @param weights the weights array. @param begin index of the first array element to include. @param length the number of elements to include. @param allowEmpty if {@code true} than allow zero length arrays to pass. @return {@code true} if the parameters are valid. @throws NullArgumentException if either of the arrays are null @throws MathIllegalArgumentException if the array indices are not valid, the weights array contains NaN, infinite or negative elements, or there are no positive weights. @since 3.3",
       "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E2901",
+      "kind": "javadoc",
+      "lines": [
+        783,
+        798
+      ],
+      "quote": "Sort an array in ascending order in place and perform the same reordering of entries on other arrays. For example, if {@code x = [3, 1, 2], y = [1, 2, 3]} and {@code z = [0, 5, 7]}, then {@code sortInPlace(x, y, z)} will update {@code x} to {@code [1, 2, 3]}, {@code y} to {@code [2, 3, 1]} and {@code z} to {@code [5, 7, 0]}. @param x Array to be sorted and used as a pattern for permutation of the other arrays. @param yList Set of arrays whose permutations of entries will follow those performed on {@code x}. @throws DimensionMismatchException if any {@code y} is not the same size as {@code x}. @throws NullArgumentException if {@code x} or any {@code y} is null. @since 3.0",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "id": "E2902",
+      "kind": "javadoc",
+      "lines": [
+        804,
+        820
+      ],
+      "quote": "Sort an array in place and perform the same reordering of entries on other arrays. This method works the same as the other {@link #sortInPlace(double[], double[][]) sortInPlace} method, but allows the order of the sort to be provided in the {@code dir} parameter. @param x Array to be sorted and used as a pattern for permutation of the other arrays. @param dir Order direction. @param yList Set of arrays whose permutations of entries will follow those performed on {@code x}. @throws DimensionMismatchException if any {@code y} is not the same size as {@code x}. @throws NullArgumentException if {@code x} or any {@code y} is null @since 3.0",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathUtils.java",
+      "id": "E2903",
+      "kind": "javadoc",
+      "lines": [
+        57,
+        62
+      ],
+      "quote": "Returns an integer hash code representing the given double value. @param value the value to be hashed @return the hash code",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/MathUtils.java",
+      "id": "E2904",
+      "kind": "javadoc",
+      "lines": [
+        79,
+        85
+      ],
+      "quote": "Returns an integer hash code representing the given double array. @param value the value to be hashed (may be null) @return the hash code @since 1.2",
+      "source": "main"
     }
   ]
 }

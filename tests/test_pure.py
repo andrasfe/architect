@@ -588,6 +588,24 @@ class PoolIndices(unittest.TestCase):
         self.assertEqual(hotspot._strip_pool("3: invokeinterface #7,  1            // InterfaceMethod I.m:()V"),
                          hotspot._strip_pool("3: invokeinterface #1234,  1         // InterfaceMethod I.m:()V"))
 
+    def test_offsets_shifted_by_ldc_w_are_ignored(self):
+        """A larger constant pool turns ldc into ldc_w and moves every later offset; the
+        method is the same. A changed instruction or branch target still differs."""
+        from architect import hotspot
+        a = ["0: ldc           #  // String x", "2: iload_0", "3: ifge          9",
+             "6: iconst_1", "7: goto          10", "9: iconst_0", "10: ireturn"]
+        b = ["0: ldc_w         #  // String x", "3: iload_0", "4: ifge          10",
+             "7: iconst_1", "8: goto          11", "10: iconst_0", "11: ireturn"]
+        canon = hotspot._canonical_offsets
+        self.assertEqual(canon(a), canon(b))
+        c = list(b); c[2] = "4: ifge          7"
+        self.assertNotEqual(canon(a), canon(c))
+        d = list(b); d[3] = "7: iconst_2"
+        self.assertNotEqual(canon(a), canon(d))
+        e = list(b); e[0] = "0: ldc_w         #  // String x  y"
+        f = list(b); f[0] = "0: ldc_w         #  // String x y"
+        self.assertNotEqual(canon(e), canon(f))      # whitespace inside a constant counts
+
 
 class LongArguments(unittest.TestCase):
     def test_long_cases_generate_and_decode(self):

@@ -1,0 +1,1136 @@
+{
+ "_doc": "Cases for N62 (Orders and Hashes): the arrays of W30 (ties, zeros of both signs, NaN with three payloads, infinities, MAX_VALUE, subnormals; length 0 to 6, 9, 12, 20 and 33), both directions; permute with every permutation of the short arrays, a shuffle and the reversal of each; hashes of doubles and of those arrays and null. Calls outside the preconditions are drawn too and not run (null arrays for Orders, orders that are not permutations of the indices).",
+ "domain": {
+  "doubles": [
+   "0.0"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{}",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{}",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of([D)I",
+   "args": [
+    "VD{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{}",
+    "VI{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{}",
+    "VI{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{D3ff0000000000000}",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{D3ff0000000000000}",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of([D)I",
+   "args": [
+    "VD{D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D3ff0000000000000}",
+    "VI{I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D3ff0000000000000}",
+    "VI{I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{D4008000000000000,D3ff0000000000000,D4000000000000000}",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{D4008000000000000,D3ff0000000000000,D4000000000000000}",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of([D)I",
+   "args": [
+    "VD{D4008000000000000,D3ff0000000000000,D4000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4008000000000000,D3ff0000000000000,D4000000000000000}",
+    "VI{I2,I0,I1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4008000000000000,D3ff0000000000000,D4000000000000000}",
+    "VI{I2,I1,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of([D)I",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "VI{I1,I2,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "VI{I2,I1,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of([D)I",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "VI{I1,I2,I0,I3}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "VI{I3,I2,I1,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of([D)I",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "VI{I3,I0,I1,I2}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "VI{I3,I2,I1,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000,Dfff0000000000000,D7ff0000000000000}",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000,Dfff0000000000000,D7ff0000000000000}",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of([D)I",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000,Dfff0000000000000,D7ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000,Dfff0000000000000,D7ff0000000000000}",
+    "VI{I2,I1,I0,I3}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000,Dfff0000000000000,D7ff0000000000000}",
+    "VI{I3,I2,I1,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{D7ff8000000000001,D7ff8000000000000,D3ff0000000000000,Dfff8000000000000}",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{D7ff8000000000001,D7ff8000000000000,D3ff0000000000000,Dfff8000000000000}",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of([D)I",
+   "args": [
+    "VD{D7ff8000000000001,D7ff8000000000000,D3ff0000000000000,Dfff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D7ff8000000000001,D7ff8000000000000,D3ff0000000000000,Dfff8000000000000}",
+    "VI{I3,I1,I0,I2}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D7ff8000000000001,D7ff8000000000000,D3ff0000000000000,Dfff8000000000000}",
+    "VI{I3,I2,I1,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{D4014000000000000,D4014000000000000,D4014000000000000}",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{D4014000000000000,D4014000000000000,D4014000000000000}",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of([D)I",
+   "args": [
+    "VD{D4014000000000000,D4014000000000000,D4014000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4014000000000000,D4014000000000000,D4014000000000000}",
+    "VI{I0,I2,I1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4014000000000000,D4014000000000000,D4014000000000000}",
+    "VI{I2,I1,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{D7fefffffffffffff,Dffefffffffffffff,D1,D8000000000000001,D0}",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{D7fefffffffffffff,Dffefffffffffffff,D1,D8000000000000001,D0}",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of([D)I",
+   "args": [
+    "VD{D7fefffffffffffff,Dffefffffffffffff,D1,D8000000000000001,D0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D7fefffffffffffff,Dffefffffffffffff,D1,D8000000000000001,D0}",
+    "VI{I3,I1,I0,I2,I4}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D7fefffffffffffff,Dffefffffffffffff,D1,D8000000000000001,D0}",
+    "VI{I4,I3,I2,I1,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{D4008000000000000,D7ff8000000000000,Dbff0000000000000,D7ff8000000000000,D4000000000000000,D8000000000000000}",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{D4008000000000000,D7ff8000000000000,Dbff0000000000000,D7ff8000000000000,D4000000000000000,D8000000000000000}",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of([D)I",
+   "args": [
+    "VD{D4008000000000000,D7ff8000000000000,Dbff0000000000000,D7ff8000000000000,D4000000000000000,D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4008000000000000,D7ff8000000000000,Dbff0000000000000,D7ff8000000000000,D4000000000000000,D8000000000000000}",
+    "VI{I5,I4,I1,I2,I3,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4008000000000000,D7ff8000000000000,Dbff0000000000000,D7ff8000000000000,D4000000000000000,D8000000000000000}",
+    "VI{I5,I4,I3,I2,I1,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{D3ff0000000000000,Dc000000000000000,Dc008000000000000,D4008000000000000,Dc000000000000000,D0,Dbff0000000000000,D4000000000000000,Dbff0000000000000,Dc000000000000000,D3ff0000000000000,Dc000000000000000}",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{D3ff0000000000000,Dc000000000000000,Dc008000000000000,D4008000000000000,Dc000000000000000,D0,Dbff0000000000000,D4000000000000000,Dbff0000000000000,Dc000000000000000,D3ff0000000000000,Dc000000000000000}",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of([D)I",
+   "args": [
+    "VD{D3ff0000000000000,Dc000000000000000,Dc008000000000000,D4008000000000000,Dc000000000000000,D0,Dbff0000000000000,D4000000000000000,Dbff0000000000000,Dc000000000000000,D3ff0000000000000,Dc000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D3ff0000000000000,Dc000000000000000,Dc008000000000000,D4008000000000000,Dc000000000000000,D0,Dbff0000000000000,D4000000000000000,Dbff0000000000000,Dc000000000000000,D3ff0000000000000,Dc000000000000000}",
+    "VI{I6,I7,I1,I10,I0,I5,I4,I8,I2,I9,I3,I11}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D3ff0000000000000,Dc000000000000000,Dc008000000000000,D4008000000000000,Dc000000000000000,D0,Dbff0000000000000,D4000000000000000,Dbff0000000000000,Dc000000000000000,D3ff0000000000000,Dc000000000000000}",
+    "VI{I11,I10,I9,I8,I7,I6,I5,I4,I3,I2,I1,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{D8000000000000000,D7ff8000000000000,D0,Dfff0000000000000,D8000000000000000,D4000000000000000,D7ff8000000000000,D7ff8000000000000,D3ff0000000000000}",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{D8000000000000000,D7ff8000000000000,D0,Dfff0000000000000,D8000000000000000,D4000000000000000,D7ff8000000000000,D7ff8000000000000,D3ff0000000000000}",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of([D)I",
+   "args": [
+    "VD{D8000000000000000,D7ff8000000000000,D0,Dfff0000000000000,D8000000000000000,D4000000000000000,D7ff8000000000000,D7ff8000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D8000000000000000,D7ff8000000000000,D0,Dfff0000000000000,D8000000000000000,D4000000000000000,D7ff8000000000000,D7ff8000000000000,D3ff0000000000000}",
+    "VI{I4,I3,I2,I6,I8,I0,I1,I5,I7}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D8000000000000000,D7ff8000000000000,D0,Dfff0000000000000,D8000000000000000,D4000000000000000,D7ff8000000000000,D7ff8000000000000,D3ff0000000000000}",
+    "VI{I8,I7,I6,I5,I4,I3,I2,I1,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{Dbfd280ccc6807990,Dc0133e53f71f9e26,D400d7ab7c76d6e7c,D4012110d27f354d0,D3ff75d76c734e4bc,D3ffea69c48409734,D40017e00cac9ad4e,Dbffbc956cd157f62,Dbfe0adb0b17d2400,Dc01339cb0cea3e8f,Dbff057695d499728,D401193595d883b18,D400fcb117f6d29f8,Dbff607e2bebd1b94,D40100522ccbae0fc,Dc01360f4f47688a3,D400d24ac5ae79338,D3ff1323f3088ef70,Dc00516db511a3a7e,D3ff193836997b3f4}",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{Dbfd280ccc6807990,Dc0133e53f71f9e26,D400d7ab7c76d6e7c,D4012110d27f354d0,D3ff75d76c734e4bc,D3ffea69c48409734,D40017e00cac9ad4e,Dbffbc956cd157f62,Dbfe0adb0b17d2400,Dc01339cb0cea3e8f,Dbff057695d499728,D401193595d883b18,D400fcb117f6d29f8,Dbff607e2bebd1b94,D40100522ccbae0fc,Dc01360f4f47688a3,D400d24ac5ae79338,D3ff1323f3088ef70,Dc00516db511a3a7e,D3ff193836997b3f4}",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of([D)I",
+   "args": [
+    "VD{Dbfd280ccc6807990,Dc0133e53f71f9e26,D400d7ab7c76d6e7c,D4012110d27f354d0,D3ff75d76c734e4bc,D3ffea69c48409734,D40017e00cac9ad4e,Dbffbc956cd157f62,Dbfe0adb0b17d2400,Dc01339cb0cea3e8f,Dbff057695d499728,D401193595d883b18,D400fcb117f6d29f8,Dbff607e2bebd1b94,D40100522ccbae0fc,Dc01360f4f47688a3,D400d24ac5ae79338,D3ff1323f3088ef70,Dc00516db511a3a7e,D3ff193836997b3f4}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{Dbfd280ccc6807990,Dc0133e53f71f9e26,D400d7ab7c76d6e7c,D4012110d27f354d0,D3ff75d76c734e4bc,D3ffea69c48409734,D40017e00cac9ad4e,Dbffbc956cd157f62,Dbfe0adb0b17d2400,Dc01339cb0cea3e8f,Dbff057695d499728,D401193595d883b18,D400fcb117f6d29f8,Dbff607e2bebd1b94,D40100522ccbae0fc,Dc01360f4f47688a3,D400d24ac5ae79338,D3ff1323f3088ef70,Dc00516db511a3a7e,D3ff193836997b3f4}",
+    "VI{I0,I6,I8,I3,I14,I13,I5,I17,I15,I4,I16,I10,I11,I12,I19,I1,I18,I7,I9,I2}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{Dbfd280ccc6807990,Dc0133e53f71f9e26,D400d7ab7c76d6e7c,D4012110d27f354d0,D3ff75d76c734e4bc,D3ffea69c48409734,D40017e00cac9ad4e,Dbffbc956cd157f62,Dbfe0adb0b17d2400,Dc01339cb0cea3e8f,Dbff057695d499728,D401193595d883b18,D400fcb117f6d29f8,Dbff607e2bebd1b94,D40100522ccbae0fc,Dc01360f4f47688a3,D400d24ac5ae79338,D3ff1323f3088ef70,Dc00516db511a3a7e,D3ff193836997b3f4}",
+    "VI{I19,I18,I17,I16,I15,I14,I13,I12,I11,I10,I9,I8,I7,I6,I5,I4,I3,I2,I1,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{D0,D0,D4000000000000000,D4000000000000000,D0,D4000000000000000,D4000000000000000,D4000000000000000,D0,D0,D0,D0,D0,D0,D4000000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D0,D3ff0000000000000,D4000000000000000,D0,D3ff0000000000000,D0,D3ff0000000000000,D4000000000000000,D4000000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D0}",
+    "Z0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    "VD{D0,D0,D4000000000000000,D4000000000000000,D0,D4000000000000000,D4000000000000000,D4000000000000000,D0,D0,D0,D0,D0,D0,D4000000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D0,D3ff0000000000000,D4000000000000000,D0,D3ff0000000000000,D0,D3ff0000000000000,D4000000000000000,D4000000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D0}",
+    "Z1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of([D)I",
+   "args": [
+    "VD{D0,D0,D4000000000000000,D4000000000000000,D0,D4000000000000000,D4000000000000000,D4000000000000000,D0,D0,D0,D0,D0,D0,D4000000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D0,D3ff0000000000000,D4000000000000000,D0,D3ff0000000000000,D0,D3ff0000000000000,D4000000000000000,D4000000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D0,D4000000000000000,D4000000000000000,D0,D4000000000000000,D4000000000000000,D4000000000000000,D0,D0,D0,D0,D0,D0,D4000000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D0,D3ff0000000000000,D4000000000000000,D0,D3ff0000000000000,D0,D3ff0000000000000,D4000000000000000,D4000000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D0}",
+    "VI{I24,I17,I23,I1,I25,I3,I22,I12,I28,I9,I5,I19,I20,I2,I6,I18,I11,I7,I0,I26,I14,I29,I31,I4,I15,I8,I30,I13,I21,I27,I32,I10,I16}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D0,D4000000000000000,D4000000000000000,D0,D4000000000000000,D4000000000000000,D4000000000000000,D0,D0,D0,D0,D0,D0,D4000000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D0,D3ff0000000000000,D4000000000000000,D0,D3ff0000000000000,D0,D3ff0000000000000,D4000000000000000,D4000000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D0}",
+    "VI{I32,I31,I30,I29,I28,I27,I26,I25,I24,I23,I22,I21,I20,I19,I18,I17,I16,I15,I14,I13,I12,I11,I10,I9,I8,I7,I6,I5,I4,I3,I2,I1,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{}",
+    "VI{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D3ff0000000000000}",
+    "VI{I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4008000000000000,D3ff0000000000000,D4000000000000000}",
+    "VI{I0,I1,I2}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4008000000000000,D3ff0000000000000,D4000000000000000}",
+    "VI{I0,I2,I1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4008000000000000,D3ff0000000000000,D4000000000000000}",
+    "VI{I1,I0,I2}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4008000000000000,D3ff0000000000000,D4000000000000000}",
+    "VI{I1,I2,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4008000000000000,D3ff0000000000000,D4000000000000000}",
+    "VI{I2,I0,I1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4008000000000000,D3ff0000000000000,D4000000000000000}",
+    "VI{I2,I1,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "VI{I0,I1,I2}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "VI{I0,I2,I1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "VI{I1,I0,I2}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "VI{I1,I2,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "VI{I2,I0,I1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "VI{I2,I1,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "VI{I0,I1,I2,I3}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "VI{I0,I1,I3,I2}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "VI{I0,I2,I1,I3}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "VI{I0,I2,I3,I1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "VI{I0,I3,I1,I2}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "VI{I0,I3,I2,I1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "VI{I1,I0,I2,I3}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "VI{I1,I0,I3,I2}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "VI{I1,I2,I0,I3}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "VI{I1,I2,I3,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "VI{I1,I3,I0,I2}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "VI{I1,I3,I2,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "VI{I2,I0,I1,I3}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "VI{I2,I0,I3,I1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "VI{I2,I1,I0,I3}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "VI{I2,I1,I3,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "VI{I2,I3,I0,I1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "VI{I2,I3,I1,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "VI{I3,I0,I1,I2}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "VI{I3,I0,I2,I1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "VI{I3,I1,I0,I2}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "VI{I3,I1,I2,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "VI{I3,I2,I0,I1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+    "VI{I3,I2,I1,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "VI{I0,I1,I2,I3}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "VI{I0,I1,I3,I2}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "VI{I0,I2,I1,I3}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "VI{I0,I2,I3,I1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "VI{I0,I3,I1,I2}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "VI{I0,I3,I2,I1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "VI{I1,I0,I2,I3}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "VI{I1,I0,I3,I2}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "VI{I1,I2,I0,I3}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "VI{I1,I2,I3,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "VI{I1,I3,I0,I2}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "VI{I1,I3,I2,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "VI{I2,I0,I1,I3}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "VI{I2,I0,I3,I1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "VI{I2,I1,I0,I3}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "VI{I2,I1,I3,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "VI{I2,I3,I0,I1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "VI{I2,I3,I1,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "VI{I3,I0,I1,I2}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "VI{I3,I0,I2,I1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "VI{I3,I1,I0,I2}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "VI{I3,I1,I2,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "VI{I3,I2,I0,I1}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    "VD{D0,D8000000000000000,D0,D8000000000000000}",
+    "VI{I3,I2,I1,I0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of([D)I",
+   "args": [
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of(D)I",
+   "args": [
+    "D0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of(D)I",
+   "args": [
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of(D)I",
+   "args": [
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of(D)I",
+   "args": [
+    "D7ff8000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of(D)I",
+   "args": [
+    "Dfff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of(D)I",
+   "args": [
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of(D)I",
+   "args": [
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of(D)I",
+   "args": [
+    "D7fefffffffffffff"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of(D)I",
+   "args": [
+    "D1"
+   ]
+  }
+ ],
+ "samples_per_entry": 400,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permutation([DZ)[I",
+   "args": [
+    {
+     "one_of": [
+      "N",
+      "VD{}",
+      "VD{D3ff0000000000000}",
+      "VD{D4008000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+      "VD{D0,D8000000000000000,D0,D8000000000000000}",
+      "VD{D7ff8000000000000,D3ff0000000000000,Dfff0000000000000,D7ff0000000000000}",
+      "VD{D7ff8000000000001,D7ff8000000000000,D3ff0000000000000,Dfff8000000000000}",
+      "VD{D4014000000000000,D4014000000000000,D4014000000000000}",
+      "VD{D7fefffffffffffff,Dffefffffffffffff,D1,D8000000000000001,D0}",
+      "VD{D4008000000000000,D7ff8000000000000,Dbff0000000000000,D7ff8000000000000,D4000000000000000,D8000000000000000}",
+      "VD{D3ff0000000000000,Dc000000000000000,Dc008000000000000,D4008000000000000,Dc000000000000000,D0,Dbff0000000000000,D4000000000000000,Dbff0000000000000,Dc000000000000000,D3ff0000000000000,Dc000000000000000}",
+      "VD{D8000000000000000,D7ff8000000000000,D0,Dfff0000000000000,D8000000000000000,D4000000000000000,D7ff8000000000000,D7ff8000000000000,D3ff0000000000000}",
+      "VD{Dbfd280ccc6807990,Dc0133e53f71f9e26,D400d7ab7c76d6e7c,D4012110d27f354d0,D3ff75d76c734e4bc,D3ffea69c48409734,D40017e00cac9ad4e,Dbffbc956cd157f62,Dbfe0adb0b17d2400,Dc01339cb0cea3e8f,Dbff057695d499728,D401193595d883b18,D400fcb117f6d29f8,Dbff607e2bebd1b94,D40100522ccbae0fc,Dc01360f4f47688a3,D400d24ac5ae79338,D3ff1323f3088ef70,Dc00516db511a3a7e,D3ff193836997b3f4}",
+      "VD{D0,D0,D4000000000000000,D4000000000000000,D0,D4000000000000000,D4000000000000000,D4000000000000000,D0,D0,D0,D0,D0,D0,D4000000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D0,D3ff0000000000000,D4000000000000000,D0,D3ff0000000000000,D0,D3ff0000000000000,D4000000000000000,D4000000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D0}"
+     ]
+    },
+    {
+     "one_of": [
+      "Z0",
+      "Z1"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Orders.permute([D[I)V",
+   "args": [
+    {
+     "one_of": [
+      "N",
+      "VD{}",
+      "VD{D3ff0000000000000}",
+      "VD{D4008000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+      "VD{D0,D8000000000000000,D0,D8000000000000000}",
+      "VD{D7ff8000000000000,D3ff0000000000000,Dfff0000000000000,D7ff0000000000000}",
+      "VD{D7ff8000000000001,D7ff8000000000000,D3ff0000000000000,Dfff8000000000000}",
+      "VD{D4014000000000000,D4014000000000000,D4014000000000000}"
+     ]
+    },
+    {
+     "one_of": [
+      "N",
+      "VI{}",
+      "VI{I0}",
+      "VI{I1,I0}",
+      "VI{I0,I1}",
+      "VI{I2,I0,I1}",
+      "VI{I1,I2,I0}",
+      "VI{I0,I1,I2}",
+      "VI{I3,I2,I1,I0}",
+      "VI{I1,I0,I3,I2}",
+      "VI{I0,I0}",
+      "VI{I0,I2}",
+      "VI{I-1,I0}"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of(D)I",
+   "args": [
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D7ff8000000000000",
+      "D7ff8000000000001",
+      "Dfff8000000000000",
+      "D7ff0000000000000",
+      "Dfff0000000000000",
+      "D7fefffffffffffff",
+      "D1",
+      "D3fb999999999999a",
+      "D7e37e43c8800759c"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.util.Hashes.of([D)I",
+   "args": [
+    {
+     "one_of": [
+      "N",
+      "VD{}",
+      "VD{D3ff0000000000000}",
+      "VD{D4008000000000000,D3ff0000000000000,D4000000000000000}",
+      "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+      "VD{D4000000000000000,D3ff0000000000000,D4000000000000000,D3ff0000000000000}",
+      "VD{D0,D8000000000000000,D0,D8000000000000000}",
+      "VD{D7ff8000000000000,D3ff0000000000000,Dfff0000000000000,D7ff0000000000000}",
+      "VD{D7ff8000000000001,D7ff8000000000000,D3ff0000000000000,Dfff8000000000000}",
+      "VD{D4014000000000000,D4014000000000000,D4014000000000000}",
+      "VD{D7fefffffffffffff,Dffefffffffffffff,D1,D8000000000000001,D0}",
+      "VD{D4008000000000000,D7ff8000000000000,Dbff0000000000000,D7ff8000000000000,D4000000000000000,D8000000000000000}",
+      "VD{D3ff0000000000000,Dc000000000000000,Dc008000000000000,D4008000000000000,Dc000000000000000,D0,Dbff0000000000000,D4000000000000000,Dbff0000000000000,Dc000000000000000,D3ff0000000000000,Dc000000000000000}",
+      "VD{D8000000000000000,D7ff8000000000000,D0,Dfff0000000000000,D8000000000000000,D4000000000000000,D7ff8000000000000,D7ff8000000000000,D3ff0000000000000}",
+      "VD{Dbfd280ccc6807990,Dc0133e53f71f9e26,D400d7ab7c76d6e7c,D4012110d27f354d0,D3ff75d76c734e4bc,D3ffea69c48409734,D40017e00cac9ad4e,Dbffbc956cd157f62,Dbfe0adb0b17d2400,Dc01339cb0cea3e8f,Dbff057695d499728,D401193595d883b18,D400fcb117f6d29f8,Dbff607e2bebd1b94,D40100522ccbae0fc,Dc01360f4f47688a3,D400d24ac5ae79338,D3ff1323f3088ef70,Dc00516db511a3a7e,D3ff193836997b3f4}",
+      "VD{D0,D0,D4000000000000000,D4000000000000000,D0,D4000000000000000,D4000000000000000,D4000000000000000,D0,D0,D0,D0,D0,D0,D4000000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D0,D3ff0000000000000,D4000000000000000,D0,D3ff0000000000000,D0,D3ff0000000000000,D4000000000000000,D4000000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D3ff0000000000000,D0}"
+     ]
+    }
+   ]
+  }
+ ]
+}

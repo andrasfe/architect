@@ -251,7 +251,50 @@ def methods_code(classes_dir, cls):
             continue
         if current in code:
             code[current].append(_strip_pool(s))
-    return {k: "\n".join(v) for k, v in code.items()}
+    return {k: "\n".join(_canonical_offsets(v)) for k, v in code.items()}
+
+
+_BRANCH = re.compile(r"^(if\w*|goto(_w)?|jsr(_w)?)$")
+
+
+def _canonical_offsets(lines):
+    """A method's listing with byte offsets replaced by instruction numbers and ldc_w read as
+    ldc. The same code assembles to other offsets when the constant pool grows past 256
+    entries (ldc becomes the wider ldc_w), which a rewrite of another method of the class can
+    cause; that is not a change of this method."""
+    ins = [re.match(r"^(\d+): (\w+)(.*)$", s) for s in lines]
+    index, k, depth = {}, 0, 0
+    for s, m in zip(lines, ins):
+        if depth:
+            depth -= s.startswith("}")
+            continue
+        if m:
+            index[m.group(1)] = str(k)
+            k += 1
+            depth += m.group(2) in ("tableswitch", "lookupswitch")
+    at = lambda o: "@" + index.get(o, "?" + o)
+    out, depth = [], 0
+    for s, m in zip(lines, ins):
+        if depth:
+            if s.startswith("}"):
+                depth = 0
+            else:
+                s = re.sub(r"^(\S+): (\d+)$", lambda q: f"{q.group(1)}: {at(q.group(2))}", s)
+            out.append(s)
+            continue
+        if m:
+            op, rest = m.group(2), m.group(3)
+            if op == "ldc_w":
+                op = "ldc"
+            if _BRANCH.match(op):
+                rest = re.sub(r"(\s+)(\d+)$", lambda q: q.group(1) + at(q.group(2)), rest)
+            depth = op in ("tableswitch", "lookupswitch")
+            code_, sep, comment = f"{index[m.group(1)]}: {op}{rest}".partition("//")
+            s = re.sub(r"\s+", " ", code_) + sep + comment   # the comment holds string constants
+        else:
+            s = re.sub(r"^(\d+)\s+(\d+)\s+(\d+)(\s)", lambda q: f"{at(q.group(1))} {at(q.group(2))} {at(q.group(3))}{q.group(4)}", s)
+        out.append(s)
+    return out
 
 
 def references(classes_dir, cls, methods=None):

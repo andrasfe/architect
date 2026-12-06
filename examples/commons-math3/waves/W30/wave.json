@@ -1,0 +1,128 @@
+{
+  "_doc": "Wave W30 of the Commons Math system run: MathArrays.sortInPlace and MathUtils.hash.",
+  "name": "W30",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.util.MathArrays.sortInPlace([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;[[D)V",
+      "org.apache.commons.math3.util.MathArrays.sortInPlace([D[[D)V",
+      "org.apache.commons.math3.util.MathUtils.hash(D)I",
+      "org.apache.commons.math3.util.MathUtils.hash([D)I"
+    ],
+    "types": [],
+    "observers": [],
+    "exceptions": []
+  },
+  "group": {
+    "oracle_class": "examples.math3.w30.SortHashOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R135": {
+      "lean": "statements/R135.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W18/lean/Mono.lean",
+        "harvest/waves/W23/lean/Quant.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathArrays.sortInPlace([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;[[D)V",
+        "org.apache.commons.math3.util.MathArrays.sortInPlace([D[[D)V"
+      ],
+      "evidence": [
+        "E2901",
+        "E2902"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w30/SortHashOracle.java"
+      ]
+    },
+    "R136": {
+      "lean": "statements/R136.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W9/lean/Cmp.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.MathUtils.hash(D)I",
+        "org.apache.commons.math3.util.MathUtils.hash([D)I"
+      ],
+      "evidence": [
+        "E2903",
+        "E2904"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w30/SortHashOracle.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E2901",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        783,
+        798
+      ],
+      "quote": "Sort an array in ascending order in place and perform the same reordering of entries on other arrays. For example, if {@code x = [3, 1, 2], y = [1, 2, 3]} and {@code z = [0, 5, 7]}, then {@code sortInPlace(x, y, z)} will update {@code x} to {@code [1, 2, 3]}, {@code y} to {@code [2, 3, 1]} and {@code z} to {@code [5, 7, 0]}. @param x Array to be sorted and used as a pattern for permutation of the other arrays. @param yList Set of arrays whose permutations of entries will follow those performed on {@code x}. @throws DimensionMismatchException if any {@code y} is not the same size as {@code x}. @throws NullArgumentException if {@code x} or any {@code y} is null. @since 3.0"
+    },
+    {
+      "id": "E2902",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathArrays.java",
+      "lines": [
+        804,
+        820
+      ],
+      "quote": "Sort an array in place and perform the same reordering of entries on other arrays. This method works the same as the other {@link #sortInPlace(double[], double[][]) sortInPlace} method, but allows the order of the sort to be provided in the {@code dir} parameter. @param x Array to be sorted and used as a pattern for permutation of the other arrays. @param dir Order direction. @param yList Set of arrays whose permutations of entries will follow those performed on {@code x}. @throws DimensionMismatchException if any {@code y} is not the same size as {@code x}. @throws NullArgumentException if {@code x} or any {@code y} is null @since 3.0"
+    },
+    {
+      "id": "E2903",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathUtils.java",
+      "lines": [
+        57,
+        62
+      ],
+      "quote": "Returns an integer hash code representing the given double value. @param value the value to be hashed @return the hash code"
+    },
+    {
+      "id": "E2904",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/MathUtils.java",
+      "lines": [
+        79,
+        85
+      ],
+      "quote": "Returns an integer hash code representing the given double array. @param value the value to be hashed (may be null) @return the hash code @since 1.2"
+    }
+  ],
+  "observations": {
+    "MathArrays.sortInPlace (W30)": {
+      "value": "pinned bit for bit, through the oracle (the call returns nothing): x sorted stably by Double.compare in the given direction, every y reordered the same way",
+      "exception type": "pinned exactly (unless the direction is null): NullArgumentException for a null x or y, DimensionMismatchException for a y of another length, nothing changed",
+      "open": "a null list, a null direction, an array given twice",
+      "exception message": "free (unobservable channel)",
+      "effects": "x and the arrays of the list, as above; nothing else"
+    },
+    "MathUtils.hash (W30)": {
+      "value": "pinned: Double.hashCode and Arrays.hashCode (0 for null)",
+      "exception type": "none",
+      "open": "nothing",
+      "exception message": "none",
+      "effects": "none on the argument"
+    }
+  }
+}

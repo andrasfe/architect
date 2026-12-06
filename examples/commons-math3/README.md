@@ -36,6 +36,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W27 | `StatUtils.mode` on a whole array or a slice | 2 | N55, split: N56 `Modes` |
 | W28 | `MathArrays.safeNorm` and `cosAngle` | 2 | N57, split: N58 `Norms` |
 | W29 | `MathArrays.verifyValues`, without and with weights | 4 | N59, split: N60 `Weights` |
+| W30 | `MathArrays.sortInPlace` (with and without a direction) and `MathUtils.hash` of a double and of a double array | 4 | N61, split: N62 `Orders` and `Hashes` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -668,6 +669,29 @@ the original's exception and message for it. Two changes, where the roots leave 
 a slice end beyond the int range gives `NumberIsTooLargeException`, and a weighted slice
 outside the arrays gives `NotPositiveException` or `NumberIsTooLargeException` instead of
 `ArrayIndexOutOfBoundsException` (50780 cases compared with the original, no difference).
+
+## Wave W30 (`waves/W30/`, split `scripted/N61-propose/`)
+
+R135 (Javadoc of the two `MathArrays.sortInPlace`, E2901–E2902) pins
+`NullArgumentException` for a null x, then for each array of the list in order
+`NullArgumentException` for a null one and `DimensionMismatchException` for one of
+another length (each exactly, nothing changed), and otherwise a stable sort of x by
+`Double.compare` (increasing or decreasing) with every array of the list reordered by the
+same permutation, and no other array touched. Left open: a null list, a null direction
+(the original sorts decreasing), an array given twice (the original reorders it twice)
+and the messages. R136 (E2903–E2904) pins `MathUtils.hash` to `Double.hashCode` and
+`Arrays.hashCode`. The original boxes every entry into a private pair class and sorts a
+list of them with two anonymous comparators; the split keeps the checks in the rewritten
+three-argument `sortInPlace`, in the original's order, and asks one child with no state,
+N62, for the stable order of the indices (`Orders.permutation`, a merge sort over int
+indices) and to reorder each array by it (`Orders.permute`); its second class `Hashes`
+writes the two hash codes out. No change in behaviour (52998 cases compared with the
+original, no difference).
+
+This wave also fixed a false alarm in the glue gate: a rewrite that grows a class's
+constant pool past 256 entries turns `ldc` into `ldc_w` in its other methods and moves
+their byte offsets, so they looked rewritten. The gate now compares bytecode with offsets
+replaced by instruction numbers and `ldc_w` read as `ldc` (`hotspot._canonical_offsets`).
 
 ## The first split (`scripted/N0-propose/`)
 

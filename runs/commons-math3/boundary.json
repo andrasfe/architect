@@ -344,7 +344,11 @@
     "org.apache.commons.math3.util.MathArrays.verifyValues([DII)Z",
     "org.apache.commons.math3.util.MathArrays.verifyValues([DIIZ)Z",
     "org.apache.commons.math3.util.MathArrays.verifyValues([D[DII)Z",
-    "org.apache.commons.math3.util.MathArrays.verifyValues([D[DIIZ)Z"
+    "org.apache.commons.math3.util.MathArrays.verifyValues([D[DIIZ)Z",
+    "org.apache.commons.math3.util.MathArrays.sortInPlace([DLorg/apache/commons/math3/util/MathArrays$OrderDirection;[[D)V",
+    "org.apache.commons.math3.util.MathArrays.sortInPlace([D[[D)V",
+    "org.apache.commons.math3.util.MathUtils.hash(D)I",
+    "org.apache.commons.math3.util.MathUtils.hash([D)I"
   ],
   "exceptions": [
     "org.apache.commons.math3.exception.MathArithmeticException",
