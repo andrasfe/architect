@@ -226,26 +226,43 @@ REFLECTIVE_OWNERS = ("java.lang.reflect.", "java.lang.invoke.", "java.lang.Class
                      "sun.misc.Unsafe", "jdk.internal.")
 
 
-def references_only(cache, classes_dir, classes, allowed, methods=None, what="code"):
+def references_only(cache, classes_dir, classes, allowed, methods=None, what="code", entry=None):
     """Every class `classes` (or the given methods of them) refers to is a JDK class (one the
     JDK's own loaders define) or in `allowed`, and no reflection or dynamic loading is used.
     This is how 'glue calls nothing but its children's interfaces' and 'a leaf does not call
-    old code' are checked: on class files, mechanically (DESIGN.md §5.2)."""
+    old code' are checked: on class files, mechanically (DESIGN.md §5.2).
+
+    `entry(owner, member)`, if given, may admit one more kind of reference: a static call of
+    a settled boundary entry (`member` with its descriptor, e.g. 'exp(D)D', DESIGN.md §5.2a).
+    It returns None to admit it, or the reason it is not admitted. Admitted calls are listed
+    under "uses"."""
     refs = []
     for cls in sorted(classes):
         ms = None if methods is None else methods.get(cls)
-        refs += [(cls,) + r for r in sorted(hotspot.references(classes_dir, cls, ms))]
-    owners = {o for _, _, o, _ in refs if o not in allowed and o != "java.lang.invoke.<indy>"}
+        refs += [(cls,) + r for r in sorted(hotspot.references(classes_dir, cls, ms, typed=True))]
+    return judge(cache, refs, allowed, what, entry)
+
+
+def judge(cache, refs, allowed, what="code", entry=None):
+    """The verdict of `references_only` on references (cls, method, owner, member, op)."""
+    owners = {r[2] for r in refs if r[2] not in allowed and r[2] != "java.lang.invoke.<indy>"}
     jdk = hotspot.jdk_classes(cache, owners)
-    bad = []
-    for cls, method, owner, member in refs:
+    bad, uses = [], set()
+    for cls, method, owner, member, op in refs:
         if owner == "java.lang.invoke.<indy>":
             bad.append(f"{cls}.{method}: invokedynamic is not allowed in {what} in this slice")
-        elif (owner, member) in REFLECTIVE or owner.startswith(REFLECTIVE_OWNERS):
-            bad.append(f"{cls}.{method}: uses {owner}.{member} (reflection or dynamic loading), which {what} may not use")
+        elif (owner, member.split("(")[0]) in REFLECTIVE or owner.startswith(REFLECTIVE_OWNERS):
+            bad.append(f"{cls}.{method}: uses {owner}.{member.split('(')[0]} (reflection or dynamic loading), "
+                       f"which {what} may not use")
         elif owner not in allowed and owner not in jdk:
-            bad.append(f"{cls}.{method}: refers to {owner}, which {what} may not use")
-    return {"status": "fail" if bad else "pass", "violations": sorted(set(bad))}
+            why = entry(owner, member) if entry and op == "invokestatic" else ""
+            if why is None:
+                uses.add(f"{owner}.{member}")
+            elif why:
+                bad.append(f"{cls}.{method}: calls {owner}.{member}, which {what} may not use ({why})")
+            else:
+                bad.append(f"{cls}.{method}: refers to {owner}, which {what} may not use")
+    return {"status": "fail" if bad else "pass", "violations": sorted(set(bad)), "uses": sorted(uses)}
 
 
 def classes_match(produced, declared):
