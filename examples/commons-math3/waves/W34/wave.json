@@ -1,0 +1,128 @@
+{
+  "_doc": "Wave W34 of the Commons Math system run: the setters that AbstractRealMatrix gives Array2DRowRealMatrix (setRow, setColumn, setRowMatrix, setColumnMatrix), as entries of AbstractRealMatrix called on an Array2DRowRealMatrix. setRowVector and setColumnVector (RealVector arguments) come later.",
+  "name": "W34",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.linear.AbstractRealMatrix.setColumn(I[D)V",
+      "org.apache.commons.math3.linear.AbstractRealMatrix.setColumnMatrix(ILorg/apache/commons/math3/linear/RealMatrix;)V",
+      "org.apache.commons.math3.linear.AbstractRealMatrix.setRow(I[D)V",
+      "org.apache.commons.math3.linear.AbstractRealMatrix.setRowMatrix(ILorg/apache/commons/math3/linear/RealMatrix;)V"
+    ],
+    "types": [],
+    "observers": [],
+    "exceptions": []
+  },
+  "group": {
+    "oracle_class": "examples.math3.w34.PutOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R146": {
+      "lean": "statements/R146.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W7/lean/Mat.lean",
+        "harvest/waves/W32/lean/Grid.lean",
+        "harvest/waves/W33/lean/Sub.lean",
+        "lean/Puts.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.AbstractRealMatrix.setRow(I[D)V",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.setColumn(I[D)V"
+      ],
+      "evidence": [
+        "E3303",
+        "E3304"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w34/PutOracle.java"
+      ]
+    },
+    "R147": {
+      "lean": "statements/R147.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W7/lean/Mat.lean",
+        "harvest/waves/W32/lean/Grid.lean",
+        "harvest/waves/W33/lean/Sub.lean",
+        "lean/Puts.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.AbstractRealMatrix.setRowMatrix(ILorg/apache/commons/math3/linear/RealMatrix;)V",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.setColumnMatrix(ILorg/apache/commons/math3/linear/RealMatrix;)V"
+      ],
+      "evidence": [
+        "E3301",
+        "E3302"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w34/PutOracle.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E3301",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "lines": [
+        274,
+        285
+      ],
+      "quote": "Sets the specified {@code row} of {@code this} matrix to the entries of the specified row {@code matrix}. Row indices start at 0. @param row Row to be set. @param matrix Row matrix to be copied (must have one row and the same number of columns as the instance). @throws OutOfRangeException if the specified row index is invalid. @throws MatrixDimensionMismatchException if the row dimension of the {@code matrix} is not {@code 1}, or the column dimensions of {@code this} and {@code matrix} do not match."
+    },
+    {
+      "id": "E3302",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "lines": [
+        300,
+        311
+      ],
+      "quote": "Sets the specified {@code column} of {@code this} matrix to the entries of the specified column {@code matrix}. Column indices start at 0. @param column Column to be set. @param matrix Column matrix to be copied (must have one column and the same number of rows as the instance). @throws OutOfRangeException if the specified column index is invalid. @throws MatrixDimensionMismatchException if the column dimension of the {@code matrix} is not {@code 1}, or the row dimensions of {@code this} and {@code matrix} do not match."
+    },
+    {
+      "id": "E3303",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "lines": [
+        374,
+        384
+      ],
+      "quote": "Sets the specified {@code row} of {@code this} matrix to the entries of the specified {@code array}. Row indices start at 0. @param row Row to be set. @param array Row matrix to be copied (must have the same number of columns as the instance) @throws OutOfRangeException if the specified row index is invalid. @throws MatrixDimensionMismatchException if the {@code array} length does not match the column dimension of {@code this} matrix."
+    },
+    {
+      "id": "E3304",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "lines": [
+        398,
+        408
+      ],
+      "quote": "Sets the specified {@code column} of {@code this} matrix to the entries of the specified {@code array}. Column indices start at 0. @param column Column to be set. @param array Column array to be copied (must have the same number of rows as the instance). @throws OutOfRangeException if the specified column index is invalid. @throws MatrixDimensionMismatchException if the {@code array} length does not match the row dimension of {@code this} matrix."
+    }
+  ],
+  "observations": {
+    "AbstractRealMatrix setters (W34)": {
+      "value": "pinned: the receiver's entries after the call (Double.equals, so NaN payloads are free)",
+      "identity": "observed: the receiver keeps its row arrays",
+      "exception type": "pinned exactly: OutOfRangeException for the index, then MatrixDimensionMismatchException for an argument of the wrong shape",
+      "open": "a null argument once the index check passes (the original throws NullPointerException); an argument sharing row arrays with the receiver; a receiver two of whose rows are the same array",
+      "arguments": "pinned: the argument array or matrix (of any class, read through its observers) left as it was; no other array changes; nothing changes when the call throws",
+      "exception message": "free (unobservable channel)",
+      "effects": "none"
+    }
+  }
+}

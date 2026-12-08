@@ -1,0 +1,61 @@
+{
+  "kind": "split",
+  "rationale": "AbstractRealMatrix's setters check the index through MatrixUtils (worded through LocalizedFormats), check the argument's shape, and write the entries one by one with setEntry. The split writes the index checks out in the glue, in the original's order and with its exception type and English wording (PutWording), keeps the shape checks as they were, and hands the writing to one child with no state, N70 Writes: putRow and putColumn write an array into a row or column through the matrix's setEntry, in index order. setRowMatrix and setColumnMatrix read their argument's row or column with getEntry, as the original did, into a fresh array before writing (the original interleaved reads and writes; that differs only for an argument sharing rows with the receiver, which the roots leave open). Results and the receiver's entries are the same wherever the roots pin them (bit for bit in every case compared); a null argument throws NullPointerException as before. Exception messages read the same in English; under another default locale getLocalizedMessage now gives the English text.",
+  "glue": {
+    "sources": [
+      "glue/PutWording.java"
+    ],
+    "classes": [
+      "org.apache.commons.math3.linear.PutWording"
+    ],
+    "rewrites": {
+      "org.apache.commons.math3.linear.AbstractRealMatrix": {
+        "public void setRowMatrix(final int row, final RealMatrix matrix)": "if (row < 0 || row >= getRowDimension()) {\n    throw new org.apache.commons.math3.exception.OutOfRangeException(PutWording.ROW_INDEX, row, 0, getRowDimension() - 1);\n}\nfinal int nCols = getColumnDimension();\nif ((matrix.getRowDimension() != 1) ||\n    (matrix.getColumnDimension() != nCols)) {\n    throw new MatrixDimensionMismatchException(matrix.getRowDimension(),\n                                               matrix.getColumnDimension(),\n                                               1, nCols);\n}\nfinal double[] line = new double[nCols];\nfor (int i = 0; i < nCols; ++i) {\n    line[i] = matrix.getEntry(0, i);\n}\nWrites.putRow(this, row, line);",
+        "public void setColumnMatrix(final int column, final RealMatrix matrix)": "if (column < 0 || column >= getColumnDimension()) {\n    throw new org.apache.commons.math3.exception.OutOfRangeException(PutWording.COLUMN_INDEX, column, 0, getColumnDimension() - 1);\n}\nfinal int nRows = getRowDimension();\nif ((matrix.getRowDimension() != nRows) ||\n    (matrix.getColumnDimension() != 1)) {\n    throw new MatrixDimensionMismatchException(matrix.getRowDimension(),\n                                               matrix.getColumnDimension(),\n                                               nRows, 1);\n}\nfinal double[] line = new double[nRows];\nfor (int i = 0; i < nRows; ++i) {\n    line[i] = matrix.getEntry(i, 0);\n}\nWrites.putColumn(this, column, line);",
+        "public void setRow(final int row, final double[] array)": "if (row < 0 || row >= getRowDimension()) {\n    throw new org.apache.commons.math3.exception.OutOfRangeException(PutWording.ROW_INDEX, row, 0, getRowDimension() - 1);\n}\nfinal int nCols = getColumnDimension();\nif (array.length != nCols) {\n    throw new MatrixDimensionMismatchException(1, array.length, 1, nCols);\n}\nWrites.putRow(this, row, array);",
+        "public void setColumn(final int column, final double[] array)": "if (column < 0 || column >= getColumnDimension()) {\n    throw new org.apache.commons.math3.exception.OutOfRangeException(PutWording.COLUMN_INDEX, column, 0, getColumnDimension() - 1);\n}\nfinal int nRows = getRowDimension();\nif (array.length != nRows) {\n    throw new MatrixDimensionMismatchException(array.length, 1, nRows, 1);\n}\nWrites.putColumn(this, column, array);"
+      }
+    }
+  },
+  "children": {
+    "N70": {
+      "interface": [
+        "org.apache.commons.math3.linear.Writes.putRow(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+        "org.apache.commons.math3.linear.Writes.putColumn(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V"
+      ],
+      "owns": [
+        "writing an array of doubles into one row or one column of a matrix"
+      ],
+      "contract": {
+        "lean": "contracts/Writes.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W7/lean/Mat.lean",
+          "harvest/waves/W32/lean/Grid.lean",
+          "harvest/waves/W33/lean/Sub.lean",
+          "harvest/waves/W34/lean/Puts.lean"
+        ],
+        "cases": "contracts/children.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Writes.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.linear.Writes"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/ChildOracle.java"
+    ],
+    "class": "examples.math3.w34.ChildOracle"
+  }
+}

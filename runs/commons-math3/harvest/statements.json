@@ -109,6 +109,10 @@
       "cases": "harvest/waves/W33/cases.json",
       "oracle_class": "examples.math3.w33.SubOracle"
     },
+    "W34": {
+      "cases": "harvest/waves/W34/cases.json",
+      "oracle_class": "examples.math3.w34.PutOracle"
+    },
     "W4": {
       "cases": "harvest/waves/W4/cases.json",
       "oracle_class": "examples.math3.w4.ComplexOracle"
@@ -1424,6 +1428,58 @@
       "lean": "harvest/waves/W33/statements/R145.lean",
       "oracle_sources": [
         "harvest/waves/W33/oracle/examples/math3/w33/SubOracle.java"
+      ]
+    },
+    "R146": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W7/lean/Mat.lean",
+        "harvest/waves/W32/lean/Grid.lean",
+        "harvest/waves/W33/lean/Sub.lean",
+        "harvest/waves/W34/lean/Puts.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.AbstractRealMatrix.setRow(I[D)V",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.setColumn(I[D)V"
+      ],
+      "evidence": [
+        "E3303",
+        "E3304"
+      ],
+      "group": "W34",
+      "lean": "harvest/waves/W34/statements/R146.lean",
+      "oracle_sources": [
+        "harvest/waves/W34/oracle/examples/math3/w34/PutOracle.java"
+      ]
+    },
+    "R147": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W7/lean/Mat.lean",
+        "harvest/waves/W32/lean/Grid.lean",
+        "harvest/waves/W33/lean/Sub.lean",
+        "harvest/waves/W34/lean/Puts.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.AbstractRealMatrix.setRowMatrix(ILorg/apache/commons/math3/linear/RealMatrix;)V",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.setColumnMatrix(ILorg/apache/commons/math3/linear/RealMatrix;)V"
+      ],
+      "evidence": [
+        "E3301",
+        "E3302"
+      ],
+      "group": "W34",
+      "lean": "harvest/waves/W34/statements/R147.lean",
+      "oracle_sources": [
+        "harvest/waves/W34/oracle/examples/math3/w34/PutOracle.java"
       ]
     },
     "R15": {
