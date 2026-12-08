@@ -1,0 +1,335 @@
+{
+  "_doc": "Wave W61 of the Commons Math system run: the special functions Gamma (logGamma, logGamma1p, invGamma1pm1, the regularized gamma functions P and Q, digamma, trigamma, lanczos) and Erf (erf, erfc, erf of two values, erfInv, erfcInv), bit for bit, on top of W60's FastMath. Gamma.gamma waits for FastMath's sine.",
+  "name": "W61",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.special.Gamma.logGamma(D)D",
+      "org.apache.commons.math3.special.Gamma.logGamma1p(D)D",
+      "org.apache.commons.math3.special.Gamma.invGamma1pm1(D)D",
+      "org.apache.commons.math3.special.Gamma.digamma(D)D",
+      "org.apache.commons.math3.special.Gamma.trigamma(D)D",
+      "org.apache.commons.math3.special.Gamma.lanczos(D)D",
+      "org.apache.commons.math3.special.Gamma.regularizedGammaP(DD)D",
+      "org.apache.commons.math3.special.Gamma.regularizedGammaP(DDDI)D",
+      "org.apache.commons.math3.special.Gamma.regularizedGammaQ(DD)D",
+      "org.apache.commons.math3.special.Gamma.regularizedGammaQ(DDDI)D",
+      "org.apache.commons.math3.special.Erf.erf(D)D",
+      "org.apache.commons.math3.special.Erf.erfc(D)D",
+      "org.apache.commons.math3.special.Erf.erf(DD)D",
+      "org.apache.commons.math3.special.Erf.erfInv(D)D",
+      "org.apache.commons.math3.special.Erf.erfcInv(D)D"
+    ],
+    "types": [
+      "org.apache.commons.math3.special.Gamma",
+      "org.apache.commons.math3.special.Erf",
+      "org.apache.commons.math3.exception.MaxCountExceededException",
+      "org.apache.commons.math3.exception.ConvergenceException"
+    ],
+    "observers": [],
+    "exceptions": [
+      "org.apache.commons.math3.exception.MaxCountExceededException",
+      "org.apache.commons.math3.exception.ConvergenceException"
+    ]
+  },
+  "group": {
+    "oracle_class": "examples.math3.w61.SpecialOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R303": {
+      "lean": "statements/R303.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W60/lean/ExpoTables.lean",
+        "harvest/waves/W60/lean/Expo.lean",
+        "lean/Special.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.special.Gamma.logGamma(D)D",
+        "org.apache.commons.math3.special.Gamma.logGamma1p(D)D",
+        "org.apache.commons.math3.special.Gamma.invGamma1pm1(D)D",
+        "org.apache.commons.math3.special.Gamma.digamma(D)D",
+        "org.apache.commons.math3.special.Gamma.trigamma(D)D",
+        "org.apache.commons.math3.special.Gamma.lanczos(D)D"
+      ],
+      "evidence": [
+        "E5011",
+        "E5012",
+        "E5013",
+        "E5014",
+        "E5015",
+        "E5016"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w61/SpecialOracle.java",
+        "oracle/examples/math3/w61/SpecialRef.java",
+        "oracle/examples/math3/w61/ExpLogRef.java",
+        "oracle/examples/math3/w61/RefTables.java"
+      ]
+    },
+    "R304": {
+      "lean": "statements/R304.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W60/lean/ExpoTables.lean",
+        "harvest/waves/W60/lean/Expo.lean",
+        "lean/Special.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.special.Gamma.regularizedGammaP(DD)D",
+        "org.apache.commons.math3.special.Gamma.regularizedGammaP(DDDI)D",
+        "org.apache.commons.math3.special.Gamma.regularizedGammaQ(DD)D",
+        "org.apache.commons.math3.special.Gamma.regularizedGammaQ(DDDI)D"
+      ],
+      "evidence": [
+        "E5017",
+        "E5018",
+        "E5019",
+        "E5020"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w61/SpecialOracle.java",
+        "oracle/examples/math3/w61/SpecialRef.java",
+        "oracle/examples/math3/w61/ExpLogRef.java",
+        "oracle/examples/math3/w61/RefTables.java"
+      ]
+    },
+    "R305": {
+      "lean": "statements/R305.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W60/lean/ExpoTables.lean",
+        "harvest/waves/W60/lean/Expo.lean",
+        "lean/Special.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.special.Erf.erf(D)D",
+        "org.apache.commons.math3.special.Erf.erfc(D)D",
+        "org.apache.commons.math3.special.Erf.erf(DD)D",
+        "org.apache.commons.math3.special.Erf.erfInv(D)D",
+        "org.apache.commons.math3.special.Erf.erfcInv(D)D"
+      ],
+      "evidence": [
+        "E5021",
+        "E5022",
+        "E5023",
+        "E5024",
+        "E5025",
+        "E5026"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w61/SpecialOracle.java",
+        "oracle/examples/math3/w61/SpecialRef.java",
+        "oracle/examples/math3/w61/ExpLogRef.java",
+        "oracle/examples/math3/w61/RefTables.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E5011",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/special/Gamma.java",
+      "lines": [
+        220,
+        242
+      ],
+      "quote": "<p> Returns the value of log&nbsp;&Gamma;(x) for x&nbsp;&gt;&nbsp;0. </p> <p> For x &le; 8, the implementation is based on the double precision implementation in the <em>NSWC Library of Mathematics Subroutines</em>, {@code DGAMLN}. For x &gt; 8, the implementation is based on </p> <ul> <li><a href=\"http://mathworld.wolfram.com/GammaFunction.html\">Gamma Function</a>, equation (28).</li> <li><a href=\"http://mathworld.wolfram.com/LanczosApproximation.html\"> Lanczos Approximation</a>, equations (1) through (5).</li> <li><a href=\"http://my.fit.edu/~gabdo/gamma.txt\">Paul Godfrey, A note on the computation of the convergent Lanczos complex Gamma approximation</a></li> </ul> @param x Argument. @return the value of {@code log(Gamma(x))}, {@code Double.NaN} if {@code x <= 0.0}."
+    },
+    {
+      "id": "E5012",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/special/Gamma.java",
+      "lines": [
+        426,
+        445
+      ],
+      "quote": "<p>Computes the digamma function of x.</p> <p>This is an independently written implementation of the algorithm described in Jose Bernardo, Algorithm AS 103: Psi (Digamma) Function, Applied Statistics, 1976.</p> <p>Some of the constants have been changed to increase accuracy at the moderate expense of run-time. The result should be accurate to within 10^-8 absolute tolerance for x >= 10^-5 and within 10^-8 relative tolerance for x > 0.</p> <p>Performance for large negative values of x will be quite expensive (proportional to |x|). Accuracy for negative values of x should be about 10^-8 absolute for results less than 10^5 and 10^-8 relative for results larger than that.</p> @param x Argument. @return digamma(x) to within 10-8 relative or absolute error whichever is smaller. @see <a href=\"http://en.wikipedia.org/wiki/Digamma_function\">Digamma</a> @see <a href=\"http://www.uv.es/~bernardo/1976AppStatist.pdf\">Bernardo&apos;s original article </a> @since 2.0"
+    },
+    {
+      "id": "E5013",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/special/Gamma.java",
+      "lines": [
+        469,
+        479
+      ],
+      "quote": "Computes the trigamma function of x. This function is derived by taking the derivative of the implementation of digamma. @param x Argument. @return trigamma(x) to within 10-8 relative or absolute error whichever is smaller @see <a href=\"http://en.wikipedia.org/wiki/Trigamma_function\">Trigamma</a> @see Gamma#digamma(double) @since 2.0"
+    },
+    {
+      "id": "E5014",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/special/Gamma.java",
+      "lines": [
+        501,
+        520
+      ],
+      "quote": "<p> Returns the Lanczos approximation used to compute the gamma function. The Lanczos approximation is related to the Gamma function by the following equation <center> {@code gamma(x) = sqrt(2 * pi) / x * (x + g + 0.5) ^ (x + 0.5) * exp(-x - g - 0.5) * lanczos(x)}, </center> where {@code g} is the Lanczos constant. </p> @param x Argument. @return The Lanczos approximation. @see <a href=\"http://mathworld.wolfram.com/LanczosApproximation.html\">Lanczos Approximation</a> equations (1) through (5), and Paul Godfrey's <a href=\"http://my.fit.edu/~gabdo/gamma.txt\">Note on the computation of the convergent Lanczos complex Gamma approximation</a> @since 3.1"
+    },
+    {
+      "id": "E5015",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/special/Gamma.java",
+      "lines": [
+        529,
+        540
+      ],
+      "quote": "Returns the value of 1 / &Gamma;(1 + x) - 1 for -0&#46;5 &le; x &le; 1&#46;5. This implementation is based on the double precision implementation in the <em>NSWC Library of Mathematics Subroutines</em>, {@code DGAM1}. @param x Argument. @return The value of {@code 1.0 / Gamma(1.0 + x) - 1.0}. @throws NumberIsTooSmallException if {@code x < -0.5} @throws NumberIsTooLargeException if {@code x > 1.5} @since 3.1"
+    },
+    {
+      "id": "E5016",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/special/Gamma.java",
+      "lines": [
+        623,
+        633
+      ],
+      "quote": "Returns the value of log &Gamma;(1 + x) for -0&#46;5 &le; x &le; 1&#46;5. This implementation is based on the double precision implementation in the <em>NSWC Library of Mathematics Subroutines</em>, {@code DGMLN1}. @param x Argument. @return The value of {@code log(Gamma(1 + x))}. @throws NumberIsTooSmallException if {@code x < -0.5}. @throws NumberIsTooLargeException if {@code x > 1.5}. @since 3.1"
+    },
+    {
+      "id": "E5017",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/special/Gamma.java",
+      "lines": [
+        269,
+        276
+      ],
+      "quote": "Returns the regularized gamma function P(a, x). @param a Parameter. @param x Value. @return the regularized gamma function P(a, x). @throws MaxCountExceededException if the algorithm fails to converge."
+    },
+    {
+      "id": "E5018",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/special/Gamma.java",
+      "lines": [
+        281,
+        308
+      ],
+      "quote": "Returns the regularized gamma function P(a, x). The implementation of this method is based on: <ul> <li> <a href=\"http://mathworld.wolfram.com/RegularizedGammaFunction.html\"> Regularized Gamma Function</a>, equation (1) </li> <li> <a href=\"http://mathworld.wolfram.com/IncompleteGammaFunction.html\"> Incomplete Gamma Function</a>, equation (4). </li> <li> <a href=\"http://mathworld.wolfram.com/ConfluentHypergeometricFunctionoftheFirstKind.html\"> Confluent Hypergeometric Function of the First Kind</a>, equation (1). </li> </ul> @param a the a parameter. @param x the value. @param epsilon When the absolute value of the nth item in the series is less than epsilon the approximation ceases to calculate further elements in the series. @param maxIterations Maximum number of \"iterations\" to complete. @return the regularized gamma function P(a, x) @throws MaxCountExceededException if the algorithm fails to converge."
+    },
+    {
+      "id": "E5019",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/special/Gamma.java",
+      "lines": [
+        350,
+        357
+      ],
+      "quote": "Returns the regularized gamma function Q(a, x) = 1 - P(a, x). @param a the a parameter. @param x the value. @return the regularized gamma function Q(a, x) @throws MaxCountExceededException if the algorithm fails to converge."
+    },
+    {
+      "id": "E5020",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/special/Gamma.java",
+      "lines": [
+        362,
+        386
+      ],
+      "quote": "Returns the regularized gamma function Q(a, x) = 1 - P(a, x). The implementation of this method is based on: <ul> <li> <a href=\"http://mathworld.wolfram.com/RegularizedGammaFunction.html\"> Regularized Gamma Function</a>, equation (1). </li> <li> <a href=\"http://functions.wolfram.com/GammaBetaErf/GammaRegularized/10/0003/\"> Regularized incomplete gamma function: Continued fraction representations (formula 06.08.10.0003)</a> </li> </ul> @param a the a parameter. @param x the value. @param epsilon When the absolute value of the nth item in the series is less than epsilon the approximation ceases to calculate further elements in the series. @param maxIterations Maximum number of \"iterations\" to complete. @return the regularized gamma function P(a, x) @throws MaxCountExceededException if the algorithm fails to converge."
+    },
+    {
+      "id": "E5021",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/special/Erf.java",
+      "lines": [
+        45,
+        64
+      ],
+      "quote": "Returns the error function. <p>erf(x) = 2/&radic;&pi; <sub>0</sub>&int;<sup>x</sup> e<sup>-t<sup>2</sup></sup>dt </p> <p>This implementation computes erf(x) using the {@link Gamma#regularizedGammaP(double, double, double, int) regularized gamma function}, following <a href=\"http://mathworld.wolfram.com/Erf.html\"> Erf</a>, equation (3)</p> <p>The value returned is always between -1 and 1 (inclusive). If {@code abs(x) > 40}, then {@code erf(x)} is indistinguishable from either 1 or -1 as a double, so the appropriate extreme value is returned. </p> @param x the value. @return the error function erf(x) @throws org.apache.commons.math3.exception.MaxCountExceededException if the algorithm fails to converge. @see Gamma#regularizedGammaP(double, double, double, int)"
+    },
+    {
+      "id": "E5022",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/special/Erf.java",
+      "lines": [
+        73,
+        95
+      ],
+      "quote": "Returns the complementary error function. <p>erfc(x) = 2/&radic;&pi; <sub>x</sub>&int;<sup>&infin;</sup> e<sup>-t<sup>2</sup></sup>dt <br/> = 1 - {@link #erf(double) erf(x)} </p> <p>This implementation computes erfc(x) using the {@link Gamma#regularizedGammaQ(double, double, double, int) regularized gamma function}, following <a href=\"http://mathworld.wolfram.com/Erf.html\"> Erf</a>, equation (3).</p> <p>The value returned is always between 0 and 2 (inclusive). If {@code abs(x) > 40}, then {@code erf(x)} is indistinguishable from either 0 or 2 as a double, so the appropriate extreme value is returned. </p> @param x the value @return the complementary error function erfc(x) @throws org.apache.commons.math3.exception.MaxCountExceededException if the algorithm fails to converge. @see Gamma#regularizedGammaQ(double, double, double, int) @since 2.2"
+    },
+    {
+      "id": "E5023",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/special/Erf.java",
+      "lines": [
+        104,
+        113
+      ],
+      "quote": "Returns the difference between erf(x1) and erf(x2). The implementation uses either erf(double) or erfc(double) depending on which provides the most precise result. @param x1 the first value @param x2 the second value @return erf(x2) - erf(x1)"
+    },
+    {
+      "id": "E5024",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/special/Erf.java",
+      "lines": [
+        129,
+        141
+      ],
+      "quote": "Returns the inverse erf. <p> This implementation is described in the paper: <a href=\"http://people.maths.ox.ac.uk/gilesm/files/gems_erfinv.pdf\">Approximating the erfinv function</a> by Mike Giles, Oxford-Man Institute of Quantitative Finance, which was published in GPU Computing Gems, volume 2, 2010. The source code is available <a href=\"http://gpucomputing.net/?q=node/1828\">here</a>. </p> @param x the value @return t such that x = erf(t) @since 3.2"
+    },
+    {
+      "id": "E5025",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/special/Erf.java",
+      "lines": [
+        232,
+        237
+      ],
+      "quote": "Returns the inverse erfc. @param x the value @return t such that x = erfc(t) @since 3.2"
+    },
+    {
+      "id": "E5026",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/special/Erf.java",
+      "lines": [
+        28,
+        37
+      ],
+      "quote": "The number {@code X_CRIT} is used by {@link #erf(double, double)} internally. This number solves {@code erf(x)=0.5} within 1ulp. More precisely, the current implementations of {@link #erf(double)} and {@link #erfc(double)} satisfy:<br/> {@code erf(X_CRIT) < 0.5},<br/> {@code erf(Math.nextUp(X_CRIT) > 0.5},<br/> {@code erfc(X_CRIT) = 0.5}, and<br/> {@code erfc(Math.nextUp(X_CRIT) < 0.5}"
+    }
+  ],
+  "observations": {
+    "Gamma logGamma, logGamma1p, invGamma1pm1, digamma, trigamma, lanczos (W61)": {
+      "value": "pinned bit for bit: the doubles the original computes, with W60's FastMath",
+      "exception type": "pinned exactly: NumberIsTooSmallException below -0.5 and NumberIsTooLargeException above 1.5 for invGamma1pm1 and logGamma1p",
+      "open": "digamma and trigamma below -5000 (not covered: the original's recursion may run out of stack, depending on the stack size and the JIT); the bits of a NaN result",
+      "exception message": "free (unobservable channel)",
+      "effects": "none"
+    },
+    "Gamma regularizedGammaP, regularizedGammaQ (W61)": {
+      "value": "pinned bit for bit: the series and the continued fraction as the original computes them",
+      "exception type": "pinned exactly: MaxCountExceededException at the iteration bound",
+      "open": "where the original throws ConvergenceException (x = +Infinity; a and x both huge), which the Javadoc does not mention: that exception or any double in [0, 1]; the bits of a NaN result",
+      "exception message": "free (unobservable channel)",
+      "effects": "none"
+    },
+    "Erf erf, erfc, erf(x1, x2), erfInv, erfcInv (W61)": {
+      "value": "pinned bit for bit: the doubles the original computes",
+      "exception type": "none occurs (pinned as the definitions give them)",
+      "open": "the bits of a NaN result",
+      "exception message": "free (unobservable channel)",
+      "effects": "none"
+    }
+  }
+}

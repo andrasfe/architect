@@ -1,0 +1,79 @@
+{
+  "kind": "split",
+  "rationale": "Gamma and Erf are two utility classes whose arithmetic leans on FastMath's exp, log and log1p, on ContinuedFraction (an abstract class whose subclass for Q is anonymous) and on each other (erf calls Gamma's P and Q). The split moves all of that arithmetic into one child with no state, N74 Specials, in the same package: the same algorithms operation for operation (the NSWC polynomials, the Lanczos sum, P's series, Q's modified Lentz loop written out, Giles's polynomials for erfInv), with FastMath's exp, log and log1p from a trimmed package-private copy of W60's ExpLog (SpecialExpLog, its tables kept as raw bits in Base64), since a leaf may not call FastMath. Gamma's and Erf's boundary methods become delegations; invGamma1pm1 and logGamma1p keep their range checks in Gamma, so the child covers only -0.5 <= x <= 1.5; the two-argument P and Q pass Gamma's DEFAULT_EPSILON and Integer.MAX_VALUE. Erf.erf(x1, x2) and erfcInv already go through erf, erfc and erfInv and stay as they are, as does Gamma.gamma (it waits for FastMath's sine). Two changes in the child, both in places the roots leave open: P(a, +Infinity) is 1 and Q(a, +Infinity) is 0 where the original's continued fraction became NaN and it threw ConvergenceException (an iteration bound reached first still gives MaxCountExceededException); digamma and trigamma loop instead of recursing once per unit, so they no longer run out of stack, and return NaN below -100000, which the roots do not cover. Gamma's private constants and ContinuedFraction stay in place, unused by the boundary methods, until Beta (next wave) moves its own continued fraction.",
+  "glue": {
+    "sources": [],
+    "classes": [],
+    "rewrites": {
+      "org.apache.commons.math3.special.Gamma": {
+        "public static double logGamma(double x)": "return Specials.logGamma(x);",
+        "public static double regularizedGammaP(double a, double x)": "return Specials.regularizedGammaP(a, x, DEFAULT_EPSILON, Integer.MAX_VALUE);",
+        "public static double regularizedGammaP(double a,\n                                           double x,\n                                           double epsilon,\n                                           int maxIterations)": "return Specials.regularizedGammaP(a, x, epsilon, maxIterations);",
+        "public static double regularizedGammaQ(double a, double x)": "return Specials.regularizedGammaQ(a, x, DEFAULT_EPSILON, Integer.MAX_VALUE);",
+        "public static double regularizedGammaQ(final double a,\n                                           double x,\n                                           double epsilon,\n                                           int maxIterations)": "return Specials.regularizedGammaQ(a, x, epsilon, maxIterations);",
+        "public static double digamma(double x)": "return Specials.digamma(x);",
+        "public static double trigamma(double x)": "return Specials.trigamma(x);",
+        "public static double lanczos(final double x)": "return Specials.lanczos(x);",
+        "public static double invGamma1pm1(final double x)": "if (x < -0.5) {\n    throw new NumberIsTooSmallException(x, -0.5, true);\n}\nif (x > 1.5) {\n    throw new NumberIsTooLargeException(x, 1.5, true);\n}\nreturn Specials.invGamma1pm1(x);",
+        "public static double logGamma1p(final double x)\n        throws NumberIsTooSmallException, NumberIsTooLargeException": "if (x < -0.5) {\n    throw new NumberIsTooSmallException(x, -0.5, true);\n}\nif (x > 1.5) {\n    throw new NumberIsTooLargeException(x, 1.5, true);\n}\nreturn Specials.logGamma1p(x);"
+      },
+      "org.apache.commons.math3.special.Erf": {
+        "public static double erf(double x)": "return Specials.erf(x);",
+        "public static double erfc(double x)": "return Specials.erfc(x);",
+        "public static double erfInv(final double x)": "return Specials.erfInv(x);"
+      }
+    }
+  },
+  "children": {
+    "N74": {
+      "interface": [
+        "org.apache.commons.math3.special.Specials.logGamma(D)D",
+        "org.apache.commons.math3.special.Specials.lanczos(D)D",
+        "org.apache.commons.math3.special.Specials.digamma(D)D",
+        "org.apache.commons.math3.special.Specials.trigamma(D)D",
+        "org.apache.commons.math3.special.Specials.invGamma1pm1(D)D",
+        "org.apache.commons.math3.special.Specials.logGamma1p(D)D",
+        "org.apache.commons.math3.special.Specials.regularizedGammaP(DDDI)D",
+        "org.apache.commons.math3.special.Specials.regularizedGammaQ(DDDI)D",
+        "org.apache.commons.math3.special.Specials.erf(D)D",
+        "org.apache.commons.math3.special.Specials.erfc(D)D",
+        "org.apache.commons.math3.special.Specials.erfInv(D)D"
+      ],
+      "owns": [
+        "the arithmetic of Gamma and Erf, with its own copy of FastMath's exp, log and log1p"
+      ],
+      "contract": {
+        "lean": "contracts/SpecialsC.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W60/lean/ExpoTables.lean",
+          "harvest/waves/W60/lean/Expo.lean",
+          "harvest/waves/W61/lean/Special.lean"
+        ],
+        "cases": "contracts/specials.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Specials.java",
+          "witness/SpecialExpLog.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.special.Specials",
+          "org.apache.commons.math3.special.SpecialExpLog"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/child/SpecialsChildOracle.java",
+      "contracts/child/ChildRef.java",
+      "contracts/child/ExpLogRef.java",
+      "contracts/child/RefTables.java"
+    ],
+    "class": "examples.math3.w61.child.SpecialsChildOracle"
+  }
+}

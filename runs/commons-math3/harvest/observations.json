@@ -58,6 +58,20 @@
     "open": "a null RealVector operand (the Javadoc does not cover it; the code throws a NullPointerException)",
     "value": "pinned bit for bit (elements as Double.equals): element-wise formulas and left-to-right folds in Java double arithmetic, FastMath.abs and FastMath.max for the L1 and L-infinity forms"
   },
+  "Beta logBeta (W62)": {
+    "effects": "none",
+    "exception message": "free (unobservable channel)",
+    "exception type": "none occurs (pinned)",
+    "open": "the bits of a NaN result",
+    "value": "pinned bit for bit: DBETLN as the original computes it, with W61's logGamma and W60's FastMath"
+  },
+  "Beta regularizedBeta (W62)": {
+    "effects": "none",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: MaxCountExceededException at the iteration bound",
+    "open": "where the original throws ConvergenceException (a or b above about 1.3e154, or infinite), which the Javadoc does not mention: that exception or any double in [0, 1]; the bits of a NaN result",
+    "value": "pinned bit for bit: the symmetry step and the continued fraction as the original computes them"
+  },
   "BigFraction exact arithmetic (W3)": {
     "effects": "none",
     "exception message": "free (unobservable channel)",
@@ -87,6 +101,13 @@
     "open": "the bits of a NaN result; where the running mean overflows although every product of deviations is finite, the class Javadoc's literal formula is allowed too; a null array; the receiver's state after the call",
     "value": "pinned bit for bit: two-pass means, the running mean of the products of the deviations, times n / (n - 1) when bias-corrected"
   },
+  "Erf erf, erfc, erf(x1, x2), erfInv, erfcInv (W61)": {
+    "effects": "none",
+    "exception message": "free (unobservable channel)",
+    "exception type": "none occurs (pinned as the definitions give them)",
+    "open": "the bits of a NaN result",
+    "value": "pinned bit for bit: the doubles the original computes"
+  },
   "FastMath exp, expm1 (W60)": {
     "effects": "none",
     "exception message": "none",
@@ -114,6 +135,20 @@
     "exception type": "pinned exactly: MathIllegalArgumentException for a key that does not compare with the table, NullArgumentException for a null Frequency to merge",
     "open": "a null key; a key of a class other than Long, Integer, Character, String, Double and BigInteger; a count or sum past the long range; every query but getCount and getUniqueCount on a table holding a zero or negative count (getMode on positive counts is pinned whatever the sum) (incrementValue accepts any increment; the Javadoc speaks of frequencies); the receiver after a merge that throws",
     "value": "pinned exactly: the table of keys and long counts after each mutation; counts, the number of keys, the sum, percentages as double quotients, cumulative counts in the table's order, the mode"
+  },
+  "Gamma logGamma, logGamma1p, invGamma1pm1, digamma, trigamma, lanczos (W61)": {
+    "effects": "none",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: NumberIsTooSmallException below -0.5 and NumberIsTooLargeException above 1.5 for invGamma1pm1 and logGamma1p",
+    "open": "digamma and trigamma below -5000 (not covered: the original's recursion may run out of stack, depending on the stack size and the JIT); the bits of a NaN result",
+    "value": "pinned bit for bit: the doubles the original computes, with W60's FastMath"
+  },
+  "Gamma regularizedGammaP, regularizedGammaQ (W61)": {
+    "effects": "none",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: MaxCountExceededException at the iteration bound",
+    "open": "where the original throws ConvergenceException (x = +Infinity; a and x both huge), which the Javadoc does not mention: that exception or any double in [0, 1]; the bits of a NaN result",
+    "value": "pinned bit for bit: the series and the continued fraction as the original computes them"
   },
   "Kurtosis evaluate (W24)": {
     "effects": "none on the arguments",

@@ -1,7 +1,7 @@
 {
   "approval": {
     "by": "architect",
-    "digest": "b8bf3fd9a8be6b89f4be627d19be9f7c0a0fbe22be712f856a3e2ad44b66ba95",
+    "digest": "48b230e32a847d7d2bc7404155b603d041ef01c7c1a2556380f6cfb452bfcd7b",
     "policy": "automatic",
     "statements": {
       "R1": "ff617f231805e05862a4d4a9341f42489881f325f26252c2c6bbc2178a179933",
@@ -79,6 +79,11 @@
       "R300": "58379b413de07a5afa677ddb00bb12f56bdd21472cbcca5a4ad0edf0ffda0df3",
       "R301": "1c9acb36525f1fd8dad154ca9eea72cef4c23698e0db04ba6edd243749739d54",
       "R302": "a9ceb13f41447e531383a8bead28d901f8b755b6f079b5e0ad90d798a922fc1d",
+      "R303": "7913511c07a995eb082f980d7aa5b6b137489d0f7701db3f28135488325ab2f8",
+      "R304": "3310cea099fc92980fd95dc7cddb63db885c65123dc93d7f311c35e2d5eb7c1a",
+      "R305": "3c6170ff2297ec466cf78c6442f325bc139a6e51238e77ed8de7b25f3c8d1306",
+      "R306": "dd8adeb1807cd292ec4c20a53280c32df9c780688fd8b764a482a5352fb9b6b0",
+      "R307": "21bddadd82a2b2608c8285350d61a6e57fa905831d3cd1f7f094e282a1697eae",
       "R31": "197af9e94cc17f8de1546f930bde20161348f28318cf53508c1fcbadf1c103a7",
       "R32": "7325b04ace2beea726d3d954033851aa4b10fd83fade169b76801d00d5a2108c",
       "R33": "9b8252c16db358da36820dde59ff34561402383429822d6a8a137770f69c6451",
@@ -296,6 +301,14 @@
     {
       "cases": "harvest/waves/W60/cases.json",
       "oracle_class": "examples.math3.w60.ExpLogOracle"
+    },
+    {
+      "cases": "harvest/waves/W61/cases.json",
+      "oracle_class": "examples.math3.w61.SpecialOracle"
+    },
+    {
+      "cases": "harvest/waves/W62/cases.json",
+      "oracle_class": "examples.math3.w62.BetaOracle"
     }
   ],
   "channels": {
@@ -692,7 +705,28 @@
         "org.apache.commons.math3.util.FastMath.log1p(D)D",
         "org.apache.commons.math3.util.FastMath.pow(DD)D",
         "org.apache.commons.math3.util.FastMath.pow(DI)D",
-        "org.apache.commons.math3.util.FastMath.pow(DJ)D"
+        "org.apache.commons.math3.util.FastMath.pow(DJ)D",
+        "org.apache.commons.math3.special.Erf.erf(D)D",
+        "org.apache.commons.math3.special.Erf.erf(DD)D",
+        "org.apache.commons.math3.special.Erf.erfInv(D)D",
+        "org.apache.commons.math3.special.Erf.erfc(D)D",
+        "org.apache.commons.math3.special.Erf.erfcInv(D)D",
+        "org.apache.commons.math3.special.Gamma.digamma(D)D",
+        "org.apache.commons.math3.special.Gamma.invGamma1pm1(D)D",
+        "org.apache.commons.math3.special.Gamma.lanczos(D)D",
+        "org.apache.commons.math3.special.Gamma.logGamma(D)D",
+        "org.apache.commons.math3.special.Gamma.logGamma1p(D)D",
+        "org.apache.commons.math3.special.Gamma.regularizedGammaP(DD)D",
+        "org.apache.commons.math3.special.Gamma.regularizedGammaP(DDDI)D",
+        "org.apache.commons.math3.special.Gamma.regularizedGammaQ(DD)D",
+        "org.apache.commons.math3.special.Gamma.regularizedGammaQ(DDDI)D",
+        "org.apache.commons.math3.special.Gamma.trigamma(D)D",
+        "org.apache.commons.math3.special.Beta.logBeta(DD)D",
+        "org.apache.commons.math3.special.Beta.logBeta(DDDI)D",
+        "org.apache.commons.math3.special.Beta.regularizedBeta(DDD)D",
+        "org.apache.commons.math3.special.Beta.regularizedBeta(DDDD)D",
+        "org.apache.commons.math3.special.Beta.regularizedBeta(DDDDI)D",
+        "org.apache.commons.math3.special.Beta.regularizedBeta(DDDI)D"
       ],
       "exceptions": [
         "org.apache.commons.math3.exception.MathArithmeticException",
@@ -712,7 +746,9 @@
         "org.apache.commons.math3.exception.NotStrictlyPositiveException",
         "java.lang.ArithmeticException",
         "java.lang.IllegalArgumentException",
-        "org.apache.commons.math3.linear.NonSquareMatrixException"
+        "org.apache.commons.math3.linear.NonSquareMatrixException",
+        "org.apache.commons.math3.exception.ConvergenceException",
+        "org.apache.commons.math3.exception.MaxCountExceededException"
       ],
       "observers": [
         "org.apache.commons.math3.fraction.Fraction.getNumerator()I",
@@ -791,7 +827,12 @@
         "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation",
         "org.apache.commons.math3.linear.AbstractRealMatrix",
         "org.apache.commons.math3.linear.NonSquareMatrixException",
-        "org.apache.commons.math3.util.FastMath"
+        "org.apache.commons.math3.util.FastMath",
+        "org.apache.commons.math3.exception.ConvergenceException",
+        "org.apache.commons.math3.exception.MaxCountExceededException",
+        "org.apache.commons.math3.special.Erf",
+        "org.apache.commons.math3.special.Gamma",
+        "org.apache.commons.math3.special.Beta"
       ]
     },
     "evidence": {
@@ -1070,8 +1111,31 @@
       "E5009": "c3a59bc13c1cfa84e1193e4f7f687c7d05b9c923f2eff144b48db8c0cf6178c6",
       "E501": "58d4424d9268c0b8b914cbce5db41a4513dbc5027d1d822b892cfc5976e1075c",
       "E5010": "5d02d3f1ce136ec3eb99d232549a08599a9b05cec94fa686d5969c111a2c0d2d",
+      "E5011": "0cda62a1165197a327275cec67e3f5c083481bee5b9940d8199c3d46203d62c9",
+      "E5012": "a0bfd8e21e0edec4b81ecf620db9ae544c134bd630889ec3b367c36cb1daac43",
+      "E5013": "83a1f98bb8e89ed60c522104d69d8fab2d66f797dd0ebd138f362d09068b347d",
+      "E5014": "fe8fc9662f714c75bfc692b86fdf98b8a036c41387d699f8ed518a7a86389619",
+      "E5015": "e947656ee3039ccc2d8a7345595b86c8a250aed08769209cb296c006e3e05417",
+      "E5016": "becead16647a8f8e05145cb113a4fce20126a369455397153143441c0578e885",
+      "E5017": "c83a88cc011eaf4cff8a2ba56c050ee7887715ea3d73bddda12dab3b85b37730",
+      "E5018": "e95daa4200b8b052b44a44ed0c98eae2af0ef823b103819024f6b2161351001a",
+      "E5019": "2f4947b938cee8e2de8f0a62a2bcbf7511b7b8a313ccd17363103670549d30ac",
       "E502": "647c73b27a3ee419df0fb57bec7459c283d4dd852343a1365baaa7e141578d0f",
+      "E5020": "24d000dd9816dd9b768ba88f95f23c0c0d9639059f00ef0b00254d6f3ee90bda",
+      "E5021": "ac5bd6a4c0fa398ec6c864aef5cfd151fbb931e7f05c114242c8d17a50313993",
+      "E5022": "98d2cce2c1a150cec846fa12de12f6917de6316a473d9441baed9c2881849fd3",
+      "E5023": "bff39576dd4bed6ff9da2319a39a217888e319361f02bf5d6214ca3c5c6a7945",
+      "E5024": "10addf101e95bcb41038e38ee944869d5724cacfda98b9d33019c9dc76a8cba3",
+      "E5025": "20e9d0b65bce4e467e64c912738155793ce9f68d58c33f6702c8499462aea7a9",
+      "E5026": "2890d553400653ee4180cda46a4466c9a1956d57464f092d419c46738c8f8993",
+      "E5027": "44ef351d4f0b1488215d7811f63b045a0aef26b38251bce1cfb645cbba820e3f",
+      "E5028": "cb240c878d959c47788dfa1d1f779de8b22e59cce396c69a4ebd596e5cba1d37",
+      "E5029": "052d6afc953a388b22414625d3bccb19b8f3a5997c28b0f1249cbeaf6ae3b6a6",
       "E503": "0b154ebef03863aafefc0e03e5e794785d24cca1e4e1f71fb5eefbfe6a2f63e9",
+      "E5030": "cdb47ed0372d208806731a113a0af4e878c369656a9a0c758b82418b507c79fd",
+      "E5031": "88c3ed23e89e625354bc4f97f5a547567627428e940c0dcb7d661fed1558d86c",
+      "E5032": "505f2f95701c173810446a22ea2ee4ae6789d0d6f9cf944b479935f051fcf863",
+      "E5033": "383af48f56b18e7c86698f0c0266ecd82ab289daedc51c013a2348e34ad8e0cf",
       "E504": "1847120bc857ba9c53efaec73303b4a3f9fd0b097f3da9a03b603de59daee555",
       "E505": "79857b72e71e8c21d7c131efda5180b24cd3ed85f7935e4338e38cb3621cd15c",
       "E506": "465effb41bc429aed09d524890eef09dc55734b962ad0345deb976fcd102c8e2",
@@ -1181,7 +1245,7 @@
       "seed": 20261202
     }
   },
-  "decided_on": "67007bb900afde1773fa26f5d75760cf6fa9a6312ec09371f912c1eb94e49aa7",
+  "decided_on": "facf20190064213f79990d92ef1be912c0037ae9fc12a8f4be97d7fe7aaf615e",
   "digest_kind": "source-closure-v1",
   "harvest_gates": {
     "elaborate_statement": {
@@ -1475,8 +1539,31 @@
       "E5009": "ok",
       "E501": "ok",
       "E5010": "ok",
+      "E5011": "ok",
+      "E5012": "ok",
+      "E5013": "ok",
+      "E5014": "ok",
+      "E5015": "ok",
+      "E5016": "ok",
+      "E5017": "ok",
+      "E5018": "ok",
+      "E5019": "ok",
       "E502": "ok",
+      "E5020": "ok",
+      "E5021": "ok",
+      "E5022": "ok",
+      "E5023": "ok",
+      "E5024": "ok",
+      "E5025": "ok",
+      "E5026": "ok",
+      "E5027": "ok",
+      "E5028": "ok",
+      "E5029": "ok",
       "E503": "ok",
+      "E5030": "ok",
+      "E5031": "ok",
+      "E5032": "ok",
+      "E5033": "ok",
       "E504": "ok",
       "E505": "ok",
       "E506": "ok",
@@ -1628,6 +1715,20 @@
       "open": "a null RealVector operand (the Javadoc does not cover it; the code throws a NullPointerException)",
       "value": "pinned bit for bit (elements as Double.equals): element-wise formulas and left-to-right folds in Java double arithmetic, FastMath.abs and FastMath.max for the L1 and L-infinity forms"
     },
+    "Beta logBeta (W62)": {
+      "effects": "none",
+      "exception message": "free (unobservable channel)",
+      "exception type": "none occurs (pinned)",
+      "open": "the bits of a NaN result",
+      "value": "pinned bit for bit: DBETLN as the original computes it, with W61's logGamma and W60's FastMath"
+    },
+    "Beta regularizedBeta (W62)": {
+      "effects": "none",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned exactly: MaxCountExceededException at the iteration bound",
+      "open": "where the original throws ConvergenceException (a or b above about 1.3e154, or infinite), which the Javadoc does not mention: that exception or any double in [0, 1]; the bits of a NaN result",
+      "value": "pinned bit for bit: the symmetry step and the continued fraction as the original computes them"
+    },
     "BigFraction exact arithmetic (W3)": {
       "effects": "none",
       "exception message": "free (unobservable channel)",
@@ -1657,6 +1758,13 @@
       "open": "the bits of a NaN result; where the running mean overflows although every product of deviations is finite, the class Javadoc's literal formula is allowed too; a null array; the receiver's state after the call",
       "value": "pinned bit for bit: two-pass means, the running mean of the products of the deviations, times n / (n - 1) when bias-corrected"
     },
+    "Erf erf, erfc, erf(x1, x2), erfInv, erfcInv (W61)": {
+      "effects": "none",
+      "exception message": "free (unobservable channel)",
+      "exception type": "none occurs (pinned as the definitions give them)",
+      "open": "the bits of a NaN result",
+      "value": "pinned bit for bit: the doubles the original computes"
+    },
     "FastMath exp, expm1 (W60)": {
       "effects": "none",
       "exception message": "none",
@@ -1684,6 +1792,20 @@
       "exception type": "pinned exactly: MathIllegalArgumentException for a key that does not compare with the table, NullArgumentException for a null Frequency to merge",
       "open": "a null key; a key of a class other than Long, Integer, Character, String, Double and BigInteger; a count or sum past the long range; every query but getCount and getUniqueCount on a table holding a zero or negative count (getMode on positive counts is pinned whatever the sum) (incrementValue accepts any increment; the Javadoc speaks of frequencies); the receiver after a merge that throws",
       "value": "pinned exactly: the table of keys and long counts after each mutation; counts, the number of keys, the sum, percentages as double quotients, cumulative counts in the table's order, the mode"
+    },
+    "Gamma logGamma, logGamma1p, invGamma1pm1, digamma, trigamma, lanczos (W61)": {
+      "effects": "none",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned exactly: NumberIsTooSmallException below -0.5 and NumberIsTooLargeException above 1.5 for invGamma1pm1 and logGamma1p",
+      "open": "digamma and trigamma below -5000 (not covered: the original's recursion may run out of stack, depending on the stack size and the JIT); the bits of a NaN result",
+      "value": "pinned bit for bit: the doubles the original computes, with W60's FastMath"
+    },
+    "Gamma regularizedGammaP, regularizedGammaQ (W61)": {
+      "effects": "none",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned exactly: MaxCountExceededException at the iteration bound",
+      "open": "where the original throws ConvergenceException (x = +Infinity; a and x both huge), which the Javadoc does not mention: that exception or any double in [0, 1]; the bits of a NaN result",
+      "value": "pinned bit for bit: the series and the continued fraction as the original computes them"
     },
     "Kurtosis evaluate (W24)": {
       "effects": "none on the arguments",
@@ -3939,6 +4061,184 @@
         "harvest/waves/W60/oracle/examples/math3/w60/ExpLogOracle.java",
         "harvest/waves/W60/oracle/examples/math3/w60/ExpLogRef.java",
         "harvest/waves/W60/oracle/examples/math3/w60/RefTables.java"
+      ],
+      "tier": "check"
+    },
+    "R303": {
+      "cases": "harvest/waves/W61/cases.json",
+      "check_digest": "9dc53e3488c32304bac36c2ddcf11c32192d4db7ab3e4f4c6870ceb1611ac582",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W60/lean/ExpoTables.lean",
+        "harvest/waves/W60/lean/Expo.lean",
+        "harvest/waves/W61/lean/Special.lean"
+      ],
+      "digest": "7913511c07a995eb082f980d7aa5b6b137489d0f7701db3f28135488325ab2f8",
+      "entries": [
+        "org.apache.commons.math3.special.Gamma.logGamma(D)D",
+        "org.apache.commons.math3.special.Gamma.logGamma1p(D)D",
+        "org.apache.commons.math3.special.Gamma.invGamma1pm1(D)D",
+        "org.apache.commons.math3.special.Gamma.digamma(D)D",
+        "org.apache.commons.math3.special.Gamma.trigamma(D)D",
+        "org.apache.commons.math3.special.Gamma.lanczos(D)D"
+      ],
+      "evidence": [
+        "E5011",
+        "E5012",
+        "E5013",
+        "E5014",
+        "E5015",
+        "E5016"
+      ],
+      "lean": "harvest/waves/W61/statements/R303.lean",
+      "oracle_class": "examples.math3.w61.SpecialOracle",
+      "oracle_sources": [
+        "harvest/waves/W61/oracle/examples/math3/w61/SpecialOracle.java",
+        "harvest/waves/W61/oracle/examples/math3/w61/SpecialRef.java",
+        "harvest/waves/W61/oracle/examples/math3/w61/ExpLogRef.java",
+        "harvest/waves/W61/oracle/examples/math3/w61/RefTables.java"
+      ],
+      "tier": "check"
+    },
+    "R304": {
+      "cases": "harvest/waves/W61/cases.json",
+      "check_digest": "9dc53e3488c32304bac36c2ddcf11c32192d4db7ab3e4f4c6870ceb1611ac582",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W60/lean/ExpoTables.lean",
+        "harvest/waves/W60/lean/Expo.lean",
+        "harvest/waves/W61/lean/Special.lean"
+      ],
+      "digest": "3310cea099fc92980fd95dc7cddb63db885c65123dc93d7f311c35e2d5eb7c1a",
+      "entries": [
+        "org.apache.commons.math3.special.Gamma.regularizedGammaP(DD)D",
+        "org.apache.commons.math3.special.Gamma.regularizedGammaP(DDDI)D",
+        "org.apache.commons.math3.special.Gamma.regularizedGammaQ(DD)D",
+        "org.apache.commons.math3.special.Gamma.regularizedGammaQ(DDDI)D"
+      ],
+      "evidence": [
+        "E5017",
+        "E5018",
+        "E5019",
+        "E5020"
+      ],
+      "lean": "harvest/waves/W61/statements/R304.lean",
+      "oracle_class": "examples.math3.w61.SpecialOracle",
+      "oracle_sources": [
+        "harvest/waves/W61/oracle/examples/math3/w61/SpecialOracle.java",
+        "harvest/waves/W61/oracle/examples/math3/w61/SpecialRef.java",
+        "harvest/waves/W61/oracle/examples/math3/w61/ExpLogRef.java",
+        "harvest/waves/W61/oracle/examples/math3/w61/RefTables.java"
+      ],
+      "tier": "check"
+    },
+    "R305": {
+      "cases": "harvest/waves/W61/cases.json",
+      "check_digest": "9dc53e3488c32304bac36c2ddcf11c32192d4db7ab3e4f4c6870ceb1611ac582",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W60/lean/ExpoTables.lean",
+        "harvest/waves/W60/lean/Expo.lean",
+        "harvest/waves/W61/lean/Special.lean"
+      ],
+      "digest": "3c6170ff2297ec466cf78c6442f325bc139a6e51238e77ed8de7b25f3c8d1306",
+      "entries": [
+        "org.apache.commons.math3.special.Erf.erf(D)D",
+        "org.apache.commons.math3.special.Erf.erfc(D)D",
+        "org.apache.commons.math3.special.Erf.erf(DD)D",
+        "org.apache.commons.math3.special.Erf.erfInv(D)D",
+        "org.apache.commons.math3.special.Erf.erfcInv(D)D"
+      ],
+      "evidence": [
+        "E5021",
+        "E5022",
+        "E5023",
+        "E5024",
+        "E5025",
+        "E5026"
+      ],
+      "lean": "harvest/waves/W61/statements/R305.lean",
+      "oracle_class": "examples.math3.w61.SpecialOracle",
+      "oracle_sources": [
+        "harvest/waves/W61/oracle/examples/math3/w61/SpecialOracle.java",
+        "harvest/waves/W61/oracle/examples/math3/w61/SpecialRef.java",
+        "harvest/waves/W61/oracle/examples/math3/w61/ExpLogRef.java",
+        "harvest/waves/W61/oracle/examples/math3/w61/RefTables.java"
+      ],
+      "tier": "check"
+    },
+    "R306": {
+      "cases": "harvest/waves/W62/cases.json",
+      "check_digest": "19d853b9b2205a9d1df40358561abcf35560c886b46e27a240273dd588dc5a9d",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W60/lean/ExpoTables.lean",
+        "harvest/waves/W60/lean/Expo.lean",
+        "harvest/waves/W61/lean/Special.lean",
+        "harvest/waves/W62/lean/BetaFn.lean"
+      ],
+      "digest": "dd8adeb1807cd292ec4c20a53280c32df9c780688fd8b764a482a5352fb9b6b0",
+      "entries": [
+        "org.apache.commons.math3.special.Beta.logBeta(DD)D",
+        "org.apache.commons.math3.special.Beta.logBeta(DDDI)D"
+      ],
+      "evidence": [
+        "E5027",
+        "E5028",
+        "E5029"
+      ],
+      "lean": "harvest/waves/W62/statements/R306.lean",
+      "oracle_class": "examples.math3.w62.BetaOracle",
+      "oracle_sources": [
+        "harvest/waves/W62/oracle/examples/math3/w62/BetaOracle.java",
+        "harvest/waves/W62/oracle/examples/math3/w62/BetaRef.java",
+        "harvest/waves/W62/oracle/examples/math3/w62/SpecialRef.java",
+        "harvest/waves/W62/oracle/examples/math3/w62/ExpLogRef.java",
+        "harvest/waves/W62/oracle/examples/math3/w62/RefTables.java"
+      ],
+      "tier": "check"
+    },
+    "R307": {
+      "cases": "harvest/waves/W62/cases.json",
+      "check_digest": "19d853b9b2205a9d1df40358561abcf35560c886b46e27a240273dd588dc5a9d",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W60/lean/ExpoTables.lean",
+        "harvest/waves/W60/lean/Expo.lean",
+        "harvest/waves/W61/lean/Special.lean",
+        "harvest/waves/W62/lean/BetaFn.lean"
+      ],
+      "digest": "21bddadd82a2b2608c8285350d61a6e57fa905831d3cd1f7f094e282a1697eae",
+      "entries": [
+        "org.apache.commons.math3.special.Beta.regularizedBeta(DDD)D",
+        "org.apache.commons.math3.special.Beta.regularizedBeta(DDDD)D",
+        "org.apache.commons.math3.special.Beta.regularizedBeta(DDDI)D",
+        "org.apache.commons.math3.special.Beta.regularizedBeta(DDDDI)D"
+      ],
+      "evidence": [
+        "E5030",
+        "E5031",
+        "E5032",
+        "E5033"
+      ],
+      "lean": "harvest/waves/W62/statements/R307.lean",
+      "oracle_class": "examples.math3.w62.BetaOracle",
+      "oracle_sources": [
+        "harvest/waves/W62/oracle/examples/math3/w62/BetaOracle.java",
+        "harvest/waves/W62/oracle/examples/math3/w62/BetaRef.java",
+        "harvest/waves/W62/oracle/examples/math3/w62/SpecialRef.java",
+        "harvest/waves/W62/oracle/examples/math3/w62/ExpLogRef.java",
+        "harvest/waves/W62/oracle/examples/math3/w62/RefTables.java"
       ],
       "tier": "check"
     },

@@ -384,7 +384,28 @@
     "org.apache.commons.math3.util.FastMath.log1p(D)D",
     "org.apache.commons.math3.util.FastMath.pow(DD)D",
     "org.apache.commons.math3.util.FastMath.pow(DI)D",
-    "org.apache.commons.math3.util.FastMath.pow(DJ)D"
+    "org.apache.commons.math3.util.FastMath.pow(DJ)D",
+    "org.apache.commons.math3.special.Erf.erf(D)D",
+    "org.apache.commons.math3.special.Erf.erf(DD)D",
+    "org.apache.commons.math3.special.Erf.erfInv(D)D",
+    "org.apache.commons.math3.special.Erf.erfc(D)D",
+    "org.apache.commons.math3.special.Erf.erfcInv(D)D",
+    "org.apache.commons.math3.special.Gamma.digamma(D)D",
+    "org.apache.commons.math3.special.Gamma.invGamma1pm1(D)D",
+    "org.apache.commons.math3.special.Gamma.lanczos(D)D",
+    "org.apache.commons.math3.special.Gamma.logGamma(D)D",
+    "org.apache.commons.math3.special.Gamma.logGamma1p(D)D",
+    "org.apache.commons.math3.special.Gamma.regularizedGammaP(DD)D",
+    "org.apache.commons.math3.special.Gamma.regularizedGammaP(DDDI)D",
+    "org.apache.commons.math3.special.Gamma.regularizedGammaQ(DD)D",
+    "org.apache.commons.math3.special.Gamma.regularizedGammaQ(DDDI)D",
+    "org.apache.commons.math3.special.Gamma.trigamma(D)D",
+    "org.apache.commons.math3.special.Beta.logBeta(DD)D",
+    "org.apache.commons.math3.special.Beta.logBeta(DDDI)D",
+    "org.apache.commons.math3.special.Beta.regularizedBeta(DDD)D",
+    "org.apache.commons.math3.special.Beta.regularizedBeta(DDDD)D",
+    "org.apache.commons.math3.special.Beta.regularizedBeta(DDDDI)D",
+    "org.apache.commons.math3.special.Beta.regularizedBeta(DDDI)D"
   ],
   "exceptions": [
     "org.apache.commons.math3.exception.MathArithmeticException",
@@ -404,7 +425,9 @@
     "org.apache.commons.math3.exception.NotStrictlyPositiveException",
     "java.lang.ArithmeticException",
     "java.lang.IllegalArgumentException",
-    "org.apache.commons.math3.linear.NonSquareMatrixException"
+    "org.apache.commons.math3.linear.NonSquareMatrixException",
+    "org.apache.commons.math3.exception.ConvergenceException",
+    "org.apache.commons.math3.exception.MaxCountExceededException"
   ],
   "observers": [
     "org.apache.commons.math3.fraction.Fraction.getNumerator()I",
@@ -483,6 +506,11 @@
     "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation",
     "org.apache.commons.math3.linear.AbstractRealMatrix",
     "org.apache.commons.math3.linear.NonSquareMatrixException",
-    "org.apache.commons.math3.util.FastMath"
+    "org.apache.commons.math3.util.FastMath",
+    "org.apache.commons.math3.exception.ConvergenceException",
+    "org.apache.commons.math3.exception.MaxCountExceededException",
+    "org.apache.commons.math3.special.Erf",
+    "org.apache.commons.math3.special.Gamma",
+    "org.apache.commons.math3.special.Beta"
   ]
 }

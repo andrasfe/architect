@@ -42,6 +42,8 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W33 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: getSubMatrix and copySubMatrix by ranges and by selections, getRowMatrix, getColumnMatrix | 6 | N67, split: N68 `Blocks` |
 | W34 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: setRow, setColumn, setRowMatrix, setColumnMatrix | 4 | N69, split: N70 `Writes` |
 | W60 | `FastMath`: exp, expm1, log, log1p, log10, log in a base, pow on two doubles, on a double and an int, on a double and a long | 9 | N71, split: N72 `ExpLog` |
+| W61 | `Gamma`: logGamma, logGamma1p, invGamma1pm1, regularizedGammaP and Q (two and four arguments), digamma, trigamma, lanczos; `Erf`: erf, erfc, erf of two values, erfInv, erfcInv | 15 | N73, split: N74 `Specials` |
+| W62 | `Beta`: logBeta (two and four arguments), regularizedBeta (three, four with epsilon or iterations, five arguments) | 6 | N75, split: N76 `Betas` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -697,6 +699,41 @@ One change, where the roots leave it open: copySubMatrix by selection checks eve
 destination row before writing any, so a short or null row no longer leaves the rows before
 it written. Under a non-English default locale, `getLocalizedMessage` now gives the English text.
 No other change (67170 cases compared with the original, no difference).
+
+## Wave W62 (`waves/W62/`, split `scripted/N75-propose/`)
+
+`Beta`, on top of W60's FastMath and W61's Gamma. R306 (E5027-E5029) pins `logBeta` (and
+the deprecated four-argument form, which ignores its last two arguments) bit for bit as the
+original computes it (BetaFn.lean: NSWC's DBETLN with DGSMLN, DLGDIV, DBCORR and the Delta
+series, and the original's own log(Γ(a)Γ(b)/Γ(a+b)) for a < 1 and b < 10). R307 (E5030-E5033)
+pins `regularizedBeta` in all four forms: the symmetry step, then the modified Lentz loop on
+Beta's terms, and exactly `MaxCountExceededException` at the iteration bound. Left open: where
+a or b is above about 1.3e154 (or infinite) the fraction overflows and the original throws
+`ConvergenceException`, which the Javadoc does not mention (that exception or any double in
+[0, 1]). The symmetry step chains at most twice; a case reaches the second step. The split
+makes Beta's six methods delegations to one stateless child, N76 `Betas`, which carries its
+own copies of the Gamma functions it uses and of exp, log and log1p (`BetaExpLog`), since a
+leaf may call neither Gamma nor FastMath. No change in behaviour (2698 root cases; the leaf
+matched the original on 2 million fuzzed calls).
+
+## Wave W61 (`waves/W61/`, split `scripted/N73-propose/`)
+
+`Gamma` (all but `gamma`, which waits for FastMath's sine) and `Erf`. R303 (E5011-E5016)
+pins logGamma, lanczos, digamma, trigamma, invGamma1pm1 and logGamma1p (exactly
+`NumberIsTooSmallException`/`NumberIsTooLargeException` outside [-0.5, 1.5]); R304
+(E5017-E5020) the regularized gamma functions P and Q in both forms, with exactly
+`MaxCountExceededException` at the iteration bound; R305 (E5021-E5026) erf, erfc, erf of two
+values, erfInv and erfcInv; all bit for bit as the original computes them (Special.lean, with
+W60's exp, log and log1p). Left open: where Q's continued fraction diverges (x = +∞, or a and
+x both huge) the original throws an undocumented `ConvergenceException` (that or any double
+in [0, 1]). digamma and trigamma are covered from -5000 up: the original recurses once per
+unit, and how far down it gets before the stack runs out depends on the stack size and the
+JIT. The split makes Gamma's and Erf's boundary methods delegations to one stateless child,
+N74 `Specials` (with `SpecialExpLog`, a trimmed copy of W60's exp/log/log1p); invGamma1pm1 and
+logGamma1p keep their range checks in Gamma. Two changes, both where the roots are open:
+P(a, +∞) = 1 and Q(a, +∞) = 0 instead of the exception, and digamma and trigamma loop instead
+of recursing (NaN below -100000). 5212 root cases; the leaf matched the original on 2.8 million
+fuzzed calls apart from those two changes.
 
 ## Wave W60 (`waves/W60/`, split `scripted/N71-propose/`)
 
