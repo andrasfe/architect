@@ -3896,6 +3896,116 @@
       "source": "main"
     },
     {
+      "file": "org/apache/commons/math3/util/FastMath.java",
+      "id": "E5001",
+      "kind": "javadoc",
+      "lines": [
+        25,
+        57
+      ],
+      "quote": "FastMath is a drop-in replacement for both Math and StrictMath. … FastMath accuracy should be mostly independent of the JVM as it relies only on IEEE-754 basic operations and on embedded tables. Almost all operations are accurate to about 0.5 ulp throughout the domain range. This statement, of course is only a rough global observed behavior, it is <em>not</em> a guarantee for <em>every</em> double numbers input",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/FastMath.java",
+      "id": "E5002",
+      "kind": "javadoc",
+      "lines": [
+        843,
+        861
+      ],
+      "quote": "Exponential function. Computes exp(x), function result is nearly rounded. It will be correctly rounded to the theoretical value for 99.9% of input values, otherwise it will have a 1 ULP error. Method: Lookup intVal = exp(int(x)) Lookup fracVal = exp(int(x-int(x) / 1024.0) * 1024.0 ); Compute z as the exponential of the remaining bits by a polynomial minus one exp(x) = intVal * fracVal * (1 + z) Accuracy: Calculation is done with 63 bits of precision, so result should be correctly rounded for 99.9% of input values, with less than 1 ULP error otherwise. @param x a double @return double e<sup>x</sup>",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/FastMath.java",
+      "id": "E5003",
+      "kind": "javadoc",
+      "lines": [
+        994,
+        996
+      ],
+      "quote": "Compute exp(x) - 1 @param x number to compute shifted exponential @return exp(x) - 1",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/FastMath.java",
+      "id": "E5004",
+      "kind": "javadoc",
+      "lines": [
+        1149,
+        1153
+      ],
+      "quote": "Natural logarithm. @param x a double @return log(x)",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/FastMath.java",
+      "id": "E5005",
+      "kind": "javadoc",
+      "lines": [
+        1387,
+        1391
+      ],
+      "quote": "Computes log(1 + x). @param x Number. @return {@code log(1 + x)}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/FastMath.java",
+      "id": "E5006",
+      "kind": "javadoc",
+      "lines": [
+        1425,
+        1427
+      ],
+      "quote": "Compute the base 10 logarithm. @param x a number @return log10(x)",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/FastMath.java",
+      "id": "E5007",
+      "kind": "javadoc",
+      "lines": [
+        1447,
+        1460
+      ],
+      "quote": "Computes the <a href=\"http://mathworld.wolfram.com/Logarithm.html\"> logarithm</a> in a given base. Returns {@code NaN} if either argument is negative. If {@code base} is 0 and {@code x} is positive, 0 is returned. If {@code base} is positive and {@code x} is 0, {@code Double.NEGATIVE_INFINITY} is returned. If both arguments are 0, the result is {@code NaN}. @param base Base of the logarithm, must be greater than 0. @param x Argument, must be greater than 0. @return the value of the logarithm, i.e. the number {@code y} such that <code>base<sup>y</sup> = x</code>.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/FastMath.java",
+      "id": "E5008",
+      "kind": "javadoc",
+      "lines": [
+        1467,
+        1472
+      ],
+      "quote": "Power function. Compute x^y. @param x a double @param y a double @return double",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/FastMath.java",
+      "id": "E5009",
+      "kind": "javadoc",
+      "lines": [
+        1610,
+        1617
+      ],
+      "quote": "Raise a double to an int power. @param d Number to raise. @param e Exponent. @return d<sup>e</sup> @since 3.1",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/util/FastMath.java",
+      "id": "E5010",
+      "kind": "javadoc",
+      "lines": [
+        1622,
+        1629
+      ],
+      "quote": "Raise a double to a long power. @param d Number to raise. @param e Exponent. @return d<sup>e</sup> @since 3.6",
+      "source": "main"
+    },
+    {
       "file": "org/apache/commons/math3/distribution/RealDistribution.java",
       "id": "E6501",
       "kind": "javadoc",

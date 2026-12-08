@@ -297,7 +297,7 @@
       "kind": "composition",
       "node": "N69"
     },
-    "composition:N71:739ad821fe82": {
+    "composition:N71:fc31f6803892": {
       "basis": {},
       "gates": {
         "lean": "unavailable"
@@ -306,7 +306,7 @@
       "kind": "composition",
       "node": "N71"
     },
-    "composition:N73:2c42c1200d3f": {
+    "composition:N73:053b978329d1": {
       "basis": {},
       "gates": {
         "lean": "unavailable"
@@ -314,6 +314,15 @@
       "grade": "G1",
       "kind": "composition",
       "node": "N73"
+    },
+    "composition:N75:ce44800a3fe3": {
+      "basis": {},
+      "gates": {
+        "lean": "unavailable"
+      },
+      "grade": "G1",
+      "kind": "composition",
+      "node": "N75"
     },
     "composition:N7:6367e0b85a1f": {
       "basis": {},
@@ -718,7 +727,7 @@
       "kind": "contract",
       "node": "N70"
     },
-    "contract:N72:081aa639d575": {
+    "contract:N72:4594c2b506bf": {
       "basis": {},
       "gates": {
         "hotspot": "pass",
@@ -729,7 +738,7 @@
       "kind": "contract",
       "node": "N72"
     },
-    "contract:N74:622757e7c000": {
+    "contract:N74:7c8dba7faa05": {
       "basis": {},
       "gates": {
         "hotspot": "pass",
@@ -739,6 +748,17 @@
       "grade": "G1",
       "kind": "contract",
       "node": "N74"
+    },
+    "contract:N76:117ab82a5f03": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "unavailable"
+      },
+      "grade": "G1",
+      "kind": "contract",
+      "node": "N76"
     },
     "contract:N8:ab5cb42684b6": {
       "basis": {},
@@ -1124,6 +1144,17 @@
       "grade": "G1",
       "kind": "realizability",
       "node": "N73"
+    },
+    "realizability:N75:b8a336b0054c": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "unavailable"
+      },
+      "grade": "G1",
+      "kind": "realizability",
+      "node": "N75"
     },
     "realizability:N7:b8a336b0054c": {
       "basis": {},
@@ -1929,6 +1960,39 @@
       "node": "N0"
     },
     "root:R30": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "unavailable"
+      },
+      "grade": "G1",
+      "kind": "root",
+      "node": "N0"
+    },
+    "root:R300": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "unavailable"
+      },
+      "grade": "G1",
+      "kind": "root",
+      "node": "N0"
+    },
+    "root:R301": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "unavailable"
+      },
+      "grade": "G1",
+      "kind": "root",
+      "node": "N0"
+    },
+    "root:R302": {
       "basis": {},
       "gates": {
         "hotspot": "pass",

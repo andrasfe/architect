@@ -125,6 +125,10 @@
       "cases": "harvest/waves/W6/cases.json",
       "oracle_class": "examples.math3.w6.VectorOracle"
     },
+    "W60": {
+      "cases": "harvest/waves/W60/cases.json",
+      "oracle_class": "examples.math3.w60.ExpLogOracle"
+    },
     "W7": {
       "cases": "harvest/waves/W7/cases.json",
       "oracle_class": "examples.math3.w7.MatrixOracle"
@@ -1830,6 +1834,87 @@
       "lean": "harvest/waves/W3/statements/R30.lean",
       "oracle_sources": [
         "harvest/waves/W3/oracle/examples/math3/w3/BigOracle.java"
+      ]
+    },
+    "R300": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W60/lean/ExpoTables.lean",
+        "harvest/waves/W60/lean/Expo.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.FastMath.exp(D)D",
+        "org.apache.commons.math3.util.FastMath.expm1(D)D"
+      ],
+      "evidence": [
+        "E5001",
+        "E5002",
+        "E5003"
+      ],
+      "group": "W60",
+      "lean": "harvest/waves/W60/statements/R300.lean",
+      "oracle_sources": [
+        "harvest/waves/W60/oracle/examples/math3/w60/ExpLogOracle.java",
+        "harvest/waves/W60/oracle/examples/math3/w60/ExpLogRef.java",
+        "harvest/waves/W60/oracle/examples/math3/w60/RefTables.java"
+      ]
+    },
+    "R301": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W60/lean/ExpoTables.lean",
+        "harvest/waves/W60/lean/Expo.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.FastMath.log(D)D",
+        "org.apache.commons.math3.util.FastMath.log1p(D)D",
+        "org.apache.commons.math3.util.FastMath.log10(D)D",
+        "org.apache.commons.math3.util.FastMath.log(DD)D"
+      ],
+      "evidence": [
+        "E5001",
+        "E5004",
+        "E5005",
+        "E5006",
+        "E5007"
+      ],
+      "group": "W60",
+      "lean": "harvest/waves/W60/statements/R301.lean",
+      "oracle_sources": [
+        "harvest/waves/W60/oracle/examples/math3/w60/ExpLogOracle.java",
+        "harvest/waves/W60/oracle/examples/math3/w60/ExpLogRef.java",
+        "harvest/waves/W60/oracle/examples/math3/w60/RefTables.java"
+      ]
+    },
+    "R302": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W60/lean/ExpoTables.lean",
+        "harvest/waves/W60/lean/Expo.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.FastMath.pow(DD)D",
+        "org.apache.commons.math3.util.FastMath.pow(DI)D",
+        "org.apache.commons.math3.util.FastMath.pow(DJ)D"
+      ],
+      "evidence": [
+        "E5001",
+        "E5008",
+        "E5009",
+        "E5010"
+      ],
+      "group": "W60",
+      "lean": "harvest/waves/W60/statements/R302.lean",
+      "oracle_sources": [
+        "harvest/waves/W60/oracle/examples/math3/w60/ExpLogOracle.java",
+        "harvest/waves/W60/oracle/examples/math3/w60/ExpLogRef.java",
+        "harvest/waves/W60/oracle/examples/math3/w60/RefTables.java"
       ]
     },
     "R31": {

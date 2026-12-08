@@ -1,0 +1,67 @@
+{
+  "kind": "split",
+  "rationale": "Five of the seven laws compute a variance (and Gumbel a mean) inline from their parameter fields, Logistic and Gumbel through MathUtils.PI_SQUARED and a FastMath-built constant. The split keeps the fields and the classes in the glue (the rewritten getNumericalVariance of Normal, Exponential, Laplace, Logistic and Gumbel, and Gumbel's getNumericalMean) and moves the arithmetic on the parameters into one child with no state, N76 LawMoments. Results are the same bit for bit wherever the root pins them. Two changes, where the root allows the law's value: the Logistic variance is pi^2/3 * s^2 (the original divides by s^2), and the Gumbel mean uses Euler's constant 0.5772156649015329 (the original uses pi/(2e), about 0.5778). The glue reads the parameter fields where the original called getStandardDeviation() and getMean(): the same values for the classes the root names; a subclass that overrode those getters would now see the fields. The means equal to a parameter, the support bounds and the support flags keep their code.",
+  "glue": {
+    "sources": [],
+    "classes": [],
+    "rewrites": {
+      "org.apache.commons.math3.distribution.NormalDistribution": {
+        "public double getNumericalVariance()": "return LawMoments.square(standardDeviation);"
+      },
+      "org.apache.commons.math3.distribution.ExponentialDistribution": {
+        "public double getNumericalVariance()": "return LawMoments.square(mean);"
+      },
+      "org.apache.commons.math3.distribution.LaplaceDistribution": {
+        "public double getNumericalVariance()": "return LawMoments.laplaceVariance(beta);"
+      },
+      "org.apache.commons.math3.distribution.LogisticDistribution": {
+        "public double getNumericalVariance()": "return LawMoments.logisticVariance(s);"
+      },
+      "org.apache.commons.math3.distribution.GumbelDistribution": {
+        "public double getNumericalMean()": "return LawMoments.gumbelMean(mu, beta);",
+        "public double getNumericalVariance()": "return LawMoments.gumbelVariance(beta);"
+      }
+    }
+  },
+  "children": {
+    "N76": {
+      "interface": [
+        "org.apache.commons.math3.distribution.LawMoments.square(D)D",
+        "org.apache.commons.math3.distribution.LawMoments.laplaceVariance(D)D",
+        "org.apache.commons.math3.distribution.LawMoments.logisticVariance(D)D",
+        "org.apache.commons.math3.distribution.LawMoments.gumbelMean(DD)D",
+        "org.apache.commons.math3.distribution.LawMoments.gumbelVariance(D)D"
+      ],
+      "owns": [
+        "the arithmetic of the continuous laws' moments on their parameters"
+      ],
+      "contract": {
+        "lean": "contracts/LawMoments.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W91/lean/Laws.lean"
+        ],
+        "cases": "contracts/lawmoments.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/LawMoments.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.distribution.LawMoments"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/LawMomentsOracle.java"
+    ],
+    "class": "examples.math3.w91.LawMomentsOracle"
+  }
+}

@@ -1,0 +1,727 @@
+{
+ "_doc": "Cases for N76 (LawMoments): doubles from zeros of both signs, ones, 0.1, 1e16, 1e154 and 1e155 (squares near overflow), 1e-160 and 1e-308 (squares that underflow), 1e308, MAX_VALUE, subnormals, both infinities and NaN. Written-out cases: every one-argument entry on every value.",
+ "domain": {
+  "doubles": [
+   "0.0"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.square(D)D",
+   "args": [
+    "D0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.square(D)D",
+   "args": [
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.square(D)D",
+   "args": [
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.square(D)D",
+   "args": [
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.square(D)D",
+   "args": [
+    "D3fb999999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.square(D)D",
+   "args": [
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.square(D)D",
+   "args": [
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.square(D)D",
+   "args": [
+    "D4008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.square(D)D",
+   "args": [
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.square(D)D",
+   "args": [
+    "D4341c37937e08000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.square(D)D",
+   "args": [
+    "D5fe7dddf6b095ff1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.square(D)D",
+   "args": [
+    "D601dd55745cbb7ed"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.square(D)D",
+   "args": [
+    "D1eb67e9c127b6e74"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.square(D)D",
+   "args": [
+    "D730d67819e8d2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.square(D)D",
+   "args": [
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.square(D)D",
+   "args": [
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.square(D)D",
+   "args": [
+    "D7fefffffffffffff"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.square(D)D",
+   "args": [
+    "Dffefffffffffffff"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.square(D)D",
+   "args": [
+    "D1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.square(D)D",
+   "args": [
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.square(D)D",
+   "args": [
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.square(D)D",
+   "args": [
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.laplaceVariance(D)D",
+   "args": [
+    "D0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.laplaceVariance(D)D",
+   "args": [
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.laplaceVariance(D)D",
+   "args": [
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.laplaceVariance(D)D",
+   "args": [
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.laplaceVariance(D)D",
+   "args": [
+    "D3fb999999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.laplaceVariance(D)D",
+   "args": [
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.laplaceVariance(D)D",
+   "args": [
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.laplaceVariance(D)D",
+   "args": [
+    "D4008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.laplaceVariance(D)D",
+   "args": [
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.laplaceVariance(D)D",
+   "args": [
+    "D4341c37937e08000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.laplaceVariance(D)D",
+   "args": [
+    "D5fe7dddf6b095ff1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.laplaceVariance(D)D",
+   "args": [
+    "D601dd55745cbb7ed"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.laplaceVariance(D)D",
+   "args": [
+    "D1eb67e9c127b6e74"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.laplaceVariance(D)D",
+   "args": [
+    "D730d67819e8d2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.laplaceVariance(D)D",
+   "args": [
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.laplaceVariance(D)D",
+   "args": [
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.laplaceVariance(D)D",
+   "args": [
+    "D7fefffffffffffff"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.laplaceVariance(D)D",
+   "args": [
+    "Dffefffffffffffff"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.laplaceVariance(D)D",
+   "args": [
+    "D1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.laplaceVariance(D)D",
+   "args": [
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.laplaceVariance(D)D",
+   "args": [
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.laplaceVariance(D)D",
+   "args": [
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.logisticVariance(D)D",
+   "args": [
+    "D0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.logisticVariance(D)D",
+   "args": [
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.logisticVariance(D)D",
+   "args": [
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.logisticVariance(D)D",
+   "args": [
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.logisticVariance(D)D",
+   "args": [
+    "D3fb999999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.logisticVariance(D)D",
+   "args": [
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.logisticVariance(D)D",
+   "args": [
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.logisticVariance(D)D",
+   "args": [
+    "D4008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.logisticVariance(D)D",
+   "args": [
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.logisticVariance(D)D",
+   "args": [
+    "D4341c37937e08000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.logisticVariance(D)D",
+   "args": [
+    "D5fe7dddf6b095ff1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.logisticVariance(D)D",
+   "args": [
+    "D601dd55745cbb7ed"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.logisticVariance(D)D",
+   "args": [
+    "D1eb67e9c127b6e74"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.logisticVariance(D)D",
+   "args": [
+    "D730d67819e8d2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.logisticVariance(D)D",
+   "args": [
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.logisticVariance(D)D",
+   "args": [
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.logisticVariance(D)D",
+   "args": [
+    "D7fefffffffffffff"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.logisticVariance(D)D",
+   "args": [
+    "Dffefffffffffffff"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.logisticVariance(D)D",
+   "args": [
+    "D1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.logisticVariance(D)D",
+   "args": [
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.logisticVariance(D)D",
+   "args": [
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.logisticVariance(D)D",
+   "args": [
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.gumbelVariance(D)D",
+   "args": [
+    "D0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.gumbelVariance(D)D",
+   "args": [
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.gumbelVariance(D)D",
+   "args": [
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.gumbelVariance(D)D",
+   "args": [
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.gumbelVariance(D)D",
+   "args": [
+    "D3fb999999999999a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.gumbelVariance(D)D",
+   "args": [
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.gumbelVariance(D)D",
+   "args": [
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.gumbelVariance(D)D",
+   "args": [
+    "D4008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.gumbelVariance(D)D",
+   "args": [
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.gumbelVariance(D)D",
+   "args": [
+    "D4341c37937e08000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.gumbelVariance(D)D",
+   "args": [
+    "D5fe7dddf6b095ff1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.gumbelVariance(D)D",
+   "args": [
+    "D601dd55745cbb7ed"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.gumbelVariance(D)D",
+   "args": [
+    "D1eb67e9c127b6e74"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.gumbelVariance(D)D",
+   "args": [
+    "D730d67819e8d2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.gumbelVariance(D)D",
+   "args": [
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.gumbelVariance(D)D",
+   "args": [
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.gumbelVariance(D)D",
+   "args": [
+    "D7fefffffffffffff"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.gumbelVariance(D)D",
+   "args": [
+    "Dffefffffffffffff"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.gumbelVariance(D)D",
+   "args": [
+    "D1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.gumbelVariance(D)D",
+   "args": [
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.gumbelVariance(D)D",
+   "args": [
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.gumbelVariance(D)D",
+   "args": [
+    "D7ff8000000000000"
+   ]
+  }
+ ],
+ "samples_per_entry": 200,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.square(D)D",
+   "args": [
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D3fe0000000000000",
+      "D4000000000000000",
+      "D4008000000000000",
+      "Dc004000000000000",
+      "D4341c37937e08000",
+      "D5fe7dddf6b095ff1",
+      "D601dd55745cbb7ed",
+      "D1eb67e9c127b6e74",
+      "D730d67819e8d2",
+      "D7fe1ccf385ebc8a0",
+      "Dffe1ccf385ebc8a0",
+      "D7fefffffffffffff",
+      "Dffefffffffffffff",
+      "D1",
+      "Dfff0000000000000",
+      "D7ff0000000000000",
+      "D7ff8000000000000"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.laplaceVariance(D)D",
+   "args": [
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D3fe0000000000000",
+      "D4000000000000000",
+      "D4008000000000000",
+      "Dc004000000000000",
+      "D4341c37937e08000",
+      "D5fe7dddf6b095ff1",
+      "D601dd55745cbb7ed",
+      "D1eb67e9c127b6e74",
+      "D730d67819e8d2",
+      "D7fe1ccf385ebc8a0",
+      "Dffe1ccf385ebc8a0",
+      "D7fefffffffffffff",
+      "Dffefffffffffffff",
+      "D1",
+      "Dfff0000000000000",
+      "D7ff0000000000000",
+      "D7ff8000000000000"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.logisticVariance(D)D",
+   "args": [
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D3fe0000000000000",
+      "D4000000000000000",
+      "D4008000000000000",
+      "Dc004000000000000",
+      "D4341c37937e08000",
+      "D5fe7dddf6b095ff1",
+      "D601dd55745cbb7ed",
+      "D1eb67e9c127b6e74",
+      "D730d67819e8d2",
+      "D7fe1ccf385ebc8a0",
+      "Dffe1ccf385ebc8a0",
+      "D7fefffffffffffff",
+      "Dffefffffffffffff",
+      "D1",
+      "Dfff0000000000000",
+      "D7ff0000000000000",
+      "D7ff8000000000000"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.gumbelVariance(D)D",
+   "args": [
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D3fe0000000000000",
+      "D4000000000000000",
+      "D4008000000000000",
+      "Dc004000000000000",
+      "D4341c37937e08000",
+      "D5fe7dddf6b095ff1",
+      "D601dd55745cbb7ed",
+      "D1eb67e9c127b6e74",
+      "D730d67819e8d2",
+      "D7fe1ccf385ebc8a0",
+      "Dffe1ccf385ebc8a0",
+      "D7fefffffffffffff",
+      "Dffefffffffffffff",
+      "D1",
+      "Dfff0000000000000",
+      "D7ff0000000000000",
+      "D7ff8000000000000"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.LawMoments.gumbelMean(DD)D",
+   "args": [
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D3fe0000000000000",
+      "D4000000000000000",
+      "D4008000000000000",
+      "Dc004000000000000",
+      "D4341c37937e08000",
+      "D5fe7dddf6b095ff1",
+      "D601dd55745cbb7ed",
+      "D1eb67e9c127b6e74",
+      "D730d67819e8d2",
+      "D7fe1ccf385ebc8a0",
+      "Dffe1ccf385ebc8a0",
+      "D7fefffffffffffff",
+      "Dffefffffffffffff",
+      "D1",
+      "Dfff0000000000000",
+      "D7ff0000000000000",
+      "D7ff8000000000000"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D3fe0000000000000",
+      "D4000000000000000",
+      "D4008000000000000",
+      "Dc004000000000000",
+      "D4341c37937e08000",
+      "D5fe7dddf6b095ff1",
+      "D601dd55745cbb7ed",
+      "D1eb67e9c127b6e74",
+      "D730d67819e8d2",
+      "D7fe1ccf385ebc8a0",
+      "Dffe1ccf385ebc8a0",
+      "D7fefffffffffffff",
+      "Dffefffffffffffff",
+      "D1",
+      "Dfff0000000000000",
+      "D7ff0000000000000",
+      "D7ff8000000000000"
+     ]
+    }
+   ]
+  }
+ ]
+}

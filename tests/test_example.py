@@ -974,28 +974,41 @@ class CommonsMathHarvest(unittest.TestCase):
         self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
         self.assertGreater(e2e["roots_on_hotspot"]["R146"]["free"], 0)    # null arrays
         self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W90 (area C, uniform distributions): N71, quantile range check in the glue, N72 Uniforms
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W90"))
-        self.assertEqual((r["node"], r["entries"]), ("N71", 13))
+        # wave W60 (FastMath exp, expm1, log, log1p, log10, pow): N71, delegations in the glue, N72 ExpLog
+        r = machine.grow(run, os.path.join(MATH3, "waves", "W60"))
+        self.assertEqual((r["node"], r["entries"]), ("N71", 9))
         put_work(run, "N71", os.path.join(MATH3, "scripted", "N71-propose"))
         r = machine.submit(run, "N71", "propose")
         self.assertEqual(r["result"], "frozen", r)
         self.assertEqual(machine.run_loop(run)[1], "done")
         e2e = json.loads(read(run.p("hybrids", "71.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted([f"R{i}" for i in range(1, 148)] + ["R450", "R451"]))
+        self.assertEqual(len(e2e["roots_on_hotspot"]), 150)
         self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R450"]["free"], 0)    # improper receivers, NaN p, p = 0 and 1
-        self.assertGreater(e2e["roots_on_hotspot"]["R451"]["free"], 0)    # int ranges that wrap
+        self.assertGreater(e2e["roots_on_hotspot"]["R300"]["free"], 0)    # NaN bits, expm1's lost overflow
+        self.assertGreater(e2e["roots_on_hotspot"]["R301"]["free"], 0)    # log(base, x) zero rules
         self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W91 (area C, moments and support of seven continuous laws): N73, N74 LawMoments
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W91"))
-        self.assertEqual((r["node"], r["entries"]), ("N73", 49))
+        # wave W90 (area C, uniform distributions): N73, quantile range check in the glue, N74 Uniforms
+        r = machine.grow(run, os.path.join(MATH3, "waves", "W90"))
+        self.assertEqual((r["node"], r["entries"]), ("N73", 13))
         put_work(run, "N73", os.path.join(MATH3, "scripted", "N73-propose"))
         r = machine.submit(run, "N73", "propose")
         self.assertEqual(r["result"], "frozen", r)
         self.assertEqual(machine.run_loop(run)[1], "done")
         e2e = json.loads(read(run.p("hybrids", "73.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted([f"R{i}" for i in range(1, 148)] + ["R450", "R451", "R452"]))
+        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted([f"R{i}" for i in range(1, 148)] + ["R300", "R301", "R302", "R450", "R451"]))
+        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
+        self.assertGreater(e2e["roots_on_hotspot"]["R450"]["free"], 0)    # improper receivers, NaN p, p = 0 and 1
+        self.assertGreater(e2e["roots_on_hotspot"]["R451"]["free"], 0)    # int ranges that wrap
+        self.assertEqual(e2e["compare_with_original"]["status"], "same")
+        # wave W91 (area C, moments and support of seven continuous laws): N75, N76 LawMoments
+        r = machine.grow(run, os.path.join(MATH3, "waves", "W91"))
+        self.assertEqual((r["node"], r["entries"]), ("N75", 49))
+        put_work(run, "N75", os.path.join(MATH3, "scripted", "N75-propose"))
+        r = machine.submit(run, "N75", "propose")
+        self.assertEqual(r["result"], "frozen", r)
+        self.assertEqual(machine.run_loop(run)[1], "done")
+        e2e = json.loads(read(run.p("hybrids", "75.json")))["gates"]
+        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted([f"R{i}" for i in range(1, 148)] + ["R300", "R301", "R302", "R450", "R451", "R452"]))
         self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
         self.assertGreater(e2e["roots_on_hotspot"]["R452"]["free"], 0)    # Logistic variance, Gumbel mean, Levy without a law
         self.assertEqual(e2e["compare_with_original"]["status"], "same")

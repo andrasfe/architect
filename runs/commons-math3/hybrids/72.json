@@ -22,9 +22,6 @@
   "classes": {
     "org.apache.commons.math3.complex.Complex": "fe03ea3b3f651cfc502203197e13802c2858b34b5105422f2ed72fe4c3d0cdf8",
     "org.apache.commons.math3.complex.Scaled": "6b6844eceed4b4533a32451d876b6675f80d30bd5afadd5447f28c127e7e61d3",
-    "org.apache.commons.math3.distribution.UniformIntegerDistribution": "1823846d070d351963c9d772d5b1e888d22f28e04af5fa978f7544a291735bf2",
-    "org.apache.commons.math3.distribution.UniformRealDistribution": "0ae6eb90e86f0acf38de107a204c381b616a2e711baa9587fbd0274351bfb12b",
-    "org.apache.commons.math3.distribution.Uniforms": "5ef6e7040cd0d448993647ee8e0d4cb6e45fe875b96c670b4a5f6ac7ebf09b44",
     "org.apache.commons.math3.fraction.BigFraction": "51204e58cec41549eb22b0dbf5cbccd23f70f1329cd38a3350c7197492d92134",
     "org.apache.commons.math3.fraction.BigRationals": "5b8451545356785280d4009b7ce0b4fb63dea9189f72f9a626f606366587a2da",
     "org.apache.commons.math3.fraction.Fraction": "b1c76fb173f3b8294afded9ba026d17a5cbc00a8e14b8a6f05b7f371f08c7860",
@@ -120,8 +117,17 @@
     "org.apache.commons.math3.util.Counting": "e852b953f39b160473bd91c00abc69348175b980aae0fff499bb56843a553e92",
     "org.apache.commons.math3.util.Decimals": "f700e79950995e04fe2719433c06189f78b113602ea43a3f4e2c627e42f655e0",
     "org.apache.commons.math3.util.Exact": "494f0fc805fbccf0876b7a7fb6eb2e2cabed4f51adc8b5d2f330ce68b3c31af6",
+    "org.apache.commons.math3.util.ExpLog": "65977cec66e159d36da5ca80f51d5d5a4859be10ae241bde85cf24677e46f22b",
+    "org.apache.commons.math3.util.ExpLog$Split": "13c32c33c6b4feaa0a821801f71fc346bebb7ac93b710de189a9d87b0706d6ce",
+    "org.apache.commons.math3.util.ExpLog$Tables": "26811c80c7896e4e11849375176c51f88d3287e19ca468159a4d42cd90f97c07",
     "org.apache.commons.math3.util.ExponentWording": "42f9ca5a4a8d2a1c34484293b1071b5ca7ff09d63943aaf761495ba6d66852d3",
     "org.apache.commons.math3.util.Exponentiation": "556f1391aded703ea5b0a4daa76b2f63732a4d9fe408a792ee558fda235ababc",
+    "org.apache.commons.math3.util.FastMath": "df1ae25f4eaa75cd44ab60144a615a77db5024eed1e0e7f2b0ea0f22dbddec5c",
+    "org.apache.commons.math3.util.FastMath$CodyWaite": "d00f0aabcc6e00610530219248a29fbb2b94a8996c4981b7ea342e670b917b61",
+    "org.apache.commons.math3.util.FastMath$ExpFracTable": "7e460edd460cf107bd73bd803ee9c8edf32b23529a9aac863859e34927f3a6e6",
+    "org.apache.commons.math3.util.FastMath$ExpIntTable": "60497d97581cf119469d39a66ae1ccaac71778d3c0812aca1795e76917025f6a",
+    "org.apache.commons.math3.util.FastMath$Split": "5e8db318b9d754bffa2eb6d3c39704bb3791c7d4c2486c79cdcda6076609ab3e",
+    "org.apache.commons.math3.util.FastMath$lnMant": "3cc3539cb165d4c46d6d4e46e070bee5196096ecbff6c0e8c138325f9d736f5e",
     "org.apache.commons.math3.util.FloatCloseness": "ba9ce20ccf31fdb7e79dfaf2d34cadc937cbdc2f05623e176ec86196bdd95c63",
     "org.apache.commons.math3.util.Hashes": "99ffd5c854ca5a6d72bae130ff0ea3576770b2d6656597daff4ef517b2790237",
     "org.apache.commons.math3.util.MathArrays": "8f7e70bc17e4a7d72f6c1dd1283b6e646eea8c56b443e37c6f830f4ecab917fe",
@@ -142,10 +148,10 @@
   },
   "gates": {
     "compare_with_original": {
-      "cases": 81257,
+      "cases": 84603,
       "differences": 0,
       "examples": [],
-      "free": 14780,
+      "free": 15006,
       "status": "same",
       "unencodable": []
     },
@@ -1188,6 +1194,48 @@
         "status": "pass",
         "vacuous": 0
       },
+      "R300": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 110,
+        "ok": 2989,
+        "sample": {
+          "cases": 3099,
+          "generator": "harvest/waves/W60/cases.json@acf7cd700c4e",
+          "satisfied_pre": 3099,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R301": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 392,
+        "ok": 2371,
+        "sample": {
+          "cases": 2763,
+          "generator": "harvest/waves/W60/cases.json@acf7cd700c4e",
+          "satisfied_pre": 2763,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R302": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 262,
+        "ok": 3990,
+        "sample": {
+          "cases": 4252,
+          "generator": "harvest/waves/W60/cases.json@acf7cd700c4e",
+          "satisfied_pre": 4252,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
       "R31": {
         "counterexamples": [],
         "failures": 0,
@@ -1435,20 +1483,6 @@
           "cases": 2082,
           "generator": "harvest/waves/W90/cases.json@c01270e42fff",
           "satisfied_pre": 2082,
-          "seed": 20261202
-        },
-        "status": "pass",
-        "vacuous": 0
-      },
-      "R452": {
-        "counterexamples": [],
-        "failures": 0,
-        "free": 538,
-        "ok": 6230,
-        "sample": {
-          "cases": 6768,
-          "generator": "harvest/waves/W91/cases.json@09f8a6d68df7",
-          "satisfied_pre": 6768,
           "seed": 20261202
         },
         "status": "pass",
@@ -2285,5 +2319,5 @@
   "javac": "Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock",
   "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
   "k": 72,
-  "why": "extension by R452"
+  "why": "extension by R450, R451"
 }

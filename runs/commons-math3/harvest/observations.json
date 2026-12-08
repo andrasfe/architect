@@ -87,6 +87,27 @@
     "open": "the bits of a NaN result; where the running mean overflows although every product of deviations is finite, the class Javadoc's literal formula is allowed too; a null array; the receiver's state after the call",
     "value": "pinned bit for bit: two-pass means, the running mean of the products of the deviations, times n / (n - 1) when bias-corrected"
   },
+  "FastMath exp, expm1 (W60)": {
+    "effects": "none",
+    "exception message": "none",
+    "exception type": "none",
+    "open": "expm1 where the original loses an overflow and returns -1.0 (x in the last stretch below 710): -1.0 or +Infinity; the bits of a NaN result",
+    "value": "pinned bit for bit: the doubles the original computes from its tables and polynomials, also where they miss exp's stated accuracy (a few ulps near -708)"
+  },
+  "FastMath log, log1p, log10, log in a base (W60)": {
+    "effects": "none",
+    "exception message": "none",
+    "exception type": "none",
+    "open": "log(base, x) with base 0 and x positive (0 of either sign, as the Javadoc says, or the original's value) and with base positive and x 0 (-Infinity, as the Javadoc says, or the original's value: +Infinity for a base below 1, NaN for an infinite base); the bits of a NaN result",
+    "value": "pinned bit for bit: the doubles the original computes; log(base, x) as log(x) / log(base)"
+  },
+  "FastMath pow (W60)": {
+    "effects": "none",
+    "exception message": "none",
+    "exception type": "none",
+    "open": "the bits of a NaN result",
+    "value": "pinned bit for bit: the doubles the original computes, special values in its order, integral exponents through the split square-and-multiply"
+  },
   "Frequency (W11)": {
     "effects": "the receiver's table only",
     "exception message": "free (unobservable channel)",
