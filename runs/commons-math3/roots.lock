@@ -1,7 +1,7 @@
 {
   "approval": {
     "by": "architect",
-    "digest": "9bfc7f80010f2d2d6b709636bc5b24c8fc9febe71c315d8d8c45167a59179f8d",
+    "digest": "5f888400f652b0cd333aad6215dd6958318f5e7c19529f3ec1f94c26b0325d62",
     "policy": "automatic",
     "statements": {
       "R1": "ff617f231805e05862a4d4a9341f42489881f325f26252c2c6bbc2178a179933",
@@ -1298,7 +1298,7 @@
       "seed": 20261202
     }
   },
-  "decided_on": "7f33705265dc49f194568bc77c0d493fcf576a0029907ac6318f89d2a008aea5",
+  "decided_on": "03e1ed3860b683c98fd68f09b1e91da6b544b9bcf917dc6812444936a2a6dd05",
   "digest_kind": "source-closure-v1",
   "harvest_gates": {
     "elaborate_statement": {
@@ -4379,7 +4379,7 @@
     },
     "R450": {
       "cases": "harvest/waves/W90/cases.json",
-      "check_digest": "bfdef9732859a14a70f3867c8ac65ef9d22645ab9fa68ca443e927475356e332",
+      "check_digest": "d25c3b3118cc19db72ad8b18e6bb42a059519c8b58560efadc5eacd585776359",
       "depends": [
         "harvest/lean/Fraction.lean",
         "harvest/waves/W4/lean/Cx.lean",
@@ -4422,7 +4422,7 @@
     },
     "R451": {
       "cases": "harvest/waves/W90/cases.json",
-      "check_digest": "bfdef9732859a14a70f3867c8ac65ef9d22645ab9fa68ca443e927475356e332",
+      "check_digest": "d25c3b3118cc19db72ad8b18e6bb42a059519c8b58560efadc5eacd585776359",
       "depends": [
         "harvest/lean/Fraction.lean",
         "harvest/waves/W4/lean/Cx.lean",

@@ -216,7 +216,20 @@ public final class UnifOracle implements Oracle {
     /** (d * d) / 12 computed exactly, then rounded once to the nearest double. */
     static double exactVar(double d) {
         java.math.BigDecimal b = new java.math.BigDecimal(d);
-        return b.multiply(b).divide(java.math.BigDecimal.valueOf(12), new java.math.MathContext(200)).doubleValue();
+        return exactDiv(b.multiply(b), java.math.BigDecimal.valueOf(12));
+    }
+
+    /** num / den over the reals rounded once to the nearest double (ties to even): the
+     *  quotient is truncated to 1100 digits (more than any midpoint of two doubles has) and,
+     *  where that is inexact, a sticky digit is appended, so the one rounding in
+     *  doubleValue() sees the exact value's side of every midpoint. */
+    static double exactDiv(java.math.BigDecimal num, java.math.BigDecimal den) {
+        java.math.BigDecimal q = num.divide(den, new java.math.MathContext(1100, java.math.RoundingMode.DOWN));
+        if (q.multiply(den).compareTo(num) != 0) {
+            java.math.BigDecimal sticky = q.ulp().movePointLeft(1);
+            q = q.signum() < 0 ? q.subtract(sticky) : q.add(sticky);
+        }
+        return q.doubleValue();
     }
 
     static String anyZ(Object result, Throwable thrown) {
