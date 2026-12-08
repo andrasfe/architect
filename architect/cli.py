@@ -62,6 +62,8 @@ def _human_action(a):
         return f"grew the run by {', '.join(a['roots'])}" + (f"; new open node {a['node']}" if a.get("node") else "")
     if act == "approved":
         return f"roots approved automatically by architect (digest {a['approval']['digest'][:12]})"
+    if act == "evidence":
+        return f"next: gather jvm2lean's evidence ({a['why']}); `architect run` or `architect evidence` does it"
     if act == "error":
         return "stopped: " + a["why"]
     if act == "done":
@@ -224,10 +226,18 @@ def cmd_run(run, args):
         if not args.json:
             print("·", _short({k: v for k, v in r.items() if k not in ("contract", "lessons", "interface", "impl")}, 300))
     results, key = machine.run_loop(run, args.max_steps, show)
-    if any(r.get("result") in ("harvested", "approved", "extended", "frozen", "leaf") for r in results):
+    if any(r.get("result") in ("harvested", "approved", "extended", "frozen", "leaf", "evidence") for r in results):
         _commit(run, args, f"architect run: {len(results)} step(s)")
     last = results[-1] if results else {}
     return _out(args, {"steps": results, "stopped": key}, _human_action(last) if "action" in last else f"stopped: {key}", machine.EXIT[key])
+
+
+def cmd_evidence(run, args):
+    r = machine.evidence(run, args.gates.split(",") if args.gates else None, args.model_slice)
+    _commit(run, args, f"architect evidence: {', '.join(r['gates'])}")
+    up = "\n  ".join(f"{k}: {a} -> {b}" for k, (a, b) in sorted(r["raised"].items()))
+    return _out(args, r, f"jvm2lean gates in use: {', '.join(r['gates'])}; hybrid {r['hybrid']}; "
+                         f"{len(r['raised'])} grade(s) raised" + (f"\n  {up}" if up else ""), 0)
 
 
 def cmd_capabilities(run, args):
@@ -237,10 +247,18 @@ def cmd_capabilities(run, args):
     for n, c in caps.items():
         iss = f"  {jvm2lean.ISSUES}{c['issue']}" if c["issue"] else ""
         lines.append(f"  {'yes' if c['ok'] else 'no ':3} {n:22} {c['why']}{iss}")
-    lines.append("gates:")
+    lines.append("gates (what DESIGN.md asks of jvm2lean):")
     for g, (ok, missing) in gates_.items():
         lines.append(f"  {'available' if ok else 'unverified':10} {g}" + (f"  (missing: {', '.join(missing)})" if missing else ""))
-    return _out(args, {"capabilities": caps, "gates": {g: {"available": ok, "missing": m} for g, (ok, m) in gates_.items()}},
+    wired = {g: jvm2lean.wired_status(g) for g in jvm2lean.wired_gates()}
+    lines.append("wired in architect (run by every step of a run that enabled them with `architect evidence`):")
+    for g, (ok, missing) in wired.items():
+        lines.append(f"  {'runs here' if ok else 'missing':10} {g}" + (f"  (missing: {', '.join(missing)})" if missing else ""))
+    if run is not None:
+        lines.append(f"this run uses: {', '.join(machine.enabled(run)) or 'none yet'}")
+    return _out(args, {"capabilities": caps, "gates": {g: {"available": ok, "missing": m} for g, (ok, m) in gates_.items()},
+                       "wired": {g: {"available": ok, "missing": m} for g, (ok, m) in wired.items()},
+                       "enabled": machine.enabled(run) if run is not None else None},
                 "\n".join(lines), 0)
 
 
@@ -397,6 +415,12 @@ def main(argv=None):
     s = sub.add_parser("run", help="do every step the orchestrator can do alone (harvest, replay), until one needs someone")
     s.add_argument("--max-steps", type=int, default=100)
     sub.add_parser("capabilities", help="what the pinned jvm2lean can do here, and which gates are unverified")
+    s = sub.add_parser("evidence", help="enable jvm2lean's wired gates (the model gate) for this run and gather their "
+                                        "evidence for the current state; grades only rise (`architect run` does it)")
+    s.add_argument("--gates", help="comma-separated gates to enable (default: every wired gate this machine runs)")
+    s.add_argument("--model-slice", type=int, default=machine.DEFAULT_MODEL_SLICE,
+                   help="admitted cases of each entry the model runs (default %(default)s; 0: every case); "
+                        "a later evidence may raise it, never lower it")
     s = sub.add_parser("demo", help="the commons-lang3 example end to end, in a scratch directory")
     s.add_argument("--climb", action="store_true", help="the variant where a too-weak contract is found at a leaf and climbed")
     s.add_argument("--dir")
@@ -411,7 +435,7 @@ def main(argv=None):
         return {"next": cmd_next, "status": cmd_status, "harvest": cmd_harvest, "approve": cmd_approve,
                 "check": cmd_check, "submit": cmd_submit, "explain": cmd_explain, "climb": cmd_climb, "run": cmd_run,
                 "revisit": cmd_revisit, "grow": cmd_grow, "scan": cmd_scan, "assign": cmd_assign,
-                "capabilities": cmd_capabilities}[args.cmd](run, args)
+                "capabilities": cmd_capabilities, "evidence": cmd_evidence}[args.cmd](run, args)
     except machine.Rejected as e:
         return _out(args, {"result": "rejected", "gate": e.gate, "explanation": e.detail}, f"REJECTED by {e.gate}: {_short(e.detail, 3000)}", 20)
     except SystemExit:

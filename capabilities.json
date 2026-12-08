@@ -13,9 +13,24 @@
       "what": "the JDK the model is of (scripts/subject.lock: JDK_VERSION, JDK_PLATFORM)",
       "probe": {"kind": "pinned_jdk"}
     },
+    "model_jdk": {
+      "since": "model-v1",
+      "what": "a JDK of the version the model is of (scripts/subject.lock JDK_VERSION), at ARCHITECT_JVM2LEAN_JDK or on PATH, on Linux x86_64 (the system CI replays a run on, so a recorded result can be reproduced there): jvm2lean converts that JDK's own classes into the program and HotSpot is that JDK, so the model and HotSpot run the same class files (the system is recorded with every result)",
+      "probe": {"kind": "model_jdk"}
+    },
     "jvmrun": {
       "what": "the compiled model interpreter",
       "probe": {"kind": "file", "path": ".lake/build/bin/jvmrun"}
+    },
+    "converter_built": {
+      "since": "model-v1",
+      "what": "the converter and harness compiled (scripts/build_tools.sh)",
+      "probe": {"kind": "file", "path": "out/tools/jvm2lean/Main.class"}
+    },
+    "harness_internals": {
+      "since": "model-v1",
+      "what": "what architect's model runner (harness/jvm2lean) uses of jvm2lean's harness: the converter's analysis, the harness's argument recipes and its run of one case",
+      "probe": {"kind": "grep", "dirs": ["tools/src/jvm2lean"], "all": ["static Analysis analyse\\(Path classes, List<Path> jars\\)", "private static String runInThread\\(Method m, Object\\[\\] args, Recipe\\[\\] recipes, ClassLoader cl, String\\[\\] why\\)", "static Recipe call\\(String cls, String name, String desc, Recipe\\[\\] args\\)", "void lines\\(Class<\\?> t, Analysis an, ClassLoader cl, List<String> out\\)"]}
     },
     "entry_by_name": {
       "what": "resolve entry methods by name, with a uniqueness lemma per program",
@@ -82,6 +97,10 @@
       "issue": 15,
       "probe": {"kind": "grep", "dirs": ["tools/src"], "regex": "case\\s+\"speccover\":\\s*SpecCover\\.main"}
     }
+  },
+  "_doc_gates": "`gates`: what each gate of DESIGN.md needs in full. A run that has not enabled a gate reports it unavailable against this list, as a machine with nothing would (so the records of a run do not depend on the machine that replays it). `wired`: what architect's implementation of a gate needs on the machine that runs it; `architect evidence` enables the wired gates this machine has, and from then on every step of the run uses them.",
+  "wired": {
+    "model_differential": ["checkout", "model_jdk", "converter_built", "harness_internals", "jvmrun"]
   },
   "gates": {
     "elaborate_statement": ["lean", "checkout", "entry_by_name", "entry_instance", "client_predicate"],

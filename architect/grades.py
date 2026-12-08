@@ -26,6 +26,14 @@ def max_grade(grades):
     return max(grades, key=ORDER.__getitem__) if grades else "G1"
 
 
+def compositional(grades):
+    """A root's compositional grade (DESIGN.md §8.2): defined only when every obligation of the
+    tree is G4, and then it is G4. Below G4 a child's grade is about its own domain or sample,
+    which says nothing about the inputs its parent sends it, so G1 (no compositional evidence)."""
+    grades = list(grades)
+    return "G4" if grades and all(g == "G4" for g in grades) else "G1"
+
+
 def grade_of(results):
     """The grade an obligation reaches from its gate results.
 
