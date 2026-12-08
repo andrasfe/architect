@@ -201,6 +201,15 @@ def _family_key(classes_dir, cls):
                              "files": [[f, canon.sha256_file(os.path.join(d, f))] for f in files]})[:24]
 
 
+def _family(classes_dir, t):
+    """Class names of t and its nested classes in a directory of class files."""
+    d = os.path.join(classes_dir, os.path.dirname(t.replace(".", os.sep)))
+    base = t.rsplit(".", 1)[-1]
+    pkg = t.rsplit(".", 1)[0] + "." if "." in t else ""
+    return sorted(pkg + f[:-6] for f in (os.listdir(d) if os.path.isdir(d) else [])
+                  if f.endswith(".class") and (f == base + ".class" or f.startswith(base + "$")))
+
+
 def _code(cache, classes_dir, cls):
     """hotspot.methods_code of one class (its methods' bytecode with pool indices, offsets and
     anonymous-class numbering taken out), cached by the content of its class family."""
@@ -275,16 +284,15 @@ class Model:
         tops = sorted({top(c) for c in hyb})
         # the baseline of a rewritten class is its original source compiled by the same javac
         # as the hybrid (the jar's own bytecode comes from another compiler, which would make
-        # every method of a recompiled class look changed); `recompile` gives that build
-        old = sorted(t for t in tops if t in self.orig and t not in self.owner)
-        base = recompile(old) if recompile and old else orig_dir
-        base_ix = concerns.index(cache, base) if base != orig_dir else self.orig
+        # every method of a recompiled class look changed); `recompile` gives that build, one
+        # class at a time so that it is cached across steps
         for t in tops:
             fam = sorted(c for c in hyb if top(c) == t)
             if t in self.owner or t not in self.orig:
                 self.new |= set(fam)
                 continue
-            was = {_digest_code(cache, base, d) for d in base_ix if top(d) == t and d != t}
+            base = recompile([t]) if recompile else orig_dir
+            was = {_digest_code(cache, base, d) for d in _family(base, t) if d != t}
             for c in fam:
                 if c != t and not _switch_map(hyb, c) and _digest_code(cache, hybrid_dir, c) not in was:
                     self.new.add(c)
@@ -576,9 +584,40 @@ def ck(ix, cc, classes):
 
 # ---------------------------------------------------------------- the gate of one step
 
+def _shape(tree):
+    """What the gate reads of a tree: who owns which classes, who rewrites which, interfaces."""
+    return sorted([nid, n["status"], n["parent"], n.get("glue", {}).get("classes", []) if n["status"] == "frozen" else [],
+                   sorted(n.get("glue", {}).get("rewrites", {})) if n["status"] == "frozen" else [],
+                   n["impl"]["kind"], n["impl"].get("classes", []), n["interface"]]
+                  for nid, n in tree["nodes"].items())
+
+
 def gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entries, exempt=(), recompile=None):
     """The architecture gate of a step: the rules on the candidate hybrid, and the ratchet
-    from the hybrid before the step to the candidate. Returns a result dict for check.json."""
+    from the hybrid before the step to the candidate. Returns a result dict for check.json.
+    Cached by everything it reads (hybrid directories are named by the digest of what was
+    compiled into them), so the same step checked twice (a submit, then CI's replays) costs
+    one computation."""
+    def dkey(d):
+        if not d:
+            return None
+        if os.path.abspath(d).startswith(os.path.abspath(cache) + os.sep):     # named by content
+            return os.path.relpath(d, cache)
+        return canon.digest_obj(sorted([os.path.relpath(os.path.join(dp, f), d), canon.sha256_file(os.path.join(dp, f))]
+                                       for dp, _, fs in os.walk(d) for f in fs))
+    key = canon.digest_obj({"v": VERSION, "javap": _javap_version(), "orig": dkey(orig_dir),
+                            "before": dkey(before_dir), "after": dkey(after_dir),
+                            "bt": _shape(before_tree), "at": _shape(after_tree),
+                            "entries": sorted(entries), "exempt": sorted(exempt)})[:24]
+    p = os.path.join(cache, "architecture", VERSION, "gates", key + ".json")
+    if os.path.exists(p):
+        return canon.load(p)
+    out = _gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entries, exempt, recompile)
+    canon.dump(p, out)
+    return out
+
+
+def _gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entries, exempt, recompile):
     after = Model(cache, orig_dir, after_dir, after_tree, recompile)
     before = Model(cache, orig_dir, before_dir, before_tree, recompile)
     orig_pairs = _orig_pairs(cache, orig_dir, after.orig)
@@ -595,12 +634,13 @@ def gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entrie
         if not refactored(before, b[e]["_closure"]):
             first += refactored(after, a[e]["_closure"])
             continue
-        if not any(mid in replaced for mid in b[e]["_closure"]):
+        hit = sorted(mid for mid in b[e]["_closure"] if mid in replaced)
+        if not hit:
             continue                   # this step replaces none of the new code the entry ran
         for k in ("cost", "footprint"):
             if a[e][k] > b[e][k]:
                 ratchet.append(f"ratchet: {e}: {k} rose from {b[e][k]} to {a[e][k]}; this step replaces new code "
-                               f"this entry ran, and new structure may not get worse")
+                               f"this entry ran ({', '.join(hit[:3])}), and new structure may not get worse")
     v += ratchet
     return {"status": "fail" if v else "pass", "version": VERSION, "violations": v,
             "entries": len(entries), "refactored_first_here": first,
