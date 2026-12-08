@@ -2477,5 +2477,5 @@ entry by entry, in `architect metrics`.
 On the Commons Math run after W34 the report reads: 329 of 367 entries run new code; over
 them the summed cost fell from 77,290 to 35,301 and the summed footprint from 9,143 to 5,734;
 161 entries are cheaper than in the original and 154 costlier (most by a glue class or two); no
-rule is broken; and the 68 new classes have a median CBO of 1 and RFC of 7, against 4 and 16
+rule is broken; and the 69 new classes have a median CBO of 1 and RFC of 7, against 4 and 16
 for the original's classes.
