@@ -10,7 +10,7 @@ import os
 import re
 import shutil
 
-from architect import architecture, canon, concerns, gates, grades, hotspot, jvm2lean
+from architect import architecture, canon, concerns, gates, grades, hotspot, jvm2lean, model
 from architect.state import ROOT_NODE, Run
 
 EXIT = {"ok": 0, "done": 0, "await-proposal": 10, "await-human": 11, "budget": 12, "rejected": 20, "error": 1}
@@ -156,9 +156,95 @@ def end_to_end(run, ins, tree, classes):
     return {
         "roots_on_hotspot": per_root,
         "compare_with_original": hotspot.compare(cases, q0, now),
-        "model_differential": gates.lean_gate("model_differential"),
+        "model_differential": _model_roots(run, ins, roots, gen, odir, classes),
         "end_to_end_proof": gates.lean_gate("end_to_end_proof"),
     }
+
+
+# ================================================================ jvm2lean's model (G2)
+
+def enabled(run):
+    """The jvm2lean gates this run uses (grades.lock `evidence_gates`, set by `evidence`). A
+    gate the run has not enabled is reported unavailable, the same on every machine."""
+    forced = getattr(run, "forced_gates", None)      # while `evidence` gathers them
+    return list(forced if forced is not None else run.grades().get("evidence_gates", []))
+
+
+DEFAULT_MODEL_SLICE = 10      # admitted cases per entry that `evidence` runs in the model by default
+
+
+def model_slice(run):
+    """How many admitted cases of each entry the model runs (grades.lock `model_slice`, set by
+    `evidence`; it only ever grows). None: every case."""
+    forced = getattr(run, "forced_slice", None)
+    if forced is not None:
+        return forced or None
+    return run.grades().get("model_slice")
+
+
+def _model(run, ins, classes, groups, tag):
+    """groups: [(key, oracle dir, oracle class, cases)] -> {key: model.run result}."""
+    try:
+        return model.run_many(run.cache, ins["jar"], classes, groups, observers(run), tag, model_slice(run))
+    except model.Unavailable as e:
+        # not a verdict on the work: an error (exit 1), as for any missing tool
+        raise model.Unavailable(f"this run uses jvm2lean's model (architect evidence enabled it), and {e}") from e
+
+
+def _model_roots(run, ins, roots, gen, odir, classes):
+    """The root cases in jvm2lean's model and on HotSpot, root by root (§5.6, §8.1 G2)."""
+    if "model_differential" not in enabled(run):
+        return gates.lean_gate("model_differential")
+    per = {}
+    keys = sorted(gen)
+    ran = _model(run, ins, classes, [(f"r{i}", odir, ocls, gen[ocls, name][0]) for i, (ocls, name) in enumerate(keys)], "roots")
+    for i, (ocls, name) in enumerate(keys):
+        cs = gen[ocls, name][0]
+        for rid, st in sorted(roots["statements"].items()):
+            if (st.get("oracle_class", roots["oracle_class"]), stmt_cases(st)) == (ocls, name):
+                ids = [c[0] for c in cs if c[1] in st["entries"]]
+                per[rid] = model.summarize(ran[f"r{i}"], ids)
+    return {"status": "per-root", "per_root": per}
+
+
+def _root_basis(e2e, rid, g):
+    return grades.basis_of(g, {"hotspot": e2e["roots_on_hotspot"][rid]}) if g == "G2" else {}
+
+
+def _model_of_root(e2e, rid):
+    m = e2e["model_differential"]
+    return m["per_root"][rid] if m.get("status") == "per-root" else m
+
+
+def _model_node(run, ins, tree, nid, classes):
+    """A node's contract cases in jvm2lean's model and on HotSpot, inside the hybrid."""
+    return _model_nodes(run, ins, tree, [nid], classes)[nid]
+
+
+def _model_nodes(run, ins, tree, nids, classes):
+    """_model_node for several nodes of one hybrid at once (one conversion of the hybrid)."""
+    if "model_differential" not in enabled(run):
+        return {nid: gates.lean_gate("model_differential") for nid in nids}
+    groups = []
+    for nid in nids:
+        c = tree["nodes"][nid]["contract"]
+        cases = hotspot.generate(canon.load(run.p(c["cases"])), run.config["seed"])
+        odir = oracle_dir(run, ins, [run.p(s) for s in c["oracle_sources"]], classes, [classes, ins["jar"]])
+        groups.append((nid, odir, c["oracle_class"], cases))
+    ran = _model(run, ins, classes, groups, "nodes")
+    return {nid: model.summarize(ran[nid], [x[0] for x in cases]) for nid, _, _, cases in groups}
+
+
+def _sample(r):
+    """The sample a node's contract was checked on (G2's basis): one generator, seed and size."""
+    if "sample" in r:
+        return r
+    per = list(r.get("per_entry", {}).values())
+    if not per:
+        return {}
+    gen = sorted({s["sample"]["generator"] for s in per})
+    return {"sample": {"generator": gen[0] if len(gen) == 1 else gen, "seed": per[0]["sample"]["seed"],
+                       "cases": sum(s["sample"]["cases"] for s in per)}}
 
 
 def _e2e_rejects(e2e):
@@ -176,7 +262,7 @@ def _root_grades(run, e2e, compositional):
     """Effective grade of each root: the better of its end-to-end and compositional grade."""
     out = {}
     for rid, s in e2e["roots_on_hotspot"].items():
-        g = grades.grade_of({"hotspot": s, "model": e2e["model_differential"],
+        g = grades.grade_of({"hotspot": s, "model": _model_of_root(e2e, rid),
                              "lean_universal": {"status": "proved"} if e2e["end_to_end_proof"].get("status") == "proved" else {}})
         out[rid] = grades.max_grade([g, compositional])
     return out
@@ -189,7 +275,7 @@ def write_hybrid(run, k, hashes, e2e, why):
         "base_jar": run.config["inputs"]["jar"]["sha256"],
         "javac": hotspot.java_version(),
         "jvm2lean": jvm2lean.pin()["commit"],
-        "capabilities": {n: c["ok"] for n, c in sorted(jvm2lean.capabilities().items())},
+        "capabilities": jvm2lean.baseline_capabilities(enabled(run)),
         "classes": hashes,
         "gates": e2e,
     }
@@ -591,6 +677,15 @@ def decide(run):
         return {"action": "approve", "why": why}
     tree, budget = run.tree(), run.budget()
     check_format(tree)
+    new, lacking = evidence_offer(run)
+    if lacking:
+        return {"action": "error", "why": "this run uses jvm2lean gates that this machine lacks: " +
+                "; ".join(f"{g} (missing {', '.join(m)})" for g, m in sorted(lacking.items())) +
+                ". Run scripts/setup-jvm2lean.sh and set the variables it prints"}
+    if new and not assigned(run):
+        return {"action": "evidence", "gates": new,
+                "why": f"jvm2lean's {', '.join(new)} can run here and this run does not use it yet: "
+                       "gather its evidence for the current state (grades only rise)"}
     mine = assigned(run)
     open_nodes = sorted((n for n, v in tree["nodes"].items() if v["status"] == "open" and (not mine or n == mine)),
                         key=lambda n: (depth(tree, n), n))
@@ -750,8 +845,12 @@ def harvest(run):
     run.write("tree.lock", tree)
     write_hybrid(run, 0, hashes, e2e, "the original program")
     gl = {"obligations": {f"root:{r}": {"node": ROOT_NODE, "kind": "root", "grade": g,
-                                         "basis": {}, "gates": _gate_states(e2e, r)} for r, g in rg.items()},
+                                         "basis": _root_basis(e2e, r, g), "gates": _gate_states(e2e, r)} for r, g in rg.items()},
           "retired": {}}
+    if enabled(run):
+        gl["evidence_gates"] = enabled(run)      # a harvest again keeps the gates the run uses
+        if model_slice(run):
+            gl["model_slice"] = model_slice(run)
     run.write("grades.lock", gl)
     run.write("budget.json", {"limit": run.config.get("budget_per_node", 3), "used": {}})   # nothing used before split work
     step = run.log({"cmd": "harvest", "roots": sorted(statements), "grades": rg, "hybrid": 0})
@@ -904,7 +1003,7 @@ def _extend(run):
         bad = _e2e_rejects(e2e)
         if bad:
             raise Rejected("end-to-end", bad)
-    except Exception:
+    except BaseException:
         run.write("roots.lock", old_roots)
         raise
     tree = canon.json.loads(canon.json.dumps(tree))
@@ -940,14 +1039,14 @@ def _extend(run):
         sc = node_scan(run, ins, tree, cid, classes)
         net = concerns.network(sc["concerns"])
         tree["nodes"][cid]["extension_scan"] = {"version": concerns.VERSION, "concerns": sorted(sc["concerns"]), "network": net}
-        g = grades.grade_of({"hotspot": r, "model": gates.lean_gate("model_differential"),
-                             "lean_universal": gates.lean_gate("prove_contract")})
+        m = _model_node(run, ins, tree, cid, classes)
+        g = grades.grade_of({"hotspot": r, "model": m, "lean_universal": gates.lean_gate("prove_contract")})
         if net:
             g = "G1"        # jvm2lean's proof machine cannot run socket I/O (gap G-9): unverified
         gl["obligations"][f"realizability:{cid}:{canon.digest_obj(tree['nodes'][cid]['impl'])[:12]}"] = {
-            "node": cid, "kind": "realizability", "grade": g, "basis": grades.basis_of(g, {"hotspot": r}),
+            "node": cid, "kind": "realizability", "grade": g, "basis": grades.basis_of(g, {"hotspot": _sample(r)}),
             **({"unverified": {"network": net, "gap": concerns.NETWORK_GAP, "issues": jvm2lean.issue_links([concerns.NETWORK_ISSUE])}} if net else {}),
-            "gates": {"hotspot": r["status"], "model": gates.lean_gate("model_differential")["status"],
+            "gates": {"hotspot": r["status"], "model": m["status"],
                       "lean": gates.lean_gate("prove_contract")["status"]}}
     k_new = tree["hybrid"] + 1
     tree["hybrid"] = k_new
@@ -1041,7 +1140,7 @@ def grow(run, src):
 
 def _gate_states(e2e, rid):
     return {"hotspot": e2e["roots_on_hotspot"][rid]["status"],
-            "model": e2e["model_differential"]["status"],
+            "model": _model_of_root(e2e, rid)["status"],
             "lean": e2e["end_to_end_proof"]["status"]}
 
 
@@ -1084,7 +1183,7 @@ def regrade(gl):
     own = {k: _own_grade(o) for k, o in gl["obligations"].items()}
     capped = _capped(gl, own)
     live = [capped[k] for k, o in gl["obligations"].items() if o["kind"] != "root"]
-    compositional = grades.min_grade(live) if live else "G1"
+    compositional = grades.compositional(live)
     return {k: (grades.max_grade([own[k], compositional]) if o["kind"] == "root" else capped[k])
             for k, o in gl["obligations"].items()}
 
@@ -1796,6 +1895,8 @@ def _check_split(run, ins, node, p, rel, res):
     for cid in sorted(p["children"]):
         r = _check_contract_on_hotspot(run, ins, tree, cid, classes)
         g["realizability"][cid] = {"hotspot": r, "lean": gates.lean_gate("prove_contract")}
+        if r["status"] == "pass":
+            g["realizability"][cid]["model"] = _model_node(run, ins, tree, cid, classes)
         if r["status"] != "pass":
             raise Rejected("realizability", {cid: r["vacuous"] if r["status"] == "fail" else
                                              {e: s["counterexamples"] for e, s in r["per_entry"].items() if s["status"] != "pass"}})
@@ -1886,6 +1987,8 @@ def _check_leaf(run, ins, node, p, rel, res):
                      "network": concerns.network(sc["concerns"])}
     r = _check_contract_on_hotspot(run, ins, tree, node, classes)
     g["contract"] = {"hotspot": r, "lean": gates.lean_gate("prove_contract")}
+    if r["status"] == "pass":
+        g["contract"]["model"] = _model_node(run, ins, tree, node, classes)
     if r["status"] != "pass":
         raise Rejected("contract", {e: s["counterexamples"] for e, s in r["per_entry"].items() if s["status"] != "pass"} or r["vacuous"])
     e2e = end_to_end(run, ins, tree, classes)
@@ -2003,7 +2106,8 @@ def freeze(run, node, d, c):
     for cid in n["split"]["children"]:
         ch = cand["nodes"][cid]
         hs = c["gates"]["realizability"][cid]["hotspot"]
-        g = grades.grade_of({"hotspot": hs, "model": gates.lean_gate("model_differential"),
+        m = c["gates"]["realizability"][cid].get("model") or gates.lean_gate("model_differential")
+        g = grades.grade_of({"hotspot": hs, "model": m,
                              "lean_universal": c["gates"]["realizability"][cid]["lean"]})
         net = c["gates"]["concerns"]["children"][cid]["network"]
         if net:
@@ -2011,11 +2115,11 @@ def freeze(run, node, d, c):
         kind = "contract" if ch["status"] == "leaf" else "realizability"
         cu = _reliance(run, cand, gl, ch["impl"].get("uses", {}))
         gl["obligations"][f"{kind}:{cid}:{canon.digest_obj(ch['impl'])[:12]}"] = {
-            "node": cid, "kind": kind, "grade": g, "basis": grades.basis_of(g, {"hotspot": hs}),
+            "node": cid, "kind": kind, "grade": g, "basis": grades.basis_of(g, {"hotspot": _sample(hs)}),
             **({"uses": cu} if cu else {}),
             **({"survived_from": ch["survived_from"]} if ch.get("survived_from") else {}),
             **({"unverified": {"network": net, "gap": concerns.NETWORK_GAP, "issues": jvm2lean.issue_links([concerns.NETWORK_ISSUE])}} if net else {}),
-            "gates": {"hotspot": hs["status"], "model": gates.lean_gate("model_differential")["status"],
+            "gates": {"hotspot": hs["status"], "model": m["status"],
                       "lean": c["gates"]["realizability"][cid]["lean"]["status"]}}
     _update_roots(run, gl, e2e, cand)
     _ratchet_or_reject(run, gl)
@@ -2050,9 +2154,9 @@ def _update_roots(run, gl, e2e, tree):
                 o["basis"] = {}         # a G1 rests on no sample or domain
             o["grade"] = capped[k]
     live = [o for o in gl["obligations"].values() if o["kind"] != "root"]
-    compositional = grades.min_grade(o["grade"] for o in live) if live else "G1"
+    compositional = grades.compositional(o["grade"] for o in live)
     for rid, g in _root_grades(run, e2e, compositional).items():
-        gl["obligations"][f"root:{rid}"] = {"node": ROOT_NODE, "kind": "root", "grade": g, "basis": {},
+        gl["obligations"][f"root:{rid}"] = {"node": ROOT_NODE, "kind": "root", "grade": g, "basis": _root_basis(e2e, rid, g),
                                             "gates": _gate_states(e2e, rid)}
 
 
@@ -2080,17 +2184,17 @@ def leaf(run, node, d, c):
     if old_key:
         gl["retired"][old_key] = gl["obligations"].pop(old_key)
     hs = c["gates"]["contract"]["hotspot"]
-    g = grades.grade_of({"hotspot": hs, "model": gates.lean_gate("model_differential"),
-                         "lean_universal": c["gates"]["contract"]["lean"]})
+    m = c["gates"]["contract"].get("model") or gates.lean_gate("model_differential")
+    g = grades.grade_of({"hotspot": hs, "model": m, "lean_universal": c["gates"]["contract"]["lean"]})
     net = c["gates"]["concerns"]["network"]
     if net:
         g = "G1"            # socket I/O does not run on jvm2lean's proof machine (gap G-9)
     lu = _reliance(run, tree, gl, n["impl"].get("uses", {}))
     gl["obligations"][f"contract:{node}:{canon.digest_obj(n['impl'])[:12]}"] = {
-        "node": node, "kind": "contract", "grade": g, "basis": grades.basis_of(g, {"hotspot": hs}),
+        "node": node, "kind": "contract", "grade": g, "basis": grades.basis_of(g, {"hotspot": _sample(hs)}),
         **({"uses": lu} if lu else {}),
         **({"unverified": {"network": net, "gap": concerns.NETWORK_GAP, "issues": jvm2lean.issue_links([concerns.NETWORK_ISSUE])}} if net else {}),
-        "gates": {"hotspot": hs["status"], "model": gates.lean_gate("model_differential")["status"],
+        "gates": {"hotspot": hs["status"], "model": m["status"],
                   "lean": c["gates"]["contract"]["lean"]["status"]}}
     _update_roots(run, gl, e2e, tree)
     g = gl["obligations"][f"contract:{node}:{canon.digest_obj(n['impl'])[:12]}"]["grade"]     # capped (§8.2a)
@@ -2109,10 +2213,12 @@ def submit(run, node, step, author=None):
     work/check.json). On success the work becomes a record (§16.4) and is applied."""
     if step not in STEPS:
         if step in ("prove", "formalise"):
-            g = gates.lean_gate("prove_contract" if step == "prove" else "elaborate_statement")
+            gate = "prove_contract" if step == "prove" else "elaborate_statement"
+            g = jvm2lean.unavailable(gate)
+            ok, _ = jvm2lean.gate_status(gate)
             return {"result": "unavailable", "step": step, "gate": g,
-                    "why": "needs jvm2lean capabilities that are missing: " + ", ".join(g["missing"]) if g["missing"]
-                           else "not wired in this slice",
+                    "why": "needs jvm2lean capabilities that are missing here: " + ", ".join(g["missing"]) if not ok
+                           else "this machine has what the gate needs, but architect does not run Lean proofs yet",
                     "issues": jvm2lean.issue_links(g["issues"])}
         raise SystemExit(f"unknown step {step}")
     try:
@@ -2156,6 +2262,110 @@ def replay(run, node, rec_rel):
     r = apply(run, node, rec, c)
     r["replayed"] = rec_rel
     return r
+
+
+# ================================================================ evidence (jvm2lean's gates)
+
+def evidence_offer(run):
+    """(gates the run should enable now, gates it uses that this machine lacks)."""
+    en = enabled(run)
+    lacking = {g: jvm2lean.wired_status(g)[1] for g in en if not jvm2lean.wired_status(g)[0]}
+    new = [g for g in jvm2lean.wired_gates() if g not in en and jvm2lean.wired_status(g)[0]]
+    return new, lacking
+
+
+def evidence(run, gates_=None, slice_=DEFAULT_MODEL_SLICE):
+    """Enable jvm2lean's wired gates for this run and gather their evidence for the current
+    state: every live contract and realizability obligation is checked again on its own sample,
+    now also in jvm2lean's model, and every root on the current hybrid. A grade only rises
+    (the ratchet still applies); nothing else changes. From this step on, every step of the run
+    runs these gates, and a machine without them cannot continue the run. The step is logged,
+    and a replay repeats it with the gates it names (`gates_`).
+    `slice_` (0: every case) is how many admitted cases of each entry the model runs; it can
+    grow by a later `evidence`, never shrink."""
+    want = sorted(set(enabled(run)) | set(gates_ if gates_ is not None else evidence_offer(run)[0]))
+    cur = model_slice(run) if enabled(run) else None
+    grows = bool(enabled(run)) and cur is not None and (not slice_ or slice_ > cur)
+    if enabled(run) and slice_ and (cur is None or slice_ < cur):
+        raise Rejected("state", f"the model runs {'every case' if cur is None else f'{cur} cases per entry'} "
+                                f"already: the slice only grows")
+    if want == enabled(run) and not grows:
+        raise Rejected("state", "no jvm2lean gate to enable: " + (f"the run already uses {want}" if want else
+                                "none is available on this machine (architect capabilities)"))
+    for g in want:
+        ok, missing = jvm2lean.wired_status(g)
+        if not ok:
+            raise Rejected("jvm2lean", f"gate {g} needs {', '.join(missing)}, which this machine lacks "
+                                       "(scripts/setup-jvm2lean.sh sets it up)")
+    if assigned(run):
+        raise Rejected("state", f"this is a worktree assigned to {assigned(run)}: enable gates in the main checkout")
+    if run.roots().get("status") != "approved":
+        raise Rejected("state", "the roots are not approved yet: enable gates once they are")
+    tree = canon.json.loads(canon.json.dumps(run.tree()))
+    old = run.grades()
+    gl = canon.json.loads(canon.json.dumps(old))
+    gl["evidence_gates"] = want
+    if slice_:
+        gl["model_slice"] = slice_
+    else:
+        gl.pop("model_slice", None)
+    run.forced_gates = want              # the gates below run as enabled; nothing is written until all pass
+    run.forced_slice = slice_ or 0
+    try:
+        ins = inputs(run)
+        classes, hashes = build(run, ins, tree)
+        raised = {}
+        todo = []
+        for key, o in sorted(gl["obligations"].items()):
+            if o["kind"] not in ("contract", "realizability") or o.get("unverified"):
+                continue
+            n = tree["nodes"].get(o["node"])
+            if n is None or n["status"] == "withdrawn" or n["contract"].get("kind") != "child":
+                continue
+            todo.append((key, o))
+        hs_of = {}
+        for _, o in todo:
+            if o["node"] not in hs_of:
+                hs_of[o["node"]] = _check_contract_on_hotspot(run, ins, tree, o["node"], classes)
+                if hs_of[o["node"]]["status"] != "pass":
+                    raise Rejected("contract", {o["node"]: "its contract no longer holds on HotSpot in the current hybrid"})
+        m_of = _model_nodes(run, ins, tree, sorted(hs_of, key=_idkey), classes)
+        for key, o in todo:
+            o["gates"]["model"] = m_of[o["node"]]["status"]
+        # each grade as regrade computes it: from the recorded gates, capped by settled entries it uses
+        capped = _capped(gl, {k: _own_grade(o) for k, o in gl["obligations"].items()})
+        for key, o in todo:
+            hs, g = hs_of[o["node"]], capped[key]
+            if grades.ge(o["grade"], g):
+                continue
+            raised[key] = [o["grade"], g]
+            o["grade"] = g
+            o["basis"] = grades.basis_of(g, {"hotspot": _sample(hs)})
+        e2e = end_to_end(run, ins, tree, classes)
+        if _e2e_rejects(e2e):
+            raise Rejected("end-to-end", _e2e_rejects(e2e))
+        before = {k: o["grade"] for k, o in gl["obligations"].items() if o["kind"] == "root"}
+        _update_roots(run, gl, e2e, tree)
+        for k, g in before.items():
+            if gl["obligations"][k]["grade"] != g:
+                raised[k] = [g, gl["obligations"][k]["grade"]]
+        gl["evidence_gates"] = want
+        if slice_:
+            gl["model_slice"] = slice_
+        bad = grades.ratchet(old, gl, downgrades(run))
+        if bad:
+            raise Rejected("ratchet", bad)
+    finally:
+        run.forced_gates = None
+        run.forced_slice = None
+    tree["hybrid"] += 1
+    run.write("tree.lock", tree)
+    run.write("grades.lock", gl)
+    write_hybrid(run, tree["hybrid"], hashes, e2e, f"evidence from jvm2lean ({', '.join(want)}) on hybrid {tree['hybrid'] - 1}")
+    step = run.log({"cmd": "evidence", "gates": want, "model_slice": slice_ or None, "jvm2lean": jvm2lean.pin()["commit"],
+                    "hybrid": tree["hybrid"], "raised": raised})
+    return {"result": "evidence", "gates": want, "model_slice": slice_ or None, "hybrid": tree["hybrid"],
+            "raised": raised, "step": step}
 
 
 # ================================================================ climb (§14.3)
@@ -2395,6 +2605,11 @@ def step(run):
             return {"result": "approved", "approval": approve_roots(run, AUTOMATIC_BY)}, "ok"
         except Rejected as e:
             return {"result": "rejected", "gate": e.gate, "explanation": e.detail}, "rejected"
+    if act == "evidence":
+        try:
+            return evidence(run), "ok"
+        except Rejected as e:
+            return {"result": "rejected", "gate": e.gate, "explanation": e.detail}, "rejected"
     if act == "replay":
         try:
             r = replay(run, a["node"], a["record"])
@@ -2413,7 +2628,7 @@ def run_loop(run, max_steps=100, on_step=None):
         results.append(r)
         if on_step:
             on_step(r)
-        if key == "ok" and r.get("result") in ("harvested", "approved", "extended", "frozen", "leaf"):
+        if key == "ok" and r.get("result") in ("harvested", "approved", "extended", "frozen", "leaf", "evidence"):
             continue
         return results, key
     return results, "ok"

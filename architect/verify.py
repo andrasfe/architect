@@ -318,6 +318,8 @@ def replay_compare(run):
                                         f"({c['rejected_by']}: {str(c['explanation'])[:300]})")
                         break
                     machine.apply(r, e["node"], rec, c)
+                elif cmd == "evidence":
+                    machine.evidence(r, e["gates"], e.get("model_slice") or 0)
                 elif cmd == "climb":
                     machine.climb(r, e["event_at"], e["explanation"], e["lesson"])
                 elif cmd == "revisit":
