@@ -13,6 +13,7 @@ collections, with no threads or sockets, so jvm2lean's model runs all of it (G2)
 |---|---|---|---|
 | (harvest) | the option model: `Option` and its `Builder`, `OptionGroup`, `Options`, `OptionBuilder`, `PatternOptionBuilder` | 79 | N0, split: N1 `Names`, N2 `Patterns` |
 | W1 | the parsers (`DefaultParser`, `Parser` with Basic, Gnu and Posix flattening), `CommandLine` and its `Builder`, `TypeHandler` | 38 | N3, split: N4 `Tokens`, N5 `Required`, N6 `Lookup` |
+| W2 | `HelpFormatter`: settings, wrapping, the options table, usage lines, the whole help on a `PrintWriter` | 31 | N7, split: N8 `Wrap`, N9 `Usage`, N10 `Table` |
 
 ## Inputs
 
@@ -83,3 +84,28 @@ from any new code. Each child states those concerns; the URL caps it at G1. A na
 (marker interfaces such as `Serializable` give the JDK no methods to call back) would lift
 this, but it changes the scan of 117 classes of the Commons Math run, so it waits for a new
 scan version.
+
+## Wave W2: the help formatter (N7)
+
+R17 the settings (each setter sets its setting and no other; getters and defaults are the
+original's), R18 wrapping (renderWrappedText, findWrapPos, createPadding, rtrim, printWrapped),
+R19 the options table (renderOptions, printOptions), R20 usage lines and the whole help on a
+given `PrintWriter`. Rendered text is pinned by comparison with the original; what the print
+methods write is pinned through the rendered text and the usage line (the oracle reads the
+`StringWriter` under the `PrintWriter`). Not admitted: a width below 2 (the original wraps
+forever on a word longer than the line). Left open: `createPadding` of a negative length. The
+six `printHelp` overloads that print to `System.out` are outside the boundary. 6,240 cases
+(`tools/gen_w2.py`).
+
+The split of N7 (`tools/mk_n7_proposal.py`) moves the wrapping algorithm, before a web of
+protected overridable methods, into N8 `Wrap` (wrap, wrapPos, pad, rtrim: pure functions), the
+usage items, before spread over three methods, into N9 `Usage` (items, group) and the left
+column of the options table into N10 `Table` (prefix). `renderOptions` becomes two passes
+(left columns and their widest, then rows), `printUsage` the prefix, the application and
+`Usage.items`. Grades: R17-R20 are G2; N8-N10 are G1 for the reason given under W1.
+
+## Coverage
+
+All 22 source files (6,268 lines) are behind the boundary except the six System.out
+`printHelp` overloads (about 60 lines) and the exception classes (413 lines), which are
+boundary types used as they are.

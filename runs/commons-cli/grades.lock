@@ -22,6 +22,35 @@
       "kind": "composition",
       "node": "N3"
     },
+    "composition:N7:8c581734392f": {
+      "basis": {},
+      "gates": {
+        "lean": "unavailable"
+      },
+      "grade": "G1",
+      "kind": "composition",
+      "node": "N7"
+    },
+    "contract:N10:57dfce19545e": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G1",
+      "kind": "contract",
+      "node": "N10",
+      "unverified": {
+        "gap": "G-9",
+        "issues": [
+          "https://github.com/andrasfe/jvm2lean/issues/14"
+        ],
+        "network": [
+          "network:java.net.URL.<init>"
+        ]
+      }
+    },
     "contract:N1:837616f2949e": {
       "basis": {
         "sample": {
@@ -116,6 +145,46 @@
         ]
       }
     },
+    "contract:N8:0f60d7e62607": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G1",
+      "kind": "contract",
+      "node": "N8",
+      "unverified": {
+        "gap": "G-9",
+        "issues": [
+          "https://github.com/andrasfe/jvm2lean/issues/14"
+        ],
+        "network": [
+          "network:java.net.URL.<init>"
+        ]
+      }
+    },
+    "contract:N9:9785cda737c8": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G1",
+      "kind": "contract",
+      "node": "N9",
+      "unverified": {
+        "gap": "G-9",
+        "issues": [
+          "https://github.com/andrasfe/jvm2lean/issues/14"
+        ],
+        "network": [
+          "network:java.net.URL.<init>"
+        ]
+      }
+    },
     "realizability:N3:b8a336b0054c": {
       "basis": {},
       "gates": {
@@ -126,6 +195,26 @@
       "grade": "G1",
       "kind": "realizability",
       "node": "N3",
+      "unverified": {
+        "gap": "G-9",
+        "issues": [
+          "https://github.com/andrasfe/jvm2lean/issues/14"
+        ],
+        "network": [
+          "network:java.net.URL.<init>"
+        ]
+      }
+    },
+    "realizability:N7:b8a336b0054c": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G1",
+      "kind": "realizability",
+      "node": "N7",
       "unverified": {
         "gap": "G-9",
         "issues": [
@@ -273,12 +362,84 @@
       "kind": "root",
       "node": "N0"
     },
+    "root:R17": {
+      "basis": {
+        "sample": {
+          "cases": 528,
+          "generator": "harvest/waves/W2/cases.json@f60e2de3d4dd",
+          "satisfied_pre": 528,
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "root",
+      "node": "N0"
+    },
+    "root:R18": {
+      "basis": {
+        "sample": {
+          "cases": 3920,
+          "generator": "harvest/waves/W2/cases.json@f60e2de3d4dd",
+          "satisfied_pre": 3920,
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "root",
+      "node": "N0"
+    },
+    "root:R19": {
+      "basis": {
+        "sample": {
+          "cases": 864,
+          "generator": "harvest/waves/W2/cases.json@f60e2de3d4dd",
+          "satisfied_pre": 864,
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "root",
+      "node": "N0"
+    },
     "root:R2": {
       "basis": {
         "sample": {
           "cases": 882,
           "generator": "harvest/cases.json@7f864b5ee80d",
           "satisfied_pre": 882,
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "root",
+      "node": "N0"
+    },
+    "root:R20": {
+      "basis": {
+        "sample": {
+          "cases": 928,
+          "generator": "harvest/waves/W2/cases.json@f60e2de3d4dd",
+          "satisfied_pre": 928,
           "seed": 20261208
         }
       },

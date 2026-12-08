@@ -1,0 +1,1166 @@
+{
+ "_doc": "Cases for N9 (Usage), written out: the items of twelve Options (groups, required groups and options, argument names, long-only options) and the clause of each of their groups, with no comparator and three, several argument names and separators, null ones.",
+ "domain": {
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE",
+    "N",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE",
+    "N",
+    "S00760061006c",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE",
+    "N",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE",
+    "XC:rev",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE",
+    "XC:len",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE",
+    "XC:len",
+    "S00760061006c",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE",
+    "XC:len",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE",
+    "XC:ci",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose",
+    "N",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose#x",
+    "N",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose#x",
+    "N",
+    "N",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose",
+    "XC:rev",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose",
+    "XC:rev",
+    "S00760061006c",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose",
+    "XC:rev",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose#x",
+    "XC:rev",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose#x",
+    "XC:rev",
+    "N",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose",
+    "XC:len",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose#x",
+    "XC:len",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose#x",
+    "XC:len",
+    "N",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose",
+    "XC:ci",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose",
+    "XC:ci",
+    "S00760061006c",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose",
+    "XC:ci",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose#x",
+    "XC:ci",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose#x",
+    "XC:ci",
+    "N",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v",
+    "N",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v",
+    "N",
+    "S00760061006c",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v",
+    "N",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v#x",
+    "N",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v#x",
+    "N",
+    "N",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v",
+    "XC:rev",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v#x",
+    "XC:rev",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v#x",
+    "XC:rev",
+    "N",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v",
+    "XC:len",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v",
+    "XC:len",
+    "S00760061006c",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v",
+    "XC:len",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v#x",
+    "XC:len",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v#x",
+    "XC:len",
+    "N",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v",
+    "XC:ci",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v#x",
+    "XC:ci",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v#x",
+    "XC:ci",
+    "N",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=-|l=verbose~o=-|l=version~o=-|l=verb~o=v|n=1~o=n|l=num|n=-2",
+    "N",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=-|l=verbose~o=-|l=version~o=-|l=verb~o=v|n=1~o=n|l=num|n=-2",
+    "XC:rev",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=-|l=verbose~o=-|l=version~o=-|l=verb~o=v|n=1~o=n|l=num|n=-2",
+    "XC:rev",
+    "S00760061006c",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=-|l=verbose~o=-|l=version~o=-|l=verb~o=v|n=1~o=n|l=num|n=-2",
+    "XC:rev",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=-|l=verbose~o=-|l=version~o=-|l=verb~o=v|n=1~o=n|l=num|n=-2",
+    "XC:len",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=-|l=verbose~o=-|l=version~o=-|l=verb~o=v|n=1~o=n|l=num|n=-2",
+    "XC:ci",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=-|l=verbose~o=-|l=version~o=-|l=verb~o=v|n=1~o=n|l=num|n=-2",
+    "XC:ci",
+    "S00760061006c",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=-|l=verbose~o=-|l=version~o=-|l=verb~o=v|n=1~o=n|l=num|n=-2",
+    "XC:ci",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=D|n=2|s=3d~o=P|n=-2~o=x|n=1",
+    "N",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=D|n=2|s=3d~o=P|n=-2~o=x|n=1",
+    "N",
+    "S00760061006c",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=D|n=2|s=3d~o=P|n=-2~o=x|n=1",
+    "N",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=D|n=2|s=3d~o=P|n=-2~o=x|n=1",
+    "XC:rev",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=D|n=2|s=3d~o=P|n=-2~o=x|n=1",
+    "XC:len",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=D|n=2|s=3d~o=P|n=-2~o=x|n=1",
+    "XC:len",
+    "S00760061006c",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=D|n=2|s=3d~o=P|n=-2~o=x|n=1",
+    "XC:len",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=D|n=2|s=3d~o=P|n=-2~o=x|n=1",
+    "XC:ci",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:",
+    "N",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:",
+    "XC:rev",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:",
+    "XC:rev",
+    "S00760061006c",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:",
+    "XC:rev",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:",
+    "XC:len",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:",
+    "XC:ci",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:",
+    "XC:ci",
+    "S00760061006c",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:",
+    "XC:ci",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a~o=b~o=c|n=1~o=1~o=t|l=t|n=1",
+    "N",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a~o=b~o=c|n=1~o=1~o=t|l=t|n=1",
+    "N",
+    "S00760061006c",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a~o=b~o=c|n=1~o=1~o=t|l=t|n=1",
+    "N",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a~o=b~o=c|n=1~o=1~o=t|l=t|n=1",
+    "XC:rev",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a~o=b~o=c|n=1~o=1~o=t|l=t|n=1",
+    "XC:len",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a~o=b~o=c|n=1~o=1~o=t|l=t|n=1",
+    "XC:len",
+    "S00760061006c",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a~o=b~o=c|n=1~o=1~o=t|l=t|n=1",
+    "XC:len",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a~o=b~o=c|n=1~o=1~o=t|l=t|n=1",
+    "XC:ci",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=o|n=1|oa~o=m|l=multi|n=-2|oa~o=k|n=1|r",
+    "N",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=o|n=1|oa~o=m|l=multi|n=-2|oa~o=k|n=1|r",
+    "XC:rev",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=o|n=1|oa~o=m|l=multi|n=-2|oa~o=k|n=1|r",
+    "XC:rev",
+    "S00760061006c",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=o|n=1|oa~o=m|l=multi|n=-2|oa~o=k|n=1|r",
+    "XC:rev",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=o|n=1|oa~o=m|l=multi|n=-2|oa~o=k|n=1|r",
+    "XC:len",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=o|n=1|oa~o=m|l=multi|n=-2|oa~o=k|n=1|r",
+    "XC:ci",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=o|n=1|oa~o=m|l=multi|n=-2|oa~o=k|n=1|r",
+    "XC:ci",
+    "S00760061006c",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=o|n=1|oa~o=m|l=multi|n=-2|oa~o=k|n=1|r",
+    "XC:ci",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a|l=aaa|d=aaaaaaa~o=b|d=bbb%sbbb%sbbbbbbbbbbbbbbbb%sbbb~o=-|l=long|n=1|an=FILE|d=the%sfile%sto%sread",
+    "N",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a|l=aaa|d=aaaaaaa~o=b|d=bbb%sbbb%sbbbbbbbbbbbbbbbb%sbbb~o=-|l=long|n=1|an=FILE|d=the%sfile%sto%sread",
+    "N",
+    "S00760061006c",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a|l=aaa|d=aaaaaaa~o=b|d=bbb%sbbb%sbbbbbbbbbbbbbbbb%sbbb~o=-|l=long|n=1|an=FILE|d=the%sfile%sto%sread",
+    "N",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a|l=aaa|d=aaaaaaa~o=b|d=bbb%sbbb%sbbbbbbbbbbbbbbbb%sbbb~o=-|l=long|n=1|an=FILE|d=the%sfile%sto%sread",
+    "XC:rev",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a|l=aaa|d=aaaaaaa~o=b|d=bbb%sbbb%sbbbbbbbbbbbbbbbb%sbbb~o=-|l=long|n=1|an=FILE|d=the%sfile%sto%sread",
+    "XC:len",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a|l=aaa|d=aaaaaaa~o=b|d=bbb%sbbb%sbbbbbbbbbbbbbbbb%sbbb~o=-|l=long|n=1|an=FILE|d=the%sfile%sto%sread",
+    "XC:len",
+    "S00760061006c",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a|l=aaa|d=aaaaaaa~o=b|d=bbb%sbbb%sbbbbbbbbbbbbbbbb%sbbb~o=-|l=long|n=1|an=FILE|d=the%sfile%sto%sread",
+    "XC:len",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=a|l=aaa|d=aaaaaaa~o=b|d=bbb%sbbb%sbbbbbbbbbbbbbbbb%sbbb~o=-|l=long|n=1|an=FILE|d=the%sfile%sto%sread",
+    "XC:ci",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=x|n=1|an=|d=empty%sarg%sname~o=y|l=why|n=1|d=a%sdescription%sthat%sis%squite%slong%sand%swill%swrap%sover%sseveral%slines%sof%sthe%shelp",
+    "N",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=x|n=1|an=|d=empty%sarg%sname~o=y|l=why|n=1|d=a%sdescription%sthat%sis%squite%slong%sand%swill%swrap%sover%sseveral%slines%sof%sthe%shelp",
+    "XC:rev",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=x|n=1|an=|d=empty%sarg%sname~o=y|l=why|n=1|d=a%sdescription%sthat%sis%squite%slong%sand%swill%swrap%sover%sseveral%slines%sof%sthe%shelp",
+    "XC:rev",
+    "S00760061006c",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=x|n=1|an=|d=empty%sarg%sname~o=y|l=why|n=1|d=a%sdescription%sthat%sis%squite%slong%sand%swill%swrap%sover%sseveral%slines%sof%sthe%shelp",
+    "XC:rev",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=x|n=1|an=|d=empty%sarg%sname~o=y|l=why|n=1|d=a%sdescription%sthat%sis%squite%slong%sand%swill%swrap%sover%sseveral%slines%sof%sthe%shelp",
+    "XC:len",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=x|n=1|an=|d=empty%sarg%sname~o=y|l=why|n=1|d=a%sdescription%sthat%sis%squite%slong%sand%swill%swrap%sover%sseveral%slines%sof%sthe%shelp",
+    "XC:ci",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=x|n=1|an=|d=empty%sarg%sname~o=y|l=why|n=1|d=a%sdescription%sthat%sis%squite%slong%sand%swill%swrap%sover%sseveral%slines%sof%sthe%shelp",
+    "XC:ci",
+    "S00760061006c",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=x|n=1|an=|d=empty%sarg%sname~o=y|l=why|n=1|d=a%sdescription%sthat%sis%squite%slong%sand%swill%swrap%sover%sseveral%slines%sof%sthe%shelp",
+    "XC:ci",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:[r!o=x|d=extract^o=c|d=create]~o=f|l=file|n=1|an=F~o=v|r|d=verbose",
+    "N",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:[r!o=x|d=extract^o=c|d=create]~o=f|l=file|n=1|an=F~o=v|r|d=verbose",
+    "N",
+    "S00760061006c",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:[r!o=x|d=extract^o=c|d=create]~o=f|l=file|n=1|an=F~o=v|r|d=verbose",
+    "N",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:[r!o=x|d=extract^o=c|d=create]~o=f|l=file|n=1|an=F~o=v|r|d=verbose#x",
+    "N",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:[r!o=x|d=extract^o=c|d=create]~o=f|l=file|n=1|an=F~o=v|r|d=verbose#x",
+    "N",
+    "N",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:[r!o=x|d=extract^o=c|d=create]~o=f|l=file|n=1|an=F~o=v|r|d=verbose",
+    "XC:rev",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:[r!o=x|d=extract^o=c|d=create]~o=f|l=file|n=1|an=F~o=v|r|d=verbose#x",
+    "XC:rev",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:[r!o=x|d=extract^o=c|d=create]~o=f|l=file|n=1|an=F~o=v|r|d=verbose#x",
+    "XC:rev",
+    "N",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:[r!o=x|d=extract^o=c|d=create]~o=f|l=file|n=1|an=F~o=v|r|d=verbose",
+    "XC:len",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:[r!o=x|d=extract^o=c|d=create]~o=f|l=file|n=1|an=F~o=v|r|d=verbose",
+    "XC:len",
+    "S00760061006c",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:[r!o=x|d=extract^o=c|d=create]~o=f|l=file|n=1|an=F~o=v|r|d=verbose",
+    "XC:len",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:[r!o=x|d=extract^o=c|d=create]~o=f|l=file|n=1|an=F~o=v|r|d=verbose#x",
+    "XC:len",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:[r!o=x|d=extract^o=c|d=create]~o=f|l=file|n=1|an=F~o=v|r|d=verbose#x",
+    "XC:len",
+    "N",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:[r!o=x|d=extract^o=c|d=create]~o=f|l=file|n=1|an=F~o=v|r|d=verbose",
+    "XC:ci",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:[r!o=x|d=extract^o=c|d=create]~o=f|l=file|n=1|an=F~o=v|r|d=verbose#x",
+    "XC:ci",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:[r!o=x|d=extract^o=c|d=create]~o=f|l=file|n=1|an=F~o=v|r|d=verbose#x",
+    "XC:ci",
+    "N",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=B|d=Upper~o=a|d=lower~o=-|l=Zeta|d=last~[o=m|l=mmm|n=-2|an=k=v^o=-|l=nnn]",
+    "N",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:o=B|d=Upper~o=a|d=lower~o=-|l=Zeta|d=last~[o=m|l=mmm|n=-2|an=k=v^o=-|l=nnn]#m",
+    "N",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:o=B|d=Upper~o=a|d=lower~o=-|l=Zeta|d=last~[o=m|l=mmm|n=-2|an=k=v^o=-|l=nnn]#m",
+    "N",
+    "N",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=B|d=Upper~o=a|d=lower~o=-|l=Zeta|d=last~[o=m|l=mmm|n=-2|an=k=v^o=-|l=nnn]",
+    "XC:rev",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=B|d=Upper~o=a|d=lower~o=-|l=Zeta|d=last~[o=m|l=mmm|n=-2|an=k=v^o=-|l=nnn]",
+    "XC:rev",
+    "S00760061006c",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=B|d=Upper~o=a|d=lower~o=-|l=Zeta|d=last~[o=m|l=mmm|n=-2|an=k=v^o=-|l=nnn]",
+    "XC:rev",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:o=B|d=Upper~o=a|d=lower~o=-|l=Zeta|d=last~[o=m|l=mmm|n=-2|an=k=v^o=-|l=nnn]#m",
+    "XC:rev",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:o=B|d=Upper~o=a|d=lower~o=-|l=Zeta|d=last~[o=m|l=mmm|n=-2|an=k=v^o=-|l=nnn]#m",
+    "XC:rev",
+    "N",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=B|d=Upper~o=a|d=lower~o=-|l=Zeta|d=last~[o=m|l=mmm|n=-2|an=k=v^o=-|l=nnn]",
+    "XC:len",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:o=B|d=Upper~o=a|d=lower~o=-|l=Zeta|d=last~[o=m|l=mmm|n=-2|an=k=v^o=-|l=nnn]#m",
+    "XC:len",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:o=B|d=Upper~o=a|d=lower~o=-|l=Zeta|d=last~[o=m|l=mmm|n=-2|an=k=v^o=-|l=nnn]#m",
+    "XC:len",
+    "N",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=B|d=Upper~o=a|d=lower~o=-|l=Zeta|d=last~[o=m|l=mmm|n=-2|an=k=v^o=-|l=nnn]",
+    "XC:ci",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=B|d=Upper~o=a|d=lower~o=-|l=Zeta|d=last~[o=m|l=mmm|n=-2|an=k=v^o=-|l=nnn]",
+    "XC:ci",
+    "S00760061006c",
+    "S003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xp:o=B|d=Upper~o=a|d=lower~o=-|l=Zeta|d=last~[o=m|l=mmm|n=-2|an=k=v^o=-|l=nnn]",
+    "XC:ci",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:o=B|d=Upper~o=a|d=lower~o=-|l=Zeta|d=last~[o=m|l=mmm|n=-2|an=k=v^o=-|l=nnn]#m",
+    "XC:ci",
+    "S006100720067",
+    "S0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xg:p:o=B|d=Upper~o=a|d=lower~o=-|l=Zeta|d=last~[o=m|l=mmm|n=-2|an=k=v^o=-|l=nnn]#m",
+    "XC:ci",
+    "N",
+    "S003d"
+   ]
+  }
+ ],
+ "samples_per_entry": 0,
+ "entries": []
+}

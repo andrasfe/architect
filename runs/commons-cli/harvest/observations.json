@@ -4,6 +4,15 @@
     "getOptionObject's message on standard error": "free (unobservable channel)",
     "queries": "pinned: every answer, except a value getter called with a hyphenated name (free)"
   },
+  "HelpFormatter (R17-R20)": {
+    "a width below 2": "not admitted (the original wraps forever)",
+    "createPadding of a negative length": "free (the original throws NegativeArraySizeException)",
+    "exception message": "free (unobservable channel)",
+    "printHelp to System.out": "not in the boundary (standard output is not observed)",
+    "printed text": "pinned: what each print method writes, in terms of the rendered text and the usage line",
+    "rendered text": "pinned: renderWrappedText, renderOptions, findWrapPos, createPadding, rtrim exactly",
+    "settings": "pinned: each getter's value (defaults included); a setter sets its setting and no other"
+  },
   "Option": {
     "getId": "pinned where the key is non-empty; free for a null or empty key (the original throws)",
     "getValuesList without values": "free between an empty list (the code) and null (its Javadoc)",

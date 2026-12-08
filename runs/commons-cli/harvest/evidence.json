@@ -649,6 +649,171 @@
       ],
       "quote": "A nested builder class to create <code>CommandLine</code> instance … Add an option to the command line. … @return this Builder instance for method chaining.",
       "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatter.java",
+      "id": "E201",
+      "kind": "javadoc",
+      "lines": [
+        191,
+        261
+      ],
+      "quote": "Sets the 'width'. … Returns the 'width'. … Sets the 'leftPadding'. … Returns the 'leftPadding'. … Sets the 'descPadding'. … Returns the 'descPadding'. … Sets the 'syntaxPrefix'. … Returns the 'syntaxPrefix'.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatter.java",
+      "id": "E202",
+      "kind": "javadoc",
+      "lines": [
+        331,
+        365
+      ],
+      "quote": "Set the separator displayed between a long option and its value. … Returns the separator displayed between a long option and its value. … Sets the 'argName'. … Returns the 'argName'.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatter.java",
+      "id": "E203",
+      "kind": "javadoc",
+      "lines": [
+        387,
+        388
+      ],
+      "quote": "Set the comparator used to sort the options when they output in help text. … Passing in a null comparator will keep the options in the order they were declared.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatter.java",
+      "id": "E204",
+      "kind": "javadoc",
+      "lines": [
+        497,
+        500
+      ],
+      "quote": "Print the help for <code>options</code> with the specified … command line syntax. … @param pw the writer to which the help will be written",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatter.java",
+      "id": "E205",
+      "kind": "javadoc",
+      "lines": [
+        572,
+        572
+      ],
+      "quote": "Prints the usage statement for the specified application.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatterTest.java",
+      "id": "E206",
+      "kind": "test",
+      "lines": [
+        334,
+        336
+      ],
+      "quote": "formatter.printUsage(new PrintWriter(out), 80, \"app\", options); … assertEquals(\"usage: app [-a | -b | -c]\" + EOL, out.toString());",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatter.java",
+      "id": "E207",
+      "kind": "javadoc",
+      "lines": [
+        712,
+        713
+      ],
+      "quote": "Print the cmdLineSyntax to the specified writer, using the … specified width.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatter.java",
+      "id": "E208",
+      "kind": "javadoc",
+      "lines": [
+        727,
+        728
+      ],
+      "quote": "Print the help for the specified Options to the specified writer, … using the specified width, left padding and description padding.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatter.java",
+      "id": "E209",
+      "kind": "javadoc",
+      "lines": [
+        748,
+        760
+      ],
+      "quote": "Print the specified text to the specified PrintWriter. … Print the specified text to the specified PrintWriter.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatter.java",
+      "id": "E210",
+      "kind": "javadoc",
+      "lines": [
+        778,
+        789
+      ],
+      "quote": "Render the specified Options and return the rendered Options … in a StringBuffer. … @return the StringBuffer with the rendered Options contents.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatter.java",
+      "id": "E211",
+      "kind": "javadoc",
+      "lines": [
+        880,
+        881
+      ],
+      "quote": "Render the specified text and return the rendered Options … in a StringBuffer.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatter.java",
+      "id": "E212",
+      "kind": "javadoc",
+      "lines": [
+        971,
+        982
+      ],
+      "quote": "Finds the next text wrap position after <code>startPos</code> for the … @return position on which the text must be wrapped or -1 if the wrap … position is at the end of the text",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatter.java",
+      "id": "E213",
+      "kind": "javadoc",
+      "lines": [
+        1027,
+        1042
+      ],
+      "quote": "Return a String of padding of length <code>len</code>. … Remove the trailing whitespace from the specified String.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatterTest.java",
+      "id": "E214",
+      "kind": "test",
+      "lines": [
+        70,
+        72
+      ],
+      "quote": "String text = \"Thisisatest.\"; … String expected = \"Thisisa\" + EOL + … \"test.\";",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatter.java",
+      "id": "E215",
+      "kind": "javadoc",
+      "lines": [
+        271,
+        321
+      ],
+      "quote": "Sets the 'newLine'. … Returns the 'newLine'. … Sets the 'optPrefix'. … Returns the 'optPrefix'. … Sets the 'longOptPrefix'. … Returns the 'longOptPrefix'.",
+      "source": "main"
     }
   ]
 }
