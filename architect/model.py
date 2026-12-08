@@ -444,13 +444,7 @@ def _run_in(cache, root, jar, driver, overlays, batch, makers, observers, d, fin
     env.setdefault("JVM2LEAN_THREADS", str(max(1, (os.cpu_count() or 2))))
     actual = os.path.join(out, "actual.txt")
     if n_todo:
-        r = subprocess.run(["python3", "-I", os.path.join(root, "scripts", "runcases.py"),
-                            os.path.join(root, ".lake", "build", "bin", "jvmrun"), os.path.join(out, "program.ir"),
-                            todo, os.path.join(out, "program.env"), actual,
-                            "--expected", os.path.join(out, "expected.txt")],
-                           capture_output=True, text=True, env=env, timeout=12 * 3600)
-        if r.returncode or not os.path.exists(actual):
-            raise InfraError("jvm2lean's model interpreter failed:\n" + (r.stdout + r.stderr)[-3000:])
+        _interpret(root, out, todo, actual, env)
     else:
         open(actual, "w").close()
     act = cmp.load(actual)
@@ -460,7 +454,7 @@ def _run_in(cache, root, jar, driver, overlays, batch, makers, observers, d, fin
         if cid in known:
             continue
         a = act.get(cid)
-        if a is None or a == "outoffuel" or a == resource:
+        if a is None or a == "outoffuel" or a == resource or a == TIMED_OUT:
             verdict[cid] = "inconclusive"
         elif a.startswith("envdep "):
             verdict[cid] = "envdep"
@@ -474,7 +468,8 @@ def _run_in(cache, root, jar, driver, overlays, batch, makers, observers, d, fin
             verdict[cid] = "agree"
         else:
             verdict[cid] = f"differ:{e[:300]} | {a[:300]}"
-        if verdict[cid] != "inconclusive" and cid in keys:
+        # (a case stopped for time is remembered too: the next run would only wait for it again)
+        if (verdict[cid] != "inconclusive" or a == TIMED_OUT) and cid in keys:
             fresh[keys[cid]] = verdict[cid]
     _remember(cache, fresh)
     for key, _, _, cases in batch:
@@ -496,6 +491,102 @@ def _stable(why):
     """A reason as state keeps it: without identity hash codes (Object.toString's @1b6d3586),
     which differ from run to run."""
     return re.sub(r"@[0-9a-f]{5,8}\b", "@", why)
+
+
+# A case the model has not finished after this many seconds is stopped and inconclusive. A case
+# takes about half a second; the bound is there for the rare case whose work is all inside a
+# few steps (a BigInteger power, for example), which the fuel does not bound.
+CASE_SECONDS = int(os.environ.get("ARCHITECT_MODEL_CASE_SECONDS", "300"))
+TIMED_OUT = "unsupported " + "timeout of the test interpreter".encode().hex()
+
+
+def _interpret(root, out, todo, actual, env):
+    """jvm2lean's interpreter on the cases of `todo`, the way its scripts/runcases.py runs them
+    (the cases dealt to JVM2LEAN_THREADS processes in turn, its stack and niceness, its memory
+    guard, then its re-check of disagreeing cases in more environments), with one addition: a
+    case that runs longer than CASE_SECONDS is stopped (TIMED_OUT) and its process starts again
+    on the cases after it."""
+    import sys
+    import threading
+    import time
+    scripts = os.path.join(root, "scripts")
+    if scripts not in sys.path:
+        sys.path.insert(0, scripts)
+    import guard
+    spec = importlib.util.spec_from_file_location("jvm2lean_runcases", os.path.join(scripts, "runcases.py"))
+    runcases = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(runcases)
+    jvmrun = os.path.join(root, ".lake", "build", "bin", "jvmrun")
+    ir, settings = os.path.join(out, "program.ir"), os.path.join(out, "program.env")
+    cases, cur = [], None
+    with open(todo, encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("case "):
+                cur = [line]
+                cases.append(cur)
+            elif cur is not None:
+                cur.append(line)
+    jobs = max(1, min(int(env.get("JVM2LEAN_THREADS", "2")), len(cases)))
+    watch = guard.Guard(cap_mb=int(env.get("JVM2LEAN_SUITE_MEMORY_MB", "12000")))
+    lines, errors = {}, []
+
+    def share(k):
+        rest = cases[k::jobs]
+        n = 0
+        while rest:
+            n += 1
+            pc, po = f"{actual}.part{k}-{n}.cases", f"{actual}.part{k}-{n}"
+            with open(pc, "w", encoding="utf-8") as f:
+                f.write("".join("".join(c) for c in rest))
+            cmd = f"ulimit -s 65520 2>/dev/null; exec nice -n 19 '{jvmrun}' '{ir}' '{pc}' '{settings}' > '{po}'"
+            p = subprocess.Popen(["bash", "-c", cmd], start_new_session=True, env=env)
+            watch.add(p.pid)
+            seen, since = 0, time.monotonic()
+            while p.poll() is None:
+                time.sleep(0.5)
+                now = sum(1 for _ in open(po, encoding="utf-8", errors="replace")) if os.path.exists(po) else 0
+                if now != seen:
+                    seen, since = now, time.monotonic()
+                elif time.monotonic() - since > CASE_SECONDS:
+                    p.kill()
+                    p.wait()
+                    break
+            watch.remove(p.pid)
+            over = watch.was_over(p.pid)
+            done = []
+            for line in open(po, encoding="utf-8", errors="replace"):
+                if line.endswith("\n"):
+                    done.append(line)
+            for line in done:
+                lines[line.split(" ", 1)[0]] = line
+            os.remove(pc)
+            os.remove(po)
+            if len(done) >= len(rest):
+                return
+            if over:
+                errors.append(f"an interpreter was stopped for the memory it took, on case {rest[len(done)][0].split()[1]}")
+                return
+            if p.returncode not in (None, 0, -9):
+                errors.append(f"the interpreter failed ({p.returncode}) on case {rest[len(done)][0].split()[1]}")
+                return
+            stuck = rest[len(done)][0].split(" ", 2)[1]
+            lines[stuck] = f"{stuck} {TIMED_OUT}\n"
+            rest = rest[len(done) + 1:]
+
+    threads = [threading.Thread(target=share, args=(k,)) for k in range(jobs)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    watch.stop()
+    if errors:
+        raise InfraError("jvm2lean's model interpreter: " + "; ".join(errors[:5]))
+    with open(actual, "w", encoding="utf-8") as f:
+        for c in cases:
+            line = lines.get(c[0].split(" ", 2)[1])
+            if line is not None:
+                f.write(line)
+    runcases.recheck(jvmrun, ir, cases, settings, actual, os.path.join(out, "expected.txt"))
 
 
 def summarize(ran, ids):

@@ -58,7 +58,11 @@ nogoods, budgets, climb, revisit, the set of legal actions):
   files, as architect's harness does (in a fresh class loader). The model costs about half a
   second a case, so it runs a fixed slice of each sample: up to `model_slice` admitted cases
   of each entry (default 10, chosen by the digest of the case id, recorded with every result;
-  `architect evidence --model-slice N` raises it, never lowers it; 0 runs every case). An
+  `architect evidence --model-slice N` raises it, never lowers it; 0 runs every case). A case
+  the model has not finished in 300 s (a few cases spend all their work inside a handful of
+  steps, such as a BigInteger power, which the fuel does not bound) is stopped and counts as
+  inconclusive; this wall-clock bound is the one part of the gate that depends on the
+  machine's speed, with a margin of about 600 times the typical case. An
   obligation whose
   every admitted case agrees is G2 on that sample; a case the model does not support, that
   depends on the environment, or that runs out of fuel leaves it G1, with the reason
