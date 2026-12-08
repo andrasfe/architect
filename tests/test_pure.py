@@ -721,6 +721,187 @@ class Growth(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(d, "harvest")))
 
 
+class SettledEntries(unittest.TestCase):
+    """New code may call settled boundary entries (DESIGN.md §5.2a): which entries are
+    settled, the code check, the scan stopping there, the grade cap and the withdrawal guard."""
+    F, G, H, K, W, A, B, C = ("p.U.f(I)I", "p.U.g(I)I", "p.U.h(I)I", "p.U.k(I)I", "p.W.w(I)I", "p.U.a(I)I", "p.U.b(I)I",
+                              "p.Q.c(I)I")
+    ORIG = {
+        "U.java": "package p; public class U { public static int f(int x) { return Old.g(x) * 2; } "
+                  "public static int g(int x) { return Old.g(x); } public static int h(int x) { return Old.g(x) + 1; } "
+                  "public static int a(int x) { return x; } public static int b(int x) { return x; } "
+                  "public int k(int x) { return x; } }",
+        "Old.java": "package p; public class Old { static int cnt; public static int g(int x) { cnt++; return x; } "
+                    "public static int init() { return 1; } }",
+        "Q.java": "package p; public class Q { static final int[] T = new int[Old.init()]; "
+                  "public static int c(int x) { return x; } }",
+        "W.java": "package p; public class W { public static int w(int x) { return x; } }",
+    }
+    # the hybrid: f and h are new (h calls the settled f), g still runs old code, a and b call each
+    # other and a also old code, Q.c is new but loading Q runs Old.init
+    HYB = dict(ORIG, **{
+        "U.java": "package p; public class U { public static int f(int x) { return UImpl.f(x); } "
+                  "public static int g(int x) { return Old.g(x); } public static int h(int x) { return f(x) + 1; } "
+                  "public static int a(int x) { return b(x) + Old.g(x); } public static int b(int x) { return a(x); } "
+                  "public int k(int x) { return x; } }",
+        "Q.java": "package p; public class Q { static final int[] T = new int[Old.init()]; "
+                  "public static int c(int x) { return UImpl.f(x); } }",
+        "UImpl.java": "package p; public final class UImpl { public static int f(int x) { return 2 * x; } }",
+        "Leaf.java": "package p; public final class Leaf { public static int run(int x) { return U.f(x) + U.h(x); } "
+                     "public static int bad(int x) { return U.g(x) + new U().k(x); } }",
+    })
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="architect-settled-")
+        d = self.tmp
+        canon.dump(os.path.join(d, "run.json"), {"seed": 1})
+        ents = [self.F, self.G, self.H, self.K, self.W, self.A, self.B, self.C]
+        canon.dump(os.path.join(d, "boundary.json"), {"entries": ents, "exceptions": [], "types": ["p.U"]})
+        canon.dump(os.path.join(d, "roots.lock"), {"statements": {
+            "R1": {"entries": [e for e in ents if e != self.W]}, "R2": {"entries": [self.W]}}})
+        leaf = {"kind": "leaf", "classes": ["p.UImpl"], "sources": []}
+        old = {"kind": "old", "classes": [], "sources": []}
+        n1 = [self.F, self.G, self.H, self.K, self.A, self.B, self.C]
+        rw = {"p.U": {"public static int f(int x)": "", "public static int h(int x)": "",
+                      "public static int a(int x)": "", "public static int b(int x)": ""},
+              "p.Q": {"public static int c(int x)": ""}}
+        self.tree = {"format": machine.STATE_FORMAT, "hybrid": 3, "nodes": {
+            "N0": {"parent": None, "status": "frozen", "interface": ents, "impl": old,
+                   "glue": {"classes": [], "sources": []}, "split": {"children": ["N1", "N3", "N5"]}, "contract": {}},
+            "N1": {"parent": "N0", "status": "frozen", "interface": n1, "impl": old,
+                   "glue": {"classes": [], "sources": [], "rewrites": rw}, "split": {"children": ["N2"]}, "contract": {}},
+            "N2": {"parent": "N1", "status": "leaf", "interface": ["p.UImpl.f(I)I"], "impl": leaf, "contract": {}},
+            "N3": {"parent": "N0", "status": "open", "interface": [], "impl": old, "contract": {}},
+            "N5": {"parent": "N0", "status": "frozen", "interface": [self.W], "impl": old,
+                   "glue": {"classes": [], "sources": []}, "split": {"children": ["N6"]}, "contract": {}},
+            "N6": {"parent": "N5", "status": "open", "interface": ["p.WImpl.w(I)I"], "impl": old, "contract": {}}}}
+        canon.dump(os.path.join(d, "tree.lock"), self.tree)
+        self.run_ = machine.Run(d)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_candidates_by_the_tree(self):
+        self.assertTrue(machine.closed(self.tree, "N1"))
+        self.assertFalse(machine.closed(self.tree, "N0"))      # N3 is open below it
+        self.assertFalse(machine.closed(self.tree, "N5"))      # N6 is open below it
+        c = machine.settled_candidates(self.run_, self.tree, "N3")
+        self.assertEqual({e: v["node"] for e, v in c.items()},
+                         {e: "N1" for e in (self.F, self.G, self.H, self.K, self.A, self.B, self.C)})
+        self.assertEqual(c[self.F]["roots"], ["R1"])
+        # never an entry of the caller's own ancestors or descendants: that would be a cycle
+        self.assertEqual(machine.settled_candidates(self.run_, self.tree, "N2"), {})
+        # an entry no root statement names is not pinned, so not callable
+        canon.dump(self.run_.p("roots.lock"), {"statements": {"R1": {"entries": [self.F]}}})
+        self.assertEqual(list(machine.settled_candidates(self.run_, self.tree, "N3")), [self.F])
+
+    def _compile(self, files, out, cp=None):
+        src = os.path.join(self.tmp, os.path.basename(out) + "-src", "p")
+        os.makedirs(src)
+        for n, t in files.items():
+            with open(os.path.join(src, n), "w") as f:
+                f.write(t)
+        subprocess.run(["javac", "-d", out] + (["-cp", cp] if cp else []) + [os.path.join(src, n) for n in files],
+                       check=True, capture_output=True)
+        return os.path.dirname(src)
+
+    def _classes(self):
+        orig = os.path.join(self.tmp, "orig")
+        srcs = self._compile(self.ORIG, orig)
+        jar = os.path.join(self.tmp, "orig.jar")
+        subprocess.run(["jar", "cf", jar, "-C", orig, "."], check=True, capture_output=True)
+        hyb = os.path.join(self.tmp, "hybrid")
+        self._compile({k: v for k, v in self.HYB.items() if k not in ("Old.java", "W.java")}, hyb, cp=jar)
+        return hyb, {"jar": jar, "sources": srcs, "classes": orig}
+
+    def test_code_check_and_leaf_references(self):
+        classes, ins = self._classes()
+        self.assertIn(("run(I)I", "p.U", "f(I)I", "invokestatic"), hotspot.references(classes, "p.Leaf", typed=True))
+        cand = machine.settled_candidates(self.run_, self.tree, "N3")
+        for order in ([self.A, self.B], [self.B, self.A]):
+            check = machine._entry_check(self.run_, ins, self.tree, classes, cand)
+            got = {e: check(*gates.method_key(e)) for e in order}
+            self.assertIn("cycle", got[self.B])          # whatever the order: b -> a -> Old.g is old code
+            self.assertIsNotNone(got[self.A])
+        check = machine._entry_check(self.run_, ins, self.tree, classes, cand)
+        self.assertIsNone(check("p.U", "f(I)I"))
+        self.assertIsNone(check("p.U", "h(I)I"))                # calls only the settled f
+        self.assertIn("original", check("p.U", "g(I)I"))        # no glue rewrote it: old code
+        self.assertIn("not a settled", check("p.U", "z(I)I"))
+        self.assertIn("loading its class runs old code", check("p.Q", "c(I)I"))
+        r = gates.references_only(self.run_.cache, classes, ["p.Leaf"], {"p.Leaf"}, methods={"p.Leaf": {"run(I)I"}},
+                                  what="a leaf", entry=check)
+        self.assertEqual((r["status"], r["uses"]), ("pass", [self.F, self.H]))
+        r = gates.references_only(self.run_.cache, classes, ["p.Leaf"], {"p.Leaf"}, methods={"p.Leaf": {"bad(I)I"}},
+                                  what="a leaf", entry=check)
+        self.assertEqual(r["status"], "fail")
+        self.assertTrue(any("p.U.g(I)I" in v for v in r["violations"]))       # not new code
+        self.assertTrue(any("refers to p.U" in v for v in r["violations"]))   # an instance call: not admitted
+        # without the callback nothing changes: a leaf may not call U at all
+        r = gates.references_only(self.run_.cache, classes, ["p.Leaf"], {"p.Leaf"}, methods={"p.Leaf": {"run(I)I"}},
+                                  what="a leaf")
+        self.assertEqual((r["status"], r["uses"]), ("fail", []))
+        # an entry rewritten by glue outside the settling node's subtree is not settled
+        t = canon.json.loads(canon.json.dumps(self.tree))
+        t["nodes"]["N5"]["glue"]["rewrites"] = {"p.U": {"public static int f(int x)": ""}}
+        check = machine._entry_check(self.run_, ins, t, classes, cand)
+        self.assertIn("not rewritten by the glue of N1's subtree alone", check("p.U", "f(I)I"))
+
+    def test_scan_stops_at_a_settled_entry(self):
+        classes, ins = self._classes()
+        ix = dict(concerns.index(os.path.join(self.tmp, "cache"), ins["classes"]))
+        ix.update(concerns.index(os.path.join(self.tmp, "cache"), classes))
+        self.assertIn("static:p.Old.cnt", concerns.scan(ix, {"p.Leaf.bad(I)I"})["concerns"])
+        s = concerns.scan(ix, {"p.Leaf.bad(I)I"}, stop={self.G})
+        self.assertNotIn("static:p.Old.cnt", s["concerns"])
+        self.assertEqual(s["uses"], [self.G])
+        self.assertNotIn("uses", concerns.scan(ix, {"p.Leaf.run(I)I"}))     # unchanged when nothing stops it
+
+    def gl(self, sub="G2", root_gates=None, own_lean="proved"):
+        def gates_of(g):
+            return {"G1": {"hotspot": "pass"}, "G2": {"hotspot": "pass", "model": "agree"},
+                    "G4": {"lean": "proved"}}[g]
+        return {"retired": {}, "obligations": {
+            "composition:N1:a": {"node": "N1", "kind": "composition", "grade": sub, "gates": gates_of(sub)},
+            "contract:N2:b": {"node": "N2", "kind": "contract", "grade": sub, "gates": gates_of(sub)},
+            "root:R1": {"node": "N0", "kind": "root", "grade": "G1", "gates": root_gates or {"hotspot": "pass"}},
+            "contract:N4:c": {"node": "N4", "kind": "contract", "grade": "G4", "gates": {"lean": own_lean},
+                              "uses": {self.F: {"node": "N1", "relies_on": ["composition:N1:a", "contract:N2:b",
+                                                                              "root:R1"]}}}}}
+
+    def test_caller_is_capped_by_its_callee(self):
+        # a caller proved for all inputs is still no better than the entry it relies on
+        self.assertEqual(machine.regrade(self.gl("G2"))["contract:N4:c"], "G2")
+        self.assertEqual(machine.regrade(self.gl("G1"))["contract:N4:c"], "G1")
+        # the entry's roots proved end to end are evidence for it too (the better of the two)
+        self.assertEqual(machine.regrade(self.gl("G1", {"lean": "proved"}))["contract:N4:c"], "G4")
+        # and a caller is never raised above its own evidence
+        self.assertEqual(machine.regrade(self.gl("G2", own_lean=None))["contract:N4:c"], "G1")
+        # evidence the obligation names but grades.lock lacks counts as G1
+        g = self.gl("G2")
+        del g["obligations"]["contract:N2:b"]
+        self.assertEqual(machine.regrade(g)["contract:N4:c"], "G1")
+
+    def test_withdrawal_may_not_unsettle_a_used_entry(self):
+        t = self.tree
+        t["nodes"]["N3"].update(status="leaf", impl={"kind": "leaf", "classes": ["p.Leaf"], "sources": [],
+                                                     "uses": {self.F: "N1"}})
+        canon.dump(self.run_.p("tree.lock"), t)
+        with self.assertRaises(machine.Rejected) as e:
+            machine._withdraw(self.run_, "N1", "climb")
+        self.assertEqual(e.exception.gate, "uses")
+        self.assertIn("N3 calls p.U.f(I)I", e.exception.detail)
+        # the same for a withdrawal below the settling node (N2 under N1)
+        t["nodes"]["N2"]["status"] = "frozen"
+        t["nodes"]["N2"].update(glue={"classes": [], "sources": []}, split={"children": ["N7"]})
+        t["nodes"]["N7"] = {"parent": "N2", "status": "leaf", "interface": [], "contract": {},
+                            "impl": {"kind": "leaf", "classes": ["p.UImpl"], "sources": []}}
+        canon.dump(self.run_.p("tree.lock"), t)
+        with self.assertRaises(machine.Rejected) as e:
+            machine._withdraw(self.run_, "N2", "revisit")
+        self.assertIn("N3 calls p.U.f(I)I", e.exception.detail)
+
+
 class GithubMergeGate(unittest.TestCase):
     def setUp(self):
         import subprocess

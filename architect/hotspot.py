@@ -219,6 +219,20 @@ def constructor_types(classes_dir, cls):
     return types
 
 
+def superclass(dirs, cls):
+    """The superclass of `cls`, read with javap from the first of `dirs` that has its class
+    file; None for a class in none of them (a JDK class) or for java.lang.Object's subclasses."""
+    for d in dirs:
+        f = os.path.join(d, cls.replace(".", os.sep) + ".class")
+        if os.path.exists(f):
+            rc, out = _run(["javap", f])
+            if rc:
+                raise GateError(f"javap failed on {f}:\n{out}")
+            m = re.search(r"\bclass\s+[\w.$]+(?:<[^{]*?>)?\s+extends\s+([\w.$]+)", out)
+            return m.group(1) if m and m.group(1) != "java.lang.Object" else None
+    return None
+
+
 def is_throwable(classes_dir, cls):
     """Whether `cls` (in the unpacked subject `classes_dir`, or the JDK) extends Throwable,
     read from the class files' superclass chain with javap."""
@@ -345,11 +359,13 @@ def _canonical_offsets(lines):
     return out
 
 
-def references(classes_dir, cls, methods=None):
+def references(classes_dir, cls, methods=None, typed=False):
     """What a class's bytecode refers to, as {(method, owner, member)}: invocations, field
     accesses, `new`, casts, instanceof and class constants (ldc). `member` is the method or
     field name ("" for a class reference). With `methods` (names with descriptors,
-    'name(desc)ret') only those methods are looked at."""
+    'name(desc)ret') only those methods are looked at. With `typed`, each is
+    (method, owner, member, op) and a method's member carries its descriptor ('exp(D)D'),
+    so one overload can be told from another."""
     out = _javap(os.path.join(classes_dir, cls.replace(".", os.sep) + ".class"))
     refs, current, sig_next = set(), None, False
     for line in out.splitlines():
@@ -383,6 +399,8 @@ def references(classes_dir, cls, methods=None):
                 owner, member = name_part.rsplit(".", 1)
             else:
                 owner, member = cls.replace(".", "/"), name_part
+            if typed and kind in ("Method", "InterfaceMethod") and ":" in target:
+                member = member.strip('"') + target.split(":", 1)[1]
         owner = owner.strip('"')
         member = member.strip('"')
         if owner.startswith("["):
@@ -390,7 +408,7 @@ def references(classes_dir, cls, methods=None):
             if not owner.startswith("L"):
                 continue
             owner = owner[1:].rstrip(";")
-        refs.add((current, owner.replace("/", "."), member))
+        refs.add((current, owner.replace("/", "."), member) + ((op,) if typed else ()))
     return refs
 
 
