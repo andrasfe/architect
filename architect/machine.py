@@ -2301,9 +2301,11 @@ def evidence(run, gates_=None, slice_=DEFAULT_MODEL_SLICE):
                     raise Rejected("contract", {o["node"]: "its contract no longer holds on HotSpot in the current hybrid"})
         m_of = _model_nodes(run, ins, tree, sorted(hs_of, key=_idkey), classes)
         for key, o in todo:
-            hs, m = hs_of[o["node"]], m_of[o["node"]]
-            g = grades.grade_of({"hotspot": hs, "model": m, "lean_universal": {"status": o["gates"].get("lean")}})
-            o["gates"]["model"] = m["status"]
+            o["gates"]["model"] = m_of[o["node"]]["status"]
+        # each grade as regrade computes it: from the recorded gates, capped by settled entries it uses
+        capped = _capped(gl, {k: _own_grade(o) for k, o in gl["obligations"].items()})
+        for key, o in todo:
+            hs, g = hs_of[o["node"]], capped[key]
             if grades.ge(o["grade"], g):
                 continue
             raised[key] = [o["grade"], g]
