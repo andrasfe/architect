@@ -375,7 +375,8 @@
     "org.apache.commons.math3.linear.AbstractRealMatrix.setColumn(I[D)V",
     "org.apache.commons.math3.linear.AbstractRealMatrix.setColumnMatrix(ILorg/apache/commons/math3/linear/RealMatrix;)V",
     "org.apache.commons.math3.linear.AbstractRealMatrix.setRow(I[D)V",
-    "org.apache.commons.math3.linear.AbstractRealMatrix.setRowMatrix(ILorg/apache/commons/math3/linear/RealMatrix;)V"
+    "org.apache.commons.math3.linear.AbstractRealMatrix.setRowMatrix(ILorg/apache/commons/math3/linear/RealMatrix;)V",
+    "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;"
   ],
   "exceptions": [
     "org.apache.commons.math3.exception.MathArithmeticException",

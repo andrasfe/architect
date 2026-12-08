@@ -113,6 +113,10 @@
       "cases": "harvest/waves/W34/cases.json",
       "oracle_class": "examples.math3.w34.PutOracle"
     },
+    "W35": {
+      "cases": "harvest/waves/W35/cases.json",
+      "oracle_class": "examples.math3.w35.PowOracle"
+    },
     "W4": {
       "cases": "harvest/waves/W4/cases.json",
       "oracle_class": "examples.math3.w4.ComplexOracle"
@@ -1480,6 +1484,29 @@
       "lean": "harvest/waves/W34/statements/R147.lean",
       "oracle_sources": [
         "harvest/waves/W34/oracle/examples/math3/w34/PutOracle.java"
+      ]
+    },
+    "R148": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W7/lean/Mat.lean",
+        "harvest/waves/W32/lean/Grid.lean",
+        "harvest/waves/W35/lean/MatPow.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;"
+      ],
+      "evidence": [
+        "E3401"
+      ],
+      "group": "W35",
+      "lean": "harvest/waves/W35/statements/R148.lean",
+      "oracle_sources": [
+        "harvest/waves/W35/oracle/examples/math3/w35/PowOracle.java"
       ]
     },
     "R15": {

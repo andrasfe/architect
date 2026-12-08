@@ -8,6 +8,15 @@
     "open": "getNorm where the column and row readings differ (either is allowed); getFrobeniusNorm where a square of finite entries overflows or underflows (any double >= 0, not NaN); receivers of another class",
     "value": "pinned bit for bit (Double.equals): element-wise results, left-to-right sums from 0; getNorm only where the code's column sums and the Javadoc's row sums agree; getFrobeniusNorm except where a square overflows or underflows"
   },
+  "AbstractRealMatrix power (W35)": {
+    "arguments": "pinned: the receiver left as it was",
+    "effects": "none",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: NotPositiveException for p < 0, then NonSquareMatrixException",
+    "identity": "observed: the result is a fresh matrix sharing no row with the receiver",
+    "open": "a receiver of another class",
+    "value": "pinned: the entries of the result in the original's order of squarings and products (Double.equals, so NaN payloads are free)"
+  },
   "AbstractRealMatrix setters (W34)": {
     "arguments": "pinned: the argument array or matrix (of any class, read through its observers) left as it was; no other array changes; nothing changes when the call throws",
     "effects": "none",

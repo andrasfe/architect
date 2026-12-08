@@ -36,6 +36,18 @@ def java_version():
 
 # ---------------------------------------------------------------- pinned inputs
 
+def _retry_delay(err, attempt):
+    """Seconds to wait before retrying a download: what a rate-limiting server asks for
+    (HTTP 429 or 503 with Retry-After, capped at 5 minutes), at least 30 s, doubling, for those;
+    1, 2, 4, 8 s for other errors."""
+    code = getattr(err, "code", None)
+    if code in (429, 503):
+        after = (getattr(err, "headers", None) or {}).get("Retry-After", "")
+        wait = int(after) if str(after).strip().isdigit() else 30 * 2 ** attempt
+        return min(max(wait, 30), 300)
+    return 2 ** attempt
+
+
 def fetch(cache, item):
     """Download a pinned input once; refuse it unless its SHA-256 matches."""
     path = os.path.join(cache, "inputs", item["sha256"][:16], os.path.basename(item["url"]))
@@ -48,10 +60,10 @@ def fetch(cache, item):
                 with urllib.request.urlopen(req, timeout=300) as r, open(tmp, "wb") as f:
                     shutil.copyfileobj(r, f)
                 break
-            except OSError:
+            except OSError as e:
                 if attempt == 4:
                     raise
-                time.sleep(2 ** attempt)
+                time.sleep(_retry_delay(e, attempt))
         os.replace(tmp, path)
     got = canon.sha256_file(path)
     if got != item["sha256"]:

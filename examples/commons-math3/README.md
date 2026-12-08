@@ -41,6 +41,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W32 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: scalarAdd, scalarMultiply, transpose, getNorm, getFrobeniusNorm, getTrace, isSquare, getRow, getColumn | 9 | N65, split: N66 `Grids` |
 | W33 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: getSubMatrix and copySubMatrix by ranges and by selections, getRowMatrix, getColumnMatrix | 6 | N67, split: N68 `Blocks` |
 | W34 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: setRow, setColumn, setRowMatrix, setColumnMatrix | 4 | N69, split: N70 `Writes` |
+| W35 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: power | 1 | N71, split: N72 `Squarings` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -713,6 +714,25 @@ shape checks, and asks one child with no state, N70 `Writes`, to write a row or 
 through the matrix's `setEntry`. setRowMatrix and setColumnMatrix read their argument with
 `getEntry` into a fresh array before writing. No change where the roots pin behaviour (69522 cases
 compared with the original, no difference).
+
+## Wave W35 (`waves/W35/`, split `scripted/N71-propose/`)
+
+`power(p)` of `AbstractRealMatrix` on an `Array2DRowRealMatrix`. R148 (E3401) pins
+`NotPositiveException` for p < 0, then `NonSquareMatrixException`, then a fresh matrix
+holding the identity (p = 0), a copy (p = 1), or the products in the original's order: the
+squares A^(2^i) up to the highest set bit of p - 1, then A times the squares for those bits
+from the highest down, each product summed from 0.0 in index order. The Javadoc names no
+order, and floating-point products are not associative, so the order is part of the value.
+NaN payloads are free (a NaN entry's sign bit depends on which NaN operand IEEE arithmetic
+passes on; growing the wave already found 28 cases where the system so far and the
+original differ only there). The split keeps both checks in
+the glue (`PowWording`), reads the receiver once with `getData()`, and asks one child with
+no state, N72 `Squarings`, for the same squarings and products on `double[][]` and to fill
+the result matrix (its contract states `fill` as the row-major `setEntry` calls, so it holds
+for any matrix class). Changes only for receiver classes the roots leave open (p = 0 now
+gives an identity of the receiver's own class; an empty receiver throws from `createMatrix`).
+No change where the roots pin behaviour (70858 cases compared with the original, no
+difference).
 
 ## Wave W32 (`waves/W32/`, split `scripted/N65-propose/`)
 
