@@ -48,6 +48,16 @@ nogoods, budgets, climb, revisit, the set of legal actions):
   architect never changes jvm2lean. It probes the pinned checkout for each capability it
   needs; a gate whose capability is missing reports its obligation as unverified (G1) with
   the jvm2lean issue that would supply it. When an issue lands, move the pin.
+* **jvm2lean's model, for G2** (`architect/model.py`, `harness/jvm2lean/`): once a run
+  enables it (`architect evidence`, which `architect run` does where it can), every step
+  converts the hybrid with jvm2lean's converter and runs the same cases architect checks a
+  contract on twice: on HotSpot (JDK 25.0.2, the JDK the model is of, the way jvm2lean's
+  harness runs a case) and in jvm2lean's model of the JVM (`jvmrun`). Outcomes are compared
+  with jvm2lean's own rule (returned values, exceptions, the arguments afterwards, the
+  standard streams), and the contract's oracle must hold on the same JVM. An obligation whose
+  every admitted case agrees is G2 on that sample; a case the model does not support, that
+  depends on the environment, or that runs out of fuel leaves it G1, with the reason
+  recorded. `scripts/setup-jvm2lean.sh` sets jvm2lean up at the pin (Linux x86_64; CI does).
 
 ## The worked example
 
@@ -76,6 +86,8 @@ python3 -m architect demo            # the example end to end in a scratch direc
 python3 -m architect demo --climb    # the variant with a too-weak contract and a climb (~60 s)
 python3 -m architect capabilities    # what the pinned jvm2lean provides here
 python3 -m unittest discover -s tests
+scripts/setup-jvm2lean.sh && . ~/.cache/architect-jvm2lean/env.sh   # jvm2lean at the pin, for G2
+python3 -m unittest tests.test_model -v                               # ... and the model gate's test
 ```
 
 Requirements: Python 3.11+, a JDK (javac, javap; 21 or later), and network access to Maven
@@ -84,14 +96,16 @@ Central once (the pinned jars are cached in `.cache/`, checked by SHA-256).
 ## What it does not do yet
 
 * **Lean.** Nothing is elaborated or proved: statements are sketches whose digests are
-  pinned over their source (an interim for DESIGN.md §6.1's elaborated-term digest). The
-  composition, contract and end-to-end proofs, and the model-vs-HotSpot comparison, report
-  "unavailable" with the jvm2lean issues they wait for (#1, #2, #3, #5, #6, #8, #9, #10).
-  So every grade in the example is G1: HotSpot agreeing is recorded, but it is not G2
-  without the model.
-* **HotSpot here is not the pinned JDK.** jvm2lean's model is of JDK 25.0.2 on macOS arm64;
-  the checks run on whatever JDK is installed. JDK evidence (E8) is only checked on the
-  pinned JDK.
+  pinned over their source (an interim for DESIGN.md §6.1's elaborated-term digest), and
+  the sketches of the existing runs do not elaborate against jvm2lean's `JVM` library. The
+  composition, contract and end-to-end proofs report "unavailable" with the jvm2lean issues
+  they wait for (#1, #2, #3, #6, #8, #9, #10). So no grade is above G2.
+* **The model gate's platform.** jvm2lean's own pipeline runs on macOS arm64; architect runs
+  its model gate on Linux x86_64 with JDK 25.0.2: the converted program holds this JDK's own
+  classes and HotSpot is this JDK, so both machines run the same class files, and the system
+  is recorded with every result. A case that reaches a native method the model has only for
+  macOS is reported unsupported (G1), never approximated. architect's own HotSpot checks run
+  on whatever JDK is installed; JDK evidence (E8) is only checked on the pinned JDK.
 * The explanation of a counterexample is derived automatically (`architect explain`, §14.2),
   on HotSpot. The explanation of a failed proof needs Lean and is not. Nothing checks that
   the climb target's own contract allows the fix (§14.3 steps 2 and 3).

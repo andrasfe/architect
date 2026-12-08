@@ -26,11 +26,15 @@ approved what in `roots.lock` and `runlog.jsonl`; nobody signs anything. Read th
 | 11 | only on a run that opted into a person's sign-off (`human_gate` in `run.json`) | stop; tell the person what `next` printed. Never sign for them |
 | 12 | a node's budget is spent | stop; report what the run reached |
 | 20 | a gate rejected your work (state unchanged) | read the reasons (`--json`, and `nodes/<id>/work/check.json`), fix, `submit` again |
-| 1 | an error (tool missing, broken file, roots changed after split work began) | report it; do not work around it |
+| 1 | an error (tool missing, broken file, roots changed after split work began) | report it; do not work around it. A run that uses jvm2lean's model on a machine without it: run `scripts/setup-jvm2lean.sh` and `. ~/.cache/architect-jvm2lean/env.sh` |
 
 To widen the system, write a wave and run `architect grow <wave-dir>` (AGENTS.md): it adds
 boundary entries and root statements, and a new open node for them. Never edit
 `boundary.json` or `harvest/` by hand.
+
+jvm2lean's model gate (G2) is part of every step once a run uses it: `architect evidence`
+(done by `run` wherever `architect capabilities` says the model gate runs) enables it and
+raises grades in place; it never lowers one. Set it up with `scripts/setup-jvm2lean.sh`.
 
 `architect check <node>` runs the same gates as `submit` without changing anything: use it
 while you iterate. `architect scan <node>` lists the concerns in the old code under a node
