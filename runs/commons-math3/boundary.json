@@ -384,7 +384,16 @@
     "org.apache.commons.math3.util.FastMath.log1p(D)D",
     "org.apache.commons.math3.util.FastMath.pow(DD)D",
     "org.apache.commons.math3.util.FastMath.pow(DI)D",
-    "org.apache.commons.math3.util.FastMath.pow(DJ)D"
+    "org.apache.commons.math3.util.FastMath.pow(DJ)D",
+    "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+    "org.apache.commons.math3.linear.AbstractRealMatrix.add(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;",
+    "org.apache.commons.math3.linear.AbstractRealMatrix.equals(Ljava/lang/Object;)Z",
+    "org.apache.commons.math3.linear.AbstractRealMatrix.hashCode()I",
+    "org.apache.commons.math3.linear.AbstractRealMatrix.multiply(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;",
+    "org.apache.commons.math3.linear.AbstractRealMatrix.preMultiply(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;",
+    "org.apache.commons.math3.linear.AbstractRealMatrix.setColumnVector(ILorg/apache/commons/math3/linear/RealVector;)V",
+    "org.apache.commons.math3.linear.AbstractRealMatrix.setRowVector(ILorg/apache/commons/math3/linear/RealVector;)V",
+    "org.apache.commons.math3.linear.AbstractRealMatrix.subtract(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;"
   ],
   "exceptions": [
     "org.apache.commons.math3.exception.MathArithmeticException",

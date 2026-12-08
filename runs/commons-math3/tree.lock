@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "hybrid": 71,
+  "hybrid": 75,
   "nodes": {
     "N0": {
       "contract": {
@@ -60,7 +60,11 @@
           "R145",
           "R146",
           "R147",
+          "R148",
+          "R149",
           "R15",
+          "R150",
+          "R151",
           "R16",
           "R17",
           "R18",
@@ -297,8 +301,10 @@
         "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.subtract(DLorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
         "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.subtract(Lorg/apache/commons/math3/geometry/Vector;)Lorg/apache/commons/math3/geometry/euclidean/twod/Vector2D;",
         "org.apache.commons.math3.geometry.euclidean.twod.Vector2D.toArray()[D",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.add(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;",
         "org.apache.commons.math3.linear.AbstractRealMatrix.copySubMatrix(IIII[[D)V",
         "org.apache.commons.math3.linear.AbstractRealMatrix.copySubMatrix([I[I[[D)V",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.equals(Ljava/lang/Object;)Z",
         "org.apache.commons.math3.linear.AbstractRealMatrix.getColumn(I)[D",
         "org.apache.commons.math3.linear.AbstractRealMatrix.getColumnMatrix(I)Lorg/apache/commons/math3/linear/RealMatrix;",
         "org.apache.commons.math3.linear.AbstractRealMatrix.getFrobeniusNorm()D",
@@ -308,13 +314,20 @@
         "org.apache.commons.math3.linear.AbstractRealMatrix.getSubMatrix(IIII)Lorg/apache/commons/math3/linear/RealMatrix;",
         "org.apache.commons.math3.linear.AbstractRealMatrix.getSubMatrix([I[I)Lorg/apache/commons/math3/linear/RealMatrix;",
         "org.apache.commons.math3.linear.AbstractRealMatrix.getTrace()D",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.hashCode()I",
         "org.apache.commons.math3.linear.AbstractRealMatrix.isSquare()Z",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.multiply(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.preMultiply(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;",
         "org.apache.commons.math3.linear.AbstractRealMatrix.scalarAdd(D)Lorg/apache/commons/math3/linear/RealMatrix;",
         "org.apache.commons.math3.linear.AbstractRealMatrix.scalarMultiply(D)Lorg/apache/commons/math3/linear/RealMatrix;",
         "org.apache.commons.math3.linear.AbstractRealMatrix.setColumn(I[D)V",
         "org.apache.commons.math3.linear.AbstractRealMatrix.setColumnMatrix(ILorg/apache/commons/math3/linear/RealMatrix;)V",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.setColumnVector(ILorg/apache/commons/math3/linear/RealVector;)V",
         "org.apache.commons.math3.linear.AbstractRealMatrix.setRow(I[D)V",
         "org.apache.commons.math3.linear.AbstractRealMatrix.setRowMatrix(ILorg/apache/commons/math3/linear/RealMatrix;)V",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.setRowVector(ILorg/apache/commons/math3/linear/RealVector;)V",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.subtract(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;",
         "org.apache.commons.math3.linear.AbstractRealMatrix.transpose()Lorg/apache/commons/math3/linear/RealMatrix;",
         "org.apache.commons.math3.linear.Array2DRowRealMatrix.add(Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;)Lorg/apache/commons/math3/linear/Array2DRowRealMatrix;",
         "org.apache.commons.math3.linear.Array2DRowRealMatrix.addToEntry(IID)V",
@@ -601,7 +614,9 @@
           "N65",
           "N67",
           "N69",
-          "N71"
+          "N71",
+          "N73",
+          "N75"
         ],
         "digest": "2d11daf7f8d8256316c666cda14025314f649505b01b1604015b0a5a28fccfd8",
         "proposal": "nodes/N0/records/30b222c5c2462b0d"
@@ -6765,6 +6780,376 @@
         "org.apache.commons.math3.util.ExpLog.pow(DJ)D"
       ],
       "parent": "N71",
+      "status": "leaf"
+    },
+    "N73": {
+      "contract": {
+        "cases": "harvest/waves/W35/cases.json",
+        "check_digest": "66f8eac3423996111f84b51053899f3df780384ef968483d17060cb1ab909fb5",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W32/lean/Grid.lean",
+          "harvest/waves/W35/lean/MatPow.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W7/lean/Mat.lean",
+          "harvest/waves/W8/lean/Arr.lean"
+        ],
+        "digest": "4bcf3d60b8d1ea3abb8dcaa8c99d537831863eec3bb1b5e624fba13d6fbecb08",
+        "kind": "child",
+        "lean": "harvest/waves/W35/statements/R148.lean",
+        "oracle_class": "examples.math3.w35.PowOracle",
+        "oracle_sources": [
+          "harvest/waves/W35/oracle/examples/math3/w35/PowOracle.java"
+        ],
+        "statements": [
+          "R148"
+        ]
+      },
+      "extension": [
+        "R148"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "env:clock",
+          "env:default-locale",
+          "env:identity-hash",
+          "env:randomness",
+          "serialization:java-serialization",
+          "static:org.apache.commons.math3.analysis.differentiation.DSCompiler.compilers",
+          "static:org.apache.commons.math3.analysis.solvers.AllowedSolution.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$BaseSecantSolver$Method",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$Method.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BracketingNthOrderBrentSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.distribution.ExponentialDistribution.EXPONENTIAL_SA_QI",
+          "static:org.apache.commons.math3.distribution.SaddlePointExpansion.EXACT_STIRLING_ERRORS",
+          "static:org.apache.commons.math3.ode.events.FilterType$3.$SwitchMap$org$apache$commons$math3$ode$events$Transformer",
+          "static:org.apache.commons.math3.ode.events.Transformer.$VALUES",
+          "static:org.apache.commons.math3.ode.nonstiff.DormandPrince853StepInterpolator.D",
+          "static:org.apache.commons.math3.random.MersenneTwister.MAG01",
+          "static:org.apache.commons.math3.special.BesselJ.FACT",
+          "static:org.apache.commons.math3.special.Beta.DELTA",
+          "static:org.apache.commons.math3.special.Gamma.LANCZOS",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$EstimationType.$VALUES",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Quantiles$1.$SwitchMap$org$apache$commons$math3$stat$descriptive$rank$Percentile$EstimationType",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Quantiles$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.ranking.NaNStrategy.$VALUES",
+          "static:org.apache.commons.math3.util.CombinatoricsUtils.FACTORIALS",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_INT_A",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_INT_B",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.LN_MANT_A",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.LN_MANT_B",
+          "static:org.apache.commons.math3.util.ExpLog.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.util.ExpLog.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.CBRTTWO",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.EIGHTHS",
+          "static:org.apache.commons.math3.util.FastMath.PI_O_4_BITS",
+          "static:org.apache.commons.math3.util.FastMath.RECIP_2PI",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_B",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$1.$SwitchMap$org$apache$commons$math3$util$ResizableDoubleArray$ExpansionMode",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$ExpansionMode.$VALUES",
+          "sync:instance:org.apache.commons.math3.random.SynchronizedRandomGenerator",
+          "sync:instance:org.apache.commons.math3.stat.descriptive.SynchronizedSummaryStatistics",
+          "sync:instance:org.apache.commons.math3.util.ResizableDoubleArray",
+          "sync:unknown"
+        ],
+        "network": [],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [
+          "org.apache.commons.math3.linear.PowWording"
+        ],
+        "rewrites": {
+          "org.apache.commons.math3.linear.AbstractRealMatrix": {
+            "public RealMatrix power(final int p)": "if (p < 0) {\n    throw new org.apache.commons.math3.exception.NotPositiveException(PowWording.NOT_POSITIVE_EXPONENT, p);\n}\nif (!isSquare()) {\n    throw new NonSquareMatrixException(getRowDimension(), getColumnDimension());\n}\nfinal int n = getRowDimension();\nreturn Squarings.fill(createMatrix(n, n), Squarings.power(getData(), p));"
+          }
+        },
+        "source_digests": {
+          "nodes/N73/glue/glue/PowWording.java": "de26b42a9f244cc19e1e7c900dccdd03fda96831eb19c7163e74525465110b0b"
+        },
+        "sources": [
+          "nodes/N73/glue/glue/PowWording.java"
+        ]
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N74"
+        ],
+        "digest": "21ebb3abce6683154123787a56239c32f1e0a5d5f674a49aeeb007c2f2082176",
+        "proposal": "nodes/N73/records/902821c17475db12"
+      },
+      "status": "frozen"
+    },
+    "N74": {
+      "contract": {
+        "cases": "nodes/N74/contract/contracts/children.cases.json",
+        "check_digest": "c752c85b1cb360a989eca7279cde0bdca36a581e3b9117ebf0ed608e45a29c6d",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W7/lean/Mat.lean",
+          "harvest/waves/W32/lean/Grid.lean",
+          "harvest/waves/W33/lean/Sub.lean",
+          "harvest/waves/W34/lean/Puts.lean",
+          "harvest/waves/W35/lean/MatPow.lean"
+        ],
+        "digest": "077be8b96df0e8bdeab83889395b8b9dcf8f4f31850d178ebe37b4685880ef24",
+        "kind": "child",
+        "lean": "nodes/N74/contract/contracts/Squarings.lean",
+        "oracle_class": "examples.math3.w35.ChildOracle",
+        "oracle_sources": [
+          "nodes/N74/contract/contracts/ChildOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.linear.Squarings"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N74/impl/witness/Squarings.java": "d3b7f5ebb5cc9b0b1b9566c3e278d8fa5d1a44fad1c1d26d2ebeea3eacd44507"
+        },
+        "sources": [
+          "nodes/N74/impl/witness/Squarings.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+        "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;"
+      ],
+      "parent": "N73",
+      "status": "leaf"
+    },
+    "N75": {
+      "contract": {
+        "cases": "harvest/waves/W36/cases.json",
+        "check_digest": "5d55f47b2e1200f3e85720a305c196528aa5f40f30eaa6b802460aecab2f78cf",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W32/lean/Grid.lean",
+          "harvest/waves/W33/lean/Sub.lean",
+          "harvest/waves/W34/lean/Puts.lean",
+          "harvest/waves/W35/lean/MatPow.lean",
+          "harvest/waves/W36/lean/MatOps.lean",
+          "harvest/waves/W36/statements/R150.lean",
+          "harvest/waves/W36/statements/R151.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W7/lean/Mat.lean",
+          "harvest/waves/W8/lean/Arr.lean"
+        ],
+        "digest": "d532b8e3721c7a020351459e8b4f0cfd2ac9cc8f52316763dfb525108b8a3403",
+        "kind": "child",
+        "lean": "harvest/waves/W36/statements/R149.lean",
+        "oracle_class": "examples.math3.w36.OpsOracle",
+        "oracle_sources": [
+          "harvest/waves/W36/oracle/examples/math3/w36/OpsOracle.java"
+        ],
+        "statements": [
+          "R149",
+          "R150",
+          "R151"
+        ]
+      },
+      "extension": [
+        "R149",
+        "R150",
+        "R151"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "env:clock",
+          "env:default-locale",
+          "env:identity-hash",
+          "env:randomness",
+          "serialization:java-serialization",
+          "static:org.apache.commons.math3.analysis.differentiation.DSCompiler.compilers",
+          "static:org.apache.commons.math3.analysis.solvers.AllowedSolution.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$BaseSecantSolver$Method",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$Method.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BracketingNthOrderBrentSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.distribution.ExponentialDistribution.EXPONENTIAL_SA_QI",
+          "static:org.apache.commons.math3.distribution.SaddlePointExpansion.EXACT_STIRLING_ERRORS",
+          "static:org.apache.commons.math3.ode.events.FilterType$3.$SwitchMap$org$apache$commons$math3$ode$events$Transformer",
+          "static:org.apache.commons.math3.ode.events.Transformer.$VALUES",
+          "static:org.apache.commons.math3.ode.nonstiff.DormandPrince853StepInterpolator.D",
+          "static:org.apache.commons.math3.random.MersenneTwister.MAG01",
+          "static:org.apache.commons.math3.special.BesselJ.FACT",
+          "static:org.apache.commons.math3.special.Beta.DELTA",
+          "static:org.apache.commons.math3.special.Gamma.LANCZOS",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$EstimationType.$VALUES",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Quantiles$1.$SwitchMap$org$apache$commons$math3$stat$descriptive$rank$Percentile$EstimationType",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Quantiles$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.ranking.NaNStrategy.$VALUES",
+          "static:org.apache.commons.math3.util.CombinatoricsUtils.FACTORIALS",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_INT_A",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_INT_B",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.LN_MANT_A",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.LN_MANT_B",
+          "static:org.apache.commons.math3.util.ExpLog.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.util.ExpLog.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.CBRTTWO",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.EIGHTHS",
+          "static:org.apache.commons.math3.util.FastMath.PI_O_4_BITS",
+          "static:org.apache.commons.math3.util.FastMath.RECIP_2PI",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_B",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$1.$SwitchMap$org$apache$commons$math3$util$ResizableDoubleArray$ExpansionMode",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$ExpansionMode.$VALUES",
+          "sync:instance:org.apache.commons.math3.random.SynchronizedRandomGenerator",
+          "sync:instance:org.apache.commons.math3.stat.descriptive.SynchronizedSummaryStatistics",
+          "sync:instance:org.apache.commons.math3.util.ResizableDoubleArray",
+          "sync:unknown"
+        ],
+        "network": [],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [
+          "org.apache.commons.math3.linear.PairWording"
+        ],
+        "rewrites": {
+          "org.apache.commons.math3.linear.AbstractRealMatrix": {
+            "public RealMatrix add(RealMatrix m)": "if ((getRowDimension() != m.getRowDimension()) ||\n    (getColumnDimension() != m.getColumnDimension())) {\n    throw new MatrixDimensionMismatchException(getRowDimension(), getColumnDimension(),\n                                               m.getRowDimension(), m.getColumnDimension());\n}\nreturn Pairwise.fill(createMatrix(getRowDimension(), getColumnDimension()),\n                     Pairwise.plus(Pairwise.read(this), Pairwise.read(m)));",
+            "public RealMatrix multiply(final RealMatrix m)": "if (getColumnDimension() != m.getRowDimension()) {\n    throw new org.apache.commons.math3.exception.DimensionMismatchException(getColumnDimension(), m.getRowDimension());\n}\nreturn Pairwise.fill(createMatrix(getRowDimension(), m.getColumnDimension()),\n                     Pairwise.times(Pairwise.read(this), Pairwise.read(m)));",
+            "public RealMatrix preMultiply(final RealMatrix m)": "return m.multiply(this);",
+            "public RealMatrix subtract(final RealMatrix m)": "if ((getRowDimension() != m.getRowDimension()) ||\n    (getColumnDimension() != m.getColumnDimension())) {\n    throw new MatrixDimensionMismatchException(getRowDimension(), getColumnDimension(),\n                                               m.getRowDimension(), m.getColumnDimension());\n}\nreturn Pairwise.fill(createMatrix(getRowDimension(), getColumnDimension()),\n                     Pairwise.minus(Pairwise.read(this), Pairwise.read(m)));",
+            "public boolean equals(final Object object)": "if (object == this) {\n    return true;\n}\nif (!(object instanceof RealMatrix)) {\n    return false;\n}\nfinal RealMatrix m = (RealMatrix) object;\nif (m.getColumnDimension() != getColumnDimension() || m.getRowDimension() != getRowDimension()) {\n    return false;\n}\nif (getRowDimension() == 0 || getColumnDimension() == 0) {\n    return true;\n}\nreturn Pairwise.same(Pairwise.read(this), Pairwise.read(m));",
+            "public int hashCode()": "final int nRows = getRowDimension();\nfinal int nCols = getColumnDimension();\nreturn Pairwise.hash(nRows, nCols, (nRows == 0 || nCols == 0) ? new double[nRows][0] : Pairwise.read(this));",
+            "public void setColumnVector(final int column, final RealVector vector)": "if (column < 0 || column >= getColumnDimension()) {\n    throw new org.apache.commons.math3.exception.OutOfRangeException(PairWording.COLUMN_INDEX, column, 0, getColumnDimension() - 1);\n}\nfinal int nRows = getRowDimension();\nif (vector.getDimension() != nRows) {\n    throw new MatrixDimensionMismatchException(vector.getDimension(), 1, nRows, 1);\n}\nPairwise.putColumn(this, column, Pairwise.readVector(vector));",
+            "public void setRowVector(final int row, final RealVector vector)": "if (row < 0 || row >= getRowDimension()) {\n    throw new org.apache.commons.math3.exception.OutOfRangeException(PairWording.ROW_INDEX, row, 0, getRowDimension() - 1);\n}\nfinal int nCols = getColumnDimension();\nif (vector.getDimension() != nCols) {\n    throw new MatrixDimensionMismatchException(1, vector.getDimension(), 1, nCols);\n}\nPairwise.putRow(this, row, Pairwise.readVector(vector));"
+          }
+        },
+        "source_digests": {
+          "nodes/N75/glue/glue/PairWording.java": "eed8822583c016a6e00a078c7231e6225cb17ecaea59f4d4addbc402fa0424bc"
+        },
+        "sources": [
+          "nodes/N75/glue/glue/PairWording.java"
+        ]
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.linear.AbstractRealMatrix.add(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.equals(Ljava/lang/Object;)Z",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.hashCode()I",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.multiply(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.preMultiply(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.setColumnVector(ILorg/apache/commons/math3/linear/RealVector;)V",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.setRowVector(ILorg/apache/commons/math3/linear/RealVector;)V",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.subtract(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N76"
+        ],
+        "digest": "280bbb98eb60626bd6a9f593aaa9256941f53c658e1c673207f0bc5109423280",
+        "proposal": "nodes/N75/records/9559bce3159cab47"
+      },
+      "status": "frozen"
+    },
+    "N76": {
+      "contract": {
+        "cases": "nodes/N76/contract/contracts/children.cases.json",
+        "check_digest": "7d1b5140c4205331feab02a7d6bad9fa8b4b0408de665de099c58f98135b7b64",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W7/lean/Mat.lean",
+          "harvest/waves/W32/lean/Grid.lean",
+          "harvest/waves/W33/lean/Sub.lean",
+          "harvest/waves/W34/lean/Puts.lean",
+          "harvest/waves/W35/lean/MatPow.lean",
+          "harvest/waves/W36/lean/MatOps.lean"
+        ],
+        "digest": "d76ec10708aec3b4b744c9ff189f686665274bbabb537baaebff7b97a412dd83",
+        "kind": "child",
+        "lean": "nodes/N76/contract/contracts/Pairwise.lean",
+        "oracle_class": "examples.math3.w36.ChildOracle",
+        "oracle_sources": [
+          "nodes/N76/contract/contracts/ChildOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.linear.Pairwise"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N76/impl/witness/Pairwise.java": "8ea5b6c67c5db347a06efe20bad3bf741da0b5c27c76f21758e4c31af33ff9e2"
+        },
+        "sources": [
+          "nodes/N76/impl/witness/Pairwise.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.linear.Pairwise.read(Lorg/apache/commons/math3/linear/RealMatrix;)[[D",
+        "org.apache.commons.math3.linear.Pairwise.readVector(Lorg/apache/commons/math3/linear/RealVector;)[D",
+        "org.apache.commons.math3.linear.Pairwise.plus([[D[[D)[[D",
+        "org.apache.commons.math3.linear.Pairwise.minus([[D[[D)[[D",
+        "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+        "org.apache.commons.math3.linear.Pairwise.same([[D[[D)Z",
+        "org.apache.commons.math3.linear.Pairwise.hash(II[[D)I",
+        "org.apache.commons.math3.linear.Pairwise.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.Pairwise.putRow(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+        "org.apache.commons.math3.linear.Pairwise.putColumn(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V"
+      ],
+      "parent": "N75",
       "status": "leaf"
     },
     "N8": {
