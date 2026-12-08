@@ -79,6 +79,10 @@ features this machine and pin have.
   and name every node whose contract the failing call passed through. architect then
   withdraws the split of their lowest common decomposed ancestor. It does not yet check §14.3's step "the ancestor's own contract
   allows the fix"; if that fails, the repeated climb is refused.
+* New code may call **settled entries** (static boundary entries of finished, frozen parts of
+  the tree, listed by `next` under `callable`), e.g. `FastMath.exp` once FastMath is done:
+  call them, never copy their code. A climb that would put old code back under such a call
+  is refused until it names the callers too (DESIGN.md §5.2a).
 * Lessons: `{"kind": "ban-contract", "nodes": ["N2"], "why": "..."}` bans that contract, by
   content, from every later split of the target. `{"kind": "same-child", "members": [...]}`
   keeps the named concerns (as listed under `owns`) in one child. Both are checked

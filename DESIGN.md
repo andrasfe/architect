@@ -504,7 +504,7 @@ The decomposer (an agent; nothing it writes is trusted) proposes:
 * children `N₁ … N_k`, each with an interface (method signatures and boundary-visible types)
   and a contract in the form of §3;
 * the glue: the new code of `N`, which implements `N`'s interface by calling the children's
-  interfaces only;
+  interfaces only (and settled entries elsewhere in the tree, §5.2a);
 * the glue invariant `I_N`: what holds for the children's pre-states whenever the glue calls
   them. It is the pre-state of the child contracts.
 
@@ -516,6 +516,55 @@ are mechanical.
 As a starting heuristic for where to cut, the decomposer can cluster the old classes by the
 call traces of the harvested tests, as Mono2Micro does for monolithic Java applications
 [Kal21]. A cluster is only a proposal. It is checked like any other.
+
+### 5.2a Calling settled entries
+
+New code above the frontier often needs a function that another part of the tree has already
+re-architected: a special function needs `FastMath.exp`, a distribution needs
+`Gamma.logGamma`. Copying that code into every leaf defeats the purpose of the process, and
+calling the old code would make the leaf an adapter. So glue and leaves may call one more
+kind of method: a **settled entry**. An entry `e` is settled for a caller at node `C` when
+
+1. `e` is a boundary entry that a root statement names, so its behaviour is pinned by
+   frozen statements over the boundary, for every environment;
+2. `e` is in the interface of a **closed** node `M`: a frozen split with nothing open below
+   it, so the code behind `e` is all new and all frozen;
+3. `M` is neither an ancestor nor a descendant of `C`, so `e` cannot run `C`'s own code and
+   the "uses" relation has no cycle;
+4. `e` is static and declared in its own class; glue of `M`'s subtree rewrote it, and no
+   other node's glue did (its bytecode differs from the original's, recompiled by the same
+   `javac`); and its code in the hybrid calls nothing but the new code of `M`'s subtree,
+   the types of their interfaces, the boundary's exceptions, the JDK and other settled
+   entries. Entries that call each other in a cycle are not admitted (a direct self-call
+   is). The static initialiser of `e`'s class and of its superclasses, which the first call
+   runs, must meet the same rule, apart from setting its own fields. All of this is checked
+   on class files, like the leaf shape.
+
+Instance methods are not admitted yet (a call on an object may dispatch to an override that
+is old code). A caller relies on `e`'s root statements and on the obligations of `M`'s
+subtree, not on what the old code did: the old code is no longer behind `e`. For a Lean proof
+(§5.3, §5.7) the statements of `e` are hypotheses the caller may use; on HotSpot the caller's
+checks run against `e`'s frozen implementation, which cannot change while the caller depends
+on it. Three rules make that last point hold:
+
+* **No withdrawal under a used entry.** A climb or revisit whose target is `M`, an ancestor
+  of `M` or a node below `M` would reopen part of `M`'s subtree; it is refused while new code
+  outside the withdrawn subtree calls `e`. The callers are found from the recorded uses and
+  from the class files of the current hybrid, so calls that older rules admit without
+  recording them (a method of a class the glue rewrites, or of an interface type) count too.
+  The climb must name the callers as well, so their lowest common ancestor is withdrawn with
+  them.
+* **No revival of a stale caller.** A split or leaf brought back by §14.4 keeps its calls
+  only if each entry is still settled for it, checked again on the new hybrid; otherwise the
+  split is refused.
+* **The concern scan stops at `e`** (§14.6): what `e` does is pinned by its roots, which
+  hold in every state the program reaches, so two siblings calling `e` do not couple through
+  `e`'s internal state any more than the roots allow. The entries a scan stopped at are listed
+  with it.
+
+What each node uses is recorded in `tree.lock` (`impl.uses`, `glue.uses`: entry to `M`), and
+the settled entries a node may call are part of the record key of its creative steps
+(§16.4), listed by `architect next` under `callable`.
 
 ### 5.3 Prove composition, with children abstract
 
@@ -867,6 +916,22 @@ A **realizability** obligation is only as strong as its witness's grade. A child
 frozen with a G3 or G2 witness is marked **provisional**: it is believed satisfiable but not
 proved so, and §14.1's argument holds for it only at that grade. It stays provisional until
 some witness of it, adapter or leaf, reaches G4.
+
+### 8.2a The grade of a caller of settled entries
+
+An obligation whose code calls a settled entry `e` (§5.2a) is graded no higher than the
+evidence for `e`. That evidence is the better of (a) the minimum grade of the live
+obligations of `M`'s subtree (its compositions and its leaves' contracts) and (b) the
+end-to-end grade of each root statement that pins `e`; for several statements the weakest
+counts. A network concern of `e` (§16.9) shows in `M`'s own obligations, which are G1, and
+so caps the caller through (a) unless `e`'s roots are proved end to end. Only the calls
+§5.2a admits are recorded and capped; calls that older rules already admitted (a method of
+a class the glue rewrites, or of an interface type) are guarded against withdrawal but not
+capped. The obligation records what it relies on (`uses` in `grades.lock`: each entry with
+its node and the obligation keys), and `regrade` recomputes the cap from those, so CI checks
+it like any other grade. Missing evidence counts as G1. The cap never makes a grade drop
+silently: the callee's grades are themselves under the ratchet and cannot drop, so the
+caller's cap can only rise with them.
 
 ### 8.3 The ratchet
 
