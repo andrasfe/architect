@@ -12,6 +12,7 @@ collections, with no threads or sockets, so jvm2lean's model runs all of it (G2)
 | wave | scope | entries | node |
 |---|---|---|---|
 | (harvest) | the option model: `Option` and its `Builder`, `OptionGroup`, `Options`, `OptionBuilder`, `PatternOptionBuilder` | 79 | N0, split: N1 `Names`, N2 `Patterns` |
+| W1 | the parsers (`DefaultParser`, `Parser` with Basic, Gnu and Posix flattening), `CommandLine` and its `Builder`, `TypeHandler` | 38 | N3, split: N4 `Tokens`, N5 `Required`, N6 `Lookup` |
 
 ## Inputs
 
@@ -52,3 +53,33 @@ HotSpot and jvm2lean's model); N0's composition is G1, because no Lean proof is 
 The run was harvested and split before `architect evidence` enabled the model gate: with the
 gate on, the first split of N0 would add a composition obligation (G1) to N0, whose roots are
 G2, and the ratchet refuses a node's grade to drop. Later waves are split with the gate on.
+
+## Wave W1: parsers, command lines, conversions (N3)
+
+R10 `DefaultParser.parse` and R11 `Parser.parse` (all four overloads each): a well-formed
+command line (every option one of the Options', by both names, with no more values than it
+takes; left-over arguments are pieces of tokens; everything after "--" is left over) or one of
+the ParseExceptions the Javadoc names, only under its condition, and in each case exactly the
+original's. R12 `flatten` of the three legacy parsers, R13 the queries of a `CommandLine`, R14
+its `Builder`, R15 and R16 `TypeHandler`. Left open: what the Options read after a parse (the
+legacy parsers write values into the Options' own options), a value getter called with a
+hyphenated name, `createValue` for a type outside `PatternOptionBuilder`'s, messages on
+standard error. 6,787 written-out cases (`tools/gen_w1.py`, which also writes `wave.json`).
+
+The split of N3 (`tools/mk_n3_proposal.py`) replaces DefaultParser's state machine, whose
+state sat in protected fields and whose token tests were private methods mixed into the
+dispatch, by a glue class `TokenParse` (one object per parse, one dispatch per token) over
+three direct leaves: N4 `Tokens` (strip, unquote, isArgument, longPrefix, isJavaProperty), N5
+`Required` (start, update, check, selected: required options and group selections) and N6
+`Lookup` (find, values, properties among a command line's options). The two legacy
+flattenings become functions in the glue class `LegacyTokens` (PosixParser's state no longer
+outlives a call), and four `CommandLine` queries delegate to `Lookup`. The original's failure
+on a token `-=value` (StringIndexOutOfBoundsException) is kept.
+
+Grades: R10-R14 and R16 are G2, R15 G1 (TypeHandler builds URLs: network code). N4-N6 are
+G1: the concern scan makes every boundary type live, and `CommandLine` is `Serializable`, so
+all its methods, and through `getParsedOptionValue` TypeHandler's URL code, count as reachable
+from any new code. Each child states those concerns; the URL caps it at G1. A narrower scan
+(marker interfaces such as `Serializable` give the JDK no methods to call back) would lift
+this, but it changes the scan of 117 classes of the Commons Math run, so it waits for a new
+scan version.
