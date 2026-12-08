@@ -251,7 +251,43 @@ def methods_code(classes_dir, cls):
             continue
         if current in code:
             code[current].append(_strip_pool(s))
-    return {k: "\n".join(_canonical_offsets(v)) for k, v in code.items()}
+    anon = _anon_names(classes_dir, cls)
+    return {k: anon("\n".join(_canonical_offsets(v))) for k, v in code.items()}
+
+
+def _anon_names(classes_dir, cls, depth=0, self_name=None):
+    """A function that replaces each reference to an anonymous class of `cls` (Outer$1,
+    Outer$2$1, ...) by a digest of that class's own bytecode, nested anonymous classes
+    included. javac numbers anonymous classes in source order, so rewriting one method that
+    drops or adds one renames those of the methods after it; their code is the same. A method
+    that comes to use anonymous-class code that differs still differs, since the digest is of
+    the code. String constants (javap's `// String` comments) are left as they are."""
+    slash = cls.replace(".", "/")
+    pat = re.compile("(" + re.escape(slash) + "|" + re.escape(cls) + r")((?:\$\d+)+)\b")
+    memo = {}
+
+    def digest(suffix):
+        if suffix not in memo:
+            name = slash + suffix
+            path = os.path.join(classes_dir, name.replace("/", os.sep) + ".class")
+            if name == self_name:
+                memo[suffix] = "$SELF"
+            elif depth > 6 or not os.path.exists(path):
+                memo[suffix] = "$?" + suffix
+            else:
+                text = "\n".join(_strip_pool(l.strip()) for l in _javap(path).splitlines()
+                                  if not l.startswith("Compiled from"))
+                text = _anon_names(classes_dir, cls, depth + 1, name)(text)
+                memo[suffix] = "$anon:" + canon.digest_obj(text)[:16]
+        return memo[suffix]
+
+    def one(line):
+        code, sep, rest = line.partition("// String")
+        return pat.sub(lambda m: digest(m.group(2)), code) + sep + rest
+
+    def sub(text):
+        return "\n".join(one(l) for l in text.split("\n"))
+    return sub
 
 
 _BRANCH = re.compile(r"^(if\w*|goto(_w)?|jsr(_w)?)$")

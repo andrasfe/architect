@@ -101,6 +101,10 @@
       "cases": "harvest/waves/W31/cases.json",
       "oracle_class": "examples.math3.w31.FloatOracle"
     },
+    "W32": {
+      "cases": "harvest/waves/W32/cases.json",
+      "oracle_class": "examples.math3.w32.GridOracle"
+    },
     "W4": {
       "cases": "harvest/waves/W4/cases.json",
       "oracle_class": "examples.math3.w4.ComplexOracle"
@@ -1269,6 +1273,78 @@
       "lean": "harvest/waves/W1/statements/R14.lean",
       "oracle_sources": [
         "harvest/waves/W1/oracle/examples/math3/w1/CheckedOracle.java"
+      ]
+    },
+    "R140": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W7/lean/Mat.lean",
+        "harvest/waves/W32/lean/Grid.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.AbstractRealMatrix.scalarAdd(D)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.scalarMultiply(D)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.transpose()Lorg/apache/commons/math3/linear/RealMatrix;"
+      ],
+      "evidence": [
+        "E3101",
+        "E3102",
+        "E3103"
+      ],
+      "group": "W32",
+      "lean": "harvest/waves/W32/statements/R140.lean",
+      "oracle_sources": [
+        "harvest/waves/W32/oracle/examples/math3/w32/GridOracle.java"
+      ]
+    },
+    "R141": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W7/lean/Mat.lean",
+        "harvest/waves/W32/lean/Grid.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.AbstractRealMatrix.getNorm()D",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.getFrobeniusNorm()D",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.getTrace()D",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.isSquare()Z"
+      ],
+      "evidence": [
+        "E3104",
+        "E3105",
+        "E3106",
+        "E3107"
+      ],
+      "group": "W32",
+      "lean": "harvest/waves/W32/statements/R141.lean",
+      "oracle_sources": [
+        "harvest/waves/W32/oracle/examples/math3/w32/GridOracle.java"
+      ]
+    },
+    "R142": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W7/lean/Mat.lean",
+        "harvest/waves/W32/lean/Grid.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.AbstractRealMatrix.getRow(I)[D",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.getColumn(I)[D"
+      ],
+      "evidence": [
+        "E3108",
+        "E3109"
+      ],
+      "group": "W32",
+      "lean": "harvest/waves/W32/statements/R142.lean",
+      "oracle_sources": [
+        "harvest/waves/W32/oracle/examples/math3/w32/GridOracle.java"
       ]
     },
     "R15": {

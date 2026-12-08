@@ -1,0 +1,69 @@
+{
+  "kind": "split",
+  "rationale": "AbstractRealMatrix builds each generic operation on the abstract getEntry/setEntry, two of them (getNorm, getFrobeniusNorm) through anonymous visitor classes walked in column or optimized order, transpose through a third, and words its index errors through MatrixUtils and LocalizedFormats. The split keeps the shape rules in the glue, visible in each entry (the index checks of getRow and getColumn with the original's English wording through GridWording, the NonSquareMatrixException of getTrace, a matrix with no data handled as before), reads the entries with getData() (a copy, so getRow and getColumn now copy the whole matrix to return one line, and scalarAdd, scalarMultiply and transpose build their result in an array before filling the matrix), and hands the arithmetic to one child with no state, N66 Grids: the element-wise shift and scale, the transpose, the largest absolute column sum (with FastMath.max's rules written out), the Frobenius norm as the square root of the row-order sum of squares, the trace, and a column as a fresh array; Grids.fill writes a result into the matrix createMatrix gives, as the original did with setEntry. getRow returns its row of the fresh copy getData() makes. getNorm keeps computing the largest column sum, which the roots allow beside the Javadoc's row sum. The visitors no longer run, so a subclass overriding the walk methods would no longer see these calls; the roots cover only Array2DRowRealMatrix receivers. Exception messages read the same in English; in other locales the index messages now stay English (messages are free in the roots). Results are the same bit for bit wherever the roots pin them, and also where they leave getNorm and getFrobeniusNorm open.",
+  "glue": {
+    "sources": [
+      "glue/GridWording.java"
+    ],
+    "classes": [
+      "org.apache.commons.math3.linear.GridWording"
+    ],
+    "rewrites": {
+      "org.apache.commons.math3.linear.AbstractRealMatrix": {
+        "public RealMatrix scalarAdd(final double d)": "final double[][] x = getData();\nif (x.length == 0) {\n    return createMatrix(getRowDimension(), getColumnDimension());\n}\nreturn Grids.fill(createMatrix(x.length, x[0].length), Grids.shifted(x, d));",
+        "public RealMatrix scalarMultiply(final double d)": "final double[][] x = getData();\nif (x.length == 0) {\n    return createMatrix(getRowDimension(), getColumnDimension());\n}\nreturn Grids.fill(createMatrix(x.length, x[0].length), Grids.scaled(x, d));",
+        "public RealMatrix transpose()": "final double[][] x = getData();\nif (x.length == 0) {\n    return createMatrix(getColumnDimension(), getRowDimension());\n}\nreturn Grids.fill(createMatrix(x[0].length, x.length), Grids.transposed(x));",
+        "public double getNorm()": "// the largest absolute column sum, as the code always computed (the Javadoc says row sum)\nfinal double[][] x = getData();\nreturn x.length == 0 ? 0 : Grids.maxColumnSum(x);",
+        "public double getFrobeniusNorm()": "final double[][] x = getData();\nreturn x.length == 0 ? 0 : Grids.frobenius(x);",
+        "public double getTrace()": "final int nRows = getRowDimension();\nfinal int nCols = getColumnDimension();\nif (nRows != nCols) {\n    throw new NonSquareMatrixException(nRows, nCols);\n}\nfinal double[][] x = getData();\nreturn x.length == 0 ? 0 : Grids.trace(x);",
+        "public boolean isSquare()": "return getRowDimension() == getColumnDimension();",
+        "public double[] getRow(final int row)": "if (row < 0 || row >= getRowDimension()) {\n    throw new org.apache.commons.math3.exception.OutOfRangeException(GridWording.ROW_INDEX, row, 0, getRowDimension() - 1);\n}\nreturn getData()[row];",
+        "public double[] getColumn(final int column)": "if (column < 0 || column >= getColumnDimension()) {\n    throw new org.apache.commons.math3.exception.OutOfRangeException(GridWording.COLUMN_INDEX, column, 0, getColumnDimension() - 1);\n}\nreturn Grids.column(getData(), column);"
+      }
+    }
+  },
+  "children": {
+    "N66": {
+      "interface": [
+        "org.apache.commons.math3.linear.Grids.shifted([[DD)[[D",
+        "org.apache.commons.math3.linear.Grids.scaled([[DD)[[D",
+        "org.apache.commons.math3.linear.Grids.transposed([[D)[[D",
+        "org.apache.commons.math3.linear.Grids.maxColumnSum([[D)D",
+        "org.apache.commons.math3.linear.Grids.frobenius([[D)D",
+        "org.apache.commons.math3.linear.Grids.trace([[D)D",
+        "org.apache.commons.math3.linear.Grids.column([[DI)[D",
+        "org.apache.commons.math3.linear.Grids.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;"
+      ],
+      "owns": [
+        "the element-wise arithmetic, transpose, norms and trace of a rectangular array of doubles",
+        "writing an array of doubles into a matrix entry by entry"
+      ],
+      "contract": {
+        "lean": "contracts/Grids.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W7/lean/Mat.lean",
+          "harvest/waves/W32/lean/Grid.lean"
+        ],
+        "cases": "contracts/children.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Grids.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.linear.Grids"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/ChildOracle.java"
+    ],
+    "class": "examples.math3.w32.ChildOracle"
+  }
+}
