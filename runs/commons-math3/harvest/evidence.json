@@ -3850,6 +3850,50 @@
       ],
       "quote": "Copy a submatrix. Rows and columns are indicated counting from 0 to n-1. @param selectedRows Array of row indices. @param selectedColumns Array of column indices. @param destination The arrays where the submatrix data should be copied (if larger than rows/columns counts, only the upper-left part will be used) @throws NullArgumentException if the row or column selections are {@code null} @throws NoDataException if the row or column selections are empty (zero length). @throws OutOfRangeException if the indices are not valid. @throws MatrixDimensionMismatchException if the destination array is too small.",
       "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "id": "E3301",
+      "kind": "javadoc",
+      "lines": [
+        274,
+        285
+      ],
+      "quote": "Sets the specified {@code row} of {@code this} matrix to the entries of the specified row {@code matrix}. Row indices start at 0. @param row Row to be set. @param matrix Row matrix to be copied (must have one row and the same number of columns as the instance). @throws OutOfRangeException if the specified row index is invalid. @throws MatrixDimensionMismatchException if the row dimension of the {@code matrix} is not {@code 1}, or the column dimensions of {@code this} and {@code matrix} do not match.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "id": "E3302",
+      "kind": "javadoc",
+      "lines": [
+        300,
+        311
+      ],
+      "quote": "Sets the specified {@code column} of {@code this} matrix to the entries of the specified column {@code matrix}. Column indices start at 0. @param column Column to be set. @param matrix Column matrix to be copied (must have one column and the same number of rows as the instance). @throws OutOfRangeException if the specified column index is invalid. @throws MatrixDimensionMismatchException if the column dimension of the {@code matrix} is not {@code 1}, or the row dimensions of {@code this} and {@code matrix} do not match.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "id": "E3303",
+      "kind": "javadoc",
+      "lines": [
+        374,
+        384
+      ],
+      "quote": "Sets the specified {@code row} of {@code this} matrix to the entries of the specified {@code array}. Row indices start at 0. @param row Row to be set. @param array Row matrix to be copied (must have the same number of columns as the instance) @throws OutOfRangeException if the specified row index is invalid. @throws MatrixDimensionMismatchException if the {@code array} length does not match the column dimension of {@code this} matrix.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "id": "E3304",
+      "kind": "javadoc",
+      "lines": [
+        398,
+        408
+      ],
+      "quote": "Sets the specified {@code column} of {@code this} matrix to the entries of the specified {@code array}. Column indices start at 0. @param column Column to be set. @param array Column array to be copied (must have the same number of rows as the instance). @throws OutOfRangeException if the specified column index is invalid. @throws MatrixDimensionMismatchException if the {@code array} length does not match the row dimension of {@code this} matrix.",
+      "source": "main"
     }
   ]
 }

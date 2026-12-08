@@ -40,6 +40,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W31 | `Precision` comparisons of floats (within ulps or a tolerance, with and without NaN) and `MathUtils.copySign` on byte and short | 8 | N63, split: N64 `FloatCloseness` and `NarrowSigns` |
 | W32 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: scalarAdd, scalarMultiply, transpose, getNorm, getFrobeniusNorm, getTrace, isSquare, getRow, getColumn | 9 | N65, split: N66 `Grids` |
 | W33 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: getSubMatrix and copySubMatrix by ranges and by selections, getRowMatrix, getColumnMatrix | 6 | N67, split: N68 `Blocks` |
+| W34 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: setRow, setColumn, setRowMatrix, setColumnMatrix | 4 | N69, split: N70 `Writes` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -695,6 +696,23 @@ One change, where the roots leave it open: copySubMatrix by selection checks eve
 destination row before writing any, so a short or null row no longer leaves the rows before
 it written. Under a non-English default locale, `getLocalizedMessage` now gives the English text.
 No other change (67170 cases compared with the original, no difference).
+
+## Wave W34 (`waves/W34/`, split `scripted/N69-propose/`)
+
+The setters of `AbstractRealMatrix` on an `Array2DRowRealMatrix`. R146 (E3303, E3304) pins
+setRow and setColumn from a double[], R147 (E3301, E3302) setRowMatrix and setColumnMatrix
+from a one-row or one-column matrix: `OutOfRangeException` for an index outside the
+receiver, then `MatrixDimensionMismatchException` for an argument of the wrong shape (each
+exactly, leaving the receiver as it was), otherwise that row or column holds the argument's
+entries and no other array changes; the argument (of any class, read through its observers)
+is always left as it was. Left open: a null argument once the index check passes (the
+original throws `NullPointerException`), an argument sharing row arrays with the receiver,
+and a receiver two of whose rows are the same array (there a write to one row shows in the
+other, so no implementation could give the stated result). The split writes the index checks out in the glue (`PutWording`), keeps the
+shape checks, and asks one child with no state, N70 `Writes`, to write a row or a column
+through the matrix's `setEntry`. setRowMatrix and setColumnMatrix read their argument with
+`getEntry` into a fresh array before writing. No change where the roots pin behaviour (69522 cases
+compared with the original, no difference).
 
 ## Wave W32 (`waves/W32/`, split `scripted/N65-propose/`)
 
