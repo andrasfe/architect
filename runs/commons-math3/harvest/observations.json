@@ -180,6 +180,25 @@
     "open": "slices holding NaN (kept above +inf as the Javadoc's example, or removed as the original does), the sign of a zero estimate, a slice end beyond the int range, p NaN, the bits of NaN results",
     "value": "pinned bit for bit where the slice has no NaN and the estimate is not zero: the LEGACY estimate on the sorted slice; NaN for an empty slice; the element for a slice of one"
   },
+  "PolynomialFunction (W120)": {
+    "effects": "none: polynomials are immutable and argument arrays are left as they were",
+    "equality": "pinned: equals as Arrays.equals on the coefficients, hashCode 31 + Arrays.hashCode",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: NullArgumentException for a null and NoDataException for an empty coefficient array (evaluate, differentiate, Parametric.value)",
+    "identity": "pinned: every polynomial or array result is a new object",
+    "open": "a null polynomial argument (add, subtract, multiply: the original throws NullPointerException), a null array for Parametric.gradient, differentiate of one coefficient ({0.0} as the code returns, or null as its Javadoc says), the bits of a NaN value",
+    "result type": "pinned: derivative() returns a PolynomialFunction (its declared type is UnivariateFunction; the original returns polynomialDerivative(), and the roots keep that so derivatives stay observable through getCoefficients)",
+    "text": "pinned exactly: toString as the original writes it (Double.toString without a trailing .0)",
+    "value": "pinned bit for bit: Horner's rule from the highest coefficient; sums, differences and negation term by term; each product coefficient summed from 0.0 in increasing index of the receiver's factor; derivative coefficients i * c[i]; Parametric.gradient 1, x, x*x, ... by repeated multiplication; results trimmed of trailing zeros as the constructor does"
+  },
+  "PolynomialFunctionNewtonForm (W121)": {
+    "effects": "none: the receiver keeps its coefficients and centers, and argument arrays are left as they were",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly, in the original's order: NullArgumentException (a, then c, null), NoDataException (either empty), DimensionMismatchException (a.length != c.length + 1)",
+    "identity": "pinned: every array result is a new array",
+    "open": "the bits of a NaN value",
+    "value": "pinned bit for bit: nested multiplication from a[n]; the ordinary coefficients by the original's O(n^2) update, on every call"
+  },
   "Precision and MathUtils scalar helpers (W9)": {
     "arguments": "pinned: left as they were",
     "effects": "none",
@@ -252,6 +271,13 @@
     "exception type": "pinned exactly: NullArgumentException, NotPositiveException, NumberIsTooLargeException for the range; DimensionMismatchException and MathIllegalArgumentException for the weights; an invalid weighted range throws MathIllegalArgumentException or the range's subclasses of it",
     "open": "SumOfSquares and Product of an empty range in the range form (its Javadoc says NaN and 0 or 1); a weighted call on an invalid range whose scan of the weights reads past the array, or on an empty range; a null values array in the weighted whole-array form (NullPointerException); a range end past Integer.MAX_VALUE; the receiver's state after the call",
     "value": "pinned bit for bit: the left-to-right sum from 0, sum of squares from 0, product from 1, and weighted sum; Sum of an empty range is 0, and SumOfSquares and Product of an empty whole array 0 and 1"
+  },
+  "UnivariateSolverUtils checks (W122)": {
+    "effects": "none",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: NumberIsTooLargeException when lower >= upper (not when either is NaN), NullArgumentException for a null function before anything else, NoBracketingException when the values do not bracket",
+    "open": "the bits of a NaN midpoint; how often and in which order the function is called (the roots observe only its values)",
+    "value": "pinned: midpoint (a + b) * 0.5 bit for bit; isSequence and isBracketing with Java's comparisons on doubles (false on NaN, 0.0 == -0.0)"
   },
   "Vector2D (W21)": {
     "effects": "none on the vectors (Vector2D is immutable)",

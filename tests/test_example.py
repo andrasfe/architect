@@ -974,6 +974,42 @@ class CommonsMathHarvest(unittest.TestCase):
         self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
         self.assertGreater(e2e["roots_on_hotspot"]["R146"]["free"], 0)    # null arrays
         self.assertEqual(e2e["compare_with_original"]["status"], "same")
+        # area D, analysis. Wave W120 (PolynomialFunction): N71, checks in the glue, N72 Polys
+        r = machine.grow(run, os.path.join(MATH3, "waves", "W120"))
+        self.assertEqual((r["node"], r["entries"]), ("N71", 15))
+        put_work(run, "N71", os.path.join(MATH3, "scripted", "N71-propose"))
+        r = machine.submit(run, "N71", "propose")
+        self.assertEqual(r["result"], "frozen", r)
+        self.assertEqual(machine.run_loop(run)[1], "done")
+        upto147 = [f"R{i}" for i in range(1, 148)]
+        e2e = json.loads(read(run.p("hybrids", "71.json")))["gates"]
+        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(upto147 + ["R600", "R601", "R602", "R603"]))
+        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
+        self.assertGreater(e2e["roots_on_hotspot"]["R601"]["free"], 0)    # null polynomials, NaN bits
+        self.assertEqual(e2e["compare_with_original"]["status"], "same")
+        # wave W121 (PolynomialFunctionNewtonForm): N73, checks in the glue, N74 NewtonPolys
+        r = machine.grow(run, os.path.join(MATH3, "waves", "W121"))
+        self.assertEqual((r["node"], r["entries"]), ("N73", 7))
+        put_work(run, "N73", os.path.join(MATH3, "scripted", "N73-propose"))
+        r = machine.submit(run, "N73", "propose")
+        self.assertEqual(r["result"], "frozen", r)
+        self.assertEqual(machine.run_loop(run)[1], "done")
+        e2e = json.loads(read(run.p("hybrids", "73.json")))["gates"]
+        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(upto147 + [f"R{i}" for i in range(600, 606)]))
+        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
+        self.assertEqual(e2e["compare_with_original"]["status"], "same")
+        # wave W122 (UnivariateSolverUtils checks): N75, exceptions in the glue, N76 Brackets
+        r = machine.grow(run, os.path.join(MATH3, "waves", "W122"))
+        self.assertEqual((r["node"], r["entries"]), ("N75", 6))
+        put_work(run, "N75", os.path.join(MATH3, "scripted", "N75-propose"))
+        r = machine.submit(run, "N75", "propose")
+        self.assertEqual(r["result"], "frozen", r)
+        self.assertEqual(machine.run_loop(run)[1], "done")
+        e2e = json.loads(read(run.p("hybrids", "75.json")))["gates"]
+        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(upto147 + [f"R{i}" for i in range(600, 608)]))
+        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
+        self.assertGreater(e2e["roots_on_hotspot"]["R606"]["free"], 0)    # NaN midpoints
+        self.assertEqual(e2e["compare_with_original"]["status"], "same")
         # every freeze records who approved it and on which gates
         fr = [e for e in run.log_entries() if e["cmd"] in ("freeze", "leaf")]
         self.assertTrue(fr and all(e["approved"]["by"] == "architect" and e["approved"]["gates"] for e in fr), fr)

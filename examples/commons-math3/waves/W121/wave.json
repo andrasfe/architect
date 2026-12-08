@@ -1,0 +1,204 @@
+{
+ "_doc": "Wave W121 of the Commons Math system run (area D, analysis): PolynomialFunctionNewtonForm (the static evaluate and verifyInputArray, value, degree, the getters of its coefficients, centers and ordinary coefficients). A receiver is observed through getNewtonCoefficients and getCenters.",
+ "name": "W121",
+ "boundary": {
+  "entries": [
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.degree()I",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V"
+  ],
+  "types": [
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm"
+  ],
+  "observers": [
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D"
+  ],
+  "exceptions": []
+ },
+ "group": {
+  "oracle_class": "examples.math3.w121.NewtonOracle",
+  "cases": "cases.json"
+ },
+ "roots": {
+  "R604": {
+   "lean": "statements/R604.lean",
+   "depends": [
+    "harvest/lean/Fraction.lean",
+    "harvest/waves/W4/lean/Cx.lean",
+    "harvest/waves/W5/lean/Stats.lean",
+    "harvest/waves/W6/lean/Vec.lean",
+    "harvest/waves/W8/lean/Arr.lean",
+    "lean/Newton.lean"
+   ],
+   "entries": [
+    "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+    "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+    "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D"
+   ],
+   "evidence": [
+    "E8101",
+    "E8102",
+    "E8103",
+    "E8104"
+   ],
+   "oracle_sources": [
+    "oracle/examples/math3/w121/NewtonOracle.java"
+   ]
+  },
+  "R605": {
+   "lean": "statements/R605.lean",
+   "depends": [
+    "harvest/lean/Fraction.lean",
+    "harvest/waves/W4/lean/Cx.lean",
+    "harvest/waves/W5/lean/Stats.lean",
+    "harvest/waves/W6/lean/Vec.lean",
+    "harvest/waves/W8/lean/Arr.lean",
+    "lean/Newton.lean"
+   ],
+   "entries": [
+    "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.degree()I",
+    "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D",
+    "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+    "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D"
+   ],
+   "evidence": [
+    "E8105",
+    "E8106",
+    "E8107",
+    "E8108",
+    "E8109",
+    "E8110"
+   ],
+   "oracle_sources": [
+    "oracle/examples/math3/w121/NewtonOracle.java"
+   ]
+  }
+ },
+ "evidence": [
+  {
+   "id": "E8101",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunctionNewtonForm.java",
+   "lines": [
+    64,
+    77
+   ],
+   "quote": "Construct a Newton polynomial with the given a[] and c[]. The order of centers are important in that if c[] shuffle, then values of a[] would completely change, not just a permutation of old a[]. <p> The constructor makes copy of the input arrays and assigns them.</p> @param a Coefficients in Newton form formula. @param c Centers. @throws NullArgumentException if any argument is {@code null}. @throws NoDataException if any array has zero length. @throws DimensionMismatchException if the size difference between {@code a} and {@code c} is not equal to 1."
+  },
+  {
+   "id": "E8102",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunctionNewtonForm.java",
+   "lines": [
+    89,
+    94
+   ],
+   "quote": "Calculate the function value at the given point. @param z Point at which the function value is to be computed. @return the function value."
+  },
+  {
+   "id": "E8103",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunctionNewtonForm.java",
+   "lines": [
+    167,
+    180
+   ],
+   "quote": "Evaluate the Newton polynomial using nested multiplication. It is also called <a href=\"http://mathworld.wolfram.com/HornersRule.html\"> Horner's Rule</a> and takes O(N) time. @param a Coefficients in Newton form formula. @param c Centers. @param z Point at which the function value is to be computed. @return the function value. @throws NullArgumentException if any argument is {@code null}. @throws NoDataException if any array has zero length. @throws DimensionMismatchException if the size difference between {@code a} and {@code c} is not equal to 1."
+  },
+  {
+   "id": "E8104",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunctionNewtonForm.java",
+   "lines": [
+    217,
+    228
+   ],
+   "quote": "Verifies that the input arrays are valid. <p> The centers must be distinct for interpolation purposes, but not for general use. Thus it is not verified here.</p> @param a the coefficients in Newton form formula @param c the centers @throws NullArgumentException if any argument is {@code null}. @throws NoDataException if any array has zero length. @throws DimensionMismatchException if the size difference between {@code a} and {@code c} is not equal to 1."
+  },
+  {
+   "id": "E8105",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunctionNewtonForm.java",
+   "lines": [
+    116,
+    120
+   ],
+   "quote": "Returns the degree of the polynomial. @return the degree of the polynomial"
+  },
+  {
+   "id": "E8106",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunctionNewtonForm.java",
+   "lines": [
+    125,
+    131
+   ],
+   "quote": "Returns a copy of coefficients in Newton form formula. <p> Changes made to the returned copy will not affect the polynomial.</p> @return a fresh copy of coefficients in Newton form formula"
+  },
+  {
+   "id": "E8107",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunctionNewtonForm.java",
+   "lines": [
+    138,
+    144
+   ],
+   "quote": "Returns a copy of the centers array. <p> Changes made to the returned copy will not affect the polynomial.</p> @return a fresh copy of the centers array."
+  },
+  {
+   "id": "E8108",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunctionNewtonForm.java",
+   "lines": [
+    151,
+    157
+   ],
+   "quote": "Returns a copy of the coefficients array. <p> Changes made to the returned copy will not affect the polynomial.</p> @return a fresh copy of the coefficients array."
+  },
+  {
+   "id": "E8109",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunctionNewtonForm.java",
+   "lines": [
+    41,
+    45
+   ],
+   "quote": "The coefficients of the polynomial, ordered by degree -- i.e. coefficients[0] is the constant term and coefficients[n] is the coefficient of x^n where n is the degree of the polynomial."
+  },
+  {
+   "id": "E8110",
+   "kind": "code",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunctionNewtonForm.java",
+   "lines": [
+    194,
+    215
+   ],
+   "quote": "Calculate the normal polynomial coefficients given the Newton form. It also uses nested multiplication but takes O(N^2) time. \u2026 coefficients[0] = a[n]; for (int i = n-1; i >= 0; i--) { for (int j = n-i; j > 0; j--) { coefficients[j] = coefficients[j-1] - c[i] * coefficients[j]; } coefficients[0] = a[i] - c[i] * coefficients[0]; }"
+  }
+ ],
+ "observations": {
+  "PolynomialFunctionNewtonForm (W121)": {
+   "value": "pinned bit for bit: nested multiplication from a[n]; the ordinary coefficients by the original's O(n^2) update, on every call",
+   "exception type": "pinned exactly, in the original's order: NullArgumentException (a, then c, null), NoDataException (either empty), DimensionMismatchException (a.length != c.length + 1)",
+   "identity": "pinned: every array result is a new array",
+   "open": "the bits of a NaN value",
+   "exception message": "free (unobservable channel)",
+   "effects": "none: the receiver keeps its coefficients and centers, and argument arrays are left as they were"
+  }
+ }
+}
