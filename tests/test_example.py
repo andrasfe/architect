@@ -974,6 +974,19 @@ class CommonsMathHarvest(unittest.TestCase):
         self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
         self.assertGreater(e2e["roots_on_hotspot"]["R146"]["free"], 0)    # null arrays
         self.assertEqual(e2e["compare_with_original"]["status"], "same")
+        # wave W60 (FastMath exp, expm1, log, log1p, log10, pow): N71, delegations in the glue, N72 ExpLog
+        r = machine.grow(run, os.path.join(MATH3, "waves", "W60"))
+        self.assertEqual((r["node"], r["entries"]), ("N71", 9))
+        put_work(run, "N71", os.path.join(MATH3, "scripted", "N71-propose"))
+        r = machine.submit(run, "N71", "propose")
+        self.assertEqual(r["result"], "frozen", r)
+        self.assertEqual(machine.run_loop(run)[1], "done")
+        e2e = json.loads(read(run.p("hybrids", "71.json")))["gates"]
+        self.assertEqual(len(e2e["roots_on_hotspot"]), 150)
+        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
+        self.assertGreater(e2e["roots_on_hotspot"]["R300"]["free"], 0)    # NaN bits, expm1's lost overflow
+        self.assertGreater(e2e["roots_on_hotspot"]["R301"]["free"], 0)    # log(base, x) zero rules
+        self.assertEqual(e2e["compare_with_original"]["status"], "same")
         # every freeze records who approved it and on which gates
         fr = [e for e in run.log_entries() if e["cmd"] in ("freeze", "leaf")]
         self.assertTrue(fr and all(e["approved"]["by"] == "architect" and e["approved"]["gates"] for e in fr), fr)
