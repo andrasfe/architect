@@ -41,6 +41,8 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W32 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: scalarAdd, scalarMultiply, transpose, getNorm, getFrobeniusNorm, getTrace, isSquare, getRow, getColumn | 9 | N65, split: N66 `Grids` |
 | W33 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: getSubMatrix and copySubMatrix by ranges and by selections, getRowMatrix, getColumnMatrix | 6 | N67, split: N68 `Blocks` |
 | W34 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: setRow, setColumn, setRowMatrix, setColumnMatrix | 4 | N69, split: N70 `Writes` |
+| W90 | `UniformRealDistribution` (density, cdf, inverse cdf, mean, variance, support flags) and `UniformIntegerDistribution` (probability, cdf, mean, variance, isSupportConnected) | 13 | N71, split: N72 `Uniforms` |
+| W91 | Mean, variance, support bounds and support flags of `NormalDistribution`, `ExponentialDistribution`, `LaplaceDistribution`, `LogisticDistribution`, `GumbelDistribution`, `CauchyDistribution`, `LevyDistribution` | 49 | N73, split: N74 `LawMoments` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -713,6 +715,44 @@ shape checks, and asks one child with no state, N70 `Writes`, to write a row or 
 through the matrix's `setEntry`. setRowMatrix and setColumnMatrix read their argument with
 `getEntry` into a fresh array before writing. No change where the roots pin behaviour (69522 cases
 compared with the original, no difference).
+
+## Wave W90 (`waves/W90/`, split `scripted/N71-propose/`)
+
+The first wave of the distributions area (ids R450-R599, E65xx-E79xx). The uniform laws,
+on receivers made without a random generator (as their Javadoc advises when nothing is
+sampled), read through `getSupportLowerBound` and `getSupportUpperBound`. R450 (E6501-E6512)
+pins `UniformRealDistribution` on a proper receiver (l, u and u - l finite) to the original's
+formulas: density, cdf, quantile p(u - l) + l, mean, variance, the lower bound inclusive, the
+support connected, and `OutOfRangeException` for a probability outside [0, 1] on every
+receiver. Where the code and the Javadoc differ both are allowed: the density at u (the
+constructor calls u exclusive) and `isSupportUpperBoundInclusive`, the quantile at p = 0 and
+1 (the infimum l or u), NaN p (a throw or NaN), the mean where l + u overflows, the variance
+where (u - l)² overflows or underflows (the exact value rounded once), and the lower flag
+where 1 / (u - l) is infinite. An improper receiver (infinite or NaN bound, or u - l
+overflowing) has no uniform law and is left open. R451 (E6513-E6521) pins
+`UniformIntegerDistribution` where no int arithmetic wraps and allows the exact value where
+the original's `upper - lower + 1` or `lower + upper` wraps (more than 2^31 - 1 values). The
+split keeps the bounds and the quantile's range check in the glue and moves the arithmetic
+into one child with no state, N72 `Uniforms`. Changes, all where the roots allow them: the
+integer counts are taken in long (no wraparound), the real mean no longer overflows, the
+quantile is exactly l at 0 and u at 1, NaN p throws `OutOfRangeException`, and the density at
+NaN is NaN. No change where the roots pin behaviour (compared with the original, no
+difference).
+
+## Wave W91 (`waves/W91/`, split `scripted/N73-propose/`)
+
+Mean, variance, support bounds and support flags of seven continuous laws: Normal,
+Exponential, Laplace, Logistic, Gumbel, Cauchy and Levy, read through their parameter
+observers. R452 (E6601-E6624) pins the original's values except two old bugs, where the
+original and the law disagree and both are allowed: the Logistic variance, computed as
+π²/3 · (1 / s²) instead of π²/3 · s², and the Gumbel mean, computed with π / (2e) ≈ 0.5779
+for Euler's constant (0.5772...). The inclusive flags follow `RealDistribution`'s Javadoc
+(true iff the bound and the density there are finite); Exponential's lower flag is open where
+1 / m overflows. A Levy receiver whose scale is not positive and finite (its constructor
+checks nothing) has no law: its mean and variance may be +∞ or NaN and its lower bound m or
+NaN. The split rewrites the five variances and the Gumbel mean to call one child with no
+state, N74 `LawMoments`, which uses the law's Logistic variance and Euler's constant itself.
+No other change (compared with the original, no difference).
 
 ## Wave W32 (`waves/W32/`, split `scripted/N65-propose/`)
 

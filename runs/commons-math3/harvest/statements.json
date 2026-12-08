@@ -136,6 +136,14 @@
     "W9": {
       "cases": "harvest/waves/W9/cases.json",
       "oracle_class": "examples.math3.w9.CompareOracle"
+    },
+    "W90": {
+      "cases": "harvest/waves/W90/cases.json",
+      "oracle_class": "examples.math3.w90.UnifOracle"
+    },
+    "W91": {
+      "cases": "harvest/waves/W91/cases.json",
+      "oracle_class": "examples.math3.w91.LawsOracle"
     }
   },
   "oracle_class": "examples.math3.RootOracle",
@@ -2137,6 +2145,170 @@
       "lean": "harvest/waves/W5/statements/R45.lean",
       "oracle_sources": [
         "harvest/waves/W5/oracle/examples/math3/w5/StatsOracle.java"
+      ]
+    },
+    "R450": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W90/lean/Unif.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.distribution.UniformRealDistribution.density(D)D",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.cumulativeProbability(D)D",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.inverseCumulativeProbability(D)D",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.isSupportLowerBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.isSupportUpperBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.isSupportConnected()Z"
+      ],
+      "evidence": [
+        "E6501",
+        "E6502",
+        "E6503",
+        "E6504",
+        "E6505",
+        "E6506",
+        "E6507",
+        "E6508",
+        "E6509",
+        "E6510",
+        "E6511",
+        "E6512"
+      ],
+      "group": "W90",
+      "lean": "harvest/waves/W90/statements/R450.lean",
+      "oracle_sources": [
+        "harvest/waves/W90/oracle/examples/math3/w90/UnifOracle.java"
+      ]
+    },
+    "R451": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W90/lean/Unif.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.distribution.UniformIntegerDistribution.probability(I)D",
+        "org.apache.commons.math3.distribution.UniformIntegerDistribution.cumulativeProbability(I)D",
+        "org.apache.commons.math3.distribution.UniformIntegerDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.UniformIntegerDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.UniformIntegerDistribution.isSupportConnected()Z"
+      ],
+      "evidence": [
+        "E6513",
+        "E6514",
+        "E6515",
+        "E6516",
+        "E6517",
+        "E6518",
+        "E6519",
+        "E6520",
+        "E6521"
+      ],
+      "group": "W90",
+      "lean": "harvest/waves/W90/statements/R451.lean",
+      "oracle_sources": [
+        "harvest/waves/W90/oracle/examples/math3/w90/UnifOracle.java"
+      ]
+    },
+    "R452": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W91/lean/Laws.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.distribution.NormalDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.NormalDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.NormalDistribution.getSupportLowerBound()D",
+        "org.apache.commons.math3.distribution.NormalDistribution.getSupportUpperBound()D",
+        "org.apache.commons.math3.distribution.NormalDistribution.isSupportLowerBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.NormalDistribution.isSupportUpperBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.NormalDistribution.isSupportConnected()Z",
+        "org.apache.commons.math3.distribution.ExponentialDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.ExponentialDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.ExponentialDistribution.getSupportLowerBound()D",
+        "org.apache.commons.math3.distribution.ExponentialDistribution.getSupportUpperBound()D",
+        "org.apache.commons.math3.distribution.ExponentialDistribution.isSupportLowerBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.ExponentialDistribution.isSupportUpperBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.ExponentialDistribution.isSupportConnected()Z",
+        "org.apache.commons.math3.distribution.LaplaceDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.LaplaceDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.LaplaceDistribution.getSupportLowerBound()D",
+        "org.apache.commons.math3.distribution.LaplaceDistribution.getSupportUpperBound()D",
+        "org.apache.commons.math3.distribution.LaplaceDistribution.isSupportLowerBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.LaplaceDistribution.isSupportUpperBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.LaplaceDistribution.isSupportConnected()Z",
+        "org.apache.commons.math3.distribution.LogisticDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.LogisticDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.LogisticDistribution.getSupportLowerBound()D",
+        "org.apache.commons.math3.distribution.LogisticDistribution.getSupportUpperBound()D",
+        "org.apache.commons.math3.distribution.LogisticDistribution.isSupportLowerBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.LogisticDistribution.isSupportUpperBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.LogisticDistribution.isSupportConnected()Z",
+        "org.apache.commons.math3.distribution.GumbelDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.GumbelDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.GumbelDistribution.getSupportLowerBound()D",
+        "org.apache.commons.math3.distribution.GumbelDistribution.getSupportUpperBound()D",
+        "org.apache.commons.math3.distribution.GumbelDistribution.isSupportLowerBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.GumbelDistribution.isSupportUpperBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.GumbelDistribution.isSupportConnected()Z",
+        "org.apache.commons.math3.distribution.CauchyDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.CauchyDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.CauchyDistribution.getSupportLowerBound()D",
+        "org.apache.commons.math3.distribution.CauchyDistribution.getSupportUpperBound()D",
+        "org.apache.commons.math3.distribution.CauchyDistribution.isSupportLowerBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.CauchyDistribution.isSupportUpperBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.CauchyDistribution.isSupportConnected()Z",
+        "org.apache.commons.math3.distribution.LevyDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.LevyDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.LevyDistribution.getSupportLowerBound()D",
+        "org.apache.commons.math3.distribution.LevyDistribution.getSupportUpperBound()D",
+        "org.apache.commons.math3.distribution.LevyDistribution.isSupportLowerBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.LevyDistribution.isSupportUpperBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.LevyDistribution.isSupportConnected()Z"
+      ],
+      "evidence": [
+        "E6601",
+        "E6602",
+        "E6603",
+        "E6604",
+        "E6605",
+        "E6606",
+        "E6607",
+        "E6608",
+        "E6609",
+        "E6610",
+        "E6611",
+        "E6612",
+        "E6613",
+        "E6614",
+        "E6615",
+        "E6616",
+        "E6617",
+        "E6618",
+        "E6619",
+        "E6620",
+        "E6621",
+        "E6622",
+        "E6623",
+        "E6624"
+      ],
+      "group": "W91",
+      "lean": "harvest/waves/W91/statements/R452.lean",
+      "oracle_sources": [
+        "harvest/waves/W91/oracle/examples/math3/w91/LawsOracle.java"
       ]
     },
     "R46": {
