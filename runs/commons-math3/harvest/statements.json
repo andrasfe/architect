@@ -137,6 +137,10 @@
       "cases": "harvest/waves/W62/cases.json",
       "oracle_class": "examples.math3.w62.BetaOracle"
     },
+    "W63": {
+      "cases": "harvest/waves/W63/cases.json",
+      "oracle_class": "examples.math3.w63.TrigOracle"
+    },
     "W7": {
       "cases": "harvest/waves/W7/cases.json",
       "oracle_class": "examples.math3.w7.MatrixOracle"
@@ -2075,6 +2079,58 @@
         "harvest/waves/W62/oracle/examples/math3/w62/RefTables.java"
       ]
     },
+    "R308": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W60/lean/ExpoTables.lean",
+        "harvest/waves/W60/lean/Expo.lean",
+        "harvest/waves/W63/lean/Trig.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.FastMath.sin(D)D",
+        "org.apache.commons.math3.util.FastMath.cos(D)D",
+        "org.apache.commons.math3.util.FastMath.tan(D)D"
+      ],
+      "evidence": [
+        "E5034",
+        "E5035",
+        "E5036",
+        "E5037"
+      ],
+      "group": "W63",
+      "lean": "harvest/waves/W63/statements/R308.lean",
+      "oracle_sources": [
+        "harvest/waves/W63/oracle/examples/math3/w63/TrigOracle.java",
+        "harvest/waves/W63/oracle/examples/math3/w63/TrigRef.java"
+      ]
+    },
+    "R309": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W60/lean/ExpoTables.lean",
+        "harvest/waves/W60/lean/Expo.lean",
+        "harvest/waves/W63/lean/Trig.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.FastMath.atan(D)D",
+        "org.apache.commons.math3.util.FastMath.atan2(DD)D"
+      ],
+      "evidence": [
+        "E5034",
+        "E5038",
+        "E5039"
+      ],
+      "group": "W63",
+      "lean": "harvest/waves/W63/statements/R309.lean",
+      "oracle_sources": [
+        "harvest/waves/W63/oracle/examples/math3/w63/TrigOracle.java",
+        "harvest/waves/W63/oracle/examples/math3/w63/TrigRef.java"
+      ]
+    },
     "R31": {
       "depends": [
         "harvest/lean/Fraction.lean",
@@ -2092,6 +2148,31 @@
       "lean": "harvest/waves/W4/statements/R31.lean",
       "oracle_sources": [
         "harvest/waves/W4/oracle/examples/math3/w4/ComplexOracle.java"
+      ]
+    },
+    "R310": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W60/lean/ExpoTables.lean",
+        "harvest/waves/W60/lean/Expo.lean",
+        "harvest/waves/W63/lean/Trig.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.FastMath.asin(D)D",
+        "org.apache.commons.math3.util.FastMath.acos(D)D"
+      ],
+      "evidence": [
+        "E5034",
+        "E5040",
+        "E5041"
+      ],
+      "group": "W63",
+      "lean": "harvest/waves/W63/statements/R310.lean",
+      "oracle_sources": [
+        "harvest/waves/W63/oracle/examples/math3/w63/TrigOracle.java",
+        "harvest/waves/W63/oracle/examples/math3/w63/TrigRef.java"
       ]
     },
     "R32": {

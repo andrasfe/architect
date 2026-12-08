@@ -1,7 +1,7 @@
 {
   "approval": {
     "by": "architect",
-    "digest": "48b230e32a847d7d2bc7404155b603d041ef01c7c1a2556380f6cfb452bfcd7b",
+    "digest": "bad5a85ace0108be8c7e4343af400465d1ac846b5900bb530eca81633ceefc1e",
     "policy": "automatic",
     "statements": {
       "R1": "ff617f231805e05862a4d4a9341f42489881f325f26252c2c6bbc2178a179933",
@@ -84,7 +84,10 @@
       "R305": "3c6170ff2297ec466cf78c6442f325bc139a6e51238e77ed8de7b25f3c8d1306",
       "R306": "dd8adeb1807cd292ec4c20a53280c32df9c780688fd8b764a482a5352fb9b6b0",
       "R307": "21bddadd82a2b2608c8285350d61a6e57fa905831d3cd1f7f094e282a1697eae",
+      "R308": "fdfae7d2b9f35735a3c3846d7998cccc76c01d1b7004ccd90688e8d9f69f6d8d",
+      "R309": "2f3b6f09cc11257bc2c29aa14dfdcfb365bb0578c56e3c5edb0ca1b225cbc87c",
       "R31": "197af9e94cc17f8de1546f930bde20161348f28318cf53508c1fcbadf1c103a7",
+      "R310": "309e5c87024ed1f12f045cd4c6300789d8f4ead3b8a904f496ab172ec00d15c0",
       "R32": "7325b04ace2beea726d3d954033851aa4b10fd83fade169b76801d00d5a2108c",
       "R33": "9b8252c16db358da36820dde59ff34561402383429822d6a8a137770f69c6451",
       "R34": "c8683c2ed0d7906dead1162b654d4d6a131c893151f56b0e6e83b8e2590c8808",
@@ -309,6 +312,10 @@
     {
       "cases": "harvest/waves/W62/cases.json",
       "oracle_class": "examples.math3.w62.BetaOracle"
+    },
+    {
+      "cases": "harvest/waves/W63/cases.json",
+      "oracle_class": "examples.math3.w63.TrigOracle"
     }
   ],
   "channels": {
@@ -726,7 +733,14 @@
         "org.apache.commons.math3.special.Beta.regularizedBeta(DDD)D",
         "org.apache.commons.math3.special.Beta.regularizedBeta(DDDD)D",
         "org.apache.commons.math3.special.Beta.regularizedBeta(DDDDI)D",
-        "org.apache.commons.math3.special.Beta.regularizedBeta(DDDI)D"
+        "org.apache.commons.math3.special.Beta.regularizedBeta(DDDI)D",
+        "org.apache.commons.math3.util.FastMath.acos(D)D",
+        "org.apache.commons.math3.util.FastMath.asin(D)D",
+        "org.apache.commons.math3.util.FastMath.atan(D)D",
+        "org.apache.commons.math3.util.FastMath.atan2(DD)D",
+        "org.apache.commons.math3.util.FastMath.cos(D)D",
+        "org.apache.commons.math3.util.FastMath.sin(D)D",
+        "org.apache.commons.math3.util.FastMath.tan(D)D"
       ],
       "exceptions": [
         "org.apache.commons.math3.exception.MathArithmeticException",
@@ -1136,7 +1150,15 @@
       "E5031": "88c3ed23e89e625354bc4f97f5a547567627428e940c0dcb7d661fed1558d86c",
       "E5032": "505f2f95701c173810446a22ea2ee4ae6789d0d6f9cf944b479935f051fcf863",
       "E5033": "383af48f56b18e7c86698f0c0266ecd82ab289daedc51c013a2348e34ad8e0cf",
+      "E5034": "7d2e51e463c8b39067917fbea8c1251c32dd8c0bd93652634d672279512f4423",
+      "E5035": "a49c8e568bd1269950e75935cf456137e266ce395197ec13b0a9b1fd234739b4",
+      "E5036": "fe41842ed6e021eeb706bced48821b9ef519ae12422cdbab993f27ef36211bfb",
+      "E5037": "6fafb6f283bdece9d514e3a4e09853b5c49784b6a9e0668861c44837b1eefd49",
+      "E5038": "b887de3e6ff75e8012b6985d01cfc3b68c37316edaf4c91188eeafb612edbdfa",
+      "E5039": "97101912880e0d307898c1b6c757e96284daf83ca1a04a66ea27dd2a5bd2a29c",
       "E504": "1847120bc857ba9c53efaec73303b4a3f9fd0b097f3da9a03b603de59daee555",
+      "E5040": "57936f570365a26aa2c1610f3b9ffee4b1aca39c2ff80149d1f090e5db948c2d",
+      "E5041": "5c22e7aec89afc9959c17b42de8e9fbc1f8bcf49b8ddfa5bdd7603400b01c0be",
       "E505": "79857b72e71e8c21d7c131efda5180b24cd3ed85f7935e4338e38cb3621cd15c",
       "E506": "465effb41bc429aed09d524890eef09dc55734b962ad0345deb976fcd102c8e2",
       "E507": "7ba7d1aee48a1c9526f1c81775f99a27473e766aac331b633e232c829fc565d0",
@@ -1245,7 +1267,7 @@
       "seed": 20261202
     }
   },
-  "decided_on": "facf20190064213f79990d92ef1be912c0037ae9fc12a8f4be97d7fe7aaf615e",
+  "decided_on": "499aa31ba5e50756bdbf9cec9596f6e596a7c6d3c9c4632957c2d785ab3d4205",
   "digest_kind": "source-closure-v1",
   "harvest_gates": {
     "elaborate_statement": {
@@ -1564,7 +1586,15 @@
       "E5031": "ok",
       "E5032": "ok",
       "E5033": "ok",
+      "E5034": "ok",
+      "E5035": "ok",
+      "E5036": "ok",
+      "E5037": "ok",
+      "E5038": "ok",
+      "E5039": "ok",
       "E504": "ok",
+      "E5040": "ok",
+      "E5041": "ok",
       "E505": "ok",
       "E506": "ok",
       "E507": "ok",
@@ -1785,6 +1815,13 @@
       "exception type": "none",
       "open": "the bits of a NaN result",
       "value": "pinned bit for bit: the doubles the original computes, special values in its order, integral exponents through the split square-and-multiply"
+    },
+    "FastMath sin, cos, tan, atan, atan2, asin, acos (W63)": {
+      "effects": "none",
+      "exception message": "free (unobservable channel)",
+      "exception type": "none occurs (pinned)",
+      "open": "the bits of a NaN result",
+      "value": "pinned bit for bit: the doubles the original computes (no method promises an accuracy; the class calls 0.5 ulp a rough observation)"
     },
     "Frequency (W11)": {
       "effects": "the receiver's table only",
@@ -4242,6 +4279,66 @@
       ],
       "tier": "check"
     },
+    "R308": {
+      "cases": "harvest/waves/W63/cases.json",
+      "check_digest": "580836897eb71d1dde8a0de3d46e1dd26921bf5d893e4e289aca5bd89999a3e8",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W60/lean/ExpoTables.lean",
+        "harvest/waves/W60/lean/Expo.lean",
+        "harvest/waves/W63/lean/Trig.lean"
+      ],
+      "digest": "fdfae7d2b9f35735a3c3846d7998cccc76c01d1b7004ccd90688e8d9f69f6d8d",
+      "entries": [
+        "org.apache.commons.math3.util.FastMath.sin(D)D",
+        "org.apache.commons.math3.util.FastMath.cos(D)D",
+        "org.apache.commons.math3.util.FastMath.tan(D)D"
+      ],
+      "evidence": [
+        "E5034",
+        "E5035",
+        "E5036",
+        "E5037"
+      ],
+      "lean": "harvest/waves/W63/statements/R308.lean",
+      "oracle_class": "examples.math3.w63.TrigOracle",
+      "oracle_sources": [
+        "harvest/waves/W63/oracle/examples/math3/w63/TrigOracle.java",
+        "harvest/waves/W63/oracle/examples/math3/w63/TrigRef.java"
+      ],
+      "tier": "check"
+    },
+    "R309": {
+      "cases": "harvest/waves/W63/cases.json",
+      "check_digest": "580836897eb71d1dde8a0de3d46e1dd26921bf5d893e4e289aca5bd89999a3e8",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W60/lean/ExpoTables.lean",
+        "harvest/waves/W60/lean/Expo.lean",
+        "harvest/waves/W63/lean/Trig.lean"
+      ],
+      "digest": "2f3b6f09cc11257bc2c29aa14dfdcfb365bb0578c56e3c5edb0ca1b225cbc87c",
+      "entries": [
+        "org.apache.commons.math3.util.FastMath.atan(D)D",
+        "org.apache.commons.math3.util.FastMath.atan2(DD)D"
+      ],
+      "evidence": [
+        "E5034",
+        "E5038",
+        "E5039"
+      ],
+      "lean": "harvest/waves/W63/statements/R309.lean",
+      "oracle_class": "examples.math3.w63.TrigOracle",
+      "oracle_sources": [
+        "harvest/waves/W63/oracle/examples/math3/w63/TrigOracle.java",
+        "harvest/waves/W63/oracle/examples/math3/w63/TrigRef.java"
+      ],
+      "tier": "check"
+    },
     "R31": {
       "cases": "harvest/waves/W4/cases.json",
       "check_digest": "83e3d4caccf683bfb4b79fa64a6664688cd2d04b25cd205b05a4eeaa676801ce",
@@ -4262,6 +4359,35 @@
       "oracle_class": "examples.math3.w4.ComplexOracle",
       "oracle_sources": [
         "harvest/waves/W4/oracle/examples/math3/w4/ComplexOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R310": {
+      "cases": "harvest/waves/W63/cases.json",
+      "check_digest": "580836897eb71d1dde8a0de3d46e1dd26921bf5d893e4e289aca5bd89999a3e8",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W60/lean/ExpoTables.lean",
+        "harvest/waves/W60/lean/Expo.lean",
+        "harvest/waves/W63/lean/Trig.lean"
+      ],
+      "digest": "309e5c87024ed1f12f045cd4c6300789d8f4ead3b8a904f496ab172ec00d15c0",
+      "entries": [
+        "org.apache.commons.math3.util.FastMath.asin(D)D",
+        "org.apache.commons.math3.util.FastMath.acos(D)D"
+      ],
+      "evidence": [
+        "E5034",
+        "E5040",
+        "E5041"
+      ],
+      "lean": "harvest/waves/W63/statements/R310.lean",
+      "oracle_class": "examples.math3.w63.TrigOracle",
+      "oracle_sources": [
+        "harvest/waves/W63/oracle/examples/math3/w63/TrigOracle.java",
+        "harvest/waves/W63/oracle/examples/math3/w63/TrigRef.java"
       ],
       "tier": "check"
     },

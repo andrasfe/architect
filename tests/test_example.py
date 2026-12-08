@@ -1012,6 +1012,17 @@ class CommonsMathHarvest(unittest.TestCase):
         self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
         self.assertGreater(e2e["roots_on_hotspot"]["R307"]["free"], 0)     # ConvergenceException left open
         self.assertEqual(e2e["compare_with_original"]["status"], "same")
+        # wave W63 (FastMath sin, cos, tan, atan, atan2, asin, acos): N77, delegations, N78 Trigs
+        r = machine.grow(run, os.path.join(MATH3, "waves", "W63"))
+        self.assertEqual((r["node"], r["entries"]), ("N77", 7))
+        put_work(run, "N77", os.path.join(MATH3, "scripted", "N77-propose"))
+        r = machine.submit(run, "N77", "propose")
+        self.assertEqual(r["result"], "frozen", r)
+        self.assertEqual(machine.run_loop(run)[1], "done")
+        e2e = json.loads(read(run.p("hybrids", "77.json")))["gates"]
+        self.assertEqual(len(e2e["roots_on_hotspot"]), 158)
+        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
+        self.assertEqual(e2e["compare_with_original"]["status"], "same")
         # every freeze records who approved it and on which gates
         fr = [e for e in run.log_entries() if e["cmd"] in ("freeze", "leaf")]
         self.assertTrue(fr and all(e["approved"]["by"] == "architect" and e["approved"]["gates"] for e in fr), fr)

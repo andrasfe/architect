@@ -129,6 +129,13 @@
     "open": "the bits of a NaN result",
     "value": "pinned bit for bit: the doubles the original computes, special values in its order, integral exponents through the split square-and-multiply"
   },
+  "FastMath sin, cos, tan, atan, atan2, asin, acos (W63)": {
+    "effects": "none",
+    "exception message": "free (unobservable channel)",
+    "exception type": "none occurs (pinned)",
+    "open": "the bits of a NaN result",
+    "value": "pinned bit for bit: the doubles the original computes (no method promises an accuracy; the class calls 0.5 ulp a rough observation)"
+  },
   "Frequency (W11)": {
     "effects": "the receiver's table only",
     "exception message": "free (unobservable channel)",

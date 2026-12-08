@@ -44,6 +44,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W60 | `FastMath`: exp, expm1, log, log1p, log10, log in a base, pow on two doubles, on a double and an int, on a double and a long | 9 | N71, split: N72 `ExpLog` |
 | W61 | `Gamma`: logGamma, logGamma1p, invGamma1pm1, regularizedGammaP and Q (two and four arguments), digamma, trigamma, lanczos; `Erf`: erf, erfc, erf of two values, erfInv, erfcInv | 15 | N73, split: N74 `Specials` |
 | W62 | `Beta`: logBeta (two and four arguments), regularizedBeta (three, four with epsilon or iterations, five arguments) | 6 | N75, split: N76 `Betas` |
+| W63 | `FastMath`: sin, cos, tan, atan, atan2, asin, acos | 7 | N77, split: N78 `Trigs` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -699,6 +700,18 @@ One change, where the roots leave it open: copySubMatrix by selection checks eve
 destination row before writing any, so a short or null row no longer leaves the rows before
 it written. Under a non-English default locale, `getLocalizedMessage` now gives the English text.
 No other change (67170 cases compared with the original, no difference).
+
+## Wave W63 (`waves/W63/`, split `scripted/N77-propose/`)
+
+FastMath's trigonometric functions. R308 (E5034-E5037) pins sin, cos and tan, R309 (E5034,
+E5038, E5039) atan and atan2, R310 (E5034, E5040, E5041) asin and acos, all bit for bit as the
+original computes them (Trig.lean: Cody and Waite's reduction up to 3294198, Payne and Hanek's
+64-bit reduction above, the tables at the eighths, atan's table and polynomial, the
+double-double square root of asin and acos). No method promises an accuracy, so the doubles
+are pinned, also for atan2 of subnormal ratios, where the original is off by up to about 90
+ulps. Every special case (signed zeros, infinities, NaN) matches StrictMath. The split makes the
+seven methods delegations to one stateless child, N78 `Trigs`, the same code with its tables;
+no change in behaviour (3049 root cases; 5 million fuzzed calls per function, no difference).
 
 ## Wave W62 (`waves/W62/`, split `scripted/N75-propose/`)
 
