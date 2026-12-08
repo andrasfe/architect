@@ -166,7 +166,8 @@ def end_to_end(run, ins, tree, classes):
 def enabled(run):
     """The jvm2lean gates this run uses (grades.lock `evidence_gates`, set by `evidence`). A
     gate the run has not enabled is reported unavailable, the same on every machine."""
-    return list(run.grades().get("evidence_gates", []))
+    forced = getattr(run, "forced_gates", None)      # while `evidence` gathers them
+    return list(forced if forced is not None else run.grades().get("evidence_gates", []))
 
 
 def _model(run, ins, classes, groups, tag):
@@ -174,7 +175,8 @@ def _model(run, ins, classes, groups, tag):
     try:
         return model.run_many(run.cache, ins["jar"], classes, groups, observers(run), tag)
     except model.Unavailable as e:
-        raise Rejected("jvm2lean", f"this run uses jvm2lean's model (architect evidence enabled it), and {e}")
+        # not a verdict on the work: an error (exit 1), as for any missing tool
+        raise model.Unavailable(f"this run uses jvm2lean's model (architect evidence enabled it), and {e}") from e
 
 
 def _model_roots(run, ins, roots, gen, odir, classes):
@@ -194,7 +196,7 @@ def _model_roots(run, ins, roots, gen, odir, classes):
 
 
 def _root_basis(e2e, rid, g):
-    return grades.basis_of(g, {"hotspot": e2e["roots_on_hotspot"][rid]}) if g in ("G2", "G3") else {}
+    return grades.basis_of(g, {"hotspot": e2e["roots_on_hotspot"][rid]}) if g == "G2" else {}
 
 
 def _model_of_root(e2e, rid):
@@ -824,6 +826,8 @@ def harvest(run):
     gl = {"obligations": {f"root:{r}": {"node": ROOT_NODE, "kind": "root", "grade": g,
                                          "basis": _root_basis(e2e, r, g), "gates": _gate_states(e2e, r)} for r, g in rg.items()},
           "retired": {}}
+    if enabled(run):
+        gl["evidence_gates"] = enabled(run)      # a harvest again keeps the gates the run uses
     run.write("grades.lock", gl)
     run.write("budget.json", {"limit": run.config.get("budget_per_node", 3), "used": {}})   # nothing used before split work
     step = run.log({"cmd": "harvest", "roots": sorted(statements), "grades": rg, "hybrid": 0})
@@ -976,7 +980,7 @@ def _extend(run):
         bad = _e2e_rejects(e2e)
         if bad:
             raise Rejected("end-to-end", bad)
-    except Exception:
+    except BaseException:
         run.write("roots.lock", old_roots)
         raise
     tree = canon.json.loads(canon.json.dumps(tree))
@@ -1910,11 +1914,15 @@ def evidence(run, gates_=None):
         if not ok:
             raise Rejected("jvm2lean", f"gate {g} needs {', '.join(missing)}, which this machine lacks "
                                        "(scripts/setup-jvm2lean.sh sets it up)")
+    if assigned(run):
+        raise Rejected("state", f"this is a worktree assigned to {assigned(run)}: enable gates in the main checkout")
+    if run.roots().get("status") != "approved":
+        raise Rejected("state", "the roots are not approved yet: enable gates once they are")
     tree = canon.json.loads(canon.json.dumps(run.tree()))
     old = run.grades()
     gl = canon.json.loads(canon.json.dumps(old))
     gl["evidence_gates"] = want
-    run.write("grades.lock", gl)          # the gates below run once enabled; put back on rejection
+    run.forced_gates = want              # the gates below run as enabled; nothing is written until all pass
     try:
         ins = inputs(run)
         classes, hashes = build(run, ins, tree)
@@ -1955,9 +1963,8 @@ def evidence(run, gates_=None):
         bad = grades.ratchet(old, gl, downgrades(run))
         if bad:
             raise Rejected("ratchet", bad)
-    except BaseException:
-        run.write("grades.lock", old)
-        raise
+    finally:
+        run.forced_gates = None
     tree["hybrid"] += 1
     run.write("tree.lock", tree)
     run.write("grades.lock", gl)

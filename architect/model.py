@@ -15,8 +15,9 @@ cases its case spec generates, with the run's seed) through jvm2lean:
   4. outcomes are compared with the checkout's own rule (scripts/compare.py `agree`):
      returned values, thrown exceptions, the arguments' contents after the call and what was
      written to the standard streams, field by field;
-  5. the contract's oracle runs on the same cases on the JDK the model is of, so "the
-     statement holds" is checked on the same JVM the model agreed with.
+  5. the contract's oracle judges each case on the same JVM and program, the way architect's
+     harness does (a fresh class loader: make the arguments, admits, the call, check), so "the
+     statement holds" is checked on the same JVM and class files the model agreed with.
 
 The result's status is "agree" only when every case the contract admits was run on both
 machines and agreed: a case jvm2lean reports unsupported, environment-dependent or out of fuel,
@@ -29,6 +30,7 @@ import platform
 import re
 import shutil
 import subprocess
+import tempfile
 import zipfile
 
 from architect import canon, hotspot, jvm2lean
@@ -48,7 +50,11 @@ JAVA_FLAGS = ["--enable-native-access=ALL-UNNAMED", "-Xmx6g", "-XX:-OmitStackTra
               "--add-opens", "java.base/jdk.internal.util=ALL-UNNAMED"]
 
 
-class Unavailable(Exception):
+class InfraError(Exception):
+    """jvm2lean's tools failed (not a verdict on the work): an error, never a rejection."""
+
+
+class Unavailable(InfraError):
     """The model gate cannot run on this machine (a tool or the checkout is missing)."""
 
 
@@ -84,18 +90,21 @@ def _driver(cache, root):
                            capture_output=True, text=True, env=_env())
         if r.returncode:
             shutil.rmtree(work, ignore_errors=True)
-            raise Unavailable("the model runner does not compile against the pinned jvm2lean:\n" + (r.stdout + r.stderr)[-3000:])
+            raise InfraError("the model runner does not compile against the pinned jvm2lean:\n" + (r.stdout + r.stderr)[-3000:])
         os.replace(work, out)
     return out
 
 
 def _maker(cache, oracle_dir, oracle_class):
-    """A class whose static object(String) is `new <oracle>().object(name)`: how an object an
-    oracle provides (X<name>) is made, in the model and on HotSpot alike."""
+    """A class holding one instance of the oracle per class loader, as architect's harness holds
+    one per run: its static object(String) makes an object the oracle provides (X<name>), in the
+    model and on HotSpot alike, and oracle() is the same instance, which judges the case."""
     name = "Make_" + canon.digest_obj([oracle_class])[:12]
     src = ("package architect.model;\n"
            f"public final class {name} {{\n"
-           f"    public static Object object(String n) {{ return new {oracle_class}().object(n); }}\n"
+           f"    private static final architect.harness.Oracle O = new {oracle_class}();\n"
+           "    public static Object object(String n) { return O.object(n); }\n"
+           "    public static Object oracle() { return O; }\n"
            "}\n")
     harness = hotspot.compile_harness(cache)
     key = canon.digest_obj([src, oracle_dir, harness])[:20]
@@ -133,39 +142,34 @@ def _program_key(jar, overlays):
     return canon.digest_obj([canon.sha256_file(jar)] + [_tree_digest(o) for o in overlays if o])[:20]
 
 
-def _program(cache, jar, overlays):
-    """One directory: the jar's classes, then each overlay's class files over them."""
-    key = _program_key(jar, overlays)
-    out = os.path.join(cache, "model", "programs", key)
-    if not os.path.isdir(out):
-        work = out + ".part"
-        shutil.rmtree(work, ignore_errors=True)
-        os.makedirs(work)
-        with zipfile.ZipFile(jar) as z:
-            for n in z.namelist():
-                if n.endswith(".class") and not n.startswith("META-INF/") and n != "module-info.class":
-                    z.extract(n, work)
-        for o in overlays:
-            if not o:
-                continue
-            # a class the overlay compiles anew brings its own nested classes: the original's
-            # (Outer$1 of code a rewrite removed) are not part of the hybrid
-            tops = {os.path.relpath(os.path.join(dp, f), o)[:-6] for dp, _, fs in os.walk(o) for f in fs
-                    if f.endswith(".class") and "$" not in f}
-            for t in tops:
-                d0, base = os.path.split(os.path.join(work, t))
-                if os.path.isdir(d0):
-                    for f in os.listdir(d0):
-                        if f.startswith(base + "$") and f.endswith(".class"):
-                            os.remove(os.path.join(d0, f))
-            for dp, _, fs in os.walk(o):
-                for f in fs:
-                    if f.endswith(".class"):
-                        dst = os.path.join(work, os.path.relpath(os.path.join(dp, f), o))
-                        os.makedirs(os.path.dirname(dst), exist_ok=True)
-                        shutil.copyfile(os.path.join(dp, f), dst)
-        os.replace(work, out)
-    return out, key
+def _program(work, jar, overlays):
+    """One directory (`work`, made here): the jar's classes, then each overlay's class files
+    over them."""
+    os.makedirs(work)
+    with zipfile.ZipFile(jar) as z:
+        for n in z.namelist():
+            if n.endswith(".class") and not n.startswith("META-INF/") and n != "module-info.class":
+                z.extract(n, work)
+    for o in overlays:
+        if not o:
+            continue
+        # a class the overlay compiles anew brings its own nested classes: the original's
+        # (Outer$1 of code a rewrite removed) are not part of the hybrid
+        tops = {os.path.relpath(os.path.join(dp, f), o)[:-6] for dp, _, fs in os.walk(o) for f in fs
+                if f.endswith(".class") and "$" not in f}
+        for t in tops:
+            d0, base = os.path.split(os.path.join(work, t))
+            if os.path.isdir(d0):
+                for f in os.listdir(d0):
+                    if f.startswith(base + "$") and f.endswith(".class"):
+                        os.remove(os.path.join(d0, f))
+        for dp, _, fs in os.walk(o):
+            for f in fs:
+                if f.endswith(".class"):
+                    dst = os.path.join(work, os.path.relpath(os.path.join(dp, f), o))
+                    os.makedirs(os.path.dirname(dst), exist_ok=True)
+                    shutil.copyfile(os.path.join(dp, f), dst)
+    return work
 
 
 def _compare_module(root):
@@ -173,32 +177,6 @@ def _compare_module(root):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
-
-
-def _oracle_on_model_jdk(cache, cp, cases, oracle_class, observers, d):
-    """architect's harness, with the oracle, on the JDK the model is of (verdicts per case)."""
-    harness = hotspot.compile_harness(cache)
-    cf, of = os.path.join(d, "oracle-cases.tsv"), os.path.join(d, "oracle-out.tsv")
-    with open(cf, "w", encoding="utf-8") as f:
-        for c in cases:
-            f.write("\t".join(c) + "\n")
-    obs = []
-    observers = [o for o in observers if "()" in o]
-    if observers:
-        obf = os.path.join(d, "observers.txt")
-        with open(obf, "w", encoding="utf-8") as f:
-            f.write("\n".join(observers) + "\n")
-        obs = [f"-Darchitect.observers={obf}"]
-    r = subprocess.run([jdk_bin("java"), "-Xss8m", "-XX:-OmitStackTraceInFastThrow"] + obs +
-                       ["-cp", os.pathsep.join([harness] + cp), "architect.harness.Main", cf, of, oracle_class or "-"],
-                       capture_output=True, text=True, env=_env(), timeout=3600)
-    if r.returncode not in (0, 3):
-        raise hotspot.GateError("harness failed on the model's JDK:\n" + (r.stdout + r.stderr)[-3000:])
-    res = {}
-    for line in canon.read_text(of).splitlines():
-        f = line.split("\t")
-        res[f[0]] = f[1:5]
-    return res
 
 
 def run(cache, jar, classes, oracle_dir, oracle_class, cases, observers=(), tag="model"):
@@ -265,6 +243,30 @@ def _with_maker(a, maker):
     return a
 
 
+_TOOLS = {}
+
+
+def _tools_key(root):
+    """What a verdict depends on besides the case and the program: this module, the driver,
+    the machine, and jvm2lean's checkout as built (its commit, any local change, the converter's
+    class files and the interpreter's binary)."""
+    if root not in _TOOLS:
+        tools = os.path.join(root, "out", "tools")
+        tree = []
+        for dp, dns, fs in os.walk(tools):
+            dns.sort()
+            for f in sorted(fs):
+                q = os.path.join(dp, f)
+                tree.append([os.path.relpath(q, tools), canon.sha256_file(q)])
+        r = subprocess.run(["git", "-C", root, "status", "--porcelain", "--untracked-files=no"],
+                           capture_output=True, text=True)
+        _TOOLS[root] = canon.digest_obj([
+            VERSION, jvm2lean.pin()["commit"], where(), canon.sha256_file(DRIVER_SRC), canon.sha256_file(__file__),
+            canon.sha256_file(os.path.join(root, ".lake", "build", "bin", "jvmrun")), tree,
+            r.stdout if r.returncode == 0 else "no-git"])
+    return _TOOLS[root]
+
+
 def _case_keys(prog, out, cases_tsv, expected):
     """{case id: key} for the cases HotSpot ran: what the model's verdict on the case depends
     on (the case, HotSpot's outcome, and the class files of the program it loaded)."""
@@ -274,7 +276,7 @@ def _case_keys(prog, out, cases_tsv, expected):
         rows[f[0]] = f[1:]
     sha = {}
     keys = {}
-    base = canon.digest_obj([VERSION, jvm2lean.pin()["commit"], where(), canon.sha256_file(DRIVER_SRC)])
+    base = _tools_key(jvm2lean.checkout_dir())
     for line in canon.read_text(os.path.join(out, "loaded.tsv")).splitlines():
         f = line.split("\t")
         cid, names = f[0], f[1:]
@@ -352,47 +354,53 @@ def _run_batch(cache, root, jar, classes, batch, observers, tag):
             overlays.append(mdir)
     overlays.append(harness)
     pkey = _program_key(jar, overlays)
-    bkey = canon.digest_obj([VERSION, jvm2lean.pin()["commit"], where(), pkey, sorted(observers),
-                             canon.sha256_file(DRIVER_SRC),
+    bkey = canon.digest_obj([_tools_key(root), pkey, sorted(observers),
                              [[k, ocls, cases] for k, _, ocls, cases in batch]])[:20]
-    d = os.path.join(cache, "model", "runs", f"{tag}-{bkey}")
-    done = os.path.join(d, "verdicts.json")
+    final = os.path.join(cache, "model", "runs", f"{tag}-{bkey}")
+    done = os.path.join(final, "verdicts.json")
     if os.path.exists(done):
         return canon.load(done)
-    shutil.rmtree(d, ignore_errors=True)
-    os.makedirs(d)
-    prog, _ = _program(cache, jar, overlays)
+    # a directory of this process's own (another process may run the same batch): the program,
+    # the cases and jvm2lean's files; only verdicts.json is kept, moved into place at the end
+    os.makedirs(os.path.dirname(final), exist_ok=True)
+    d = tempfile.mkdtemp(prefix=f"{tag}-{bkey}.", dir=os.path.dirname(final))
+    try:
+        return _run_in(cache, root, jar, driver, overlays, batch, makers, observers, d, final)
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+def _run_in(cache, root, jar, driver, overlays, batch, makers, observers, d, final):
+    prog = _program(os.path.join(d, "program"), jar, overlays)
     verdict = {}
     cf = os.path.join(d, "cases.tsv")
     with open(cf, "w", encoding="utf-8") as f:
-        for key, odir, ocls, cases in batch:
-            # the contract, on the JDK the model is of: which cases it admits, and whether it holds
-            gd = os.path.join(d, f"oracle-{key}")
-            os.makedirs(gd)
-            ov = _oracle_on_model_jdk(cache, [odir, classes, jar] if odir else [classes, jar], cases, ocls, observers, gd)
+        for key, _, ocls, cases in batch:
             for c in cases:
-                cid = f"{key}-{c[0]}"
-                v = ov.get(c[0])
-                if v is None:
-                    verdict[cid] = "fail:not run (an earlier case did not terminate)"
-                elif v[3] == "pre":
-                    verdict[cid] = "pre"
-                elif v[3].startswith("FAIL"):
-                    verdict[cid] = "fail:" + v[3][5:]
-                else:
-                    # an object an oracle provides is made by that oracle's own maker
-                    args = [_with_maker(a, makers.get(key)) for a in c[2:]]
-                    f.write("\t".join([cid, c[1]] + args) + "\n")
+                # an object an oracle provides is made by that oracle's own maker, which also
+                # judges the case against the contract
+                args = [_with_maker(a, makers.get(key)) for a in c[2:]]
+                f.write("\t".join([f"{key}-{c[0]}", makers.get(key, "-"), c[1]] + args) + "\n")
+    obs = []
+    observers = [o for o in observers if "()" in o]
+    if observers:
+        obf = os.path.join(d, "observers.txt")
+        with open(obf, "w", encoding="utf-8") as fh:
+            fh.write("\n".join(observers) + "\n")
+        obs = [f"-Darchitect.observers={obf}"]
     out = os.path.join(d, "out")
     sandbox = os.path.join(d, "cwd")
     os.makedirs(sandbox)
     cp = os.pathsep.join([os.path.join(root, "out", "tools"), driver])
-    r = subprocess.run(["nice", "-n", "10", jdk_bin("java")] + JAVA_FLAGS +
+    r = subprocess.run(["nice", "-n", "10", jdk_bin("java")] + JAVA_FLAGS + obs +
                        [f"-Djvm2lean.sandbox={os.path.realpath(sandbox)}", f"-Djava.io.tmpdir={os.path.realpath(sandbox)}",
                         "-cp", cp, "jvm2lean.ArchitectCases", prog, out, cf],
                        cwd=sandbox, capture_output=True, text=True, env=_env(), timeout=6 * 3600)
     if r.returncode:
-        raise hotspot.GateError("jvm2lean's harness failed on architect's cases:\n" + (r.stdout + r.stderr)[-3000:])
+        raise InfraError("jvm2lean's harness failed on architect's cases:\n" + (r.stdout + r.stderr)[-3000:])
+    for line in canon.read_text(os.path.join(out, "contract.tsv")).splitlines():
+        cid, _, v = line.partition("\t")
+        verdict[cid] = v
     for line in canon.read_text(os.path.join(out, "skipped.tsv")).splitlines():
         cid, _, why = line.partition("\t")
         verdict[cid] = "skipped:" + why
@@ -416,7 +424,7 @@ def _run_batch(cache, root, jar, classes, batch, observers, tag):
                             "--expected", os.path.join(out, "expected.txt")],
                            capture_output=True, text=True, env=env, timeout=12 * 3600)
         if r.returncode or not os.path.exists(actual):
-            raise hotspot.GateError("jvm2lean's model interpreter failed:\n" + (r.stdout + r.stderr)[-3000:])
+            raise InfraError("jvm2lean's model interpreter failed:\n" + (r.stdout + r.stderr)[-3000:])
     else:
         open(actual, "w").close()
     act = cmp.load(actual)
@@ -447,14 +455,21 @@ def _run_batch(cache, root, jar, classes, batch, observers, tag):
         for c in cases:
             verdict.setdefault(f"{key}-{c[0]}", "inconclusive")
     res = {"version": VERSION, "jvm2lean": jvm2lean.pin()["commit"], **where(), "verdicts": verdict}
-    canon.dump(done, res)
     # the verdicts are what is kept (the rest is tens or hundreds of MB, and reproducible)
-    for x in os.listdir(d):
-        if x != "verdicts.json":
-            p = os.path.join(d, x)
-            shutil.rmtree(p, ignore_errors=True) if os.path.isdir(p) else os.remove(p)
-    shutil.rmtree(prog, ignore_errors=True)
+    keep = os.path.join(d, "keep")
+    os.makedirs(keep)
+    canon.dump(os.path.join(keep, "verdicts.json"), res)
+    try:
+        os.replace(keep, final)
+    except OSError:
+        pass                                    # another process finished the same batch first
     return res
+
+
+def _stable(why):
+    """A reason as state keeps it: without identity hash codes (Object.toString's @1b6d3586),
+    which differ from run to run."""
+    return re.sub(r"@[0-9a-f]{5,8}\b", "@", why)
 
 
 def summarize(ran, ids):
@@ -470,7 +485,7 @@ def summarize(ran, ids):
         k = v.split(":", 1)[0]
         kinds[k] = kinds.get(k, 0) + 1
         if k not in ("agree", "pre") and len(examples.setdefault(k, [])) < 3:
-            examples[k].append({"case": i, "why": v.split(":", 1)[1][:300] if ":" in v else v})
+            examples[k].append({"case": i, "why": _stable(v.split(":", 1)[1] if ":" in v else v)[:300]})
     admitted = sum(n for k, n in kinds.items() if k != "pre")
     if kinds.get("differ"):
         status = "differ"

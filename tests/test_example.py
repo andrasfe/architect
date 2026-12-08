@@ -23,10 +23,20 @@ def setUpModule():
     for k in ("ARCHITECT_JVM2LEAN",):
         if k in os.environ:
             _J2L[k] = os.environ.pop(k)
+    _clear_capabilities()
+
+
+def _clear_capabilities():
+    from architect import jvm2lean
+    for f in ("capabilities", "checkout_dir"):
+        fn = getattr(jvm2lean, f, None)
+        if hasattr(fn, "cache_clear"):
+            fn.cache_clear()
 
 
 def tearDownModule():
     os.environ.update(_J2L)
+    _clear_capabilities()
 
 
 SCRIPTED = os.path.join(HERE, "examples", "commons-lang3-replace", "scripted")

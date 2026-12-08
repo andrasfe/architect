@@ -63,6 +63,7 @@ if [ ! -x "$JDK/bin/java" ]; then
   fetch "$JDK_URL" "$JDK_SHA256" "$DIR/jdk-$JDK_VERSION.tar.gz"
   rm -rf "$JDK.part"; mkdir -p "$JDK.part"
   tar xzf "$DIR/jdk-$JDK_VERSION.tar.gz" -C "$JDK.part" --strip-components=1
+  rm -f "$DIR/jdk-$JDK_VERSION.tar.gz"
   mv "$JDK.part" "$JDK"
 fi
 
@@ -70,7 +71,8 @@ fi
 # needs no Lean once it is built), and for the Lean gates (SETUP_LEAN=1 keeps it on PATH)
 LEAN="$DIR/lean-$LEAN_VERSION"
 JVMRUN="$J2L/.lake/build/bin/jvmrun"
-if [ ! -x "$JVMRUN" ] || [ -n "${SETUP_LEAN:-}" ]; then
+STAMP="$J2L/.architect-built"     # written once both builds below have finished
+if [ ! -f "$STAMP" ] || [ -n "${SETUP_LEAN:-}" ]; then
   if [ ! -x "$LEAN/bin/lake" ]; then
     fetch "$LEAN_URL" "$LEAN_SHA256" "$DIR/lean-$LEAN_VERSION.zip"
     rm -rf "$LEAN.part"; mkdir -p "$LEAN.part"
@@ -102,11 +104,12 @@ fi
 # ---- the converter, the harness and the model's interpreter
 export PATH="$JDK/bin:$PATH"
 unset _JAVA_OPTIONS JDK_JAVA_OPTIONS
-if [ ! -f "$J2L/out/tools/jvm2lean/Main.class" ]; then
+if [ ! -f "$STAMP" ]; then
+  # (both again after an interrupted setup: a half-built out/tools or .lake is not trusted)
   ( cd "$J2L" && scripts/build_tools.sh )
-fi
-if [ ! -x "$JVMRUN" ]; then
   ( cd "$J2L" && PATH="$LEAN/bin:$PATH" LEAN_NUM_THREADS="${JVM2LEAN_THREADS:-$(nproc)}" lake build JVM jvmrun )
+  [ -x "$JVMRUN" ] && [ -f "$J2L/out/tools/jvm2lean/Main.class" ] || { echo "setup-jvm2lean: the build left no jvmrun or converter" >&2; exit 1; }
+  date -u +%FT%TZ > "$STAMP"
 fi
 
 {

@@ -9,6 +9,7 @@ the issues land and the pin is moved, without touching the orchestrator's contro
 import functools
 import glob
 import os
+import platform
 import re
 import shutil
 import subprocess
@@ -89,8 +90,9 @@ def _probe(probe, root):
     if kind == "model_jdk":
         want = _subject_lock(root).get("JDK_VERSION")
         have, _ = model_java_version()
-        ok = have is not None and have == want
-        return ok, f"java {have} for the model (ARCHITECT_JVM2LEAN_JDK); the model is of {want}"
+        system = f"{platform.system()} {platform.machine()}"
+        ok = have is not None and have == want and system in probe.get("systems", ["Linux x86_64"])
+        return ok, f"java {have} on {system} for the model (ARCHITECT_JVM2LEAN_JDK); the model is of {want}, compared on Linux x86_64"
     if kind == "file":
         ok = os.path.exists(os.path.join(root, probe["path"]))
         return ok, f"{probe['path']} {'present' if ok else 'absent'}"
@@ -165,7 +167,10 @@ def baseline_capabilities(enabled=()):
     """The capability record of a hybrid: those the run's enabled gates need, as present (a
     step that runs them fails without them), every other one as absent."""
     need = {c for g in enabled for c in manifest().get("wired", {}).get(g, [])}
-    return {n: n in need for n in sorted(manifest()["capabilities"])}
+    caps = manifest()["capabilities"]
+    # a capability added later ("since") is recorded only where a gate needs it, so the records
+    # of runs that never used it stay as they were
+    return {n: n in need for n in sorted(caps) if "since" not in caps[n] or n in need}
 
 
 def unavailable(gate, root=None):

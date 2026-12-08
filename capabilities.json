@@ -14,7 +14,8 @@
       "probe": {"kind": "pinned_jdk"}
     },
     "model_jdk": {
-      "what": "a JDK of the version the model is of (scripts/subject.lock JDK_VERSION), at ARCHITECT_JVM2LEAN_JDK or on PATH: jvm2lean converts that JDK's own classes into the program and HotSpot is that JDK, so the model and HotSpot run the same class files (the system is recorded with every result)",
+      "since": "model-v1",
+      "what": "a JDK of the version the model is of (scripts/subject.lock JDK_VERSION), at ARCHITECT_JVM2LEAN_JDK or on PATH, on Linux x86_64 (the system CI replays a run on, so a recorded result can be reproduced there): jvm2lean converts that JDK's own classes into the program and HotSpot is that JDK, so the model and HotSpot run the same class files (the system is recorded with every result)",
       "probe": {"kind": "model_jdk"}
     },
     "jvmrun": {
@@ -22,10 +23,12 @@
       "probe": {"kind": "file", "path": ".lake/build/bin/jvmrun"}
     },
     "converter_built": {
+      "since": "model-v1",
       "what": "the converter and harness compiled (scripts/build_tools.sh)",
       "probe": {"kind": "file", "path": "out/tools/jvm2lean/Main.class"}
     },
     "harness_internals": {
+      "since": "model-v1",
       "what": "what architect's model runner (harness/jvm2lean) uses of jvm2lean's harness: the converter's analysis, the harness's argument recipes and its run of one case",
       "probe": {"kind": "grep", "dirs": ["tools/src/jvm2lean"], "all": ["static Analysis analyse\\(Path classes, List<Path> jars\\)", "private static String runInThread\\(Method m, Object\\[\\] args, Recipe\\[\\] recipes, ClassLoader cl, String\\[\\] why\\)", "static Recipe call\\(String cls, String name, String desc, Recipe\\[\\] args\\)", "void lines\\(Class<\\?> t, Analysis an, ClassLoader cl, List<String> out\\)"]}
     },

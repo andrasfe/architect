@@ -21,9 +21,10 @@ import java.util.List;
  *
  * The program is one directory of class files (the hybrid as a whole: the original's classes
  * with the hybrid's new and rewritten ones over them, the oracles, and the object maker), so the
- * model and HotSpot load the same classes. A case line is architect's: id TAB entry TAB arg...
- * (architect/harness/Main.java documents the encoding), except that an object an oracle
- * provides is written {@code X<maker class>#<name>}. Each case is turned into jvm2lean's own
+ * model and HotSpot load the same classes. A case line is id TAB maker TAB entry TAB arg...: the
+ * rest is architect's (architect/harness/Main.java documents the encoding), except that an
+ * object an oracle provides is written {@code X<maker class>#<name>}. The maker (or "-") holds
+ * the contract's oracle, one instance per class loader. Each case is turned into jvm2lean's own
  * description of an argument (a {@code Harness.Recipe}): values, objects made by constructors
  * or static factories, static fields, arrays. An object an oracle provides is what the maker's
  * static {@code object(String)} returns (it asks the oracle), in both machines, so the model
@@ -35,7 +36,13 @@ import java.util.List;
  * compared, with the reason: such a case is not covered, and the sample is then not fully
  * covered either), loaded.tsv (per case, the program's classes HotSpot loaded for it: what its
  * outcome can depend on, so architect can reuse the model's verdict on the same case in a
- * later hybrid that changed none of them).
+ * later hybrid that changed none of them), contract.tsv (cases the contract does not admit,
+ * "pre", or whose outcome breaks it, "fail:reason": those are not run further).
+ *
+ * The contract judges a case first, as architect's harness does (make the arguments, admits,
+ * the call, check), in a fresh class loader of its own on this same JVM and program, so "the
+ * contract holds" is checked on the class files and JVM the model is compared with. A case
+ * that does not end in time leaves its thread behind: the cases after it are not run (skipped).
  *
  * The run of a case is the harness's: a fresh class loader per run, first with budget ticks
  * (the harness's bound on a run), then plain; the two must agree.
@@ -78,17 +85,29 @@ public final class ArchitectCases {
         java.io.PrintStream realOut = System.out, realErr = System.err;
         java.io.PrintStream sink = new java.io.PrintStream(java.io.OutputStream.nullOutputStream());
         int run = 0, skipped = 0;
+        String stopped = null;      // why the remaining cases are not run (a thread was left behind)
         try (PrintWriter cw = new PrintWriter(Files.newBufferedWriter(out.resolve("cases.txt"), StandardCharsets.UTF_8));
              PrintWriter ew = new PrintWriter(Files.newBufferedWriter(out.resolve("expected.txt"), StandardCharsets.UTF_8));
              PrintWriter sw = new PrintWriter(Files.newBufferedWriter(out.resolve("skipped.tsv"), StandardCharsets.UTF_8));
-             PrintWriter lw = new PrintWriter(Files.newBufferedWriter(out.resolve("loaded.tsv"), StandardCharsets.UTF_8))) {
+             PrintWriter lw = new PrintWriter(Files.newBufferedWriter(out.resolve("loaded.tsv"), StandardCharsets.UTF_8));
+             PrintWriter ow = new PrintWriter(Files.newBufferedWriter(out.resolve("contract.tsv"), StandardCharsets.UTF_8))) {
             System.setOut(sink);
             System.setErr(sink);
             System.setIn(java.io.InputStream.nullInputStream());
             for (String line : Files.readAllLines(casesFile, StandardCharsets.UTF_8)) {
                 if (line.isEmpty()) continue;
-                String[] f = line.split("\t", -1);
-                String id = f[0];
+                String[] f0 = line.split("\t", -1);
+                String id = f0[0];
+                String maker = f0[1];
+                // the rest as architect's harness reads a case: id, entry, arguments
+                String[] f = new String[f0.length - 1];
+                f[0] = id;
+                System.arraycopy(f0, 2, f, 1, f.length - 1);
+                if (stopped != null) {
+                    sw.println(id + "\t" + stopped);
+                    skipped++;
+                    continue;
+                }
                 try {
                     Method probe = resolve(f[1], scan);
                     boolean isStatic = Modifier.isStatic(probe.getModifiers());
@@ -108,13 +127,36 @@ public final class ArchitectCases {
                     List<String> argLines = new ArrayList<>();
                     for (int i = 0; i < ps.length; i++) rs[i].lines(ps[i], an, scan, argLines);
                     String[] why = new String[1];
+                    if (!maker.equals("-")) {
+                        // the contract, on this JVM and this program: in a fresh loader of its
+                        // own, as architect's harness runs a case (decode the arguments, admits,
+                        // the call, check), with the maker's one oracle for the objects and the check
+                        ClassLoader oracleL = (ClassLoader) newLoader.newInstance(classes, parent, false);
+                        String v = contract(f[1], maker, rs, oracleL);
+                        if (v == null) {
+                            stopped = "not run: an earlier case did not terminate under the contract's check";
+                            ow.println(id + "\tfail:did not terminate within " + ORACLE_MILLIS + " ms");
+                            ow.flush();
+                            continue;
+                        }
+                        if (!v.equals("ok")) {
+                            ow.println(id + "\t" + v);
+                            continue;
+                        }
+                    }
                     ClassLoader instrL = (ClassLoader) newLoader.newInstance(classes, parent, true);
                     Budget.reset(ticks);
                     String preflight = (String) inThread.invoke(null, resolve(f[1], instrL), null, rs, instrL, why);
-                    if (preflight == null) throw new Skip("HotSpot: " + why[0]);
+                    if (preflight == null) {
+                        if ("time".equals(why[0])) stopped = "not run: an earlier case did not end in time on HotSpot";
+                        throw new Skip("HotSpot: " + why[0]);
+                    }
                     ClassLoader plainL = (ClassLoader) newLoader.newInstance(classes, parent, false);
                     String outcome = (String) inThread.invoke(null, resolve(f[1], plainL), null, rs, plainL, why);
-                    if (outcome == null) throw new Skip("HotSpot: " + why[0]);
+                    if (outcome == null) {
+                        if ("time".equals(why[0])) stopped = "not run: an earlier case did not end in time on HotSpot";
+                        throw new Skip("HotSpot: " + why[0]);
+                    }
                     if (!outcome.equals(preflight)) throw new Skip("HotSpot: the run differs from the instrumented run");
                     String kind = isStatic ? "" : Modifier.isPrivate(probe.getModifiers()) ? " special" : " virtual";
                     cw.println("case " + id + " " + an.cls(m.owner) + " " + m.id + " " + FUEL + kind);
@@ -127,11 +169,11 @@ public final class ArchitectCases {
                     lw.println(loaded);
                     run++;
                 } catch (Skip e) {
-                    sw.println(id + "\t" + e.getMessage().replace('\t', ' ').replace('\n', ' '));
+                    sw.println(id + "\t" + oneLine(e.getMessage()));
                     skipped++;
                 } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
                     Throwable c = e instanceof java.lang.reflect.InvocationTargetException ite ? ite.getCause() : e;
-                    sw.println(id + "\tharness: " + String.valueOf(c).replace('\t', ' ').replace('\n', ' '));
+                    sw.println(id + "\tharness: " + oneLine(String.valueOf(c)));
                     skipped++;
                 }
             }
@@ -142,6 +184,76 @@ public final class ArchitectCases {
         System.out.println("architect cases: " + run + " run, " + skipped + " skipped");
         System.out.flush();
         System.exit(0);     // a run that did not end in time may have left its thread behind
+    }
+
+    static String oneLine(String s) {
+        return s.replace('\t', ' ').replace('\n', ' ').replace('\r', ' ');
+    }
+
+    /** architect's harness's bound on one case (architect.timeout, 10 s). */
+    static final long ORACLE_MILLIS = Long.getLong("architect.timeout", 10000);
+
+    /**
+     * The contract's verdict on a case, as architect's harness gives it: "pre" if the oracle
+     * does not admit it, "ok" if the call's outcome meets the contract (also when the contract
+     * leaves it open), else "fail:reason"; null if it did not end in time. Run in {@code cl}
+     * with the maker's oracle (one instance per loader, which also made the case's objects).
+     */
+    static String contract(String entry, String maker, Harness.Recipe[] rs, ClassLoader cl) throws Exception {
+        Class<?> mk = Class.forName(maker, true, cl);
+        Object oracle = mk.getMethod("oracle").invoke(null);
+        Class<?> oi = Class.forName("architect.harness.Oracle", false, cl);
+        Method admits = oi.getMethod("admits", String.class, Object[].class);
+        Method check = oi.getMethod("check", String.class, Object[].class, Object.class, Throwable.class);
+        String pre = (String) oi.getField("PRE").get(null);
+        String free = (String) oi.getField("FREE").get(null);
+        String[] box = new String[1];
+        Thread t = new Thread(null, () -> {
+            Object[] args = new Object[rs.length];
+            try {
+                for (int i = 0; i < rs.length; i++) args[i] = rs[i].build(cl);
+            } catch (Throwable e) {
+                Throwable c = e instanceof java.lang.reflect.InvocationTargetException ite ? ite.getCause() : e;
+                box[0] = "fail:making the arguments threw " + oneLine(String.valueOf(c));
+                return;
+            }
+            try {
+                if (!(Boolean) admits.invoke(oracle, entry, args)) { box[0] = "pre"; return; }
+            } catch (Throwable e) {
+                Throwable c = e instanceof java.lang.reflect.InvocationTargetException ite ? ite.getCause() : e;
+                box[0] = "fail:oracle admits threw " + oneLine(String.valueOf(c));
+                return;
+            }
+            Object result = null;
+            Throwable thrown = null;
+            try {
+                Method m = resolve(entry, cl);
+                if (Modifier.isStatic(m.getModifiers())) {
+                    result = m.invoke(null, args);
+                } else {
+                    Object[] rest = new Object[args.length - 1];
+                    System.arraycopy(args, 1, rest, 0, rest.length);
+                    result = m.invoke(args[0], rest);
+                }
+            } catch (java.lang.reflect.InvocationTargetException e) {
+                thrown = e.getCause();
+            } catch (Throwable e) {
+                thrown = e;
+            }
+            String r;
+            try {
+                r = (String) check.invoke(oracle, entry, args, result, thrown);
+            } catch (Throwable e) {
+                Throwable c = e instanceof java.lang.reflect.InvocationTargetException ite ? ite.getCause() : e;
+                r = "oracle threw " + c;
+            }
+            box[0] = r == null || r.equals(free) ? "ok" : r.equals(pre) ? "pre" : "fail:" + oneLine(r);
+        }, "case", 64L << 20);
+        t.setDaemon(true);
+        t.start();
+        t.join(ORACLE_MILLIS);
+        if (t.isAlive()) return null;
+        return box[0] == null ? "fail:the contract's check gave no verdict" : box[0];
     }
 
     static final class Skip extends Exception {
@@ -239,7 +351,13 @@ public final class ArchitectCases {
         if (p != null) {
             Class<?> u = unboxed(p);
             if (t == u) return Harness.Recipe.value(p);
-            if (t.isPrimitive()) throw new Skip("an argument " + s + " for a parameter of type " + t);
+            if (t.isPrimitive()) {
+                // as reflection passes it (architect's harness invokes the entry by reflection,
+                // which widens a primitive argument)
+                Object w = widen(p, t);
+                if (w != null) return Harness.Recipe.value(w);
+                throw new Skip("an argument " + s + " for a parameter of type " + t);
+            }
             // a boxed value where the parameter is a reference: what Box.valueOf makes
             Class<?> box = java.lang.invoke.MethodType.methodType(u).wrap().returnType();
             return Harness.Recipe.call(internal(box), "valueOf", "(" + u.descriptorString() + ")" + box.descriptorString(),
@@ -283,7 +401,8 @@ public final class ArchitectCases {
                     Object arr = java.lang.reflect.Array.newInstance(comp, parts.size());
                     for (int i = 0; i < parts.size(); i++) {
                         Object v = primitive(parts.get(i));
-                        if (v == null || unboxed(v) != comp) throw new Skip("array element " + parts.get(i) + " of " + comp);
+                        if (v != null && unboxed(v) != comp) v = widen(v, comp);     // as Array.set does
+                        if (v == null) throw new Skip("array element " + parts.get(i) + " of " + comp);
                         java.lang.reflect.Array.set(arr, i, v);
                     }
                     return Harness.Recipe.value(arr);
@@ -297,6 +416,31 @@ public final class ArchitectCases {
             }
             default:
                 throw new Skip("an argument encoding the model runner does not know: " + s);
+        }
+    }
+
+    /** A primitive value widened to the primitive type t (JLS 5.1.2), or null if it cannot be. */
+    static Object widen(Object v, Class<?> t) {
+        if (v instanceof Boolean) return null;
+        if (v instanceof Character c) {
+            int i = c;
+            if (t == int.class) return i;
+            if (t == long.class) return (long) i;
+            if (t == float.class) return (float) i;
+            if (t == double.class) return (double) i;
+            return null;
+        }
+        Number n = (Number) v;
+        int rank = v instanceof Byte ? 0 : v instanceof Short ? 1 : v instanceof Integer ? 2 : v instanceof Long ? 3
+            : v instanceof Float ? 4 : 5;
+        int to = t == short.class ? 1 : t == int.class ? 2 : t == long.class ? 3 : t == float.class ? 4 : t == double.class ? 5 : -1;
+        if (to <= rank) return null;
+        switch (to) {
+            case 1: return n.shortValue();
+            case 2: return n.intValue();
+            case 3: return n.longValue();
+            case 4: return n.floatValue();
+            default: return n.doubleValue();
         }
     }
 

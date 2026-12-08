@@ -54,7 +54,8 @@ nogoods, budgets, climb, revisit, the set of legal actions):
   contract on twice: on HotSpot (JDK 25.0.2, the JDK the model is of, the way jvm2lean's
   harness runs a case) and in jvm2lean's model of the JVM (`jvmrun`). Outcomes are compared
   with jvm2lean's own rule (returned values, exceptions, the arguments afterwards, the
-  standard streams), and the contract's oracle must hold on the same JVM. An obligation whose
+  standard streams), and the contract's oracle judges each case on the same JVM and class
+  files, as architect's harness does (in a fresh class loader). An obligation whose
   every admitted case agrees is G2 on that sample; a case the model does not support, that
   depends on the environment, or that runs out of fuel leaves it G1, with the reason
   recorded. `scripts/setup-jvm2lean.sh` sets jvm2lean up at the pin (Linux x86_64; CI does).
@@ -103,7 +104,8 @@ Central once (the pinned jars are cached in `.cache/`, checked by SHA-256).
 * **The model gate's platform.** jvm2lean's own pipeline runs on macOS arm64; architect runs
   its model gate on Linux x86_64 with JDK 25.0.2: the converted program holds this JDK's own
   classes and HotSpot is this JDK, so both machines run the same class files, and the system
-  is recorded with every result. A case that reaches a native method the model has only for
+  is recorded with every result. The gate counts as available only on Linux x86_64, the
+  system CI replays a run on, so every recorded result can be reproduced there. A case that reaches a native method the model has only for
   macOS is reported unsupported (G1), never approximated. architect's own HotSpot checks run
   on whatever JDK is installed; JDK evidence (E8) is only checked on the pinned JDK.
 * The explanation of a counterexample is derived automatically (`architect explain`, §14.2),
