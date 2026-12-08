@@ -304,19 +304,22 @@ def node_scan(run, ins, tree, nid, classes=None):
         ix.update(concerns.index(run.cache, classes))
         live = concerns.with_nested(ix, own)
         starts = concerns.starts_of(ix, own) | rewritten
+        inside = set(subtree(tree, nid))
+        stop = {e for d in inside for e, m in _uses_of(tree, d).items() if m not in inside}
     elif n["impl"]["kind"] != "old" and n["impl"].get("classes"):
         if classes is None:
             classes, _ = build(run, ins, tree)
         ix.update(concerns.index(run.cache, classes))
         live = concerns.with_nested(ix, n["impl"]["classes"])
         starts = concerns.starts_of(ix, n["impl"]["classes"])
+        stop = set(n["impl"].get("uses", {}))
     else:
         if classes is not None or tree["hybrid"]:
             classes = classes or build(run, ins, tree)[0]
             ix.update(concerns.index(run.cache, classes))
-        live, starts = [], set(n["interface"])
+        live, starts, stop = [], set(n["interface"]), set()
     try:
-        return concerns.scan(ix, starts, live, outside=run.boundary().get("types", []))
+        return concerns.scan(ix, starts, live, outside=run.boundary().get("types", []), stop=stop)
     except concerns.ScanError as e:
         raise Rejected("concerns", str(e))
 
@@ -324,17 +327,22 @@ def node_scan(run, ins, tree, nid, classes=None):
 def record_key(run, node, step, ins=None):
     """The key of a creative step (§16.4): a hash of every input its author is given: the
     protocol, the node's contract and interface, the lessons and nogoods of the node and of
-    every ancestor, the concern scan, the withdrawn work it could keep, and the jvm2lean pin."""
+    every ancestor, the concern scan, the withdrawn work it could keep, the settled entries it
+    may call, and the jvm2lean pin."""
     tree = run.tree()
     n = tree["nodes"][node]
     path = [contract_key(run, tree, a) for a in _ancestors(tree, node)]
     book = {k: run.lessons(k) for k in path}
     scan = node_scan(run, ins or inputs(run), tree, node)
+    callable_ = {e: c["node"] for e, c in settled_candidates(run, tree, node).items()}
     return canon.digest_obj({"protocol": PROTOCOL, "node": node, "step": step, "contract": path[0],
                              "interface": n["interface"], "impl": n["impl"],
                              "lessons": [[k, book[k]["lessons"], book[k]["nogoods"]] for k in path],
                              "concerns": scan, "reusable": reusable(tree, node) if step == "propose" else [],
-                             "jvm2lean": jvm2lean.pin()["commit"]})[:16]
+                             "jvm2lean": jvm2lean.pin()["commit"],
+                             # the settled entries it may call (§5.2a); absent when there are none,
+                             # so keys stay as they were in a run where nothing is settled yet
+                             **({"callable": callable_} if callable_ else {})})[:16]
 
 
 STEPS = {"propose": "split", "implement": "leaf"}
@@ -611,6 +619,7 @@ def decide(run):
                             "nogoods": [g["digest"] for g in les["nogoods"]],
                             "concerns": node_scan(run, ins, tree, n)["concerns"],
                             "reusable": reusable(tree, n),
+                            "callable": {e: c["node"] for e, c in settled_candidates(run, tree, n).items()},
                             "workdir": f"nodes/{n}/work/",
                             "how": f"write nodes/{n}/work/proposal.json (kind split = propose, leaf = implement; "
                                    f"see AGENTS.md), then `architect submit {n} propose|implement`"})
@@ -1036,19 +1045,47 @@ def _gate_states(e2e, rid):
             "lean": e2e["end_to_end_proof"]["status"]}
 
 
+def _own_grade(o):
+    """An obligation's grade from its own recorded gate results."""
+    st = o.get("gates", {})
+    if o.get("unverified"):
+        return "G1"         # e.g. network I/O, which jvm2lean cannot prove today (§16.9)
+    return grades.grade_of({"hotspot": {"status": st.get("hotspot")}, "model": {"status": st.get("model")},
+                            "lean_universal": {"status": st.get("lean")}})
+
+
+def _capped(gl, own):
+    """Grades with the cap of §8.2a: an obligation whose code calls settled entries is graded
+    no higher than each entry's own evidence, which is the better of (a) the minimum grade of
+    the obligations of the entry's subtree and (b) the end-to-end grade of each root statement
+    that pins it. Missing evidence counts as G1. Callers form no cycle (§5.2a)."""
+    obs, memo = gl["obligations"], {}
+
+    def cap(k):
+        if k in memo:
+            return memo[k]
+        memo[k] = own[k]
+        g = own[k]
+        for u in obs[k].get("uses", {}).values():
+            sub = grades.min_grade(cap(x) if x in obs else "G1" for x in u["relies_on"] if not x.startswith("root:"))
+            rs = [own[x] if x in obs else "G1" for x in u["relies_on"] if x.startswith("root:")]
+            callee = grades.min_grade(grades.max_grade([r, sub]) for r in rs) if rs else sub
+            g = grades.min_grade([g, callee])
+        memo[k] = g
+        return g
+    return {k: cap(k) for k in obs}
+
+
 def regrade(gl):
     """Every grade recomputed from the gate results recorded with it (what CI checks): a
-    grade is a function of evidence, never a number someone wrote. Root grades are the better
-    of their end-to-end grade and the minimum of the tree's other live obligations."""
-    def g(o):
-        st = o.get("gates", {})
-        if o.get("unverified"):
-            return "G1"         # e.g. network I/O, which jvm2lean cannot prove today (§16.9)
-        return grades.grade_of({"hotspot": {"status": st.get("hotspot")}, "model": {"status": st.get("model")},
-                                "lean_universal": {"status": st.get("lean")}})
-    live = [o for o in gl["obligations"].values() if o["kind"] != "root"]
-    compositional = grades.min_grade(g(o) for o in live) if live else "G1"
-    return {k: (grades.max_grade([g(o), compositional]) if o["kind"] == "root" else g(o))
+    grade is a function of evidence, never a number someone wrote. An obligation that calls
+    settled entries is capped by their grades (§8.2a). Root grades are the better of their
+    end-to-end grade and the minimum of the tree's other live obligations."""
+    own = {k: _own_grade(o) for k, o in gl["obligations"].items()}
+    capped = _capped(gl, own)
+    live = [capped[k] for k, o in gl["obligations"].items() if o["kind"] != "root"]
+    compositional = grades.min_grade(live) if live else "G1"
+    return {k: (grades.max_grade([own[k], compositional]) if o["kind"] == "root" else capped[k])
             for k, o in gl["obligations"].items()}
 
 
@@ -1321,7 +1358,7 @@ def _base_plan(run, tree, nid, cls, own):
 
 def _glue_gate(run, ins, tree, nid, classes):
     """Glue calls nothing but its children (their interfaces, and their classes to instantiate
-    them) and the JDK. Checked on every class its sources produce, and on every method of a
+    them), settled entries elsewhere in the tree (§5.2a) and the JDK. Checked on every class its sources produce, and on every method of a
     rewritten class whose bytecode changed; a changed method must be an entry of the node's
     interface (DESIGN.md §5.2)."""
     n = tree["nodes"][nid]
@@ -1334,7 +1371,11 @@ def _glue_gate(run, ins, tree, nid, classes):
         allowed |= set(tree["nodes"][cid]["impl"]["classes"])
         for sig in tree["nodes"][cid]["interface"]:
             allowed |= gates.types_in(sig)
-    v += gates.references_only(run.cache, classes, produced, allowed, what="glue")["violations"]
+    cand = settled_candidates(run, run.tree(), nid)
+    entry = _entry_check(run, ins, run.tree(), classes, cand)
+    r = gates.references_only(run.cache, classes, produced, allowed, what="glue", entry=entry)
+    v += r["violations"]
+    uses = set(r["uses"])
     entries = {}
     for sig in n["interface"]:
         owner, m = gates.method_key(sig)
@@ -1360,21 +1401,263 @@ def _glue_gate(run, ins, tree, nid, classes):
         outside = [m for m in changed if m not in entries.get(cls, set())]
         v += [f"{cls}.{m}: rewritten, but not an entry of {nid}'s interface" for m in outside]
         if changed:
-            v += gates.references_only(run.cache, classes, [cls], allowed, methods={cls: set(changed)}, what="glue")["violations"]
-    return {"status": "fail" if v else "pass", "violations": v}
+            r = gates.references_only(run.cache, classes, [cls], allowed, methods={cls: set(changed)}, what="glue",
+                                      entry=entry)
+            v += r["violations"]
+            uses |= set(r["uses"])
+    return {"status": "fail" if v else "pass", "violations": v, "uses": {e: cand[e]["node"] for e in sorted(uses)}}
 
 
 def _leaf_gate(run, ins, tree, nid, classes):
     """A leaf may use the JDK, its own classes (nested ones included) and the types in its
-    interface. Anything else would be old code, which makes it an adapter, not a leaf."""
+    interface. Anything else would be old code, which makes it an adapter, not a leaf. It may
+    also call settled boundary entries (§5.2a): static entries the roots pin whose code is all
+    new and frozen, such as FastMath.exp once FastMath's split is done."""
     n = tree["nodes"][nid]
     produced = hotspot.compile_alone(run.cache, ins["jar"], [classes], [run.p(x) for x in n["impl"]["sources"]])
     v = gates.classes_match(produced, n["impl"]["classes"])["violations"]
     allowed = set(produced) | _thrown(run, ins)
     for sig in n["interface"]:
         allowed |= gates.types_in(sig)
-    v += gates.references_only(run.cache, classes, produced, allowed, what="a leaf")["violations"]
-    return {"status": "fail" if v else "pass", "violations": v}
+    cand = settled_candidates(run, run.tree(), nid)
+    r = gates.references_only(run.cache, classes, produced, allowed, what="a leaf",
+                              entry=_entry_check(run, ins, run.tree(), classes, cand))
+    v += r["violations"]
+    return {"status": "fail" if v else "pass", "violations": v, "uses": {e: cand[e]["node"] for e in r["uses"]}}
+
+
+# ================================================================ settled entries (§5.2a)
+
+def _children(tree):
+    kids = {}
+    for c, v in tree["nodes"].items():
+        if v["status"] != "withdrawn" and v["parent"]:
+            kids.setdefault(v["parent"], []).append(c)
+    return kids
+
+
+def _closed_all(tree):
+    """{node: closed?} for every node, in one pass over the tree."""
+    kids, memo = _children(tree), {}
+
+    def done(nid):          # nid and everything below it is a split or a leaf
+        if nid not in memo:
+            memo[nid] = tree["nodes"][nid]["status"] in ("frozen", "leaf") and all(done(c) for c in kids.get(nid, []))
+        return memo[nid]
+    return {nid: v["status"] == "frozen" and done(nid) for nid, v in tree["nodes"].items()}
+
+
+def closed(tree, nid):
+    """A frozen split with nothing open below it: every node of its subtree is a split or a
+    leaf, so the code behind its interface is all new and all frozen."""
+    return nid in (tree or {}).get("nodes", {}) and _closed_all(tree)[nid]
+
+
+def _pinned(run):
+    """{boundary entry: [root statements that name it]}."""
+    out = {}
+    for rid, st in sorted((run.roots() or {}).get("statements", {}).items()):
+        if rid not in run.hidden_roots:
+            for e in st.get("entries", []):
+                out.setdefault(e, []).append(rid)
+    return out
+
+
+def settled_candidates(run, tree, caller=None):
+    """The boundary entries new code at `caller` may call, by the tree alone (§5.2a): an
+    entry of the boundary that a root statement names, in the interface of a closed node,
+    mapped to the deepest such node and its roots. Never an entry of one of the caller's
+    ancestors or descendants (that would be a cycle: the entry would run the caller). The
+    gate then checks the entry's code in the hybrid (`_entry_check`)."""
+    if not tree or not tree.get("nodes"):
+        return {}
+    entries, pinned = set((run.boundary() or {}).get("entries", [])), _pinned(run)
+    excl = set(_ancestors(tree, caller)) | set(subtree(tree, caller)) if caller in tree["nodes"] else set()
+    shut = _closed_all(tree)
+    out = {}
+    for nid in sorted(tree["nodes"], key=lambda x: (-depth(tree, x), _idkey(x))):
+        if nid in excl or not shut[nid]:
+            continue
+        for e in sorted(tree["nodes"][nid]["interface"]):
+            if e in entries and e in pinned and e not in out:
+                out[e] = {"node": nid, "roots": pinned[e]}
+    return out
+
+
+def _new_classes(tree, m, classes):
+    """The classes of the new code under node m (glue and leaves, nested classes included)."""
+    own = set()
+    for d in subtree(tree, m):
+        v = tree["nodes"][d]
+        if v["status"] == "frozen":
+            own |= set(v["glue"]["classes"])
+        elif v["impl"]["kind"] != "old":
+            own |= set(v["impl"].get("classes", []))
+    out = set(own)
+    for c in own:
+        d = os.path.join(classes, *c.split(".")[:-1])
+        base = c.split(".")[-1] + "$"
+        if os.path.isdir(d):
+            out |= {f"{c}${f[len(base):-6]}" for f in os.listdir(d) if f.startswith(base) and f.endswith(".class")}
+    return out
+
+
+def _header_name(header):
+    """'public static double exp(double x)' -> 'exp'."""
+    return header.split("(")[0].split()[-1]
+
+
+def _rewriters(tree, owner, name):
+    """Live frozen nodes whose glue rewrites a method of `owner` named `name`."""
+    return {nid for nid, v in tree["nodes"].items() if v["status"] == "frozen"
+            and any(_header_name(h) == name for h in v["glue"].get("rewrites", {}).get(owner, {}))}
+
+
+def _supers(dirs, cls):
+    """The superclass chain of `cls` within the program (hybrid, then original classes)."""
+    out = []
+    while True:
+        cls = hotspot.superclass(dirs, cls)
+        if cls is None or cls in out or not any(
+                os.path.exists(os.path.join(d, cls.replace(".", os.sep) + ".class")) for d in dirs):
+            return out          # a JDK class: its initialiser is not the program's old code
+        out.append(cls)
+
+
+def _entry_check(run, ins, tree, classes, cand):
+    """A function (owner, member) -> None if `owner.member` is a settled entry new code may
+    call, else the reason it is not (§5.2a). Settled: a candidate (`settled_candidates`),
+    static and declared in its own class, rewritten by glue of its node's subtree and by no
+    other node (its bytecode differs from the original's), whose code in the hybrid calls
+    nothing but the new code of that subtree, the types of their interfaces (not their
+    owners), the boundary's exceptions, the JDK and other settled entries; and whose class's
+    static initialiser (and its superclasses') does the same, apart from setting its own
+    fields. So calling it runs no old code. Entries that call each other in a cycle are not
+    admitted (a direct self-call is)."""
+    memo, busy, thrown, orig = {}, [], None, {}
+
+    def original(owner):
+        if owner not in orig:
+            d, _ = hotspot.compile_hybrid(run.cache, ins["jar"], ins["sources"], {"sources": [], "rewrites": {owner: {}}})
+            orig[owner] = hotspot.methods_code(d, owner)
+        return orig[owner]
+
+    def code_ok(m, owner, refs, what):
+        allowed = set(thrown) | _new_classes(tree, m, classes)
+        for d in subtree(tree, m):
+            for sig in tree["nodes"][d]["interface"]:
+                allowed |= gates.types_in(sig) - {gates.method_key(sig)[0]}
+        r = gates.judge(run.cache, refs, allowed, what=what, entry=check)
+        return None if r["status"] == "pass" else "; ".join(r["violations"][:2])
+
+    def check(owner, member):
+        nonlocal thrown
+        e = f"{owner}.{member}"
+        if busy and e == busy[-1]:
+            return None             # a direct self-call adds no code
+        if e in busy:
+            return "it calls itself back through other entries; a cycle of entries is not admitted"
+        if e not in cand:
+            return ("not a settled boundary entry: one the roots name, in the interface of a frozen split with "
+                    "nothing open below it, which is not an ancestor or descendant of this node")
+        if e in memo:
+            return memo[e]
+        busy.append(e)
+        try:
+            memo[e] = _check(owner, member, e)
+        finally:
+            busy.pop()
+        return memo[e]
+
+    def _check(owner, member, e):
+        nonlocal thrown
+        m = cand[e]["node"]
+        f = os.path.join(classes, owner.replace(".", os.sep) + ".class")
+        mine = hotspot.methods_code(classes, owner) if os.path.exists(f) else {}
+        if member not in mine:
+            return "its class is not rewritten in the hybrid: the entry still runs the old code"
+        if mine[member] == original(owner).get(member):
+            return "its code is the original's: no glue rewrote it"
+        name = member.split("(")[0]
+        who = _rewriters(tree, owner, name)
+        sub = set(subtree(tree, m))
+        if not who & sub or who - sub:
+            return f"it is not rewritten by the glue of {m}'s subtree alone (rewritten by {sorted(who) or 'none'})"
+        if thrown is None:
+            thrown = _thrown(run, ins)
+        refs = [(owner,) + r for r in sorted(hotspot.references(classes, owner, {member}, typed=True))]
+        why = code_ok(m, owner, refs, f"settled entry {e}")
+        if why:
+            return f"its code in the hybrid is not all new: {why}"
+        for c in [owner] + _supers([classes, ins["classes"]], owner):
+            src = classes if os.path.exists(os.path.join(classes, c.replace(".", os.sep) + ".class")) else ins["classes"]
+            # setting or reading its own static fields is the initialiser's job; anything else counts
+            refs = [(c,) + r for r in sorted(hotspot.references(src, c, {"<clinit>()V"}, typed=True))
+                    if not (r[1] == c and r[3] in ("putstatic", "getstatic"))]
+            why = code_ok(m, owner, refs, f"the static initialiser of {c}")
+            if why:
+                return f"loading its class runs old code: {why}"
+        return None
+    return check
+
+
+def _uses_of(tree, nid):
+    """The settled entries node nid's glue and implementation call, {entry: node}."""
+    n = tree["nodes"][nid]
+    out = dict(n["impl"].get("uses", {}))
+    if n["status"] == "frozen":
+        out.update(n["glue"].get("uses", {}))
+    return out
+
+
+def _set_uses(tree, node, uses):
+    """Record what a split's glue and its new children call (from the gates' `uses`)."""
+    if uses.get("glue"):
+        tree["nodes"][node]["glue"]["uses"] = dict(uses["glue"])
+    for cid, u in sorted(uses.get("children", {}).items()):
+        if u:
+            tree["nodes"][cid]["impl"]["uses"] = dict(u)
+        else:
+            tree["nodes"][cid]["impl"].pop("uses", None)
+
+
+def _recheck_revived(run, ins, tree, classes, nodes):
+    """A split or leaf brought back by §14.4 keeps what it calls only if each entry is still
+    settled for it now, checked on this hybrid; its uses then name the entries' current nodes.
+    Returns the problems."""
+    bad = []
+    for nid in sorted(nodes, key=_idkey):
+        uses = _uses_of(tree, nid)
+        if not uses:
+            continue
+        cand = settled_candidates(run, run.tree(), nid)
+        check = _entry_check(run, ins, run.tree(), classes, cand)
+        new = {}
+        for e in sorted(uses):
+            owner, member = gates.method_key(e)
+            why = check(owner, member)
+            if why is None:
+                new[e] = cand[e]["node"]
+            else:
+                bad.append(f"{nid} would come back calling {e}, which is no longer settled for it ({why})")
+        n = tree["nodes"][nid]
+        for part in ([n["glue"]] if n["status"] == "frozen" else []) + [n["impl"]]:
+            if part.get("uses"):
+                part["uses"] = {e: new.get(e, m) for e, m in part["uses"].items()}
+    return bad
+
+
+def _reliance(run, tree, gl, uses):
+    """What an obligation that calls settled entries relies on (§8.2a): for each entry, the
+    live obligations of its node's subtree and the root statements that pin it. Its grade is
+    capped by theirs (`_capped`)."""
+    pinned, out = _pinned(run), {}
+    for e, m in sorted(uses.items()):
+        sub = set(subtree(tree, m))
+        keys = sorted(k for k, o in gl["obligations"].items() if o["kind"] != "root" and o["node"] in sub)
+        keys += sorted(f"root:{r}" for r in pinned.get(e, []) if f"root:{r}" in gl["obligations"])
+        out[e] = {"node": m, "relies_on": keys}
+    return out
 
 
 def _contract_mentions(run, ins, tree, nid):
@@ -1483,6 +1766,24 @@ def _check_split(run, ins, node, p, rel, res):
     g["glue"] = _glue_gate(run, ins, tree, node, classes)
     if g["glue"]["status"] != "pass":
         raise Rejected("glue", g["glue"]["violations"])
+    # new code in the witnesses: no old code, only settled entries (§5.2a)
+    uses = {"glue": g["glue"]["uses"], "children": {}}
+    for cid in sorted(p["children"]):
+        if tree["nodes"][cid]["impl"]["kind"] in ("direct", "leaf"):
+            lg = _leaf_gate(run, ins, tree, cid, classes)
+            if lg["status"] != "pass":
+                raise Rejected("leaf-shape", {cid: lg["violations"]})
+            uses["children"][cid] = lg["uses"]
+    _set_uses(tree, node, uses)
+    inherited, back = _revived(run.tree(), tree)
+    again = set(back) | {d for c in inherited if tree["nodes"][c]["status"] == "frozen" for d in subtree(tree, c)}
+    stale = _recheck_revived(run, ins, tree, classes, again - set(uses["children"]))
+    if stale:
+        raise Rejected("uses", stale)
+    if any(_uses_of(tree, d) for d in again):
+        res["revived_uses"] = {d: _uses_of(tree, d) for d in sorted(again, key=_idkey) if _uses_of(tree, d)}
+    if uses["glue"] or any(uses["children"].values()):
+        res["uses"] = uses
     # the concern scan (§14.6): a concern two children reach must be stated in both contracts
     g["concerns"] = _concern_gate(run, ins, tree, p, classes)
     if g["concerns"]["status"] != "pass":
@@ -1497,10 +1798,6 @@ def _check_split(run, ins, node, p, rel, res):
         if r["status"] != "pass":
             raise Rejected("realizability", {cid: r["vacuous"] if r["status"] == "fail" else
                                              {e: s["counterexamples"] for e, s in r["per_entry"].items() if s["status"] != "pass"}})
-        if tree["nodes"][cid]["impl"]["kind"] in ("direct", "leaf"):
-            lg = _leaf_gate(run, ins, tree, cid, classes)
-            if lg["status"] != "pass":
-                raise Rejected("leaf-shape", {cid: lg["violations"]})
     # the end-to-end re-check on the candidate hybrid (§5.6)
     e2e = end_to_end(run, ins, tree, classes)
     g["end_to_end"] = e2e
@@ -1553,6 +1850,9 @@ def _check_leaf(run, ins, node, p, rel, res):
     g["leaf_shape"] = _leaf_gate(run, ins, tree, node, classes)
     if g["leaf_shape"]["status"] != "pass":
         raise Rejected("leaf-shape", g["leaf_shape"]["violations"])
+    if g["leaf_shape"]["uses"]:
+        tree["nodes"][node]["impl"]["uses"] = g["leaf_shape"]["uses"]
+        res["uses"] = {"glue": {}, "children": {node: g["leaf_shape"]["uses"]}}
     sc = node_scan(run, ins, tree, node, classes)
     g["concerns"] = {"version": concerns.VERSION, "concerns": sorted(sc["concerns"]),
                      "network": concerns.network(sc["concerns"])}
@@ -1645,6 +1945,12 @@ def freeze(run, node, d, c):
         ch["impl"]["source_digests"] = _digests(run, ch["impl"]["sources"])
         if ch["impl"]["kind"] == "direct":
             ch["status"] = "leaf"       # new code that passed the leaf shape check: nothing old below it
+    _set_uses(cand, node, c.get("uses", {}))
+    for d, u in sorted(c.get("revived_uses", {}).items()):      # what revived work calls, re-checked (§5.2a)
+        v = cand["nodes"][d]
+        for part in ([v["glue"]] if v["status"] == "frozen" else []) + [v["impl"]]:
+            if part.get("uses"):
+                part["uses"] = {e: u.get(e, m) for e, m in part["uses"].items()}
     k_new = tree["hybrid"] + 1
     cand["hybrid"] = k_new
     ins = inputs(run)
@@ -1655,9 +1961,16 @@ def freeze(run, node, d, c):
     # grades
     gl = canon.json.loads(canon.json.dumps(run.grades()))
     _revive_grades(tree, cand, gl)
+    for k, o in sorted(gl["obligations"].items()):
+        if o.get("uses") and o["node"] in c.get("revived_uses", {}):
+            v = cand["nodes"][o["node"]]
+            part = v["glue"] if o["kind"] == "composition" else v["impl"]
+            o["uses"] = _reliance(run, cand, gl, part.get("uses", {}))
     comp = grades.grade_of({"lean_universal": c["gates"]["composition"]})
+    glue_uses = _reliance(run, cand, gl, n["glue"].get("uses", {}))
     gl["obligations"][f"composition:{node}:{c['digest'][:12]}"] = {
         "node": node, "kind": "composition", "grade": comp, "basis": {},
+        **({"uses": glue_uses} if glue_uses else {}),
         "gates": {"lean": c["gates"]["composition"]["status"]}}
     for cid in n["split"]["children"]:
         ch = cand["nodes"][cid]
@@ -1668,8 +1981,10 @@ def freeze(run, node, d, c):
         if net:
             g = "G1"        # jvm2lean's proof machine cannot run socket I/O (gap G-9): unverified
         kind = "contract" if ch["status"] == "leaf" else "realizability"
+        cu = _reliance(run, cand, gl, ch["impl"].get("uses", {}))
         gl["obligations"][f"{kind}:{cid}:{canon.digest_obj(ch['impl'])[:12]}"] = {
             "node": cid, "kind": kind, "grade": g, "basis": grades.basis_of(g, {"hotspot": hs}),
+            **({"uses": cu} if cu else {}),
             **({"survived_from": ch["survived_from"]} if ch.get("survived_from") else {}),
             **({"unverified": {"network": net, "gap": concerns.NETWORK_GAP, "issues": jvm2lean.issue_links([concerns.NETWORK_ISSUE])}} if net else {}),
             "gates": {"hotspot": hs["status"], "model": gates.lean_gate("model_differential")["status"],
@@ -1692,6 +2007,18 @@ def _approved(run, c):
 
 
 def _update_roots(run, gl, e2e, tree):
+    # the roots' gates first: the cap below reads the end-to-end grade of the roots that pin
+    # a settled entry, and CI (`regrade`) reads it from the gates finally written
+    for rid in e2e["roots_on_hotspot"]:
+        o = gl["obligations"].setdefault(f"root:{rid}", {"node": ROOT_NODE, "kind": "root", "grade": "G1", "basis": {}})
+        o["gates"] = _gate_states(e2e, rid)
+    # an obligation that calls settled entries is graded no higher than they are (§8.2a)
+    capped = _capped(gl, {k: _own_grade(o) for k, o in gl["obligations"].items()})
+    for k, o in gl["obligations"].items():
+        if o.get("uses"):
+            if o["grade"] != capped[k] and capped[k] == "G1":
+                o["basis"] = {}         # a G1 rests on no sample or domain
+            o["grade"] = capped[k]
     live = [o for o in gl["obligations"].values() if o["kind"] != "root"]
     compositional = grades.min_grade(o["grade"] for o in live) if live else "G1"
     for rid, g in _root_grades(run, e2e, compositional).items():
@@ -1710,6 +2037,8 @@ def leaf(run, node, d, c):
     n["impl"]["sources"] = _copy(run, n["impl"]["sources"], f"nodes/{node}/leaf", rel, set())
     n["impl"]["source_digests"] = _digests(run, n["impl"]["sources"])
     n["impl"]["proposal"] = name
+    if c["gates"]["leaf_shape"].get("uses"):
+        n["impl"]["uses"] = c["gates"]["leaf_shape"]["uses"]
     n["status"] = "leaf"
     tree["hybrid"] += 1
     ins = inputs(run)
@@ -1726,12 +2055,15 @@ def leaf(run, node, d, c):
     net = c["gates"]["concerns"]["network"]
     if net:
         g = "G1"            # socket I/O does not run on jvm2lean's proof machine (gap G-9)
+    lu = _reliance(run, tree, gl, n["impl"].get("uses", {}))
     gl["obligations"][f"contract:{node}:{canon.digest_obj(n['impl'])[:12]}"] = {
         "node": node, "kind": "contract", "grade": g, "basis": grades.basis_of(g, {"hotspot": hs}),
+        **({"uses": lu} if lu else {}),
         **({"unverified": {"network": net, "gap": concerns.NETWORK_GAP, "issues": jvm2lean.issue_links([concerns.NETWORK_ISSUE])}} if net else {}),
         "gates": {"hotspot": hs["status"], "model": gates.lean_gate("model_differential")["status"],
                   "lean": c["gates"]["contract"]["lean"]["status"]}}
     _update_roots(run, gl, e2e, tree)
+    g = gl["obligations"][f"contract:{node}:{canon.digest_obj(n['impl'])[:12]}"]["grade"]     # capped (§8.2a)
     _ratchet_or_reject(run, gl)
     run.write("tree.lock", tree)
     run.write("grades.lock", gl)
@@ -1827,6 +2159,38 @@ def subtree(tree, nid):
     return out
 
 
+def _code_users(run, tree, below, unsettled):
+    """New code outside `below` (glue, the rewritten entries of a split, leaves) that calls a
+    settled entry of a node in `unsettled`, read from the class files of the current hybrid.
+    This also finds calls that older rules admit without recording them (a method of a class
+    the glue rewrites, or of an interface type), so no withdrawal puts old code under them."""
+    ents = {e: c["node"] for e, c in settled_candidates(run, tree).items() if c["node"] in unsettled}
+    if not ents:
+        return []
+    ins = inputs(run)
+    classes, _ = build(run, ins, tree)
+    out = []
+    for x, v in sorted(tree["nodes"].items(), key=lambda kv: _idkey(kv[0])):
+        if v["status"] == "withdrawn" or x in below:
+            continue
+        look = {}
+        if v["status"] == "frozen":
+            for c in _new_classes({"nodes": {x: dict(v, parent=None)}}, x, classes):
+                look[c] = None
+            for cls in v["glue"].get("rewrites", {}):
+                look[cls] = {gates.method_key(sig)[1] for sig in v["interface"] if gates.method_key(sig)[0] == cls}
+        elif v["impl"]["kind"] != "old":
+            for c in _new_classes({"nodes": {x: dict(v, parent=None)}}, x, classes):
+                look[c] = None
+        for cls, ms in sorted(look.items()):
+            if not os.path.exists(os.path.join(classes, cls.replace(".", os.sep) + ".class")):
+                continue
+            for m, o, mem, op in sorted(hotspot.references(classes, cls, ms, typed=True)):
+                if op == "invokestatic" and f"{o}.{mem}" in ents:
+                    out.append(f"{x} calls {o}.{mem} (settled by {ents[o + '.' + mem]}) in {cls}.{m}")
+    return sorted(set(out))
+
+
 def _withdraw(run, target, why):
     """Withdraw target's split: its subtree is withdrawn, the obligations there retired, the
     node goes back to the frontier with its old implementation, the roots are re-checked on
@@ -1834,6 +2198,19 @@ def _withdraw(run, target, why):
     §14.5). Returns (tree, grades, hashes, e2e, withdrawn, split digest); writes nothing."""
     tree = run.tree()
     gone = subtree(tree, target)[1:]
+    # a settled entry that new code elsewhere calls stays settled (§5.2a): withdrawing below
+    # it would put old code back under that caller, whose checks relied on the entry's roots
+    below = set(subtree(tree, target))
+    unsettled = below | set(_ancestors(tree, target))
+    users = [f"{x} calls {e} (settled by {m})" for x, v in sorted(tree["nodes"].items())
+             if v["status"] != "withdrawn" and x not in below
+             for e, m in sorted(_uses_of(tree, x).items()) if m in unsettled]
+    if not users:
+        users = _code_users(run, tree, below, unsettled)
+    if users:
+        raise Rejected("uses", f"withdrawing {target}'s split would unsettle entries that new code outside it "
+                               f"calls: {'; '.join(users[:5])}. Climb to a node that contains those callers too "
+                               "(name them in the explanation)")
     gl = canon.json.loads(canon.json.dumps(run.grades()))
     retired = {}
     for k in sorted(gl["obligations"]):

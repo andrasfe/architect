@@ -492,7 +492,7 @@ def _field(ix, owner, name):
 
 # ---------------------------------------------------------------- reachability
 
-def reach(ix, starts, live=(), outside=()):
+def reach(ix, starts, live=(), outside=(), stop=(), stopped=None):
     """Methods of the scanned code reachable from `starts` (method ids).
 
     A call whose owner is a scanned type reaches the target in every scanned subtype (class
@@ -500,11 +500,17 @@ def reach(ix, starts, live=(), outside=()):
     inside a container. A call whose owner is a JDK type (Object.toString, Runnable.run,
     List.get) reaches only the classes known to be instantiated (rapid type analysis):
     classes made with `new` in reachable code, the `live` classes (new code's own classes),
-    and every scanned subtype of an `outside` type (the boundary types callers may pass in)."""
+    and every scanned subtype of an `outside` type (the boundary types callers may pass in).
+    A method in `stop` (a settled boundary entry the new code calls, DESIGN.md §5.2a) is not
+    followed: what it does is its roots' business, not the caller's; it is added to `stopped`."""
     seen, todo = set(), []
     live_set, jdk_calls = set(), set()
 
     def add(mid):
+        if mid in stop:
+            if stopped is not None:
+                stopped.add(mid)
+            return
         if mid and mid not in seen:
             todo.append(mid)
 
@@ -573,17 +579,22 @@ def reach(ix, starts, live=(), outside=()):
     return seen
 
 
-def scan(ix, starts, live=(), outside=()):
+def scan(ix, starts, live=(), outside=(), stop=()):
     """{"methods": n, "concerns": {concern: [first methods that have it]}} for the code
-    reachable from starts."""
-    ms = reach(ix, starts, live, outside)
+    reachable from starts; with "uses", the settled entries in `stop` it reaches (not
+    followed)."""
+    stopped = set()
+    ms = reach(ix, starts, live, outside, set(stop), stopped)
     out = {}
     for mid in sorted(ms):
         for c in concerns_of(ix, mid):
             out.setdefault(c, [])
             if len(out[c]) < 3:
                 out[c].append(mid)
-    return {"version": VERSION, "methods": len(ms), "concerns": dict(sorted(out.items()))}
+    res = {"version": VERSION, "methods": len(ms), "concerns": dict(sorted(out.items()))}
+    if stopped:
+        res["uses"] = sorted(stopped)
+    return res
 
 
 def with_nested(ix, classes):
