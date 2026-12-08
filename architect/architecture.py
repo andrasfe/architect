@@ -46,9 +46,9 @@ both closures, measured on the same bytes, and cancels out.
 
 Ratchet (blocking; `gate`), the analogue of the grade ratchet: new structure never gets
 worse. Code is *new* once a node wrote it (a new class, or a method glue rewrote). When a
-step replaces new code (a leaf replacing an adapter, a split taking over after a climb), no
-entry that ran the replaced code may get costlier or touch more classes than before the
-step. Rewriting old code for the first time is measured against the original and reported,
+step replaces new code (a leaf replacing an adapter), no entry that ran the replaced code may
+get costlier or touch more classes than before the step; a split's replacing of its own
+node's witness is decomposition and exempt. Rewriting old code for the first time is measured against the original and reported,
 not blocked: like a new obligation, it starts at whatever it reaches and can only go down
 from there. (A per-entry rule "never costlier once refactored" would also block the first
 refactoring of a shared old helper, whose glue adds a class to every entry that calls it.)
@@ -58,7 +58,7 @@ import os
 import re
 import subprocess
 
-from architect import canon, concerns
+from architect import canon, concerns, hotspot
 
 VERSION = "architecture-1"
 METRICS = ("wmc", "cbo", "rfc", "lcom", "dit", "noc")
@@ -130,7 +130,7 @@ def cc_index(cache, classes_dir):
     in a few classes costs a javap of those classes only."""
     files = sorted(os.path.relpath(os.path.join(dp, f), classes_dir)
                    for dp, _, fs in os.walk(classes_dir) for f in fs if f.endswith(".class"))
-    store = os.path.join(cache, "architecture", VERSION, canon.digest_obj(concerns.javap_version())[:12])
+    store = os.path.join(cache, "architecture", VERSION, canon.digest_obj(_javap_version())[:12])
     out, todo = {}, []
     for f in files:
         h = canon.sha256_file(os.path.join(classes_dir, f))
@@ -149,6 +149,8 @@ def cc_index(cache, classes_dir):
         parsed = _parse_cc(r.stdout)
         for f, p in batch:
             name = f[:-6].replace(os.sep, ".")
+            if name not in parsed and not name.endswith(("module-info", "package-info")):
+                raise concerns.ScanError(f"javap output for {f} names no class {name}: cannot measure it")
             one = {name: parsed.get(name, {})}
             os.makedirs(os.path.dirname(p), exist_ok=True)
             canon.dump(p, one)
@@ -189,11 +191,57 @@ def class_refs(ix, c):
     return {k: {x for x in s if x in ix and top(x) != top(c)} for k, s in out.items()}
 
 
+def _family_key(classes_dir, cls):
+    t = top(cls).replace(".", os.sep)
+    d = os.path.dirname(os.path.join(classes_dir, t))
+    base = os.path.basename(t)
+    files = sorted(f for f in os.listdir(d) if f == base + ".class" or (f.startswith(base + "$") and f.endswith(".class"))) \
+        if os.path.isdir(d) else []
+    return canon.digest_obj({"v": VERSION + "-code-2", "javap": _javap_version(), "cls": cls,
+                             "files": [[f, canon.sha256_file(os.path.join(d, f))] for f in files]})[:24]
+
+
+def _code(cache, classes_dir, cls):
+    """hotspot.methods_code of one class (its methods' bytecode with pool indices, offsets and
+    anonymous-class numbering taken out), cached by the content of its class family."""
+    p = os.path.join(cache, "architecture", VERSION, "code", _family_key(classes_dir, cls) + ".json")
+    if os.path.exists(p):
+        return canon.load(p)
+    # an enum switch reads a synthetic switch-map class (Outer$1.$SwitchMap$...) that holds
+    # the maps of every enum switch in the outer class, so rewriting one switch changes the
+    # digest every other switch sees; the map is compiler bookkeeping, not code
+    out = {k: _SWITCHMAP.sub("$switchmap", v) for k, v in hotspot.methods_code(classes_dir, cls).items()}
+    canon.dump(p, out)
+    return out
+
+
+_SWITCHMAP = re.compile(r"\$(?:anon:[0-9a-f]+|\?\$\d+)(?=\.\$SwitchMap\$)")
+
+
+def _switch_map(ix, c):
+    """javac's synthetic holder of enum switch maps (only $SwitchMap$ fields)."""
+    f = ix.get(c, {}).get("fields", {})
+    return bool(f) and all(n.startswith("$SwitchMap$") for n in f)
+
+
+def _digest_code(cache, classes_dir, cls):
+    return canon.digest_obj(sorted(_code(cache, classes_dir, cls).values()))
+
+
+_JAVAP = []
+
+
+def _javap_version():
+    if not _JAVAP:
+        _JAVAP.append(concerns.javap_version())
+    return _JAVAP[0]
+
+
 class Model:
     """One hybrid seen next to the original: the merged bytecode index, who owns which new
     class, which classes were rewritten and which of their methods changed."""
 
-    def __init__(self, cache, orig_dir, hybrid_dir, tree):
+    def __init__(self, cache, orig_dir, hybrid_dir, tree, recompile=None):
         self.orig = concerns.index(cache, orig_dir)
         hyb = concerns.index(cache, hybrid_dir) if hybrid_dir else {}
         self.ix = dict(self.orig)
@@ -212,18 +260,44 @@ class Model:
                     self.owner[c] = nid
                 for c in n["glue"].get("rewrites", {}):
                     self.rewriters.setdefault(c, set()).add(nid)
-            if n["impl"]["kind"] != "old":
+            if n["status"] != "frozen" and n["impl"]["kind"] != "old":     # a split's witness is gone
                 for c in n["impl"].get("classes", []):
                     self.owner.setdefault(c, nid)
             self.iface_types[nid] = {t for sig in n["interface"] for t in _desc_types(sig[sig.find("("):])} | \
                 {sig.split("(")[0].rsplit(".", 1)[0] for sig in n["interface"]}
-        self.new = {c for c in hyb if c not in self.orig}
-        self.changed = {}
-        for c in hyb:
-            if c in self.orig:
-                a, b = self.orig[c]["methods"], hyb[c]["methods"]
-                self.changed[c] = {s for s in set(a) | set(b)
-                                   if a.get(s) != b.get(s) or self.cc_orig.get(c, {}).get(s) != self.cc.get(c, {}).get(s)}
+        # What is new code is read from the bytecode with javac's own numbering taken out:
+        # removing one anonymous class renumbers the others (Outer$2 becomes Outer$1), and
+        # their code, and the methods that make them, are not new for that (methods_code
+        # names an anonymous class by the digest of its code). Synthetic methods (lambda
+        # bodies, accessors) belong to the method that uses them and are not compared.
+        self.cache, self.orig_dir, self.dir, self.hyb = cache, orig_dir, hybrid_dir, set(hyb)
+        self.new, self.changed = set(), {}
+        tops = sorted({top(c) for c in hyb})
+        # the baseline of a rewritten class is its original source compiled by the same javac
+        # as the hybrid (the jar's own bytecode comes from another compiler, which would make
+        # every method of a recompiled class look changed); `recompile` gives that build
+        old = sorted(t for t in tops if t in self.orig and t not in self.owner)
+        base = recompile(old) if recompile and old else orig_dir
+        base_ix = concerns.index(cache, base) if base != orig_dir else self.orig
+        for t in tops:
+            fam = sorted(c for c in hyb if top(c) == t)
+            if t in self.owner or t not in self.orig:
+                self.new |= set(fam)
+                continue
+            was = {_digest_code(cache, base, d) for d in base_ix if top(d) == t and d != t}
+            for c in fam:
+                if c != t and not _switch_map(hyb, c) and _digest_code(cache, hybrid_dir, c) not in was:
+                    self.new.add(c)
+            if t in hyb:
+                a, b = _code(cache, base, t), _code(cache, hybrid_dir, t)
+                syn = {sig for ix in (self.orig, hyb) for sig, m in ix[t]["methods"].items() if "synthetic" in m["flags"]}
+                self.changed[t] = {sig for sig in set(a) | set(b) if a.get(sig) != b.get(sig) and sig not in syn}
+
+    def code(self, c):
+        """The canonical code of class c as this hybrid runs it ({} if it does not have c)."""
+        if c in self.hyb:
+            return _code(self.cache, self.dir, c)
+        return _code(self.cache, self.orig_dir, c) if c in self.orig else {}
 
     def node_of(self, c):
         return self.owner.get(top(c))
@@ -305,17 +379,17 @@ def node_cycles(m):
     for c in sorted(set(m.new) | set(m.changed)):
         un = m.node_of(c)
         for sig, used in class_refs(m.ix, c).items():
-            if un is None and (not sig or sig not in m.changed.get(c, ())):
+            if un is None and c not in m.new and (not sig or sig not in m.changed.get(c, ())):
                 continue
             users = {un} if un else m.rewriters.get(top(c), set())
-            for o in used:
+            for o in sorted(used):
                 x = m.node_of(o)
                 if x is None:
                     continue
                 # a changed method of a class several nodes rewrite belongs to one of them; the
                 # bytecode does not say which, so it is charged to the one it may legitimately
                 # belong to (x's parent, or x), and to all of them only when none fits
-                fits = [y for y in users if y == x or y == m.parent(x)]
+                fits = sorted((y for y in users if y == x or y == m.parent(x)), key=lambda y: y != m.parent(x))
                 for y in (fits[:1] if fits else sorted(users)):
                     # a type the user's own interface names is part of its contract, not a
                     # dependency on another node's implementation (a parent may own an
@@ -502,11 +576,11 @@ def ck(ix, cc, classes):
 
 # ---------------------------------------------------------------- the gate of one step
 
-def gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entries):
+def gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entries, exempt=(), recompile=None):
     """The architecture gate of a step: the rules on the candidate hybrid, and the ratchet
     from the hybrid before the step to the candidate. Returns a result dict for check.json."""
-    after = Model(cache, orig_dir, after_dir, after_tree)
-    before = Model(cache, orig_dir, before_dir, before_tree)
+    after = Model(cache, orig_dir, after_dir, after_tree, recompile)
+    before = Model(cache, orig_dir, before_dir, before_tree, recompile)
     orig_pairs = _orig_pairs(cache, orig_dir, after.orig)
     v = layering(after) + node_cycles(after) + package_cycles(after, orig_pairs)
     # rules hold on the hybrid before the step too (an earlier step was checked by them),
@@ -515,7 +589,7 @@ def gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entrie
     v = [x for x in v if x not in old]
     b = entry_costs(before.ix, before.cc, entries)
     a = entry_costs(after.ix, after.cc, entries)
-    replaced = _replaced(before, after)
+    replaced = {mid for mid in _replaced(before, after) if top(concerns.split_mid(mid)[0]) not in set(exempt)}
     ratchet, first = [], 0
     for e in sorted(entries):
         if not refactored(before, b[e]["_closure"]):
@@ -536,20 +610,33 @@ def gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entrie
 
 def _replaced(before, after):
     """The methods of new code (new classes, changed methods) in the hybrid before a step
-    that the step changes or removes: an adapter a leaf replaces, a split a climb withdraws
-    and a new one takes over."""
+    that the step changes or removes, e.g. an adapter a leaf replaces. Compared on canonical
+    code, so javac renumbering anonymous classes or lambdas replaces nothing."""
     out = set()
+    fams = {}
     for c in sorted(before.new | set(before.changed)):
-        sigs = before.ix[c]["methods"] if c in before.new else before.changed[c]
+        if c in before.new:
+            sigs = sorted(before.ix[c]["methods"])
+            if c != top(c):         # a nested class: still there if its code is, whatever its number
+                t = top(c)
+                if t not in fams:
+                    fams[t] = {canon.digest_obj(sorted(after.code(d).values())) for d in after.ix if top(d) == t and d != t}
+                if canon.digest_obj(sorted(before.code(c).values())) in fams[t]:
+                    continue
+        else:
+            sigs = sorted(before.changed[c])
+        x, y = before.code(c), after.code(c)
         for sig in sigs:
-            x, y = before.ix[c]["methods"].get(sig), after.ix.get(c, {}).get("methods", {}).get(sig)
-            if x != y or before.cc.get(c, {}).get(sig) != after.cc.get(c, {}).get(sig):
+            if x.get(sig) != y.get(sig):
                 out.add(f"{c}.{sig}")
     return out
 
 
 def _orig_pairs(cache, orig_dir, orig_ix):
-    key = canon.digest_obj({"v": VERSION, "dir": sorted(orig_ix)})[:20]
+    files = sorted(os.path.relpath(os.path.join(dp, f), orig_dir)
+                   for dp, _, fs in os.walk(orig_dir) for f in fs if f.endswith(".class"))
+    key = canon.digest_obj({"v": VERSION, "javap": _javap_version(),
+                            "files": [[f, canon.sha256_file(os.path.join(orig_dir, f))] for f in files]})[:20]
     p = os.path.join(cache, "architecture", "orig-pairs-" + key + ".json")
     if os.path.exists(p):
         return {tuple(x) for x in canon.load(p)}
@@ -560,11 +647,11 @@ def _orig_pairs(cache, orig_dir, orig_ix):
 
 # ---------------------------------------------------------------- the report (CI, `architect metrics`)
 
-def report(cache, orig_dir, hybrid_dir, tree, entries):
+def report(cache, orig_dir, hybrid_dir, tree, entries, recompile=None):
     """Original against the current hybrid: rules, per-entry cost and footprint, per-node
     totals, and the CK metrics of every new and rewritten class (the rewritten ones before
     and after)."""
-    m = Model(cache, orig_dir, hybrid_dir, tree)
+    m = Model(cache, orig_dir, hybrid_dir, tree, recompile)
     rules = layering(m) + node_cycles(m) + package_cycles(m, _orig_pairs(cache, orig_dir, m.orig))
     per = measure_entries(m, entries)
     nodes = {}

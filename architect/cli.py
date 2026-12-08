@@ -252,7 +252,8 @@ def cmd_metrics(run, args):
         return _out(args, {"result": "nothing", "why": "no tree yet"}, "nothing to measure yet: no tree", 0)
     ins = machine.inputs(run)
     classes = machine.build(run, ins, tree)[0] if tree["nodes"] else None
-    rep = architecture.report(run.cache, ins["classes"], classes, tree, run.boundary()["entries"])
+    rep = architecture.report(run.cache, ins["classes"], classes, tree, run.boundary()["entries"],
+                              machine.recompiled(run, ins))
     title = args.title or os.path.basename(os.path.abspath(run.dir))
     md = architecture.markdown(rep, title)
     if args.markdown:

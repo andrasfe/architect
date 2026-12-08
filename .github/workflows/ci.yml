@@ -44,13 +44,15 @@ jobs:
         if: always()
         run: |       # the run's own cache, which the state check above has filled: seconds, not minutes
           mkdir -p architecture-report
+          status=0
           for d in $(find . -name run.json -not -path './.cache*' -exec dirname {} \;); do
             if [ -f "$d/tree.lock" ]; then
               name=$(echo "$d" | sed 's|^\./||; s|/|-|g')
               python3 -m architect --run "$d" metrics --title "$d" --markdown "$GITHUB_STEP_SUMMARY" \
-                --out "architecture-report/$name.json" > /dev/null
+                --out "architecture-report/$name.json" > /dev/null || status=1
             fi
           done
+          exit $status
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -68,7 +68,7 @@ Gates, in order (the first failure is reported):
    whose interface names them as a type: siblings never use each other's code);
    *node-cycles* (no two nodes' new code depends on each other both ways); *package-cycles*
    (no package cycle the original lacks); and the *ratchet*: when this step replaces new code
-   (an adapter, a withdrawn split), no boundary entry that ran it may get costlier (cyclomatic
+   (a leaf replacing an adapter), no boundary entry that ran it may get costlier (cyclomatic
    complexity of everything it may run) or touch more classes than before this step. To fix a rejection, move the shared
    code into the node that owns it, put a type both need into the parent's interface, or
    simplify the code the entry now runs. `architect metrics` shows where the run stands.

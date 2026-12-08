@@ -1011,3 +1011,20 @@ public class Neg { static int of(int x) { if (x < -100) return 0; if (x == 0) re
         r = architecture.gate(self.cache, o, a, t1, b, t2, entries)
         self.assertGreater(r["cost"][1], r["cost"][0])     # the entry got costlier ...
         self.assertEqual(r["status"], "pass")               # ... but only old code was replaced
+
+    def test_renumbered_anonymous_classes_are_not_new_code(self):
+        from architect import architecture
+        orig = {"p.A": """package p;
+public class A {
+  public static int f() { Runnable r = new Runnable() { public void run() { System.out.println(1); } }; r.run(); return 1; }
+  public static int g() { Runnable r = new Runnable() { public void run() { System.out.println(2); } }; r.run(); return 2; }
+}"""}
+        hyb = {"p.A": """package p;
+public class A {
+  public static int f() { return 1; }
+  public static int g() { Runnable r = new Runnable() { public void run() { System.out.println(2); } }; r.run(); return 2; }
+}"""}
+        tree = self._tree(N0=(None, [], ["p.A"], [], ["p.A.f()I", "p.A.g()I"]))
+        m, _, _ = self._model(orig, hyb, tree)
+        self.assertEqual(m.changed["p.A"], {"f()I"})     # g's A$2 became A$1, same code
+        self.assertEqual(m.new, set())

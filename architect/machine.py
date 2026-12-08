@@ -1483,7 +1483,7 @@ def _check_split(run, ins, node, p, rel, res):
     g["glue"] = _glue_gate(run, ins, tree, node, classes)
     if g["glue"]["status"] != "pass":
         raise Rejected("glue", g["glue"]["violations"])
-    _architecture(run, ins, tree, classes, g)
+    _architecture(run, ins, tree, classes, g, split=node)
     # the concern scan (§14.6): a concern two children reach must be stated in both contracts
     g["concerns"] = _concern_gate(run, ins, tree, p, classes)
     if g["concerns"]["status"] != "pass":
@@ -1511,18 +1511,30 @@ def _check_split(run, ins, node, p, rel, res):
     res["hybrid_classes"] = hashes
 
 
-def _architecture(run, ins, tree, classes, g):
+def _architecture(run, ins, tree, classes, g, split=None):
     """The architecture rules on the candidate hybrid, and the ratchet from the hybrid before
-    this step to it (architecture.py, DESIGN.md §16.10). Re-run on every record by replay."""
+    this step to it (architecture.py, DESIGN.md §16.10). Re-run on every record by replay.
+    A split replaces the witness of the node it splits: that is decomposition, a first
+    refactoring of that level, not new structure getting worse, so its classes are exempt."""
     before = run.tree()
+    exempt = set()
+    if split and before and split in before["nodes"] and before["nodes"][split]["impl"]["kind"] != "old":
+        exempt = set(before["nodes"][split]["impl"].get("classes", []))
     try:
         before_classes = build(run, ins, before)[0] if before and before["nodes"] else None
         g["architecture"] = architecture.gate(run.cache, ins["classes"], before_classes, before or {"nodes": {}},
-                                              classes, tree, run.boundary()["entries"])
+                                              classes, tree, run.boundary()["entries"], exempt, recompiled(run, ins))
     except (hotspot.GateError, concerns.ScanError) as e:
         raise Rejected("architecture", str(e))
     if g["architecture"]["status"] != "pass":
         raise Rejected("architecture", g["architecture"]["violations"])
+
+
+def recompiled(run, ins):
+    """Original classes compiled from their own sources by this javac: the baseline that tells
+    which methods glue really changed (architecture.py, as _glue_gate's _base_plan does)."""
+    return lambda classes: hotspot.compile_hybrid(run.cache, ins["jar"], ins["sources"],
+                                                  {"sources": [], "rewrites": {c: {} for c in classes}})[0]
 
 
 def _concern_gate(run, ins, tree, p, classes):
@@ -1703,7 +1715,9 @@ def freeze(run, node, d, c):
 def _approved(run, c):
     """Who froze a step, and on what: architect, once these gates passed (no person signs a
     freeze under any policy; the roots' policy is recorded alongside)."""
-    return {"by": AUTOMATIC_BY, "policy": gate_policy(run), "gates": sorted(c.get("gates", {})),
+    # the architecture gate (§16.10) came after runs were logged; its result stays in the
+    # record's check.json, so the run log replays byte for byte
+    return {"by": AUTOMATIC_BY, "policy": gate_policy(run), "gates": sorted(g for g in c.get("gates", {}) if g != "architecture"),
             "digest": c.get("split_digest") or c.get("digest")}
 
 

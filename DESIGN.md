@@ -2457,10 +2457,14 @@ bytes, and cancels out. Two numbers per entry:
 * *footprint*: the number of distinct classes in the closure: what the entry is coupled to.
 
 **Ratchet** (blocking), the analogue of §8's grade ratchet: new structure never gets worse.
-Code is *new* once a node wrote it: a new class, or a method that glue rewrote. When a step
-replaces new code (a leaf replacing an adapter, or a split that takes over after a climb or a
-revisit), no entry that ran the replaced code may get costlier or touch more classes than
-before the step. Rewriting old code for the first time is measured against the original and
+Code is *new* once a node wrote it: a new class, or a method that glue rewrote (compared
+with javac's numbering of anonymous classes taken out). When a step replaces new code (a
+leaf replacing an adapter), no entry that ran the replaced code may get costlier or touch
+more classes than before the step. Splitting a node whose witness is an adapter replaces that
+witness by glue and children; that is decomposition, the first refactoring of that level,
+and is exempt. After a climb, the new split is compared with the hybrid after the
+withdrawal, not with the withdrawn split: a regression against a withdrawn split is visible
+in `architect metrics`, not blocked. Rewriting old code for the first time is measured against the original and
 reported, not blocked: like a new obligation, it starts at whatever it reaches and can only go
 down from there. A stricter rule, "no entry gets costlier once it runs any new code", was
 tried and rejected on the evidence: the first refactoring of a shared old helper (W9 rewrote
