@@ -8,6 +8,15 @@
     "open": "getNorm where the column and row readings differ (either is allowed); getFrobeniusNorm where a square of finite entries overflows or underflows (any double >= 0, not NaN); receivers of another class",
     "value": "pinned bit for bit (Double.equals): element-wise results, left-to-right sums from 0; getNorm only where the code's column sums and the Javadoc's row sums agree; getFrobeniusNorm except where a square overflows or underflows"
   },
+  "AbstractRealMatrix sub-matrices (W33)": {
+    "arguments": "pinned: the receiver and the index arrays left as they were; the destination only in its upper-left block, or not at all when ranges fail",
+    "effects": "none",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly, first failing check in the original's order: OutOfRangeException, NumberIsTooSmallException, NullArgumentException, NoDataException, then MatrixDimensionMismatchException for a destination too small",
+    "identity": "observed: results are fresh matrices sharing no row with the receiver; copySubMatrix writes into the destination's own row arrays",
+    "open": "a null or empty destination, a null row among its first rows, and with selections the destination after MatrixDimensionMismatchException",
+    "value": "pinned bit for bit: the block's entries"
+  },
   "ArithmeticUtils checked arithmetic (W1)": {
     "effects": "none",
     "exception message": "free (unobservable channel)",

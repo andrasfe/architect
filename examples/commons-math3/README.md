@@ -39,6 +39,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W30 | `MathArrays.sortInPlace` (with and without a direction) and `MathUtils.hash` of a double and of a double array | 4 | N61, split: N62 `Orders` and `Hashes` |
 | W31 | `Precision` comparisons of floats (within ulps or a tolerance, with and without NaN) and `MathUtils.copySign` on byte and short | 8 | N63, split: N64 `FloatCloseness` and `NarrowSigns` |
 | W32 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: scalarAdd, scalarMultiply, transpose, getNorm, getFrobeniusNorm, getTrace, isSquare, getRow, getColumn | 9 | N65, split: N66 `Grids` |
+| W33 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: getSubMatrix and copySubMatrix by ranges and by selections, getRowMatrix, getColumnMatrix | 6 | N67, split: N68 `Blocks` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -671,6 +672,29 @@ the original's exception and message for it. Two changes, where the roots leave 
 a slice end beyond the int range gives `NumberIsTooLargeException`, and a weighted slice
 outside the arrays gives `NotPositiveException` or `NumberIsTooLargeException` instead of
 `ArrayIndexOutOfBoundsException` (50780 cases compared with the original, no difference).
+
+## Wave W33 (`waves/W33/`, split `scripted/N67-propose/`)
+
+The sub-matrix operations of `AbstractRealMatrix` on an `Array2DRowRealMatrix`. R143
+(E3201–E3203) and R144 (E3204) pin getSubMatrix by ranges and by selections, getRowMatrix
+and getColumnMatrix: the first failing index check in the original's order throws its
+exception exactly (`OutOfRangeException`, `NumberIsTooSmallException`,
+`NullArgumentException`, `NoDataException`), otherwise a fresh matrix holding the block.
+R145 (E3205, E3206) pins copySubMatrix: the same checks, then
+`MatrixDimensionMismatchException` for a destination with too few rows or a short row among
+the first ones, otherwise the block written row by row into its upper-left part and nothing
+else changed. Left open: a null or empty destination (the Javadoc's "too small"; the
+original throws `ArrayIndexOutOfBoundsException`), a null row among its first rows, and with
+selections what the destination holds after the exception (the original has written the rows
+before the short one). R145 assumes no destination row is a row of the receiver itself (from
+`getDataRef()`), where the original reads rows it has already overwritten. The split writes the index checks out in the glue (`SubWording`),
+keeps the destination checks, reads only the rows it needs with `getRow` (getColumnMatrix
+its column with `getColumn`), and asks one child with no state, N68 `Blocks`, for the block
+(by ranges or selections), to copy it into the destination, and to fill the result matrix.
+One change, where the roots leave it open: copySubMatrix by selection checks every
+destination row before writing any, so a short or null row no longer leaves the rows before
+it written. Under a non-English default locale, `getLocalizedMessage` now gives the English text.
+No other change (67170 cases compared with the original, no difference).
 
 ## Wave W32 (`waves/W32/`, split `scripted/N65-propose/`)
 
