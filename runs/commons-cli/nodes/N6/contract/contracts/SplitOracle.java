@@ -29,6 +29,7 @@ public final class SplitOracle implements Oracle {
     private Options last;
     private List<Object> listBefore;
     private List<String> selectionsBefore;
+    private String frameBefore;
 
     @Override
     public Object object(String name) {
@@ -76,11 +77,19 @@ public final class SplitOracle implements Oracle {
         for (int i = 0; i < a.length; i++)
             if (a[i] == null && !m.equals("Tokens.strip") && !(m.startsWith("Lookup.") && i == 1) && !m.equals("Required.selected")) return false;
         if (m.equals("Tokens.isJavaProperty") && ((String) a[1]).isEmpty()) return false;
+        // Tokens and Lookup change nothing: what their Options or options read before the call
+        frameBefore = m.startsWith("Tokens.") || m.startsWith("Lookup.") ? frame(a) : null;
         if (m.startsWith("Required.")) {
             if (a[0] instanceof Options) selectionsBefore = selections((Options) a[0]);
             for (Object x : a) if (x instanceof List) listBefore = new ArrayList<>((List<Object>) x);
         }
         return true;
+    }
+
+    static String frame(Object[] a) {
+        StringBuilder b = new StringBuilder();
+        for (Object x : a) if (x instanceof Options || x instanceof Option[]) b.append(Show.of(x)).append(';');
+        return b.toString();
     }
 
     static String strip(String s) {
@@ -116,6 +125,7 @@ public final class SplitOracle implements Oracle {
     @SuppressWarnings("unchecked")
     public String check(String entry, Object[] a, Object r, Throwable t) {
         String m = entry.substring(P.length(), entry.indexOf('('));
+        if (frameBefore != null && !frame(a).equals(frameBefore)) return m + " changed its Options or options: " + frame(a);
         Object want;
         if (m.startsWith("Lookup.") && a[1] == null) {   // a null name: no answer for no options, else NPE
             if (((Option[]) a[0]).length > 0) return t instanceof NullPointerException ? null : "expected NullPointerException, got " + (t == null ? "a return" : t);
@@ -143,9 +153,18 @@ public final class SplitOracle implements Oracle {
                 if (t != null) return "threw " + t;
                 Options o = (Options) a[0];
                 for (String s : selections(o)) if (!s.equals("null")) return "a group keeps a selection: " + selections(o);
-                if (r == o.getRequiredOptions()) return "not a new list";
                 want = new ArrayList<Object>(o.getRequiredOptions());
-                return want.equals(r) ? null : "expected " + want + ", got " + r;
+                if (!want.equals(r)) return "expected " + want + ", got " + r;
+                // a new list of its own: it can be changed, and changing it leaves the Options as they were
+                List<Object> l = (List<Object>) r;
+                try {
+                    l.add("\u0000probe");
+                    if (!l.remove(l.size() - 1).equals("\u0000probe")) return "the list does not keep what is added";
+                    if (!l.isEmpty()) l.remove(0);
+                } catch (UnsupportedOperationException x) {
+                    return "the list cannot be changed";
+                }
+                return want.equals(new ArrayList<Object>(o.getRequiredOptions())) ? null : "the list shares the Options' own list";
             }
             case "Required.update": {
                 Options o = (Options) a[0];

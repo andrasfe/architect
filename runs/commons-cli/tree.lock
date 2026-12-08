@@ -474,7 +474,7 @@
           "N5",
           "N6"
         ],
-        "digest": "ef47bc46a05f7ddf6206fd05feb2553729b51bb9334bee41771bce0901572741",
+        "digest": "7b6c513a9b9cbcfa9a43708c8ef3ebc31ff761e3c53b73c0a8403bb6d7b9294d",
         "proposal": "nodes/N3/records/e21cb825f0d3c5bb"
       },
       "status": "frozen"
@@ -482,7 +482,7 @@
     "N4": {
       "contract": {
         "cases": "nodes/N4/contract/contracts/tokens.cases.json",
-        "check_digest": "01da97a0379d8f9254b10cdc5c128fbefd2e78a8339a5c5145db6342fd0a7352",
+        "check_digest": "dbbfa73b90a65c2ad05211f31c9d3e3f08d1c075d4915c60bef07d841cf974d3",
         "depends": [
           "harvest/lean/Cli.lean"
         ],
@@ -521,7 +521,7 @@
     "N5": {
       "contract": {
         "cases": "nodes/N5/contract/contracts/required.cases.json",
-        "check_digest": "f5f1901d7f36bf2ece235b795306cab3e558703b0b12277ad1fb97f842572040",
+        "check_digest": "d408c192963917eaf22c9606273d1dfe0aeb04091c35cfdc4a35d30aa0c96e38",
         "depends": [
           "harvest/lean/Cli.lean"
         ],
@@ -559,7 +559,7 @@
     "N6": {
       "contract": {
         "cases": "nodes/N6/contract/contracts/lookup.cases.json",
-        "check_digest": "32e8652c7ce900ba64a6912d5c8b0e5b511b99b6130f0f66a56624deaca35482",
+        "check_digest": "962292c73582f472cda9998c39d9517788f2712d0083e21d9ffdbc024d9e30f4",
         "depends": [
           "harvest/lean/Cli.lean"
         ],
