@@ -41,6 +41,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W32 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: scalarAdd, scalarMultiply, transpose, getNorm, getFrobeniusNorm, getTrace, isSquare, getRow, getColumn | 9 | N65, split: N66 `Grids` |
 | W33 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: getSubMatrix and copySubMatrix by ranges and by selections, getRowMatrix, getColumnMatrix | 6 | N67, split: N68 `Blocks` |
 | W34 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: setRow, setColumn, setRowMatrix, setColumnMatrix | 4 | N69, split: N70 `Writes` |
+| W60 | `FastMath`: exp, expm1, log, log1p, log10, log in a base, pow on two doubles, on a double and an int, on a double and a long | 9 | N71, split: N72 `ExpLog` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -696,6 +697,28 @@ One change, where the roots leave it open: copySubMatrix by selection checks eve
 destination row before writing any, so a short or null row no longer leaves the rows before
 it written. Under a non-English default locale, `getLocalizedMessage` now gives the English text.
 No other change (67170 cases compared with the original, no difference).
+
+## Wave W60 (`waves/W60/`, split `scripted/N71-propose/`)
+
+The first wave of FastMath (area B of the parallel plan, which numbers its waves from W60).
+R300 (E5001-E5003) pins `exp` and `expm1`, R301 (E5004-E5007) `log`, `log1p`, `log10` and
+`log(base, x)`, R302 (E5008-E5010) the three `pow`s, all bit for bit as the original
+computes them (Expo.lean, with the tables of ExpoTables.lean). FastMath's class Javadoc calls
+its accuracy a rough observation, not a guarantee, so the doubles are pinned, also near −708
+where `exp` misses its own "less than 1 ULP" by a few ulps. Two places where the original
+contradicts its Javadoc are left open: `expm1` of an x in [709.7832, 710), where exp's table
+product overflows and the original reads a high-precision part that exp never wrote, returns
+−1.0 (the roots allow −1.0 or +∞); and `log(base, x)`'s zero rules (a positive base with x = 0
+may give the Javadoc's −∞ or the original's +∞/NaN; base 0 with a positive x a zero of either
+sign or the original's value). The split of N71 makes FastMath's public methods one-line
+delegations to one stateless child, N72 `ExpLog`: the same algorithms operation for
+operation, its tables kept as the raw bits of each double (Base64, decoded on first use)
+instead of 6000 lines of literals, and the double-double steps through small helpers. It
+returns +∞ for the lost `expm1` overflow, and the glue applies `log(base, x)`'s Javadoc rules.
+The review compared the leaf with the original on about 47 million inputs: the only
+differences are those two. 10114 root cases (79 538 compared with the original in all).
+Downstream waves (special functions, distributions) can state their values with Expo.lean's
+`expF`, `logF`, `powD`.
 
 ## Wave W34 (`waves/W34/`, split `scripted/N69-propose/`)
 
