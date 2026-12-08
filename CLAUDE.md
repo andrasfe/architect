@@ -37,7 +37,10 @@ while you iterate. `architect scan <node>` lists the concerns in the old code un
 (shared state, reflection, effects, network) that a split has to account for.
 `architect explain <node>` locates the contract an end-to-end failure points to.
 `architect status` shows the tree and grades; `architect capabilities` shows which jvm2lean
-features this machine and pin have.
+features this machine and pin have. `architect metrics` reports the architecture rules and the
+CK metrics of the current hybrid against the original (CI attaches it to every pull request);
+the same rules, and a ratchet that new structure never gets costlier, are a gate of every
+`submit` (AGENTS.md, gate **architecture**).
 
 ## Rules
 

@@ -19,7 +19,7 @@ import shutil
 import sys
 import tempfile
 
-from architect import canon, explain, jvm2lean, machine, verify
+from architect import architecture, canon, explain, jvm2lean, machine, verify
 from architect.state import Run
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -244,6 +244,26 @@ def cmd_capabilities(run, args):
                 "\n".join(lines), 0)
 
 
+def cmd_metrics(run, args):
+    """Architecture rules and metrics of the current hybrid against the original
+    (architecture.py): what CI attaches to every pull request."""
+    tree = run.tree()
+    if not tree or not run.boundary():
+        return _out(args, {"result": "nothing", "why": "no tree yet"}, "nothing to measure yet: no tree", 0)
+    ins = machine.inputs(run)
+    classes = machine.build(run, ins, tree)[0] if tree["nodes"] else None
+    rep = architecture.report(run.cache, ins["classes"], classes, tree, run.boundary()["entries"])
+    title = args.title or os.path.basename(os.path.abspath(run.dir))
+    md = architecture.markdown(rep, title)
+    if args.markdown:
+        with open(args.markdown, "a", encoding="utf-8") as f:
+            f.write(md + "\n")
+    if args.out:
+        canon.dump(args.out, rep)
+    code = 20 if rep["rules"] else 0
+    return _out(args, {"summary": rep["summary"], "rules": rep["rules"], "nodes": rep["nodes"]}, md, code)
+
+
 def _commit(run, args, msg):
     if not getattr(args, "commit", False):
         return
@@ -397,6 +417,10 @@ def main(argv=None):
     s = sub.add_parser("run", help="do every step the orchestrator can do alone (harvest, replay), until one needs someone")
     s.add_argument("--max-steps", type=int, default=100)
     sub.add_parser("capabilities", help="what the pinned jvm2lean can do here, and which gates are unverified")
+    s = sub.add_parser("metrics", help="§16.10: architecture rules and CK metrics of the current hybrid against the original")
+    s.add_argument("--markdown", help="append the report as Markdown to this file (e.g. $GITHUB_STEP_SUMMARY)")
+    s.add_argument("--out", help="write the full report (every entry and class) as JSON to this file")
+    s.add_argument("--title")
     s = sub.add_parser("demo", help="the commons-lang3 example end to end, in a scratch directory")
     s.add_argument("--climb", action="store_true", help="the variant where a too-weak contract is found at a leaf and climbed")
     s.add_argument("--dir")
@@ -411,7 +435,7 @@ def main(argv=None):
         return {"next": cmd_next, "status": cmd_status, "harvest": cmd_harvest, "approve": cmd_approve,
                 "check": cmd_check, "submit": cmd_submit, "explain": cmd_explain, "climb": cmd_climb, "run": cmd_run,
                 "revisit": cmd_revisit, "grow": cmd_grow, "scan": cmd_scan, "assign": cmd_assign,
-                "capabilities": cmd_capabilities}[args.cmd](run, args)
+                "capabilities": cmd_capabilities, "metrics": cmd_metrics}[args.cmd](run, args)
     except machine.Rejected as e:
         return _out(args, {"result": "rejected", "gate": e.gate, "explanation": e.detail}, f"REJECTED by {e.gate}: {_short(e.detail, 3000)}", 20)
     except SystemExit:

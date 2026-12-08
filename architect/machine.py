@@ -10,7 +10,7 @@ import os
 import re
 import shutil
 
-from architect import canon, concerns, gates, grades, hotspot, jvm2lean
+from architect import architecture, canon, concerns, gates, grades, hotspot, jvm2lean
 from architect.state import ROOT_NODE, Run
 
 EXIT = {"ok": 0, "done": 0, "await-proposal": 10, "await-human": 11, "budget": 12, "rejected": 20, "error": 1}
@@ -1483,6 +1483,7 @@ def _check_split(run, ins, node, p, rel, res):
     g["glue"] = _glue_gate(run, ins, tree, node, classes)
     if g["glue"]["status"] != "pass":
         raise Rejected("glue", g["glue"]["violations"])
+    _architecture(run, ins, tree, classes, g)
     # the concern scan (§14.6): a concern two children reach must be stated in both contracts
     g["concerns"] = _concern_gate(run, ins, tree, p, classes)
     if g["concerns"]["status"] != "pass":
@@ -1508,6 +1509,20 @@ def _check_split(run, ins, node, p, rel, res):
     if bad:
         raise Rejected("end-to-end", bad)
     res["hybrid_classes"] = hashes
+
+
+def _architecture(run, ins, tree, classes, g):
+    """The architecture rules on the candidate hybrid, and the ratchet from the hybrid before
+    this step to it (architecture.py, DESIGN.md §16.10). Re-run on every record by replay."""
+    before = run.tree()
+    try:
+        before_classes = build(run, ins, before)[0] if before and before["nodes"] else None
+        g["architecture"] = architecture.gate(run.cache, ins["classes"], before_classes, before or {"nodes": {}},
+                                              classes, tree, run.boundary()["entries"])
+    except (hotspot.GateError, concerns.ScanError) as e:
+        raise Rejected("architecture", str(e))
+    if g["architecture"]["status"] != "pass":
+        raise Rejected("architecture", g["architecture"]["violations"])
 
 
 def _concern_gate(run, ins, tree, p, classes):
@@ -1553,6 +1568,7 @@ def _check_leaf(run, ins, node, p, rel, res):
     g["leaf_shape"] = _leaf_gate(run, ins, tree, node, classes)
     if g["leaf_shape"]["status"] != "pass":
         raise Rejected("leaf-shape", g["leaf_shape"]["violations"])
+    _architecture(run, ins, tree, classes, g)
     sc = node_scan(run, ins, tree, node, classes)
     g["concerns"] = {"version": concerns.VERSION, "concerns": sorted(sc["concerns"]),
                      "network": concerns.network(sc["concerns"])}

@@ -63,6 +63,15 @@ Gates, in order (the first failure is reported):
    check (no old code).
 9. **end-to-end**: on the new hybrid, every root check holds on HotSpot and every boundary
    call behaves as in the original, compared through observers only (§5.6).
+10. **architecture** (DESIGN.md §16.10; checked right after **glue**), on the new hybrid read from its bytecode:
+   *layering* (a node's new classes are used only by itself, its parent's glue, and nodes
+   whose interface names them as a type: siblings never use each other's code);
+   *node-cycles* (no two nodes' new code depends on each other both ways); *package-cycles*
+   (no package cycle the original lacks); and the *ratchet*: when this step replaces new code
+   (an adapter, a withdrawn split), no boundary entry that ran it may get costlier (cyclomatic
+   complexity of everything it may run) or touch more classes than before this step. To fix a rejection, move the shared
+   code into the node that owns it, put a type both need into the parent's interface, or
+   simplify the code the entry now runs. `architect metrics` shows where the run stands.
 
 **Keep finished work (DESIGN.md §14.4).** After a climb, `architect next` lists under
 `reusable` the withdrawn leaves and splits below the node, with their contract files. A child
@@ -79,7 +88,9 @@ and lessons at its new place; if one fails, the rejection says so. Set `"fresh":
 
 The classes replace the node's witness under the same names. Gates: **build**,
 **leaf-shape** (only the JDK, its own classes, its interface types and the boundary's
-exception types: calling old code makes it an adapter, not a leaf), **contract** (the node's frozen oracle on HotSpot),
+exception types: calling old code makes it an adapter, not a leaf), **architecture** (as
+above: a leaf that replaces an adapter may not make an entry costlier than the adapter and the
+old code behind it were), **contract** (the node's frozen oracle on HotSpot),
 **end-to-end** (as above), and the **ratchet** (the node's grade may not drop).
 
 ## grow: add a wave to the run (`wave.json`, then `architect grow <dir>`)

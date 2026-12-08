@@ -852,3 +852,162 @@ class GithubMergeGate(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Architecture(unittest.TestCase):
+    """architecture.py on small compiled classes: complexity from javap, the rules, the
+    closures and the ratchet."""
+
+    def _compile(self, d, sources, cp=None):
+        src = os.path.join(d, "src")
+        out = os.path.join(d, "classes")
+        os.makedirs(out, exist_ok=True)
+        files = []
+        for name, text in sources.items():
+            p = os.path.join(src, name.replace(".", os.sep) + ".java")
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, "w") as f:
+                f.write(text)
+            files.append(p)
+        subprocess.run(["javac", "-nowarn", "-d", out] + (["-cp", cp] if cp else []) + files, check=True, capture_output=True)
+        return out
+
+    def setUp(self):
+        self.d = tempfile.mkdtemp(prefix="architecture-test-")
+        self.cache = os.path.join(self.d, "cache")
+
+    def tearDown(self):
+        shutil.rmtree(self.d, ignore_errors=True)
+
+    def test_cyclomatic_complexity(self):
+        from architect import architecture
+        out = self._compile(self.d, {"p.A": """package p;
+public class A {
+  public static int f(int x) { if (x > 0 && x < 9) return 1; return 0; }
+  public static int g(int x) { switch (x) { case 1: return 1; case 2: return 2; case 7: return 3; default: return 0; } }
+  public static int h(int x) { try { return 10 / x; } catch (ArithmeticException e) { return 0; } }
+  public static int k(int x) { return x + 1; }
+}"""})
+        cc = architecture.cc_index(self.cache, out)["p.A"]
+        self.assertEqual(cc["f(I)I"][0], 3)       # two conditions
+        self.assertEqual(cc["g(I)I"][0], 4)       # three cases
+        self.assertEqual(cc["h(I)I"][0], 2)       # one handler
+        self.assertEqual(cc["k(I)I"][0], 1)
+        self.assertEqual(architecture.cc_index(self.cache, out)["p.A"], cc)    # from the cache
+
+    def test_sccs(self):
+        from architect import architecture
+        g = {"a": {"b"}, "b": {"c"}, "c": {"a", "d"}, "d": set(), "e": {"e"}}
+        self.assertEqual(architecture._sccs(g), [["a", "b", "c"]])
+
+    def _model(self, orig, hyb, tree):
+        from architect import architecture
+        o = self._compile(os.path.join(self.d, "o"), orig)
+        h = self._compile(os.path.join(self.d, "h"), hyb) if hyb else None
+        return architecture.Model(self.cache, o, h, tree), o, h
+
+    def _tree(self, **nodes):
+        t = {"nodes": {}}
+        for nid, (parent, glue, rewrites, impl, iface) in nodes.items():
+            t["nodes"][nid] = {"parent": parent, "status": "frozen" if glue is not None else "leaf",
+                               "glue": {"classes": glue or [], "rewrites": {c: {} for c in rewrites}},
+                               "impl": {"kind": "direct" if impl else "old", "classes": impl},
+                               "interface": iface}
+        return t
+
+    ORIG = {"p.Api": """package p;
+public class Api {
+  public static int f(int x) { if (x > 0) return Help.twice(x); return Help.neg(x); }
+  public static int g(int x) { return x; }
+}""", "p.Help": """package p;
+public class Help {
+  static int twice(int x) { if (x > 100) return 0; return 2 * x; }
+  static int neg(int x) { if (x < -100) return 0; return -x; }
+}"""}
+
+    def test_layering_and_cycles_and_costs(self):
+        from architect import architecture
+        good = {"p.Api": """package p;
+public class Api {
+  public static int f(int x) { return Leaf.f(x); }
+  public static int g(int x) { return x; }
+}""", "p.Leaf": """package p;
+public class Leaf { public static int f(int x) { return x > 0 ? 2 * x : -x; } }"""}
+        tree = self._tree(N0=(None, [], ["p.Api"], [], ["p.Api.f(I)I", "p.Api.g(I)I"]),
+                          N1=("N0", None, [], ["p.Leaf"], ["p.Leaf.f(I)I"]))
+        m, o, h = self._model(self.ORIG, good, tree)
+        self.assertEqual(architecture.layering(m), [])
+        self.assertEqual(architecture.node_cycles(m), [])
+        self.assertEqual(m.changed["p.Api"], {"f(I)I"})
+        per = architecture.measure_entries(m, ["p.Api.f(I)I", "p.Api.g(I)I"])
+        self.assertTrue(per["p.Api.f(I)I"]["refactored"])
+        self.assertFalse(per["p.Api.g(I)I"]["refactored"])
+        self.assertLess(per["p.Api.f(I)I"]["now"]["cost"], per["p.Api.f(I)I"]["original"]["cost"])
+        # a sibling's leaf using another sibling's class breaks layering, and both ways a cycle
+        bad = dict(good)
+        bad["p.Leaf"] = """package p;
+public class Leaf { public static int f(int x) { return Other.f(x); } }"""
+        bad["p.Other"] = """package p;
+public class Other { public static int f(int x) { return x == 0 ? Leaf.f(1) : x; } }"""
+        tree2 = self._tree(N0=(None, [], ["p.Api"], [], ["p.Api.f(I)I", "p.Api.g(I)I"]),
+                           N1=("N0", None, [], ["p.Leaf"], ["p.Leaf.f(I)I"]),
+                           N2=("N0", None, [], ["p.Other"], ["p.Other.f(I)I"]))
+        m2, _, _ = self._model(self.ORIG, bad, tree2)
+        self.assertTrue(any("N1's p.Leaf uses p.Other" in v for v in architecture.layering(m2)))
+        self.assertEqual(len(architecture.node_cycles(m2)), 1)
+
+    def test_ratchet_blocks_a_costlier_step_on_a_refactored_entry(self):
+        from architect import architecture
+        leaf = {"p.Api": """package p;
+public class Api {
+  public static int f(int x) { return Leaf.f(x); }
+  public static int g(int x) { return x; }
+}""", "p.Leaf": """package p;
+public class Leaf { public static int f(int x) { return x > 0 ? 2 * x : -x; } }"""}
+        worse = dict(leaf)
+        worse["p.Leaf"] = """package p;
+public class Leaf { public static int f(int x) { if (x == 5) return 10; if (x == 6) return 12; return x > 0 ? 2 * x : -x; } }"""
+        tree = self._tree(N0=(None, [], ["p.Api"], [], ["p.Api.f(I)I", "p.Api.g(I)I"]),
+                          N1=("N0", None, [], ["p.Leaf"], ["p.Leaf.f(I)I"]))
+        o = self._compile(os.path.join(self.d, "o"), self.ORIG)
+        a = self._compile(os.path.join(self.d, "a"), leaf)
+        b = self._compile(os.path.join(self.d, "b"), worse)
+        entries = ["p.Api.f(I)I", "p.Api.g(I)I"]
+        first = architecture.gate(self.cache, o, None, {"nodes": {}}, a, tree, entries)
+        self.assertEqual(first["status"], "pass")
+        self.assertEqual(first["refactored_first_here"], 1)
+        again = architecture.gate(self.cache, o, a, tree, b, tree, entries)
+        self.assertEqual(again["status"], "fail")
+        self.assertTrue(any("p.Api.f(I)I: cost rose" in v for v in again["violations"]))
+        back = architecture.gate(self.cache, o, b, tree, a, tree, entries)
+        self.assertEqual(back["status"], "pass")
+
+    def test_ratchet_lets_a_first_refactoring_of_a_shared_helper_through(self):
+        from architect import architecture
+        step1 = {"p.Api": """package p;
+public class Api {
+  public static int f(int x) { return Leaf.f(x) + Help.neg(x); }
+  public static int g(int x) { return x; }
+}""", "p.Leaf": """package p;
+public class Leaf { public static int f(int x) { return 2 * x; } }"""}
+        step2 = dict(step1)
+        step2["p.Help"] = """package p;
+public class Help {
+  static int twice(int x) { if (x > 100) return 0; return 2 * x; }
+  static int neg(int x) { return Neg.of(x); }
+}"""
+        step2["p.Neg"] = """package p;
+public class Neg { static int of(int x) { if (x < -100) return 0; if (x == 0) return 0; return -x; } }"""
+        t1 = self._tree(N0=(None, [], ["p.Api"], [], ["p.Api.f(I)I", "p.Api.g(I)I"]),
+                        N1=("N0", None, [], ["p.Leaf"], ["p.Leaf.f(I)I"]))
+        t2 = self._tree(N0=(None, [], ["p.Api"], [], ["p.Api.f(I)I", "p.Api.g(I)I"]),
+                        N1=("N0", None, [], ["p.Leaf"], ["p.Leaf.f(I)I"]),
+                        N2=(None, [], ["p.Help"], [], ["p.Help.neg(I)I"]),
+                        N3=("N2", None, [], ["p.Neg"], ["p.Neg.of(I)I"]))
+        o = self._compile(os.path.join(self.d, "o"), self.ORIG)
+        a = self._compile(os.path.join(self.d, "a"), step1, cp=o)
+        b = self._compile(os.path.join(self.d, "b"), step2, cp=o)
+        entries = ["p.Api.f(I)I", "p.Api.g(I)I"]
+        r = architecture.gate(self.cache, o, a, t1, b, t2, entries)
+        self.assertGreater(r["cost"][1], r["cost"][0])     # the entry got costlier ...
+        self.assertEqual(r["status"], "pass")               # ... but only old code was replaced
