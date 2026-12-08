@@ -938,6 +938,18 @@ class CommonsMathHarvest(unittest.TestCase):
         self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
         self.assertGreater(e2e["roots_on_hotspot"]["R137"]["free"], 0)    # maxUlps = 0 on the same float
         self.assertEqual(e2e["compare_with_original"]["status"], "same")
+        # wave W32 (AbstractRealMatrix generic operations): N65, shape rules in the glue, N66 Grids
+        r = machine.grow(run, os.path.join(MATH3, "waves", "W32"))
+        self.assertEqual((r["node"], r["entries"]), ("N65", 9))
+        put_work(run, "N65", os.path.join(MATH3, "scripted", "N65-propose"))
+        r = machine.submit(run, "N65", "propose")
+        self.assertEqual(r["result"], "frozen", r)
+        self.assertEqual(machine.run_loop(run)[1], "done")
+        e2e = json.loads(read(run.p("hybrids", "65.json")))["gates"]
+        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 143)))
+        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
+        self.assertGreater(e2e["roots_on_hotspot"]["R141"]["free"], 0)    # getNorm column or row sums, Frobenius overflow
+        self.assertEqual(e2e["compare_with_original"]["status"], "same")
         # every freeze records who approved it and on which gates
         fr = [e for e in run.log_entries() if e["cmd"] in ("freeze", "leaf")]
         self.assertTrue(fr and all(e["approved"]["by"] == "architect" and e["approved"]["gates"] for e in fr), fr)

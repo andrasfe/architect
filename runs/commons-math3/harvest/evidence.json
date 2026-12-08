@@ -3685,6 +3685,105 @@
       ],
       "quote": "Returns the first argument with the sign of the second argument. @param magnitude Magnitude of the returned value. @param sign Sign of the returned value. @return a value with magnitude equal to {@code magnitude} and with the same sign as the {@code sign} argument. @throws MathArithmeticException if {@code magnitude == Short.MIN_VALUE} and {@code sign >= 0}.",
       "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "id": "E3101",
+      "kind": "javadoc",
+      "lines": [
+        81,
+        86
+      ],
+      "quote": "Returns the result of adding {@code d} to each entry of {@code this}. @param d value to be added to each entry @return {@code d + this}",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "id": "E3102",
+      "kind": "javadoc",
+      "lines": [
+        89,
+        95
+      ],
+      "quote": "Returns the result of multiplying each entry of {@code this} by {@code d}. @param d value to multiply all entries by @return {@code d * this}",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "id": "E3103",
+      "kind": "javadoc",
+      "lines": [
+        459,
+        463
+      ],
+      "quote": "Returns the transpose of this matrix. @return transpose matrix",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "id": "E3104",
+      "kind": "javadoc",
+      "lines": [
+        140,
+        145
+      ],
+      "quote": "Returns the <a href=\"http://mathworld.wolfram.com/MaximumAbsoluteRowSumNorm.html\"> maximum absolute row sum norm</a> of the matrix. @return norm",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "id": "E3105",
+      "kind": "javadoc",
+      "lines": [
+        148,
+        153
+      ],
+      "quote": "Returns the <a href=\"http://mathworld.wolfram.com/FrobeniusNorm.html\"> Frobenius norm</a> of the matrix. @return norm",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "id": "E3106",
+      "kind": "javadoc",
+      "lines": [
+        466,
+        472
+      ],
+      "quote": "Returns the <a href=\"http://mathworld.wolfram.com/MatrixTrace.html\"> trace</a> of the matrix (the sum of the elements on the main diagonal). @return the trace. @throws NonSquareMatrixException if the matrix is not square.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/AnyMatrix.java",
+      "id": "E3107",
+      "kind": "javadoc",
+      "lines": [
+        27,
+        30
+      ],
+      "quote": "Is this a square matrix? @return true if the matrix is square (rowDimension = columnDimension)",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "id": "E3108",
+      "kind": "javadoc",
+      "lines": [
+        365,
+        371
+      ],
+      "quote": "Get the entries at the given row index. Row indices start at 0. @param row Row to be fetched. @return the array of entries in the row. @throws OutOfRangeException if the specified row index is not valid.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "id": "E3109",
+      "kind": "javadoc",
+      "lines": [
+        388,
+        395
+      ],
+      "quote": "Get the entries at the given column index as an array. Column indices start at 0. @param column Column to be fetched. @return the array of entries in the column. @throws OutOfRangeException if the specified column index is not valid.",
+      "source": "main"
     }
   ]
 }

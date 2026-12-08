@@ -1,4 +1,13 @@
 {
+  "AbstractRealMatrix generic operations (W32)": {
+    "arguments": "pinned: the receiver is left as it was",
+    "effects": "none",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: NonSquareMatrixException for getTrace of a non-square matrix, OutOfRangeException for a row or column outside the matrix",
+    "identity": "observed: results are fresh matrices and arrays sharing no row with the receiver",
+    "open": "getNorm where the column and row readings differ (either is allowed); getFrobeniusNorm where a square of finite entries overflows or underflows (any double >= 0, not NaN); receivers of another class",
+    "value": "pinned bit for bit (Double.equals): element-wise results, left-to-right sums from 0; getNorm only where the code's column sums and the Javadoc's row sums agree; getFrobeniusNorm except where a square overflows or underflows"
+  },
   "ArithmeticUtils checked arithmetic (W1)": {
     "effects": "none",
     "exception message": "free (unobservable channel)",

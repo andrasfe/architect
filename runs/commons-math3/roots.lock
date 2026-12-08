@@ -1,7 +1,7 @@
 {
   "approval": {
     "by": "architect",
-    "digest": "3c8c094265565ece38962f6687189bd5b78c69a06a9e7b124c2f84425e97f2d0",
+    "digest": "035bab7d9b3a501d9a080e6818c87044c4aae08504ab37b2a3644c097fc43f55",
     "policy": "automatic",
     "statements": {
       "R1": "ff617f231805e05862a4d4a9341f42489881f325f26252c2c6bbc2178a179933",
@@ -50,6 +50,9 @@
       "R138": "433e85c0dc09102072301ec305916221f8126736bc8f21333885ed09613432dc",
       "R139": "e82255578530967c2ef8b0a936842ddf4cc509f2f4bbf468436b90318c63177a",
       "R14": "8ec95c907ac658be7dc6937ecf7bb0273c356627010ef773433342e440bd559a",
+      "R140": "71d067ef800ab689fc3a1d030b2c063166785430903c9442ca8aa58cc60cc10e",
+      "R141": "53e89a7f3a0877459a8b0dcd1a3cfb7e59d1565520616f6317fa5b3e38e45ebc",
+      "R142": "913fdc02c5ac78768b4f0151deae010ac19ab655a042994f460e0bc0c8dcd831",
       "R15": "afc10f04ab1bc917e41d9a35cd35e6a8ac192046f8654b5a3a537ec1ad55b672",
       "R16": "ff2886eb86c9f89a783a3f1abe63dc72ed6b1e857fda54b211f9dc4ca2d9c6d2",
       "R17": "5feab293850fe18021e3ebe6ad09e73341d4fb470cbda15ea07f2f75bc0b3108",
@@ -269,6 +272,10 @@
     {
       "cases": "harvest/waves/W31/cases.json",
       "oracle_class": "examples.math3.w31.FloatOracle"
+    },
+    {
+      "cases": "harvest/waves/W32/cases.json",
+      "oracle_class": "examples.math3.w32.GridOracle"
     }
   ],
   "channels": {
@@ -637,7 +644,16 @@
         "org.apache.commons.math3.util.Precision.equals(FFI)Z",
         "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FF)Z",
         "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FFF)Z",
-        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FFI)Z"
+        "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FFI)Z",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.getColumn(I)[D",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.getFrobeniusNorm()D",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.getNorm()D",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.getRow(I)[D",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.getTrace()D",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.isSquare()Z",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.scalarAdd(D)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.scalarMultiply(D)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.transpose()Lorg/apache/commons/math3/linear/RealMatrix;"
       ],
       "exceptions": [
         "org.apache.commons.math3.exception.MathArithmeticException",
@@ -656,7 +672,8 @@
         "org.apache.commons.math3.exception.NotANumberException",
         "org.apache.commons.math3.exception.NotStrictlyPositiveException",
         "java.lang.ArithmeticException",
-        "java.lang.IllegalArgumentException"
+        "java.lang.IllegalArgumentException",
+        "org.apache.commons.math3.linear.NonSquareMatrixException"
       ],
       "observers": [
         "org.apache.commons.math3.fraction.Fraction.getNumerator()I",
@@ -732,7 +749,9 @@
         "org.apache.commons.math3.stat.descriptive.rank.Percentile$EstimationType",
         "org.apache.commons.math3.stat.ranking.NaNStrategy",
         "org.apache.commons.math3.stat.descriptive.moment.Kurtosis",
-        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation"
+        "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation",
+        "org.apache.commons.math3.linear.AbstractRealMatrix",
+        "org.apache.commons.math3.linear.NonSquareMatrixException"
       ]
     },
     "evidence": {
@@ -949,6 +968,15 @@
       "E308": "f0b677d4791e587ca12052516da104afa0e44bbedaf4de24d0d87aca58ef13e0",
       "E309": "8474134a94af662ace4cc787e8097cdbc1440116a64c53583a84aefa51510a09",
       "E310": "5b16c1206e8dc643a1ade6ae4e4e92ddc56d49a3973ff1f244902fe463f570d4",
+      "E3101": "73360002c5589fa9185e7e7bc064b5f496056abbeac5e5c66661a1f257cf7570",
+      "E3102": "40eedfd84c43ab5fc49a7b2a1e056424519cc1e61c2db273af8fbbb1c003e8c7",
+      "E3103": "b458be1dadcf3a1f33fda897dfe8df63e0cde9b221dddfea9558524df3604bb5",
+      "E3104": "9769eabec1e1322f2309f914d4991b182e89162c4964c64adbdaf2c1a5fd7843",
+      "E3105": "96662b15755192ab5eec32b109edd82d98067cba72610fb6c34bfd384ffed5a4",
+      "E3106": "31ede6bd5212392e7d9d03e570f10fd61a5e866897ace272d3f192528b9e442b",
+      "E3107": "ee51d596cc663485b3876da72fbe09d45a5080ec522244805587a679b049fec7",
+      "E3108": "c938b01ebcfb1ad1c6ecfcaa1e476047639a5a141d91dbde2194be1743637977",
+      "E3109": "63b509d9eb9357b36326add174da06a5c2adc9c7964c489b5fdeee868dbe60b0",
       "E311": "69991ec56d8a7f3ebee8bfd8caaa0dae9af102d06a184a3abec2692656bd8464",
       "E312": "b5b328598d5f6aba875a77c71678be298a3fdc8ee68a7e09485055fbaa3d2bda",
       "E313": "64c293f788601818bca895cf7a1f9d9f81115cad3b0a090350e48e093e02c634",
@@ -1093,7 +1121,7 @@
       "seed": 20261202
     }
   },
-  "decided_on": "57bc76e90ddda9fe0a657b242abf06b492bdc51494bde949053df84e2f043b8f",
+  "decided_on": "6cf4929211ca86fa69ef374992f488b83c612de87f82ef8df4f2de1e87d52a4b",
   "digest_kind": "source-closure-v1",
   "harvest_gates": {
     "elaborate_statement": {
@@ -1325,6 +1353,15 @@
       "E308": "ok",
       "E309": "ok",
       "E310": "ok",
+      "E3101": "ok",
+      "E3102": "ok",
+      "E3103": "ok",
+      "E3104": "ok",
+      "E3105": "ok",
+      "E3106": "ok",
+      "E3107": "ok",
+      "E3108": "ok",
+      "E3109": "ok",
       "E311": "ok",
       "E312": "ok",
       "E313": "ok",
@@ -1452,6 +1489,15 @@
   },
   "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
   "observation_completeness": {
+    "AbstractRealMatrix generic operations (W32)": {
+      "arguments": "pinned: the receiver is left as it was",
+      "effects": "none",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned exactly: NonSquareMatrixException for getTrace of a non-square matrix, OutOfRangeException for a row or column outside the matrix",
+      "identity": "observed: results are fresh matrices and arrays sharing no row with the receiver",
+      "open": "getNorm where the column and row readings differ (either is allowed); getFrobeniusNorm where a square of finite entries overflows or underflows (any double >= 0, not NaN); receivers of another class",
+      "value": "pinned bit for bit (Double.equals): element-wise results, left-to-right sums from 0; getNorm only where the code's column sums and the Javadoc's row sums agree; getFrobeniusNorm except where a square overflows or underflows"
+    },
     "ArithmeticUtils checked arithmetic (W1)": {
       "effects": "none",
       "exception message": "free (unobservable channel)",
@@ -3038,6 +3084,90 @@
       "oracle_class": "examples.math3.w1.CheckedOracle",
       "oracle_sources": [
         "harvest/waves/W1/oracle/examples/math3/w1/CheckedOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R140": {
+      "cases": "harvest/waves/W32/cases.json",
+      "check_digest": "f29bc31f40350f8a6b5dbb3289b42abcec1b32f7fad9c46ced1f2bfe8147ef8a",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W7/lean/Mat.lean",
+        "harvest/waves/W32/lean/Grid.lean"
+      ],
+      "digest": "71d067ef800ab689fc3a1d030b2c063166785430903c9442ca8aa58cc60cc10e",
+      "entries": [
+        "org.apache.commons.math3.linear.AbstractRealMatrix.scalarAdd(D)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.scalarMultiply(D)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.transpose()Lorg/apache/commons/math3/linear/RealMatrix;"
+      ],
+      "evidence": [
+        "E3101",
+        "E3102",
+        "E3103"
+      ],
+      "lean": "harvest/waves/W32/statements/R140.lean",
+      "oracle_class": "examples.math3.w32.GridOracle",
+      "oracle_sources": [
+        "harvest/waves/W32/oracle/examples/math3/w32/GridOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R141": {
+      "cases": "harvest/waves/W32/cases.json",
+      "check_digest": "f29bc31f40350f8a6b5dbb3289b42abcec1b32f7fad9c46ced1f2bfe8147ef8a",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W7/lean/Mat.lean",
+        "harvest/waves/W32/lean/Grid.lean"
+      ],
+      "digest": "53e89a7f3a0877459a8b0dcd1a3cfb7e59d1565520616f6317fa5b3e38e45ebc",
+      "entries": [
+        "org.apache.commons.math3.linear.AbstractRealMatrix.getNorm()D",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.getFrobeniusNorm()D",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.getTrace()D",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.isSquare()Z"
+      ],
+      "evidence": [
+        "E3104",
+        "E3105",
+        "E3106",
+        "E3107"
+      ],
+      "lean": "harvest/waves/W32/statements/R141.lean",
+      "oracle_class": "examples.math3.w32.GridOracle",
+      "oracle_sources": [
+        "harvest/waves/W32/oracle/examples/math3/w32/GridOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R142": {
+      "cases": "harvest/waves/W32/cases.json",
+      "check_digest": "f29bc31f40350f8a6b5dbb3289b42abcec1b32f7fad9c46ced1f2bfe8147ef8a",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W7/lean/Mat.lean",
+        "harvest/waves/W32/lean/Grid.lean"
+      ],
+      "digest": "913fdc02c5ac78768b4f0151deae010ac19ab655a042994f460e0bc0c8dcd831",
+      "entries": [
+        "org.apache.commons.math3.linear.AbstractRealMatrix.getRow(I)[D",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.getColumn(I)[D"
+      ],
+      "evidence": [
+        "E3108",
+        "E3109"
+      ],
+      "lean": "harvest/waves/W32/statements/R142.lean",
+      "oracle_class": "examples.math3.w32.GridOracle",
+      "oracle_sources": [
+        "harvest/waves/W32/oracle/examples/math3/w32/GridOracle.java"
       ],
       "tier": "check"
     },

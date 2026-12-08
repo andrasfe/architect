@@ -607,6 +607,37 @@ class PoolIndices(unittest.TestCase):
         self.assertNotEqual(canon(e), canon(f))      # whitespace inside a constant counts
 
 
+class AnonymousClasses(unittest.TestCase):
+    def test_renumbered_anonymous_classes_compare_by_code(self):
+        """Dropping an anonymous class from one method renumbers those of later methods; their
+        methods are unchanged. A method whose anonymous class does other things differs."""
+        import subprocess, tempfile
+        from architect import hotspot
+        def build(m1, m2_body):
+            d = tempfile.mkdtemp()
+            src = ("package p; public class A {"
+                   " public Runnable m1() { " + m1 + " }"
+                   " public Runnable m2() { return new Runnable() { public void run() { " + m2_body + " } }; } }")
+            os.makedirs(os.path.join(d, "p"))
+            with open(os.path.join(d, "p", "A.java"), "w") as f:
+                f.write(src)
+            subprocess.run(["javac", "-d", d, os.path.join(d, "p", "A.java")], check=True, capture_output=True)
+            return hotspot.methods_code(d, "p.A")
+        a = build("return new Runnable() { public void run() { System.gc(); } };", "System.exit(1);")
+        b = build("return null;", "System.exit(1);")
+        c = build("return null;", "System.exit(2);")
+        k = [m for m in a if m.startswith("m2")][0]
+        self.assertEqual(a[k], b[k])
+        self.assertNotEqual(a[k], c[k])
+        nest = "return new Runnable() { public void run() { new Runnable() { public void run() { %s } }.run(); } };"
+        d = build("return null;", nest.replace("return ", "") % "System.exit(1);")
+        e = build("return null;", nest.replace("return ", "") % "System.exit(2);")
+        self.assertNotEqual(d[k], e[k])               # a nested anonymous class's code counts
+        f = build("return null;", "String s = \"p.A$1\";")
+        g = build("return null;", "String s = \"p.A$2\";")
+        self.assertNotEqual(f[k], g[k])               # a string constant is not a class reference
+
+
 class LongArguments(unittest.TestCase):
     def test_long_cases_generate_and_decode(self):
         from architect import hotspot

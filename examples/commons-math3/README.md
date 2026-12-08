@@ -38,6 +38,7 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W29 | `MathArrays.verifyValues`, without and with weights | 4 | N59, split: N60 `Weights` |
 | W30 | `MathArrays.sortInPlace` (with and without a direction) and `MathUtils.hash` of a double and of a double array | 4 | N61, split: N62 `Orders` and `Hashes` |
 | W31 | `Precision` comparisons of floats (within ulps or a tolerance, with and without NaN) and `MathUtils.copySign` on byte and short | 8 | N63, split: N64 `FloatCloseness` and `NarrowSigns` |
+| W32 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: scalarAdd, scalarMultiply, transpose, getNorm, getFrobeniusNorm, getTrace, isSquare, getRow, getColumn | 9 | N65, split: N66 `Grids` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -670,6 +671,30 @@ the original's exception and message for it. Two changes, where the roots leave 
 a slice end beyond the int range gives `NumberIsTooLargeException`, and a weighted slice
 outside the arrays gives `NotPositiveException` or `NumberIsTooLargeException` instead of
 `ArrayIndexOutOfBoundsException` (50780 cases compared with the original, no difference).
+
+## Wave W32 (`waves/W32/`, split `scripted/N65-propose/`)
+
+The generic operations `AbstractRealMatrix` gives `Array2DRowRealMatrix`, as entries of
+`AbstractRealMatrix` called on a receiver of exactly that class. R140 (E3101–E3103) pins
+scalarAdd, scalarMultiply and transpose (fresh matrices, element-wise). R141 (E3104–E3107)
+covers the norms, trace and isSquare. `RealMatrix`'s Javadoc calls getNorm the "maximum
+absolute row sum norm", but the code computes the largest absolute column sum; the root
+allows either and pins the value only where the two agree. getFrobeniusNorm is pinned to the
+square root of the row-order sum of squares except where a square of finite entries
+overflows or underflows (then any double ≥ 0, not NaN). getTrace throws
+`NonSquareMatrixException` (exactly) unless square. R142 (E3108, E3109) pins getRow and
+getColumn (`OutOfRangeException` outside, else a fresh array). The original builds these on
+getEntry/setEntry and three anonymous visitor classes; the split keeps the shape rules in the
+glue (index wording through `GridWording`), reads the entries once with `getData()`, and
+asks one child with no state, N66 `Grids`, for the arithmetic and to fill the result matrix.
+getNorm keeps the column sum. No change in behaviour (63578 cases compared with the original,
+no difference), except that the index messages are English in every locale.
+
+This wave also fixed a second false alarm in the glue gate: removing an anonymous class from
+a rewritten method renumbers the anonymous classes of the methods after it (`$3` becomes
+`$1`), so untouched methods looked rewritten. The gate now reads a reference to an anonymous
+class as a digest of that class's code, nested anonymous classes included, and leaves string
+constants alone (`hotspot._anon_names`).
 
 ## Wave W31 (`waves/W31/`, split `scripted/N63-propose/`)
 

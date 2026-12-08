@@ -356,7 +356,16 @@
     "org.apache.commons.math3.util.Precision.equals(FFI)Z",
     "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FF)Z",
     "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FFF)Z",
-    "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FFI)Z"
+    "org.apache.commons.math3.util.Precision.equalsIncludingNaN(FFI)Z",
+    "org.apache.commons.math3.linear.AbstractRealMatrix.getColumn(I)[D",
+    "org.apache.commons.math3.linear.AbstractRealMatrix.getFrobeniusNorm()D",
+    "org.apache.commons.math3.linear.AbstractRealMatrix.getNorm()D",
+    "org.apache.commons.math3.linear.AbstractRealMatrix.getRow(I)[D",
+    "org.apache.commons.math3.linear.AbstractRealMatrix.getTrace()D",
+    "org.apache.commons.math3.linear.AbstractRealMatrix.isSquare()Z",
+    "org.apache.commons.math3.linear.AbstractRealMatrix.scalarAdd(D)Lorg/apache/commons/math3/linear/RealMatrix;",
+    "org.apache.commons.math3.linear.AbstractRealMatrix.scalarMultiply(D)Lorg/apache/commons/math3/linear/RealMatrix;",
+    "org.apache.commons.math3.linear.AbstractRealMatrix.transpose()Lorg/apache/commons/math3/linear/RealMatrix;"
   ],
   "exceptions": [
     "org.apache.commons.math3.exception.MathArithmeticException",
@@ -375,7 +384,8 @@
     "org.apache.commons.math3.exception.NotANumberException",
     "org.apache.commons.math3.exception.NotStrictlyPositiveException",
     "java.lang.ArithmeticException",
-    "java.lang.IllegalArgumentException"
+    "java.lang.IllegalArgumentException",
+    "org.apache.commons.math3.linear.NonSquareMatrixException"
   ],
   "observers": [
     "org.apache.commons.math3.fraction.Fraction.getNumerator()I",
@@ -451,6 +461,8 @@
     "org.apache.commons.math3.stat.descriptive.rank.Percentile$EstimationType",
     "org.apache.commons.math3.stat.ranking.NaNStrategy",
     "org.apache.commons.math3.stat.descriptive.moment.Kurtosis",
-    "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation"
+    "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation",
+    "org.apache.commons.math3.linear.AbstractRealMatrix",
+    "org.apache.commons.math3.linear.NonSquareMatrixException"
   ]
 }
