@@ -1,0 +1,54 @@
+# Commons CLI 1.4, as one system
+
+A second real refactoring with architect, sized to finish: [Apache Commons CLI 1.4](https://commons.apache.org/proper/commons-cli/)
+(Apache-2.0, 22 source files, 6,268 lines), re-architected top down as one system run
+(`runs/commons-cli`) that grows wave by wave (`architect grow`, `waves/`).
+
+Why it needs it: four parsers (Basic, Gnu, Posix, Default) that share no tokenizing code, a
+deprecated builder (`OptionBuilder`) that keeps its state in static fields, naming rules
+spread over three classes, and a 1,100-line `HelpFormatter`. It is plain strings and
+collections, with no threads or sockets, so jvm2lean's model runs all of it (G2).
+
+| wave | scope | entries | node |
+|---|---|---|---|
+| (harvest) | the option model: `Option` and its `Builder`, `OptionGroup`, `Options`, `OptionBuilder`, `PatternOptionBuilder` | 79 | N0, split: N1 `Names`, N2 `Patterns` |
+
+## Inputs
+
+* `run.json`: the pinned jar, sources and test sources (SHA-256), the seed.
+* `boundary.json`: the public entries; objects are observed through their getters
+  (`Option`'s ten getters, `Options.getOptions`, `getRequiredOptions` and `toString`,
+  `OptionGroup`'s options, selection and flag, a `Builder` by what it builds), JDK
+  collections through `Collection.toArray` and classes by name.
+* `harvest/`: root statements R1-R9 (`statements/*.lean`, sketches over `lean/Cli.lean`), their
+  executable mirror (`oracle/examples/cli/RootOracle.java`), evidence E1-E33 quoted from the
+  Javadoc and the tests (checked line by line against the pinned sources), and 3,877
+  written-out cases (`tools/gen_harvest.py`). Arguments are built from recipes through the
+  public API only (`Recipes.java`), so the same recipe builds the same client-visible object
+  on the original and on any refactoring.
+* `scripted/N<k>-propose/`: each split as submitted.
+* `tools/`: the generators of the case files and proposals, and `evidence.py`, which finds
+  the line range of each quote.
+
+## Harvest: the option model (N0)
+
+R1 builder and Builder, R2 getters, setters and predicates of `Option`, R3 its values, R4
+equals, hashCode, clone, toString, R5 `OptionGroup`, R6 adding to `Options`, R7 lookups in
+`Options`, R8 `OptionBuilder.create`, R9 `PatternOptionBuilder`. Left open (FREE): the value
+of `hashCode` (equal options must agree), `getValuesList` of an option without values (the
+code returns an empty list, its Javadoc says null), `getId` of an option without a key, a
+null name to `getMatchingOptions`, `setType(Object)` with a non-Class.
+
+The split of N0 moves the naming rules (legal short names, stripping hyphens, matching
+partial long names), spread over `OptionValidator`, `Util` and `Options`, into N1 `Names`, and
+the pattern codes, kept in two parallel switch statements, into N2 `Patterns`. Every
+`Options` lookup goes through `Names.strip`, `getMatchingOptions` is `Names.matching`,
+`parsePattern` is one loop over the pattern. Both children are direct leaves.
+
+Grades: the nine roots and both leaf contracts are G2 (every sampled case agrees between
+HotSpot and jvm2lean's model); N0's composition is G1, because no Lean proof is possible yet
+(jvm2lean #1, #2, #6, #9, #10).
+
+The run was harvested and split before `architect evidence` enabled the model gate: with the
+gate on, the first split of N0 would add a composition obligation (G1) to N0, whose roots are
+G2, and the ratchet refuses a node's grade to drop. Later waves are split with the gate on.

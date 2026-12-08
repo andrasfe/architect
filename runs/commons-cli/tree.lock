@@ -1,0 +1,224 @@
+{
+  "format": 2,
+  "hybrid": 2,
+  "nodes": {
+    "N0": {
+      "contract": {
+        "kind": "root",
+        "statements": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8",
+          "R9"
+        ]
+      },
+      "glue": {
+        "classes": [],
+        "rewrites": {
+          "org.apache.commons.cli.Option": {
+            "public String toString()": "final StringBuilder buf = new StringBuilder(\"[ option: \").append(opt);\nif (longOpt != null) {\n    buf.append(' ').append(longOpt);\n}\nbuf.append(' ');\nif (hasArgs()) {\n    buf.append(\"[ARG...]\");\n} else if (hasArg()) {\n    buf.append(\" [ARG]\");\n}\nbuf.append(\" :: \").append(description);\nif (type != null) {\n    buf.append(\" :: \").append(type);\n}\nreturn buf.append(\" ]\").toString();",
+            "public boolean equals(Object o)": "if (this == o) {\n    return true;\n}\nif (o == null || getClass() != o.getClass()) {\n    return false;\n}\nfinal Option other = (Option) o;\nreturn java.util.Objects.equals(opt, other.opt) && java.util.Objects.equals(longOpt, other.longOpt);",
+            "public boolean hasArg()": "return numberOfArgs > 0 || numberOfArgs == UNLIMITED_VALUES;",
+            "public boolean hasArgName()": "return argName != null && !argName.isEmpty();",
+            "public boolean hasArgs()": "return numberOfArgs > 1 || numberOfArgs == UNLIMITED_VALUES;",
+            "public int getId()": "final String key = opt == null ? longOpt : opt;\nreturn key.charAt(0);",
+            "public int hashCode()": "return java.util.Objects.hash(opt, longOpt);"
+          },
+          "org.apache.commons.cli.OptionGroup": {
+            "public String toString()": "final StringBuilder buff = new StringBuilder(\"[\");\nString sep = \"\";\nfor (final Option option : optionMap.values()) {\n    buff.append(sep);\n    sep = \", \";\n    buff.append(option.getOpt() != null ? \"-\" + option.getOpt() : \"--\" + option.getLongOpt());\n    if (option.getDescription() != null) {\n        buff.append(' ').append(option.getDescription());\n    }\n}\nreturn buff.append(']').toString();",
+            "public void setSelected(Option option) throws AlreadySelectedException": "if (option == null) {\n    selected = null;\n} else if (selected == null || selected.equals(option.getKey())) {\n    selected = option.getKey();\n} else {\n    throw new AlreadySelectedException(this, option);\n}"
+          },
+          "org.apache.commons.cli.Options": {
+            "public List<String> getMatchingOptions(String opt)": "return Names.matching(longOpts.keySet(), Names.strip(opt));",
+            "public Option getOption(String opt)": "final String key = Names.strip(opt);\nreturn shortOpts.containsKey(key) ? shortOpts.get(key) : longOpts.get(key);",
+            "public Options addOption(Option opt)": "final String key = opt.getKey();\nif (opt.hasLongOpt()) {\n    longOpts.put(opt.getLongOpt(), opt);\n}\nif (opt.isRequired()) {\n    // a required key appears once, at the end: re-adding moves it there\n    requiredOpts.remove(key);\n    requiredOpts.add(key);\n}\nshortOpts.put(key, opt);\nreturn this;",
+            "public Options addOption(String opt, String description)": "return addOption(new Option(opt, null, false, description));",
+            "public Options addOption(String opt, String longOpt, boolean hasArg, String description)": "return addOption(new Option(opt, longOpt, hasArg, description));",
+            "public Options addOption(String opt, boolean hasArg, String description)": "return addOption(new Option(opt, null, hasArg, description));",
+            "public boolean hasLongOption(String opt)": "return longOpts.containsKey(Names.strip(opt));",
+            "public boolean hasOption(String opt)": "final String key = Names.strip(opt);\nreturn shortOpts.containsKey(key) || longOpts.containsKey(key);",
+            "public boolean hasShortOption(String opt)": "return shortOpts.containsKey(Names.strip(opt));"
+          },
+          "org.apache.commons.cli.PatternOptionBuilder": {
+            "public static Object getValueClass(char ch)": "return Patterns.valueClass(ch);",
+            "public static Options parsePattern(String pattern)": "final Options options = new Options();\nchar opt = ' ';\nboolean required = false;\nClass<?> type = null;\n// a character that is not a code names the next option; the codes after it describe it\nfor (int i = 0; i <= pattern.length(); i++) {\n    final boolean end = i == pattern.length();\n    final char ch = end ? ' ' : pattern.charAt(i);\n    if (end || !Patterns.isCode(ch)) {\n        if (opt != ' ') {\n            final Option option = new Option(String.valueOf(opt), null, type != null, null);\n            option.setRequired(required);\n            option.setType(type);\n            options.addOption(option);\n            required = false;\n            type = null;\n        }\n        opt = ch;\n    } else if (ch == '!') {\n        required = true;\n    } else {\n        type = Patterns.valueClass(ch);\n    }\n}\nreturn options;",
+            "public static boolean isValueCode(char ch)": "return Patterns.isCode(ch);"
+          }
+        },
+        "source_digests": {},
+        "sources": []
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.cli.Option$Builder.argName(Ljava/lang/String;)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.build()Lorg/apache/commons/cli/Option;",
+        "org.apache.commons.cli.Option$Builder.desc(Ljava/lang/String;)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.hasArg()Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.hasArg(Z)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.hasArgs()Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.longOpt(Ljava/lang/String;)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.numberOfArgs(I)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.optionalArg(Z)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.required()Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.required(Z)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.type(Ljava/lang/Class;)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.valueSeparator()Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.valueSeparator(C)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option.addValue(Ljava/lang/String;)Z",
+        "org.apache.commons.cli.Option.builder()Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option.builder(Ljava/lang/String;)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option.clone()Ljava/lang/Object;",
+        "org.apache.commons.cli.Option.equals(Ljava/lang/Object;)Z",
+        "org.apache.commons.cli.Option.getArgName()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getArgs()I",
+        "org.apache.commons.cli.Option.getDescription()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getId()I",
+        "org.apache.commons.cli.Option.getLongOpt()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getOpt()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getType()Ljava/lang/Object;",
+        "org.apache.commons.cli.Option.getValue()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getValue(I)Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getValue(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getValueSeparator()C",
+        "org.apache.commons.cli.Option.getValues()[Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getValuesList()Ljava/util/List;",
+        "org.apache.commons.cli.Option.hasArg()Z",
+        "org.apache.commons.cli.Option.hasArgName()Z",
+        "org.apache.commons.cli.Option.hasArgs()Z",
+        "org.apache.commons.cli.Option.hasLongOpt()Z",
+        "org.apache.commons.cli.Option.hasOptionalArg()Z",
+        "org.apache.commons.cli.Option.hasValueSeparator()Z",
+        "org.apache.commons.cli.Option.hashCode()I",
+        "org.apache.commons.cli.Option.isRequired()Z",
+        "org.apache.commons.cli.Option.setArgName(Ljava/lang/String;)V",
+        "org.apache.commons.cli.Option.setArgs(I)V",
+        "org.apache.commons.cli.Option.setDescription(Ljava/lang/String;)V",
+        "org.apache.commons.cli.Option.setLongOpt(Ljava/lang/String;)V",
+        "org.apache.commons.cli.Option.setOptionalArg(Z)V",
+        "org.apache.commons.cli.Option.setRequired(Z)V",
+        "org.apache.commons.cli.Option.setType(Ljava/lang/Class;)V",
+        "org.apache.commons.cli.Option.setType(Ljava/lang/Object;)V",
+        "org.apache.commons.cli.Option.setValueSeparator(C)V",
+        "org.apache.commons.cli.Option.toString()Ljava/lang/String;",
+        "org.apache.commons.cli.OptionBuilder.create()Lorg/apache/commons/cli/Option;",
+        "org.apache.commons.cli.OptionBuilder.create(C)Lorg/apache/commons/cli/Option;",
+        "org.apache.commons.cli.OptionBuilder.create(Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+        "org.apache.commons.cli.OptionGroup.addOption(Lorg/apache/commons/cli/Option;)Lorg/apache/commons/cli/OptionGroup;",
+        "org.apache.commons.cli.OptionGroup.getNames()Ljava/util/Collection;",
+        "org.apache.commons.cli.OptionGroup.getOptions()Ljava/util/Collection;",
+        "org.apache.commons.cli.OptionGroup.getSelected()Ljava/lang/String;",
+        "org.apache.commons.cli.OptionGroup.isRequired()Z",
+        "org.apache.commons.cli.OptionGroup.setRequired(Z)V",
+        "org.apache.commons.cli.OptionGroup.setSelected(Lorg/apache/commons/cli/Option;)V",
+        "org.apache.commons.cli.OptionGroup.toString()Ljava/lang/String;",
+        "org.apache.commons.cli.Options.addOption(Ljava/lang/String;Ljava/lang/String;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.addOption(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.addOption(Ljava/lang/String;ZLjava/lang/String;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.addOption(Lorg/apache/commons/cli/Option;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.addOptionGroup(Lorg/apache/commons/cli/OptionGroup;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.addRequiredOption(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.getMatchingOptions(Ljava/lang/String;)Ljava/util/List;",
+        "org.apache.commons.cli.Options.getOption(Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+        "org.apache.commons.cli.Options.getOptionGroup(Lorg/apache/commons/cli/Option;)Lorg/apache/commons/cli/OptionGroup;",
+        "org.apache.commons.cli.Options.getOptions()Ljava/util/Collection;",
+        "org.apache.commons.cli.Options.getRequiredOptions()Ljava/util/List;",
+        "org.apache.commons.cli.Options.hasLongOption(Ljava/lang/String;)Z",
+        "org.apache.commons.cli.Options.hasOption(Ljava/lang/String;)Z",
+        "org.apache.commons.cli.Options.hasShortOption(Ljava/lang/String;)Z",
+        "org.apache.commons.cli.Options.toString()Ljava/lang/String;",
+        "org.apache.commons.cli.PatternOptionBuilder.getValueClass(C)Ljava/lang/Object;",
+        "org.apache.commons.cli.PatternOptionBuilder.isValueCode(C)Z",
+        "org.apache.commons.cli.PatternOptionBuilder.parsePattern(Ljava/lang/String;)Lorg/apache/commons/cli/Options;"
+      ],
+      "parent": null,
+      "split": {
+        "children": [
+          "N1",
+          "N2"
+        ],
+        "digest": "0b4efeb8acdad22ff868b9d2d3fc4dbe784fffcd425dfabb8feb33610f10d7f0",
+        "proposal": "nodes/N0/records/f6124c10f45166f3"
+      },
+      "status": "frozen"
+    },
+    "N1": {
+      "contract": {
+        "cases": "nodes/N1/contract/contracts/names.cases.json",
+        "check_digest": "00caca51f0a5aae233c7939ed46c354caaeb60ea75065a0d2f7766012dabe97b",
+        "depends": [
+          "harvest/lean/Cli.lean"
+        ],
+        "digest": "98e6b3207e86afb228dc9013e88f52a48fd82d799075236db6bebd4f4feaddd9",
+        "kind": "child",
+        "lean": "nodes/N1/contract/contracts/Names.lean",
+        "oracle_class": "examples.cli.n0.ModelOracle",
+        "oracle_sources": [
+          "nodes/N1/contract/contracts/ModelOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.cli.Names"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N1/impl/witness/Names.java": "678ec8056f3a64b68c1814e68c9647a3c4fcda2b99db66dab2067a96d15afd0e"
+        },
+        "sources": [
+          "nodes/N1/impl/witness/Names.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+        "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;"
+      ],
+      "parent": "N0",
+      "status": "leaf"
+    },
+    "N2": {
+      "contract": {
+        "cases": "nodes/N2/contract/contracts/patterns.cases.json",
+        "check_digest": "b2dad7a043a119163240778c81354846828520703fbc89bd7233a5d5f56091da",
+        "depends": [
+          "harvest/lean/Cli.lean"
+        ],
+        "digest": "a4ed6578a68c61719d223f64fa6d0d89118749792676aed552632b85b139596d",
+        "kind": "child",
+        "lean": "nodes/N2/contract/contracts/Patterns.lean",
+        "oracle_class": "examples.cli.n0.ModelOracle",
+        "oracle_sources": [
+          "nodes/N2/contract/contracts/ModelOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.cli.Patterns"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N2/impl/witness/Patterns.java": "645420c619b15801ed881cf7bbceb0bf4826d4d723369290e7ee7765fdca4456"
+        },
+        "sources": [
+          "nodes/N2/impl/witness/Patterns.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+        "org.apache.commons.cli.Patterns.isCode(C)Z"
+      ],
+      "parent": "N0",
+      "status": "leaf"
+    }
+  },
+  "seed": 20261208
+}

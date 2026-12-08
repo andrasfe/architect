@@ -1,0 +1,575 @@
+{
+  "approval": {
+    "by": "architect",
+    "digest": "29a3348acf71a7a95c6cb7edd136c596fa146f417bb30574127b028cfc5d2411",
+    "policy": "automatic",
+    "statements": {
+      "R1": "6abbf2ad90fc2c5282f2792f40347be0f05caa1ba5916c8f70fb67bda8d1c153",
+      "R2": "d2211d1b9fff9fcc0724bdb42aff82ccb05884ee4d84048d0b67f618ca9e9920",
+      "R3": "cf3c2d24e87319d80cd894679d24eecfaa1b9042ea326ab1943fc5d8bb1c26d3",
+      "R4": "69e0584e2cd00c76d85d2309045d467649c9bf8dfbdd443a683b215955738d01",
+      "R5": "c2fbcf60b2da3e4263a2a0bee9b651b45bc87a9ed7638351490b09dca51b8558",
+      "R6": "5f4d4cddf6176f3c2d02a769dc656d0ab03589bd408ce1d4b8da4ffddd46c896",
+      "R7": "5f4a79902d5083ecf4748302e3fe71aba5ad4e9d077873c03449b7c90e342547",
+      "R8": "fd5061d65ba552fa0d3485c6116529d5e5f237b80eab5140a5f5fd0df1aa4a9d",
+      "R9": "8510fcf98a770ac42c62c8cc4f07e9f4ac8aa6b581f7621d52630f076ed5025a"
+    }
+  },
+  "channels": {
+    "class_initialisation": "unobservable",
+    "default_toString_of_internal_objects": "unobservable",
+    "exception_messages": "unobservable",
+    "reflection_on_internal_classes": "unobservable",
+    "serialization": "unobservable",
+    "stack_traces": "unobservable"
+  },
+  "decided_inputs": {
+    "boundary": {
+      "channels": {
+        "class_initialisation": "unobservable",
+        "default_toString_of_internal_objects": "unobservable",
+        "exception_messages": "unobservable",
+        "reflection_on_internal_classes": "unobservable",
+        "serialization": "unobservable",
+        "stack_traces": "unobservable"
+      },
+      "entries": [
+        "org.apache.commons.cli.Option$Builder.argName(Ljava/lang/String;)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.build()Lorg/apache/commons/cli/Option;",
+        "org.apache.commons.cli.Option$Builder.desc(Ljava/lang/String;)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.hasArg()Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.hasArg(Z)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.hasArgs()Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.longOpt(Ljava/lang/String;)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.numberOfArgs(I)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.optionalArg(Z)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.required()Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.required(Z)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.type(Ljava/lang/Class;)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.valueSeparator()Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.valueSeparator(C)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option.addValue(Ljava/lang/String;)Z",
+        "org.apache.commons.cli.Option.builder()Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option.builder(Ljava/lang/String;)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option.clone()Ljava/lang/Object;",
+        "org.apache.commons.cli.Option.equals(Ljava/lang/Object;)Z",
+        "org.apache.commons.cli.Option.getArgName()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getArgs()I",
+        "org.apache.commons.cli.Option.getDescription()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getId()I",
+        "org.apache.commons.cli.Option.getLongOpt()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getOpt()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getType()Ljava/lang/Object;",
+        "org.apache.commons.cli.Option.getValue()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getValue(I)Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getValue(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getValueSeparator()C",
+        "org.apache.commons.cli.Option.getValues()[Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getValuesList()Ljava/util/List;",
+        "org.apache.commons.cli.Option.hasArg()Z",
+        "org.apache.commons.cli.Option.hasArgName()Z",
+        "org.apache.commons.cli.Option.hasArgs()Z",
+        "org.apache.commons.cli.Option.hasLongOpt()Z",
+        "org.apache.commons.cli.Option.hasOptionalArg()Z",
+        "org.apache.commons.cli.Option.hasValueSeparator()Z",
+        "org.apache.commons.cli.Option.hashCode()I",
+        "org.apache.commons.cli.Option.isRequired()Z",
+        "org.apache.commons.cli.Option.setArgName(Ljava/lang/String;)V",
+        "org.apache.commons.cli.Option.setArgs(I)V",
+        "org.apache.commons.cli.Option.setDescription(Ljava/lang/String;)V",
+        "org.apache.commons.cli.Option.setLongOpt(Ljava/lang/String;)V",
+        "org.apache.commons.cli.Option.setOptionalArg(Z)V",
+        "org.apache.commons.cli.Option.setRequired(Z)V",
+        "org.apache.commons.cli.Option.setType(Ljava/lang/Class;)V",
+        "org.apache.commons.cli.Option.setType(Ljava/lang/Object;)V",
+        "org.apache.commons.cli.Option.setValueSeparator(C)V",
+        "org.apache.commons.cli.Option.toString()Ljava/lang/String;",
+        "org.apache.commons.cli.OptionBuilder.create()Lorg/apache/commons/cli/Option;",
+        "org.apache.commons.cli.OptionBuilder.create(C)Lorg/apache/commons/cli/Option;",
+        "org.apache.commons.cli.OptionBuilder.create(Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+        "org.apache.commons.cli.OptionGroup.addOption(Lorg/apache/commons/cli/Option;)Lorg/apache/commons/cli/OptionGroup;",
+        "org.apache.commons.cli.OptionGroup.getNames()Ljava/util/Collection;",
+        "org.apache.commons.cli.OptionGroup.getOptions()Ljava/util/Collection;",
+        "org.apache.commons.cli.OptionGroup.getSelected()Ljava/lang/String;",
+        "org.apache.commons.cli.OptionGroup.isRequired()Z",
+        "org.apache.commons.cli.OptionGroup.setRequired(Z)V",
+        "org.apache.commons.cli.OptionGroup.setSelected(Lorg/apache/commons/cli/Option;)V",
+        "org.apache.commons.cli.OptionGroup.toString()Ljava/lang/String;",
+        "org.apache.commons.cli.Options.addOption(Ljava/lang/String;Ljava/lang/String;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.addOption(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.addOption(Ljava/lang/String;ZLjava/lang/String;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.addOption(Lorg/apache/commons/cli/Option;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.addOptionGroup(Lorg/apache/commons/cli/OptionGroup;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.addRequiredOption(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.getMatchingOptions(Ljava/lang/String;)Ljava/util/List;",
+        "org.apache.commons.cli.Options.getOption(Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+        "org.apache.commons.cli.Options.getOptionGroup(Lorg/apache/commons/cli/Option;)Lorg/apache/commons/cli/OptionGroup;",
+        "org.apache.commons.cli.Options.getOptions()Ljava/util/Collection;",
+        "org.apache.commons.cli.Options.getRequiredOptions()Ljava/util/List;",
+        "org.apache.commons.cli.Options.hasLongOption(Ljava/lang/String;)Z",
+        "org.apache.commons.cli.Options.hasOption(Ljava/lang/String;)Z",
+        "org.apache.commons.cli.Options.hasShortOption(Ljava/lang/String;)Z",
+        "org.apache.commons.cli.Options.toString()Ljava/lang/String;",
+        "org.apache.commons.cli.PatternOptionBuilder.getValueClass(C)Ljava/lang/Object;",
+        "org.apache.commons.cli.PatternOptionBuilder.isValueCode(C)Z",
+        "org.apache.commons.cli.PatternOptionBuilder.parsePattern(Ljava/lang/String;)Lorg/apache/commons/cli/Options;"
+      ],
+      "exceptions": [
+        "org.apache.commons.cli.AlreadySelectedException",
+        "org.apache.commons.cli.ParseException"
+      ],
+      "observers": [
+        "org.apache.commons.cli.Option.getOpt()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getLongOpt()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getDescription()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getArgName()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getArgs()I",
+        "org.apache.commons.cli.Option.isRequired()Z",
+        "org.apache.commons.cli.Option.hasOptionalArg()Z",
+        "org.apache.commons.cli.Option.getValueSeparator()C",
+        "org.apache.commons.cli.Option.getType()Ljava/lang/Object;",
+        "org.apache.commons.cli.Option.getValuesList()Ljava/util/List;",
+        "org.apache.commons.cli.Option$Builder.build()Lorg/apache/commons/cli/Option;",
+        "org.apache.commons.cli.OptionGroup.getOptions()Ljava/util/Collection;",
+        "org.apache.commons.cli.OptionGroup.getSelected()Ljava/lang/String;",
+        "org.apache.commons.cli.OptionGroup.isRequired()Z",
+        "org.apache.commons.cli.Options.getOptions()Ljava/util/Collection;",
+        "org.apache.commons.cli.Options.getRequiredOptions()Ljava/util/List;",
+        "org.apache.commons.cli.Options.toString()Ljava/lang/String;",
+        "java.util.Collection.toArray()[Ljava/lang/Object;",
+        "java.lang.Class.getName()Ljava/lang/String;"
+      ],
+      "types": [
+        "org.apache.commons.cli.Option",
+        "org.apache.commons.cli.Option$Builder",
+        "org.apache.commons.cli.OptionGroup",
+        "org.apache.commons.cli.Options",
+        "org.apache.commons.cli.AlreadySelectedException",
+        "org.apache.commons.cli.ParseException",
+        "java.util.Collection",
+        "java.lang.Class"
+      ]
+    },
+    "evidence": {
+      "E1": "615f1688f81e94cc826afea0ca9a3a42cb886a041305bbf90b9b429fb8eef815",
+      "E10": "679860bc455e92b97779d6e10738dbd1dd50cc98abdf0922b18cc6231af345d2",
+      "E11": "ce8b44c7b00b9bb411bb8a9ce984e1a2544ed74eb59d864415e46207a80858e6",
+      "E12": "0222d2bb3c964c5742ace33d4ade62e00ac23c9eb71dec5e67582cd963a0f554",
+      "E13": "66faea474385c0557552bcb0b282a0cd51df02100db7e3e392c4541d6d5d4ff7",
+      "E14": "a3f5ef2182d47dd1b3e34ccbb8ba75856266d9126e087c17e35571f622f3d496",
+      "E15": "a3c0c197fb1cb0492e383237fac2d5ae0cd107d1110f07ab914575d4254f3b24",
+      "E16": "fed90343f52577778e6cfef85537cdf33fc7d54ae617e8107635ca6c87c191e0",
+      "E17": "2836c2b26238f8e0c16fccd82f1f0d3b919158323fb02b31cd1d17e224f69ef3",
+      "E18": "f10d1c0e8975c472faa2e89f527adbcef2710b26e7244c764a97ca920ac532db",
+      "E19": "3b2b95df1cfbc735efb46f5f8eef42435d1d43f22a6859d9801a005066fe312c",
+      "E2": "627f240a4d73f77d48c07e6724252bd17f6b17c46c0545e79da758959617fef8",
+      "E20": "1a29140e0d0e699197b16047b43728883f8a528b08f3150c9bfe096774c3f672",
+      "E21": "2cb158ff0f1677442bc935df8781290419a80940ceaa0fe9d86194d6f23e7825",
+      "E22": "4ea5fc0e16215f7b12a5d20dda84c1317ad20ef1eb3815c13be0c3c8fbaa6a0d",
+      "E23": "331e69eaeb2c047a12db593fc37b2977c5ff60e57b615c16ca1fc766c1a7e530",
+      "E24": "296fc01b785f04a30d7fbde680555d17c8455f3e900f97be2c5e1f440e178152",
+      "E25": "d8b48b1c846b26b290071dae3642d5f2bc930cbd9c0e003fb1e2cf80f6046398",
+      "E26": "f826bb4fe6c35e0e1f6ad3370b6c0b6611099f38440fad25000618ed561028f4",
+      "E27": "26346b617e34d1e9f5b18a76c0513833075e8b4dec64a5505c58e4c91586e422",
+      "E28": "ab8315da02d1e3c749b849dc56fb0156c5c98521c5d0d585808579a202f5e4d4",
+      "E29": "2978147df4d53dca1864e88c13f674355fcfb87328e12592c8938b6c88d56ed4",
+      "E3": "3f12076b97dcd3dd0cf67a2314b69aa90c1fe09d0c72484529d17c88fc3044d6",
+      "E30": "8d8a98ee4f4617474259a189965ace213ea413881e673f25cfd9b60c42c2f6ae",
+      "E31": "b494153f47fe326aa7e6ecd56dce3dc34e705f78b5a9f2e6cfd586f1653bd142",
+      "E32": "977193bf41804c8055bd10b6d33135403c7475a19744e26d18a69c95ab484ebd",
+      "E33": "22ed7f5cc9df321d0bf03c113bde69f7622f03d6de4e9d04cfb5803f26542de6",
+      "E4": "8987ce3d001b8feb8f1a1adaff08b3623e90b0762ba625d9cde34e1ce6a3b479",
+      "E5": "abdfb6032cee05567bee9a0e8ee0166f2abb571d3615243fdd112a8ceadf2f7c",
+      "E6": "0b5969bc560926bb426919f5a5afcfeb23974ae2f464733e1db533c37b3c10bc",
+      "E7": "6949f916f29d6e10e40fd7f775190cfd252aa1e73d73375b1abd4661bc44d94b",
+      "E8": "7b7c088a43386b96e109c6fa0208783d5d917b4fa05c1e4eedd61a5f86cc8f42",
+      "E9": "d57515634a1be954cacebcfbc9ba286a1851c747533e0b488fd5183b630e7ed7"
+    },
+    "run": {
+      "_doc": "The Commons CLI 1.4 system run (Apache-2.0, 22 classes, 6.3k lines): the library re-architected top down as one system, grown wave by wave (architect grow): the option model first, then the four parsers with CommandLine and TypeHandler, then HelpFormatter. Four parsers share no code, OptionBuilder keeps its state in static fields, and HelpFormatter is a 1,100-line class.",
+      "budget_per_node": 3,
+      "inputs": {
+        "jar": {
+          "sha256": "fd3c7c9545a9cdb2051d1f9155c4f76b1e4ac5a57304404a6eedb578ffba7328",
+          "url": "https://repo1.maven.org/maven2/commons-cli/commons-cli/1.4/commons-cli-1.4.jar"
+        },
+        "sources": {
+          "sha256": "59fd9d6ca09ade4f27bddd274fb842ea48fd92118a755d0a64cf60413cd1c3fc",
+          "url": "https://repo1.maven.org/maven2/commons-cli/commons-cli/1.4/commons-cli-1.4-sources.jar"
+        },
+        "test_sources": {
+          "sha256": "1c136be509d76b843a81d0bf38edc76f04e6ff3ffbf3872c9602e1e873255efa",
+          "url": "https://repo1.maven.org/maven2/commons-cli/commons-cli/1.4/commons-cli-1.4-test-sources.jar"
+        }
+      },
+      "jdk_version": "25.0.2",
+      "seed": 20261208
+    }
+  },
+  "decided_on": "61523ebc685ca7fb92944308fa68fa3bf162340abfaf54a3f4016aafda169b12",
+  "digest_kind": "source-closure-v1",
+  "harvest_gates": {
+    "elaborate_statement": {
+      "issues": [
+        1,
+        2,
+        8
+      ],
+      "missing": [
+        "lean",
+        "checkout",
+        "entry_by_name",
+        "entry_instance",
+        "client_predicate"
+      ],
+      "status": "unavailable"
+    },
+    "evidence": {
+      "E1": "ok",
+      "E10": "ok",
+      "E11": "ok",
+      "E12": "ok",
+      "E13": "ok",
+      "E14": "ok",
+      "E15": "ok",
+      "E16": "ok",
+      "E17": "ok",
+      "E18": "ok",
+      "E19": "ok",
+      "E2": "ok",
+      "E20": "ok",
+      "E21": "ok",
+      "E22": "ok",
+      "E23": "ok",
+      "E24": "ok",
+      "E25": "ok",
+      "E26": "ok",
+      "E27": "ok",
+      "E28": "ok",
+      "E29": "ok",
+      "E3": "ok",
+      "E30": "ok",
+      "E31": "ok",
+      "E32": "ok",
+      "E33": "ok",
+      "E4": "ok",
+      "E5": "ok",
+      "E6": "ok",
+      "E7": "ok",
+      "E8": "ok",
+      "E9": "ok"
+    },
+    "forbid": "pass"
+  },
+  "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+  "observation_completeness": {
+    "Option": {
+      "getId": "pinned where the key is non-empty; free for a null or empty key (the original throws)",
+      "getValuesList without values": "free between an empty list (the code) and null (its Javadoc)",
+      "hashCode": "free in value; pinned: equal options agree",
+      "setType(Object) with a non-Class": "free (the original throws ClassCastException)",
+      "toString": "pinned: the debugging form"
+    },
+    "OptionBuilder": {
+      "pending state": "pinned: each create leaves nothing pending, also when it throws"
+    },
+    "Options": {
+      "an option with neither name": "free (the original keys it under null)",
+      "getMatchingOptions(null)": "free"
+    },
+    "_doc": "Observation completeness (DESIGN.md §7.2): per observation kind, whether a root statement pins it (pinned) or the refactoring may change it (free). Signed with roots.lock.",
+    "every entry": {
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned: IllegalArgumentException for names that break the rule and builders without a name, AlreadySelectedException, IndexOutOfBoundsException, UnsupportedOperationException where the statements say",
+      "frame": "pinned: every argument the statement does not change reads the same through the getters after the call (the oracle compares before and after)",
+      "objects": "pinned through the observers: an Option by its ten getters, an Options by its options, required list and toString, an OptionGroup by its options, selection and flag, a Builder by what it builds"
+    }
+  },
+  "oracle_class": "examples.cli.RootOracle",
+  "statements": {
+    "R1": {
+      "check_digest": "a3af9db827728af9ac22fb3ffdf2371154cbc192d9524707a2d8fd2afc70c53e",
+      "depends": [
+        "harvest/lean/Cli.lean"
+      ],
+      "digest": "6abbf2ad90fc2c5282f2792f40347be0f05caa1ba5916c8f70fb67bda8d1c153",
+      "entries": [
+        "org.apache.commons.cli.Option.builder()Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option.builder(Ljava/lang/String;)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.argName(Ljava/lang/String;)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.desc(Ljava/lang/String;)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.longOpt(Ljava/lang/String;)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.numberOfArgs(I)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.optionalArg(Z)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.required()Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.required(Z)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.type(Ljava/lang/Class;)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.valueSeparator()Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.valueSeparator(C)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.hasArg()Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.hasArg(Z)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.hasArgs()Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.build()Lorg/apache/commons/cli/Option;"
+      ],
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "lean": "harvest/statements/R1.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/cli/RootOracle.java",
+        "harvest/oracle/examples/cli/Recipes.java",
+        "harvest/oracle/examples/cli/Show.java",
+        "harvest/oracle/examples/cli/Pending.java"
+      ],
+      "tier": "check"
+    },
+    "R2": {
+      "check_digest": "a3af9db827728af9ac22fb3ffdf2371154cbc192d9524707a2d8fd2afc70c53e",
+      "depends": [
+        "harvest/lean/Cli.lean"
+      ],
+      "digest": "d2211d1b9fff9fcc0724bdb42aff82ccb05884ee4d84048d0b67f618ca9e9920",
+      "entries": [
+        "org.apache.commons.cli.Option.getId()I",
+        "org.apache.commons.cli.Option.getOpt()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getType()Ljava/lang/Object;",
+        "org.apache.commons.cli.Option.getLongOpt()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.hasOptionalArg()Z",
+        "org.apache.commons.cli.Option.hasLongOpt()Z",
+        "org.apache.commons.cli.Option.hasArg()Z",
+        "org.apache.commons.cli.Option.getDescription()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.isRequired()Z",
+        "org.apache.commons.cli.Option.getArgName()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.hasArgName()Z",
+        "org.apache.commons.cli.Option.hasArgs()Z",
+        "org.apache.commons.cli.Option.getValueSeparator()C",
+        "org.apache.commons.cli.Option.hasValueSeparator()Z",
+        "org.apache.commons.cli.Option.getArgs()I",
+        "org.apache.commons.cli.Option.setType(Ljava/lang/Object;)V",
+        "org.apache.commons.cli.Option.setType(Ljava/lang/Class;)V",
+        "org.apache.commons.cli.Option.setLongOpt(Ljava/lang/String;)V",
+        "org.apache.commons.cli.Option.setOptionalArg(Z)V",
+        "org.apache.commons.cli.Option.setDescription(Ljava/lang/String;)V",
+        "org.apache.commons.cli.Option.setRequired(Z)V",
+        "org.apache.commons.cli.Option.setArgName(Ljava/lang/String;)V",
+        "org.apache.commons.cli.Option.setArgs(I)V",
+        "org.apache.commons.cli.Option.setValueSeparator(C)V"
+      ],
+      "evidence": [
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "lean": "harvest/statements/R2.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/cli/RootOracle.java",
+        "harvest/oracle/examples/cli/Recipes.java",
+        "harvest/oracle/examples/cli/Show.java",
+        "harvest/oracle/examples/cli/Pending.java"
+      ],
+      "tier": "check"
+    },
+    "R3": {
+      "check_digest": "a3af9db827728af9ac22fb3ffdf2371154cbc192d9524707a2d8fd2afc70c53e",
+      "depends": [
+        "harvest/lean/Cli.lean"
+      ],
+      "digest": "cf3c2d24e87319d80cd894679d24eecfaa1b9042ea326ab1943fc5d8bb1c26d3",
+      "entries": [
+        "org.apache.commons.cli.Option.getValue()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getValue(I)Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getValue(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getValues()[Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getValuesList()Ljava/util/List;"
+      ],
+      "evidence": [
+        "E10",
+        "E11",
+        "E12"
+      ],
+      "lean": "harvest/statements/R3.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/cli/RootOracle.java",
+        "harvest/oracle/examples/cli/Recipes.java",
+        "harvest/oracle/examples/cli/Show.java",
+        "harvest/oracle/examples/cli/Pending.java"
+      ],
+      "tier": "check"
+    },
+    "R4": {
+      "check_digest": "a3af9db827728af9ac22fb3ffdf2371154cbc192d9524707a2d8fd2afc70c53e",
+      "depends": [
+        "harvest/lean/Cli.lean"
+      ],
+      "digest": "69e0584e2cd00c76d85d2309045d467649c9bf8dfbdd443a683b215955738d01",
+      "entries": [
+        "org.apache.commons.cli.Option.toString()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.equals(Ljava/lang/Object;)Z",
+        "org.apache.commons.cli.Option.hashCode()I",
+        "org.apache.commons.cli.Option.clone()Ljava/lang/Object;",
+        "org.apache.commons.cli.Option.addValue(Ljava/lang/String;)Z"
+      ],
+      "evidence": [
+        "E13",
+        "E14",
+        "E15",
+        "E16"
+      ],
+      "lean": "harvest/statements/R4.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/cli/RootOracle.java",
+        "harvest/oracle/examples/cli/Recipes.java",
+        "harvest/oracle/examples/cli/Show.java",
+        "harvest/oracle/examples/cli/Pending.java"
+      ],
+      "tier": "check"
+    },
+    "R5": {
+      "check_digest": "a3af9db827728af9ac22fb3ffdf2371154cbc192d9524707a2d8fd2afc70c53e",
+      "depends": [
+        "harvest/lean/Cli.lean"
+      ],
+      "digest": "c2fbcf60b2da3e4263a2a0bee9b651b45bc87a9ed7638351490b09dca51b8558",
+      "entries": [
+        "org.apache.commons.cli.OptionGroup.addOption(Lorg/apache/commons/cli/Option;)Lorg/apache/commons/cli/OptionGroup;",
+        "org.apache.commons.cli.OptionGroup.getNames()Ljava/util/Collection;",
+        "org.apache.commons.cli.OptionGroup.getOptions()Ljava/util/Collection;",
+        "org.apache.commons.cli.OptionGroup.setSelected(Lorg/apache/commons/cli/Option;)V",
+        "org.apache.commons.cli.OptionGroup.getSelected()Ljava/lang/String;",
+        "org.apache.commons.cli.OptionGroup.setRequired(Z)V",
+        "org.apache.commons.cli.OptionGroup.isRequired()Z",
+        "org.apache.commons.cli.OptionGroup.toString()Ljava/lang/String;"
+      ],
+      "evidence": [
+        "E17",
+        "E18",
+        "E19"
+      ],
+      "lean": "harvest/statements/R5.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/cli/RootOracle.java",
+        "harvest/oracle/examples/cli/Recipes.java",
+        "harvest/oracle/examples/cli/Show.java",
+        "harvest/oracle/examples/cli/Pending.java"
+      ],
+      "tier": "check"
+    },
+    "R6": {
+      "check_digest": "a3af9db827728af9ac22fb3ffdf2371154cbc192d9524707a2d8fd2afc70c53e",
+      "depends": [
+        "harvest/lean/Cli.lean"
+      ],
+      "digest": "5f4d4cddf6176f3c2d02a769dc656d0ab03589bd408ce1d4b8da4ffddd46c896",
+      "entries": [
+        "org.apache.commons.cli.Options.addOptionGroup(Lorg/apache/commons/cli/OptionGroup;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.addOption(Ljava/lang/String;Ljava/lang/String;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.addOption(Ljava/lang/String;ZLjava/lang/String;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.addOption(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.addRequiredOption(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.addOption(Lorg/apache/commons/cli/Option;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.getOptions()Ljava/util/Collection;",
+        "org.apache.commons.cli.Options.getRequiredOptions()Ljava/util/List;",
+        "org.apache.commons.cli.Options.toString()Ljava/lang/String;"
+      ],
+      "evidence": [
+        "E20",
+        "E21",
+        "E22",
+        "E26",
+        "E33"
+      ],
+      "lean": "harvest/statements/R6.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/cli/RootOracle.java",
+        "harvest/oracle/examples/cli/Recipes.java",
+        "harvest/oracle/examples/cli/Show.java",
+        "harvest/oracle/examples/cli/Pending.java"
+      ],
+      "tier": "check"
+    },
+    "R7": {
+      "check_digest": "a3af9db827728af9ac22fb3ffdf2371154cbc192d9524707a2d8fd2afc70c53e",
+      "depends": [
+        "harvest/lean/Cli.lean"
+      ],
+      "digest": "5f4a79902d5083ecf4748302e3fe71aba5ad4e9d077873c03449b7c90e342547",
+      "entries": [
+        "org.apache.commons.cli.Options.getOption(Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+        "org.apache.commons.cli.Options.getMatchingOptions(Ljava/lang/String;)Ljava/util/List;",
+        "org.apache.commons.cli.Options.hasOption(Ljava/lang/String;)Z",
+        "org.apache.commons.cli.Options.hasLongOption(Ljava/lang/String;)Z",
+        "org.apache.commons.cli.Options.hasShortOption(Ljava/lang/String;)Z",
+        "org.apache.commons.cli.Options.getOptionGroup(Lorg/apache/commons/cli/Option;)Lorg/apache/commons/cli/OptionGroup;"
+      ],
+      "evidence": [
+        "E23",
+        "E24",
+        "E25",
+        "E27"
+      ],
+      "lean": "harvest/statements/R7.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/cli/RootOracle.java",
+        "harvest/oracle/examples/cli/Recipes.java",
+        "harvest/oracle/examples/cli/Show.java",
+        "harvest/oracle/examples/cli/Pending.java"
+      ],
+      "tier": "check"
+    },
+    "R8": {
+      "check_digest": "a3af9db827728af9ac22fb3ffdf2371154cbc192d9524707a2d8fd2afc70c53e",
+      "depends": [
+        "harvest/lean/Cli.lean"
+      ],
+      "digest": "fd5061d65ba552fa0d3485c6116529d5e5f237b80eab5140a5f5fd0df1aa4a9d",
+      "entries": [
+        "org.apache.commons.cli.OptionBuilder.create(C)Lorg/apache/commons/cli/Option;",
+        "org.apache.commons.cli.OptionBuilder.create()Lorg/apache/commons/cli/Option;",
+        "org.apache.commons.cli.OptionBuilder.create(Ljava/lang/String;)Lorg/apache/commons/cli/Option;"
+      ],
+      "evidence": [
+        "E28",
+        "E29",
+        "E30"
+      ],
+      "lean": "harvest/statements/R8.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/cli/RootOracle.java",
+        "harvest/oracle/examples/cli/Recipes.java",
+        "harvest/oracle/examples/cli/Show.java",
+        "harvest/oracle/examples/cli/Pending.java"
+      ],
+      "tier": "check"
+    },
+    "R9": {
+      "check_digest": "a3af9db827728af9ac22fb3ffdf2371154cbc192d9524707a2d8fd2afc70c53e",
+      "depends": [
+        "harvest/lean/Cli.lean"
+      ],
+      "digest": "8510fcf98a770ac42c62c8cc4f07e9f4ac8aa6b581f7621d52630f076ed5025a",
+      "entries": [
+        "org.apache.commons.cli.PatternOptionBuilder.getValueClass(C)Ljava/lang/Object;",
+        "org.apache.commons.cli.PatternOptionBuilder.isValueCode(C)Z",
+        "org.apache.commons.cli.PatternOptionBuilder.parsePattern(Ljava/lang/String;)Lorg/apache/commons/cli/Options;"
+      ],
+      "evidence": [
+        "E31",
+        "E32"
+      ],
+      "lean": "harvest/statements/R9.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/cli/RootOracle.java",
+        "harvest/oracle/examples/cli/Recipes.java",
+        "harvest/oracle/examples/cli/Show.java",
+        "harvest/oracle/examples/cli/Pending.java"
+      ],
+      "tier": "check"
+    }
+  },
+  "status": "approved"
+}

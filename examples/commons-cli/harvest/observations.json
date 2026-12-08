@@ -1,0 +1,23 @@
+{
+ "_doc": "Observation completeness (DESIGN.md \u00a77.2): per observation kind, whether a root statement pins it (pinned) or the refactoring may change it (free). Signed with roots.lock.",
+ "every entry": {
+  "exception type": "pinned: IllegalArgumentException for names that break the rule and builders without a name, AlreadySelectedException, IndexOutOfBoundsException, UnsupportedOperationException where the statements say",
+  "exception message": "free (unobservable channel)",
+  "frame": "pinned: every argument the statement does not change reads the same through the getters after the call (the oracle compares before and after)",
+  "objects": "pinned through the observers: an Option by its ten getters, an Options by its options, required list and toString, an OptionGroup by its options, selection and flag, a Builder by what it builds"
+ },
+ "Option": {
+  "getId": "pinned where the key is non-empty; free for a null or empty key (the original throws)",
+  "hashCode": "free in value; pinned: equal options agree",
+  "getValuesList without values": "free between an empty list (the code) and null (its Javadoc)",
+  "setType(Object) with a non-Class": "free (the original throws ClassCastException)",
+  "toString": "pinned: the debugging form"
+ },
+ "Options": {
+  "an option with neither name": "free (the original keys it under null)",
+  "getMatchingOptions(null)": "free"
+ },
+ "OptionBuilder": {
+  "pending state": "pinned: each create leaves nothing pending, also when it throws"
+ }
+}
