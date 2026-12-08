@@ -1,0 +1,64 @@
+{
+  "kind": "split",
+  "rationale": "AbstractRealMatrix builds its sub-matrix operations on getEntry/setEntry, MatrixUtils' index checks (worded through LocalizedFormats) and two anonymous visitor classes (getSubMatrix by selection walks the new matrix, copySubMatrix by ranges walks the receiver over the range). The split writes the index checks out in the glue, in the original's order and with its exception types and English wording (SubWording), keeps the destination checks of copySubMatrix as they were, reads only the rows it needs with getRow (each a copy; getColumnMatrix reads its column with getColumn), and hands the block work to one child with no state, N68 Blocks: range and pick build the block as a new array, copyInto writes it row by row into the destination's upper-left part, and fill writes it into the matrix createMatrix gives (the original used setEntry, or for getSubMatrix by selection a changing visitor). getRowMatrix and getColumnMatrix are one-row and one-column ranges. One change, where the roots leave it open: copySubMatrix by selection now checks every destination row before writing any, so a short row no longer leaves the rows before it written. A null or empty destination, or a null row, throws as before (NullPointerException, ArrayIndexOutOfBoundsException); with selections a null row is now found before anything is written, so the rows before it are no longer written (open in the roots). Exception messages read the same in English; under another default locale getLocalizedMessage now gives the English text. Results are the same bit for bit wherever the roots pin them.",
+  "glue": {
+    "sources": [
+      "glue/SubWording.java"
+    ],
+    "classes": [
+      "org.apache.commons.math3.linear.SubWording"
+    ],
+    "rewrites": {
+      "org.apache.commons.math3.linear.AbstractRealMatrix": {
+        "public RealMatrix getSubMatrix(final int startRow, final int endRow,": "if (startRow < 0 || startRow >= getRowDimension()) {\n    throw new org.apache.commons.math3.exception.OutOfRangeException(SubWording.ROW_INDEX, startRow, 0, getRowDimension() - 1);\n}\nif (endRow < 0 || endRow >= getRowDimension()) {\n    throw new org.apache.commons.math3.exception.OutOfRangeException(SubWording.ROW_INDEX, endRow, 0, getRowDimension() - 1);\n}\nif (endRow < startRow) {\n    throw new org.apache.commons.math3.exception.NumberIsTooSmallException(SubWording.INITIAL_ROW_AFTER_FINAL_ROW, endRow, startRow, false);\n}\nif (startColumn < 0 || startColumn >= getColumnDimension()) {\n    throw new org.apache.commons.math3.exception.OutOfRangeException(SubWording.COLUMN_INDEX, startColumn, 0, getColumnDimension() - 1);\n}\nif (endColumn < 0 || endColumn >= getColumnDimension()) {\n    throw new org.apache.commons.math3.exception.OutOfRangeException(SubWording.COLUMN_INDEX, endColumn, 0, getColumnDimension() - 1);\n}\nif (endColumn < startColumn) {\n    throw new org.apache.commons.math3.exception.NumberIsTooSmallException(SubWording.INITIAL_COLUMN_AFTER_FINAL_COLUMN, endColumn, startColumn, false);\n}\nfinal double[][] src = new double[endRow - startRow + 1][];\nfor (int i = 0; i < src.length; i++) {\n    src[i] = getRow(startRow + i);\n}\nreturn Blocks.fill(createMatrix(endRow - startRow + 1, endColumn - startColumn + 1),\n                   Blocks.range(src, 0, src.length - 1, startColumn, endColumn));",
+        "public RealMatrix getSubMatrix(final int[] selectedRows,": "if (selectedRows == null) {\n    throw new org.apache.commons.math3.exception.NullArgumentException();\n}\nif (selectedColumns == null) {\n    throw new org.apache.commons.math3.exception.NullArgumentException();\n}\nif (selectedRows.length == 0) {\n    throw new org.apache.commons.math3.exception.NoDataException(SubWording.EMPTY_SELECTED_ROW_INDEX_ARRAY);\n}\nif (selectedColumns.length == 0) {\n    throw new org.apache.commons.math3.exception.NoDataException(SubWording.EMPTY_SELECTED_COLUMN_INDEX_ARRAY);\n}\nfor (final int row : selectedRows) {\n    if (row < 0 || row >= getRowDimension()) {\n        throw new org.apache.commons.math3.exception.OutOfRangeException(SubWording.ROW_INDEX, row, 0, getRowDimension() - 1);\n    }\n}\nfor (final int column : selectedColumns) {\n    if (column < 0 || column >= getColumnDimension()) {\n        throw new org.apache.commons.math3.exception.OutOfRangeException(SubWording.COLUMN_INDEX, column, 0, getColumnDimension() - 1);\n    }\n}\nfinal double[][] src = new double[selectedRows.length][];\nfinal int[] idx = new int[selectedRows.length];\nfor (int i = 0; i < src.length; i++) {\n    src[i] = getRow(selectedRows[i]);\n    idx[i] = i;\n}\nreturn Blocks.fill(createMatrix(selectedRows.length, selectedColumns.length),\n                   Blocks.pick(src, idx, selectedColumns));",
+        "public void copySubMatrix(final int startRow, final int endRow,": "if (startRow < 0 || startRow >= getRowDimension()) {\n    throw new org.apache.commons.math3.exception.OutOfRangeException(SubWording.ROW_INDEX, startRow, 0, getRowDimension() - 1);\n}\nif (endRow < 0 || endRow >= getRowDimension()) {\n    throw new org.apache.commons.math3.exception.OutOfRangeException(SubWording.ROW_INDEX, endRow, 0, getRowDimension() - 1);\n}\nif (endRow < startRow) {\n    throw new org.apache.commons.math3.exception.NumberIsTooSmallException(SubWording.INITIAL_ROW_AFTER_FINAL_ROW, endRow, startRow, false);\n}\nif (startColumn < 0 || startColumn >= getColumnDimension()) {\n    throw new org.apache.commons.math3.exception.OutOfRangeException(SubWording.COLUMN_INDEX, startColumn, 0, getColumnDimension() - 1);\n}\nif (endColumn < 0 || endColumn >= getColumnDimension()) {\n    throw new org.apache.commons.math3.exception.OutOfRangeException(SubWording.COLUMN_INDEX, endColumn, 0, getColumnDimension() - 1);\n}\nif (endColumn < startColumn) {\n    throw new org.apache.commons.math3.exception.NumberIsTooSmallException(SubWording.INITIAL_COLUMN_AFTER_FINAL_COLUMN, endColumn, startColumn, false);\n}\nfinal int rowsCount    = endRow + 1 - startRow;\nfinal int columnsCount = endColumn + 1 - startColumn;\nif ((destination.length < rowsCount) || (destination[0].length < columnsCount)) {\n    throw new MatrixDimensionMismatchException(destination.length, destination[0].length,\n                                               rowsCount, columnsCount);\n}\nfor (int i = 1; i < rowsCount; i++) {\n    if (destination[i].length < columnsCount) {\n        throw new MatrixDimensionMismatchException(destination.length, destination[i].length,\n                                                   rowsCount, columnsCount);\n    }\n}\nfinal double[][] src = new double[endRow - startRow + 1][];\nfor (int i = 0; i < src.length; i++) {\n    src[i] = getRow(startRow + i);\n}\nBlocks.copyInto(Blocks.range(src, 0, src.length - 1, startColumn, endColumn), destination);",
+        "public void copySubMatrix(int[] selectedRows, int[] selectedColumns,": "if (selectedRows == null) {\n    throw new org.apache.commons.math3.exception.NullArgumentException();\n}\nif (selectedColumns == null) {\n    throw new org.apache.commons.math3.exception.NullArgumentException();\n}\nif (selectedRows.length == 0) {\n    throw new org.apache.commons.math3.exception.NoDataException(SubWording.EMPTY_SELECTED_ROW_INDEX_ARRAY);\n}\nif (selectedColumns.length == 0) {\n    throw new org.apache.commons.math3.exception.NoDataException(SubWording.EMPTY_SELECTED_COLUMN_INDEX_ARRAY);\n}\nfor (final int row : selectedRows) {\n    if (row < 0 || row >= getRowDimension()) {\n        throw new org.apache.commons.math3.exception.OutOfRangeException(SubWording.ROW_INDEX, row, 0, getRowDimension() - 1);\n    }\n}\nfor (final int column : selectedColumns) {\n    if (column < 0 || column >= getColumnDimension()) {\n        throw new org.apache.commons.math3.exception.OutOfRangeException(SubWording.COLUMN_INDEX, column, 0, getColumnDimension() - 1);\n    }\n}\nfinal int nCols = selectedColumns.length;\nif ((destination.length < selectedRows.length) ||\n    (destination[0].length < nCols)) {\n    throw new MatrixDimensionMismatchException(destination.length, destination[0].length,\n                                               selectedRows.length, selectedColumns.length);\n}\n// every row checked before anything is written (the original wrote the rows before a short one)\nfor (int i = 0; i < selectedRows.length; i++) {\n    if (destination[i].length < nCols) {\n        throw new MatrixDimensionMismatchException(destination.length, destination[i].length,\n                                                   selectedRows.length, selectedColumns.length);\n    }\n}\nfinal double[][] src = new double[selectedRows.length][];\nfinal int[] idx = new int[selectedRows.length];\nfor (int i = 0; i < src.length; i++) {\n    src[i] = getRow(selectedRows[i]);\n    idx[i] = i;\n}\nBlocks.copyInto(Blocks.pick(src, idx, selectedColumns), destination);",
+        "public RealMatrix getRowMatrix(final int row)": "if (row < 0 || row >= getRowDimension()) {\n    throw new org.apache.commons.math3.exception.OutOfRangeException(SubWording.ROW_INDEX, row, 0, getRowDimension() - 1);\n}\nreturn Blocks.fill(createMatrix(1, getColumnDimension()), new double[][] { getRow(row) });",
+        "public RealMatrix getColumnMatrix(final int column)": "if (column < 0 || column >= getColumnDimension()) {\n    throw new org.apache.commons.math3.exception.OutOfRangeException(SubWording.COLUMN_INDEX, column, 0, getColumnDimension() - 1);\n}\nfinal double[] c = getColumn(column);\nfinal double[][] b = new double[c.length][1];\nfor (int i = 0; i < c.length; i++) {\n    b[i][0] = c[i];\n}\nreturn Blocks.fill(createMatrix(c.length, 1), b);"
+      }
+    }
+  },
+  "children": {
+    "N68": {
+      "interface": [
+        "org.apache.commons.math3.linear.Blocks.range([[DIIII)[[D",
+        "org.apache.commons.math3.linear.Blocks.pick([[D[I[I)[[D",
+        "org.apache.commons.math3.linear.Blocks.copyInto([[D[[D)V",
+        "org.apache.commons.math3.linear.Blocks.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;"
+      ],
+      "owns": [
+        "blocks of a rectangular array of doubles by ranges or selections, and copying them into arrays and matrices"
+      ],
+      "contract": {
+        "lean": "contracts/Blocks.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W7/lean/Mat.lean",
+          "harvest/waves/W32/lean/Grid.lean",
+          "harvest/waves/W33/lean/Sub.lean"
+        ],
+        "cases": "contracts/children.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Blocks.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.linear.Blocks"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/ChildOracle.java"
+    ],
+    "class": "examples.math3.w33.ChildOracle"
+  }
+}

@@ -365,7 +365,13 @@
     "org.apache.commons.math3.linear.AbstractRealMatrix.isSquare()Z",
     "org.apache.commons.math3.linear.AbstractRealMatrix.scalarAdd(D)Lorg/apache/commons/math3/linear/RealMatrix;",
     "org.apache.commons.math3.linear.AbstractRealMatrix.scalarMultiply(D)Lorg/apache/commons/math3/linear/RealMatrix;",
-    "org.apache.commons.math3.linear.AbstractRealMatrix.transpose()Lorg/apache/commons/math3/linear/RealMatrix;"
+    "org.apache.commons.math3.linear.AbstractRealMatrix.transpose()Lorg/apache/commons/math3/linear/RealMatrix;",
+    "org.apache.commons.math3.linear.AbstractRealMatrix.copySubMatrix(IIII[[D)V",
+    "org.apache.commons.math3.linear.AbstractRealMatrix.copySubMatrix([I[I[[D)V",
+    "org.apache.commons.math3.linear.AbstractRealMatrix.getColumnMatrix(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+    "org.apache.commons.math3.linear.AbstractRealMatrix.getRowMatrix(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+    "org.apache.commons.math3.linear.AbstractRealMatrix.getSubMatrix(IIII)Lorg/apache/commons/math3/linear/RealMatrix;",
+    "org.apache.commons.math3.linear.AbstractRealMatrix.getSubMatrix([I[I)Lorg/apache/commons/math3/linear/RealMatrix;"
   ],
   "exceptions": [
     "org.apache.commons.math3.exception.MathArithmeticException",

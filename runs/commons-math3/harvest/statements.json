@@ -105,6 +105,10 @@
       "cases": "harvest/waves/W32/cases.json",
       "oracle_class": "examples.math3.w32.GridOracle"
     },
+    "W33": {
+      "cases": "harvest/waves/W33/cases.json",
+      "oracle_class": "examples.math3.w33.SubOracle"
+    },
     "W4": {
       "cases": "harvest/waves/W4/cases.json",
       "oracle_class": "examples.math3.w4.ComplexOracle"
@@ -1345,6 +1349,81 @@
       "lean": "harvest/waves/W32/statements/R142.lean",
       "oracle_sources": [
         "harvest/waves/W32/oracle/examples/math3/w32/GridOracle.java"
+      ]
+    },
+    "R143": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W7/lean/Mat.lean",
+        "harvest/waves/W32/lean/Grid.lean",
+        "harvest/waves/W33/lean/Sub.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.AbstractRealMatrix.getSubMatrix(IIII)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.getRowMatrix(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.getColumnMatrix(I)Lorg/apache/commons/math3/linear/RealMatrix;"
+      ],
+      "evidence": [
+        "E3201",
+        "E3202",
+        "E3203"
+      ],
+      "group": "W33",
+      "lean": "harvest/waves/W33/statements/R143.lean",
+      "oracle_sources": [
+        "harvest/waves/W33/oracle/examples/math3/w33/SubOracle.java"
+      ]
+    },
+    "R144": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W7/lean/Mat.lean",
+        "harvest/waves/W32/lean/Grid.lean",
+        "harvest/waves/W33/lean/Sub.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.AbstractRealMatrix.getSubMatrix([I[I)Lorg/apache/commons/math3/linear/RealMatrix;"
+      ],
+      "evidence": [
+        "E3204"
+      ],
+      "group": "W33",
+      "lean": "harvest/waves/W33/statements/R144.lean",
+      "oracle_sources": [
+        "harvest/waves/W33/oracle/examples/math3/w33/SubOracle.java"
+      ]
+    },
+    "R145": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W7/lean/Mat.lean",
+        "harvest/waves/W32/lean/Grid.lean",
+        "harvest/waves/W33/lean/Sub.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.AbstractRealMatrix.copySubMatrix(IIII[[D)V",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.copySubMatrix([I[I[[D)V"
+      ],
+      "evidence": [
+        "E3205",
+        "E3206"
+      ],
+      "group": "W33",
+      "lean": "harvest/waves/W33/statements/R145.lean",
+      "oracle_sources": [
+        "harvest/waves/W33/oracle/examples/math3/w33/SubOracle.java"
       ]
     },
     "R15": {
