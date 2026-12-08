@@ -55,7 +55,11 @@ nogoods, budgets, climb, revisit, the set of legal actions):
   harness runs a case) and in jvm2lean's model of the JVM (`jvmrun`). Outcomes are compared
   with jvm2lean's own rule (returned values, exceptions, the arguments afterwards, the
   standard streams), and the contract's oracle judges each case on the same JVM and class
-  files, as architect's harness does (in a fresh class loader). An obligation whose
+  files, as architect's harness does (in a fresh class loader). The model costs about half a
+  second a case, so it runs a fixed slice of each sample: up to `model_slice` admitted cases
+  of each entry (default 10, chosen by the digest of the case id, recorded with every result;
+  `architect evidence --model-slice N` raises it, never lowers it; 0 runs every case). An
+  obligation whose
   every admitted case agrees is G2 on that sample; a case the model does not support, that
   depends on the environment, or that runs out of fuel leaves it G1, with the reason
   recorded. `scripts/setup-jvm2lean.sh` sets jvm2lean up at the pin (Linux x86_64; CI does).

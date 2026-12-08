@@ -233,7 +233,7 @@ def cmd_run(run, args):
 
 
 def cmd_evidence(run, args):
-    r = machine.evidence(run, args.gates.split(",") if args.gates else None)
+    r = machine.evidence(run, args.gates.split(",") if args.gates else None, args.model_slice)
     _commit(run, args, f"architect evidence: {', '.join(r['gates'])}")
     up = "\n  ".join(f"{k}: {a} -> {b}" for k, (a, b) in sorted(r["raised"].items()))
     return _out(args, r, f"jvm2lean gates in use: {', '.join(r['gates'])}; hybrid {r['hybrid']}; "
@@ -418,6 +418,9 @@ def main(argv=None):
     s = sub.add_parser("evidence", help="enable jvm2lean's wired gates (the model gate) for this run and gather their "
                                         "evidence for the current state; grades only rise (`architect run` does it)")
     s.add_argument("--gates", help="comma-separated gates to enable (default: every wired gate this machine runs)")
+    s.add_argument("--model-slice", type=int, default=machine.DEFAULT_MODEL_SLICE,
+                   help="admitted cases of each entry the model runs (default %(default)s; 0: every case); "
+                        "a later evidence may raise it, never lower it")
     s = sub.add_parser("demo", help="the commons-lang3 example end to end, in a scratch directory")
     s.add_argument("--climb", action="store_true", help="the variant where a too-weak contract is found at a leaf and climbed")
     s.add_argument("--dir")

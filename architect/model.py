@@ -179,13 +179,13 @@ def _compare_module(root):
     return mod
 
 
-def run(cache, jar, classes, oracle_dir, oracle_class, cases, observers=(), tag="model"):
+def run(cache, jar, classes, oracle_dir, oracle_class, cases, observers=(), tag="model", slice_=None):
     """Run `cases` (architect's, all of one oracle class) in jvm2lean's model and on HotSpot.
     `classes` is the hybrid's compiled classes (new and rewritten), `oracle_dir` the compiled
     oracles. Returns {"verdicts": {case id: verdict}, and the machine it ran on}, a verdict being
       "agree", "pre" (the contract does not admit the case), "fail:<oracle's reason>",
       "differ:<hotspot> | <model>", "unsupported:<why>", "envdep", "inconclusive", "skipped:<why>"."""
-    return run_many(cache, jar, classes, [("g", oracle_dir, oracle_class, cases)], observers, tag)["g"]
+    return run_many(cache, jar, classes, [("g", oracle_dir, oracle_class, cases)], observers, tag, slice_)["g"]
 
 
 def _conflicts(dirs):
@@ -212,10 +212,13 @@ def _batches(groups):
     return out
 
 
-def run_many(cache, jar, classes, groups, observers=(), tag="model"):
+def run_many(cache, jar, classes, groups, observers=(), tag="model", slice_=None):
     """`run` for several groups of cases on one hybrid at once: groups = [(key, oracle_dir,
     oracle_class, cases)]. Groups whose oracles fit in one program share it, so jvm2lean
     converts the hybrid once and the model starts once per process, not once per group.
+    `slice_`: run at most that many admitted cases of each entry of a group in the model (a
+    fixed slice, chosen by the digest of the case id, so it does not depend on any outcome); the
+    others are "unsampled". None: every admitted case.
     Returns {key: run result}."""
     root = jvm2lean.checkout_dir()
     ok, missing = jvm2lean.wired_status("model_differential")
@@ -224,7 +227,7 @@ def run_many(cache, jar, classes, groups, observers=(), tag="model"):
                           " (scripts/setup-jvm2lean.sh sets it up)")
     out = {}
     for batch in _batches(groups):
-        res = _run_batch(cache, root, jar, classes, batch, observers, tag)
+        res = _run_batch(cache, root, jar, classes, batch, observers, tag, slice_)
         for (key, _, _, cases) in batch:
             pre = f"{key}-"
             out[key] = dict(res, verdicts={c[0]: res["verdicts"][pre + c[0]] for c in cases})
@@ -341,7 +344,7 @@ def _select_cases(src, dst, ids):
     return n
 
 
-def _run_batch(cache, root, jar, classes, batch, observers, tag):
+def _run_batch(cache, root, jar, classes, batch, observers, tag, slice_=None):
     driver = _driver(cache, root)
     harness = hotspot.compile_harness(cache)
     makers = {}
@@ -354,7 +357,7 @@ def _run_batch(cache, root, jar, classes, batch, observers, tag):
             overlays.append(mdir)
     overlays.append(harness)
     pkey = _program_key(jar, overlays)
-    bkey = canon.digest_obj([_tools_key(root), pkey, sorted(observers),
+    bkey = canon.digest_obj([_tools_key(root), pkey, sorted(observers), slice_,
                              [[k, ocls, cases] for k, _, ocls, cases in batch]])[:20]
     final = os.path.join(cache, "model", "runs", f"{tag}-{bkey}")
     done = os.path.join(final, "verdicts.json")
@@ -365,12 +368,32 @@ def _run_batch(cache, root, jar, classes, batch, observers, tag):
     os.makedirs(os.path.dirname(final), exist_ok=True)
     d = tempfile.mkdtemp(prefix=f"{tag}-{bkey}.", dir=os.path.dirname(final))
     try:
-        return _run_in(cache, root, jar, driver, overlays, batch, makers, observers, d, final)
+        return _run_in(cache, root, jar, driver, overlays, batch, makers, observers, d, final, slice_)
     finally:
         shutil.rmtree(d, ignore_errors=True)
 
 
-def _run_in(cache, root, jar, driver, overlays, batch, makers, observers, d, final):
+def _slice(batch, verdict, slice_):
+    """{case id: "unsampled"} for the admitted cases outside the slice: at most `slice_` admitted
+    cases of each entry of each group (so every obligation, which covers whole entries, gets
+    the slice of each of its entries)."""
+    out = {}
+    if slice_ is None:
+        return out
+    for key, _, _, cases in batch:
+        per = {}
+        for c in cases:
+            cid = f"{key}-{c[0]}"
+            if cid not in verdict or verdict[cid].startswith("skipped:"):
+                per.setdefault(c[1], []).append(cid)
+        for admitted in per.values():
+            admitted.sort(key=lambda cid: canon.digest_obj(["model-slice", cid]))
+            for cid in admitted[slice_:]:
+                out[cid] = "unsampled"
+    return out
+
+
+def _run_in(cache, root, jar, driver, overlays, batch, makers, observers, d, final, slice_=None):
     prog = _program(os.path.join(d, "program"), jar, overlays)
     verdict = {}
     cf = os.path.join(d, "cases.tsv")
@@ -406,6 +429,9 @@ def _run_in(cache, root, jar, driver, overlays, batch, makers, observers, d, fin
         verdict[cid] = "skipped:" + why
     cmp = _compare_module(root)
     exp = cmp.load(os.path.join(out, "expected.txt"))
+    for cid, v in _slice(batch, verdict, slice_).items():
+        verdict[cid] = v
+        exp.pop(cid, None)
     # a case whose outcome on HotSpot, and every class of the program it loaded, are those of a
     # case the model already judged has that verdict: the model runs the same bytecode
     keys = _case_keys(prog, out, cf, exp)
@@ -454,7 +480,7 @@ def _run_in(cache, root, jar, driver, overlays, batch, makers, observers, d, fin
     for key, _, _, cases in batch:
         for c in cases:
             verdict.setdefault(f"{key}-{c[0]}", "inconclusive")
-    res = {"version": VERSION, "jvm2lean": jvm2lean.pin()["commit"], **where(), "verdicts": verdict}
+    res = {"version": VERSION, "jvm2lean": jvm2lean.pin()["commit"], **where(), "slice": slice_, "verdicts": verdict}
     # the verdicts are what is kept (the rest is tens or hundreds of MB, and reproducible)
     keep = os.path.join(d, "keep")
     os.makedirs(keep)
@@ -474,7 +500,8 @@ def _stable(why):
 
 def summarize(ran, ids):
     """The model gate's result for the cases `ids` of a run (one obligation's sample).
-    "agree": every case the contract admits ran on both machines and agreed, and the contract
+    "agree": every case the contract admits (in the slice, if there is one) ran on both machines
+    and agreed, the contract
     held on the model's JDK; "differ": some case disagreed; "partial": anything else (some case
     the model does not support, depends on the environment, ran out of fuel, or could not be
     run the harness's way). Only "agree" counts toward G2."""
@@ -484,9 +511,9 @@ def summarize(ran, ids):
     for i, v in sorted(vs.items(), key=lambda kv: int(re.sub(r"\D", "", kv[0]) or 0)):
         k = v.split(":", 1)[0]
         kinds[k] = kinds.get(k, 0) + 1
-        if k not in ("agree", "pre") and len(examples.setdefault(k, [])) < 3:
+        if k not in ("agree", "pre", "unsampled") and len(examples.setdefault(k, [])) < 3:
             examples[k].append({"case": i, "why": _stable(v.split(":", 1)[1] if ":" in v else v)[:300]})
-    admitted = sum(n for k, n in kinds.items() if k != "pre")
+    admitted = sum(n for k, n in kinds.items() if k not in ("pre", "unsampled"))
     if kinds.get("differ"):
         status = "differ"
     elif admitted and kinds.get("agree", 0) == admitted:
@@ -494,5 +521,6 @@ def summarize(ran, ids):
     else:
         status = "partial"
     return {"status": status, "version": ran["version"], "jvm2lean": ran["jvm2lean"], "jdk": ran["jdk"],
-            "system": ran["system"], "cases": len(ids), "admitted": admitted, "counts": dict(sorted(kinds.items())),
+            "system": ran["system"], "cases": len(ids), "slice": ran.get("slice"), "admitted": admitted,
+            "counts": dict(sorted(kinds.items())),
             "examples": examples}

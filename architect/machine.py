@@ -170,10 +170,22 @@ def enabled(run):
     return list(forced if forced is not None else run.grades().get("evidence_gates", []))
 
 
+DEFAULT_MODEL_SLICE = 10      # admitted cases per entry that `evidence` runs in the model by default
+
+
+def model_slice(run):
+    """How many admitted cases of each entry the model runs (grades.lock `model_slice`, set by
+    `evidence`; it only ever grows). None: every case."""
+    forced = getattr(run, "forced_slice", None)
+    if forced is not None:
+        return forced or None
+    return run.grades().get("model_slice")
+
+
 def _model(run, ins, classes, groups, tag):
     """groups: [(key, oracle dir, oracle class, cases)] -> {key: model.run result}."""
     try:
-        return model.run_many(run.cache, ins["jar"], classes, groups, observers(run), tag)
+        return model.run_many(run.cache, ins["jar"], classes, groups, observers(run), tag, model_slice(run))
     except model.Unavailable as e:
         # not a verdict on the work: an error (exit 1), as for any missing tool
         raise model.Unavailable(f"this run uses jvm2lean's model (architect evidence enabled it), and {e}") from e
@@ -828,6 +840,8 @@ def harvest(run):
           "retired": {}}
     if enabled(run):
         gl["evidence_gates"] = enabled(run)      # a harvest again keeps the gates the run uses
+        if model_slice(run):
+            gl["model_slice"] = model_slice(run)
     run.write("grades.lock", gl)
     run.write("budget.json", {"limit": run.config.get("budget_per_node", 3), "used": {}})   # nothing used before split work
     step = run.log({"cmd": "harvest", "roots": sorted(statements), "grades": rg, "hybrid": 0})
@@ -1898,15 +1912,22 @@ def evidence_offer(run):
     return new, lacking
 
 
-def evidence(run, gates_=None):
+def evidence(run, gates_=None, slice_=DEFAULT_MODEL_SLICE):
     """Enable jvm2lean's wired gates for this run and gather their evidence for the current
     state: every live contract and realizability obligation is checked again on its own sample,
     now also in jvm2lean's model, and every root on the current hybrid. A grade only rises
     (the ratchet still applies); nothing else changes. From this step on, every step of the run
     runs these gates, and a machine without them cannot continue the run. The step is logged,
-    and a replay repeats it with the gates it names (`gates_`)."""
+    and a replay repeats it with the gates it names (`gates_`).
+    `slice_` (0: every case) is how many admitted cases of each entry the model runs; it can
+    grow by a later `evidence`, never shrink."""
     want = sorted(set(enabled(run)) | set(gates_ if gates_ is not None else evidence_offer(run)[0]))
-    if want == enabled(run):
+    cur = model_slice(run) if enabled(run) else None
+    grows = bool(enabled(run)) and cur is not None and (not slice_ or slice_ > cur)
+    if enabled(run) and slice_ and (cur is None or slice_ < cur):
+        raise Rejected("state", f"the model runs {'every case' if cur is None else f'{cur} cases per entry'} "
+                                f"already: the slice only grows")
+    if want == enabled(run) and not grows:
         raise Rejected("state", "no jvm2lean gate to enable: " + (f"the run already uses {want}" if want else
                                 "none is available on this machine (architect capabilities)"))
     for g in want:
@@ -1922,7 +1943,12 @@ def evidence(run, gates_=None):
     old = run.grades()
     gl = canon.json.loads(canon.json.dumps(old))
     gl["evidence_gates"] = want
+    if slice_:
+        gl["model_slice"] = slice_
+    else:
+        gl.pop("model_slice", None)
     run.forced_gates = want              # the gates below run as enabled; nothing is written until all pass
+    run.forced_slice = slice_ or 0
     try:
         ins = inputs(run)
         classes, hashes = build(run, ins, tree)
@@ -1960,18 +1986,22 @@ def evidence(run, gates_=None):
             if gl["obligations"][k]["grade"] != g:
                 raised[k] = [g, gl["obligations"][k]["grade"]]
         gl["evidence_gates"] = want
+        if slice_:
+            gl["model_slice"] = slice_
         bad = grades.ratchet(old, gl, downgrades(run))
         if bad:
             raise Rejected("ratchet", bad)
     finally:
         run.forced_gates = None
+        run.forced_slice = None
     tree["hybrid"] += 1
     run.write("tree.lock", tree)
     run.write("grades.lock", gl)
     write_hybrid(run, tree["hybrid"], hashes, e2e, f"evidence from jvm2lean ({', '.join(want)}) on hybrid {tree['hybrid'] - 1}")
-    step = run.log({"cmd": "evidence", "gates": want, "jvm2lean": jvm2lean.pin()["commit"], "hybrid": tree["hybrid"],
-                    "raised": raised})
-    return {"result": "evidence", "gates": want, "hybrid": tree["hybrid"], "raised": raised, "step": step}
+    step = run.log({"cmd": "evidence", "gates": want, "model_slice": slice_ or None, "jvm2lean": jvm2lean.pin()["commit"],
+                    "hybrid": tree["hybrid"], "raised": raised})
+    return {"result": "evidence", "gates": want, "model_slice": slice_ or None, "hybrid": tree["hybrid"],
+            "raised": raised, "step": step}
 
 
 # ================================================================ climb (§14.3)

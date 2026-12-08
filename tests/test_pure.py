@@ -550,7 +550,7 @@ class Capabilities(unittest.TestCase):
         m = jvm2lean.manifest()
         for name, cap in m["capabilities"].items():
             p = cap["probe"]
-            self.assertIn(p["kind"], ("tool", "checkout", "pinned_jdk", "file", "glob", "lean_symbol", "grep", "missing"), name)
+            self.assertIn(p["kind"], ("tool", "checkout", "pinned_jdk", "file", "glob", "lean_symbol", "grep", "missing", "model_jdk"), name)
             for rx in p.get("all", [p["regex"]] if "regex" in p else []):
                 re.compile(rx)
         for gate, need in m["gates"].items():
