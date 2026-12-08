@@ -1,0 +1,64 @@
+{
+  "kind": "split",
+  "rationale": "LinearInterpolator builds its spline inline and reaches MathArrays.checkOrder and LocalizedFormats; PolynomialSplineFunction finds a point's segment with Arrays.binarySearch, which orders -0.0 before 0.0, so value(-0.0) on a spline whose first knot is 0.0 indexes segment -1 and throws ArrayIndexOutOfBoundsException. The split keeps the argument checks and which exception is thrown when in the glue (the rewritten interpolate, value and isValidPoint; the too-few-points wording through the glue class SplineWording; the order check's exception built as MathArrays.checkOrder builds it) and moves the arithmetic into one child with no state, Splines: slopes, the segment polynomials, building the spline, the first unordered index, the domain test and the value at a point. Splines finds the segment as the Javadoc defines it, the largest knot less than or equal to the point, so the -0.0 bug is fixed: value(-0.0) now returns the first segment's value at -0.0 - 0.0, which the roots allow. Every other pinned outcome is the same bit for bit. The other spline methods keep their code.",
+  "glue": {
+    "sources": [
+      "glue/SplineWording.java"
+    ],
+    "classes": [
+      "org.apache.commons.math3.analysis.interpolation.SplineWording"
+    ],
+    "rewrites": {
+      "org.apache.commons.math3.analysis.interpolation.LinearInterpolator": {
+        "public PolynomialSplineFunction interpolate(double x[], double y[])": "if (x.length != y.length) {\n    throw new DimensionMismatchException(x.length, y.length);\n}\nif (x.length < 2) {\n    throw new NumberIsTooSmallException(SplineWording.NUMBER_OF_POINTS, x.length, 2, true);\n}\nfinal int bad = org.apache.commons.math3.analysis.polynomials.Splines.firstUnordered(x);\nif (bad > 0) {\n    throw new NonMonotonicSequenceException(x[bad], x[bad - 1], bad, MathArrays.OrderDirection.INCREASING, true);\n}\nfinal int n = x.length - 1;\nfinal PolynomialFunction[] ps = new PolynomialFunction[n];\nfor (int i = 0; i < n; i++) {\n    ps[i] = org.apache.commons.math3.analysis.polynomials.Splines.line(y[i],\n        org.apache.commons.math3.analysis.polynomials.Splines.slope(x[i], y[i], x[i + 1], y[i + 1]));\n}\nreturn org.apache.commons.math3.analysis.polynomials.Splines.spline(x, ps);"
+      },
+      "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction": {
+        "public double value(double v)": "if (!Splines.inside(knots, v)) {\n    throw new OutOfRangeException(v, knots[0], knots[n]);\n}\nreturn Splines.at(knots, polynomials, v);",
+        "public boolean isValidPoint(double x)": "return Splines.inside(knots, x);"
+      }
+    }
+  },
+  "children": {
+    "N78": {
+      "interface": [
+        "org.apache.commons.math3.analysis.polynomials.Splines.slope(DDDD)D",
+        "org.apache.commons.math3.analysis.polynomials.Splines.line(DD)Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+        "org.apache.commons.math3.analysis.polynomials.Splines.spline([D[Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+        "org.apache.commons.math3.analysis.polynomials.Splines.firstUnordered([D)I",
+        "org.apache.commons.math3.analysis.polynomials.Splines.inside([DD)Z",
+        "org.apache.commons.math3.analysis.polynomials.Splines.at([D[Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;D)D"
+      ],
+      "owns": [
+        "the arithmetic of linear interpolation and of evaluating polynomial splines"
+      ],
+      "contract": {
+        "lean": "contracts/Splines.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W120/lean/Poly.lean",
+          "harvest/waves/W123/lean/Spl.lean"
+        ],
+        "cases": "contracts/splines.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Splines.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.analysis.polynomials.Splines"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/SplinesOracle.java"
+    ],
+    "class": "examples.math3.w123.SplinesOracle"
+  }
+}

@@ -1,0 +1,199 @@
+{
+ "_doc": "Wave W123 of the Commons Math system run (area D, analysis): LinearInterpolator.interpolate and PolynomialSplineFunction (value, isValidPoint, getN, getKnots, getPolynomials, derivatives). A spline is observed through getKnots and getPolynomials (each polynomial through W120's getCoefficients).",
+ "name": "W123",
+ "boundary": {
+  "entries": [
+   "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.derivative()Lorg/apache/commons/math3/analysis/UnivariateFunction;",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getKnots()[D",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getN()I",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getPolynomials()[Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.polynomialSplineDerivative()Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D"
+  ],
+  "types": [
+   "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction",
+   "org.apache.commons.math3.analysis.interpolation.LinearInterpolator",
+   "org.apache.commons.math3.exception.NonMonotonicSequenceException"
+  ],
+  "observers": [
+   "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getKnots()[D",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getPolynomials()[Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;"
+  ],
+  "exceptions": []
+ },
+ "group": {
+  "oracle_class": "examples.math3.w123.SplineOracle",
+  "cases": "cases.json"
+ },
+ "roots": {
+  "R608": {
+   "lean": "statements/R608.lean",
+   "depends": [
+    "harvest/lean/Fraction.lean",
+    "harvest/waves/W4/lean/Cx.lean",
+    "harvest/waves/W5/lean/Stats.lean",
+    "harvest/waves/W6/lean/Vec.lean",
+    "harvest/waves/W8/lean/Arr.lean",
+    "harvest/waves/W120/lean/Poly.lean",
+    "lean/Spl.lean"
+   ],
+   "entries": [
+    "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;"
+   ],
+   "evidence": [
+    "E8301",
+    "E8302"
+   ],
+   "oracle_sources": [
+    "oracle/examples/math3/w123/SplineOracle.java"
+   ]
+  },
+  "R609": {
+   "lean": "statements/R609.lean",
+   "depends": [
+    "harvest/lean/Fraction.lean",
+    "harvest/waves/W4/lean/Cx.lean",
+    "harvest/waves/W5/lean/Stats.lean",
+    "harvest/waves/W6/lean/Vec.lean",
+    "harvest/waves/W8/lean/Arr.lean",
+    "harvest/waves/W120/lean/Poly.lean",
+    "lean/Spl.lean"
+   ],
+   "entries": [
+    "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+    "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+    "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getN()I",
+    "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getKnots()[D",
+    "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getPolynomials()[Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+    "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.polynomialSplineDerivative()Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+    "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.derivative()Lorg/apache/commons/math3/analysis/UnivariateFunction;"
+   ],
+   "evidence": [
+    "E8303",
+    "E8304",
+    "E8305",
+    "E8306",
+    "E8307",
+    "E8308",
+    "E8309"
+   ],
+   "oracle_sources": [
+    "oracle/examples/math3/w123/SplineOracle.java"
+   ]
+  }
+ },
+ "evidence": [
+  {
+   "id": "E8301",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/interpolation/LinearInterpolator.java",
+   "lines": [
+    32,
+    44
+   ],
+   "quote": "Computes a linear interpolating function for the data set. @param x the arguments for the interpolation points @param y the values for the interpolation points @return a function which interpolates the data set @throws DimensionMismatchException if {@code x} and {@code y} have different sizes. @throws NonMonotonicSequenceException if {@code x} is not sorted in strict increasing order. @throws NumberIsTooSmallException if the size of {@code x} is smaller than 2."
+  },
+  {
+   "id": "E8302",
+   "kind": "code",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/interpolation/LinearInterpolator.java",
+   "lines": [
+    49,
+    79
+   ],
+   "quote": "if (x.length != y.length) { throw new DimensionMismatchException(x.length, y.length); } if (x.length < 2) { \u2026 MathArrays.checkOrder(x); \u2026 m[i] = (y[i + 1] - y[i]) / (x[i + 1] - x[i]); \u2026 coefficients[0] = y[i]; coefficients[1] = m[i]; polynomials[i] = new PolynomialFunction(coefficients); } return new PolynomialSplineFunction(x, polynomials);"
+  },
+  {
+   "id": "E8303",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction.java",
+   "lines": [
+    33,
+    65
+   ],
+   "quote": "Represents a polynomial spline function. \u2026 The domain of the polynomial spline function is <code>[smallest knot, largest knot]</code>. \u2026 <li> Let <code>j</code> be the index of the largest knot point that is less than or equal to <code>x</code>. The value returned is {@code polynomials[j](x - knot[j])}</li></ol>"
+  },
+  {
+   "id": "E8304",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction.java",
+   "lines": [
+    124,
+    149
+   ],
+   "quote": "Compute the value for the function. \u2026 @throws OutOfRangeException if {@code v} is outside of the domain of the spline function (smaller than the smallest knot point or larger than the largest knot point). \u2026 int i = Arrays.binarySearch(knots, v); if (i < 0) { i = -i - 2; } \u2026 if ( i >= polynomials.length ) { i--; } return polynomials[i].value(v - knots[i]);"
+  },
+  {
+   "id": "E8305",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction.java",
+   "lines": [
+    152,
+    173
+   ],
+   "quote": "Get the derivative of the polynomial spline function. @return the derivative function. \u2026 derivativePolynomials[i] = polynomials[i].polynomialDerivative(); } return new PolynomialSplineFunction(knots, derivativePolynomials);"
+  },
+  {
+   "id": "E8306",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction.java",
+   "lines": [
+    196,
+    201
+   ],
+   "quote": "Get the number of spline segments. It is also the number of polynomials and the number of knot points - 1. @return the number of spline segments."
+  },
+  {
+   "id": "E8307",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction.java",
+   "lines": [
+    206,
+    212
+   ],
+   "quote": "Get a copy of the interpolating polynomials array. It returns a fresh copy of the array. Changes made to the copy will not affect the polynomials property. @return the interpolating polynomials."
+  },
+  {
+   "id": "E8308",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction.java",
+   "lines": [
+    219,
+    225
+   ],
+   "quote": "Get an array copy of the knot points. It returns a fresh copy of the array. Changes made to the copy will not affect the knots property. @return the knot points."
+  },
+  {
+   "id": "E8309",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction.java",
+   "lines": [
+    232,
+    237
+   ],
+   "quote": "Indicates whether a point is within the interpolation range. @param x Point. @return {@code true} if {@code x} is a valid point."
+  }
+ ],
+ "observations": {
+  "LinearInterpolator and PolynomialSplineFunction (W123)": {
+   "value": "pinned bit for bit: slopes (y[i+1] - y[i]) / (x[i+1] - x[i]); segment polynomials trimmed as W120; a spline's value is its segment polynomial at v - k[j] by Horner's rule",
+   "segment": "pinned where the Javadoc's segment (largest knot <= v, the last segment at the last knot) and the original's binary search agree; where they differ (v and a knot are zeros of opposite signs) either value is allowed",
+   "exception type": "pinned exactly: DimensionMismatchException, then NumberIsTooSmallException, then NonMonotonicSequenceException for interpolate; OutOfRangeException outside [k[0], k[n]] for value",
+   "identity": "pinned: interpolate, derivatives, getKnots and getPolynomials return new objects",
+   "open": "a null array for interpolate (the original throws NullPointerException), value at NaN or on a spline with a NaN knot (MathArrays.checkOrder lets NaN neighbours through; the binary search then has no order), NaN bits; value(-0.0) when the first knot is 0.0 (the original's binary search finds no segment and throws ArrayIndexOutOfBoundsException, a bug: the Javadoc's value, segment 0 at -0.0 - 0.0, is allowed as well)",
+   "exception message": "free (unobservable channel)",
+   "effects": "none: splines are immutable and argument arrays are left as they were"
+  }
+ }
+}
