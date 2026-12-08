@@ -2479,3 +2479,68 @@ of `add`).
 A boundary may also list `exceptions`: the exception types among its types. They are part of
 what a client observes, so glue and leaves may construct and throw them without counting as
 calls into old code.
+
+### 16.10 Architecture rules and design metrics
+
+The gates above show that a hybrid *behaves* like the original. They do not show that its
+structure is any better, which is the point of re-architecting. Two established kinds of
+tool measure structure: architecture checkers such as ArchUnit, which state rules over the
+compiled classes ("no package cycles", "this layer uses only that one"), and metric suites
+such as CK, which compute the Chidamber–Kemerer metrics per class. Neither is a dependency
+of architect: CK needs Eclipse JDT (EPL-2.0) and JGit, and ArchUnit bundles ASM (BSD-3), and
+this project takes only MIT or Apache-2.0 code. `architect/architecture.py` computes the same
+rules and metrics from the class files with `javap`, deterministically, and they run inside
+the flow: as the gate **architecture** of every split and leaf, so CI's full replay re-checks
+every step, and as `architect metrics`, the report CI attaches to every pull request.
+
+**Rules** (blocking). The per-node gates (§5.2) already say, node by node, what glue and
+leaves may use; "no FastMath or LocalizedFormats in new code" is one of their consequences.
+What they cannot see is how the nodes fit together in one hybrid:
+
+* *layering*: a node's new classes are used only by the node itself, by its parent's glue,
+  and by nodes whose interface names them as a type. Dependencies follow the tree down, and
+  siblings, which §5.5 makes independent, never use each other's code.
+* *node-cycles*: with nodes as the slices, no two nodes' new code depends on each other in a
+  cycle. Classes inside one node may; a parent may own an interface its children implement.
+* *package-cycles*: the hybrid has no package cycle the original lacks. Commons Math 3.6.1
+  has 285 mutually dependent package pairs of its own; new code may not add one.
+
+**Metrics.** Per class: WMC (sum of cyclomatic complexity), CBO (distinct subject classes
+used), RFC (methods plus distinct methods called), LCOM (CK's), DIT and NOC.
+
+**Measuring a mixed state fairly.** Totals over "the classes a step touched" are unfair to a
+hybrid: a new leaf re-implements logic whose old helper stays in the jar, used by code not
+yet refactored, so the logic would be counted twice. The unit of comparison is therefore a
+boundary entry. Everything the entry may run (its closure, by class hierarchy analysis; calls
+into the JDK are not followed) is measured in the original and in the hybrid. The root
+theorems make the behaviour the same in both, so the difference is only how the code that
+delivers it is organised. Old code still behind an adapter is in both closures, on the same
+bytes, and cancels out. Two numbers per entry:
+
+* *cost*: the cyclomatic complexity of every method in the closure, summed: how much
+  branching one must read to know what the entry does;
+* *footprint*: the number of distinct classes in the closure: what the entry is coupled to.
+
+**Ratchet** (blocking), the analogue of §8's grade ratchet: new structure never gets worse.
+Code is *new* once a node wrote it: a new class, or a method that glue rewrote (compared
+with javac's numbering of anonymous classes taken out). When a step replaces new code (a
+leaf replacing an adapter), no entry that ran the replaced code may get costlier or touch
+more classes than before the step. Splitting a node whose witness is an adapter replaces that
+witness by glue and children; that is decomposition, the first refactoring of that level,
+and is exempt. After a climb, the new split is compared with the hybrid after the
+withdrawal, not with the withdrawn split: a regression against a withdrawn split is visible
+in `architect metrics`, not blocked. Rewriting old code for the first time is measured against the original and
+reported, not blocked: like a new obligation, it starts at whatever it reaches and can only go
+down from there. A stricter rule, "no entry gets costlier once it runs any new code", was
+tried and rejected on the evidence: the first refactoring of a shared old helper (W9 rewrote
+`MathUtils`'s checks) adds a glue class to every entry that calls the helper, so it would have
+blocked a wave for a one-point rise in entries it did not touch. Blocking a first refactoring
+against the original would likewise have rejected about half of the Commons Math waves already
+merged, mostly by a glue class or two of indirection per entry. Both are reported instead,
+entry by entry, in `architect metrics`.
+
+On the Commons Math run after W34 the report reads: 329 of 367 entries run new code; over
+them the summed cost fell from 77,290 to 35,301 and the summed footprint from 9,143 to 5,734;
+161 entries are cheaper than in the original and 154 costlier (most by a glue class or two); no
+rule is broken; and the 69 new classes have a median CBO of 1 and RFC of 7, against 4 and 16
+for the original's classes.
