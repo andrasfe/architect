@@ -266,7 +266,7 @@ public abstract class Parser implements CommandLineParser
                 iter.previous();
                 break;
             }
-            opt.addValueForProcessing(Tokens.unquote(str));
+            opt.addValueForProcessing(Util.stripLeadingAndTrailingQuotes(str));
         }
 
         if (opt.getValues() == null && !opt.hasOptionalArg())

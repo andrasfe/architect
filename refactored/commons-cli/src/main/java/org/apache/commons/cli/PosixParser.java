@@ -17,6 +17,9 @@
 
 package org.apache.commons.cli;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * The class PosixParser provides an implementation of the
  * {@link Parser#flatten(Options,String[],boolean) flatten} method.
@@ -50,9 +53,10 @@ public class PosixParser extends Parser
      *  processed tokens.  Otherwise, the current entry is ignored.</li>
      *  <li>if the current <code>arguments</code> entry is more than two
      *  characters in length and the first character is "<b>-</b>" then
-     *  we need to burst the entry to determine its constituents.  For more
-     *  information on the bursting algorithm see
-     *  {@link PosixParser#burstToken(String, boolean) burstToken}.</li>
+     *  we need to burst the entry to determine its constituents: each
+     *  character that is an option becomes a token; the first one that takes
+     *  an argument gets the rest of the entry as its value, and the first
+     *  character that is no option ends the bursting.</li>
      *  <li>if the current <code>arguments</code> entry is not handled
      *  by any of the previous rules, then the entry is added to the list
      *  of processed tokens.</li>
@@ -67,7 +71,107 @@ public class PosixParser extends Parser
     @Override
     protected String[] flatten(Options options, String[] arguments, boolean stopAtNonOption) throws ParseException
     {
-        return LegacyTokens.posix(options, arguments, stopAtNonOption);
+        return new Flattening(options, stopAtNonOption).run(arguments);
     }
 
+    /** One flattening: its state lives here, not in the parser (which before kept it in
+     *  fields across calls). */
+    private static final class Flattening {
+        private final Options options;
+        private final boolean stop;
+        private final List<String> tokens = new ArrayList<String>();
+        private boolean rest;
+        private Option current;
+
+        Flattening(final Options options, final boolean stop) {
+            this.options = options;
+            this.stop = stop;
+        }
+
+        String[] run(final String[] arguments) throws ParseException {
+            for (int i = 0; i < arguments.length; i++) {
+                token(arguments[i]);
+                if (rest) {
+                    for (i++; i < arguments.length; i++) {
+                        tokens.add(arguments[i]);
+                    }
+                }
+            }
+            return tokens.toArray(new String[tokens.size()]);
+        }
+
+        private void token(final String token) throws ParseException {
+            if ("-".equals(token) || "--".equals(token)) {
+                tokens.add(token);
+            } else if (token.startsWith("--")) {
+                final int eq = token.indexOf('=');
+                final String opt = eq == -1 ? token : token.substring(0, eq);
+                final List<String> matching = options.getMatchingOptions(opt);
+                if (matching.isEmpty()) {
+                    nonOption(token);
+                } else if (matching.size() > 1) {
+                    throw new AmbiguousOptionException(opt, matching);
+                } else {
+                    current = options.getOption(matching.get(0));
+                    tokens.add("--" + current.getLongOpt());
+                    if (eq != -1) {
+                        tokens.add(token.substring(eq + 1));
+                    }
+                }
+            } else if (token.startsWith("-")) {
+                if (token.length() == 2 || options.hasOption(token)) {
+                    option(token);
+                } else if (!options.getMatchingOptions(token).isEmpty()) {
+                    final List<String> matching = options.getMatchingOptions(token);
+                    if (matching.size() > 1) {
+                        throw new AmbiguousOptionException(token, matching);
+                    }
+                    option("-" + options.getOption(matching.get(0)).getLongOpt());
+                } else {
+                    burst(token);
+                }
+            } else {
+                nonOption(token);
+            }
+        }
+
+        private void nonOption(final String value) {
+            if (stop && (current == null || !current.hasArg())) {
+                rest = true;
+                tokens.add("--");
+            }
+            tokens.add(value);
+        }
+
+        private void option(final String token) {
+            final boolean known = options.hasOption(token);
+            if (stop && !known) {
+                rest = true;
+            }
+            if (known) {
+                current = options.getOption(token);
+            }
+            tokens.add(token);
+        }
+
+        private void burst(final String token) {
+            for (int i = 1; i < token.length(); i++) {
+                final String ch = String.valueOf(token.charAt(i));
+                if (options.hasOption(ch)) {
+                    tokens.add("-" + ch);
+                    current = options.getOption(ch);
+                    if (current.hasArg() && token.length() != i + 1) {
+                        tokens.add(token.substring(i + 1));
+                        return;
+                    }
+                } else if (stop) {
+                    nonOption(token.substring(i));
+                    return;
+                } else {
+                    tokens.add(token);
+                    return;
+                }
+            }
+        }
+    }
 }

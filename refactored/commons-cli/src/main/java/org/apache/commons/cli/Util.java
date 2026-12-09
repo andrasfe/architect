@@ -34,7 +34,20 @@ final class Util
      */
     static String stripLeadingHyphens(String str)
     {
-        return Names.strip(str);
+        if (str == null)
+        {
+            return null;
+        }
+        if (str.startsWith("--"))
+        {
+            return str.substring(2, str.length());
+        }
+        else if (str.startsWith("-"))
+        {
+            return str.substring(1, str.length());
+        }
+
+        return str;
     }
 
     /**
@@ -48,6 +61,12 @@ final class Util
      */
     static String stripLeadingAndTrailingQuotes(String str)
     {
-        return Tokens.unquote(str);
+        int length = str.length();
+        if (length > 1 && str.startsWith("\"") && str.endsWith("\"") && str.substring(1, length - 1).indexOf('"') == -1)
+        {
+            str = str.substring(1, length - 1);
+        }
+        
+        return str;
     }
 }

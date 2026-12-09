@@ -27,7 +27,7 @@ final class Required {
     static void update(final Options options, final Option option, final List<Object> expected)
             throws AlreadySelectedException {
         if (option.isRequired()) {
-            expected.remove(option.getOpt() != null ? option.getOpt() : option.getLongOpt());
+            expected.remove(option.getKey());
         }
         final OptionGroup group = options.getOptionGroup(option);
         if (group != null) {

@@ -50,6 +50,39 @@ public class GnuParser extends Parser
     @Override
     protected String[] flatten(Options options, String[] arguments, boolean stopAtNonOption)
     {
-        return LegacyTokens.gnu(options, arguments, stopAtNonOption);
+        final List<String> tokens = new ArrayList<String>();
+        boolean rest = false;
+        for (int i = 0; i < arguments.length; i++) {
+            final String arg = arguments[i];
+            if ("--".equals(arg)) {
+                rest = true;
+                tokens.add("--");
+            } else if ("-".equals(arg)) {
+                tokens.add("-");
+            } else if (arg.startsWith("-")) {
+                final String opt = Util.stripLeadingHyphens(arg);
+                final int eq = opt.indexOf('=');
+                if (options.hasOption(opt)) {
+                    tokens.add(arg);
+                } else if (eq != -1 && options.hasOption(opt.substring(0, eq))) {
+                    tokens.add(arg.substring(0, arg.indexOf('=')));
+                    tokens.add(arg.substring(arg.indexOf('=') + 1));
+                } else if (options.hasOption(arg.substring(0, 2))) {
+                    tokens.add(arg.substring(0, 2));
+                    tokens.add(arg.substring(2));
+                } else {
+                    rest = stopAtNonOption;
+                    tokens.add(arg);
+                }
+            } else {
+                tokens.add(arg);
+            }
+            if (rest) {
+                for (i++; i < arguments.length; i++) {
+                    tokens.add(arguments[i]);
+                }
+            }
+        }
+        return tokens.toArray(new String[tokens.size()]);
     }
 }

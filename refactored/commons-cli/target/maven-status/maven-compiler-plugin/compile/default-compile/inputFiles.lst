@@ -7,10 +7,8 @@
 /home/user/architect/refactored/commons-cli/src/main/java/org/apache/commons/cli/Defaults.java
 /home/user/architect/refactored/commons-cli/src/main/java/org/apache/commons/cli/GnuParser.java
 /home/user/architect/refactored/commons-cli/src/main/java/org/apache/commons/cli/HelpFormatter.java
-/home/user/architect/refactored/commons-cli/src/main/java/org/apache/commons/cli/LegacyTokens.java
 /home/user/architect/refactored/commons-cli/src/main/java/org/apache/commons/cli/MissingArgumentException.java
 /home/user/architect/refactored/commons-cli/src/main/java/org/apache/commons/cli/MissingOptionException.java
-/home/user/architect/refactored/commons-cli/src/main/java/org/apache/commons/cli/Names.java
 /home/user/architect/refactored/commons-cli/src/main/java/org/apache/commons/cli/Option.java
 /home/user/architect/refactored/commons-cli/src/main/java/org/apache/commons/cli/OptionBuilder.java
 /home/user/architect/refactored/commons-cli/src/main/java/org/apache/commons/cli/OptionGroup.java

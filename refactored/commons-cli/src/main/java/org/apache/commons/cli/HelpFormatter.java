@@ -23,11 +23,8 @@ import java.io.PrintWriter;
 import java.io.Serializable;
 import java.io.StringReader;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
-import java.util.Iterator;
 import java.util.List;
 
 /**
@@ -581,81 +578,6 @@ public class HelpFormatter
         final String line = new StringBuilder(getSyntaxPrefix()).append(app).append(' ')
                 .append(Usage.items(options, getOptionComparator(), getArgName(), getLongOptSeparator())).toString();
         printWrapped(pw, width, line.indexOf(' ') + 1, line);
-    }
-
-    /**
-     * Appends the usage clause for an OptionGroup to a StringBuffer.  
-     * The clause is wrapped in square brackets if the group is required.
-     * The display of the options is handled by appendOption
-     * @param buff the StringBuffer to append to
-     * @param group the group to append
-     * @see #appendOption(StringBuffer,Option,boolean)
-     */
-    private void appendOptionGroup(StringBuffer buff, OptionGroup group)
-    {
-        if (!group.isRequired())
-        {
-            buff.append("[");
-        }
-
-        List<Option> optList = new ArrayList<Option>(group.getOptions());
-        if (getOptionComparator() != null)
-        {
-            Collections.sort(optList, getOptionComparator());
-        }
-        // for each option in the OptionGroup
-        for (Iterator<Option> it = optList.iterator(); it.hasNext();)
-        {
-            // whether the option is required or not is handled at group level
-            appendOption(buff, it.next(), true);
-
-            if (it.hasNext())
-            {
-                buff.append(" | ");
-            }
-        }
-
-        if (!group.isRequired())
-        {
-            buff.append("]");
-        }
-    }
-
-    /**
-     * Appends the usage clause for an Option to a StringBuffer.  
-     *
-     * @param buff the StringBuffer to append to
-     * @param option the Option to append
-     * @param required whether the Option is required or not
-     */
-    private void appendOption(StringBuffer buff, Option option, boolean required)
-    {
-        if (!required)
-        {
-            buff.append("[");
-        }
-
-        if (option.getOpt() != null)
-        {
-            buff.append("-").append(option.getOpt());
-        }
-        else
-        {
-            buff.append("--").append(option.getLongOpt());
-        }
-        
-        // if the Option has a value and a non blank argname
-        if (option.hasArg() && (option.getArgName() == null || option.getArgName().length() != 0))
-        {
-            buff.append(option.getOpt() == null ? longOptSeparator : " ");
-            buff.append("<").append(option.getArgName() != null ? option.getArgName() : getArgName()).append(">");
-        }
-        
-        // if the Option is not a required option
-        if (!required)
-        {
-            buff.append("]");
-        }
     }
 
     /**

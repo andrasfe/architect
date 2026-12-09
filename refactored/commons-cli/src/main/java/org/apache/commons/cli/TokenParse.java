@@ -42,7 +42,7 @@ final class TokenParse {
         } else if ("--".equals(token)) {
             rest = true;
         } else if (current != null && current.acceptsArg() && Tokens.isArgument(options, token)) {
-            current.addValueForProcessing(Tokens.unquote(token));
+            current.addValueForProcessing(Util.stripLeadingAndTrailingQuotes(token));
         } else if (token.startsWith("--")) {
             if (token.indexOf('=') == -1) {
                 longName(token, token);
@@ -144,7 +144,7 @@ final class TokenParse {
     /** A token with one leading hyphen: a short name, a long name, a long name followed by
      *  its value, a Java property, or several short names together. */
     private void shortName(final String token) throws ParseException {
-        final String t = Names.strip(token);
+        final String t = Util.stripLeadingHyphens(token);
         final int eq = t.indexOf('=');
         if (t.length() == 1) {
             if (options.hasShortOption(t)) {

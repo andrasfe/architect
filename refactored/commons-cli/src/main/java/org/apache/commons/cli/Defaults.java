@@ -26,10 +26,8 @@ final class Defaults {
         if (cmd.hasOption(name) || Required.selected(options.getOptionGroup(option))) {
             return null;
         }
-        return option.hasArg() || isTrue(properties.getProperty(name)) ? option : null;
-    }
-
-    private static boolean isTrue(final String value) {
-        return "yes".equalsIgnoreCase(value) || "true".equalsIgnoreCase(value) || "1".equalsIgnoreCase(value);
+        final String value = properties.getProperty(name);
+        return option.hasArg() || "yes".equalsIgnoreCase(value) || "true".equalsIgnoreCase(value)
+                || "1".equalsIgnoreCase(value) ? option : null;
     }
 }

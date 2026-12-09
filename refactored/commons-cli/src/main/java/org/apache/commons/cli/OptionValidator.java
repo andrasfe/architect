@@ -44,22 +44,56 @@ final class OptionValidator
      */
     static void validateOption(String opt) throws IllegalArgumentException
     {
-        if (Names.valid(opt))
+        // if opt is NULL do not check further
+        if (opt == null)
         {
             return;
         }
+        
+        // handle the single character opt
         if (opt.length() == 1)
         {
-            throw new IllegalArgumentException("Illegal option name '" + opt.charAt(0) + "'");
-        }
-        for (char ch : opt.toCharArray())
-        {
-            if (!Character.isJavaIdentifierPart(ch))
+            char ch = opt.charAt(0);
+
+            if (!isValidOpt(ch))
             {
-                throw new IllegalArgumentException("The option '" + opt + "' contains an illegal "
-                                                   + "character : '" + ch + "'");
+                throw new IllegalArgumentException("Illegal option name '" + ch + "'");
+            }
+        }
+
+        // handle the multi character opt
+        else
+        {
+            for (char ch : opt.toCharArray())
+            {
+                if (!isValidChar(ch))
+                {
+                    throw new IllegalArgumentException("The option '" + opt + "' contains an illegal "
+                                                       + "character : '" + ch + "'");
+                }
             }
         }
     }
 
+    /**
+     * Returns whether the specified character is a valid Option.
+     *
+     * @param c the option to validate
+     * @return true if <code>c</code> is a letter, '?' or '@', otherwise false.
+     */
+    private static boolean isValidOpt(char c)
+    {
+        return isValidChar(c) || c == '?' || c == '@';
+    }
+
+    /**
+     * Returns whether the specified character is a valid character.
+     *
+     * @param c the character to validate
+     * @return true if <code>c</code> is a letter.
+     */
+    private static boolean isValidChar(char c)
+    {
+        return Character.isJavaIdentifierPart(c);
+    }
 }

@@ -241,7 +241,7 @@ public class Options implements Serializable
      */
     public Option getOption(String opt)
     {
-        final String key = Names.strip(opt);
+        final String key = Util.stripLeadingHyphens(opt);
         return shortOpts.containsKey(key) ? shortOpts.get(key) : longOpts.get(key);
     }
 
@@ -254,7 +254,21 @@ public class Options implements Serializable
      */
     public List<String> getMatchingOptions(String opt)
     {
-        return Names.matching(longOpts.keySet(), Names.strip(opt));
+        final String name = Util.stripLeadingHyphens(opt);
+        // a long name given in full selects itself only
+        if (longOpts.containsKey(name))
+        {
+            return Collections.singletonList(name);
+        }
+        final List<String> matching = new ArrayList<String>();
+        for (final String longOpt : longOpts.keySet())
+        {
+            if (longOpt.startsWith(name))
+            {
+                matching.add(longOpt);
+            }
+        }
+        return matching;
     }
 
     /**
@@ -265,7 +279,7 @@ public class Options implements Serializable
      */
     public boolean hasOption(String opt)
     {
-        final String key = Names.strip(opt);
+        final String key = Util.stripLeadingHyphens(opt);
         return shortOpts.containsKey(key) || longOpts.containsKey(key);
     }
 
@@ -278,7 +292,7 @@ public class Options implements Serializable
      */
     public boolean hasLongOption(String opt)
     {
-        return longOpts.containsKey(Names.strip(opt));
+        return longOpts.containsKey(Util.stripLeadingHyphens(opt));
     }
 
     /**
@@ -290,7 +304,7 @@ public class Options implements Serializable
      */
     public boolean hasShortOption(String opt)
     {
-        return shortOpts.containsKey(Names.strip(opt));
+        return shortOpts.containsKey(Util.stripLeadingHyphens(opt));
     }
 
     /**

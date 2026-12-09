@@ -1,22 +1,13 @@
 package org.apache.commons.cli;
 
 /**
- * How the default parser reads a single token against the Options: stripping hyphens and
- * quotes, telling an option from an argument (a negative number is an argument), the longest
+ * How the default parser reads a single token against the Options: telling an
+ * option from an argument (a negative number is an argument), the longest
  * long name a token starts with, and whether a token names a Java-property option ("-Dk=v").
- * Before, these lived as private methods of DefaultParser and in Util (which now delegates here and to Names).
+ * Before, these lived as private methods of DefaultParser.
  */
 final class Tokens {
     private Tokens() {
-    }
-
-    /** The text between a leading and a trailing double quote, when there is no other quote. */
-    static String unquote(final String s) {
-        final int n = s.length();
-        if (n > 1 && s.charAt(0) == '"' && s.charAt(n - 1) == '"' && s.indexOf('"', 1) == n - 1) {
-            return s.substring(1, n - 1);
-        }
-        return s;
     }
 
     /** An argument is a token that is no option of the Options, or a number. */
@@ -53,7 +44,7 @@ final class Tokens {
     /** The longest long name that the token (without leading hyphens) starts with and that
      *  leaves at least two characters of it and at least one after it; null if none. */
     static String longPrefix(final Options options, final String token) {
-        final String t = Names.strip(token);
+        final String t = Util.stripLeadingHyphens(token);
         for (int i = t.length() - 2; i > 1; i--) {
             final String prefix = t.substring(0, i);
             if (options.hasLongOption(prefix)) {
