@@ -1,0 +1,31 @@
+{
+ "budgets": {
+  "max_cc": 7,
+  "live_cc": "original",
+  "entry_cost": "original",
+  "entries_costlier": 0,
+  "median_wmc": "original",
+  "lcom4_over_1": "original",
+  "clone_groups": 0,
+  "cycles": "original",
+  "hooks_bypassed": 0,
+  "api_removed": 0
+ },
+ "history": [
+  {
+   "after_round": 1,
+   "max_cc": 10,
+   "why": "stretch goal: no method of the clean tree above 10 (it had 14; 1.4 has 31)"
+  },
+  {
+   "after_round": 5,
+   "max_cc": 8,
+   "why": "every goal met with max_cc 10: tighten to 8 (11 methods at 8 or more)"
+  },
+  {
+   "after_round": 12,
+   "max_cc": 7,
+   "why": "every goal met with max_cc 8: tighten to 7 (6 methods at 8)"
+  }
+ ]
+}

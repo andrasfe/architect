@@ -81,7 +81,16 @@ public class TypeHandler
         {
             return createClass(str);
         }
-        else if (PatternOptionBuilder.FILE_VALUE == clazz)
+        return createResource(str, clazz);
+    }
+
+    /**
+     * The types whose values name a resource (file, files, URL), kept apart from the values made
+     * from text alone; null for a type {@link #createValue(String, Class)} does not know.
+     */
+    private static Object createResource(String str, Class<?> clazz) throws ParseException
+    {
+        if (PatternOptionBuilder.FILE_VALUE == clazz)
         {
             return createFile(str);
         }

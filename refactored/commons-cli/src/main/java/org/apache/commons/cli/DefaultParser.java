@@ -132,11 +132,30 @@ public class DefaultParser implements CommandLineParser
         {
             skipParsing = true;
         }
-        else if (currentOption != null && currentOption.acceptsArg() && Tokens.isArgument(options, token))
+        else if (takesValue() && Tokens.isArgument(options, token))
         {
             currentOption.addValueForProcessing(Util.stripLeadingAndTrailingQuotes(token));
         }
-        else if (token.startsWith("--"))
+        else
+        {
+            handleOptionToken(token);
+        }
+        if (!takesValue())
+        {
+            currentOption = null;
+        }
+    }
+
+    /** Whether there is a current option and it can take another value. */
+    private boolean takesValue()
+    {
+        return currentOption != null && currentOption.acceptsArg();
+    }
+
+    /** A token that is not a value of the current option: "--name[=value]", "-..." or anything else. */
+    private void handleOptionToken(final String token) throws ParseException
+    {
+        if (token.startsWith("--"))
         {
             if (token.indexOf('=') == -1)
             {
@@ -154,10 +173,6 @@ public class DefaultParser implements CommandLineParser
         else
         {
             handleUnknown(token);
-        }
-        if (currentOption != null && !currentOption.acceptsArg())
-        {
-            currentOption = null;
         }
     }
 
@@ -288,73 +303,76 @@ public class DefaultParser implements CommandLineParser
     {
         final String t = Util.stripLeadingHyphens(token);
         final int eq = t.indexOf('=');
-        if (t.length() == 1)
+        if (t.length() == 1 || eq == -1)
         {
-            if (options.hasShortOption(t))
-            {
-                take(options.getOption(t));
-            }
-            else
-            {
-                handleUnknown(token);
-            }
-        }
-        else if (eq == -1)
-        {
-            if (options.hasShortOption(t))
-            {
-                take(options.getOption(t));
-            }
-            else if (!options.getMatchingOptions(t).isEmpty())
-            {
-                handleLongName(token);
-            }
-            else
-            {
-                final String prefix = Tokens.longPrefix(options, t);
-                if (prefix != null && options.getOption(prefix).acceptsArg())
-                {
-                    takeWith(options.getOption(prefix), t.substring(prefix.length()));
-                }
-                else if (Tokens.isJavaProperty(options, t))
-                {
-                    takeWith(options.getOption(t.substring(0, 1)), t.substring(1));
-                }
-                else
-                {
-                    handleConcatenatedOptions(token);
-                }
-            }
+            handleWithoutValue(token, t);
         }
         else
         {
-            final String name = t.substring(0, eq);
-            final String value = t.substring(eq + 1);
-            if (name.isEmpty())
+            handleWithValue(token, t.substring(0, eq), t.substring(eq + 1));
+        }
+    }
+
+    /** "-S", "--L", "-Lvalue", "-Kkey" or concatenated short options: no "=" in <code>t</code> (or one character). */
+    private void handleWithoutValue(final String token, final String t) throws ParseException
+    {
+        if (options.hasShortOption(t))
+        {
+            take(options.getOption(t));
+        }
+        else if (t.length() == 1)
+        {
+            handleUnknown(token);
+        }
+        else if (!options.getMatchingOptions(t).isEmpty())
+        {
+            handleLongName(token);
+        }
+        else
+        {
+            final String prefix = Tokens.longPrefix(options, t);
+            if (prefix != null && options.getOption(prefix).acceptsArg())
             {
-                // "-=value" names no option, even when an option is named ""
-                handleUnknown(token);
+                takeWith(options.getOption(prefix), t.substring(prefix.length()));
             }
-            else if (name.length() == 1)
+            else if (Tokens.isJavaProperty(options, t))
             {
-                final Option option = options.getOption(name);
-                if (option != null && option.acceptsArg())
-                {
-                    takeWith(option, value);
-                }
-                else
-                {
-                    handleUnknown(token);
-                }
-            }
-            else if (Tokens.isJavaProperty(options, name))
-            {
-                takeWith(options.getOption(name.substring(0, 1)), name.substring(1), value);
+                takeWith(options.getOption(t.substring(0, 1)), t.substring(1));
             }
             else
             {
-                handleLongNameWithValue(token);
+                handleConcatenatedOptions(token);
             }
+        }
+    }
+
+    /** "-S=value", "-Kkey=value" or "--L=value": <code>name</code> before the first "=", <code>value</code> after it. */
+    private void handleWithValue(final String token, final String name, final String value) throws ParseException
+    {
+        if (name.isEmpty())
+        {
+            // "-=value" names no option, even when an option is named ""
+            handleUnknown(token);
+        }
+        else if (name.length() == 1)
+        {
+            final Option option = options.getOption(name);
+            if (option != null && option.acceptsArg())
+            {
+                takeWith(option, value);
+            }
+            else
+            {
+                handleUnknown(token);
+            }
+        }
+        else if (Tokens.isJavaProperty(options, name))
+        {
+            takeWith(options.getOption(name.substring(0, 1)), name.substring(1), value);
+        }
+        else
+        {
+            handleLongNameWithValue(token);
         }
     }
 

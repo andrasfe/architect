@@ -118,50 +118,64 @@ public class PosixParser extends Parser
         }
         else if (token.startsWith("--"))
         {
-            final int eq = token.indexOf('=');
-            final String opt = eq == -1 ? token : token.substring(0, eq);
-            final List<String> matching = given.getMatchingOptions(opt);
-            if (matching.isEmpty())
-            {
-                processNonOptionToken(token, stopAtNonOption);
-            }
-            else if (matching.size() > 1)
-            {
-                throw new AmbiguousOptionException(opt, matching);
-            }
-            else
-            {
-                currentOption = given.getOption(matching.get(0));
-                tokens.add("--" + currentOption.getLongOpt());
-                if (eq != -1)
-                {
-                    tokens.add(token.substring(eq + 1));
-                }
-            }
+            processLongToken(given, token, stopAtNonOption);
         }
         else if (token.startsWith("-"))
         {
-            if (token.length() == 2 || given.hasOption(token))
-            {
-                processOptionToken(token, stopAtNonOption);
-            }
-            else if (!given.getMatchingOptions(token).isEmpty())
-            {
-                final List<String> matching = given.getMatchingOptions(token);
-                if (matching.size() > 1)
-                {
-                    throw new AmbiguousOptionException(token, matching);
-                }
-                processOptionToken("-" + given.getOption(matching.get(0)).getLongOpt(), stopAtNonOption);
-            }
-            else
-            {
-                burstToken(token, stopAtNonOption);
-            }
+            processShortToken(given, token, stopAtNonOption);
         }
         else
         {
             processNonOptionToken(token, stopAtNonOption);
+        }
+    }
+
+    /** "--name" or "--name=value": a unique match of the name becomes the current option. */
+    private void processLongToken(final Options given, final String token, final boolean stopAtNonOption)
+            throws ParseException
+    {
+        final int eq = token.indexOf('=');
+        final String opt = eq == -1 ? token : token.substring(0, eq);
+        final List<String> matching = given.getMatchingOptions(opt);
+        if (matching.isEmpty())
+        {
+            processNonOptionToken(token, stopAtNonOption);
+        }
+        else if (matching.size() > 1)
+        {
+            throw new AmbiguousOptionException(opt, matching);
+        }
+        else
+        {
+            currentOption = given.getOption(matching.get(0));
+            tokens.add("--" + currentOption.getLongOpt());
+            if (eq != -1)
+            {
+                tokens.add(token.substring(eq + 1));
+            }
+        }
+    }
+
+    /** "-S", "-L" (also a unique prefix of a long name), or short options to burst. */
+    private void processShortToken(final Options given, final String token, final boolean stopAtNonOption)
+            throws ParseException
+    {
+        if (token.length() == 2 || given.hasOption(token))
+        {
+            processOptionToken(token, stopAtNonOption);
+        }
+        else if (!given.getMatchingOptions(token).isEmpty())
+        {
+            final List<String> matching = given.getMatchingOptions(token);
+            if (matching.size() > 1)
+            {
+                throw new AmbiguousOptionException(token, matching);
+            }
+            processOptionToken("-" + given.getOption(matching.get(0)).getLongOpt(), stopAtNonOption);
+        }
+        else
+        {
+            burstToken(token, stopAtNonOption);
         }
     }
 
