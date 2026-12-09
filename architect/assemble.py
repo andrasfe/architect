@@ -13,7 +13,8 @@ and removes what nothing can reach, deterministically:
      private top-level classes nothing live names; then imports nothing uses. Constructors,
      fields and nested classes are kept (removing one can change what javac generates);
   3. repeat until nothing changes, compiling the tree alone (no original jar behind it) after
-     every round, so a removal that breaks the build is caught at once.
+     every round; a round whose cuts break the build is undone and retried file by file, and
+     a cut that still breaks it is kept (listed as kept_dead).
 
 The same run always gives the same tree, byte for byte; `assemble --check DIR` rebuilds it and
 reports any difference, so a tree cannot be edited by hand and still claim to be the run's.
@@ -138,13 +139,17 @@ def remove_method(text, name, first_line):
     e = len(text) if e < 0 else e + 1
     if text[end + 1:e].strip() and not text[end + 1:e].strip().startswith("//"):
         return None
-    # Javadoc, comments and annotations right above belong to the method
+    # Javadoc, comments and annotations right above belong to the method: only lines that hold
+    # nothing but a comment, or nothing but annotations (never a line with another member's code)
     k = ln
     while k > 0:
-        prev = text[starts[k - 1]:starts[k]].strip()
-        if prev.startswith("@") or prev.startswith("*") or prev.startswith("/**") or prev.startswith("/*") \
-                or prev.startswith("//") or prev.endswith("*/"):
-            k -= 1
+        a0, b0 = starts[k - 1], starts[k]
+        prev = text[a0:b0].strip()
+        code = "".join(text[j] for j in range(a0, b0) if mask[j]).strip()
+        if prev and not code and (prev.startswith("/*") or prev.startswith("*") or prev.startswith("//")):
+            k -= 1                                   # comment only
+        elif code.startswith("@") and not any(mask[j] and text[j] in ";{}=" for j in range(a0, b0)):
+            k -= 1                                   # annotations only
         else:
             break
     a = starts[k]
@@ -261,7 +266,44 @@ def _removable(ix, mid):
     if "public" in fl or "protected" in fl:
         return False                 # may implement or override something outside the program
     # package-private instance method: removable unless a supertype in the program declares it
-    return not any(sig in ix.get(s, {}).get("methods", {}) for s in concerns._supers(ix, c))
+    # or a subtype overrides it (its @Override would no longer compile)
+    if any(sig in ix.get(s, {}).get("methods", {}) for s in concerns._supers(ix, c)):
+        return False
+    return not any(sig in v.get("methods", {}) and c in concerns._supers(ix, d)
+                   for d, v in ix.items() if d != c)
+
+
+def _apply(edits, out, work, removed):
+    """Apply a round's edits; if the tree no longer compiles, undo them and apply them one file
+    at a time, keeping each only if the tree still compiles (removals are an optimisation: a
+    cut that breaks the build is recorded as kept_dead, never forced)."""
+    def do(batch):
+        saved = {p: (canon.read_text(p) if os.path.exists(p) else None) for p, _, _, _ in batch}
+        for p, t, _, _ in batch:
+            if t is None:
+                os.remove(p)
+            else:
+                _write(p, t)
+        try:
+            compile_tree(out, os.path.join(work, "trial"))
+            return True
+        except hotspot.GateError:
+            for p, t in saved.items():
+                _write(p, t)
+            return False
+    if not edits:
+        return False
+    if do(edits):
+        kept = edits
+    else:
+        kept = [e for e in edits if do([e])]
+        for e in edits:
+            if e not in kept:
+                removed["kept_dead"] += e[2] + e[3]
+    for _, _, mids, cls in kept:
+        removed["methods"] += mids
+        removed["classes"] += cls
+    return bool(kept)
 
 
 def prune(cache, out, excluded=(), rounds=10):
@@ -273,16 +315,17 @@ def prune(cache, out, excluded=(), rounds=10):
             classes = compile_tree(out, os.path.join(work, "classes"))
             ix, ms, acc = _measure(cache, classes, excluded)
             dead = [x for x in ms["dead_methods"] if _removable(ix, x)]
-            changed = False
             by_class = {}
             for mid in dead:
                 by_class.setdefault(concerns.split_mid(mid)[0], []).append(mid)
+            edits = []              # (path, new text or None for delete, [removed mids], [removed classes])
             for c, mids in sorted(by_class.items()):
                 path = os.path.join(out, SRC, c.replace(".", os.sep) + ".java")
                 if not os.path.exists(path):
                     continue
                 lines = first_lines(classes, c)
                 text = canon.read_text(path)
+                done = []
                 # bottom-up, so earlier line numbers stay valid
                 for mid in sorted(mids, key=lambda x: -lines.get(concerns.split_mid(x)[1], 0)):
                     sig = concerns.split_mid(mid)[1]
@@ -293,25 +336,28 @@ def prune(cache, out, excluded=(), rounds=10):
                         removed["kept_dead"].append(mid)
                         continue
                     text = new
-                    removed["methods"].append(mid)
-                    changed = True
-                _write(path, text)
-            live_refs = set()
-            alive = set(quality.live(ix, sorted(set(ms["api_methods"]))))
-            for mid in alive:
-                c, sig = concerns.split_mid(mid)
-                live_refs.add(architecture.top(c))
-                for x in architecture.class_refs(ix, c).get(sig, ()):
-                    live_refs.add(architecture.top(x))
-                for x in architecture.class_refs(ix, c).get("", ()):
-                    live_refs.add(architecture.top(x))
+                    done.append(mid)
+                if done:
+                    edits.append((path, text, done, []))
+            # dead package-private classes whose simple name no remaining source names in code
+            # (javac inlines constants, and kept dead members still name types)
+            after = {p: t for p, t, _, _ in edits}
+            texts = {}
+            for dp, _, fs in os.walk(os.path.join(out, SRC)):
+                for f in sorted(fs):
+                    if f.endswith(".java"):
+                        p = os.path.join(dp, f)
+                        t = after.get(p) or canon.read_text(p)
+                        texts[p] = "".join(ch if m else " " for ch, m in zip(t, code_mask(t)))
             for c in ms["dead_classes"]:
                 path = os.path.join(out, SRC, c.replace(".", os.sep) + ".java")
-                if c in live_refs or acc.get(c, 0) & 0x0001 or not os.path.exists(path):
+                if acc.get(c, 0) & 0x0001 or not os.path.exists(path):
                     continue
-                os.remove(path)
-                removed["classes"].append(c)
-                changed = True
+                simple = re.compile(r"\b" + re.escape(c.rsplit(".", 1)[-1]) + r"\b")
+                if any(simple.search(t) for p, t in texts.items() if p != path):
+                    continue
+                edits.append((path, None, [], [c]))
+            changed = _apply(edits, out, work, removed)
             if not changed:
                 break
         for dp, _, fs in os.walk(os.path.join(out, SRC)):
@@ -361,7 +407,8 @@ def assemble(run, out, check=False):
             assemble(run, tmp)
             a, b = tree_files(os.path.join(out, SRC)), tree_files(os.path.join(tmp, SRC))
             diff = sorted(f for f in set(a) | set(b) if a.get(f) != b.get(f))
-            man_a = canon.load(os.path.join(out, "assembly.json"))
+            mp = os.path.join(out, "assembly.json")
+            man_a = canon.load(mp) if os.path.exists(mp) else None
             man_b = canon.load(os.path.join(tmp, "assembly.json"))
             if man_a != man_b:
                 diff.append("assembly.json")
@@ -375,8 +422,7 @@ def assemble(run, out, check=False):
         shutil.rmtree(os.path.join(out, SRC))
     files = export(run, tree, machine._plan(run, tree), ins["sources"], out)
     removed = prune(run.cache, out, excluded)
-    man = {"version": VERSION, "run": os.path.basename(run.dir), "hybrid": tree["hybrid"],
-           "log_steps": len(run.log_entries()), "target": rel,
+    man = {"version": VERSION, "run": os.path.basename(run.dir), "hybrid": tree["hybrid"], "target": rel,
            "files": {"original": len(files["original"]), "rewritten": len(files["rewritten"]), "new": len(files["new"])},
            "removed": removed, "sources": tree_files(os.path.join(out, SRC))}
     canon.dump(os.path.join(out, "assembly.json"), man)

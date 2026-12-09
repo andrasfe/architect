@@ -2756,8 +2756,14 @@ step left to an agent:
    override nothing, and package-private classes no live code names. Constructors and nested
    classes are kept. A method is located by its LineNumberTable and removed with its Javadoc and
    annotations by a lexer-aware surgery that skips strings, characters and comments; where the
-   cut is not clearly safe it is left alone. Unused imports go too. It repeats until nothing
-   changes (at most 10 rounds) and recompiles after each round.
+   cut is not clearly safe it is left alone; only lines holding nothing but a comment or
+   annotations above the header go with it. A package-private method that a subtype overrides
+   stays, and a dead class stays while any remaining source names it (javac inlines constants,
+   and kept members still name types). Unused imports go too. It repeats until nothing changes
+   (at most 10 rounds). If a round's cuts break the build, they are undone and retried one file
+   at a time; a cut that still breaks it is kept and listed as `kept_dead`, never forced. Code
+   reached only by reflection on strings is not seen: check-tree catches it only where a root
+   case exercises it.
 3. **Record.** `OUT/assembly.json` lists the inputs' digests and every removal.
    `assemble OUT --check` rebuilds into a scratch directory and reports `differs` if OUT was
    changed by hand, so the tree is reproducible from the run.

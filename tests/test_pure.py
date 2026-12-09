@@ -1349,3 +1349,40 @@ class A {
         self.assertIn("import java.util.List;", u)
         self.assertNotIn("import java.util.Map;", u)
         self.assertIsNone(assemble.remove_method(self.SRC, "nosuch", 8))
+
+    def test_neighbours_kept(self):
+        """Code above the method is never taken for its comment (review: a field line ending in a
+        comment, or a continuation line starting with `*`)."""
+        from architect import assemble
+        src = ("package p;\nclass B {\n"
+               "    private static final long serialVersionUID = 42L; /* bump on format change */\n"
+               "    static final int K = 3\n        * 4;\n"
+               "    private int dead() {\n        return 1;\n    }\n}\n")
+        t = assemble.remove_method(src, "dead", 7)
+        self.assertIn("serialVersionUID = 42L; /* bump on format change */", t)
+        self.assertIn("* 4;", t)
+        self.assertNotIn("dead()", t)
+
+    def test_prune_keeps_what_source_names(self):
+        """Dead classes named by remaining source (inlined constants, kept dead members) stay;
+        a package-private method a subclass overrides stays; the result compiles."""
+        import tempfile
+        from architect import assemble, hotspot
+        out = tempfile.mkdtemp()
+        self.addCleanup(lambda: __import__("shutil").rmtree(out, ignore_errors=True))
+        files = {
+            "Api.java": "package p;\npublic class Api {\n    public int f() { new Helper(); return Consts.X + new T().m(); }\n}\n",
+            "Consts.java": "package p;\nclass Consts { static final int X = 5; }\n",
+            "Helper.java": "package p;\nclass Helper {\n    public void unused(Other o) { }\n}\n",
+            "Other.java": "package p;\nclass Other { }\n",
+            "S.java": "package p;\nclass S {\n    int m() { return 1; }\n}\n",
+            "T.java": "package p;\nclass T extends S {\n    @Override int m() { return 2; }\n}\n",
+        }
+        for f, t in files.items():
+            assemble._write(os.path.join(out, assemble.SRC, "p", f), t)
+        cache = tempfile.mkdtemp()
+        assemble.prune(cache, out)
+        left = set(os.listdir(os.path.join(out, assemble.SRC, "p")))
+        self.assertIn("Consts.java", left)
+        self.assertIn("Other.java", left)
+        self.assertIn("int m()", open(os.path.join(out, assemble.SRC, "p", "S.java")).read())
