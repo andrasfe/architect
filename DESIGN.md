@@ -2956,8 +2956,9 @@ Independent design reviews caught both. There are two remedies:
 **A check that cannot fail proves nothing.** A bug planted by hand was caught by all three checks,
 but nothing ran that test routinely. check-tree now runs a negative control. It draws
 `negative_control` operator sites (default 3) with the run's seed, from source lines of methods
-the tree changed or added that root entries reach. Sites come from every changed or new method, whether roots reach it or not, so code the
-roots never run shows up as uncaught. For each site it compiles the tree with that one token
+the tree changed or added that root entries reach. Changed methods no root reaches cannot be
+vouched for by these checks; REPORT.md counts them, and check-tree fails when the tree changed
+code and no root reaches any of it. For each site it compiles the tree with that one token
 swapped. A mutant is caught when a root fails that passes on the tree, or a root case's outcome
 differs from the tree's own. Failing that, perturbed cases on the entries that reach it can catch
 it; outcomes outside the roots' domain never count. check-tree fails when no viable mutant is

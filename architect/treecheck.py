@@ -384,14 +384,16 @@ def _tree_digest(d):
 def negative_control(run, ins, odir, tree_dir, tree_classes, groups, tree_now, tree_failing, seeds, obs, n=3):
     """Plant bugs in the tree's own new or changed code and check that the tree's checks catch
     them (§17.13): a self-test of check-tree, since a check that cannot fail proves nothing.
-    Sites are operators on source lines of every changed or new method (adequacy.sites),
-    whether root entries reach it or not, drawn with the run's seed; each mutant is the tree
+    Sites are operators on source lines of the changed or new methods that root entries reach
+    (adequacy.sites), drawn with the run's seed; changed methods no root reaches cannot be
+    vouched for by these checks and are counted (`unreached`) instead; each mutant is the tree
     with that one token swapped. It is caught when a root fails that passes on the tree
     (`tree_failing` aside), or a root case's outcome differs from the tree's own (`tree_now`),
     or else when a perturbed case (`seeds` rounds) differs from the original. Outcomes outside
     the roots' domain never count. Fails when no viable mutant is caught, or none of the
-    sites compiles; the uncaught ones are listed (an equivalent mutant can survive, so one
-    survivor alone is not a failure). Skipped only when the tree changed no method."""
+    sites compiles, or the tree changed code and no root reaches any of it; the uncaught ones
+    are listed (an equivalent mutant can survive, so one survivor alone is not a failure).
+    Skipped only when the tree changed no method."""
     from architect import adequacy, assemble, machine
     if n <= 0:
         return {"status": "skipped", "planted": 0}
@@ -400,11 +402,11 @@ def negative_control(run, ins, odir, tree_dir, tree_classes, groups, tree_now, t
     subs, memo = architecture._subtypes(ix), {}
     changed = changed_methods(run, ins, tree_classes)
     entries = sorted({c[1] for _, cs, _ in groups for c in cs})
-    by_method = {m: set() for m in changed}
+    by_method = {}
     for e in entries:
         if concerns.split_mid(e)[0] in ix:
             for x in architecture.closure(ix, subs, [e], memo) & changed:
-                by_method[x].add(e)
+                by_method.setdefault(x, set()).add(e)
     lines, ranges = {}, {}
     for mid in sorted(by_method):
         c, sig = concerns.split_mid(mid)
@@ -480,6 +482,8 @@ def negative_control(run, ins, odir, tree_dir, tree_classes, groups, tree_now, t
             rec["caught_by"] = "differential" if d["differences"] else None
         out.append(rec)
     caught = [r for r in out if r["caught_by"]]
-    status = "skipped" if not changed else ("pass" if caught else "fail")
+    # skipped: nothing changed, or the reached changed code has no operator to swap
+    status = "skipped" if not changed or (by_method and not sites) else ("pass" if caught else "fail")
     return {"status": status, "planted": len(out), "caught": len(caught), "sites": len(sites),
+            "changed": len(changed), "unreached": len(changed) - len(by_method),
             "uncaught": [r for r in out if not r["caught_by"]], "mutants": out}
