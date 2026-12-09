@@ -41,11 +41,11 @@ methods. These sources confirm it:
 
 * the 1.4 suite;
 * 16,904 root cases with 0 differences from 1.4;
-* five rounds of independent differential reviews, together about 5 million random comparisons against the 1.4 jar. They covered object reuse across parses, colliding keys and subclasses overriding every protected method.
+* nine review rounds with independent differential testing, together about 7 million random comparisons against the 1.4 jar. They covered object reuse across parses, colliding keys and subclasses overriding every protected method.
 
 Two 1.4 defects are fixed on purpose. `DefectFixesTest` pins both, and its tests fail on 1.4:
 
-* `-=value` given to `DefaultParser` is an unrecognized option. 1.4 threw `StringIndexOutOfBoundsException`.
+* `-=value` given to `DefaultParser` is an unrecognized option (an argument when stopping at non-options), even when an option is named `""`. 1.4 threw `StringIndexOutOfBoundsException`.
 * A reused `PosixParser` keeps nothing from its previous parse. 1.4 kept the last option, which changed how `-ab` was burst in the next parse.
 
 Otherwise only the number of times some getters are called differs (a subclass that counts

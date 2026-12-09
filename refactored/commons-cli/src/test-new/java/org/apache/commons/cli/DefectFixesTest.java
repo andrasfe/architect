@@ -49,4 +49,23 @@ public class DefectFixesTest {
             assertEquals("-=x", e.getOption());
         }
     }
+
+    @Test
+    public void aTokenWithAnEmptyNameIsUnrecognizedEvenWithAnOptionNamedEmpty() throws ParseException {
+        // 1.4 throws StringIndexOutOfBoundsException
+        try {
+            new DefaultParser().parse(new Options().addOption(new Option("", true, "")), new String[] {"-=x"});
+            fail();
+        } catch (final UnrecognizedOptionException e) {
+            assertEquals("-=x", e.getOption());
+        }
+    }
+
+    @Test
+    public void aTokenWithAnEmptyNameIsAnArgumentWhenStoppingAtNonOptions() throws ParseException {
+        // 1.4 throws StringIndexOutOfBoundsException
+        final CommandLine cmd = new DefaultParser().parse(new Options().addOption("a", false, ""),
+                new String[] {"-=x", "-a"}, true);
+        assertEquals(Arrays.asList("-=x", "-a"), cmd.getArgList());
+    }
 }

@@ -162,7 +162,8 @@ public class PosixParser extends Parser
 
     /**
      * Adds the current <code>value</code> to the processed tokens list. When
-     * stopping at the first non-option and the last option takes no value, it
+     * stopping at the first non-option and there is no last option or it takes
+     * no value, it
      * first adds the special token "<b>--</b>" and makes
      * {@link #flatten(Options, String[], boolean) flatten} copy the remaining
      * arguments unprocessed.

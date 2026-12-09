@@ -328,7 +328,12 @@ public class DefaultParser implements CommandLineParser
         {
             final String name = t.substring(0, eq);
             final String value = t.substring(eq + 1);
-            if (name.length() <= 1)
+            if (name.isEmpty())
+            {
+                // "-=value" names no option, even when an option is named ""
+                handleUnknown(token);
+            }
+            else if (name.length() == 1)
             {
                 final Option option = options.getOption(name);
                 if (option != null && option.acceptsArg())
