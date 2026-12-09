@@ -741,3 +741,56 @@ class CommonsMathHarvest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class InPlaceLeaf(unittest.TestCase):
+    """§17.12: an in-place leaf may change a class of the original inside, never what callers,
+    subclasses and other nodes see."""
+
+    def test_in_place_rules(self):
+        import re
+        tmp = tempfile.mkdtemp(prefix="architect-inplace-")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        code, out = demo(tmp)
+        run = Run(out["final"]["dir"])
+        ins = machine.inputs(run)
+        tree = run.tree()
+        nid = sorted(n for n, v in tree["nodes"].items() if v["status"] == "leaf")[0]
+        rel = "org/apache/commons/lang3/StringUtils.java"
+        src = read(os.path.join(ins["sources"], rel))
+
+        def build(text):
+            d = tempfile.mkdtemp(dir=tmp)
+            os.makedirs(os.path.dirname(os.path.join(d, "src", rel)))
+            write(os.path.join(d, "src", rel), text)
+            r = subprocess.run(["javac", "-nowarn", "-encoding", "UTF-8", "--release", "8", "-Xlint:-options",
+                                "-cp", ins["jar"], "-d", os.path.join(d, "classes"), os.path.join(d, "src", rel)],
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr[-2000:])
+            return os.path.join(d, "classes")
+        owned = ["org.apache.commons.lang3.StringUtils"]
+        # a new private helper changes nothing anyone outside sees
+        ok = src.replace("public class StringUtils {", "public class StringUtils {\n    private static int helper() { return 1; }", 1)
+        v = machine._in_place(run, ins, tree, nid, build(ok), owned)
+        self.assertEqual([x for x in v if "glue rewrites" not in x], [])     # the demo's glue rewrites StringUtils
+        # removing a public method, or narrowing it, is refused
+        m = re.search(r"\n    public static String reverse\(final String str\) \{.*?\n    \}\n", src, re.S)
+        gone = src[:m.start()] + "\n" + src[m.end():]
+        v = machine._in_place(run, ins, tree, nid, build(gone), owned)
+        self.assertTrue(any("reverse(Ljava/lang/String;)Ljava/lang/String;" in x for x in v), v)
+        narrowed = src.replace("public static String reverse(final String str)", "static String reverse(final String str)", 1)
+        v = machine._in_place(run, ins, tree, nid, build(narrowed), owned)
+        self.assertTrue(any("reverse(" in x for x in v), v)
+        # a public constant other classes may have inlined keeps its value
+        const = src.replace('public static final String EMPTY = "";', 'public static final String EMPTY = "x";', 1)
+        self.assertNotEqual(const, src)
+        v = machine._in_place(run, ins, tree, nid, build(const), owned)
+        self.assertTrue(any(".EMPTY: a constant" in x for x in v), v)
+        # an entry of the run's boundary that is not this node's may not change
+        other = sorted(set(run.boundary()["entries"]) - set(tree["nodes"][nid]["interface"]))[0]
+        name = other.split("(")[0].rsplit(".", 1)[-1]
+        changed = re.sub(r"(public static String " + name + r"\([^)]*\) \{)", r"\1\n        if (false) { return null; }\n        int unused = 1;",
+                         src, count=1)
+        self.assertNotEqual(changed, src)
+        v = machine._in_place(run, ins, tree, nid, build(changed), owned)
+        self.assertTrue(any("boundary entry outside" in x for x in v), v)

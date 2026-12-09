@@ -93,6 +93,14 @@ above: a leaf that replaces an adapter may not make an entry costlier than the a
 old code behind it were), **contract** (the node's frozen oracle on HotSpot),
 **end-to-end** (as above), and the **ratchet** (the node's grade may not drop).
 
+**In-place leaf (DESIGN.md §17.12).** A leaf's sources may be whole classes of the original
+(same file names and packages, for example `DefaultParser.java`). The node then owns those classes
+and may change them freely inside. It must keep every public and protected member, the class's
+supertypes, what other code of the program uses, and the bytecode of boundary entries that belong
+to other nodes. Prefer this to extraction when the design you want edits the original classes:
+it adds no indirection and keeps hooks where they were. List every class the files produce under
+`classes`; `check` shows the owned ones under `leaf_shape.owns`.
+
 **Calling refactored code: settled entries (DESIGN.md §5.2a).** A leaf, a `direct` witness and
 glue may call a static boundary entry that another part of the tree has finished, such as
 `FastMath.exp` once FastMath's split and its leaves are frozen, instead of copying its code.
