@@ -39,8 +39,8 @@ final class Required {
     /**
      * Records that the option was seen. Its key (when the option is required) and its group
      * (when the group is required; found by {@code equals}, which for {@link OptionGroup} is
-     * identity) are no longer expected, and the option becomes its group's selection, which throws AlreadySelectedException when another option of the
-     * group was selected.
+     * identity) are no longer expected, and the option becomes its group's selection, which
+     * throws AlreadySelectedException when another option of the group was selected.
      */
     static void update(final Options options, final Option option, final List<Object> expected)
             throws AlreadySelectedException {
