@@ -43,4 +43,48 @@
       </plugin>
     </plugins>
   </build>
+  <profiles>
+    <!-- Branch coverage (OpenClover) and mutation testing (PIT), both Apache-2.0:
+           mvn -P quality clover:setup test clover:clover               target/site/clover/clover.xml
+           mvn -P quality test-compile org.pitest:pitest-maven:mutationCoverage   target/pit-reports
+         tools/quality.py runs both and checks them against TARGET.md's goals 9 and 10. -->
+    <profile>
+      <id>quality</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.openclover</groupId>
+            <artifactId>clover-maven-plugin</artifactId>
+            <version>5.1.1</version>
+            <configuration>
+              <generateXml>true</generateXml>
+              <generateHtml>false</generateHtml>
+            </configuration>
+          </plugin>
+          <plugin>
+            <groupId>org.pitest</groupId>
+            <artifactId>pitest-maven</artifactId>
+            <version>1.30.2</version>
+            <configuration>
+              <targetClasses>
+                <param>org.apache.commons.cli.*</param>
+              </targetClasses>
+              <targetTests>
+                <param>org.apache.commons.cli.*</param>
+              </targetTests>
+              <mutators>
+                <mutator>STRONGER</mutator>
+              </mutators>
+              <outputFormats>
+                <param>XML</param>
+                <param>HTML</param>
+              </outputFormats>
+              <timestampedReports>false</timestampedReports>
+              <threads>4</threads>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>

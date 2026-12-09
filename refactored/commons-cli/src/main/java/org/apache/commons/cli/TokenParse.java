@@ -170,16 +170,13 @@ final class TokenParse {
         } else {
             final String name = t.substring(0, eq);
             final String value = t.substring(eq + 1);
-            if (name.length() == 1) {
+            if (name.length() <= 1) {
                 final Option option = options.getOption(name);
                 if (option != null && option.acceptsArg()) {
                     takeWith(option, value);
                 } else {
                     unknown(token);
                 }
-            } else if (name.isEmpty()) {
-                // "-=value": the original fails here, reading the first character of an empty name
-                throw new StringIndexOutOfBoundsException("begin 0, end 1, length 0");
             } else if (Tokens.isJavaProperty(options, name)) {
                 take(options.getOption(name.substring(0, 1)));
                 current.addValueForProcessing(name.substring(1));

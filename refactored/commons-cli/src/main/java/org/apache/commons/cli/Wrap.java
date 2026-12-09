@@ -28,7 +28,7 @@ final class Wrap {
             if (pos == -1) {
                 return sb.append(rest).toString();
             }
-            if (rest.length() > width && pos == indent - 1) {
+            if (pos == indent - 1) {
                 pos = width;   // only the padding before the first blank: cut the word instead
             }
             sb.append(rtrim(rest.substring(0, pos))).append(newLine);
@@ -36,8 +36,8 @@ final class Wrap {
     }
 
     /** Where the line starting at `start` breaks: after a new line or a tab within the width,
-     *  -1 when the rest fits, else at the last blank (' ', '\n', '\r') within the width, else
-     *  after `width` characters (-1 if that is the end). */
+     *  -1 when the rest fits, else at the last blank (' ', '\n', '\r') within the width (not
+     *  at `start`), else after `width` characters. */
     static int wrapPos(final String text, final int width, final int start) {
         int pos = text.indexOf('\n', start);
         if (pos != -1 && pos <= width) {
@@ -50,17 +50,13 @@ final class Wrap {
         if (start + width >= text.length()) {
             return -1;
         }
-        for (pos = start + width; pos >= start; --pos) {
+        for (pos = start + width; pos > start; --pos) {
             final char c = text.charAt(pos);
             if (c == ' ' || c == '\n' || c == '\r') {
-                break;
+                return pos;
             }
         }
-        if (pos > start) {
-            return pos;
-        }
-        pos = start + width;
-        return pos == text.length() ? -1 : pos;
+        return start + width;
     }
 
     /** n spaces; NegativeArraySizeException for a negative n. */
@@ -70,7 +66,7 @@ final class Wrap {
 
     /** The text without trailing whitespace; null and "" unchanged. */
     static String rtrim(final String s) {
-        if (s == null || s.isEmpty()) {
+        if (s == null) {
             return s;
         }
         int end = s.length();

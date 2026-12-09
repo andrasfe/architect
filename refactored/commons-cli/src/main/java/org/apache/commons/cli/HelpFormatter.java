@@ -17,11 +17,8 @@
 
 package org.apache.commons.cli;
 
-import java.io.BufferedReader;
-import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.Serializable;
-import java.io.StringReader;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -679,10 +676,7 @@ public class HelpFormatter
         // each row: the column padded to the widest, the description wrapped under the description column
         for (int i = 0; i < optList.size(); i++) {
             final StringBuilder row = new StringBuilder(left.get(i));
-            if (row.length() < max) {
-                row.append(createPadding(max - row.length()));
-            }
-            row.append(dpad);
+            row.append(createPadding(max - row.length())).append(dpad);
             if (optList.get(i).getDescription() != null) {
                 row.append(optList.get(i).getDescription());
             }
@@ -708,9 +702,6 @@ public class HelpFormatter
     protected StringBuffer renderWrappedText(StringBuffer sb, int width, 
                                              int nextLineTabStop, String text)
     {
-        if (text == null) {
-            throw new NullPointerException("text");
-        }
         return sb.append(Wrap.wrap(text, width, nextLineTabStop, String.valueOf(getNewLine())));
     }
 
@@ -723,32 +714,19 @@ public class HelpFormatter
      * @param nextLineTabStop The position on the next line for the first tab.
      * @param text The text to be rendered.
      */
-    private Appendable renderWrappedTextBlock(StringBuffer sb, int width, int nextLineTabStop, String text)
+    private void renderWrappedTextBlock(StringBuffer sb, int width, int nextLineTabStop, String text)
     {
-        try
+        // the lines as BufferedReader.readLine reads them: a final line terminator ends no extra line
+        final String[] lines = text.split("\r\n|\r|\n", -1);
+        final int n = lines[lines.length - 1].isEmpty() ? lines.length - 1 : lines.length;
+        for (int i = 0; i < n; i++)
         {
-            BufferedReader in = new BufferedReader(new StringReader(text));
-            String line;
-            boolean firstLine = true;
-            while ((line = in.readLine()) != null)
+            if (i > 0)
             {
-                if (!firstLine)
-                {
-                    sb.append(getNewLine());
-                }
-                else
-                {
-                    firstLine = false;
-                }
-                renderWrappedText(sb, width, nextLineTabStop, line);
+                sb.append(getNewLine());
             }
+            renderWrappedText(sb, width, nextLineTabStop, lines[i]);
         }
-        catch (IOException e) //NOPMD
-        {
-            // cannot happen
-        }
-
-        return sb;
     }
 
     /**
