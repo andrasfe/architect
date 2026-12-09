@@ -60,7 +60,7 @@ import os
 
 from architect import architecture, canon, concerns, quality
 
-VERSION = "target-1"
+VERSION = "target-2"
 CODE = __import__("hashlib").sha256(open(__file__, "rb").read()).hexdigest()[:12] + quality.CODE   # caches follow the code
 DESIGN_GOALS = ("live_cc", "max_cc", "classes", "forwarders", "clone_groups", "lcom4_over_1", "old_live_cc",
                 "entries_costlier", "api_removed", "hooks_bypassed", "modules")
@@ -101,11 +101,10 @@ def validate(t):
         v = t.get(k, {})
         if not isinstance(v, dict) or not all(isinstance(a, str) and isinstance(r, str) and r.strip() for a, r in v.items()):
             p.append(f"{k}: an object of member pattern -> reason (a reason may not be empty)")
-    for pat in sorted(t.get("exempt", {}) if isinstance(t.get("exempt", {}), dict) else ()):
-        head = pat.split("(", 1)[0]
-        if "." not in head or any(ch in head for ch in "*?["):
-            p.append(f"exempt: {pat}: name one method (Class.method, a descriptor pattern may follow), not a pattern "
-                     "of classes or methods")
+    for name in sorted(t.get("exempt", {}) if isinstance(t.get("exempt", {}), dict) else ()):
+        head = name.split("(", 1)[0]
+        if "." not in head or "(" not in name or any(ch in name for ch in "*?"):
+            p.append(f"exempt: {name}: name one method exactly, with its descriptor (pkg.Class.m(I)V); no patterns")
     rm = t.get("round_margin", {})
     if not isinstance(rm, dict):
         p.append("round_margin: an object of goal -> share")
@@ -305,10 +304,28 @@ def free_clinit(ix, cc, c):
     make every getter of its class look costlier (the Commons CLI rounds, §17.13)."""
     for sig, meth in ix.get(c, {}).get("methods", {}).items():
         if sig.startswith("<clinit>"):
-            return cc.get(c, {}).get(sig, [1, 0])[0] == 1 and all(op not in ("indy", "monitorenter") and
-                       (not op.startswith("invoke") or owner.startswith("java."))
-                       for op, owner, _, _ in meth["insns"])
+            return cc.get(c, {}).get(sig, [1, 0])[0] == 1 and all(_constant_insn(c, i) for i in meth["insns"])
     return False
+
+
+# JDK code that can call back into the program or load code: never part of a "constant"
+_CALLBACKS = ("java.lang.Class", "java.lang.ClassLoader", "java.util.ServiceLoader", "java.lang.reflect.",
+              "java.lang.invoke.", "java.lang.Thread", "java.lang.System", "java.lang.Runtime")
+
+
+def _constant_insn(c, insn):
+    op, owner, name, _ = insn
+    if op in ("indy", "monitorenter"):
+        return False
+    own = owner == c or owner.startswith(c + "$")
+    if op.startswith("invoke"):
+        return (own and name == "<init>") or (owner.startswith(("java.lang.", "java.util.")) and
+                                              not owner.startswith(_CALLBACKS) and name != "sort")
+    if op.startswith("ldc"):
+        return True                       # a class literal loads no code and runs no initialiser
+    if owner:                             # fields, new, arrays, casts: the class's own or the JDK's
+        return own or owner.startswith(("java.lang.", "java.util.", "[")) and not owner.startswith(_CALLBACKS)
+    return True
 
 
 def _entry_costs(m, entries):
@@ -378,11 +395,11 @@ def design_values(t, ms, boundary):
     ex = t.get("exempt", {})
     # exempt methods (a stated reason each, §17.13) are left out of the method-level goals of
     # the hybrid; the original's values, which "original" budgets stand for, keep them
-    ccs = [x for x in n.get("cc_live", []) if not _match(x[1], ex)]
+    ccs = [x for x in n.get("cc_live", []) if x[1] not in ex]
     top = ccs[0] if ccs else ([1, None] if n["live_methods"] else [0, None])
     max_budget = budget("max_cc", so["max_cc"])
-    fwd = [x for x in n["forwarders"] if not _match(x, ex)]
-    groups = [g for g in ([x for x in g if not _match(x, ex)] for g in n["clones"]) if len(g) > 1]
+    fwd = [x for x in n["forwarders"] if x not in ex]
+    groups = [g for g in ([x for x in g if x not in ex] for g in n["clones"]) if len(g) > 1]
     out = {
         "live_cc": (sn["live_cc"], budget("live_cc", so["live_cc"]), []),
         # past its budget, max_cc's distance counts every method over it (summed excess), so
@@ -454,7 +471,7 @@ def ratchet(before, after, margin=None, start=None):
         elif not x["met"] and g["value"] > x["value"]:
             out.append(f"target: {g['goal']} is over its budget {g['budget']} and rose from {x['value']} to {g['value']}"
                        + (f": {', '.join(map(str, g['detail'][:3]))}" if g["detail"] else ""))
-        elif not x["met"] and not g["met"] and g["value"] == x["value"] and g["over"] > x["over"]:
+        elif not x["met"] and not g["met"] and g["over"] > x["over"] and g["goal"] == "max_cc":
             out.append(f"target: {g['goal']} is over its budget {g['budget']} and its summed excess rose from "
                        f"{x['over']} to {g['over']}" + (f": {', '.join(map(str, g['detail'][:3]))}" if g["detail"] else ""))
     return out

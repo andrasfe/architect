@@ -117,6 +117,20 @@ def rewrite_methods(source, methods):
     return source
 
 
+REWRITER = __import__("hashlib").sha256(open(__file__, "rb").read()).hexdigest()[:12]   # rewrite_methods lives here
+_SHA = {}
+
+
+def _sha_file(p):
+    """sha256 of a file, remembered per process by path, size and mtime (compile_hybrid's key
+    reads every rewritten source on every call)."""
+    st = os.stat(p)
+    k = (p, st.st_size, st.st_mtime_ns)
+    if k not in _SHA:
+        _SHA[k] = canon.sha256_file(p)
+    return _SHA[k]
+
+
 def compile_hybrid(cache, base_jar, sources_dir, plan):
     """Compile the new and rewritten classes of a hybrid.
 
@@ -124,17 +138,13 @@ def compile_hybrid(cache, base_jar, sources_dir, plan):
     Returns (classes_dir, {class name: sha256 of its class file}). The directory is keyed by
     the digest of everything that went in, so the same plan is compiled once.
     """
-    # the key holds the text that is compiled (each rewritten class as rewritten), not only
-    # the plan: a cache that outlives a change of the sources or of rewrite_methods must not
-    # hand back classes compiled from other text
-    texts = {}
-    for cls, methods in sorted(plan["rewrites"].items()):
-        rel = cls.replace(".", "/") + ".java"
-        with open(os.path.join(sources_dir, rel), encoding="utf-8") as f:
-            texts[rel] = rewrite_methods(f.read(), methods)
-    ins = {"jar": canon.sha256_file(base_jar), "javac": java_version(),
-           "sources": sorted([os.path.basename(s), canon.sha256_file(s)] for s in plan["sources"]),
-           "rewritten": {r: canon.sha256_text(t) for r, t in texts.items()}}
+    # the key holds what is compiled: each rewritten class's source file by content (and the
+    # rewriter's version), not only the plan, so a cache that outlives a change of the sources
+    # or of rewrite_methods never hands back classes compiled from other text
+    srcs_of = {cls: os.path.join(sources_dir, cls.replace(".", "/") + ".java") for cls in plan["rewrites"]}
+    ins = {"jar": _sha_file(base_jar), "javac": java_version(), "rewriter": REWRITER,
+           "sources": sorted([os.path.basename(s), _sha_file(s)] for s in plan["sources"]),
+           "rewrites": {c: [_sha_file(srcs_of[c]), m] for c, m in sorted(plan["rewrites"].items())}}
     key = canon.digest_obj(ins)[:20]
     out = os.path.join(cache, "hybrids", key)
     classes = os.path.join(out, "classes")
@@ -143,8 +153,10 @@ def compile_hybrid(cache, base_jar, sources_dir, plan):
         shutil.rmtree(work, ignore_errors=True)
         os.makedirs(os.path.join(work, "classes"))
         srcs = list(plan["sources"])
-        for rel, text in texts.items():
-            dst = os.path.join(work, "src", rel)
+        for cls, methods in sorted(plan["rewrites"].items()):
+            with open(srcs_of[cls], encoding="utf-8") as f:
+                text = rewrite_methods(f.read(), methods)
+            dst = os.path.join(work, "src", cls.replace(".", "/") + ".java")
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             with open(dst, "w", encoding="utf-8") as f:
                 f.write(text)
@@ -377,6 +389,43 @@ def _canonical_offsets(lines):
     return out
 
 
+# the bootstraps javac emits for lambdas, method references and string concatenation; their
+# behaviour is the JDK's and fixed, so the code they run is the handles among their arguments
+INDY_BOOTSTRAPS = ("java.lang.invoke.LambdaMetafactory.metafactory", "java.lang.invoke.LambdaMetafactory.altMetafactory",
+                   "java.lang.invoke.StringConcatFactory.makeConcatWithConstants",
+                   "java.lang.invoke.StringConcatFactory.makeConcat")
+_HANDLE_OP = {"invokeStatic": "invokestatic", "invokeVirtual": "invokevirtual", "invokeInterface": "invokeinterface",
+              "invokeSpecial": "invokespecial", "newInvokeSpecial": "invokespecial", "getStatic": "getstatic",
+              "putStatic": "putstatic", "getField": "getfield", "putField": "putfield"}
+_BOOTSTRAPS = {}
+
+
+def _bootstraps(path):
+    """{bootstrap index: (bootstrap method 'owner.name', [(REF kind, owner, member, desc)] of
+    its method-handle arguments)} of one class file (javap -v), kept by content."""
+    key = canon.sha256_file(path)
+    if key not in _BOOTSTRAPS:
+        rc, out = _run(["javap", "-v", "-p", path])
+        if rc:
+            raise GateError(f"javap failed on {path}:\n{out}")
+        table, cur = {}, None
+        parts = out.split("\nBootstrapMethods:\n", 1)
+        for line in (parts[1].splitlines() if len(parts) == 2 else []):
+            st = line.strip()
+            if line and not line.startswith(" "):
+                break
+            m = re.match(r"^(\d+): #\d+ REF_\w+ (\S+?):", st)
+            if m and line.startswith("  ") and not line.startswith("   "):
+                cur = int(m.group(1))
+                table[cur] = (m.group(2).replace("/", "."), [])
+                continue
+            h = re.match(r"^#\d+ REF_(\w+) (\S+?)\.([\w$<>]+):(\S+)$", st)
+            if h and cur is not None:
+                table[cur][1].append((h.group(1), h.group(2).replace("/", "."), h.group(3), h.group(4)))
+        _BOOTSTRAPS[key] = table
+    return _BOOTSTRAPS[key]
+
+
 def references(classes_dir, cls, methods=None, typed=False):
     """What a class's bytecode refers to, as {(method, owner, member)}: invocations, field
     accesses, `new`, casts, instanceof and class constants (ldc). `member` is the method or
@@ -384,7 +433,8 @@ def references(classes_dir, cls, methods=None, typed=False):
     'name(desc)ret') only those methods are looked at. With `typed`, each is
     (method, owner, member, op) and a method's member carries its descriptor ('exp(D)D'),
     so one overload can be told from another."""
-    out = _javap(os.path.join(classes_dir, cls.replace(".", os.sep) + ".class"))
+    path = os.path.join(classes_dir, cls.replace(".", os.sep) + ".class")
+    out = _javap(path)
     refs, current, sig_next = set(), None, False
     for line in out.splitlines():
         s = line.strip()
@@ -404,7 +454,18 @@ def references(classes_dir, cls, methods=None, typed=False):
             continue
         op, kind, target = m.groups()
         if kind == "InvokeDynamic":
-            refs.add((current, "java.lang.invoke.<indy>", ""))
+            # a lambda, method reference or string concatenation: what it calls is in the
+            # bootstrap table, so every method handle among the bootstrap's arguments counts as
+            # a reference (a leaf cannot call old code through Old::m unseen). The bootstrap
+            # itself is the JDK's and fixed; any other bootstrap is reported as <indy> and is
+            # not admitted.
+            bsm, handles = _bootstraps(path).get(int(target.lstrip("#").split(":", 1)[0]), ("?", []))
+            if bsm not in INDY_BOOTSTRAPS:
+                refs.add((current, "java.lang.invoke.<indy>", bsm) + (("invokedynamic",) if typed else ()))
+                continue
+            for ref_kind, h_owner, h_member, h_desc in handles:
+                refs.add((current, h_owner, h_member + (h_desc if typed else "")) +
+                         ((_HANDLE_OP.get(ref_kind, "invokestatic"),) if typed else ()))
             continue
         if op.startswith("ldc") and kind != "class":
             continue                     # a string or number constant

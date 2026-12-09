@@ -1356,6 +1356,11 @@ public class L {
                                           "round_margin": {"live_cc": 0.02}, "negative_control": 5}), [])
         self.assertTrue(target.validate({"exempt": {"p.*.sumA([I)I": "x"}}))
         self.assertTrue(target.validate({"exempt": {"p.Api.sum*": "x"}}))
+        self.assertTrue(target.validate({"exempt": {"p.Api.sum(*": "every overload"}}))
+        self.assertTrue(target.validate({"exempt": {"p.Api.sum": "no descriptor"}}))
+        # value falls but the summed excess rises: one hot method split into several hot ones
+        self.assertTrue(target.ratchet(target.goals({"max_cc": (20, 10, [], [20, 11])}),
+                                       target.goals({"max_cc": (19, 10, [], [19, 19, 19])})))
         self.assertTrue(target.validate({"exempt": {"p.Api.sumA([I)I": ""}}))
         self.assertTrue(target.validate({"round_margin": {"thin_entries": 0.1}}))
         orig = {"live_cc": 100, "max_cc": 10, "classes": 5, "forwarders": 1, "clone_groups": 0, "lcom4_over_1": 2}
@@ -1398,6 +1403,28 @@ public class L {
         cc2 = architecture.cc_index(self.cache, out2)
         self.assertTrue(target.free_clinit(ix2, cc2, "k.K"))
         self.assertFalse(target.free_clinit(ix2, cc2, "k.L"))      # it branches
+
+
+    def test_lambdas_and_method_references(self):
+        """A method reference's target is only in the bootstrap table: it counts as a reference,
+        so a leaf cannot call old code through Old::m unseen. javac's lambda and string
+        concatenation bootstraps are admitted; the lambda body is the class's own code."""
+        from architect import gates, hotspot
+        out = self._compile(self.d, {"q.Old": "package q;\npublic class Old { public static String m(String s) { return s; } }",
+                                     "q.New": """package q;
+public class New {
+    public java.util.function.Function<String, String> f() { return Old::m; }
+    public java.util.function.Supplier<String> g(int x) { return () -> "n" + x; }
+}"""})
+        refs = hotspot.references(out, "q.New", typed=True)
+        self.assertIn(("f()Ljava/util/function/Function;", "q.Old", "m(Ljava/lang/String;)Ljava/lang/String;",
+                       "invokestatic"), refs)
+        self.assertFalse([r for r in refs if r[1] == "java.lang.invoke.<indy>"])
+        v = gates.references_only(self.cache, out, ["q.New"], {"q.New"}, what="a leaf")
+        self.assertEqual(v["status"], "fail")
+        self.assertTrue(any("q.Old" in x for x in v["violations"]), v)
+        self.assertEqual(gates.references_only(self.cache, out, ["q.New"], {"q.New", "q.Old"}, what="a leaf")["status"],
+                         "pass")
 
 
 class Perturb(unittest.TestCase):

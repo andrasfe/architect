@@ -250,7 +250,8 @@ def judge(cache, refs, allowed, what="code", entry=None):
     bad, uses = [], set()
     for cls, method, owner, member, op in refs:
         if owner == "java.lang.invoke.<indy>":
-            bad.append(f"{cls}.{method}: invokedynamic is not allowed in {what} in this slice")
+            bad.append(f"{cls}.{method}: invokedynamic with bootstrap {member or '?'} is not admitted in {what}: "
+                       "only javac's lambda, method-reference and string-concatenation bootstraps are")
         elif (owner, member.split("(")[0]) in REFLECTIVE or owner.startswith(REFLECTIVE_OWNERS):
             bad.append(f"{cls}.{method}: uses {owner}.{member.split('(')[0]} (reflection or dynamic loading), "
                        f"which {what} may not use")

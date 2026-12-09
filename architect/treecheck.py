@@ -22,7 +22,7 @@ import subprocess
 
 from architect import architecture, canon, concerns, hotspot
 
-VERSION = "treecheck-1"
+VERSION = "treecheck-1"   # also seeds the perturbations: changing it redraws every variant
 RUNNER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "suite", "SuiteRunner.java")
 
 
@@ -381,14 +381,17 @@ def _tree_digest(d):
                                    for dp, _, fs in os.walk(d) for f in fs))
 
 
-def negative_control(run, ins, odir, tree_dir, tree_classes, groups, orig, seeds, obs, n=3):
+def negative_control(run, ins, odir, tree_dir, tree_classes, groups, tree_now, tree_failing, seeds, obs, n=3):
     """Plant bugs in the tree's own new or changed code and check that the tree's checks catch
     them (§17.13): a self-test of check-tree, since a check that cannot fail proves nothing.
-    Sites are operators on source lines of changed methods (adequacy.sites), drawn with the
-    run's seed; each mutant is the tree with that one token swapped. It is caught when a root
-    fails or a root case differs from the original, or else when a perturbed case
-    (`seeds` rounds) does. Fails when no viable mutant is caught; the uncaught ones are
-    listed (an equivalent mutant can survive, so one survivor alone is not a failure)."""
+    Sites are operators on source lines of every changed or new method (adequacy.sites),
+    whether root entries reach it or not, drawn with the run's seed; each mutant is the tree
+    with that one token swapped. It is caught when a root fails that passes on the tree
+    (`tree_failing` aside), or a root case's outcome differs from the tree's own (`tree_now`),
+    or else when a perturbed case (`seeds` rounds) differs from the original. Outcomes outside
+    the roots' domain never count. Fails when no viable mutant is caught, or none of the
+    sites compiles; the uncaught ones are listed (an equivalent mutant can survive, so one
+    survivor alone is not a failure). Skipped only when the tree changed no method."""
     from architect import adequacy, assemble, machine
     if n <= 0:
         return {"status": "skipped", "planted": 0}
@@ -397,11 +400,11 @@ def negative_control(run, ins, odir, tree_dir, tree_classes, groups, orig, seeds
     subs, memo = architecture._subtypes(ix), {}
     changed = changed_methods(run, ins, tree_classes)
     entries = sorted({c[1] for _, cs, _ in groups for c in cs})
-    by_method = {}
+    by_method = {m: set() for m in changed}
     for e in entries:
         if concerns.split_mid(e)[0] in ix:
             for x in architecture.closure(ix, subs, [e], memo) & changed:
-                by_method.setdefault(x, set()).add(e)
+                by_method[x].add(e)
     lines, ranges = {}, {}
     for mid in sorted(by_method):
         c, sig = concerns.split_mid(mid)
@@ -421,6 +424,7 @@ def negative_control(run, ins, odir, tree_dir, tree_classes, groups, orig, seeds
     rnd = random.Random(f"{run.config['seed']}:{VERSION}:negative-control")
     rnd.shuffle(sites)
     roots = run.roots()
+    tdig = _tree_digest(tree_classes)
     out, tried = [], 0
     for rel, off, a, b in sites:
         if len(out) >= n or tried >= 10 * n:
@@ -429,7 +433,7 @@ def negative_control(run, ins, odir, tree_dir, tree_classes, groups, orig, seeds
         text = texts[rel]
         mtext = text[:off] + b + text[off + len(a):]
         key = canon.digest_obj([VERSION, "neg", rel, mtext, hotspot.java_version(),
-                                _tree_digest(tree_classes)])[:20]
+                                tdig])[:20]
         mdir = os.path.join(run.cache, "negative-control", key)
         if not os.path.isdir(mdir):
             tmp = f"{mdir}.part{os.getpid()}"
@@ -462,19 +466,20 @@ def negative_control(run, ins, odir, tree_dir, tree_classes, groups, orig, seeds
         for rid, st in sorted(roots["statements"].items(), key=lambda kv: (len(kv[0]), kv[0])):
             cs = [c for c in gen.get((st.get("oracle_class", roots["oracle_class"]), machine.stmt_cases(st)), [])
                   if c[1] in st["entries"]]
-            if cs and hotspot.summarize(cs, {c[0]: now[c[0]] for c in cs}, run.config["seed"], rid)["status"] != "pass":
+            if rid not in tree_failing and cs and \
+                    hotspot.summarize(cs, {c[0]: now[c[0]] for c in cs}, run.config["seed"], rid)["status"] != "pass":
                 failing.append(rid)
-        cmp = hotspot.compare(cases, {c[0]: orig[c[0]] for c in cases}, now)
+        cmp = hotspot.compare(cases, {c[0]: tree_now[c[0]] for c in cases}, now)
         if failing:
             rec["caught_by"], rec["roots"] = "roots", failing
         elif cmp["status"] != "same":
             rec["caught_by"] = "comparison"
         else:
             d = differential(run, ins, odir, mcls, groups, seeds, obs, reach=reach, tree_cp=[mcls, tree_classes],
-                             tag="neg-diff") if seeds else {"differences": 0, "outside": 0}
-            rec["caught_by"] = "differential" if d["differences"] or d["outside"] else None
+                             tag="neg-diff") if seeds and reach else {"differences": 0}
+            rec["caught_by"] = "differential" if d["differences"] else None
         out.append(rec)
     caught = [r for r in out if r["caught_by"]]
-    status = "skipped" if not out else ("pass" if caught else "fail")
+    status = "skipped" if not changed else ("pass" if caught else "fail")
     return {"status": status, "planted": len(out), "caught": len(caught), "sites": len(sites),
             "uncaught": [r for r in out if not r["caught_by"]], "mutants": out}

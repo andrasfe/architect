@@ -1255,6 +1255,7 @@ def _candidate_tree(run, node, p, rel, reuse_ok=False, survive=True):
     tree = canon.json.loads(canon.json.dumps(run.tree()))
     n = tree["nodes"][node]
     n["status"] = "frozen"
+    n.pop("vetoed", None)
     n["glue"] = {"sources": [f"{rel}/{s}" for s in p["glue"]["sources"]], "classes": p["glue"]["classes"],
                  "rewrites": p["glue"].get("rewrites", {})}
     n["split"] = {"children": sorted(p["children"])}
@@ -2123,10 +2124,12 @@ def _architecture(run, ins, tree, classes, g, split=None, node=None):
         except (hotspot.GateError, concerns.ScanError) as e:
             raise Rejected("target", str(e))
         start = round_start(run)
-        if node is not None and vetoed(run, node):
+        if node is not None and vetoed(run, node) and start is not None:
             # the step that replaces vetoed code is measured against the start of the round, not
             # against the vetoed code whose numbers the review rejected (§17.13)
-            bad = target.ratchet([x for x in ga], ga, t.get("round_margin"), start)
+            began = [dict(x, value=start[x["goal"]], met=x["budget"] is None or start[x["goal"]] <= x["budget"])
+                     for x in ga if x["goal"] in start]
+            bad = target.ratchet(began, ga, t.get("round_margin"), start)
         else:
             bad = target.ratchet(gb, ga, t.get("round_margin"), start)
         if start is not None and not any(v["status"] == "open" for v in tree["nodes"].values()):
@@ -2195,7 +2198,7 @@ def _check_leaf(run, ins, node, p, rel, res):
     if g["leaf_shape"]["uses"]:
         tree["nodes"][node]["impl"]["uses"] = g["leaf_shape"]["uses"]
         res["uses"] = {"glue": {}, "children": {node: g["leaf_shape"]["uses"]}}
-    if veto_digest(run, tree["nodes"][node]["impl"]["sources"]) in vetoes(run, node):
+    if veto_digest(run, classes, tree["nodes"][node]["impl"]["classes"]) in vetoes(run, node):
         raise Rejected("lessons", "this leaf's code was vetoed by a design review at this contract "
                                   "(`reopen --veto`); write a different implementation (§17.13)")
     _architecture(run, ins, tree, classes, g, node=node)
@@ -2384,6 +2387,7 @@ def leaf(run, node, d, c):
     tree = run.tree()
     n = tree["nodes"][node]
     old_key = next((k for k, o in run.grades()["obligations"].items() if o["node"] == node and o["kind"] in ("realizability", "contract")), None)
+    n.pop("vetoed", None)
     n["impl"] = {"kind": "leaf", "sources": [f"{rel}/{s}" for s in p["sources"]], "classes": p["classes"]}
     n["impl"]["sources"] = _copy(run, n["impl"]["sources"], f"nodes/{node}/leaf", rel, set())
     n["impl"]["source_digests"] = _digests(run, n["impl"]["sources"])
@@ -2965,11 +2969,16 @@ def round_start(run):
     reopen or revisit with a goal, when no target or wave came after it. Gate target holds the
     step that closes the round (leaves no node open) to them, so a round never ends with a
     design worse than it began with, whatever a withdrawal did in between (§17.3)."""
+    e = _round_start_entry(run)
+    return e.get("goals") if e else None
+
+
+def _round_start_entry(run):
     for e in reversed(run.log_entries()):
         if e["cmd"] in ("target", "extend"):
             return None
         if e["cmd"] in ("reopen", "revisit") and "goal" in e:
-            return e.get("goals")
+            return e
     return None
 
 
@@ -3043,23 +3052,30 @@ def reopen(run, node, goal=None, veto=None):
             raise Rejected("syntax", "a veto states its reason")
         if goal is not None:
             raise Rejected("syntax", "a veto reopens for the review's reason, not toward a goal: give one of them")
-        if round_start(run) is None:
+        began = _round_start_entry(run)
+        if began is None:
             raise Rejected("state", "a veto is for code accepted in an improvement round: no round is on record "
                                     "since the last target or wave")
+        last = next((e for e in reversed(run.log_entries()) if e["cmd"] == "leaf" and e["node"] == node), None)
+        if last is None or last["step"] <= began["step"] or not n["impl"].get("classes"):
+            raise Rejected("state", f"a veto is for a leaf accepted in the current improvement round; {node}'s "
+                                    "code was not")
         t, _ = target.adopted(run)
         if run.budget().get("improvements", 0) >= t["rounds"]:
             raise Rejected("budget", f"the target's {t['rounds']} improvement rounds are used")
-        digest = veto_digest(run, n["impl"]["sources"])
+        digest = veto_digest(run, build(run, inputs(run), tree)[0], n["impl"]["classes"])
         key = contract_key(run, tree, node)
         les = run.lessons(key)
         les["nogoods"].append({"digest": digest, "kind": "veto", "node": node, "why": veto})
         run.write(f"lessons/{key}.json", les)
         entry = {"cmd": "reopen", "node": node, "veto": veto, "digest": digest}
+        n["vetoed"] = True
     else:
         if goal is None:
             raise Rejected("syntax", "reopen names the unmet goal of the round (--goal) or a review's veto (--veto)")
         gap_now, values = _improvement_round(run, goal)
         entry = {"cmd": "reopen", "node": node, "goal": goal, "gap": gap_now, "goals": values}
+        n.pop("vetoed", None)
     n["status"] = "open"
     b = run.budget()
     b["improvements"] = b.get("improvements", 0) + 1
@@ -3069,9 +3085,11 @@ def reopen(run, node, goal=None, veto=None):
     return {"result": "reopened", "node": node, **({"goal": goal} if goal else {"veto": veto}), "step": step}
 
 
-def veto_digest(run, sources):
-    """What a veto names: a leaf's code by content (its normalised sources, not their paths)."""
-    return canon.digest_obj(sorted(canon.sha256_text(canon.normalized_text(run.p(x))) for x in sources))
+def veto_digest(run, classes_dir, classes):
+    """What a veto names: a leaf's code by its bytecode (architecture._code: no constant-pool
+    indices, line numbers or local names), so a changed comment or a renamed local does not
+    bring vetoed code back."""
+    return canon.digest_obj({c: architecture._code(run.cache, classes_dir, c) for c in sorted(classes)})
 
 
 def vetoes(run, node, tree=None):
@@ -3080,11 +3098,10 @@ def vetoes(run, node, tree=None):
 
 
 def vetoed(run, node):
-    """Whether `node` is open because a review vetoed its code (the latest step about it)."""
-    for e in reversed(run.log_entries()):
-        if e.get("node") == node:
-            return e["cmd"] == "reopen" and "veto" in e
-    return False
+    """Whether `node` is open because a review vetoed its code (set by `reopen --veto` on the
+    node in tree.lock; a leaf or split at the node, or another reopen, clears it)."""
+    n = run.tree()["nodes"].get(node)
+    return bool(n and n.get("vetoed") and n["status"] == "open")
 
 
 def audit(run):

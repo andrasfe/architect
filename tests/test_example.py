@@ -536,6 +536,11 @@ class TargetDesign(unittest.TestCase):
         r = machine.submit(run, "N1", "implement")
         self.assertEqual(r["result"], "leaf", r)
         self.assertFalse(machine.vetoed(run, "N1"))
+        for other in sorted(k for k, v in run.tree()["nodes"].items() if v["status"] == "leaf" and k != "N1"):
+            with self.assertRaises(machine.Rejected):     # not accepted in this round
+                machine.reopen(run, other, veto="not this round's code")
+        v = verify.verify(run, full=True)
+        self.assertTrue(v["ok"], (v["problems"], v["notes"]))
         v = verify.verify(run, full=True)
         self.assertTrue(v["ok"], (v["problems"], v["notes"], read(run.p("runlog.jsonl"))[-3000:]))
         # a target file is never edited by hand

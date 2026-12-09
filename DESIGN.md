@@ -2918,7 +2918,8 @@ excess alone. Bringing the second-worst method under the budget did not move it,
 that did real work looked like a plateau. quality.py now lists every live method with a branch
 (`cc_live`, most complex first). Past the budget, max_cc's distance is the summed excess of every
 method over it. Gate target also rejects a step that keeps the worst method where it is but raises
-the summed excess.
+the summed excess, whatever the worst method does (splitting one hot method into several hot
+ones lowers the maximum but raises the excess).
 
 **A round may not spend a met goal's whole margin.** In one round, entry cost went from 2,913 to
 2,988 against a budget of 2,990 while max_cc fell from 14 to 8. Every step met the budget, so
@@ -2937,27 +2938,42 @@ ratchet still counts it.
 it. One split a flat dispatch arbitrarily. One replaced branches with a loop over a new array.
 Independent design reviews caught both. There are two remedies:
 
-* `exempt` in the target maps one method, named exactly with no wildcard in the class or method,
-  to a reason. That method is left out of the hybrid's max_cc, forwarders and clone groups. The
+* `exempt` in the target maps one method, named exactly with its descriptor (no patterns), to a
+  reason. That method is left out of the hybrid's max_cc, forwarders and clone groups. The
   original's values, which "original" budgets stand for, keep it. Exemptions are design decisions
   of the first target; a later one may not add any.
-* `architect reopen <leaf> --veto WHY` records a review's rejection of an accepted leaf. It is
-  allowed while an improvement round's start is on record, even when `next` says done. It is
-  charged to the target's rounds. The leaf's code, by content (normalised sources), becomes a
-  veto nogood at its contract and is rejected if submitted again. The next step at that node is
-  held to the round's start, not to the vetoed code's numbers. Judging whether a change games a
+* `architect reopen <leaf> --veto WHY` records a review's rejection of an accepted leaf. Only a
+  leaf accepted after the current improvement round began can be vetoed, even when `next` says
+  done or plateau. It is charged to the target's rounds. The leaf's code, by its bytecode
+  listings (so comments and local names do not matter), becomes a veto nogood at its contract
+  and is rejected if submitted again. The node carries a `vetoed` mark in tree.lock until a leaf
+  or split replaces it, and that step is held to the goal values at the round's start, not to
+  the vetoed code's numbers. Judging whether a change games a
   metric stays with an agent: it is the one place this loop needs judgment (§17.6).
 
 **A check that cannot fail proves nothing.** A bug planted by hand was caught by all three checks,
 but nothing ran that test routinely. check-tree now runs a negative control. It draws
 `negative_control` operator sites (default 3) with the run's seed, from source lines of methods
-the tree changed or added that root entries reach. For each one it compiles the tree with that one
-token swapped. A mutant is caught when a root fails or a case differs from the original. Failing
-that, perturbed cases on the entries that reach it can catch it. check-tree fails when no viable
-mutant is caught. Uncaught ones are listed, and REPORT.md cites the count. A single survivor can
+the tree changed or added that root entries reach. Sites come from every changed or new method, whether roots reach it or not, so code the
+roots never run shows up as uncaught. For each site it compiles the tree with that one token
+swapped. A mutant is caught when a root fails that passes on the tree, or a root case's outcome
+differs from the tree's own. Failing that, perturbed cases on the entries that reach it can catch
+it; outcomes outside the roots' domain never count. check-tree fails when no viable mutant is
+caught, or no site compiles. Uncaught ones are listed, and REPORT.md cites the count. A single survivor can
 be an equivalent mutant, so it is not a failure by itself.
 
-**Cache.** A long-lived cache gave a different set of changed entries than a fresh one. Compiled
-hybrids were keyed by the plan (which classes are rewritten, and how) rather than by the text
-compiled. They are now keyed by the text of each rewritten class as rewritten. Each process also
-builds in its own scratch directory.
+**Cache.** A long-lived cache gave a different set of changed entries than a fresh one (57 against
+56 on the Commons CLI tree; 311 changed methods against 31 on the demo). Bytecode listings
+(architecture._code), cc indexes and concern-scan indexes were keyed by the class files and a
+hand-kept VERSION string. Listings an older architect wrote under the same VERSION were served
+after the listing code changed. Their keys now include a digest of the code that writes them.
+Compiled hybrids were keyed by the plan rather than by what is compiled; they are now keyed by
+each rewritten source file's content and the rewriter's code, and each process builds in its own
+scratch directory.
+
+**Lambdas and method references in new code.** Leaves and glue may now use javac's lambda,
+method-reference and string-concatenation bootstraps (`LambdaMetafactory`, `StringConcatFactory`).
+A method reference's target appears only among the bootstrap's arguments. Every method handle
+there counts as a reference, so `Old::m` is checked like a call to `Old.m`. Any other bootstrap
+is still refused. Whether jvm2lean's model runs such code is not assumed: the model gate runs it
+and grades what it can.

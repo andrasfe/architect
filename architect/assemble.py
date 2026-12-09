@@ -494,7 +494,8 @@ def check_tree(run, d, target_file=None):
         from architect import adequacy, treecheck
         suite = treecheck.suite(run, ins, classes, t, work)
         diff = treecheck.differential(run, ins, odir, classes, groups, t.get("differential_seeds", 0), machine.observers(run))
-        neg = treecheck.negative_control(run, ins, odir, d, classes, groups, orig, t.get("differential_seeds", 0),
+        neg = treecheck.negative_control(run, ins, odir, d, classes, groups, now, {f["root"] for f in failing},
+                                         t.get("differential_seeds", 0),
                                          machine.observers(run), t.get("negative_control", 3))
         adq = None
         if t.get("min_kill") is not None or t.get("min_oracle_kill") is not None:
@@ -522,7 +523,9 @@ def check_tree(run, d, target_file=None):
                                if diff.get("not_run") else ""))
         if neg["status"] == "fail":
             problems.append(f"negative control: none of {neg['planted']} bug(s) planted in the tree's changed code was "
-                            "caught by the roots, the comparison or the perturbed cases: the checks do not reach it")
+                            "caught by the roots, the comparison or the perturbed cases: the checks do not reach it"
+                            if neg["planted"] else f"negative control: none of the {neg['sites']} site(s) in the "
+                            "tree's changed code gave a mutant that compiles")
         if adq is not None:
             for k, rate in (("min_kill", "kill_rate"), ("min_oracle_kill", "oracle_kill_rate")):
                 if t.get(k) is not None and (adq[rate] or 0) < t[k]:
