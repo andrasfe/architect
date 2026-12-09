@@ -20,6 +20,22 @@ original suite, root adequacy and dead code is in [REPORT.md](REPORT.md), which
 `architect report` generates from `architect-target.json` (the scope this tree promises,
 declared up front) and CI checks is current.
 
+## How the design evolved
+
+After the first clean version, the design was improved in measured rounds
+([ROUNDS.md](ROUNDS.md)). Round 1 compared three designs; from round 2 on, `tools/rounds.py`
+measured the tree against `design-target.json`, named the worst parts, and kept a candidate change
+only if it passed every check (the 1.4 suite, the new tests on the tree and on 1.4, and
+`architect check-tree`) and no goal got worse. Independent design reviews could veto a change the
+numbers accepted (two were undone). The rounds stopped after two rejected steps in a row and a
+review with no MUST or SHOULD finding.
+
+```sh
+python3 tools/rounds.py measure [DIR]              # goals, gap and worst parts (from the architect root's env)
+python3 tools/rounds.py accept DIR --goal G --why TEXT [--record]   # keep or reject a candidate copy
+python3 tools/rounds.py log                        # regenerate ROUNDS.md
+```
+
 ## What changed against 1.4
 
 | area | 1.4 | now |
