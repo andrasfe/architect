@@ -43,9 +43,9 @@ The first plan had more parts, but measurement and review showed them to be wors
 
 | # | goal | measure | 1.4 | now | target |
 |---|---|---|---:|---:|---:|
-| 1 | complexity callers pay | summed cost of the 148 boundary entries | 2,990 | 2,913 | ≤ 2,990 |
-| 2 | no entry much costlier | entries more than 10% costlier than in 1.4 | – | 0 (22 cheaper) | 0 |
-| 3 | small classes | median WMC | 14 | 12 | ≤ 14 |
+| 1 | complexity callers pay | summed cost of the 148 boundary entries | 2,990 | 2,988 | ≤ 2,990 |
+| 2 | no entry much costlier | entries more than 10% costlier than in 1.4 | – | 0 (17 cheaper) | 0 |
+| 3 | small classes | median WMC | 14 | 14 | ≤ 14 |
 | 4 | low coupling | median CBO | 2 | 2 | ≤ 2 |
 | 5 | no new cycles | class cycles (the one in 1.4, `OptionGroup` ↔ `AlreadySelectedException`, is public API) | 1 | 1 | ≤ 1 |
 | 6 | no dead code | removable dead methods (REPORT.md; constructors of static-only classes do not count) | 0 | see REPORT.md | 0 |
@@ -54,8 +54,9 @@ The first plan had more parts, but measurement and review showed them to be wors
 | 9 | tests reach the code | branch coverage (OpenClover, `tools/quality.py`) | – | 99.5% | ≥ 90% |
 | 10 | tests detect changes | mutation score of the tree's own tests (PIT, STRONGER, `tools/quality.py`); the roots' kill rate on mutants of 1.4 is in REPORT.md | – | 98.8% | ≥ 90% |
 | 11 | design review | independent review rounds with a MUST or SHOULD finding | – | rounds 1-7, 9, 10 and 13 found some (round 13: three cases where hooks throw undeclared exceptions or re-enter the parser); rounds 8, 11 and 12 none; round 14 found two comments and a re-entrant-parse case, now declared unsupported (README.md, "Behaviour"); rounds 15-18 found no behaviour difference (about 4 million scenarios), but false sentences in README and here, and missing tests (fixed) | the last two find none |
+| 12 | small methods | largest cyclomatic complexity of a live method, not counting `TypeHandler.createValue` (a flat dispatch over nine types, CC 10; `design-target.json` says why) | 31 | 8 | ≤ 8 (7 tried, see ROUNDS.md) |
 
-Goals 1-10 are met (goals 1-5 by `tools/measure.py`, 6 and 8 by REPORT.md, 9-10 by `tools/quality.py`). `tools/quality.py --survivors` lists the 12 surviving mutants:
+Goals 1-10 and 12 are met (goals 1-5 by `tools/measure.py`, 12 by `tools/rounds.py measure`, 6 and 8 by REPORT.md, 9-10 by `tools/quality.py`). `tools/quality.py --survivors` lists the 12 surviving mutants:
 
 * two are returns after calls that always throw in 1.4 (`TypeHandler.createDate`, `createFiles`), never reached;
 * the other 10 no test tells apart: conditions whose other outcome led to the same result on every input the reviews tried (not proven equivalent), or that matter only to subclasses that override getters or hooks, for example `rest.length() > width` in `renderWrappedText`, kept because 1.4 has it.
@@ -63,3 +64,9 @@ Goals 1-10 are met (goals 1-5 by `tools/measure.py`, 6 and 8 by REPORT.md, 9-10 
 Review rounds 17 and 18 turned six earlier survivors into tests (`Required.update`, `Option.equals`/`hashCode`, `PosixParser`, `DefaultParser`).
 
 Goal 11 decides when this is finished: review rounds continue until two in a row find nothing.
+
+Goal 12 and the numbers of goals 1-3 come from the design rounds in [ROUNDS.md](ROUNDS.md)
+(generated from `rounds.jsonl` by `tools/rounds.py log`). The rounds traded some of the margin of
+goals 1-3 for smaller methods: before them the entry cost was 2,913 (22 entries cheaper than 1.4),
+median WMC 12 and the largest method CC 14. Every step stayed within goals 1-3, and a step that
+broke one was rejected (steps 5, 6, 9, 11 and 18).

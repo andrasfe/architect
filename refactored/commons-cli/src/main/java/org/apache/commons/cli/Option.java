@@ -20,6 +20,7 @@ package org.apache.commons.cli;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Describes a single command-line option.  It maintains
@@ -631,16 +632,13 @@ public class Option implements Cloneable, Serializable
             return false;
         }
         final Option other = (Option) o;
-        return (opt == null ? other.opt == null : opt.equals(other.opt))
-                && (longOpt == null ? other.longOpt == null : longOpt.equals(other.longOpt));
+        return Objects.equals(opt, other.opt) && Objects.equals(longOpt, other.longOpt);
     }
 
     @Override
     public int hashCode()
     {
-        int result = opt != null ? opt.hashCode() : 0;
-        result = 31 * result + (longOpt != null ? longOpt.hashCode() : 0);
-        return result;
+        return 31 * Objects.hashCode(opt) + Objects.hashCode(longOpt);
     }
 
     /**

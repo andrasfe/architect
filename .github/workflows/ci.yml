@@ -198,4 +198,7 @@ jobs:
               python3 -m architect --run "runs/$(basename "$d")" report "${d%/}" \
                 --target "$d/architect-target.json" --check
             fi
+            if [ -f "$d/tools/rounds.py" ]; then   # ROUNDS.md is generated from rounds.jsonl
+              python3 "$d/tools/rounds.py" log && git diff --exit-code -- "$d/ROUNDS.md"
+            fi
           done

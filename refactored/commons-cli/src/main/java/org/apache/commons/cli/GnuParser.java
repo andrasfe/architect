@@ -18,6 +18,7 @@
 package org.apache.commons.cli;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -51,59 +52,56 @@ public class GnuParser extends Parser
     protected String[] flatten(Options options, String[] arguments, boolean stopAtNonOption)
     {
         final List<String> tokens = new ArrayList<String>();
-        boolean eatTheRest = false;
         for (int i = 0; i < arguments.length; i++)
         {
-            final String arg = arguments[i];
-            if ("--".equals(arg))
+            if (flattenOne(options, arguments[i], stopAtNonOption, tokens))
             {
-                eatTheRest = true;
-                tokens.add("--");
-            }
-            else if ("-".equals(arg))
-            {
-                tokens.add("-");
-            }
-            else if (arg.startsWith("-"))
-            {
-                final String opt = Util.stripLeadingHyphens(arg);
-                final int nameEq = opt.indexOf('=');
-                if (options.hasOption(opt))
-                {
-                    tokens.add(arg);
-                }
-                else if (nameEq != -1 && options.hasOption(opt.substring(0, nameEq)))
-                {
-                    // --foo=value, -foo=value: the name and the value
-                    final int argEq = arg.indexOf('=');
-                    tokens.add(arg.substring(0, argEq));
-                    tokens.add(arg.substring(argEq + 1));
-                }
-                else if (options.hasOption(arg.substring(0, 2)))
-                {
-                    // -Xrest (or --rest when "--" names an option): the option and the rest as its value,
-                    // e.g. -Dproperty=value
-                    tokens.add(arg.substring(0, 2));
-                    tokens.add(arg.substring(2));
-                }
-                else
-                {
-                    eatTheRest = stopAtNonOption;
-                    tokens.add(arg);
-                }
-            }
-            else
-            {
-                tokens.add(arg);
-            }
-            if (eatTheRest)
-            {
-                for (i++; i < arguments.length; i++)
-                {
-                    tokens.add(arguments[i]);
-                }
+                tokens.addAll(Arrays.asList(arguments).subList(i + 1, arguments.length));
+                break;
             }
         }
         return tokens.toArray(new String[tokens.size()]);
+    }
+
+    /** Adds one argument, split where it is an option with its value; true when the rest are to be copied as they are. */
+    private static boolean flattenOne(final Options options, final String arg, final boolean stopAtNonOption,
+            final List<String> tokens)
+    {
+        if ("--".equals(arg))
+        {
+            tokens.add("--");
+            return true;
+        }
+        if ("-".equals(arg) || !arg.startsWith("-"))
+        {
+            tokens.add(arg);
+            return false;
+        }
+        final String opt = Util.stripLeadingHyphens(arg);
+        final int nameEq = opt.indexOf('=');
+        if (options.hasOption(opt))
+        {
+            tokens.add(arg);
+        }
+        else if (nameEq != -1 && options.hasOption(opt.substring(0, nameEq)))
+        {
+            // --foo=value, -foo=value: the name and the value
+            final int argEq = arg.indexOf('=');
+            tokens.add(arg.substring(0, argEq));
+            tokens.add(arg.substring(argEq + 1));
+        }
+        else if (options.hasOption(arg.substring(0, 2)))
+        {
+            // -Xrest (or --rest when "--" names an option): the option and the rest as its value,
+            // e.g. -Dproperty=value
+            tokens.add(arg.substring(0, 2));
+            tokens.add(arg.substring(2));
+        }
+        else
+        {
+            tokens.add(arg);
+            return stopAtNonOption;
+        }
+        return false;
     }
 }

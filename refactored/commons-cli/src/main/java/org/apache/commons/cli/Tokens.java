@@ -44,16 +44,21 @@ final class Tokens {
         if (!token.startsWith("-") || token.length() == 1) {
             return false;
         }
+        // the token before any '=' (an '=' is never at index 0, since the token starts with "-")
         final int eq = token.indexOf('=');
-        // a long name or a prefix of one (before any '=')
-        if (!options.getMatchingOptions(eq == -1 ? token : token.substring(0, eq)).isEmpty()) {
+        final String head = eq == -1 ? token : token.substring(0, eq);
+        // a long name or a prefix of one
+        if (!options.getMatchingOptions(head).isEmpty()) {
             return true;
         }
         if (!token.startsWith("--") && longPrefix(options, token) != null) {
             return true;
         }
-        // a short name, or a short name followed by its value
-        final String name = eq == -1 ? token.substring(1) : token.substring(1, eq);
+        return isShortOption(options, head.substring(1));
+    }
+
+    /** A short name, or a short name followed by its value (<code>name</code> without the hyphen and any "=value"). */
+    private static boolean isShortOption(final Options options, final String name) {
         return options.hasShortOption(name) || !name.isEmpty() && options.hasShortOption(name.substring(0, 1));
     }
 

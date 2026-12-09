@@ -81,11 +81,7 @@ public class TypeHandler
         {
             return createClass(str);
         }
-        else if (PatternOptionBuilder.FILE_VALUE == clazz)
-        {
-            return createFile(str);
-        }
-        else if (PatternOptionBuilder.EXISTING_FILE_VALUE == clazz)
+        else if (PatternOptionBuilder.FILE_VALUE == clazz || PatternOptionBuilder.EXISTING_FILE_VALUE == clazz)
         {
             return createFile(str);
         }

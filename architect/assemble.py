@@ -604,7 +604,13 @@ def report(run, d, target_file=None, check=False):
             diff.append("REPORT.md")
         if not os.path.exists(pj) or canon.digest_obj(canon.load(pj)) != canon.digest_obj(r):
             diff.append("report.json")
-        return {"result": "same" if not diff else "differs", "differences": diff, "check": r["result"]}
+        out = {"result": "same" if not diff else "differs", "differences": diff, "check": r["result"]}
+        if diff:
+            import difflib
+            old = canon.read_text(pm).splitlines() if os.path.exists(pm) else []
+            out["diff"] = "\n".join(difflib.unified_diff(old, md.splitlines(), "REPORT.md (in the tree)",
+                                                          "REPORT.md (fresh)", lineterm=""))
+        return out
     _write(pm, md)
     canon.dump(pj, r)
     return {"result": "reported", "check": r["result"], "problems": r["problems"], "files": [pm, pj]}

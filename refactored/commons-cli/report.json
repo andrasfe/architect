@@ -349,7 +349,7 @@
   "dead": [],
   "differential": {
     "differences": 0,
-    "entries_reaching_changes": 55,
+    "entries_reaching_changes": 56,
     "examples": [],
     "free": 583,
     "hangs": 0,
@@ -387,9 +387,9 @@
       "forwarders": 1,
       "lcom4_max": 8,
       "lcom4_over_1": 7,
-      "live_cc": 617,
-      "live_methods": 287,
-      "max_cc": 14
+      "live_cc": 626,
+      "live_methods": 304,
+      "max_cc": 10
     }
   },
   "problems": [],

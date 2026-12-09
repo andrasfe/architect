@@ -10,7 +10,7 @@ fails if it differs. Cite numbers from here, never by hand.
 * Root statements: 20; failing on the tree: 0.
 * Root cases: 16904; differences from the original: 0; left open by the roots: 500.
 * The original's test suite: 372 tests in 26 classes; 318 pass on the original, 318 of those pass on the tree.
-* Perturbed root cases (3 seeds, on the 55 entries that reach changed code): 32214; differences: 0; outside the roots' domain: 0; left open: 583; not terminating on both: 0; not run: 0.
+* Perturbed root cases (3 seeds, on the 56 entries that reach changed code): 32214; differences: 0; outside the roots' domain: 0; left open: 583; not terminating on both: 0; not run: 0.
 * Published members removed: 0; overridable hooks no longer called: 0; removable dead methods: 0.
 
 ## How much the roots catch (seeded mutants of the original)
@@ -59,6 +59,6 @@ fails if it differs. Cite numbers from here, never by hand.
 | forwarders | 1 | 1 |
 | lcom4_max | 8 | 8 |
 | lcom4_over_1 | 7 | 7 |
-| live_cc | 669 | 617 |
-| live_methods | 282 | 287 |
-| max_cc | 31 | 14 |
+| live_cc | 669 | 626 |
+| live_methods | 282 | 304 |
+| max_cc | 31 | 10 |
