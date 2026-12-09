@@ -6,7 +6,7 @@ This file records three things for the Commons CLI 1.4 refactoring:
 * the goals that decide when it is done;
 * where it stands now.
 
-Every goal is a number that a tool or a review round produces. `tools/measure.py` computes the
+Every goal is a number that a tool or a review round produces (goal 6: `architect check-tree`; goal 7: counted by review). `tools/measure.py` computes the
 same cost and CK metrics as `architect metrics`. It compiles both trees with the same javac, so
 1.4 counts 2,990, where the jar's bytecode gives 2,687.
 
@@ -51,7 +51,7 @@ The first plan had more parts, but measurement and review showed them to be wors
 | 8 | behaviour | original suite; root cases against 1.4; differential reviews | – | pass; 0 differences in 16,904; only documented differences in about 15 million | as now |
 | 9 | tests reach the code | branch coverage (OpenClover) | – | 99.5% | ≥ 90% |
 | 10 | tests detect changes | mutation score (PIT, STRONGER) | – | 98.1% | ≥ 90% |
-| 11 | design review | independent review rounds with a MUST or SHOULD finding | – | rounds 1-7, 9 and 10 found some; rounds 8, 11 and 12 none (round 12 noted that the legacy parsers read their required list earlier than 1.4; now they read it when 1.4 did) | the last two find none |
+| 11 | design review | independent review rounds with a MUST or SHOULD finding | – | rounds 1-7, 9 and 10 found some; rounds 8, 11 and 12 none, but round 12 noted that the legacy parsers read their required list earlier than 1.4 (fixed), so round 13 re-checks | the last two find none |
 
 Goals 1-10 are met. The surviving mutants fall into two groups:
 

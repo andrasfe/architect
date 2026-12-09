@@ -8,8 +8,9 @@ checkout around it (they import `architect` and read `../../runs/commons-cli`).
 ```sh
 mvn test                                     # the original 1.4 suite (src/test) and the new tests (src/test-new)
 python3 tools/check_roots.py                 # every root case of runs/commons-cli on this tree, against 1.4
-python3 tools/measure.py [--all]             # cost, CK metrics and cycles against 1.4 (TARGET.md goals 1-6)
+python3 tools/measure.py [--all]             # cost, CK metrics and cycles against 1.4 (TARGET.md goals 1-5)
 python3 tools/quality.py --survivors         # branch coverage (OpenClover) and mutation score (PIT)
+python3 -m architect --run runs/commons-cli check-tree refactored/commons-cli   # from the architect root: API, hooks, dead code (goal 6)
 tools/new_tests_on_original.sh 1.4.jar       # the new public-behaviour tests must pass on 1.4 too
 ```
 
@@ -61,4 +62,4 @@ forever on some texts).
   * `TokensTest`, `RequiredTest` and `DefaultsTest` test the new parts directly.
   * `DefectFixesTest` covers the two fixes above.
 
-Licence: Apache License 2.0, as the original (`LICENSE.txt`, `NOTICE.txt`).
+Licence: Apache License 2.0, as the original (`LICENSE.txt`, `NOTICE.txt`); it covers the whole tree, `tools/` included.

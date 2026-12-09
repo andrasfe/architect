@@ -3,7 +3,7 @@
 # LegacyParsersTest, ModelTest) against the original Commons CLI 1.4 jar: they must pass there
 # too, so that they pin 1.4's behaviour and not the refactoring's. The tests
 # of DefectFixesTest and of the new package-private parts are left out (they cannot hold on 1.4).
-#   tools/new_tests_on_original.sh ORIGINAL_JAR
+#   tools/new_tests_on_original.sh ORIGINAL_JAR     (after one `mvn test`, which puts JUnit in ~/.m2)
 set -e
 JAR=$1
 HERE=$(cd "$(dirname "$0")/.." && pwd)

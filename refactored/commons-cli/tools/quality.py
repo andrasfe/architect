@@ -2,7 +2,7 @@
 the whole test suite, checked against TARGET.md's goals 9 and 10. Both tools are Apache-2.0
 and run from the pom's `quality` profile.
 
-    python3 tools/quality.py [--settings MAVEN_SETTINGS] [--survivors]
+    python3 tools/quality.py [--settings MAVEN_SETTINGS] [--survivors] [--no-run]
 
 Exit 0 when branch coverage >= 90% and the mutation score >= 90%.
 """
