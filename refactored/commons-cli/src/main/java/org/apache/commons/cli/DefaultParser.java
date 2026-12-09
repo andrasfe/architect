@@ -149,7 +149,7 @@ public class DefaultParser implements CommandLineParser
         }
         else if (token.startsWith("-") && !"-".equals(token))
         {
-            handleShortName(token);
+            handleShortAndLongOption(token);
         }
         else
         {
@@ -177,7 +177,7 @@ public class DefaultParser implements CommandLineParser
                 continue;
             }
             // the Options' own option keeps a default value across parses; the command line gets a copy
-            if (option.hasArg() && option.getValues() == null)
+            if (option.takesDefaultValue())
             {
                 option.addValueForProcessing(properties.getProperty(name));
             }
@@ -231,18 +231,10 @@ public class DefaultParser implements CommandLineParser
     /** "--name" or "-name": a long name or the prefix of exactly one. */
     private void handleLongName(final String token) throws ParseException
     {
-        final List<String> matching = options.getMatchingOptions(token);
-        if (matching.isEmpty())
+        final Option option = uniqueMatch(token, token);
+        if (option != null)
         {
-            handleUnknown(token);
-        }
-        else if (matching.size() > 1)
-        {
-            throw new AmbiguousOptionException(token, matching);
-        }
-        else
-        {
-            take(options.getOption(matching.get(0)));
+            take(option);
         }
     }
 
@@ -250,33 +242,47 @@ public class DefaultParser implements CommandLineParser
     private void handleLongNameWithValue(final String token) throws ParseException
     {
         final int eq = token.indexOf('=');
-        final String name = token.substring(0, eq);
+        final Option option = uniqueMatch(token.substring(0, eq), token);
+        if (option == null)
+        {
+            return;
+        }
+        if (option.acceptsArg())
+        {
+            takeWith(option, token.substring(eq + 1));
+        }
+        else
+        {
+            handleUnknown(token);
+        }
+    }
+
+    /**
+     * The one option whose long name is or starts with name; null, after handling the token as
+     * unknown, when there is none.
+     *
+     * @throws AmbiguousOptionException when several match
+     */
+    private Option uniqueMatch(final String name, final String token) throws ParseException
+    {
         final List<String> matching = options.getMatchingOptions(name);
         if (matching.isEmpty())
         {
             handleUnknown(token);
+            return null;
         }
-        else if (matching.size() > 1)
+        if (matching.size() > 1)
         {
             throw new AmbiguousOptionException(name, matching);
         }
-        else
-        {
-            final Option option = options.getOption(matching.get(0));
-            if (option.acceptsArg())
-            {
-                takeWith(option, token.substring(eq + 1));
-            }
-            else
-            {
-                handleUnknown(token);
-            }
-        }
+        return options.getOption(matching.get(0));
     }
 
-    /** A token with one leading hyphen: a short name, a long name, a long name followed by
-     *  its value, a Java property, or several short names together. */
-    private void handleShortName(final String token) throws ParseException
+    /**
+     * A token with one leading hyphen: a short name, a long name, a long name followed by its
+     * value, a Java property, or several short names together.
+     */
+    private void handleShortAndLongOption(final String token) throws ParseException
     {
         final String t = Util.stripLeadingHyphens(token);
         final int eq = t.indexOf('=');

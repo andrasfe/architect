@@ -907,7 +907,7 @@ public class HelpFormatter
     }
 
     /**
-     * Render the specified text width a maximum width. This method differs
+     * Render the specified text with a maximum width. This method differs
      * from renderWrappedText by not removing leading spaces after a new line.
      *
      * @param sb The StringBuffer to place the rendered text into.
@@ -933,9 +933,10 @@ public class HelpFormatter
     /**
      * Finds the next text wrap position after <code>startPos</code> for the
      * text in <code>text</code> with the column width <code>width</code>.
-     * The wrap point is the last position before startPos+width having a 
-     * whitespace character (space, \n, \r). If there is no whitespace character
-     * before startPos+width, it will return startPos+width.
+     * A new line or a tab within the first <code>width</code> characters of the
+     * text wraps right after it. Otherwise the wrap point is the last space,
+     * \n or \r between startPos and startPos+width (inclusive) that lies after
+     * startPos; if there is none, it is startPos+width.
      *
      * @param text The text being searched for the wrap position
      * @param width width of the wrapped text

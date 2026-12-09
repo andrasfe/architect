@@ -33,7 +33,7 @@ public class PosixParser extends Parser
     /** holder for flattened tokens */
     private List<String> tokens;
 
-    /** specifies if bursting should continue */
+    /** whether the remaining arguments are copied unprocessed */
     private boolean eatTheRest;
 
     /** holder for the current option */
@@ -65,7 +65,8 @@ public class PosixParser extends Parser
      *  processed tokens.  Otherwise, the current entry is ignored.</li>
      *  <li>if the current <code>arguments</code> entry is more than two
      *  characters in length and the first character is "<b>-</b>" then
-     *  we need to burst the entry to determine its constituents: each
+     *  we need to {@link PosixParser#burstToken(String, boolean) burst}
+     *  the entry to determine its constituents: each
      *  character that is an option becomes a token; the first one that takes
      *  an argument gets the rest of the entry as its value, and the first
      *  character that is no option ends the bursting.</li>

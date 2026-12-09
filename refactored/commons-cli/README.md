@@ -39,7 +39,7 @@ methods. These sources confirm it:
 
 * the 1.4 suite;
 * 16,904 root cases with 0 differences from 1.4;
-* three rounds of independent differential reviews, together about 4 million random comparisons against the 1.4 jar. They covered object reuse across parses, colliding keys and subclasses overriding every protected method.
+* four rounds of independent differential reviews, together about 4.5 million random comparisons against the 1.4 jar. They covered object reuse across parses, colliding keys and subclasses overriding every protected method.
 
 Two 1.4 defects are fixed on purpose. `FixedBehaviourTest` pins both, and its tests fail on 1.4:
 

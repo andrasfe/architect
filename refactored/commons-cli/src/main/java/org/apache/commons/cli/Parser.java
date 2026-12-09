@@ -215,7 +215,7 @@ public abstract class Parser implements CommandLineParser
             {
                 continue;
             }
-            if (opt.hasArg() && (opt.getValues() == null || opt.getValues().length == 0))
+            if (opt.takesDefaultValue())
             {
                 try
                 {

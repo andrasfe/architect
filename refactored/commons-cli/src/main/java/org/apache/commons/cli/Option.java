@@ -709,6 +709,17 @@ public class Option implements Cloneable, Serializable
     }
 
     /**
+     * Tells if a default given as a property supplies this option's value: the option takes an
+     * argument and has no value yet.
+     *
+     * @return true if the property's value is to be added
+     */
+    boolean takesDefaultValue()
+    {
+        return hasArg() && (getValues() == null || getValues().length == 0);
+    }
+
+    /**
      * Tells if the option requires more arguments to be valid.
      * 
      * @return false if the option doesn't require more arguments

@@ -41,8 +41,10 @@ final class Defaults {
         if (option == null) {
             throw new UnrecognizedOptionException("Default option wasn't defined", name);
         }
+        // if the option is part of a group, check if another option of the group was chosen
         final OptionGroup group = options.getOptionGroup(option);
-        if (cmd.hasOption(name) || group != null && group.getSelected() != null) {
+        final boolean selected = group != null && group.getSelected() != null;
+        if (cmd.hasOption(name) || selected) {
             return null;
         }
         final String value = properties.getProperty(name);
