@@ -46,6 +46,8 @@ done only when its goals are met. `architect audit` shows every goal; `architect
 computes what a split of a node is chosen from (entry clusters, shared code and state, clones).
 Once `done`, `architect assemble OUT` writes the clean standalone tree and `architect check-tree OUT`
 checks it against the original.
+`architect adequacy` runs seeded mutants of the original against the root cases and reports
+which ones the roots miss (read-only): add cases or tighten oracles where they survive.
 `architect status` shows the tree and grades; `architect capabilities` shows which jvm2lean
 features this machine and pin have. `architect metrics` reports the architecture rules and the
 CK metrics of the current hybrid against the original (CI attaches it to every pull request);

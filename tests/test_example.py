@@ -545,6 +545,13 @@ class Assemble(unittest.TestCase):
         java = sorted(os.path.join(dp, f) for dp, _, fs in os.walk(os.path.join(tree, "src")) for f in fs)[0]
         write(java, read(java) + "\n// edited\n")
         self.assertEqual(assemble.assemble(run, tree, check=True)["result"], "differs")
+        # §17.9: mutants of the original against the roots; deterministic, cached
+        from architect import adequacy
+        q = adequacy.run(run, 12)
+        self.assertEqual(sum(q["counts"].values()), q["sampled"])
+        self.assertGreater(q["viable"], 0)
+        self.assertGreater(q["counts"]["killed-by-oracle"], 0)
+        self.assertEqual(adequacy.run(run, 12), q)
 
 
 class AutomaticApproval(unittest.TestCase):

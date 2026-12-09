@@ -157,6 +157,9 @@ Unlisted budgets take their defaults: no worse than the original for `live_cc`, 
 unbound API, module violations, thin entries and free-heavy entries. `architect audit` shows each
 goal now. A later target may only be stricter.
 
+* **Right after the harvest,** run `architect adequacy`. Each survivor is a mutant of the original
+  that no root case notices: add a case that tells it apart (in a wave) unless the change is
+  unobservable on purpose, such as a different exception message.
 * **Before a split,** run `architect candidates <node>`. It lists the kernel (code most entries
   run), clusters of entries that run the same code, the static state each cluster shares, and
   clone groups. Pick among these and name the children. Give each clone group, and each piece of

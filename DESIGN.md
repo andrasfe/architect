@@ -2725,9 +2725,8 @@ rule, and the analysis behind a split.
 
 ### 17.7 Next (planned, not yet built)
 
-* **Mutation adequacy of the roots** (`architect adequacy`). Seeded source mutants of the
-  original are run against the root oracles and the comparison. The review's sample killed 12 of
-  15 mutants, 5 of them by oracles alone. The kill rate becomes a target goal.
+* **Mutation adequacy as a target goal.** `architect adequacy` (§17.9) measures it; a minimum
+  oracle kill rate in the target, checked before `done`, is the next step.
 * **The original test suite as gate `tests`** on every hybrid.
 * **A broad random differential** of every new version against the original, as a gate before
   `done`. On the Commons CLI test bed, two conditions that PIT reported as surviving mutants were
@@ -2777,3 +2776,31 @@ On the Commons CLI run, assemble removed 20 dead methods. All 16,904 root cases 
 original, and check-tree fails only on 5 bypassed hooks (`handleConcatenatedOptions`,
 `findWrapPos`, `rtrim`, `burstToken`, one `Options.addOption` overload). The test-bed thread had
 found the first of those by hand; the check now finds all five.
+
+### 17.9 How much the roots pin down (`architect adequacy`)
+
+Every later gate is only as strong as the root cases and oracles. `architect adequacy` measures
+them with no judgment involved, and changes nothing in the run:
+
+1. **Sites.** Every operator in the source lines of methods that some root entry can run (the
+   class-hierarchy closure of gate architecture, lines from the LineNumberTable): `<`/`<=`,
+   `>`/`>=`, `==`/`!=`, `&&`/`||`, `+`/`-`, `*`/`/`, `%`, `++`/`--`, `true`/`false`. Only code
+   characters count, never strings or comments.
+2. **Sample.** The sites are sorted and `--limit` of them (default 150) are drawn with the run's
+   seed, so the same run gives the same mutants.
+3. **Mutants.** Each is the original file with one token swapped, compiled alone against the
+   original jar. One that does not compile is *stillborn* and not counted. The unchanged file is
+   compiled the same way first as a control; if the control already changes an outcome, that
+   file's mutants are *excluded*.
+4. **Kill.** The mutant's classes go in front of the original jar, and the root cases whose
+   entries can reach the mutated method run with the root oracles. A mutant is *killed by the
+   oracle* when some root statement fails, *killed by the comparison* when only the comparison
+   with the original (§5.6) sees it, and *survives* otherwise.
+
+The report gives the kill rate, the share killed by oracles alone (what the roots would catch
+without the original next to them), kills per root, and every survivor with its line. A survivor
+asks for a new case or a tighter oracle; it may also be an equivalent mutant (for example a
+changed exception message, which the comparison does not observe by design). It is never
+evidence that the code is redundant (§17.7). Compiled mutants and their runs are cached by
+content.
+

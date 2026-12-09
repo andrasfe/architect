@@ -1386,3 +1386,14 @@ class A {
         self.assertIn("Consts.java", left)
         self.assertIn("Other.java", left)
         self.assertIn("int m()", open(os.path.join(out, assemble.SRC, "p", "S.java")).read())
+
+
+class MutationSites(unittest.TestCase):
+    """adequacy.sites: operators in code only, on the given lines."""
+
+    def test_sites(self):
+        from architect import adequacy
+        src = 'class A {\n  int f(int a) { return a < 2 ? a + 1 : -a; } // a < b\n  String s = "x == y";\n  boolean b = true;\n}\n'
+        got = [(o, n) for _, o, n in adequacy.sites(src, {2, 3, 4})]
+        self.assertEqual(got, [("<", "<="), ("+", "-"), ("-", "+"), ("true", "false")])
+        self.assertEqual(adequacy.sites(src, {3}), [])
