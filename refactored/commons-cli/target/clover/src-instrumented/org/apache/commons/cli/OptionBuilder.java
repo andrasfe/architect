@@ -31,7 +31,7 @@ package org.apache.commons.cli;
  */
 @Deprecated
 public final class OptionBuilder
-{public static class __CLR5_1_1hbhbmxfojtz5{public static org_openclover_runtime.CoverageRecorder R;public static org_openclover_runtime.CloverProfile[] profiles = { };@java.lang.SuppressWarnings("unchecked") public static <I, T extends I> I lambdaInc(final int i,final T l,final int si){java.lang.reflect.InvocationHandler h=new java.lang.reflect.InvocationHandler(){public java.lang.Object invoke(java.lang.Object p,java.lang.reflect.Method m,java.lang.Object[] a) throws Throwable{R.inc(i);R.inc(si);try{return m.invoke(l,a);}catch(java.lang.reflect.InvocationTargetException e){throw e.getCause()!=null?e.getCause():new RuntimeException("OpenClover failed to invoke instrumented lambda",e);}}};return (I)java.lang.reflect.Proxy.newProxyInstance(l.getClass().getClassLoader(),l.getClass().getInterfaces(),h);}static{org_openclover_runtime.CoverageRecorder _R=null;try{org_openclover_runtime.CloverVersionInfo.An_old_version_of_OpenClover_is_on_compilation_classpath_Required_version_is_5_1_1();if(20261001185458L!=org_openclover_runtime.CloverVersionInfo.getBuildStamp()){org_openclover_runtime.Clover.l("WARNING: The OpenClover version used in instrumentation shall match the runtime version.");org_openclover_runtime.Clover.l("WARNING: Instr=5.1.1#20261001185458,Runtime="+org_openclover_runtime.CloverVersionInfo.getReleaseNum()+"#"+org_openclover_runtime.CloverVersionInfo.getBuildStamp());}R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getRecorder("\u002f\u0068\u006f\u006d\u0065\u002f\u0075\u0073\u0065\u0072\u002f\u0061\u0072\u0063\u0068\u0069\u0074\u0065\u0063\u0074\u002f\u0072\u0065\u0066\u0061\u0063\u0074\u006f\u0072\u0065\u0064\u002f\u0063\u006f\u006d\u006d\u006f\u006e\u0073\u002d\u0063\u006c\u0069\u002f\u0074\u0061\u0072\u0067\u0065\u0074\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002e\u0064\u0062",1796793655771L,8589935092L,709,profiles,new java.lang.String[]{"clover.distributed.coverage",null});}catch(java.lang.SecurityException e){java.lang.System.err.println("ERROR: OpenClover could not be initialised because it has insufficient security privileges. Please consult the OpenClover documentation on the security policy file changes required. ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.NoClassDefFoundError e){java.lang.System.err.println("ERROR: OpenClover could not be initialised. Are you sure you have OpenClover in the runtime classpath? ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.Throwable t){java.lang.System.err.println("ERROR: OpenClover could not be initialised because of an unexpected error. ("+t.getClass()+":"+t.getMessage()+")");}R=_R;}}public static final org_openclover_runtime.TestNameSniffer __CLR5_1_1_TEST_NAME_SNIFFER=org_openclover_runtime.TestNameSniffer.NULL_INSTANCE;
+{public static class __CLR5_1_1gxgxmxfoy2h6{public static org_openclover_runtime.CoverageRecorder R;public static org_openclover_runtime.CloverProfile[] profiles = { };@java.lang.SuppressWarnings("unchecked") public static <I, T extends I> I lambdaInc(final int i,final T l,final int si){java.lang.reflect.InvocationHandler h=new java.lang.reflect.InvocationHandler(){public java.lang.Object invoke(java.lang.Object p,java.lang.reflect.Method m,java.lang.Object[] a) throws Throwable{R.inc(i);R.inc(si);try{return m.invoke(l,a);}catch(java.lang.reflect.InvocationTargetException e){throw e.getCause()!=null?e.getCause():new RuntimeException("OpenClover failed to invoke instrumented lambda",e);}}};return (I)java.lang.reflect.Proxy.newProxyInstance(l.getClass().getClassLoader(),l.getClass().getInterfaces(),h);}static{org_openclover_runtime.CoverageRecorder _R=null;try{org_openclover_runtime.CloverVersionInfo.An_old_version_of_OpenClover_is_on_compilation_classpath_Required_version_is_5_1_1();if(20261001185458L!=org_openclover_runtime.CloverVersionInfo.getBuildStamp()){org_openclover_runtime.Clover.l("WARNING: The OpenClover version used in instrumentation shall match the runtime version.");org_openclover_runtime.Clover.l("WARNING: Instr=5.1.1#20261001185458,Runtime="+org_openclover_runtime.CloverVersionInfo.getReleaseNum()+"#"+org_openclover_runtime.CloverVersionInfo.getBuildStamp());}R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getRecorder("\u002f\u0068\u006f\u006d\u0065\u002f\u0075\u0073\u0065\u0072\u002f\u0061\u0072\u0063\u0068\u0069\u0074\u0065\u0063\u0074\u002f\u0072\u0065\u0066\u0061\u0063\u0074\u006f\u0072\u0065\u0064\u002f\u0063\u006f\u006d\u006d\u006f\u006e\u0073\u002d\u0063\u006c\u0069\u002f\u0074\u0061\u0072\u0067\u0065\u0074\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002e\u0064\u0062",1796794319971L,8589935092L,695,profiles,new java.lang.String[]{"clover.distributed.coverage",null});}catch(java.lang.SecurityException e){java.lang.System.err.println("ERROR: OpenClover could not be initialised because it has insufficient security privileges. Please consult the OpenClover documentation on the security policy file changes required. ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.NoClassDefFoundError e){java.lang.System.err.println("ERROR: OpenClover could not be initialised. Are you sure you have OpenClover in the runtime classpath? ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.Throwable t){java.lang.System.err.println("ERROR: OpenClover could not be initialised because of an unexpected error. ("+t.getClass()+":"+t.getMessage()+")");}R=_R;}}public static final org_openclover_runtime.TestNameSniffer __CLR5_1_1_TEST_NAME_SNIFFER=org_openclover_runtime.TestNameSniffer.NULL_INSTANCE;
     /** long option */
     private static String longopt;
 
@@ -60,33 +60,33 @@ public final class OptionBuilder
     private static final OptionBuilder INSTANCE = new OptionBuilder();
 
     static
-    {try{__CLR5_1_1hbhbmxfojtz5.R.inc(623);
+    {try{__CLR5_1_1gxgxmxfoy2h6.R.inc(609);
         // ensure the consistency of the initial values
-        __CLR5_1_1hbhbmxfojtz5.R.inc(624);reset();
-    }finally{__CLR5_1_1hbhbmxfojtz5.R.flushNeeded();}}
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(610);reset();
+    }finally{__CLR5_1_1gxgxmxfoy2h6.R.flushNeeded();}}
 
     /**
      * private constructor to prevent instances being created
      */
     private OptionBuilder()
-    {try{__CLR5_1_1hbhbmxfojtz5.R.inc(625);
+    {try{__CLR5_1_1gxgxmxfoy2h6.R.inc(611);
         // hide the constructor
-    }finally{__CLR5_1_1hbhbmxfojtz5.R.flushNeeded();}}
+    }finally{__CLR5_1_1gxgxmxfoy2h6.R.flushNeeded();}}
 
     /**
      * Resets the member variables to their default values.
      */
     private static void reset()
-    {try{__CLR5_1_1hbhbmxfojtz5.R.inc(626);
-        __CLR5_1_1hbhbmxfojtz5.R.inc(627);description = null;
-        __CLR5_1_1hbhbmxfojtz5.R.inc(628);argName = null;
-        __CLR5_1_1hbhbmxfojtz5.R.inc(629);longopt = null;
-        __CLR5_1_1hbhbmxfojtz5.R.inc(630);type = String.class;
-        __CLR5_1_1hbhbmxfojtz5.R.inc(631);required = false;
-        __CLR5_1_1hbhbmxfojtz5.R.inc(632);numberOfArgs = Option.UNINITIALIZED;
-        __CLR5_1_1hbhbmxfojtz5.R.inc(633);optionalArg = false;
-        __CLR5_1_1hbhbmxfojtz5.R.inc(634);valuesep = (char) 0;
-    }finally{__CLR5_1_1hbhbmxfojtz5.R.flushNeeded();}}
+    {try{__CLR5_1_1gxgxmxfoy2h6.R.inc(612);
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(613);description = null;
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(614);argName = null;
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(615);longopt = null;
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(616);type = String.class;
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(617);required = false;
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(618);numberOfArgs = Option.UNINITIALIZED;
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(619);optionalArg = false;
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(620);valuesep = (char) 0;
+    }finally{__CLR5_1_1gxgxmxfoy2h6.R.flushNeeded();}}
 
     /**
      * The next Option created will have the following long option value.
@@ -95,11 +95,11 @@ public final class OptionBuilder
      * @return the OptionBuilder instance
      */
     public static OptionBuilder withLongOpt(String newLongopt)
-    {try{__CLR5_1_1hbhbmxfojtz5.R.inc(635);
-        __CLR5_1_1hbhbmxfojtz5.R.inc(636);OptionBuilder.longopt = newLongopt;
+    {try{__CLR5_1_1gxgxmxfoy2h6.R.inc(621);
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(622);OptionBuilder.longopt = newLongopt;
 
-        __CLR5_1_1hbhbmxfojtz5.R.inc(637);return INSTANCE;
-    }finally{__CLR5_1_1hbhbmxfojtz5.R.flushNeeded();}}
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(623);return INSTANCE;
+    }finally{__CLR5_1_1gxgxmxfoy2h6.R.flushNeeded();}}
 
     /**
      * The next Option created will require an argument value.
@@ -107,11 +107,11 @@ public final class OptionBuilder
      * @return the OptionBuilder instance
      */
     public static OptionBuilder hasArg()
-    {try{__CLR5_1_1hbhbmxfojtz5.R.inc(638);
-        __CLR5_1_1hbhbmxfojtz5.R.inc(639);OptionBuilder.numberOfArgs = 1;
+    {try{__CLR5_1_1gxgxmxfoy2h6.R.inc(624);
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(625);OptionBuilder.numberOfArgs = 1;
 
-        __CLR5_1_1hbhbmxfojtz5.R.inc(640);return INSTANCE;
-    }finally{__CLR5_1_1hbhbmxfojtz5.R.flushNeeded();}}
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(626);return INSTANCE;
+    }finally{__CLR5_1_1gxgxmxfoy2h6.R.flushNeeded();}}
 
     /**
      * The next Option created will require an argument value if
@@ -121,11 +121,11 @@ public final class OptionBuilder
      * @return the OptionBuilder instance
      */
     public static OptionBuilder hasArg(boolean hasArg)
-    {try{__CLR5_1_1hbhbmxfojtz5.R.inc(641);
-        __CLR5_1_1hbhbmxfojtz5.R.inc(642);OptionBuilder.numberOfArgs = (((hasArg )&&(__CLR5_1_1hbhbmxfojtz5.R.iget(643)!=0|true))||(__CLR5_1_1hbhbmxfojtz5.R.iget(644)==0&false))? 1 : Option.UNINITIALIZED;
+    {try{__CLR5_1_1gxgxmxfoy2h6.R.inc(627);
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(628);OptionBuilder.numberOfArgs = (((hasArg )&&(__CLR5_1_1gxgxmxfoy2h6.R.iget(629)!=0|true))||(__CLR5_1_1gxgxmxfoy2h6.R.iget(630)==0&false))? 1 : Option.UNINITIALIZED;
 
-        __CLR5_1_1hbhbmxfojtz5.R.inc(645);return INSTANCE;
-    }finally{__CLR5_1_1hbhbmxfojtz5.R.flushNeeded();}}
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(631);return INSTANCE;
+    }finally{__CLR5_1_1gxgxmxfoy2h6.R.flushNeeded();}}
 
     /**
      * The next Option created will have the specified argument value name.
@@ -134,11 +134,11 @@ public final class OptionBuilder
      * @return the OptionBuilder instance
      */
     public static OptionBuilder withArgName(String name)
-    {try{__CLR5_1_1hbhbmxfojtz5.R.inc(646);
-        __CLR5_1_1hbhbmxfojtz5.R.inc(647);OptionBuilder.argName = name;
+    {try{__CLR5_1_1gxgxmxfoy2h6.R.inc(632);
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(633);OptionBuilder.argName = name;
 
-        __CLR5_1_1hbhbmxfojtz5.R.inc(648);return INSTANCE;
-    }finally{__CLR5_1_1hbhbmxfojtz5.R.flushNeeded();}}
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(634);return INSTANCE;
+    }finally{__CLR5_1_1gxgxmxfoy2h6.R.flushNeeded();}}
 
     /**
      * The next Option created will be required.
@@ -146,11 +146,11 @@ public final class OptionBuilder
      * @return the OptionBuilder instance
      */
     public static OptionBuilder isRequired()
-    {try{__CLR5_1_1hbhbmxfojtz5.R.inc(649);
-        __CLR5_1_1hbhbmxfojtz5.R.inc(650);OptionBuilder.required = true;
+    {try{__CLR5_1_1gxgxmxfoy2h6.R.inc(635);
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(636);OptionBuilder.required = true;
 
-        __CLR5_1_1hbhbmxfojtz5.R.inc(651);return INSTANCE;
-    }finally{__CLR5_1_1hbhbmxfojtz5.R.flushNeeded();}}
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(637);return INSTANCE;
+    }finally{__CLR5_1_1gxgxmxfoy2h6.R.flushNeeded();}}
 
     /**
      * The next Option created uses <code>sep</code> as a means to
@@ -172,11 +172,11 @@ public final class OptionBuilder
      * @return the OptionBuilder instance
      */
     public static OptionBuilder withValueSeparator(char sep)
-    {try{__CLR5_1_1hbhbmxfojtz5.R.inc(652);
-        __CLR5_1_1hbhbmxfojtz5.R.inc(653);OptionBuilder.valuesep = sep;
+    {try{__CLR5_1_1gxgxmxfoy2h6.R.inc(638);
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(639);OptionBuilder.valuesep = sep;
 
-        __CLR5_1_1hbhbmxfojtz5.R.inc(654);return INSTANCE;
-    }finally{__CLR5_1_1hbhbmxfojtz5.R.flushNeeded();}}
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(640);return INSTANCE;
+    }finally{__CLR5_1_1gxgxmxfoy2h6.R.flushNeeded();}}
 
     /**
      * The next Option created uses '<code>=</code>' as a means to
@@ -195,11 +195,11 @@ public final class OptionBuilder
      * @return the OptionBuilder instance
      */
     public static OptionBuilder withValueSeparator()
-    {try{__CLR5_1_1hbhbmxfojtz5.R.inc(655);
-        __CLR5_1_1hbhbmxfojtz5.R.inc(656);OptionBuilder.valuesep = '=';
+    {try{__CLR5_1_1gxgxmxfoy2h6.R.inc(641);
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(642);OptionBuilder.valuesep = '=';
 
-        __CLR5_1_1hbhbmxfojtz5.R.inc(657);return INSTANCE;
-    }finally{__CLR5_1_1hbhbmxfojtz5.R.flushNeeded();}}
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(643);return INSTANCE;
+    }finally{__CLR5_1_1gxgxmxfoy2h6.R.flushNeeded();}}
 
     /**
      * The next Option created will be required if <code>required</code>
@@ -209,11 +209,11 @@ public final class OptionBuilder
      * @return the OptionBuilder instance
      */
     public static OptionBuilder isRequired(boolean newRequired)
-    {try{__CLR5_1_1hbhbmxfojtz5.R.inc(658);
-        __CLR5_1_1hbhbmxfojtz5.R.inc(659);OptionBuilder.required = newRequired;
+    {try{__CLR5_1_1gxgxmxfoy2h6.R.inc(644);
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(645);OptionBuilder.required = newRequired;
 
-        __CLR5_1_1hbhbmxfojtz5.R.inc(660);return INSTANCE;
-    }finally{__CLR5_1_1hbhbmxfojtz5.R.flushNeeded();}}
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(646);return INSTANCE;
+    }finally{__CLR5_1_1gxgxmxfoy2h6.R.flushNeeded();}}
 
     /**
      * The next Option created can have unlimited argument values.
@@ -221,11 +221,11 @@ public final class OptionBuilder
      * @return the OptionBuilder instance
      */
     public static OptionBuilder hasArgs()
-    {try{__CLR5_1_1hbhbmxfojtz5.R.inc(661);
-        __CLR5_1_1hbhbmxfojtz5.R.inc(662);OptionBuilder.numberOfArgs = Option.UNLIMITED_VALUES;
+    {try{__CLR5_1_1gxgxmxfoy2h6.R.inc(647);
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(648);OptionBuilder.numberOfArgs = Option.UNLIMITED_VALUES;
 
-        __CLR5_1_1hbhbmxfojtz5.R.inc(663);return INSTANCE;
-    }finally{__CLR5_1_1hbhbmxfojtz5.R.flushNeeded();}}
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(649);return INSTANCE;
+    }finally{__CLR5_1_1gxgxmxfoy2h6.R.flushNeeded();}}
 
     /**
      * The next Option created can have <code>num</code> argument values.
@@ -234,11 +234,11 @@ public final class OptionBuilder
      * @return the OptionBuilder instance
      */
     public static OptionBuilder hasArgs(int num)
-    {try{__CLR5_1_1hbhbmxfojtz5.R.inc(664);
-        __CLR5_1_1hbhbmxfojtz5.R.inc(665);OptionBuilder.numberOfArgs = num;
+    {try{__CLR5_1_1gxgxmxfoy2h6.R.inc(650);
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(651);OptionBuilder.numberOfArgs = num;
 
-        __CLR5_1_1hbhbmxfojtz5.R.inc(666);return INSTANCE;
-    }finally{__CLR5_1_1hbhbmxfojtz5.R.flushNeeded();}}
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(652);return INSTANCE;
+    }finally{__CLR5_1_1gxgxmxfoy2h6.R.flushNeeded();}}
 
     /**
      * The next Option can have an optional argument.
@@ -246,12 +246,12 @@ public final class OptionBuilder
      * @return the OptionBuilder instance
      */
     public static OptionBuilder hasOptionalArg()
-    {try{__CLR5_1_1hbhbmxfojtz5.R.inc(667);
-        __CLR5_1_1hbhbmxfojtz5.R.inc(668);OptionBuilder.numberOfArgs = 1;
-        __CLR5_1_1hbhbmxfojtz5.R.inc(669);OptionBuilder.optionalArg = true;
+    {try{__CLR5_1_1gxgxmxfoy2h6.R.inc(653);
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(654);OptionBuilder.numberOfArgs = 1;
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(655);OptionBuilder.optionalArg = true;
 
-        __CLR5_1_1hbhbmxfojtz5.R.inc(670);return INSTANCE;
-    }finally{__CLR5_1_1hbhbmxfojtz5.R.flushNeeded();}}
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(656);return INSTANCE;
+    }finally{__CLR5_1_1gxgxmxfoy2h6.R.flushNeeded();}}
 
     /**
      * The next Option can have an unlimited number of optional arguments.
@@ -259,12 +259,12 @@ public final class OptionBuilder
      * @return the OptionBuilder instance
      */
     public static OptionBuilder hasOptionalArgs()
-    {try{__CLR5_1_1hbhbmxfojtz5.R.inc(671);
-        __CLR5_1_1hbhbmxfojtz5.R.inc(672);OptionBuilder.numberOfArgs = Option.UNLIMITED_VALUES;
-        __CLR5_1_1hbhbmxfojtz5.R.inc(673);OptionBuilder.optionalArg = true;
+    {try{__CLR5_1_1gxgxmxfoy2h6.R.inc(657);
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(658);OptionBuilder.numberOfArgs = Option.UNLIMITED_VALUES;
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(659);OptionBuilder.optionalArg = true;
 
-        __CLR5_1_1hbhbmxfojtz5.R.inc(674);return INSTANCE;
-    }finally{__CLR5_1_1hbhbmxfojtz5.R.flushNeeded();}}
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(660);return INSTANCE;
+    }finally{__CLR5_1_1gxgxmxfoy2h6.R.flushNeeded();}}
 
     /**
      * The next Option can have the specified number of optional arguments.
@@ -274,12 +274,12 @@ public final class OptionBuilder
      * @return the OptionBuilder instance
      */
     public static OptionBuilder hasOptionalArgs(int numArgs)
-    {try{__CLR5_1_1hbhbmxfojtz5.R.inc(675);
-        __CLR5_1_1hbhbmxfojtz5.R.inc(676);OptionBuilder.numberOfArgs = numArgs;
-        __CLR5_1_1hbhbmxfojtz5.R.inc(677);OptionBuilder.optionalArg = true;
+    {try{__CLR5_1_1gxgxmxfoy2h6.R.inc(661);
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(662);OptionBuilder.numberOfArgs = numArgs;
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(663);OptionBuilder.optionalArg = true;
 
-        __CLR5_1_1hbhbmxfojtz5.R.inc(678);return INSTANCE;
-    }finally{__CLR5_1_1hbhbmxfojtz5.R.flushNeeded();}}
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(664);return INSTANCE;
+    }finally{__CLR5_1_1gxgxmxfoy2h6.R.flushNeeded();}}
 
     /**
      * The next Option created will have a value that will be an instance
@@ -294,9 +294,9 @@ public final class OptionBuilder
      */
     @Deprecated
     public static OptionBuilder withType(Object newType)
-    {try{__CLR5_1_1hbhbmxfojtz5.R.inc(679);
-        __CLR5_1_1hbhbmxfojtz5.R.inc(680);return withType((Class<?>) newType);
-    }finally{__CLR5_1_1hbhbmxfojtz5.R.flushNeeded();}}
+    {try{__CLR5_1_1gxgxmxfoy2h6.R.inc(665);
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(666);return withType((Class<?>) newType);
+    }finally{__CLR5_1_1gxgxmxfoy2h6.R.flushNeeded();}}
 
     /**
      * The next Option created will have a value that will be an instance
@@ -307,11 +307,11 @@ public final class OptionBuilder
      * @since 1.3
      */
     public static OptionBuilder withType(Class<?> newType)
-    {try{__CLR5_1_1hbhbmxfojtz5.R.inc(681);
-        __CLR5_1_1hbhbmxfojtz5.R.inc(682);OptionBuilder.type = newType;
+    {try{__CLR5_1_1gxgxmxfoy2h6.R.inc(667);
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(668);OptionBuilder.type = newType;
 
-        __CLR5_1_1hbhbmxfojtz5.R.inc(683);return INSTANCE;
-    }finally{__CLR5_1_1hbhbmxfojtz5.R.flushNeeded();}}
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(669);return INSTANCE;
+    }finally{__CLR5_1_1gxgxmxfoy2h6.R.flushNeeded();}}
 
     /**
      * The next Option created will have the specified description
@@ -320,11 +320,11 @@ public final class OptionBuilder
      * @return the OptionBuilder instance
      */
     public static OptionBuilder withDescription(String newDescription)
-    {try{__CLR5_1_1hbhbmxfojtz5.R.inc(684);
-        __CLR5_1_1hbhbmxfojtz5.R.inc(685);OptionBuilder.description = newDescription;
+    {try{__CLR5_1_1gxgxmxfoy2h6.R.inc(670);
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(671);OptionBuilder.description = newDescription;
 
-        __CLR5_1_1hbhbmxfojtz5.R.inc(686);return INSTANCE;
-    }finally{__CLR5_1_1hbhbmxfojtz5.R.flushNeeded();}}
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(672);return INSTANCE;
+    }finally{__CLR5_1_1gxgxmxfoy2h6.R.flushNeeded();}}
 
     /**
      * Create an Option using the current settings and with
@@ -336,9 +336,9 @@ public final class OptionBuilder
      * a valid character.  See Option.
      */
     public static Option create(char opt) throws IllegalArgumentException
-    {try{__CLR5_1_1hbhbmxfojtz5.R.inc(687);
-        __CLR5_1_1hbhbmxfojtz5.R.inc(688);return create(String.valueOf(opt));
-    }finally{__CLR5_1_1hbhbmxfojtz5.R.flushNeeded();}}
+    {try{__CLR5_1_1gxgxmxfoy2h6.R.inc(673);
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(674);return create(String.valueOf(opt));
+    }finally{__CLR5_1_1gxgxmxfoy2h6.R.flushNeeded();}}
 
     /**
      * Create an Option using the current settings
@@ -347,15 +347,15 @@ public final class OptionBuilder
      * @throws IllegalArgumentException if <code>longOpt</code> has not been set.
      */
     public static Option create() throws IllegalArgumentException
-    {try{__CLR5_1_1hbhbmxfojtz5.R.inc(689);
-        __CLR5_1_1hbhbmxfojtz5.R.inc(690);if ((((longopt == null)&&(__CLR5_1_1hbhbmxfojtz5.R.iget(691)!=0|true))||(__CLR5_1_1hbhbmxfojtz5.R.iget(692)==0&false)))
+    {try{__CLR5_1_1gxgxmxfoy2h6.R.inc(675);
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(676);if ((((longopt == null)&&(__CLR5_1_1gxgxmxfoy2h6.R.iget(677)!=0|true))||(__CLR5_1_1gxgxmxfoy2h6.R.iget(678)==0&false)))
         {{
-            __CLR5_1_1hbhbmxfojtz5.R.inc(693);OptionBuilder.reset();
-            __CLR5_1_1hbhbmxfojtz5.R.inc(694);throw new IllegalArgumentException("must specify longopt");
+            __CLR5_1_1gxgxmxfoy2h6.R.inc(679);OptionBuilder.reset();
+            __CLR5_1_1gxgxmxfoy2h6.R.inc(680);throw new IllegalArgumentException("must specify longopt");
         }
 
-        }__CLR5_1_1hbhbmxfojtz5.R.inc(695);return create(null);
-    }finally{__CLR5_1_1hbhbmxfojtz5.R.flushNeeded();}}
+        }__CLR5_1_1gxgxmxfoy2h6.R.inc(681);return create(null);
+    }finally{__CLR5_1_1gxgxmxfoy2h6.R.flushNeeded();}}
 
     /**
      * Create an Option using the current settings and with
@@ -368,29 +368,29 @@ public final class OptionBuilder
      * a valid character.  See Option.
      */
     public static Option create(String opt) throws IllegalArgumentException
-    {try{__CLR5_1_1hbhbmxfojtz5.R.inc(696);
-        __CLR5_1_1hbhbmxfojtz5.R.inc(697);Option option = null;
-        __CLR5_1_1hbhbmxfojtz5.R.inc(698);try
+    {try{__CLR5_1_1gxgxmxfoy2h6.R.inc(682);
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(683);Option option = null;
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(684);try
         {
             // create the option
-            __CLR5_1_1hbhbmxfojtz5.R.inc(699);option = new Option(opt, description);
+            __CLR5_1_1gxgxmxfoy2h6.R.inc(685);option = new Option(opt, description);
 
             // set the option properties
-            __CLR5_1_1hbhbmxfojtz5.R.inc(700);option.setLongOpt(longopt);
-            __CLR5_1_1hbhbmxfojtz5.R.inc(701);option.setRequired(required);
-            __CLR5_1_1hbhbmxfojtz5.R.inc(702);option.setOptionalArg(optionalArg);
-            __CLR5_1_1hbhbmxfojtz5.R.inc(703);option.setArgs(numberOfArgs);
-            __CLR5_1_1hbhbmxfojtz5.R.inc(704);option.setType(type);
-            __CLR5_1_1hbhbmxfojtz5.R.inc(705);option.setValueSeparator(valuesep);
-            __CLR5_1_1hbhbmxfojtz5.R.inc(706);option.setArgName(argName);
+            __CLR5_1_1gxgxmxfoy2h6.R.inc(686);option.setLongOpt(longopt);
+            __CLR5_1_1gxgxmxfoy2h6.R.inc(687);option.setRequired(required);
+            __CLR5_1_1gxgxmxfoy2h6.R.inc(688);option.setOptionalArg(optionalArg);
+            __CLR5_1_1gxgxmxfoy2h6.R.inc(689);option.setArgs(numberOfArgs);
+            __CLR5_1_1gxgxmxfoy2h6.R.inc(690);option.setType(type);
+            __CLR5_1_1gxgxmxfoy2h6.R.inc(691);option.setValueSeparator(valuesep);
+            __CLR5_1_1gxgxmxfoy2h6.R.inc(692);option.setArgName(argName);
         }
         finally
         {
             // reset the OptionBuilder properties
-            __CLR5_1_1hbhbmxfojtz5.R.inc(707);OptionBuilder.reset();
+            __CLR5_1_1gxgxmxfoy2h6.R.inc(693);OptionBuilder.reset();
         }
 
         // return the Option instance
-        __CLR5_1_1hbhbmxfojtz5.R.inc(708);return option;
-    }finally{__CLR5_1_1hbhbmxfojtz5.R.flushNeeded();}}
+        __CLR5_1_1gxgxmxfoy2h6.R.inc(694);return option;
+    }finally{__CLR5_1_1gxgxmxfoy2h6.R.flushNeeded();}}
 }

@@ -73,10 +73,6 @@ public class DefaultParser implements CommandLineParser
     public CommandLine parse(Options options, String[] arguments, Properties properties, boolean stopAtNonOption)
             throws ParseException
     {
-        if (options == null)
-        {
-            throw new NullPointerException("options");
-        }
         return new TokenParse(options, stopAtNonOption).parse(arguments, properties);
     }
 }

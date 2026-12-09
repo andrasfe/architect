@@ -144,12 +144,9 @@ public class PosixParser extends Parser
         }
 
         private void option(final String token) {
-            final boolean known = options.hasOption(token);
-            if (stop && !known) {
+            current = options.getOption(token);
+            if (stop && current == null) {
                 rest = true;
-            }
-            if (known) {
-                current = options.getOption(token);
             }
             tokens.add(token);
         }

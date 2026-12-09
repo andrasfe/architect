@@ -41,8 +41,8 @@ final class Tokens {
         return options.hasShortOption(name) || !name.isEmpty() && options.hasShortOption(name.substring(0, 1));
     }
 
-    /** The longest long name that the token (without leading hyphens) starts with and that
-     *  leaves at least two characters of it and at least one after it; null if none. */
+    /** The longest long name, at least two characters long, that the token (without leading
+     *  hyphens) starts with and that leaves at least two characters after it; null if none. */
     static String longPrefix(final Options options, final String token) {
         final String t = Util.stripLeadingHyphens(token);
         for (int i = t.length() - 2; i > 1; i--) {

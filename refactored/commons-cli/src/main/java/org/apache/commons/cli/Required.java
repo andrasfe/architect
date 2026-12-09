@@ -26,9 +26,7 @@ final class Required {
      *  AlreadySelectedException when another option of the group was selected. */
     static void update(final Options options, final Option option, final List<Object> expected)
             throws AlreadySelectedException {
-        if (option.isRequired()) {
-            expected.remove(option.getKey());
-        }
+        expected.remove(option.getKey());
         final OptionGroup group = options.getOptionGroup(option);
         if (group != null) {
             if (group.isRequired()) {

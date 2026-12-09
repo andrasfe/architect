@@ -26,7 +26,7 @@ import java.util.Iterator;
  * @version $Id: MissingOptionException.java 1443102 2013-02-06 18:12:16Z tn $
  */
 public class MissingOptionException extends ParseException
-{public static class __CLR5_1_1a5a5mxfojty4{public static org_openclover_runtime.CoverageRecorder R;public static org_openclover_runtime.CloverProfile[] profiles = { };@java.lang.SuppressWarnings("unchecked") public static <I, T extends I> I lambdaInc(final int i,final T l,final int si){java.lang.reflect.InvocationHandler h=new java.lang.reflect.InvocationHandler(){public java.lang.Object invoke(java.lang.Object p,java.lang.reflect.Method m,java.lang.Object[] a) throws Throwable{R.inc(i);R.inc(si);try{return m.invoke(l,a);}catch(java.lang.reflect.InvocationTargetException e){throw e.getCause()!=null?e.getCause():new RuntimeException("OpenClover failed to invoke instrumented lambda",e);}}};return (I)java.lang.reflect.Proxy.newProxyInstance(l.getClass().getClassLoader(),l.getClass().getInterfaces(),h);}static{org_openclover_runtime.CoverageRecorder _R=null;try{org_openclover_runtime.CloverVersionInfo.An_old_version_of_OpenClover_is_on_compilation_classpath_Required_version_is_5_1_1();if(20261001185458L!=org_openclover_runtime.CloverVersionInfo.getBuildStamp()){org_openclover_runtime.Clover.l("WARNING: The OpenClover version used in instrumentation shall match the runtime version.");org_openclover_runtime.Clover.l("WARNING: Instr=5.1.1#20261001185458,Runtime="+org_openclover_runtime.CloverVersionInfo.getReleaseNum()+"#"+org_openclover_runtime.CloverVersionInfo.getBuildStamp());}R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getRecorder("\u002f\u0068\u006f\u006d\u0065\u002f\u0075\u0073\u0065\u0072\u002f\u0061\u0072\u0063\u0068\u0069\u0074\u0065\u0063\u0074\u002f\u0072\u0065\u0066\u0061\u0063\u0074\u006f\u0072\u0065\u0064\u002f\u0063\u006f\u006d\u006d\u006f\u006e\u0073\u002d\u0063\u006c\u0069\u002f\u0074\u0061\u0072\u0067\u0065\u0074\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002e\u0064\u0062",1796793655771L,8589935092L,388,profiles,new java.lang.String[]{"clover.distributed.coverage",null});}catch(java.lang.SecurityException e){java.lang.System.err.println("ERROR: OpenClover could not be initialised because it has insufficient security privileges. Please consult the OpenClover documentation on the security policy file changes required. ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.NoClassDefFoundError e){java.lang.System.err.println("ERROR: OpenClover could not be initialised. Are you sure you have OpenClover in the runtime classpath? ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.Throwable t){java.lang.System.err.println("ERROR: OpenClover could not be initialised because of an unexpected error. ("+t.getClass()+":"+t.getMessage()+")");}R=_R;}}public static final org_openclover_runtime.TestNameSniffer __CLR5_1_1_TEST_NAME_SNIFFER=org_openclover_runtime.TestNameSniffer.NULL_INSTANCE;
+{public static class __CLR5_1_19r9rmxfoy2g4{public static org_openclover_runtime.CoverageRecorder R;public static org_openclover_runtime.CloverProfile[] profiles = { };@java.lang.SuppressWarnings("unchecked") public static <I, T extends I> I lambdaInc(final int i,final T l,final int si){java.lang.reflect.InvocationHandler h=new java.lang.reflect.InvocationHandler(){public java.lang.Object invoke(java.lang.Object p,java.lang.reflect.Method m,java.lang.Object[] a) throws Throwable{R.inc(i);R.inc(si);try{return m.invoke(l,a);}catch(java.lang.reflect.InvocationTargetException e){throw e.getCause()!=null?e.getCause():new RuntimeException("OpenClover failed to invoke instrumented lambda",e);}}};return (I)java.lang.reflect.Proxy.newProxyInstance(l.getClass().getClassLoader(),l.getClass().getInterfaces(),h);}static{org_openclover_runtime.CoverageRecorder _R=null;try{org_openclover_runtime.CloverVersionInfo.An_old_version_of_OpenClover_is_on_compilation_classpath_Required_version_is_5_1_1();if(20261001185458L!=org_openclover_runtime.CloverVersionInfo.getBuildStamp()){org_openclover_runtime.Clover.l("WARNING: The OpenClover version used in instrumentation shall match the runtime version.");org_openclover_runtime.Clover.l("WARNING: Instr=5.1.1#20261001185458,Runtime="+org_openclover_runtime.CloverVersionInfo.getReleaseNum()+"#"+org_openclover_runtime.CloverVersionInfo.getBuildStamp());}R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getRecorder("\u002f\u0068\u006f\u006d\u0065\u002f\u0075\u0073\u0065\u0072\u002f\u0061\u0072\u0063\u0068\u0069\u0074\u0065\u0063\u0074\u002f\u0072\u0065\u0066\u0061\u0063\u0074\u006f\u0072\u0065\u0064\u002f\u0063\u006f\u006d\u006d\u006f\u006e\u0073\u002d\u0063\u006c\u0069\u002f\u0074\u0061\u0072\u0067\u0065\u0074\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002e\u0064\u0062",1796794319971L,8589935092L,374,profiles,new java.lang.String[]{"clover.distributed.coverage",null});}catch(java.lang.SecurityException e){java.lang.System.err.println("ERROR: OpenClover could not be initialised because it has insufficient security privileges. Please consult the OpenClover documentation on the security policy file changes required. ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.NoClassDefFoundError e){java.lang.System.err.println("ERROR: OpenClover could not be initialised. Are you sure you have OpenClover in the runtime classpath? ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.Throwable t){java.lang.System.err.println("ERROR: OpenClover could not be initialised because of an unexpected error. ("+t.getClass()+":"+t.getMessage()+")");}R=_R;}}public static final org_openclover_runtime.TestNameSniffer __CLR5_1_1_TEST_NAME_SNIFFER=org_openclover_runtime.TestNameSniffer.NULL_INSTANCE;
     /** This exception {@code serialVersionUID}. */
     private static final long serialVersionUID = 8161889051578563249L;
 
@@ -41,8 +41,8 @@ public class MissingOptionException extends ParseException
      */
     public MissingOptionException(String message)
     {
-        super(message);__CLR5_1_1a5a5mxfojty4.R.inc(366);try{__CLR5_1_1a5a5mxfojty4.R.inc(365);
-    }finally{__CLR5_1_1a5a5mxfojty4.R.flushNeeded();}}
+        super(message);__CLR5_1_19r9rmxfoy2g4.R.inc(352);try{__CLR5_1_19r9rmxfoy2g4.R.inc(351);
+    }finally{__CLR5_1_19r9rmxfoy2g4.R.flushNeeded();}}
 
     /**
      * Constructs a new <code>MissingSelectedException</code> with the
@@ -53,9 +53,9 @@ public class MissingOptionException extends ParseException
      */
     public MissingOptionException(List missingOptions)
     {
-        this(createMessage(missingOptions));__CLR5_1_1a5a5mxfojty4.R.inc(368);try{__CLR5_1_1a5a5mxfojty4.R.inc(367);
-        __CLR5_1_1a5a5mxfojty4.R.inc(369);this.missingOptions = missingOptions;
-    }finally{__CLR5_1_1a5a5mxfojty4.R.flushNeeded();}}
+        this(createMessage(missingOptions));__CLR5_1_19r9rmxfoy2g4.R.inc(354);try{__CLR5_1_19r9rmxfoy2g4.R.inc(353);
+        __CLR5_1_19r9rmxfoy2g4.R.inc(355);this.missingOptions = missingOptions;
+    }finally{__CLR5_1_19r9rmxfoy2g4.R.flushNeeded();}}
 
     /**
      * Returns the list of options or option groups missing in the command line parsed.
@@ -65,9 +65,9 @@ public class MissingOptionException extends ParseException
      * @since 1.2
      */
     public List getMissingOptions()
-    {try{__CLR5_1_1a5a5mxfojty4.R.inc(370);
-        __CLR5_1_1a5a5mxfojty4.R.inc(371);return missingOptions;
-    }finally{__CLR5_1_1a5a5mxfojty4.R.flushNeeded();}}
+    {try{__CLR5_1_19r9rmxfoy2g4.R.inc(356);
+        __CLR5_1_19r9rmxfoy2g4.R.inc(357);return missingOptions;
+    }finally{__CLR5_1_19r9rmxfoy2g4.R.flushNeeded();}}
 
     /**
      * Build the exception message from the specified list of options.
@@ -76,21 +76,21 @@ public class MissingOptionException extends ParseException
      * @since 1.2
      */
     private static String createMessage(List<?> missingOptions)
-    {try{__CLR5_1_1a5a5mxfojty4.R.inc(372);
-        __CLR5_1_1a5a5mxfojty4.R.inc(373);StringBuilder buf = new StringBuilder("Missing required option");
-        __CLR5_1_1a5a5mxfojty4.R.inc(374);buf.append((((missingOptions.size() == 1 )&&(__CLR5_1_1a5a5mxfojty4.R.iget(375)!=0|true))||(__CLR5_1_1a5a5mxfojty4.R.iget(376)==0&false))? "" : "s");
-        __CLR5_1_1a5a5mxfojty4.R.inc(377);buf.append(": ");
+    {try{__CLR5_1_19r9rmxfoy2g4.R.inc(358);
+        __CLR5_1_19r9rmxfoy2g4.R.inc(359);StringBuilder buf = new StringBuilder("Missing required option");
+        __CLR5_1_19r9rmxfoy2g4.R.inc(360);buf.append((((missingOptions.size() == 1 )&&(__CLR5_1_19r9rmxfoy2g4.R.iget(361)!=0|true))||(__CLR5_1_19r9rmxfoy2g4.R.iget(362)==0&false))? "" : "s");
+        __CLR5_1_19r9rmxfoy2g4.R.inc(363);buf.append(": ");
 
-        __CLR5_1_1a5a5mxfojty4.R.inc(378);Iterator<?> it = missingOptions.iterator();
-        __CLR5_1_1a5a5mxfojty4.R.inc(379);while ((((it.hasNext())&&(__CLR5_1_1a5a5mxfojty4.R.iget(380)!=0|true))||(__CLR5_1_1a5a5mxfojty4.R.iget(381)==0&false)))
+        __CLR5_1_19r9rmxfoy2g4.R.inc(364);Iterator<?> it = missingOptions.iterator();
+        __CLR5_1_19r9rmxfoy2g4.R.inc(365);while ((((it.hasNext())&&(__CLR5_1_19r9rmxfoy2g4.R.iget(366)!=0|true))||(__CLR5_1_19r9rmxfoy2g4.R.iget(367)==0&false)))
         {{
-            __CLR5_1_1a5a5mxfojty4.R.inc(382);buf.append(it.next());
-            __CLR5_1_1a5a5mxfojty4.R.inc(383);if ((((it.hasNext())&&(__CLR5_1_1a5a5mxfojty4.R.iget(384)!=0|true))||(__CLR5_1_1a5a5mxfojty4.R.iget(385)==0&false)))
+            __CLR5_1_19r9rmxfoy2g4.R.inc(368);buf.append(it.next());
+            __CLR5_1_19r9rmxfoy2g4.R.inc(369);if ((((it.hasNext())&&(__CLR5_1_19r9rmxfoy2g4.R.iget(370)!=0|true))||(__CLR5_1_19r9rmxfoy2g4.R.iget(371)==0&false)))
             {{
-                __CLR5_1_1a5a5mxfojty4.R.inc(386);buf.append(", ");
+                __CLR5_1_19r9rmxfoy2g4.R.inc(372);buf.append(", ");
             }
         }}
 
-        }__CLR5_1_1a5a5mxfojty4.R.inc(387);return buf.toString();
-    }finally{__CLR5_1_1a5a5mxfojty4.R.flushNeeded();}}
+        }__CLR5_1_19r9rmxfoy2g4.R.inc(373);return buf.toString();
+    }finally{__CLR5_1_19r9rmxfoy2g4.R.flushNeeded();}}
 }

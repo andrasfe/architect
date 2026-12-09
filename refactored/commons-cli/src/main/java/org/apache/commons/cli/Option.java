@@ -696,7 +696,7 @@ public class Option implements Cloneable, Serializable
      */
     boolean acceptsArg()
     {
-        return (hasArg() || hasArgs() || hasOptionalArg()) && (numberOfArgs <= 0 || values.size() < numberOfArgs);
+        return (hasArg() || hasOptionalArg()) && (numberOfArgs <= 0 || values.size() < numberOfArgs);
     }
 
     /**

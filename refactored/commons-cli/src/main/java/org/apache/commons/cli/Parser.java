@@ -220,7 +220,7 @@ public abstract class Parser implements CommandLineParser
             }
             final String value = properties.getProperty(name);
             // a value that is not a String reads as null, which a value separator cannot split
-            if (opt.hasArg() && opt.getValues() == null && (value != null || !opt.hasValueSeparator()))
+            if (opt.hasArg() && (value != null || !opt.hasValueSeparator()))
             {
                 opt.addValueForProcessing(value);
             }

@@ -54,9 +54,6 @@ final class TokenParse {
         } else {
             unknown(token);
         }
-        if (current != null && !current.acceptsArg()) {
-            current = null;
-        }
     }
 
     /** A default property names an option not given on the command line. */
@@ -70,7 +67,7 @@ final class TokenParse {
             if (option == null) {
                 continue;
             }
-            if (option.hasArg() && (option.getValues() == null || option.getValues().length == 0)) {
+            if (option.hasArg() && option.getValues() == null) {
                 option.addValueForProcessing(properties.getProperty(name));
             }
             take(option);

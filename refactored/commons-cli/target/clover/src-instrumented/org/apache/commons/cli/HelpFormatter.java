@@ -17,11 +17,8 @@
 
 package org.apache.commons.cli;
 
-import java.io.BufferedReader;
-import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.Serializable;
-import java.io.StringReader;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -68,7 +65,7 @@ import java.util.List;
  * @version $Id: HelpFormatter.java 1677407 2015-05-03 14:31:12Z britter $
  */
 public class HelpFormatter
-{public static class __CLR5_1_15p5pmxfojtxq{public static org_openclover_runtime.CoverageRecorder R;public static org_openclover_runtime.CloverProfile[] profiles = { };@java.lang.SuppressWarnings("unchecked") public static <I, T extends I> I lambdaInc(final int i,final T l,final int si){java.lang.reflect.InvocationHandler h=new java.lang.reflect.InvocationHandler(){public java.lang.Object invoke(java.lang.Object p,java.lang.reflect.Method m,java.lang.Object[] a) throws Throwable{R.inc(i);R.inc(si);try{return m.invoke(l,a);}catch(java.lang.reflect.InvocationTargetException e){throw e.getCause()!=null?e.getCause():new RuntimeException("OpenClover failed to invoke instrumented lambda",e);}}};return (I)java.lang.reflect.Proxy.newProxyInstance(l.getClass().getClassLoader(),l.getClass().getInterfaces(),h);}static{org_openclover_runtime.CoverageRecorder _R=null;try{org_openclover_runtime.CloverVersionInfo.An_old_version_of_OpenClover_is_on_compilation_classpath_Required_version_is_5_1_1();if(20261001185458L!=org_openclover_runtime.CloverVersionInfo.getBuildStamp()){org_openclover_runtime.Clover.l("WARNING: The OpenClover version used in instrumentation shall match the runtime version.");org_openclover_runtime.Clover.l("WARNING: Instr=5.1.1#20261001185458,Runtime="+org_openclover_runtime.CloverVersionInfo.getReleaseNum()+"#"+org_openclover_runtime.CloverVersionInfo.getBuildStamp());}R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getRecorder("\u002f\u0068\u006f\u006d\u0065\u002f\u0075\u0073\u0065\u0072\u002f\u0061\u0072\u0063\u0068\u0069\u0074\u0065\u0063\u0074\u002f\u0072\u0065\u0066\u0061\u0063\u0074\u006f\u0072\u0065\u0064\u002f\u0063\u006f\u006d\u006d\u006f\u006e\u0073\u002d\u0063\u006c\u0069\u002f\u0074\u0061\u0072\u0067\u0065\u0074\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002e\u0064\u0062",1796793655771L,8589935092L,358,profiles,new java.lang.String[]{"clover.distributed.coverage",null});}catch(java.lang.SecurityException e){java.lang.System.err.println("ERROR: OpenClover could not be initialised because it has insufficient security privileges. Please consult the OpenClover documentation on the security policy file changes required. ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.NoClassDefFoundError e){java.lang.System.err.println("ERROR: OpenClover could not be initialised. Are you sure you have OpenClover in the runtime classpath? ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.Throwable t){java.lang.System.err.println("ERROR: OpenClover could not be initialised because of an unexpected error. ("+t.getClass()+":"+t.getMessage()+")");}R=_R;}}public static final org_openclover_runtime.TestNameSniffer __CLR5_1_1_TEST_NAME_SNIFFER=org_openclover_runtime.TestNameSniffer.NULL_INSTANCE;
+{public static class __CLR5_1_15l5lmxfoy2fr{public static org_openclover_runtime.CoverageRecorder R;public static org_openclover_runtime.CloverProfile[] profiles = { };@java.lang.SuppressWarnings("unchecked") public static <I, T extends I> I lambdaInc(final int i,final T l,final int si){java.lang.reflect.InvocationHandler h=new java.lang.reflect.InvocationHandler(){public java.lang.Object invoke(java.lang.Object p,java.lang.reflect.Method m,java.lang.Object[] a) throws Throwable{R.inc(i);R.inc(si);try{return m.invoke(l,a);}catch(java.lang.reflect.InvocationTargetException e){throw e.getCause()!=null?e.getCause():new RuntimeException("OpenClover failed to invoke instrumented lambda",e);}}};return (I)java.lang.reflect.Proxy.newProxyInstance(l.getClass().getClassLoader(),l.getClass().getInterfaces(),h);}static{org_openclover_runtime.CoverageRecorder _R=null;try{org_openclover_runtime.CloverVersionInfo.An_old_version_of_OpenClover_is_on_compilation_classpath_Required_version_is_5_1_1();if(20261001185458L!=org_openclover_runtime.CloverVersionInfo.getBuildStamp()){org_openclover_runtime.Clover.l("WARNING: The OpenClover version used in instrumentation shall match the runtime version.");org_openclover_runtime.Clover.l("WARNING: Instr=5.1.1#20261001185458,Runtime="+org_openclover_runtime.CloverVersionInfo.getReleaseNum()+"#"+org_openclover_runtime.CloverVersionInfo.getBuildStamp());}R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getRecorder("\u002f\u0068\u006f\u006d\u0065\u002f\u0075\u0073\u0065\u0072\u002f\u0061\u0072\u0063\u0068\u0069\u0074\u0065\u0063\u0074\u002f\u0072\u0065\u0066\u0061\u0063\u0074\u006f\u0072\u0065\u0064\u002f\u0063\u006f\u006d\u006d\u006f\u006e\u0073\u002d\u0063\u006c\u0069\u002f\u0074\u0061\u0072\u0067\u0065\u0074\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002e\u0064\u0062",1796794319971L,8589935092L,344,profiles,new java.lang.String[]{"clover.distributed.coverage",null});}catch(java.lang.SecurityException e){java.lang.System.err.println("ERROR: OpenClover could not be initialised because it has insufficient security privileges. Please consult the OpenClover documentation on the security policy file changes required. ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.NoClassDefFoundError e){java.lang.System.err.println("ERROR: OpenClover could not be initialised. Are you sure you have OpenClover in the runtime classpath? ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.Throwable t){java.lang.System.err.println("ERROR: OpenClover could not be initialised because of an unexpected error. ("+t.getClass()+":"+t.getMessage()+")");}R=_R;}}public static final org_openclover_runtime.TestNameSniffer __CLR5_1_1_TEST_NAME_SNIFFER=org_openclover_runtime.TestNameSniffer.NULL_INSTANCE;
     // --------------------------------------------------------------- Constants
 
     /** default number of characters per line */
@@ -190,9 +187,9 @@ public class HelpFormatter
      * @param width the new value of 'width'
      */
     public void setWidth(int width)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(205);
-        __CLR5_1_15p5pmxfojtxq.R.inc(206);this.defaultWidth = width;
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(201);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(202);this.defaultWidth = width;
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Returns the 'width'.
@@ -200,9 +197,9 @@ public class HelpFormatter
      * @return the 'width'
      */
     public int getWidth()
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(207);
-        __CLR5_1_15p5pmxfojtxq.R.inc(208);return defaultWidth;
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(203);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(204);return defaultWidth;
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Sets the 'leftPadding'.
@@ -210,9 +207,9 @@ public class HelpFormatter
      * @param padding the new value of 'leftPadding'
      */
     public void setLeftPadding(int padding)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(209);
-        __CLR5_1_15p5pmxfojtxq.R.inc(210);this.defaultLeftPad = padding;
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(205);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(206);this.defaultLeftPad = padding;
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Returns the 'leftPadding'.
@@ -220,9 +217,9 @@ public class HelpFormatter
      * @return the 'leftPadding'
      */
     public int getLeftPadding()
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(211);
-        __CLR5_1_15p5pmxfojtxq.R.inc(212);return defaultLeftPad;
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(207);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(208);return defaultLeftPad;
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Sets the 'descPadding'.
@@ -230,9 +227,9 @@ public class HelpFormatter
      * @param padding the new value of 'descPadding'
      */
     public void setDescPadding(int padding)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(213);
-        __CLR5_1_15p5pmxfojtxq.R.inc(214);this.defaultDescPad = padding;
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(209);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(210);this.defaultDescPad = padding;
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Returns the 'descPadding'.
@@ -240,9 +237,9 @@ public class HelpFormatter
      * @return the 'descPadding'
      */
     public int getDescPadding()
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(215);
-        __CLR5_1_15p5pmxfojtxq.R.inc(216);return defaultDescPad;
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(211);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(212);return defaultDescPad;
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Sets the 'syntaxPrefix'.
@@ -250,9 +247,9 @@ public class HelpFormatter
      * @param prefix the new value of 'syntaxPrefix'
      */
     public void setSyntaxPrefix(String prefix)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(217);
-        __CLR5_1_15p5pmxfojtxq.R.inc(218);this.defaultSyntaxPrefix = prefix;
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(213);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(214);this.defaultSyntaxPrefix = prefix;
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Returns the 'syntaxPrefix'.
@@ -260,9 +257,9 @@ public class HelpFormatter
      * @return the 'syntaxPrefix'
      */
     public String getSyntaxPrefix()
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(219);
-        __CLR5_1_15p5pmxfojtxq.R.inc(220);return defaultSyntaxPrefix;
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(215);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(216);return defaultSyntaxPrefix;
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Sets the 'newLine'.
@@ -270,9 +267,9 @@ public class HelpFormatter
      * @param newline the new value of 'newLine'
      */
     public void setNewLine(String newline)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(221);
-        __CLR5_1_15p5pmxfojtxq.R.inc(222);this.defaultNewLine = newline;
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(217);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(218);this.defaultNewLine = newline;
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Returns the 'newLine'.
@@ -280,9 +277,9 @@ public class HelpFormatter
      * @return the 'newLine'
      */
     public String getNewLine()
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(223);
-        __CLR5_1_15p5pmxfojtxq.R.inc(224);return defaultNewLine;
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(219);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(220);return defaultNewLine;
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Sets the 'optPrefix'.
@@ -290,9 +287,9 @@ public class HelpFormatter
      * @param prefix the new value of 'optPrefix'
      */
     public void setOptPrefix(String prefix)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(225);
-        __CLR5_1_15p5pmxfojtxq.R.inc(226);this.defaultOptPrefix = prefix;
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(221);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(222);this.defaultOptPrefix = prefix;
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Returns the 'optPrefix'.
@@ -300,9 +297,9 @@ public class HelpFormatter
      * @return the 'optPrefix'
      */
     public String getOptPrefix()
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(227);
-        __CLR5_1_15p5pmxfojtxq.R.inc(228);return defaultOptPrefix;
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(223);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(224);return defaultOptPrefix;
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Sets the 'longOptPrefix'.
@@ -310,9 +307,9 @@ public class HelpFormatter
      * @param prefix the new value of 'longOptPrefix'
      */
     public void setLongOptPrefix(String prefix)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(229);
-        __CLR5_1_15p5pmxfojtxq.R.inc(230);this.defaultLongOptPrefix = prefix;
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(225);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(226);this.defaultLongOptPrefix = prefix;
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Returns the 'longOptPrefix'.
@@ -320,9 +317,9 @@ public class HelpFormatter
      * @return the 'longOptPrefix'
      */
     public String getLongOptPrefix()
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(231);
-        __CLR5_1_15p5pmxfojtxq.R.inc(232);return defaultLongOptPrefix;
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(227);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(228);return defaultLongOptPrefix;
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Set the separator displayed between a long option and its value.
@@ -333,9 +330,9 @@ public class HelpFormatter
      * @since 1.3
      */
     public void setLongOptSeparator(String longOptSeparator)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(233);
-        __CLR5_1_15p5pmxfojtxq.R.inc(234);this.longOptSeparator = longOptSeparator;
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(229);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(230);this.longOptSeparator = longOptSeparator;
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Returns the separator displayed between a long option and its value.
@@ -344,9 +341,9 @@ public class HelpFormatter
      * @since 1.3
      */
     public String getLongOptSeparator()
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(235);
-        __CLR5_1_15p5pmxfojtxq.R.inc(236);return longOptSeparator;
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(231);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(232);return longOptSeparator;
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Sets the 'argName'.
@@ -354,9 +351,9 @@ public class HelpFormatter
      * @param name the new value of 'argName'
      */
     public void setArgName(String name)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(237);
-        __CLR5_1_15p5pmxfojtxq.R.inc(238);this.defaultArgName = name;
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(233);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(234);this.defaultArgName = name;
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Returns the 'argName'.
@@ -364,9 +361,9 @@ public class HelpFormatter
      * @return the 'argName'
      */
     public String getArgName()
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(239);
-        __CLR5_1_15p5pmxfojtxq.R.inc(240);return defaultArgName;
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(235);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(236);return defaultArgName;
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Comparator used to sort the options when they output in help text.
@@ -376,9 +373,9 @@ public class HelpFormatter
      * @since 1.2
      */
     public Comparator<Option> getOptionComparator()
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(241);
-        __CLR5_1_15p5pmxfojtxq.R.inc(242);return optionComparator;
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(237);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(238);return optionComparator;
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Set the comparator used to sort the options when they output in help text.
@@ -388,9 +385,9 @@ public class HelpFormatter
      * @since 1.2
      */
     public void setOptionComparator(Comparator<Option> comparator)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(243);
-        __CLR5_1_15p5pmxfojtxq.R.inc(244);this.optionComparator = comparator;
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(239);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(240);this.optionComparator = comparator;
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Print the help for <code>options</code> with the specified
@@ -401,9 +398,9 @@ public class HelpFormatter
      * @param options the Options instance
      */
     public void printHelp(String cmdLineSyntax, Options options)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(245);
-        __CLR5_1_15p5pmxfojtxq.R.inc(246);printHelp(getWidth(), cmdLineSyntax, null, options, null, false);
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(241);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(242);printHelp(getWidth(), cmdLineSyntax, null, options, null, false);
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Print the help for <code>options</code> with the specified
@@ -416,9 +413,9 @@ public class HelpFormatter
      * usage statement
      */
     public void printHelp(String cmdLineSyntax, Options options, boolean autoUsage)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(247);
-        __CLR5_1_15p5pmxfojtxq.R.inc(248);printHelp(getWidth(), cmdLineSyntax, null, options, null, autoUsage);
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(243);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(244);printHelp(getWidth(), cmdLineSyntax, null, options, null, autoUsage);
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Print the help for <code>options</code> with the specified
@@ -431,9 +428,9 @@ public class HelpFormatter
      * @param footer the banner to display at the end of the help
      */
     public void printHelp(String cmdLineSyntax, String header, Options options, String footer)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(249);
-        __CLR5_1_15p5pmxfojtxq.R.inc(250);printHelp(cmdLineSyntax, header, options, footer, false);
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(245);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(246);printHelp(cmdLineSyntax, header, options, footer, false);
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Print the help for <code>options</code> with the specified
@@ -448,9 +445,9 @@ public class HelpFormatter
      * usage statement
      */
     public void printHelp(String cmdLineSyntax, String header, Options options, String footer, boolean autoUsage)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(251);
-        __CLR5_1_15p5pmxfojtxq.R.inc(252);printHelp(getWidth(), cmdLineSyntax, header, options, footer, autoUsage);
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(247);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(248);printHelp(getWidth(), cmdLineSyntax, header, options, footer, autoUsage);
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Print the help for <code>options</code> with the specified
@@ -464,9 +461,9 @@ public class HelpFormatter
      * @param footer the banner to display at the end of the help
      */
     public void printHelp(int width, String cmdLineSyntax, String header, Options options, String footer)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(253);
-        __CLR5_1_15p5pmxfojtxq.R.inc(254);printHelp(width, cmdLineSyntax, header, options, footer, false);
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(249);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(250);printHelp(width, cmdLineSyntax, header, options, footer, false);
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Print the help for <code>options</code> with the specified
@@ -483,12 +480,12 @@ public class HelpFormatter
      */
     public void printHelp(int width, String cmdLineSyntax, String header,
                           Options options, String footer, boolean autoUsage)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(255);
-        __CLR5_1_15p5pmxfojtxq.R.inc(256);PrintWriter pw = new PrintWriter(System.out);
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(251);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(252);PrintWriter pw = new PrintWriter(System.out);
 
-        __CLR5_1_15p5pmxfojtxq.R.inc(257);printHelp(pw, width, cmdLineSyntax, header, options, getLeftPadding(), getDescPadding(), footer, autoUsage);
-        __CLR5_1_15p5pmxfojtxq.R.inc(258);pw.flush();
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+        __CLR5_1_15l5lmxfoy2fr.R.inc(253);printHelp(pw, width, cmdLineSyntax, header, options, getLeftPadding(), getDescPadding(), footer, autoUsage);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(254);pw.flush();
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Print the help for <code>options</code> with the specified
@@ -510,9 +507,9 @@ public class HelpFormatter
     public void printHelp(PrintWriter pw, int width, String cmdLineSyntax, 
                           String header, Options options, int leftPad, 
                           int descPad, String footer)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(259);
-        __CLR5_1_15p5pmxfojtxq.R.inc(260);printHelp(pw, width, cmdLineSyntax, header, options, leftPad, descPad, footer, false);
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(255);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(256);printHelp(pw, width, cmdLineSyntax, header, options, leftPad, descPad, footer, false);
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
 
     /**
@@ -537,33 +534,33 @@ public class HelpFormatter
     public void printHelp(PrintWriter pw, int width, String cmdLineSyntax,
                           String header, Options options, int leftPad,
                           int descPad, String footer, boolean autoUsage)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(261);
-        __CLR5_1_15p5pmxfojtxq.R.inc(262);if ((((cmdLineSyntax == null || cmdLineSyntax.length() == 0)&&(__CLR5_1_15p5pmxfojtxq.R.iget(263)!=0|true))||(__CLR5_1_15p5pmxfojtxq.R.iget(264)==0&false)))
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(257);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(258);if ((((cmdLineSyntax == null || cmdLineSyntax.length() == 0)&&(__CLR5_1_15l5lmxfoy2fr.R.iget(259)!=0|true))||(__CLR5_1_15l5lmxfoy2fr.R.iget(260)==0&false)))
         {{
-            __CLR5_1_15p5pmxfojtxq.R.inc(265);throw new IllegalArgumentException("cmdLineSyntax not provided");
+            __CLR5_1_15l5lmxfoy2fr.R.inc(261);throw new IllegalArgumentException("cmdLineSyntax not provided");
         }
 
-        }__CLR5_1_15p5pmxfojtxq.R.inc(266);if ((((autoUsage)&&(__CLR5_1_15p5pmxfojtxq.R.iget(267)!=0|true))||(__CLR5_1_15p5pmxfojtxq.R.iget(268)==0&false)))
+        }__CLR5_1_15l5lmxfoy2fr.R.inc(262);if ((((autoUsage)&&(__CLR5_1_15l5lmxfoy2fr.R.iget(263)!=0|true))||(__CLR5_1_15l5lmxfoy2fr.R.iget(264)==0&false)))
         {{
-            __CLR5_1_15p5pmxfojtxq.R.inc(269);printUsage(pw, width, cmdLineSyntax, options);
+            __CLR5_1_15l5lmxfoy2fr.R.inc(265);printUsage(pw, width, cmdLineSyntax, options);
         }
         }else
         {{
-            __CLR5_1_15p5pmxfojtxq.R.inc(270);printUsage(pw, width, cmdLineSyntax);
+            __CLR5_1_15l5lmxfoy2fr.R.inc(266);printUsage(pw, width, cmdLineSyntax);
         }
 
-        }__CLR5_1_15p5pmxfojtxq.R.inc(271);if ((((header != null && header.trim().length() > 0)&&(__CLR5_1_15p5pmxfojtxq.R.iget(272)!=0|true))||(__CLR5_1_15p5pmxfojtxq.R.iget(273)==0&false)))
+        }__CLR5_1_15l5lmxfoy2fr.R.inc(267);if ((((header != null && header.trim().length() > 0)&&(__CLR5_1_15l5lmxfoy2fr.R.iget(268)!=0|true))||(__CLR5_1_15l5lmxfoy2fr.R.iget(269)==0&false)))
         {{
-            __CLR5_1_15p5pmxfojtxq.R.inc(274);printWrapped(pw, width, header);
+            __CLR5_1_15l5lmxfoy2fr.R.inc(270);printWrapped(pw, width, header);
         }
 
-        }__CLR5_1_15p5pmxfojtxq.R.inc(275);printOptions(pw, width, options, leftPad, descPad);
+        }__CLR5_1_15l5lmxfoy2fr.R.inc(271);printOptions(pw, width, options, leftPad, descPad);
 
-        __CLR5_1_15p5pmxfojtxq.R.inc(276);if ((((footer != null && footer.trim().length() > 0)&&(__CLR5_1_15p5pmxfojtxq.R.iget(277)!=0|true))||(__CLR5_1_15p5pmxfojtxq.R.iget(278)==0&false)))
+        __CLR5_1_15l5lmxfoy2fr.R.inc(272);if ((((footer != null && footer.trim().length() > 0)&&(__CLR5_1_15l5lmxfoy2fr.R.iget(273)!=0|true))||(__CLR5_1_15l5lmxfoy2fr.R.iget(274)==0&false)))
         {{
-            __CLR5_1_15p5pmxfojtxq.R.inc(279);printWrapped(pw, width, footer);
+            __CLR5_1_15l5lmxfoy2fr.R.inc(275);printWrapped(pw, width, footer);
         }
-    }}finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    }}finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Prints the usage statement for the specified application.
@@ -574,11 +571,11 @@ public class HelpFormatter
      * @param options The command line Options
      */
     public void printUsage(PrintWriter pw, int width, String app, Options options)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(280);
-        __CLR5_1_15p5pmxfojtxq.R.inc(281);final String line = new StringBuilder(getSyntaxPrefix()).append(app).append(' ')
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(276);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(277);final String line = new StringBuilder(getSyntaxPrefix()).append(app).append(' ')
                 .append(Usage.items(options, getOptionComparator(), getArgName(), getLongOptSeparator())).toString();
-        __CLR5_1_15p5pmxfojtxq.R.inc(282);printWrapped(pw, width, line.indexOf(' ') + 1, line);
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+        __CLR5_1_15l5lmxfoy2fr.R.inc(278);printWrapped(pw, width, line.indexOf(' ') + 1, line);
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Print the cmdLineSyntax to the specified writer, using the
@@ -589,11 +586,11 @@ public class HelpFormatter
      * @param cmdLineSyntax The usage statement.
      */
     public void printUsage(PrintWriter pw, int width, String cmdLineSyntax)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(283);
-        __CLR5_1_15p5pmxfojtxq.R.inc(284);int argPos = cmdLineSyntax.indexOf(' ') + 1;
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(279);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(280);int argPos = cmdLineSyntax.indexOf(' ') + 1;
 
-        __CLR5_1_15p5pmxfojtxq.R.inc(285);printWrapped(pw, width, getSyntaxPrefix().length() + argPos, getSyntaxPrefix() + cmdLineSyntax);
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+        __CLR5_1_15l5lmxfoy2fr.R.inc(281);printWrapped(pw, width, getSyntaxPrefix().length() + argPos, getSyntaxPrefix() + cmdLineSyntax);
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Print the help for the specified Options to the specified writer, 
@@ -609,12 +606,12 @@ public class HelpFormatter
      */
     public void printOptions(PrintWriter pw, int width, Options options, 
                              int leftPad, int descPad)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(286);
-        __CLR5_1_15p5pmxfojtxq.R.inc(287);StringBuffer sb = new StringBuffer();
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(282);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(283);StringBuffer sb = new StringBuffer();
 
-        __CLR5_1_15p5pmxfojtxq.R.inc(288);renderOptions(sb, width, options, leftPad, descPad);
-        __CLR5_1_15p5pmxfojtxq.R.inc(289);pw.println(sb.toString());
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+        __CLR5_1_15l5lmxfoy2fr.R.inc(284);renderOptions(sb, width, options, leftPad, descPad);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(285);pw.println(sb.toString());
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Print the specified text to the specified PrintWriter.
@@ -624,9 +621,9 @@ public class HelpFormatter
      * @param text The text to be written to the PrintWriter
      */
     public void printWrapped(PrintWriter pw, int width, String text)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(290);
-        __CLR5_1_15p5pmxfojtxq.R.inc(291);printWrapped(pw, width, 0, text);
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(286);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(287);printWrapped(pw, width, 0, text);
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Print the specified text to the specified PrintWriter.
@@ -637,12 +634,12 @@ public class HelpFormatter
      * @param text The text to be written to the PrintWriter
      */
     public void printWrapped(PrintWriter pw, int width, int nextLineTabStop, String text)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(292);
-        __CLR5_1_15p5pmxfojtxq.R.inc(293);StringBuffer sb = new StringBuffer(text.length());
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(288);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(289);StringBuffer sb = new StringBuffer(text.length());
 
-        __CLR5_1_15p5pmxfojtxq.R.inc(294);renderWrappedTextBlock(sb, width, nextLineTabStop, text);
-        __CLR5_1_15p5pmxfojtxq.R.inc(295);pw.println(sb.toString());
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+        __CLR5_1_15l5lmxfoy2fr.R.inc(290);renderWrappedTextBlock(sb, width, nextLineTabStop, text);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(291);pw.println(sb.toString());
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     // --------------------------------------------------------------- Protected
 
@@ -661,38 +658,35 @@ public class HelpFormatter
      * @return the StringBuffer with the rendered Options contents.
      */
     protected StringBuffer renderOptions(StringBuffer sb, int width, Options options, int leftPad, int descPad)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(296);
-        __CLR5_1_15p5pmxfojtxq.R.inc(297);final String lpad = createPadding(leftPad);
-        __CLR5_1_15p5pmxfojtxq.R.inc(298);final String dpad = createPadding(descPad);
-        __CLR5_1_15p5pmxfojtxq.R.inc(299);final List<Option> optList = options.helpOptions();
-        __CLR5_1_15p5pmxfojtxq.R.inc(300);if ((((getOptionComparator() != null)&&(__CLR5_1_15p5pmxfojtxq.R.iget(301)!=0|true))||(__CLR5_1_15p5pmxfojtxq.R.iget(302)==0&false))) {{
-            __CLR5_1_15p5pmxfojtxq.R.inc(303);Collections.sort(optList, getOptionComparator());
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(292);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(293);final String lpad = createPadding(leftPad);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(294);final String dpad = createPadding(descPad);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(295);final List<Option> optList = options.helpOptions();
+        __CLR5_1_15l5lmxfoy2fr.R.inc(296);if ((((getOptionComparator() != null)&&(__CLR5_1_15l5lmxfoy2fr.R.iget(297)!=0|true))||(__CLR5_1_15l5lmxfoy2fr.R.iget(298)==0&false))) {{
+            __CLR5_1_15l5lmxfoy2fr.R.inc(299);Collections.sort(optList, getOptionComparator());
         }
         // the left column of every option, then the widest of them
-        }__CLR5_1_15p5pmxfojtxq.R.inc(304);final List<String> left = new ArrayList<String>();
-        __CLR5_1_15p5pmxfojtxq.R.inc(305);int max = 0;
-        __CLR5_1_15p5pmxfojtxq.R.inc(306);for (final Option option : optList) {{
-            __CLR5_1_15p5pmxfojtxq.R.inc(307);final String prefix = lpad + Table.prefix(option, getOptPrefix(), getLongOptPrefix(), getLongOptSeparator(), getArgName());
-            __CLR5_1_15p5pmxfojtxq.R.inc(308);left.add(prefix);
-            __CLR5_1_15p5pmxfojtxq.R.inc(309);max = Math.max(max, prefix.length());
+        }__CLR5_1_15l5lmxfoy2fr.R.inc(300);final List<String> left = new ArrayList<String>();
+        __CLR5_1_15l5lmxfoy2fr.R.inc(301);int max = 0;
+        __CLR5_1_15l5lmxfoy2fr.R.inc(302);for (final Option option : optList) {{
+            __CLR5_1_15l5lmxfoy2fr.R.inc(303);final String prefix = lpad + Table.prefix(option, getOptPrefix(), getLongOptPrefix(), getLongOptSeparator(), getArgName());
+            __CLR5_1_15l5lmxfoy2fr.R.inc(304);left.add(prefix);
+            __CLR5_1_15l5lmxfoy2fr.R.inc(305);max = Math.max(max, prefix.length());
         }
         // each row: the column padded to the widest, the description wrapped under the description column
-        }__CLR5_1_15p5pmxfojtxq.R.inc(310);for (int i = 0; (((i < optList.size())&&(__CLR5_1_15p5pmxfojtxq.R.iget(311)!=0|true))||(__CLR5_1_15p5pmxfojtxq.R.iget(312)==0&false)); i++) {{
-            __CLR5_1_15p5pmxfojtxq.R.inc(313);final StringBuilder row = new StringBuilder(left.get(i));
-            __CLR5_1_15p5pmxfojtxq.R.inc(314);if ((((row.length() < max)&&(__CLR5_1_15p5pmxfojtxq.R.iget(315)!=0|true))||(__CLR5_1_15p5pmxfojtxq.R.iget(316)==0&false))) {{
-                __CLR5_1_15p5pmxfojtxq.R.inc(317);row.append(createPadding(max - row.length()));
+        }__CLR5_1_15l5lmxfoy2fr.R.inc(306);for (int i = 0; (((i < optList.size())&&(__CLR5_1_15l5lmxfoy2fr.R.iget(307)!=0|true))||(__CLR5_1_15l5lmxfoy2fr.R.iget(308)==0&false)); i++) {{
+            __CLR5_1_15l5lmxfoy2fr.R.inc(309);final StringBuilder row = new StringBuilder(left.get(i));
+            __CLR5_1_15l5lmxfoy2fr.R.inc(310);row.append(createPadding(max - row.length())).append(dpad);
+            __CLR5_1_15l5lmxfoy2fr.R.inc(311);if ((((optList.get(i).getDescription() != null)&&(__CLR5_1_15l5lmxfoy2fr.R.iget(312)!=0|true))||(__CLR5_1_15l5lmxfoy2fr.R.iget(313)==0&false))) {{
+                __CLR5_1_15l5lmxfoy2fr.R.inc(314);row.append(optList.get(i).getDescription());
             }
-            }__CLR5_1_15p5pmxfojtxq.R.inc(318);row.append(dpad);
-            __CLR5_1_15p5pmxfojtxq.R.inc(319);if ((((optList.get(i).getDescription() != null)&&(__CLR5_1_15p5pmxfojtxq.R.iget(320)!=0|true))||(__CLR5_1_15p5pmxfojtxq.R.iget(321)==0&false))) {{
-                __CLR5_1_15p5pmxfojtxq.R.inc(322);row.append(optList.get(i).getDescription());
-            }
-            }__CLR5_1_15p5pmxfojtxq.R.inc(323);renderWrappedText(sb, width, max + descPad, row.toString());
-            __CLR5_1_15p5pmxfojtxq.R.inc(324);if ((((i + 1 < optList.size())&&(__CLR5_1_15p5pmxfojtxq.R.iget(325)!=0|true))||(__CLR5_1_15p5pmxfojtxq.R.iget(326)==0&false))) {{
-                __CLR5_1_15p5pmxfojtxq.R.inc(327);sb.append(getNewLine());
+            }__CLR5_1_15l5lmxfoy2fr.R.inc(315);renderWrappedText(sb, width, max + descPad, row.toString());
+            __CLR5_1_15l5lmxfoy2fr.R.inc(316);if ((((i + 1 < optList.size())&&(__CLR5_1_15l5lmxfoy2fr.R.iget(317)!=0|true))||(__CLR5_1_15l5lmxfoy2fr.R.iget(318)==0&false))) {{
+                __CLR5_1_15l5lmxfoy2fr.R.inc(319);sb.append(getNewLine());
             }
         }}
-        }__CLR5_1_15p5pmxfojtxq.R.inc(328);return sb;
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+        }__CLR5_1_15l5lmxfoy2fr.R.inc(320);return sb;
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Render the specified text and return the rendered Options
@@ -707,12 +701,9 @@ public class HelpFormatter
      */
     protected StringBuffer renderWrappedText(StringBuffer sb, int width, 
                                              int nextLineTabStop, String text)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(329);
-        __CLR5_1_15p5pmxfojtxq.R.inc(330);if ((((text == null)&&(__CLR5_1_15p5pmxfojtxq.R.iget(331)!=0|true))||(__CLR5_1_15p5pmxfojtxq.R.iget(332)==0&false))) {{
-            __CLR5_1_15p5pmxfojtxq.R.inc(333);throw new NullPointerException("text");
-        }
-        }__CLR5_1_15p5pmxfojtxq.R.inc(334);return sb.append(Wrap.wrap(text, width, nextLineTabStop, String.valueOf(getNewLine())));
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(321);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(322);return sb.append(Wrap.wrap(text, width, nextLineTabStop, String.valueOf(getNewLine())));
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Render the specified text width a maximum width. This method differs
@@ -723,33 +714,20 @@ public class HelpFormatter
      * @param nextLineTabStop The position on the next line for the first tab.
      * @param text The text to be rendered.
      */
-    private Appendable renderWrappedTextBlock(StringBuffer sb, int width, int nextLineTabStop, String text)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(335);
-        __CLR5_1_15p5pmxfojtxq.R.inc(336);try
-        {
-            __CLR5_1_15p5pmxfojtxq.R.inc(337);BufferedReader in = new BufferedReader(new StringReader(text));
-            __CLR5_1_15p5pmxfojtxq.R.inc(338);String line;
-            __CLR5_1_15p5pmxfojtxq.R.inc(339);boolean firstLine = true;
-            __CLR5_1_15p5pmxfojtxq.R.inc(340);while ((line = in.readLine()) != null)
+    private void renderWrappedTextBlock(StringBuffer sb, int width, int nextLineTabStop, String text)
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(323);
+        // the lines as BufferedReader.readLine reads them: a final line terminator ends no extra line
+        __CLR5_1_15l5lmxfoy2fr.R.inc(324);final String[] lines = text.split("\r\n|\r|\n", -1);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(325);final int n = (((lines[lines.length - 1].isEmpty() )&&(__CLR5_1_15l5lmxfoy2fr.R.iget(326)!=0|true))||(__CLR5_1_15l5lmxfoy2fr.R.iget(327)==0&false))? lines.length - 1 : lines.length;
+        __CLR5_1_15l5lmxfoy2fr.R.inc(328);for (int i = 0; (((i < n)&&(__CLR5_1_15l5lmxfoy2fr.R.iget(329)!=0|true))||(__CLR5_1_15l5lmxfoy2fr.R.iget(330)==0&false)); i++)
+        {{
+            __CLR5_1_15l5lmxfoy2fr.R.inc(331);if ((((i > 0)&&(__CLR5_1_15l5lmxfoy2fr.R.iget(332)!=0|true))||(__CLR5_1_15l5lmxfoy2fr.R.iget(333)==0&false)))
             {{
-                __CLR5_1_15p5pmxfojtxq.R.inc(343);if ((((!firstLine)&&(__CLR5_1_15p5pmxfojtxq.R.iget(344)!=0|true))||(__CLR5_1_15p5pmxfojtxq.R.iget(345)==0&false)))
-                {{
-                    __CLR5_1_15p5pmxfojtxq.R.inc(346);sb.append(getNewLine());
-                }
-                }else
-                {{
-                    __CLR5_1_15p5pmxfojtxq.R.inc(347);firstLine = false;
-                }
-                }__CLR5_1_15p5pmxfojtxq.R.inc(348);renderWrappedText(sb, width, nextLineTabStop, line);
+                __CLR5_1_15l5lmxfoy2fr.R.inc(334);sb.append(getNewLine());
             }
-        }}
-        catch (IOException e) //NOPMD
-        {
-            // cannot happen
+            }__CLR5_1_15l5lmxfoy2fr.R.inc(335);renderWrappedText(sb, width, nextLineTabStop, lines[i]);
         }
-
-        __CLR5_1_15p5pmxfojtxq.R.inc(349);return sb;
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    }}finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Finds the next text wrap position after <code>startPos</code> for the
@@ -766,9 +744,9 @@ public class HelpFormatter
      * position is at the end of the text
      */
     protected int findWrapPos(String text, int width, int startPos)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(350);
-        __CLR5_1_15p5pmxfojtxq.R.inc(351);return Wrap.wrapPos(text, width, startPos);
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(336);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(337);return Wrap.wrapPos(text, width, startPos);
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Return a String of padding of length <code>len</code>.
@@ -778,9 +756,9 @@ public class HelpFormatter
      * @return The String of padding
      */
     protected String createPadding(int len)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(352);
-        __CLR5_1_15p5pmxfojtxq.R.inc(353);return Wrap.pad(len);
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(338);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(339);return Wrap.pad(len);
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     /**
      * Remove the trailing whitespace from the specified String.
@@ -790,9 +768,9 @@ public class HelpFormatter
      * @return The String of without the trailing padding
      */
     protected String rtrim(String s)
-    {try{__CLR5_1_15p5pmxfojtxq.R.inc(354);
-        __CLR5_1_15p5pmxfojtxq.R.inc(355);return Wrap.rtrim(s);
-    }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+    {try{__CLR5_1_15l5lmxfoy2fr.R.inc(340);
+        __CLR5_1_15l5lmxfoy2fr.R.inc(341);return Wrap.rtrim(s);
+    }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
 
     // ------------------------------------------------------ Package protected
     // ---------------------------------------------------------------- Private
@@ -818,9 +796,9 @@ public class HelpFormatter
          *         second.
          */
         public int compare(Option opt1, Option opt2)
-        {try{__CLR5_1_15p5pmxfojtxq.R.inc(356);
-            __CLR5_1_15p5pmxfojtxq.R.inc(357);return opt1.getKey().compareToIgnoreCase(opt2.getKey());
-        }finally{__CLR5_1_15p5pmxfojtxq.R.flushNeeded();}}
+        {try{__CLR5_1_15l5lmxfoy2fr.R.inc(342);
+            __CLR5_1_15l5lmxfoy2fr.R.inc(343);return opt1.getKey().compareToIgnoreCase(opt2.getKey());
+        }finally{__CLR5_1_15l5lmxfoy2fr.R.flushNeeded();}}
     }
 
 }

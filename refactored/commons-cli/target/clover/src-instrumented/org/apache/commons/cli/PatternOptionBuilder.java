@@ -55,7 +55,7 @@ import java.util.Date;
  * @version $Id: PatternOptionBuilder.java 1677406 2015-05-03 14:27:31Z britter $
  */
 public class PatternOptionBuilder
-{public static class __CLR5_1_1qiqimxfoju06{public static org_openclover_runtime.CoverageRecorder R;public static org_openclover_runtime.CloverProfile[] profiles = { };@java.lang.SuppressWarnings("unchecked") public static <I, T extends I> I lambdaInc(final int i,final T l,final int si){java.lang.reflect.InvocationHandler h=new java.lang.reflect.InvocationHandler(){public java.lang.Object invoke(java.lang.Object p,java.lang.reflect.Method m,java.lang.Object[] a) throws Throwable{R.inc(i);R.inc(si);try{return m.invoke(l,a);}catch(java.lang.reflect.InvocationTargetException e){throw e.getCause()!=null?e.getCause():new RuntimeException("OpenClover failed to invoke instrumented lambda",e);}}};return (I)java.lang.reflect.Proxy.newProxyInstance(l.getClass().getClassLoader(),l.getClass().getInterfaces(),h);}static{org_openclover_runtime.CoverageRecorder _R=null;try{org_openclover_runtime.CloverVersionInfo.An_old_version_of_OpenClover_is_on_compilation_classpath_Required_version_is_5_1_1();if(20261001185458L!=org_openclover_runtime.CloverVersionInfo.getBuildStamp()){org_openclover_runtime.Clover.l("WARNING: The OpenClover version used in instrumentation shall match the runtime version.");org_openclover_runtime.Clover.l("WARNING: Instr=5.1.1#20261001185458,Runtime="+org_openclover_runtime.CloverVersionInfo.getReleaseNum()+"#"+org_openclover_runtime.CloverVersionInfo.getBuildStamp());}R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getRecorder("\u002f\u0068\u006f\u006d\u0065\u002f\u0075\u0073\u0065\u0072\u002f\u0061\u0072\u0063\u0068\u0069\u0074\u0065\u0063\u0074\u002f\u0072\u0065\u0066\u0061\u0063\u0074\u006f\u0072\u0065\u0064\u002f\u0063\u006f\u006d\u006d\u006f\u006e\u0073\u002d\u0063\u006c\u0069\u002f\u0074\u0061\u0072\u0067\u0065\u0074\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002e\u0064\u0062",1796793655771L,8589935092L,989,profiles,new java.lang.String[]{"clover.distributed.coverage",null});}catch(java.lang.SecurityException e){java.lang.System.err.println("ERROR: OpenClover could not be initialised because it has insufficient security privileges. Please consult the OpenClover documentation on the security policy file changes required. ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.NoClassDefFoundError e){java.lang.System.err.println("ERROR: OpenClover could not be initialised. Are you sure you have OpenClover in the runtime classpath? ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.Throwable t){java.lang.System.err.println("ERROR: OpenClover could not be initialised because of an unexpected error. ("+t.getClass()+":"+t.getMessage()+")");}R=_R;}}public static final org_openclover_runtime.TestNameSniffer __CLR5_1_1_TEST_NAME_SNIFFER=org_openclover_runtime.TestNameSniffer.NULL_INSTANCE;
+{public static class __CLR5_1_1q4q4mxfoy2id{public static org_openclover_runtime.CoverageRecorder R;public static org_openclover_runtime.CloverProfile[] profiles = { };@java.lang.SuppressWarnings("unchecked") public static <I, T extends I> I lambdaInc(final int i,final T l,final int si){java.lang.reflect.InvocationHandler h=new java.lang.reflect.InvocationHandler(){public java.lang.Object invoke(java.lang.Object p,java.lang.reflect.Method m,java.lang.Object[] a) throws Throwable{R.inc(i);R.inc(si);try{return m.invoke(l,a);}catch(java.lang.reflect.InvocationTargetException e){throw e.getCause()!=null?e.getCause():new RuntimeException("OpenClover failed to invoke instrumented lambda",e);}}};return (I)java.lang.reflect.Proxy.newProxyInstance(l.getClass().getClassLoader(),l.getClass().getInterfaces(),h);}static{org_openclover_runtime.CoverageRecorder _R=null;try{org_openclover_runtime.CloverVersionInfo.An_old_version_of_OpenClover_is_on_compilation_classpath_Required_version_is_5_1_1();if(20261001185458L!=org_openclover_runtime.CloverVersionInfo.getBuildStamp()){org_openclover_runtime.Clover.l("WARNING: The OpenClover version used in instrumentation shall match the runtime version.");org_openclover_runtime.Clover.l("WARNING: Instr=5.1.1#20261001185458,Runtime="+org_openclover_runtime.CloverVersionInfo.getReleaseNum()+"#"+org_openclover_runtime.CloverVersionInfo.getBuildStamp());}R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getRecorder("\u002f\u0068\u006f\u006d\u0065\u002f\u0075\u0073\u0065\u0072\u002f\u0061\u0072\u0063\u0068\u0069\u0074\u0065\u0063\u0074\u002f\u0072\u0065\u0066\u0061\u0063\u0074\u006f\u0072\u0065\u0064\u002f\u0063\u006f\u006d\u006d\u006f\u006e\u0073\u002d\u0063\u006c\u0069\u002f\u0074\u0061\u0072\u0067\u0065\u0074\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002e\u0064\u0062",1796794319971L,8589935092L,975,profiles,new java.lang.String[]{"clover.distributed.coverage",null});}catch(java.lang.SecurityException e){java.lang.System.err.println("ERROR: OpenClover could not be initialised because it has insufficient security privileges. Please consult the OpenClover documentation on the security policy file changes required. ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.NoClassDefFoundError e){java.lang.System.err.println("ERROR: OpenClover could not be initialised. Are you sure you have OpenClover in the runtime classpath? ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.Throwable t){java.lang.System.err.println("ERROR: OpenClover could not be initialised because of an unexpected error. ("+t.getClass()+":"+t.getMessage()+")");}R=_R;}}public static final org_openclover_runtime.TestNameSniffer __CLR5_1_1_TEST_NAME_SNIFFER=org_openclover_runtime.TestNameSniffer.NULL_INSTANCE;
     /** String class */
     public static final Class<String> STRING_VALUE = String.class;
 
@@ -94,9 +94,9 @@ public class PatternOptionBuilder
      * @return The class that <code>ch</code> represents
      */
     public static Object getValueClass(char ch)
-    {try{__CLR5_1_1qiqimxfoju06.R.inc(954);
-        __CLR5_1_1qiqimxfoju06.R.inc(955);return Patterns.valueClass(ch);
-    }finally{__CLR5_1_1qiqimxfoju06.R.flushNeeded();}}
+    {try{__CLR5_1_1q4q4mxfoy2id.R.inc(940);
+        __CLR5_1_1q4q4mxfoy2id.R.inc(941);return Patterns.valueClass(ch);
+    }finally{__CLR5_1_1q4q4mxfoy2id.R.flushNeeded();}}
 
     /**
      * Returns whether <code>ch</code> is a value code, i.e.
@@ -106,9 +106,9 @@ public class PatternOptionBuilder
      * @return true if <code>ch</code> is a value code, otherwise false.
      */
     public static boolean isValueCode(char ch)
-    {try{__CLR5_1_1qiqimxfoju06.R.inc(956);
-        __CLR5_1_1qiqimxfoju06.R.inc(957);return Patterns.isCode(ch);
-    }finally{__CLR5_1_1qiqimxfoju06.R.flushNeeded();}}
+    {try{__CLR5_1_1q4q4mxfoy2id.R.inc(942);
+        __CLR5_1_1q4q4mxfoy2id.R.inc(943);return Patterns.isCode(ch);
+    }finally{__CLR5_1_1q4q4mxfoy2id.R.flushNeeded();}}
 
     /**
      * Returns the {@link Options} instance represented by <code>pattern</code>.
@@ -117,31 +117,31 @@ public class PatternOptionBuilder
      * @return The {@link Options} instance
      */
     public static Options parsePattern(String pattern)
-    {try{__CLR5_1_1qiqimxfoju06.R.inc(958);
-        __CLR5_1_1qiqimxfoju06.R.inc(959);final Options options = new Options();
-        __CLR5_1_1qiqimxfoju06.R.inc(960);char opt = ' ';
-        __CLR5_1_1qiqimxfoju06.R.inc(961);boolean required = false;
-        __CLR5_1_1qiqimxfoju06.R.inc(962);Class<?> type = null;
+    {try{__CLR5_1_1q4q4mxfoy2id.R.inc(944);
+        __CLR5_1_1q4q4mxfoy2id.R.inc(945);final Options options = new Options();
+        __CLR5_1_1q4q4mxfoy2id.R.inc(946);char opt = ' ';
+        __CLR5_1_1q4q4mxfoy2id.R.inc(947);boolean required = false;
+        __CLR5_1_1q4q4mxfoy2id.R.inc(948);Class<?> type = null;
         // a character that is not a code names the next option; the codes after it describe it
-        __CLR5_1_1qiqimxfoju06.R.inc(963);for (int i = 0; (((i <= pattern.length())&&(__CLR5_1_1qiqimxfoju06.R.iget(964)!=0|true))||(__CLR5_1_1qiqimxfoju06.R.iget(965)==0&false)); i++) {{
-            __CLR5_1_1qiqimxfoju06.R.inc(966);final boolean end = i == pattern.length();
-            __CLR5_1_1qiqimxfoju06.R.inc(967);final char ch = (((end )&&(__CLR5_1_1qiqimxfoju06.R.iget(968)!=0|true))||(__CLR5_1_1qiqimxfoju06.R.iget(969)==0&false))? ' ' : pattern.charAt(i);
-            __CLR5_1_1qiqimxfoju06.R.inc(970);if ((((end || !Patterns.isCode(ch))&&(__CLR5_1_1qiqimxfoju06.R.iget(971)!=0|true))||(__CLR5_1_1qiqimxfoju06.R.iget(972)==0&false))) {{
-                __CLR5_1_1qiqimxfoju06.R.inc(973);if ((((opt != ' ')&&(__CLR5_1_1qiqimxfoju06.R.iget(974)!=0|true))||(__CLR5_1_1qiqimxfoju06.R.iget(975)==0&false))) {{
-                    __CLR5_1_1qiqimxfoju06.R.inc(976);final Option option = new Option(String.valueOf(opt), null, type != null, null);
-                    __CLR5_1_1qiqimxfoju06.R.inc(977);option.setRequired(required);
-                    __CLR5_1_1qiqimxfoju06.R.inc(978);option.setType(type);
-                    __CLR5_1_1qiqimxfoju06.R.inc(979);options.addOption(option);
-                    __CLR5_1_1qiqimxfoju06.R.inc(980);required = false;
-                    __CLR5_1_1qiqimxfoju06.R.inc(981);type = null;
+        __CLR5_1_1q4q4mxfoy2id.R.inc(949);for (int i = 0; (((i <= pattern.length())&&(__CLR5_1_1q4q4mxfoy2id.R.iget(950)!=0|true))||(__CLR5_1_1q4q4mxfoy2id.R.iget(951)==0&false)); i++) {{
+            __CLR5_1_1q4q4mxfoy2id.R.inc(952);final boolean end = i == pattern.length();
+            __CLR5_1_1q4q4mxfoy2id.R.inc(953);final char ch = (((end )&&(__CLR5_1_1q4q4mxfoy2id.R.iget(954)!=0|true))||(__CLR5_1_1q4q4mxfoy2id.R.iget(955)==0&false))? ' ' : pattern.charAt(i);
+            __CLR5_1_1q4q4mxfoy2id.R.inc(956);if ((((end || !Patterns.isCode(ch))&&(__CLR5_1_1q4q4mxfoy2id.R.iget(957)!=0|true))||(__CLR5_1_1q4q4mxfoy2id.R.iget(958)==0&false))) {{
+                __CLR5_1_1q4q4mxfoy2id.R.inc(959);if ((((opt != ' ')&&(__CLR5_1_1q4q4mxfoy2id.R.iget(960)!=0|true))||(__CLR5_1_1q4q4mxfoy2id.R.iget(961)==0&false))) {{
+                    __CLR5_1_1q4q4mxfoy2id.R.inc(962);final Option option = new Option(String.valueOf(opt), null, type != null, null);
+                    __CLR5_1_1q4q4mxfoy2id.R.inc(963);option.setRequired(required);
+                    __CLR5_1_1q4q4mxfoy2id.R.inc(964);option.setType(type);
+                    __CLR5_1_1q4q4mxfoy2id.R.inc(965);options.addOption(option);
+                    __CLR5_1_1q4q4mxfoy2id.R.inc(966);required = false;
+                    __CLR5_1_1q4q4mxfoy2id.R.inc(967);type = null;
                 }
-                }__CLR5_1_1qiqimxfoju06.R.inc(982);opt = ch;
-            } }else {__CLR5_1_1qiqimxfoju06.R.inc(983);if ((((ch == '!')&&(__CLR5_1_1qiqimxfoju06.R.iget(984)!=0|true))||(__CLR5_1_1qiqimxfoju06.R.iget(985)==0&false))) {{
-                __CLR5_1_1qiqimxfoju06.R.inc(986);required = true;
+                }__CLR5_1_1q4q4mxfoy2id.R.inc(968);opt = ch;
+            } }else {__CLR5_1_1q4q4mxfoy2id.R.inc(969);if ((((ch == '!')&&(__CLR5_1_1q4q4mxfoy2id.R.iget(970)!=0|true))||(__CLR5_1_1q4q4mxfoy2id.R.iget(971)==0&false))) {{
+                __CLR5_1_1q4q4mxfoy2id.R.inc(972);required = true;
             } }else {{
-                __CLR5_1_1qiqimxfoju06.R.inc(987);type = Patterns.valueClass(ch);
+                __CLR5_1_1q4q4mxfoy2id.R.inc(973);type = Patterns.valueClass(ch);
             }
         }}}
-        }__CLR5_1_1qiqimxfoju06.R.inc(988);return options;
-    }finally{__CLR5_1_1qiqimxfoju06.R.flushNeeded();}}
+        }__CLR5_1_1q4q4mxfoy2id.R.inc(974);return options;
+    }finally{__CLR5_1_1q4q4mxfoy2id.R.flushNeeded();}}
 }

@@ -29,7 +29,7 @@ import java.util.List;
  */
 @Deprecated
 public class PosixParser extends Parser
-{public static class __CLR5_1_1rprpmxfoju0g{public static org_openclover_runtime.CoverageRecorder R;public static org_openclover_runtime.CloverProfile[] profiles = { };@java.lang.SuppressWarnings("unchecked") public static <I, T extends I> I lambdaInc(final int i,final T l,final int si){java.lang.reflect.InvocationHandler h=new java.lang.reflect.InvocationHandler(){public java.lang.Object invoke(java.lang.Object p,java.lang.reflect.Method m,java.lang.Object[] a) throws Throwable{R.inc(i);R.inc(si);try{return m.invoke(l,a);}catch(java.lang.reflect.InvocationTargetException e){throw e.getCause()!=null?e.getCause():new RuntimeException("OpenClover failed to invoke instrumented lambda",e);}}};return (I)java.lang.reflect.Proxy.newProxyInstance(l.getClass().getClassLoader(),l.getClass().getInterfaces(),h);}static{org_openclover_runtime.CoverageRecorder _R=null;try{org_openclover_runtime.CloverVersionInfo.An_old_version_of_OpenClover_is_on_compilation_classpath_Required_version_is_5_1_1();if(20261001185458L!=org_openclover_runtime.CloverVersionInfo.getBuildStamp()){org_openclover_runtime.Clover.l("WARNING: The OpenClover version used in instrumentation shall match the runtime version.");org_openclover_runtime.Clover.l("WARNING: Instr=5.1.1#20261001185458,Runtime="+org_openclover_runtime.CloverVersionInfo.getReleaseNum()+"#"+org_openclover_runtime.CloverVersionInfo.getBuildStamp());}R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getRecorder("\u002f\u0068\u006f\u006d\u0065\u002f\u0075\u0073\u0065\u0072\u002f\u0061\u0072\u0063\u0068\u0069\u0074\u0065\u0063\u0074\u002f\u0072\u0065\u0066\u0061\u0063\u0074\u006f\u0072\u0065\u0064\u002f\u0063\u006f\u006d\u006d\u006f\u006e\u0073\u002d\u0063\u006c\u0069\u002f\u0074\u0061\u0072\u0067\u0065\u0074\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002e\u0064\u0062",1796793655771L,8589935092L,1100,profiles,new java.lang.String[]{"clover.distributed.coverage",null});}catch(java.lang.SecurityException e){java.lang.System.err.println("ERROR: OpenClover could not be initialised because it has insufficient security privileges. Please consult the OpenClover documentation on the security policy file changes required. ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.NoClassDefFoundError e){java.lang.System.err.println("ERROR: OpenClover could not be initialised. Are you sure you have OpenClover in the runtime classpath? ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.Throwable t){java.lang.System.err.println("ERROR: OpenClover could not be initialised because of an unexpected error. ("+t.getClass()+":"+t.getMessage()+")");}R=_R;}}public static final org_openclover_runtime.TestNameSniffer __CLR5_1_1_TEST_NAME_SNIFFER=org_openclover_runtime.TestNameSniffer.NULL_INSTANCE;
+{public static class __CLR5_1_1rbrbmxfoy2io{public static org_openclover_runtime.CoverageRecorder R;public static org_openclover_runtime.CloverProfile[] profiles = { };@java.lang.SuppressWarnings("unchecked") public static <I, T extends I> I lambdaInc(final int i,final T l,final int si){java.lang.reflect.InvocationHandler h=new java.lang.reflect.InvocationHandler(){public java.lang.Object invoke(java.lang.Object p,java.lang.reflect.Method m,java.lang.Object[] a) throws Throwable{R.inc(i);R.inc(si);try{return m.invoke(l,a);}catch(java.lang.reflect.InvocationTargetException e){throw e.getCause()!=null?e.getCause():new RuntimeException("OpenClover failed to invoke instrumented lambda",e);}}};return (I)java.lang.reflect.Proxy.newProxyInstance(l.getClass().getClassLoader(),l.getClass().getInterfaces(),h);}static{org_openclover_runtime.CoverageRecorder _R=null;try{org_openclover_runtime.CloverVersionInfo.An_old_version_of_OpenClover_is_on_compilation_classpath_Required_version_is_5_1_1();if(20261001185458L!=org_openclover_runtime.CloverVersionInfo.getBuildStamp()){org_openclover_runtime.Clover.l("WARNING: The OpenClover version used in instrumentation shall match the runtime version.");org_openclover_runtime.Clover.l("WARNING: Instr=5.1.1#20261001185458,Runtime="+org_openclover_runtime.CloverVersionInfo.getReleaseNum()+"#"+org_openclover_runtime.CloverVersionInfo.getBuildStamp());}R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getRecorder("\u002f\u0068\u006f\u006d\u0065\u002f\u0075\u0073\u0065\u0072\u002f\u0061\u0072\u0063\u0068\u0069\u0074\u0065\u0063\u0074\u002f\u0072\u0065\u0066\u0061\u0063\u0074\u006f\u0072\u0065\u0064\u002f\u0063\u006f\u006d\u006d\u006f\u006e\u0073\u002d\u0063\u006c\u0069\u002f\u0074\u0061\u0072\u0067\u0065\u0074\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002e\u0064\u0062",1796794319971L,8589935092L,1082,profiles,new java.lang.String[]{"clover.distributed.coverage",null});}catch(java.lang.SecurityException e){java.lang.System.err.println("ERROR: OpenClover could not be initialised because it has insufficient security privileges. Please consult the OpenClover documentation on the security policy file changes required. ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.NoClassDefFoundError e){java.lang.System.err.println("ERROR: OpenClover could not be initialised. Are you sure you have OpenClover in the runtime classpath? ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.Throwable t){java.lang.System.err.println("ERROR: OpenClover could not be initialised because of an unexpected error. ("+t.getClass()+":"+t.getMessage()+")");}R=_R;}}public static final org_openclover_runtime.TestNameSniffer __CLR5_1_1_TEST_NAME_SNIFFER=org_openclover_runtime.TestNameSniffer.NULL_INSTANCE;
     /**
      * <p>An implementation of {@link Parser}'s abstract
      * {@link Parser#flatten(Options,String[],boolean) flatten} method.</p>
@@ -70,9 +70,9 @@ public class PosixParser extends Parser
      */
     @Override
     protected String[] flatten(Options options, String[] arguments, boolean stopAtNonOption) throws ParseException
-    {try{__CLR5_1_1rprpmxfoju0g.R.inc(997);
-        __CLR5_1_1rprpmxfoju0g.R.inc(998);return new Flattening(options, stopAtNonOption).run(arguments);
-    }finally{__CLR5_1_1rprpmxfoju0g.R.flushNeeded();}}
+    {try{__CLR5_1_1rbrbmxfoy2io.R.inc(983);
+        __CLR5_1_1rbrbmxfoy2io.R.inc(984);return new Flattening(options, stopAtNonOption).run(arguments);
+    }finally{__CLR5_1_1rbrbmxfoy2io.R.flushNeeded();}}
 
     /** One flattening: its state lives here, not in the parser (which before kept it in
      *  fields across calls). */
@@ -83,95 +83,92 @@ public class PosixParser extends Parser
         private boolean rest;
         private Option current;
 
-        Flattening(final Options options, final boolean stop) {try{__CLR5_1_1rprpmxfoju0g.R.inc(999);
-            __CLR5_1_1rprpmxfoju0g.R.inc(1000);this.options = options;
-            __CLR5_1_1rprpmxfoju0g.R.inc(1001);this.stop = stop;
-        }finally{__CLR5_1_1rprpmxfoju0g.R.flushNeeded();}}
+        Flattening(final Options options, final boolean stop) {try{__CLR5_1_1rbrbmxfoy2io.R.inc(985);
+            __CLR5_1_1rbrbmxfoy2io.R.inc(986);this.options = options;
+            __CLR5_1_1rbrbmxfoy2io.R.inc(987);this.stop = stop;
+        }finally{__CLR5_1_1rbrbmxfoy2io.R.flushNeeded();}}
 
-        String[] run(final String[] arguments) throws ParseException {try{__CLR5_1_1rprpmxfoju0g.R.inc(1002);
-            __CLR5_1_1rprpmxfoju0g.R.inc(1003);for (int i = 0; (((i < arguments.length)&&(__CLR5_1_1rprpmxfoju0g.R.iget(1004)!=0|true))||(__CLR5_1_1rprpmxfoju0g.R.iget(1005)==0&false)); i++) {{
-                __CLR5_1_1rprpmxfoju0g.R.inc(1006);token(arguments[i]);
-                __CLR5_1_1rprpmxfoju0g.R.inc(1007);if ((((rest)&&(__CLR5_1_1rprpmxfoju0g.R.iget(1008)!=0|true))||(__CLR5_1_1rprpmxfoju0g.R.iget(1009)==0&false))) {{
-                    __CLR5_1_1rprpmxfoju0g.R.inc(1010);for (i++; (((i < arguments.length)&&(__CLR5_1_1rprpmxfoju0g.R.iget(1011)!=0|true))||(__CLR5_1_1rprpmxfoju0g.R.iget(1012)==0&false)); i++) {{
-                        __CLR5_1_1rprpmxfoju0g.R.inc(1013);tokens.add(arguments[i]);
+        String[] run(final String[] arguments) throws ParseException {try{__CLR5_1_1rbrbmxfoy2io.R.inc(988);
+            __CLR5_1_1rbrbmxfoy2io.R.inc(989);for (int i = 0; (((i < arguments.length)&&(__CLR5_1_1rbrbmxfoy2io.R.iget(990)!=0|true))||(__CLR5_1_1rbrbmxfoy2io.R.iget(991)==0&false)); i++) {{
+                __CLR5_1_1rbrbmxfoy2io.R.inc(992);token(arguments[i]);
+                __CLR5_1_1rbrbmxfoy2io.R.inc(993);if ((((rest)&&(__CLR5_1_1rbrbmxfoy2io.R.iget(994)!=0|true))||(__CLR5_1_1rbrbmxfoy2io.R.iget(995)==0&false))) {{
+                    __CLR5_1_1rbrbmxfoy2io.R.inc(996);for (i++; (((i < arguments.length)&&(__CLR5_1_1rbrbmxfoy2io.R.iget(997)!=0|true))||(__CLR5_1_1rbrbmxfoy2io.R.iget(998)==0&false)); i++) {{
+                        __CLR5_1_1rbrbmxfoy2io.R.inc(999);tokens.add(arguments[i]);
                     }
                 }}
             }}
-            }__CLR5_1_1rprpmxfoju0g.R.inc(1014);return tokens.toArray(new String[tokens.size()]);
-        }finally{__CLR5_1_1rprpmxfoju0g.R.flushNeeded();}}
+            }__CLR5_1_1rbrbmxfoy2io.R.inc(1000);return tokens.toArray(new String[tokens.size()]);
+        }finally{__CLR5_1_1rbrbmxfoy2io.R.flushNeeded();}}
 
-        private void token(final String token) throws ParseException {try{__CLR5_1_1rprpmxfoju0g.R.inc(1015);
-            __CLR5_1_1rprpmxfoju0g.R.inc(1016);if (((("-".equals(token) || "--".equals(token))&&(__CLR5_1_1rprpmxfoju0g.R.iget(1017)!=0|true))||(__CLR5_1_1rprpmxfoju0g.R.iget(1018)==0&false))) {{
-                __CLR5_1_1rprpmxfoju0g.R.inc(1019);tokens.add(token);
-            } }else {__CLR5_1_1rprpmxfoju0g.R.inc(1020);if ((((token.startsWith("--"))&&(__CLR5_1_1rprpmxfoju0g.R.iget(1021)!=0|true))||(__CLR5_1_1rprpmxfoju0g.R.iget(1022)==0&false))) {{
-                __CLR5_1_1rprpmxfoju0g.R.inc(1023);final int eq = token.indexOf('=');
-                __CLR5_1_1rprpmxfoju0g.R.inc(1024);final String opt = (((eq == -1 )&&(__CLR5_1_1rprpmxfoju0g.R.iget(1025)!=0|true))||(__CLR5_1_1rprpmxfoju0g.R.iget(1026)==0&false))? token : token.substring(0, eq);
-                __CLR5_1_1rprpmxfoju0g.R.inc(1027);final List<String> matching = options.getMatchingOptions(opt);
-                __CLR5_1_1rprpmxfoju0g.R.inc(1028);if ((((matching.isEmpty())&&(__CLR5_1_1rprpmxfoju0g.R.iget(1029)!=0|true))||(__CLR5_1_1rprpmxfoju0g.R.iget(1030)==0&false))) {{
-                    __CLR5_1_1rprpmxfoju0g.R.inc(1031);nonOption(token);
-                } }else {__CLR5_1_1rprpmxfoju0g.R.inc(1032);if ((((matching.size() > 1)&&(__CLR5_1_1rprpmxfoju0g.R.iget(1033)!=0|true))||(__CLR5_1_1rprpmxfoju0g.R.iget(1034)==0&false))) {{
-                    __CLR5_1_1rprpmxfoju0g.R.inc(1035);throw new AmbiguousOptionException(opt, matching);
+        private void token(final String token) throws ParseException {try{__CLR5_1_1rbrbmxfoy2io.R.inc(1001);
+            __CLR5_1_1rbrbmxfoy2io.R.inc(1002);if (((("-".equals(token) || "--".equals(token))&&(__CLR5_1_1rbrbmxfoy2io.R.iget(1003)!=0|true))||(__CLR5_1_1rbrbmxfoy2io.R.iget(1004)==0&false))) {{
+                __CLR5_1_1rbrbmxfoy2io.R.inc(1005);tokens.add(token);
+            } }else {__CLR5_1_1rbrbmxfoy2io.R.inc(1006);if ((((token.startsWith("--"))&&(__CLR5_1_1rbrbmxfoy2io.R.iget(1007)!=0|true))||(__CLR5_1_1rbrbmxfoy2io.R.iget(1008)==0&false))) {{
+                __CLR5_1_1rbrbmxfoy2io.R.inc(1009);final int eq = token.indexOf('=');
+                __CLR5_1_1rbrbmxfoy2io.R.inc(1010);final String opt = (((eq == -1 )&&(__CLR5_1_1rbrbmxfoy2io.R.iget(1011)!=0|true))||(__CLR5_1_1rbrbmxfoy2io.R.iget(1012)==0&false))? token : token.substring(0, eq);
+                __CLR5_1_1rbrbmxfoy2io.R.inc(1013);final List<String> matching = options.getMatchingOptions(opt);
+                __CLR5_1_1rbrbmxfoy2io.R.inc(1014);if ((((matching.isEmpty())&&(__CLR5_1_1rbrbmxfoy2io.R.iget(1015)!=0|true))||(__CLR5_1_1rbrbmxfoy2io.R.iget(1016)==0&false))) {{
+                    __CLR5_1_1rbrbmxfoy2io.R.inc(1017);nonOption(token);
+                } }else {__CLR5_1_1rbrbmxfoy2io.R.inc(1018);if ((((matching.size() > 1)&&(__CLR5_1_1rbrbmxfoy2io.R.iget(1019)!=0|true))||(__CLR5_1_1rbrbmxfoy2io.R.iget(1020)==0&false))) {{
+                    __CLR5_1_1rbrbmxfoy2io.R.inc(1021);throw new AmbiguousOptionException(opt, matching);
                 } }else {{
-                    __CLR5_1_1rprpmxfoju0g.R.inc(1036);current = options.getOption(matching.get(0));
-                    __CLR5_1_1rprpmxfoju0g.R.inc(1037);tokens.add("--" + current.getLongOpt());
-                    __CLR5_1_1rprpmxfoju0g.R.inc(1038);if ((((eq != -1)&&(__CLR5_1_1rprpmxfoju0g.R.iget(1039)!=0|true))||(__CLR5_1_1rprpmxfoju0g.R.iget(1040)==0&false))) {{
-                        __CLR5_1_1rprpmxfoju0g.R.inc(1041);tokens.add(token.substring(eq + 1));
+                    __CLR5_1_1rbrbmxfoy2io.R.inc(1022);current = options.getOption(matching.get(0));
+                    __CLR5_1_1rbrbmxfoy2io.R.inc(1023);tokens.add("--" + current.getLongOpt());
+                    __CLR5_1_1rbrbmxfoy2io.R.inc(1024);if ((((eq != -1)&&(__CLR5_1_1rbrbmxfoy2io.R.iget(1025)!=0|true))||(__CLR5_1_1rbrbmxfoy2io.R.iget(1026)==0&false))) {{
+                        __CLR5_1_1rbrbmxfoy2io.R.inc(1027);tokens.add(token.substring(eq + 1));
                     }
                 }}
-            }}} }else {__CLR5_1_1rprpmxfoju0g.R.inc(1042);if ((((token.startsWith("-"))&&(__CLR5_1_1rprpmxfoju0g.R.iget(1043)!=0|true))||(__CLR5_1_1rprpmxfoju0g.R.iget(1044)==0&false))) {{
-                __CLR5_1_1rprpmxfoju0g.R.inc(1045);if ((((token.length() == 2 || options.hasOption(token))&&(__CLR5_1_1rprpmxfoju0g.R.iget(1046)!=0|true))||(__CLR5_1_1rprpmxfoju0g.R.iget(1047)==0&false))) {{
-                    __CLR5_1_1rprpmxfoju0g.R.inc(1048);option(token);
-                } }else {__CLR5_1_1rprpmxfoju0g.R.inc(1049);if ((((!options.getMatchingOptions(token).isEmpty())&&(__CLR5_1_1rprpmxfoju0g.R.iget(1050)!=0|true))||(__CLR5_1_1rprpmxfoju0g.R.iget(1051)==0&false))) {{
-                    __CLR5_1_1rprpmxfoju0g.R.inc(1052);final List<String> matching = options.getMatchingOptions(token);
-                    __CLR5_1_1rprpmxfoju0g.R.inc(1053);if ((((matching.size() > 1)&&(__CLR5_1_1rprpmxfoju0g.R.iget(1054)!=0|true))||(__CLR5_1_1rprpmxfoju0g.R.iget(1055)==0&false))) {{
-                        __CLR5_1_1rprpmxfoju0g.R.inc(1056);throw new AmbiguousOptionException(token, matching);
+            }}} }else {__CLR5_1_1rbrbmxfoy2io.R.inc(1028);if ((((token.startsWith("-"))&&(__CLR5_1_1rbrbmxfoy2io.R.iget(1029)!=0|true))||(__CLR5_1_1rbrbmxfoy2io.R.iget(1030)==0&false))) {{
+                __CLR5_1_1rbrbmxfoy2io.R.inc(1031);if ((((token.length() == 2 || options.hasOption(token))&&(__CLR5_1_1rbrbmxfoy2io.R.iget(1032)!=0|true))||(__CLR5_1_1rbrbmxfoy2io.R.iget(1033)==0&false))) {{
+                    __CLR5_1_1rbrbmxfoy2io.R.inc(1034);option(token);
+                } }else {__CLR5_1_1rbrbmxfoy2io.R.inc(1035);if ((((!options.getMatchingOptions(token).isEmpty())&&(__CLR5_1_1rbrbmxfoy2io.R.iget(1036)!=0|true))||(__CLR5_1_1rbrbmxfoy2io.R.iget(1037)==0&false))) {{
+                    __CLR5_1_1rbrbmxfoy2io.R.inc(1038);final List<String> matching = options.getMatchingOptions(token);
+                    __CLR5_1_1rbrbmxfoy2io.R.inc(1039);if ((((matching.size() > 1)&&(__CLR5_1_1rbrbmxfoy2io.R.iget(1040)!=0|true))||(__CLR5_1_1rbrbmxfoy2io.R.iget(1041)==0&false))) {{
+                        __CLR5_1_1rbrbmxfoy2io.R.inc(1042);throw new AmbiguousOptionException(token, matching);
                     }
-                    }__CLR5_1_1rprpmxfoju0g.R.inc(1057);option("-" + options.getOption(matching.get(0)).getLongOpt());
+                    }__CLR5_1_1rbrbmxfoy2io.R.inc(1043);option("-" + options.getOption(matching.get(0)).getLongOpt());
                 } }else {{
-                    __CLR5_1_1rprpmxfoju0g.R.inc(1058);burst(token);
+                    __CLR5_1_1rbrbmxfoy2io.R.inc(1044);burst(token);
                 }
             }}} }else {{
-                __CLR5_1_1rprpmxfoju0g.R.inc(1059);nonOption(token);
+                __CLR5_1_1rbrbmxfoy2io.R.inc(1045);nonOption(token);
             }
-        }}}}finally{__CLR5_1_1rprpmxfoju0g.R.flushNeeded();}}
+        }}}}finally{__CLR5_1_1rbrbmxfoy2io.R.flushNeeded();}}
 
-        private void nonOption(final String value) {try{__CLR5_1_1rprpmxfoju0g.R.inc(1060);
-            __CLR5_1_1rprpmxfoju0g.R.inc(1061);if ((((stop && (current == null || !current.hasArg()))&&(__CLR5_1_1rprpmxfoju0g.R.iget(1062)!=0|true))||(__CLR5_1_1rprpmxfoju0g.R.iget(1063)==0&false))) {{
-                __CLR5_1_1rprpmxfoju0g.R.inc(1064);rest = true;
-                __CLR5_1_1rprpmxfoju0g.R.inc(1065);tokens.add("--");
+        private void nonOption(final String value) {try{__CLR5_1_1rbrbmxfoy2io.R.inc(1046);
+            __CLR5_1_1rbrbmxfoy2io.R.inc(1047);if ((((stop && (current == null || !current.hasArg()))&&(__CLR5_1_1rbrbmxfoy2io.R.iget(1048)!=0|true))||(__CLR5_1_1rbrbmxfoy2io.R.iget(1049)==0&false))) {{
+                __CLR5_1_1rbrbmxfoy2io.R.inc(1050);rest = true;
+                __CLR5_1_1rbrbmxfoy2io.R.inc(1051);tokens.add("--");
             }
-            }__CLR5_1_1rprpmxfoju0g.R.inc(1066);tokens.add(value);
-        }finally{__CLR5_1_1rprpmxfoju0g.R.flushNeeded();}}
+            }__CLR5_1_1rbrbmxfoy2io.R.inc(1052);tokens.add(value);
+        }finally{__CLR5_1_1rbrbmxfoy2io.R.flushNeeded();}}
 
-        private void option(final String token) {try{__CLR5_1_1rprpmxfoju0g.R.inc(1067);
-            __CLR5_1_1rprpmxfoju0g.R.inc(1068);final boolean known = options.hasOption(token);
-            __CLR5_1_1rprpmxfoju0g.R.inc(1069);if ((((stop && !known)&&(__CLR5_1_1rprpmxfoju0g.R.iget(1070)!=0|true))||(__CLR5_1_1rprpmxfoju0g.R.iget(1071)==0&false))) {{
-                __CLR5_1_1rprpmxfoju0g.R.inc(1072);rest = true;
+        private void option(final String token) {try{__CLR5_1_1rbrbmxfoy2io.R.inc(1053);
+            __CLR5_1_1rbrbmxfoy2io.R.inc(1054);current = options.getOption(token);
+            __CLR5_1_1rbrbmxfoy2io.R.inc(1055);if ((((stop && current == null)&&(__CLR5_1_1rbrbmxfoy2io.R.iget(1056)!=0|true))||(__CLR5_1_1rbrbmxfoy2io.R.iget(1057)==0&false))) {{
+                __CLR5_1_1rbrbmxfoy2io.R.inc(1058);rest = true;
             }
-            }__CLR5_1_1rprpmxfoju0g.R.inc(1073);if ((((known)&&(__CLR5_1_1rprpmxfoju0g.R.iget(1074)!=0|true))||(__CLR5_1_1rprpmxfoju0g.R.iget(1075)==0&false))) {{
-                __CLR5_1_1rprpmxfoju0g.R.inc(1076);current = options.getOption(token);
-            }
-            }__CLR5_1_1rprpmxfoju0g.R.inc(1077);tokens.add(token);
-        }finally{__CLR5_1_1rprpmxfoju0g.R.flushNeeded();}}
+            }__CLR5_1_1rbrbmxfoy2io.R.inc(1059);tokens.add(token);
+        }finally{__CLR5_1_1rbrbmxfoy2io.R.flushNeeded();}}
 
-        private void burst(final String token) {try{__CLR5_1_1rprpmxfoju0g.R.inc(1078);
-            __CLR5_1_1rprpmxfoju0g.R.inc(1079);for (int i = 1; (((i < token.length())&&(__CLR5_1_1rprpmxfoju0g.R.iget(1080)!=0|true))||(__CLR5_1_1rprpmxfoju0g.R.iget(1081)==0&false)); i++) {{
-                __CLR5_1_1rprpmxfoju0g.R.inc(1082);final String ch = String.valueOf(token.charAt(i));
-                __CLR5_1_1rprpmxfoju0g.R.inc(1083);if ((((options.hasOption(ch))&&(__CLR5_1_1rprpmxfoju0g.R.iget(1084)!=0|true))||(__CLR5_1_1rprpmxfoju0g.R.iget(1085)==0&false))) {{
-                    __CLR5_1_1rprpmxfoju0g.R.inc(1086);tokens.add("-" + ch);
-                    __CLR5_1_1rprpmxfoju0g.R.inc(1087);current = options.getOption(ch);
-                    __CLR5_1_1rprpmxfoju0g.R.inc(1088);if ((((current.hasArg() && token.length() != i + 1)&&(__CLR5_1_1rprpmxfoju0g.R.iget(1089)!=0|true))||(__CLR5_1_1rprpmxfoju0g.R.iget(1090)==0&false))) {{
-                        __CLR5_1_1rprpmxfoju0g.R.inc(1091);tokens.add(token.substring(i + 1));
-                        __CLR5_1_1rprpmxfoju0g.R.inc(1092);return;
+        private void burst(final String token) {try{__CLR5_1_1rbrbmxfoy2io.R.inc(1060);
+            __CLR5_1_1rbrbmxfoy2io.R.inc(1061);for (int i = 1; (((i < token.length())&&(__CLR5_1_1rbrbmxfoy2io.R.iget(1062)!=0|true))||(__CLR5_1_1rbrbmxfoy2io.R.iget(1063)==0&false)); i++) {{
+                __CLR5_1_1rbrbmxfoy2io.R.inc(1064);final String ch = String.valueOf(token.charAt(i));
+                __CLR5_1_1rbrbmxfoy2io.R.inc(1065);if ((((options.hasOption(ch))&&(__CLR5_1_1rbrbmxfoy2io.R.iget(1066)!=0|true))||(__CLR5_1_1rbrbmxfoy2io.R.iget(1067)==0&false))) {{
+                    __CLR5_1_1rbrbmxfoy2io.R.inc(1068);tokens.add("-" + ch);
+                    __CLR5_1_1rbrbmxfoy2io.R.inc(1069);current = options.getOption(ch);
+                    __CLR5_1_1rbrbmxfoy2io.R.inc(1070);if ((((current.hasArg() && token.length() != i + 1)&&(__CLR5_1_1rbrbmxfoy2io.R.iget(1071)!=0|true))||(__CLR5_1_1rbrbmxfoy2io.R.iget(1072)==0&false))) {{
+                        __CLR5_1_1rbrbmxfoy2io.R.inc(1073);tokens.add(token.substring(i + 1));
+                        __CLR5_1_1rbrbmxfoy2io.R.inc(1074);return;
                     }
-                }} }else {__CLR5_1_1rprpmxfoju0g.R.inc(1093);if ((((stop)&&(__CLR5_1_1rprpmxfoju0g.R.iget(1094)!=0|true))||(__CLR5_1_1rprpmxfoju0g.R.iget(1095)==0&false))) {{
-                    __CLR5_1_1rprpmxfoju0g.R.inc(1096);nonOption(token.substring(i));
-                    __CLR5_1_1rprpmxfoju0g.R.inc(1097);return;
+                }} }else {__CLR5_1_1rbrbmxfoy2io.R.inc(1075);if ((((stop)&&(__CLR5_1_1rbrbmxfoy2io.R.iget(1076)!=0|true))||(__CLR5_1_1rbrbmxfoy2io.R.iget(1077)==0&false))) {{
+                    __CLR5_1_1rbrbmxfoy2io.R.inc(1078);nonOption(token.substring(i));
+                    __CLR5_1_1rbrbmxfoy2io.R.inc(1079);return;
                 } }else {{
-                    __CLR5_1_1rprpmxfoju0g.R.inc(1098);tokens.add(token);
-                    __CLR5_1_1rprpmxfoju0g.R.inc(1099);return;
+                    __CLR5_1_1rbrbmxfoy2io.R.inc(1080);tokens.add(token);
+                    __CLR5_1_1rbrbmxfoy2io.R.inc(1081);return;
                 }
             }}}
-        }}finally{__CLR5_1_1rprpmxfoju0g.R.flushNeeded();}}
+        }}finally{__CLR5_1_1rbrbmxfoy2io.R.flushNeeded();}}
     }
 }
