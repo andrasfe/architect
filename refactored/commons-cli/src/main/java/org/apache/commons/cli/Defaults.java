@@ -15,14 +15,14 @@
  * limitations under the License.
  */
 
-
 package org.apache.commons.cli;
 
 import java.util.Properties;
 
 /**
  * The rule both parsers follow for a default given as a property: which option it names, and
- * whether it applies.
+ * whether it applies. Whether the property's value is then added is
+ * {@link Option#takesDefaultValue()}'s answer.
  */
 final class Defaults {
     private Defaults() {

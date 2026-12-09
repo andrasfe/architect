@@ -2,6 +2,8 @@
 
 Commons CLI 1.4 with the same public and protected API, re-architected inside. This is a
 standalone Maven project: it contains no harness, oracles, adapters or wave scaffolding.
+`mvn` needs nothing else; `tools/check_roots.py` and `tools/measure.py` need the architect
+checkout around it (they import `architect` and read `../../runs/commons-cli`).
 
 ```sh
 mvn test                                     # the original 1.4 suite (src/test) and the new tests (src/test-new)

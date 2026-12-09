@@ -133,7 +133,7 @@ public class PatternOptionBuilder
             final char ch = pattern.charAt(i);
             if (!isValueCode(ch))
             {
-                // codes before the first name describe that first option
+                // nothing to add before the first name; codes seen so far carry over to it
                 if (opt != ' ')
                 {
                     options.addOption(option(opt, required, type));

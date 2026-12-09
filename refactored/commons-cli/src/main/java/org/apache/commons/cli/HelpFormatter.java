@@ -863,8 +863,8 @@ public class HelpFormatter
 
     /**
      * Render the specified text and return the rendered text
-     * in a StringBuffer: each line at most <code>width</code> wide and
-     * right-trimmed, later lines indented by <code>nextLineTabStop</code>
+     * in a StringBuffer: each line at most <code>width</code> wide and every
+     * line but the last right-trimmed (the last may be only padding), later lines indented by <code>nextLineTabStop</code>
      * spaces (one when that is not below the width). Where a line breaks
      * is {@link #findWrapPos(String, int, int)}'s choice.
      *
@@ -933,9 +933,10 @@ public class HelpFormatter
     /**
      * Finds the next text wrap position after <code>startPos</code> for the
      * text in <code>text</code> with the column width <code>width</code>.
-     * A new line or a tab at an index of at most <code>width</code> (counted
-     * from the start of the text) wraps right after it. Otherwise the wrap point is the last space,
-     * \n or \r between startPos and startPos+width (inclusive) that lies after
+     * The first new line, if its index (counted from the start of the text) is
+     * at most <code>width</code>, wraps right after it; otherwise the first tab
+     * at such an index does. Otherwise the wrap point is the last space, \n or
+     * \r between startPos and startPos+width (inclusive) that lies after
      * startPos; if there is none, it is startPos+width.
      *
      * @param text The text being searched for the wrap position
