@@ -939,8 +939,8 @@ public class HelpFormatter
      * start of the text) is at most <code>width</code>, wraps right after it;
      * otherwise the first such tab does. Otherwise, if the text ends within
      * startPos+width, the result is -1. Otherwise the wrap point is the last
-     * space, \n or \r between startPos and startPos+width (inclusive) that
-     * lies after startPos; if there is none, it is startPos+width.
+     * space, \n or \r at an index in (startPos, startPos+width]; if there is
+     * none, it is startPos+width.
      *
      * @param text The text being searched for the wrap position
      * @param width width of the wrapped text

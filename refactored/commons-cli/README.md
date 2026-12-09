@@ -41,7 +41,7 @@ methods. These sources confirm it:
 
 * the 1.4 suite;
 * 16,904 root cases with 0 differences from 1.4;
-* ten review rounds with independent differential testing, together about 8 million random comparisons against the 1.4 jar. They covered object reuse across parses, colliding keys and subclasses overriding every protected method.
+* eleven review rounds with independent differential testing, together about 10 million random comparisons against the 1.4 jar. They covered object reuse across parses, colliding keys and subclasses overriding every protected method.
 
 Two 1.4 defects are fixed on purpose. `DefectFixesTest` pins both, and its tests fail on 1.4:
 
@@ -50,7 +50,8 @@ Two 1.4 defects are fixed on purpose. `DefectFixesTest` pins both, and its tests
 
 Otherwise only the number of times some getters and `Options` queries are called differs (a subclass that counts
 calls could see it), and the JVM's text of a `NullPointerException` may name a variable
-differently.
+differently. As in 1.4, a `HelpFormatter` width below 2 is not supported (both versions loop
+forever on some texts).
 
 ## Tests
 
