@@ -31,7 +31,7 @@ import java.util.List;
 public class PosixParser extends Parser
 {
     /** holder for flattened tokens */
-    private List<String> tokens;
+    private final List<String> tokens = new ArrayList<String>();
 
     /** whether the remaining arguments are copied unprocessed */
     private boolean eatTheRest;
@@ -87,13 +87,13 @@ public class PosixParser extends Parser
     protected String[] flatten(Options options, String[] arguments, boolean stopAtNonOption) throws ParseException
     {
         // a parse starts afresh: nothing of an earlier flattening carries over
-        tokens = new ArrayList<String>();
+        tokens.clear();
         eatTheRest = false;
         currentOption = null;
         this.options = options;
         for (int i = 0; i < arguments.length; i++)
         {
-            processToken(arguments[i], stopAtNonOption);
+            processToken(options, arguments[i], stopAtNonOption);
             if (eatTheRest)
             {
                 for (i++; i < arguments.length; i++)
@@ -105,7 +105,9 @@ public class PosixParser extends Parser
         return tokens.toArray(new String[tokens.size()]);
     }
 
-    private void processToken(final String token, final boolean stopAtNonOption) throws ParseException
+    /** One argument, read against the Options flatten was given (as 1.4 read them). */
+    private void processToken(final Options options, final String token, final boolean stopAtNonOption)
+            throws ParseException
     {
         if ("-".equals(token) || "--".equals(token))
         {
@@ -163,8 +165,7 @@ public class PosixParser extends Parser
     /**
      * Adds the current <code>value</code> to the processed tokens list. When
      * stopping at the first non-option and there is no last option or it takes
-     * no value, it
-     * first adds the special token "<b>--</b>" and makes
+     * no value, it first adds the special token "<b>--</b>" and makes
      * {@link #flatten(Options, String[], boolean) flatten} copy the remaining
      * arguments unprocessed.
      */

@@ -27,7 +27,7 @@ same cost and CK metrics as `architect metrics`. It compiles both trees with the
 2. **Control flow by exception.** `Parser.processArgs` and `processProperties` add values until `Option` throws. *Kept:* a pre-check differs from the catch for options with only an optional argument and for overridden `Option` getters, so removing it would change behaviour of the deprecated parsers.
 3. **State leaking between calls.** `PosixParser` carried its last option into the next parse. *Done:* each flatten starts afresh. This is one of the two documented fixes.
 4. **Type codes in parallel switches.** *Done:* `PatternOptionBuilder` has one table, built from its public constants.
-5. **`HelpFormatter` rendering.** *Done:* the left column is a single method, and the redundant line-splitting reader is gone.
+5. **`HelpFormatter` rendering.** *Done:* the left column is a single method. The line-splitting reader stays: a hook that throws an undeclared `IOException` is swallowed there in 1.4.
 
 The first plan had more parts, but measurement and review showed them to be worse than 1.4:
 
@@ -48,10 +48,10 @@ The first plan had more parts, but measurement and review showed them to be wors
 | 5 | no new cycles | class cycles (the one in 1.4, `OptionGroup` ↔ `AlreadySelectedException`, is public API) | 1 | 1 | ≤ 1 |
 | 6 | no dead code | uncalled private or package members (bytecode scan; `architect assemble` prunes them) | 2 | 0 | 0 |
 | 7 | one place per rule | implementations of the required bookkeeping, the defaults rule, the code table | 2 each | 1 | 1 |
-| 8 | behaviour | original suite; root cases against 1.4; differential reviews | – | pass; 0 differences in 16,904; only documented differences in about 15 million | as now |
-| 9 | tests reach the code | branch coverage (OpenClover) | – | 99.5% | ≥ 90% |
+| 8 | behaviour | original suite; root cases against 1.4; differential reviews | – | pass; 0 differences in 16,904; only documented differences in about 16 million | as now |
+| 9 | tests reach the code | branch coverage (OpenClover) | – | 99.1% | ≥ 90% |
 | 10 | tests detect changes | mutation score (PIT, STRONGER) | – | 98.1% | ≥ 90% |
-| 11 | design review | independent review rounds with a MUST or SHOULD finding | – | rounds 1-7, 9 and 10 found some; rounds 8, 11 and 12 none, but round 12 noted that the legacy parsers read their required list earlier than 1.4 (fixed), so round 13 re-checks | the last two find none |
+| 11 | design review | independent review rounds with a MUST or SHOULD finding | – | rounds 1-7, 9, 10 and 13 found some (round 13: three cases where hooks throw undeclared exceptions or re-enter the parser); rounds 8, 11 and 12 none; round 14 re-checks | the last two find none |
 
 Goals 1-10 are met. The surviving mutants fall into two groups:
 

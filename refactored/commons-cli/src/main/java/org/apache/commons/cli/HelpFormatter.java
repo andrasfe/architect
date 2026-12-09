@@ -17,8 +17,11 @@
 
 package org.apache.commons.cli;
 
+import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.Serializable;
+import java.io.StringReader;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -919,16 +922,25 @@ public class HelpFormatter
      */
     private void renderWrappedTextBlock(StringBuffer sb, int width, int nextLineTabStop, String text)
     {
-        // the lines as BufferedReader.readLine reads them: a final line terminator ends no extra line
-        final String[] lines = text.split("\r\n|\r|\n", -1);
-        final int n = lines[lines.length - 1].isEmpty() ? lines.length - 1 : lines.length;
-        for (int i = 0; i < n; i++)
+        try
         {
-            if (i > 0)
+            final BufferedReader in = new BufferedReader(new StringReader(text));
+            String line;
+            boolean firstLine = true;
+            while ((line = in.readLine()) != null)
             {
-                sb.append(getNewLine());
+                if (!firstLine)
+                {
+                    sb.append(getNewLine());
+                }
+                firstLine = false;
+                renderWrappedText(sb, width, nextLineTabStop, line);
             }
-            renderWrappedText(sb, width, nextLineTabStop, lines[i]);
+        }
+        catch (final IOException e) //NOPMD
+        {
+            // a StringReader never fails; as in 1.4, an IOException a hook throws without
+            // declaring it ends the block quietly
         }
     }
 

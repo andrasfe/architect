@@ -231,7 +231,7 @@ public class DefaultParser implements CommandLineParser
     /** "--name" or "-name": a long name or the prefix of exactly one. */
     private void handleLongName(final String token) throws ParseException
     {
-        final String name = uniqueMatch(token, token);
+        final String name = uniqueMatch(token);
         if (name != null)
         {
             take(options.getOption(name));
@@ -242,7 +242,7 @@ public class DefaultParser implements CommandLineParser
     private void handleLongNameWithValue(final String token) throws ParseException
     {
         final int eq = token.indexOf('=');
-        final String name = uniqueMatch(token.substring(0, eq), token);
+        final String name = uniqueMatch(token.substring(0, eq));
         if (name == null)
         {
             return;
@@ -254,22 +254,22 @@ public class DefaultParser implements CommandLineParser
         }
         else
         {
-            handleUnknown(token);
+            handleUnknown(currentToken);
         }
     }
 
     /**
-     * The one long name that is or starts with name; null, after handling the token as unknown,
-     * when there is none.
+     * The one long name that is or starts with name; null, after handling the current token as
+     * unknown, when there is none.
      *
      * @throws AmbiguousOptionException when several match
      */
-    private String uniqueMatch(final String name, final String token) throws ParseException
+    private String uniqueMatch(final String name) throws ParseException
     {
         final List<String> matching = options.getMatchingOptions(name);
         if (matching.isEmpty())
         {
-            handleUnknown(token);
+            handleUnknown(currentToken);
             return null;
         }
         if (matching.size() > 1)
