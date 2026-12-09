@@ -867,7 +867,8 @@ public class HelpFormatter
 
     /**
      * Render the specified text and return the rendered text
-     * in a StringBuffer: each line at most <code>width</code> wide and every
+     * in a StringBuffer: with the default findWrapPos, each line at most
+     * <code>width</code> wide and every
      * line but the last right-trimmed (the last may be only padding), later
      * lines indented by <code>nextLineTabStop</code> spaces (one when that is
      * not below the width). Where a line breaks is

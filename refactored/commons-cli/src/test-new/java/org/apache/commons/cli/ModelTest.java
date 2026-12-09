@@ -302,5 +302,7 @@ public class ModelTest {
         final Option both = Option.builder("x").longOpt("alpha").build();
         assertNotEquals(longOnly, both);
         assertNotEquals(both, longOnly);
+        assertNotEquals(Option.builder("a").build(), Option.builder("a").longOpt("x").build());
+        assertNotEquals(Option.builder("a").longOpt("x").build(), Option.builder("a").build());
     }
 }

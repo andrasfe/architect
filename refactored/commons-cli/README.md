@@ -23,7 +23,7 @@ The design, its goals and the measured results are in [TARGET.md](TARGET.md).
 | `DefaultParser` | 700 lines: every token rule as a private method, required-option bookkeeping and default properties inline | a state machine with one dispatch per token, its state still in the protected fields of 1.4. What a token is lives in `Tokens`, the required-option bookkeeping in `Required`, and the rule for default properties in `Defaults`; the last two are shared with `Parser`. |
 | `Parser` (Basic, Gnu, Posix) | a parse loop with an "eat the rest" flag; its own copy of the bookkeeping and the defaults rule | one decision per token; it shares `Required` and `Defaults` with `DefaultParser`. |
 | `PosixParser` | keeps the last option of one parse into the next | each `flatten` starts afresh |
-| `PatternOptionBuilder` | two parallel switches over the pattern codes | one code table (a code string and a parallel type array) built from its public type constants |
+| `PatternOptionBuilder` | the pattern codes listed twice: an `||` chain and a switch | one code table (a code string and a parallel type array) built from its public type constants |
 | `HelpFormatter` | the left column and the padding inline in `renderOptions` | the left column is one private method. The wrap, padding and trim hooks are still called exactly where 1.4 calls them, so subclasses see no difference. |
 | `Option`, `OptionGroup`, `Options` | | tidied (`toString`, `equals`, lookups); same results, same calls to overridable methods |
 
@@ -42,7 +42,7 @@ methods. These sources confirm it:
 
 * the 1.4 suite;
 * 16,904 root cases with 0 differences from 1.4 (500 more are left open by the roots);
-* seventeen review rounds with independent differential testing, together about 22 million random comparisons against the 1.4 jar. They covered object reuse across parses, colliding keys and subclasses overriding every protected method.
+* eighteen review rounds with independent differential testing, together about 23 million random comparisons against the 1.4 jar. They covered object reuse across parses, colliding keys and subclasses overriding every protected method.
 
 Two 1.4 defects are fixed on purpose. `DefectFixesTest` pins both, and its tests fail on 1.4:
 

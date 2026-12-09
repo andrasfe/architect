@@ -38,12 +38,12 @@ final class Required {
     }
 
     /**
-     * Records that the option was given (on the command line or as a default). Its key (when the option is required) and its group
-     * (when the group is required; found by {@code equals}, which for {@link OptionGroup} is
-     * identity) are no longer expected, and the option becomes its group's selection, which
-     * throws AlreadySelectedException when another option of the group was selected. The
-     * suppliers are asked only where 1.4 asked (possibly fewer times), so getters a subclass
-     * overrides are called where 1.4 called them.
+     * Records that the option was given (on the command line or as a default). Its key (when
+     * the option is required) and its group (when the group is required; found by
+     * {@code equals}, which for {@link OptionGroup} is identity) are no longer expected, and
+     * the option becomes its group's selection, which throws AlreadySelectedException when
+     * another option of the group was selected. The suppliers are asked only where 1.4 asked
+     * (possibly fewer times), so getters a subclass overrides are called where 1.4 called them.
      */
     static void update(final Supplier<Options> options, final Option option,
             final Supplier<List<Object>> expected) throws AlreadySelectedException {
