@@ -19,6 +19,11 @@ whether anything notices. `architect adequacy` does this deterministically:
      the oracles when some root statement fails, killed by the comparison when only the
      comparison with the original (§5.6) sees a difference, and survives otherwise.
 
+With `probe` seeds, each survivor is then run against perturbed root cases on the entries that
+reach the mutated method (treecheck.differential). One that a perturbed case tells apart is
+"killed-by-probe": the roots miss it, but it is not equivalent, and the example says which
+input to add. It does not count toward the kill rate, which measures the roots.
+
 A survivor is a prompt to add a case or tighten an oracle, never evidence that the code is
 redundant (§17.7): it can also be an equivalent mutant, which no tool can decide in general.
 Mutant class files are cached by content, so a second run only runs what changed.
@@ -94,7 +99,7 @@ def _compile(cache, jar, rel, text):
     return os.path.join(d, "classes") if canon.read_text(done) == "ok" else None
 
 
-def run(run_, limit=LIMIT):
+def run(run_, limit=LIMIT, probe=0):
     """`architect adequacy` (module doc). Read-only: nothing is logged."""
     from architect import machine
     ins = machine.inputs(run_)
@@ -191,21 +196,35 @@ def run(run_, limit=LIMIT):
                     rec["status"], rec["roots"] = "killed-by-oracle", failing
                 elif cmp["status"] != "same":
                     rec["status"], rec["example"] = "killed-by-comparison", cmp["examples"][:1]
+                elif probe:
+                    # perturbed root cases on the entries that reach the mutated method: a
+                    # survivor is not called equivalent while a nearby input tells it apart
+                    from architect import treecheck
+                    d = treecheck.differential(run_, ins, odir, mdir, groups, probe, obs, reach=reach_entries,
+                                               tree_cp=[mdir, ins["jar"]], tag="probe")
+                    if d["differences"] or d["outside"]:
+                        rec["status"] = "killed-by-probe"
+                        rec["example"] = (d["examples"] or d["outside_examples"])[:1]
+                    else:
+                        rec["status"] = "survived"
+                        rec["probed"] = d["variants"]
                 else:
                     rec["status"] = "survived"
         results.append(rec)
     count = {k: sum(1 for r in results if r["status"] == k)
-             for k in ("killed-by-oracle", "killed-by-comparison", "survived", "stillborn", "excluded")}
-    viable = count["killed-by-oracle"] + count["killed-by-comparison"] + count["survived"]
+             for k in ("killed-by-oracle", "killed-by-comparison", "killed-by-probe", "survived", "stillborn", "excluded")}
+    viable = count["killed-by-oracle"] + count["killed-by-comparison"] + count["killed-by-probe"] + count["survived"]
     per_root = {}
     for r in results:
         for rid in r.get("roots", ()):
             per_root[rid] = per_root.get(rid, 0) + 1
-    return {"version": VERSION, "sites": len(all_sites), "sampled": len(chosen), "limit": limit, "counts": count,
+    return {"version": VERSION, "sites": len(all_sites), "sampled": len(chosen), "limit": limit, "probe": probe,
+            "counts": count,
             "viable": viable,
             "kill_rate": round((count["killed-by-oracle"] + count["killed-by-comparison"]) / viable, 4) if viable else None,
             "oracle_kill_rate": round(count["killed-by-oracle"] / viable, 4) if viable else None,
             "kills_per_root": dict(sorted(per_root.items(), key=lambda kv: (len(kv[0]), kv[0]))),
             "controls": dict(sorted(controls.items())),
             "survivors": [r for r in results if r["status"] == "survived"],
+            "probe_killed": [r for r in results if r["status"] == "killed-by-probe"],
             "mutants": results}

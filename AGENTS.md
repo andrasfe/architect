@@ -182,6 +182,15 @@ goal now. A later target may only be stricter.
   (dead code pruned, reproducible with `assemble OUT --check`), then `architect check-tree OUT`.
   It runs every root case on the tree against the original and fails on removed API, bypassed
   overridable hooks, or leftover dead code. A failure there means another improvement round.
+* **The target holds the tree to more** (DESIGN.md §17.11): the original's own suite (pin its
+  framework jars under `test_libs`), perturbed root cases on entries that reach changed code
+  (`differential_seeds`), and `min_kill` / `min_oracle_kill` for the roots. Write `unsupported`
+  (usage the tree promises nothing about, with reasons) in the FIRST target: later ones may not
+  add to it. `check-tree OUT --target FILE` tries a stricter target without adopting it.
+* **Then `architect report OUT`.** It writes `REPORT.md` and `report.json` into the tree. Cite them
+  for every number and every claim about tests, mutants and metrics; never type a number by hand.
+  `report OUT --check` fails when they are stale. Never call a surviving mutant equivalent without
+  a case or a per-mutant argument; `architect adequacy --probe 3` tells many of them apart.
 
 ## prove, formalise
 

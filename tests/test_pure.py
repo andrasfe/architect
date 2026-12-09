@@ -1306,6 +1306,46 @@ public class L {
                                                        "e2": {"ok": 9, "free": 30, "pre": 0, "fail": 0}}, ["e1", "e2"])
         self.assertEqual((sv["thin_entries"][0], sv["free_heavy"][0]), (1, 1))
 
+    def test_tree_keys(self):
+        """§17.11: what the finished tree is held to may only tighten; unsupported usage is
+        declared up front."""
+        from architect import target
+        orig = {"live_cc": 100, "max_cc": 10, "classes": 5, "forwarders": 1, "clone_groups": 0, "lcom4_over_1": 2}
+        self.assertEqual(target.validate({"min_kill": 0.8, "unsupported": {"width < 2": "loops in 1.4"},
+                                          "test_libs": [{"url": "https://x/j.jar", "sha256": "0" * 64}],
+                                          "tests": {"p.ATest#m": "tests a removed internal"}}), [])
+        self.assertTrue(target.validate({"min_kill": 1.5}))
+        self.assertTrue(target.validate({"unsupported": {"x": ""}}))
+        self.assertTrue(target.validate({"test_libs": [{"url": "u"}]}))
+        d = target.normalized({})
+        first = target.normalized({"min_kill": 0.8, "unsupported": {"re-entrance": "state in fields"}})
+        self.assertEqual(target.looser(d, first, orig, first=True), [])
+        self.assertTrue(target.looser(d, target.normalized({"differential_seeds": 0}), orig, first=True))
+        for later in ({"min_kill": 0.7, "unsupported": {"re-entrance": "state in fields"}},
+                      {"unsupported": {"re-entrance": "state in fields"}},
+                      {"min_kill": 0.8, "unsupported": {"re-entrance": "state in fields", "width": "loops"}},
+                      {"min_kill": 0.8, "unsupported": {"re-entrance": "state in fields"}, "tests": {"p.T": "why"}}):
+            self.assertTrue(target.looser(first, target.normalized(later), orig), later)
+        self.assertEqual(target.looser(first, target.normalized({"min_kill": 0.9}), orig), [])
+
+
+class Perturb(unittest.TestCase):
+    """treecheck: perturbed arguments and how they are shown."""
+
+    def test_perturb(self):
+        import random
+        from architect import treecheck, hotspot
+        pool = [hotspot.enc_str("-a"), hotspot.enc_str("--b")]
+        arr = "VLjava/lang/String;{" + hotspot.enc_str("-x") + "," + hotspot.enc_str("y") + "}"
+        for v in (hotspot.enc_str("abc"), "I5", "J-2", "Z1", "N", arr):
+            outs = {treecheck._perturb(v, pool, random.Random(i)) for i in range(30)}
+            self.assertNotIn(None, outs, v)
+            self.assertTrue(outs - {v}, v)
+        self.assertIsNone(treecheck._perturb("Xp:o=a", pool, random.Random(0)))
+        self.assertEqual(treecheck._perturb("I5", pool, random.Random(3)), treecheck._perturb("I5", pool, random.Random(3)))
+        self.assertEqual(treecheck.show(arr), '["-x", "y"]')
+        self.assertEqual(treecheck.show("N"), "null")
+
 
 class AssembleText(unittest.TestCase):
     """The text surgery of assemble.py: removing one method with its Javadoc, leaving strings,

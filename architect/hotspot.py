@@ -49,9 +49,14 @@ def fetch(cache, item):
     if not os.path.exists(path):
         os.makedirs(os.path.dirname(path), exist_ok=True)
         tmp = path + ".part"
+        urls = [item["url"]]
+        if item["url"].startswith("https://repo1.maven.org/maven2/"):
+            # the same bytes from Maven Central's mirror (repo1 rate-limits some networks); the
+            # pin below decides either way
+            urls.append(item["url"].replace("https://repo1.maven.org/", "https://maven-central.storage-download.googleapis.com/"))
         for attempt in range(5):
             try:
-                req = urllib.request.Request(item["url"], headers={"User-Agent": "architect"})
+                req = urllib.request.Request(urls[attempt % len(urls)], headers={"User-Agent": "architect"})
                 with urllib.request.urlopen(req, timeout=300) as r, open(tmp, "wb") as f:
                     shutil.copyfileobj(r, f)
                 break

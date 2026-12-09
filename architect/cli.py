@@ -383,7 +383,7 @@ def cmd_assemble(run, args):
 def cmd_adequacy(run, args):
     """§17.9: seeded source mutants of the original against the root cases and oracles."""
     from architect import adequacy
-    r = adequacy.run(run, args.limit)
+    r = adequacy.run(run, args.limit, args.probe)
     if args.out:
         canon.dump(os.path.abspath(args.out), r)
     k = r["counts"]
@@ -392,7 +392,11 @@ def cmd_adequacy(run, args):
              f"{k['stillborn']} stillborn, {k['excluded']} excluded",
              f"killed {k['killed-by-oracle'] + k['killed-by-comparison']} ({pct(r['kill_rate'])}): "
              f"{k['killed-by-oracle']} by the root oracles ({pct(r['oracle_kill_rate'])}), "
-             f"{k['killed-by-comparison']} only by the comparison with the original; {k['survived']} survived"]
+             f"{k['killed-by-comparison']} only by the comparison with the original; {k['survived']} survived"
+             + (f"; {k['killed-by-probe']} more told apart by perturbed cases (not equivalent: add those inputs)"
+                if args.probe else "")]
+    lines += [f"  probe: {m['file']}:{m['line']} {m['from']} -> {m['to']}   e.g. {m['example'][0]['entry'].split('.')[-1].split('(')[0]}"
+              f"{m['example'][0]['args']}" for m in r["probe_killed"][:20]]
     lines += [f"  survived: {m['file']}:{m['line']} {m['from']} -> {m['to']}   {m['code']}" for m in r["survivors"][:40]]
     return _out(args, r, "\n".join(lines), 0)
 
@@ -408,15 +412,34 @@ def cmd_scaffold(run, args):
                          "Write the statements, oracle and cases (scaffold.json lists hints), then `grow`.", 0)
 
 
+def cmd_report(run, args):
+    """§17.11: check-tree's result written into the tree as REPORT.md and report.json."""
+    from architect import assemble
+    r = assemble.report(run, os.path.abspath(args.dir), args.target, args.check)
+    if args.check:
+        return _out(args, r, "the report is current" if r["result"] == "same" else
+                    "the report differs from a fresh check: " + ", ".join(r["differences"]), 0 if r["result"] == "same" else 20)
+    return _out(args, r, f"wrote {', '.join(r['files'])}: check {r['check']}" +
+                "".join(f"\n  {p}" for p in r["problems"]), 0 if r["check"] == "pass" else 20)
+
+
 def cmd_check_tree(run, args):
     """§17.8: hold a standalone tree to what the run proved of its hybrids."""
     from architect import assemble
-    r = assemble.check_tree(run, os.path.abspath(args.dir))
+    r = assemble.check_tree(run, os.path.abspath(args.dir), args.target)
     c = r["compare_with_original"]
     o, n = r["measures"]["original"], r["measures"]["tree"]
     lines = [f"{'PASS' if r['result'] == 'pass' else 'FAIL'}: {len(r['roots'])} roots, {c['cases']} cases, "
              f"{c['differences']} differences from the original ({c['free']} left open)"]
     lines += [f"  {p}" for p in r["problems"]]
+    su, df = r["suite"], r["differential"]
+    lines.append(f"  original suite: " + (f"{su['passing_on_tree']} of {su['passing_on_original']} tests that pass on the "
+                                         f"original pass on the tree" if su["status"] in ("pass", "fail") else su["why"]))
+    lines.append(f"  differential: {df['variants']} perturbed cases, {df.get('differences', 0)} differences, "
+                 f"{df.get('outside', 0)} outside the roots' domain, {df.get('free', 0)} left open")
+    if r["adequacy"]:
+        a = r["adequacy"]
+        lines.append(f"  roots catch {a['kill_rate']} of {a['viable']} mutants ({a['oracle_kill_rate']} by oracles alone)")
     lines += ["", "| measure | original | tree |", "|---|---:|---:|"] + [f"| {k} | {o[k]} | {n[k]} |" for k in sorted(o)]
     return _out(args, r, "\n".join(lines), 0 if r["result"] == "pass" else 20)
 
@@ -572,6 +595,12 @@ def main(argv=None):
     s = sub.add_parser("check-tree", help="§17.8: compile a standalone tree alone and hold it to the run's roots, the "
                                           "original's API and hooks, and no dead code")
     s.add_argument("dir")
+    s.add_argument("--target", help="hold the tree to this target file (no looser than the adopted one)")
+    s = sub.add_parser("report", help="§17.11: write check-tree's result into a tree as REPORT.md and report.json; "
+                                      "--check fails if they are not current")
+    s.add_argument("dir")
+    s.add_argument("--target", help="hold the tree to this target file (no looser than the adopted one)")
+    s.add_argument("--check", action="store_true")
     s = sub.add_parser("scaffold", help="§17.10: write the mechanical part of a wave (entries, types, exceptions, "
                                         "Javadoc evidence, root skeletons, hints) for some classes of the original")
     s.add_argument("out")
@@ -583,6 +612,7 @@ def main(argv=None):
     s = sub.add_parser("adequacy", help="§17.9: how much the roots pin down: seeded source mutants of the original, "
                                         "killed by the root oracles or the comparison (read-only)")
     s.add_argument("--limit", type=int, default=150, help="mutants to sample (default 150)")
+    s.add_argument("--probe", type=int, default=0, help="seeds of perturbed cases to run on each survivor (default 0)")
     s.add_argument("--out", help="write the full report as JSON to this file")
     s = sub.add_parser("audit", help="§17: every goal of the target design on the current hybrid (read-only)")
     s.add_argument("--markdown", help="append the report as Markdown to this file (e.g. $GITHUB_STEP_SUMMARY)")
@@ -633,7 +663,7 @@ def main(argv=None):
                 "revisit": cmd_revisit, "grow": cmd_grow, "scan": cmd_scan, "assign": cmd_assign,
                 "capabilities": cmd_capabilities, "metrics": cmd_metrics, "evidence": cmd_evidence,
                 "target": cmd_target, "reopen": cmd_reopen, "audit": cmd_audit,
-                "candidates": cmd_candidates, "assemble": cmd_assemble, "check-tree": cmd_check_tree, "adequacy": cmd_adequacy, "scaffold": cmd_scaffold}[args.cmd](run, args)
+                "candidates": cmd_candidates, "assemble": cmd_assemble, "check-tree": cmd_check_tree, "adequacy": cmd_adequacy, "scaffold": cmd_scaffold, "report": cmd_report}[args.cmd](run, args)
     except machine.Rejected as e:
         return _out(args, {"result": "rejected", "gate": e.gate, "explanation": e.detail}, f"REJECTED by {e.gate}: {_short(e.detail, 3000)}", 20)
     except SystemExit:
