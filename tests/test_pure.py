@@ -1209,3 +1209,206 @@ public class A {
         m, _, _ = self._model(orig, hyb, tree)
         self.assertEqual(m.changed["p.A"], {"f()I"})     # g's A$2 became A$1, same code
         self.assertEqual(m.new, set())
+
+
+class Quality(unittest.TestCase):
+    """quality.py and target.py on small compiled classes: the published API, dead code,
+    forwarders, clones, LCOM4, and the target's rules (validation, only stricter, ratchet)."""
+    _compile, setUp, tearDown = Architecture._compile, Architecture.setUp, Architecture.tearDown
+
+    SRC = {
+        "p.Api": """package p;
+public class Api {
+    private int a, b;
+    public int sumA(int[] xs) { int s = 0; for (int x : xs) { if (x > 0) s += x; else s -= x; } a = s; return Help.twice(s); }
+    public int sumB(int[] ys) { int t = 0; for (int y : ys) { if (y > 0) t += y; else t -= y; } a = t; return Help.twice(t); }
+    public int getB() { return b; }
+    protected int fwd(int x) { return Help.twice(x); }
+    private int unused(int x) { return x > 3 ? x : -x; }
+    int pass(int x) { return Help.twice(x); }
+    public int usesPass(int x) { return pass(x) + 1; }
+}""",
+        "p.Help": """package p;
+final class Help {
+    static int twice(int x) { return x + x; }
+    static int never(int x) { if (x > 1) return 1; return 0; }
+}""",
+        "p.Gone": """package p;
+class Gone { int f() { return 1; } }""",
+    }
+
+    def test_measures(self):
+        from architect import architecture, quality
+        out = self._compile(self.d, self.SRC)
+        ix = concerns.index(self.cache, out)
+        cc = architecture.cc_index(self.cache, out)
+        acc = quality.class_access(self.cache, out)
+        m = quality.measure(ix, cc, lambda c: architecture._code(self.cache, out, c), acc)
+        self.assertIn("p.Api.fwd(I)I", m["api_methods"])               # protected in a non-final class
+        self.assertNotIn("p.Help.twice(I)I", m["api_methods"])         # Help is not public
+        self.assertIn("p.Api.unused(I)I", m["dead_methods"])
+        self.assertIn("p.Help.never(I)I", m["dead_methods"])
+        self.assertIn("p.Gone", m["dead_classes"])
+        self.assertEqual(m["forwarders"], ["p.Api.pass(I)I"])          # fwd is API, so not counted
+        self.assertEqual(m["clones"], [["p.Api.sumA([I)I", "p.Api.sumB([I)I"]])
+        self.assertEqual(m["lcom4"]["over_1"], ["p.Api"])               # getB shares nothing with the rest
+        removed = quality.compare_api(m, dict(m, api_methods=[x for x in m["api_methods"] if "getB" not in x]))
+        self.assertEqual(removed, ["p.Api.getB()I"])
+        # a lambda body belongs to its method; a static helper with arithmetic is no forwarder
+        d2 = os.path.join(self.d, "two")
+        out2 = self._compile(d2, {"q.L": """package q;
+public class L {
+    private int x;
+    public int f() { java.util.function.IntSupplier s = () -> helper("a", x); return s.getAsInt(); }
+    static int helper(String s, int k) { return s.length() + k; }
+    public Runnable g() { return () -> toString(); }
+}"""})
+        ix2 = concerns.index(self.cache, out2)
+        m2 = quality.measure(ix2, architecture.cc_index(self.cache, out2),
+                             lambda c: architecture._code(self.cache, out2, c), quality.class_access(self.cache, out2))
+        self.assertEqual(m2["forwarders"], [])
+        # an overridable hook the original's code called and the new code does not
+        ix3 = {c: dict(v, methods={s: dict(mm, insns=[i for i in mm["insns"] if i[2] != "getB"])
+                                   for s, mm in v["methods"].items()}) for c, v in ix.items()}
+        ix["p.Api"]["methods"]["usesPass(I)I"]["insns"].append(["invokevirtual", "p.Api", "getB", "()I"])
+        self.assertEqual(quality.bypassed_hooks(ix, ix3, m["api_methods"], acc), ["p.Api.getB()I"])
+
+    def test_target_rules(self):
+        from architect import target
+        self.assertEqual(target.validate({}), [])
+        self.assertTrue(target.validate({"budgets": {"nosuch": 1}}))
+        self.assertTrue(target.validate({"modules": {"a": {"classes": ["x.*"], "may_use": ["b"]},
+                                                     "b": {"classes": ["y.*"], "may_use": ["a"]}}}))   # a cycle
+        self.assertTrue(target.validate({"drop_api": {"x.Y.z()V": ""}}))                         # no reason
+        self.assertTrue(target.validate({"budgets": {"thin_entries": "original"}}))   # no original value
+        self.assertTrue(target.validate({"modules": {"a": {"classes": ["x.*"], "may_use": "b"}, "b": {"classes": ["y"]}}}))
+        orig = {"live_cc": 100, "max_cc": 10, "classes": 5, "forwarders": 1, "clone_groups": 0, "lcom4_over_1": 2}
+        a = target.normalized({"budgets": {"live_cc": 100}, "rounds": 3})
+        self.assertEqual(target.looser(a, target.normalized({"budgets": {"live_cc": 90}, "rounds": 3}), orig), [])
+        self.assertTrue(target.looser(a, target.normalized({"budgets": {"live_cc": 110}, "rounds": 3}), orig))
+        self.assertTrue(target.looser(a, target.normalized({"budgets": {"live_cc": 100}, "rounds": 3,
+                                                            "keep_old": ["p.X"]}), orig))
+        # "original" stands for the original's number: a large number is looser than it
+        d = target.normalized({})
+        self.assertTrue(target.looser(d, target.normalized({"budgets": {"live_cc": 100000}}), orig))
+        self.assertTrue(target.looser(d, target.normalized({"budgets": {"max_cc": None}}), orig, first=True))
+        self.assertEqual(target.looser(d, target.normalized({"budgets": {"live_cc": 80}, "keep_old": ["p.X"],
+                                                             "rounds": 9}), orig, first=True), [])
+        m1 = target.normalized({"modules": {"a": {"classes": ["x.A*"]}}})
+        self.assertTrue(target.looser(m1, target.normalized({"modules": {"a": {"classes": ["*"]}}}), orig))
+        self.assertTrue(target.unmatched({"unbound": {"*": "everything"}}, [f"x.Y.m{i}()V" for i in range(50)], []))
+        self.assertTrue(target.unmatched({"drop_api": {"x.Z.q()V": "gone"}}, ["x.Y.m()V"], []))
+        before = target.goals({"live_cc": (90, 100, []), "clone_groups": (2, 0, ["x"])})
+        self.assertEqual(target.ratchet(before, target.goals({"live_cc": (95, 100, []), "clone_groups": (1, 0, [])})), [])
+        self.assertEqual(len(target.ratchet(before, target.goals({"live_cc": (101, 100, []), "clone_groups": (3, 0, [])}))), 2)
+        self.assertEqual(target.gap(before), 2)
+        sv = target.spec_values(target.normalized({}), {"e1": {"ok": 2, "free": 0, "pre": 0, "fail": 0},
+                                                       "e2": {"ok": 9, "free": 30, "pre": 0, "fail": 0}}, ["e1", "e2"])
+        self.assertEqual((sv["thin_entries"][0], sv["free_heavy"][0]), (1, 1))
+
+
+class AssembleText(unittest.TestCase):
+    """The text surgery of assemble.py: removing one method with its Javadoc, leaving strings,
+    comments and overloads alone; unused imports."""
+
+    SRC = """package p;
+
+import java.util.List;
+import java.util.Map;
+
+class A {
+    /** keep */
+    int keep(int x) { return x; }
+
+    /**
+     * gone, with "braces { in a string" and // a comment {
+     */
+    @Deprecated
+    private int gone(int x) {
+        String s = "}";
+        return x + 1;
+    }
+
+    private int gone(String s) { return s.length(); }
+
+    List<String> l;
+}
+"""
+
+    def test_remove(self):
+        from architect import assemble
+        lines = self.SRC.split("\n")
+        first = next(i for i, l in enumerate(lines, 1) if 'String s = "}"' in l)
+        t = assemble.remove_method(self.SRC, "gone", first)
+        self.assertNotIn('String s = "}"', t)
+        self.assertNotIn("@Deprecated", t)
+        self.assertIn("gone(String s)", t)                 # the overload stays
+        self.assertIn("int keep(int x)", t)
+        self.assertIn("/** keep */", t)
+        u = assemble.unused_imports(t)
+        self.assertIn("import java.util.List;", u)
+        self.assertNotIn("import java.util.Map;", u)
+        self.assertIsNone(assemble.remove_method(self.SRC, "nosuch", 8))
+
+    def test_neighbours_kept(self):
+        """Code above the method is never taken for its comment (review: a field line ending in a
+        comment, or a continuation line starting with `*`)."""
+        from architect import assemble
+        src = ("package p;\nclass B {\n"
+               "    private static final long serialVersionUID = 42L; /* bump on format change */\n"
+               "    static final int K = 3\n        * 4;\n"
+               "    private int dead() {\n        return 1;\n    }\n}\n")
+        t = assemble.remove_method(src, "dead", 7)
+        self.assertIn("serialVersionUID = 42L; /* bump on format change */", t)
+        self.assertIn("* 4;", t)
+        self.assertNotIn("dead()", t)
+
+    def test_prune_keeps_what_source_names(self):
+        """Dead classes named by remaining source (inlined constants, kept dead members) stay;
+        a package-private method a subclass overrides stays; the result compiles."""
+        import tempfile
+        from architect import assemble, hotspot
+        out = tempfile.mkdtemp()
+        self.addCleanup(lambda: __import__("shutil").rmtree(out, ignore_errors=True))
+        files = {
+            "Api.java": "package p;\npublic class Api {\n    public int f() { new Helper(); return Consts.X + new T().m(); }\n}\n",
+            "Consts.java": "package p;\nclass Consts { static final int X = 5; }\n",
+            "Helper.java": "package p;\nclass Helper {\n    public void unused(Other o) { }\n}\n",
+            "Other.java": "package p;\nclass Other { }\n",
+            "S.java": "package p;\nclass S {\n    int m() { return 1; }\n}\n",
+            "T.java": "package p;\nclass T extends S {\n    @Override int m() { return 2; }\n}\n",
+        }
+        for f, t in files.items():
+            assemble._write(os.path.join(out, assemble.SRC, "p", f), t)
+        cache = tempfile.mkdtemp()
+        assemble.prune(cache, out)
+        left = set(os.listdir(os.path.join(out, assemble.SRC, "p")))
+        self.assertIn("Consts.java", left)
+        self.assertIn("Other.java", left)
+        self.assertIn("int m()", open(os.path.join(out, assemble.SRC, "p", "S.java")).read())
+
+
+class MutationSites(unittest.TestCase):
+    """adequacy.sites: operators in code only, on the given lines."""
+
+    def test_sites(self):
+        from architect import adequacy
+        src = 'class A {\n  int f(int a) { return a < 2 ? a + 1 : -a; } // a < b\n  String s = "x == y";\n  boolean b = true;\n}\n'
+        got = [(o, n) for _, o, n in adequacy.sites(src, {2, 3, 4})]
+        self.assertEqual(got, [("<", "<="), ("+", "-"), ("-", "+"), ("true", "false")])
+        self.assertEqual(adequacy.sites(src, {3}), [])
+
+    def test_not_sites(self):
+        """Type arguments, string concatenation and constant initializers are not mutated."""
+        from architect import adequacy
+        src = ('class A {\n  static final int K = 1 + 2;\n'
+               '  java.util.List<String> f(java.util.Map<String, Integer> m, int a) { return a < 2 ? null : g("x" + a); }\n}\n')
+        got = [(o, n) for _, o, n in adequacy.sites(src, {2, 3})]
+        self.assertEqual(got, [("<", "<=")])
+
+    def test_javadoc_not_borrowed(self):
+        """A method without Javadoc does not get the class's."""
+        from architect import scaffold
+        src = "/** Class doc. */\npublic class Foo {\n  public int a(int x) { return x + 1; }\n  /** B doc. */\n  public int b() { return 2; }\n}\n"
+        self.assertIsNone(scaffold.javadoc(src, 3, "a"))
+        self.assertEqual(scaffold.javadoc(src, 5, "b"), (4, 4))

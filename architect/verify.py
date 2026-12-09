@@ -184,6 +184,7 @@ def verify(run, base=None, full=False):
             problems.append(f"{k}: grade {gl['obligations'][k]['grade']} does not follow from its recorded gates ({g})")
     problems += _network_marks(run, tree, gl)
     problems += gates.forbid(sorted({run.p(x) for x in lean}), run.dir)["violations"]
+    problems += _targets(run)
     k = tree.get("hybrid", 0)
     if run.hybrid(k) is None:
         problems.append(f"tree.lock names hybrid {k}, but hybrids/{k}.json is missing")
@@ -198,6 +199,18 @@ def verify(run, base=None, full=False):
         problems += p
         notes += n
     return {"ok": not problems, "problems": problems, "notes": notes}
+
+
+def _targets(run):
+    """Every target file was adopted by `architect target`, as it is now (§17.1)."""
+    logged = {e["file"]: e["digest"] for e in run.log_entries() if e["cmd"] == "target"}
+    d = run.p("targets")
+    have = sorted(f"targets/{f}" for f in os.listdir(d)) if os.path.isdir(d) else []
+    out = [f"{f}: not adopted by `architect target` (a target is never written by hand)" for f in have if f not in logged]
+    out += [f"{f}: adopted, but missing" for f in sorted(logged) if f not in have]
+    out += [f"{f}: changed since it was adopted; a new target is adopted as a new file, and only if stricter"
+            for f in have if f in logged and canon.digest_obj(canon.load(run.p(f)))[:16] != logged[f]]
+    return out
 
 
 def _network_marks(run, tree, gl):
@@ -277,6 +290,7 @@ def replay_compare(run):
             r.hidden_boundary = {k: {v for x in later for v in x.get("boundary", {}).get(k, [])}
                                  for k in ("types", "exceptions", "observers")}
             r.hidden_boundary = {k: v for k, v in r.hidden_boundary.items() if v}
+            r.hidden_targets = {x["file"] for x in entries if x["cmd"] == "target" and x["step"] > e["step"]}
             try:
                 if cmd == "harvest" and e["step"] != last_h:
                     # an earlier harvest, decided on inputs that have changed since: the later
@@ -323,7 +337,11 @@ def replay_compare(run):
                 elif cmd == "climb":
                     machine.climb(r, e["event_at"], e["explanation"], e["lesson"])
                 elif cmd == "revisit":
-                    machine.revisit(r, e["node"], e["why"])
+                    machine.revisit(r, e["node"], e["why"], e.get("goal"))
+                elif cmd == "target":
+                    machine.adopt_target(r, canon.load(r.p(e["file"])))
+                elif cmd == "reopen":
+                    machine.reopen(r, e["node"], e["goal"])
                 else:
                     problems.append(f"replay step {e['step']}: unknown command {cmd}")
                     break
@@ -351,5 +369,8 @@ def replay_compare(run):
                 problems.append(f"replay: {f} differs from what the run's log and records produce")
         notes.append(f"replayed {len(run.log_entries())} logged step(s) from inputs and records")
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        if os.environ.get("ARCHITECT_KEEP_REPLAY"):     # to look at what a failing replay produced
+            notes.append(f"replay kept in {tmp}")
+        else:
+            shutil.rmtree(tmp, ignore_errors=True)
     return problems, notes
