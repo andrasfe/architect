@@ -370,10 +370,10 @@ public class DefaultParser implements CommandLineParser
      *  can have an argument value and there are remaining characters
      *  in the token, they are its value and the token is done.</li>
      *  <li>if an {@link Option} does <b>NOT</b> exist, the token is
-     *  unrecognized: an exception, unless <code>stopAtNonOption</code>
-     *  is set, in which case the rest of the token (from that character,
-     *  or the whole token if it is the first) and every token after it
-     *  are arguments.</li>
+     *  handled as an unknown token: for a token starting with "-", an
+     *  exception unless <code>stopAtNonOption</code> is set, in which case
+     *  the rest of the token (from that character, or the whole token if it
+     *  is the first) and every token after it are arguments.</li>
      * </ul>
      *
      * @param token The current token to be <b>burst</b>

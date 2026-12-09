@@ -48,10 +48,10 @@ The first plan had more parts, but measurement and review showed them to be wors
 | 5 | no new cycles | class cycles (the one in 1.4, `OptionGroup` ↔ `AlreadySelectedException`, is public API) | 1 | 1 | ≤ 1 |
 | 6 | no dead code | uncalled private or package members (bytecode scan; `architect assemble` prunes them) | 2 | 0 | 0 |
 | 7 | one place per rule | implementations of the required bookkeeping, the defaults rule, the code table | 2 each | 1 | 1 |
-| 8 | behaviour | original suite; root cases against 1.4; differential reviews | – | pass; 0 differences in 16,904; only documented differences in about 16 million | as now |
+| 8 | behaviour | original suite; root cases against 1.4; differential reviews | – | pass; 0 differences in 16,904; only documented differences in about 20 million | as now |
 | 9 | tests reach the code | branch coverage (OpenClover) | – | 99.1% | ≥ 90% |
 | 10 | tests detect changes | mutation score (PIT, STRONGER) | – | 98.1% | ≥ 90% |
-| 11 | design review | independent review rounds with a MUST or SHOULD finding | – | rounds 1-7, 9, 10 and 13 found some (round 13: three cases where hooks throw undeclared exceptions or re-enter the parser); rounds 8, 11 and 12 none; round 14 found two comments and a re-entrant-parse case, now declared unsupported (README.md, "Behaviour") | the last two find none |
+| 11 | design review | independent review rounds with a MUST or SHOULD finding | – | rounds 1-7, 9, 10 and 13 found some (round 13: three cases where hooks throw undeclared exceptions or re-enter the parser); rounds 8, 11 and 12 none; round 14 found two comments and a re-entrant-parse case, now declared unsupported (README.md, "Behaviour"); round 15 found no behaviour difference in 1.7 million scenarios and one false README sentence | the last two find none |
 
 Goals 1-10 are met. The surviving mutants fall into two groups:
 

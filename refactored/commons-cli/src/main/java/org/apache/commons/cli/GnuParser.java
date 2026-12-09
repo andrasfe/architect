@@ -81,7 +81,8 @@ public class GnuParser extends Parser
                 }
                 else if (options.hasOption(arg.substring(0, 2)))
                 {
-                    // -Xrest: the option and the rest as its value (e.g. -Dproperty=value)
+                    // -Xrest (or --rest when "--" names an option): the option and the rest as its value,
+                    // e.g. -Dproperty=value
                     tokens.add(arg.substring(0, 2));
                     tokens.add(arg.substring(2));
                 }

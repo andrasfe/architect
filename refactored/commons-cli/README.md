@@ -33,7 +33,7 @@ New package-private classes:
 * `Required`: what a parse still owes the Options;
 * `Defaults`: when a default property applies.
 
-Kept on purpose: 1.4's `BufferedReader` loop for splitting help text into lines. A plain split reads the same text the same way, but 1.4's loop also ends quietly when a hook throws an `IOException` without declaring it.
+Kept on purpose: 1.4's `BufferedReader` loop for splitting help text into lines. It has its own reading of `\r`, `\r\n` and a final line break, and it ends quietly when a hook throws an `IOException` without declaring it; a replacement would have to match all of that.
 
 ## Behaviour
 
@@ -42,7 +42,7 @@ methods. These sources confirm it:
 
 * the 1.4 suite;
 * 16,904 root cases with 0 differences from 1.4;
-* thirteen review rounds with independent differential testing, together about 16 million random comparisons against the 1.4 jar. They covered object reuse across parses, colliding keys and subclasses overriding every protected method.
+* fifteen review rounds with independent differential testing, together about 20 million random comparisons against the 1.4 jar. They covered object reuse across parses, colliding keys and subclasses overriding every protected method.
 
 Two 1.4 defects are fixed on purpose. `DefectFixesTest` pins both, and its tests fail on 1.4:
 

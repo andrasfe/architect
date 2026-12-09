@@ -904,7 +904,7 @@ public class HelpFormatter
             }
             if (rest.length() > width && pos == indent - 1)
             {
-                // only the padding comes before the first blank: cut the word instead
+                // no blank after the padding within the width: cut the word at the width
                 pos = width;
             }
             sb.append(rtrim(rest.substring(0, pos))).append(getNewLine());
