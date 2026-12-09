@@ -133,7 +133,7 @@ public class PatternOptionBuilder
             final char ch = pattern.charAt(i);
             if (!isValueCode(ch))
             {
-                // nothing to add before the first name; codes seen so far carry over to it
+                // nothing to add while no option is named; codes seen so far carry over to the next name
                 if (opt != ' ')
                 {
                     options.addOption(option(opt, required, type));

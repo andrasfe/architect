@@ -830,7 +830,7 @@ public class HelpFormatter
      * The left column of the options table for one option: "-o,--long &lt;arg&gt;", or
      * "   --long &lt;arg&gt;" for an option without a short name.
      */
-    private String optionColumn(Option option)
+    private String optionColumn(final Option option)
     {
         final StringBuilder b = new StringBuilder();
         if (option.getOpt() == null)
@@ -864,8 +864,8 @@ public class HelpFormatter
     /**
      * Render the specified text and return the rendered text
      * in a StringBuffer: each line at most <code>width</code> wide and every
-     * line but the last right-trimmed (the last may be only padding), later lines indented by <code>nextLineTabStop</code>
-     * spaces (one when that is not below the width). Where a line breaks
+     * line but the last right-trimmed (the last may be only padding), later
+     * lines indented by <code>nextLineTabStop</code> spaces (one when that is not below the width). Where a line breaks
      * is {@link #findWrapPos(String, int, int)}'s choice.
      *
      * @param sb The StringBuffer to place the rendered text into.

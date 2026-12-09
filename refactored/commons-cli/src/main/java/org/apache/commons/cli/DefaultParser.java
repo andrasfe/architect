@@ -48,7 +48,7 @@ public class DefaultParser implements CommandLineParser
     /** The token currently processed. */
     protected String currentToken;
 
-    /** The last option parsed, while it may take further values. */
+    /** The last option parsed, while the next tokens may still be its values. */
     protected Option currentOption;
 
     /** Flag indicating if tokens should no longer be analyzed and simply added as arguments of the command line. */

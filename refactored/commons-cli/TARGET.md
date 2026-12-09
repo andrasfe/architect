@@ -19,7 +19,7 @@ same cost and CK metrics as `architect metrics`. It compiles both trees with the
 
 ## What was wrong with 1.4, and what was done
 
-1. **Two parse engines with duplicated rules.** `DefaultParser` and `Parser` each kept their own copy of three things:
+1. **Two parse engines with duplicated rules.** `DefaultParser` and `Parser` each kept their own copy of two things:
    * the required-option and group bookkeeping, including clearing group selections;
    * the rule for default properties.
 
@@ -51,7 +51,7 @@ The first plan had more parts, but measurement and review showed them to be wors
 | 8 | behaviour | original suite; root cases against 1.4; differential reviews | – | pass; 0 differences in 16,904; only documented differences in about 5 million | as now |
 | 9 | tests reach the code | branch coverage (OpenClover) | – | 99.5% | ≥ 90% |
 | 10 | tests detect changes | mutation score (PIT, STRONGER) | – | 98.2% | ≥ 90% |
-| 11 | design review | independent review rounds with a MUST or SHOULD finding | – | rounds 1-7 found some | the last two find none |
+| 11 | design review | independent review rounds with a MUST or SHOULD finding | – | rounds 1-7 found some; round 8 none | the last two find none |
 
 Goals 1-10 are met. The surviving mutants fall into two groups:
 
