@@ -10,7 +10,7 @@ The last column compares **final** with **v14** (2% either way counts as the sam
 | physical lines (with comments) | 6,268 | 5,985 | 5,875 | 5,955 |  |
 | non-comment statements (Checkstyle NCSS) | 1,543 | 1,663 | 1,457 | 1,476 |  |
 | lines of code (SonarQube ncloc) | 2,719 | 2,629 | 2,524 | 2,568 |  |
-| methods and constructors | 256 | 295 | 262 | 279 |  |
+| methods, constructors and initializers (Checkstyle) | 256 | 295 | 262 | 279 |  |
 | top-level classes | 22 | 32 | 25 | 25 |  |
 | cyclomatic complexity, total (Checkstyle) | 602 | 665 | 573 | 581 | better (-3%) |
 | cyclomatic complexity, worst method | 15 | 15 | 14 | 10 | better (-33%) |
@@ -21,14 +21,15 @@ The last column compares **final** with **v14** (2% either way counts as the sam
 | longest method (NCSS) | 47 | 44 | 41 | 26 | better (-45%) |
 | largest class (NCSS) | 243 | 216 | 236 | 246 | same (<2%) |
 | cognitive complexity, total (SonarQube) | 481 | 500 | 413 | 387 | better (-20%) |
-| WMC, worst class (CK) | 104 | 79 | 102 | 105 | same (<2%) |
-| WMC, median class (CK) | 11 | 13 | 11 | 11 | same |
+| WMC, worst class, whichever it is (CK) | 104 | 79 | 102 | 105 | same (<2%) |
+| WMC, median class (CK) | 13 | 13 | 11 | 11 | better (-15%) |
 | CBO coupling, median class (CK) | 3 | 3 | 3 | 3 | same |
-| CBO coupling, worst class (CK) | 11 | 10 | 12 | 12 | worse (+9%) |
-| RFC, worst class (CK) | 67 | 51 | 68 | 73 | worse (+9%) |
+| CBO coupling, worst class, whichever it is (CK) | 11 | 10 | 12 | 12 | worse (+9%) |
+| RFC, worst class, whichever it is (CK) | 67 | 51 | 68 | 73 | worse (+9%) |
 | class fan-out, worst class (Checkstyle) | 12 | 10 | 8 | 8 | better (-33%) |
 | data abstraction coupling, worst class (Checkstyle) | 5 | 5 | 4 | 4 | better (-20%) |
-| LCOM* lack of cohesion, mean (CK; 0 best, 1 worst) | 0.54 | 0.41 | 0.48 | 0.49 | better (-9%) |
+| LCOM* lack of cohesion, mean (CK; 0 best, 1 worst) | 0.52 | 0.39 | 0.46 | 0.47 | better (-10%) |
+| TCC tight class cohesion, mean (CK; 1 best, 0 worst) | 0.33 | 0.26 | 0.31 | 0.31 | worse (-5%) |
 | class-to-class dependencies (jdeps) | 61 | 90 | 75 | 75 | worse (+23%) |
 | dependencies per class (jdeps) | 2.77 | 2.81 | 3 | 3 | worse (+8%) |
 | dependency cycles (groups of classes, jdeps) | 1 | 1 | 1 | 1 | same |

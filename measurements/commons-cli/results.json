@@ -7,18 +7,19 @@
   },
   "ck": {
    "cbo_max": 10,
-   "cbo_mean": 3.11,
+   "cbo_mean": 3.16,
    "cbo_median": 3.0,
-   "classes": 36,
+   "classes": 32,
    "fanin_max": 22,
    "fanout_max": 10,
    "lcom_max": 721,
-   "lcom_star_mean": 0.411,
+   "lcom_star_mean": 0.393,
    "rfc_max": 51,
-   "rfc_median": 9.5,
+   "rfc_median": 10.5,
+   "tcc_mean": 0.258,
    "wmc_max": 79,
    "wmc_median": 13.0,
-   "wmc_total": 664
+   "wmc_total": 610
   },
   "ck_classes": {
    "AlreadySelectedException": {
@@ -355,18 +356,19 @@
   },
   "ck": {
    "cbo_max": 12,
-   "cbo_mean": 3.32,
+   "cbo_mean": 3.44,
    "cbo_median": 3.0,
-   "classes": 28,
+   "classes": 25,
    "fanin_max": 18,
    "fanout_max": 12,
    "lcom_max": 831,
-   "lcom_star_mean": 0.481,
+   "lcom_star_mean": 0.463,
    "rfc_max": 68,
-   "rfc_median": 9.0,
+   "rfc_median": 10.0,
+   "tcc_mean": 0.312,
    "wmc_max": 102,
    "wmc_median": 11.0,
-   "wmc_total": 574
+   "wmc_total": 552
   },
   "ck_classes": {
    "AlreadySelectedException": {
@@ -641,6 +643,18 @@
    "total": 35
   }
  },
+ "_env": {
+  "architect_commit": "820d558b2520bc9740868e7ddce898a33bbdc2e4",
+  "checkstyle": "14.5.0",
+  "ck": "0.7.0",
+  "ck_jars": "checker-qual-3.8.0.jar ck-0.7.0.jar commons-csv-1.8.jar commons-io-2.10.0.jar commons-lang3-3.12.0.jar error_prone_annotations-2.5.1.jar failureaccess-1.0.1.jar guava-30.1.1-jre.jar j2objc-annotations-1.3.jar javassist-3.26.0-GA.jar jna-5.19.1.jar jsr305-3.0.2.jar listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar log4j-1.2.17.jar org.eclipse.core.commands-3.13.100.jar org.eclipse.core.contenttype-3.9.1000.jar org.eclipse.core.expressions-3.9.800.jar org.eclipse.core.filesystem-1.11.500.jar org.eclipse.core.jobs-3.15.900.jar org.eclipse.core.resources-3.24.100.jar org.eclipse.core.runtime-3.35.100.jar org.eclipse.equinox.app-1.7.700.jar org.eclipse.equinox.common-3.21.100.jar org.eclipse.equinox.preferences-3.12.200.jar org.eclipse.equinox.registry-3.12.700.jar org.eclipse.jdt.core-3.26.0.jar org.eclipse.osgi-3.25.0.jar org.eclipse.text-3.14.900.jar org.osgi.service.prefs-1.1.2.jar osgi.annotation-8.0.1.jar reflections-0.9.12.jar slf4j-api-1.7.30.jar slf4j-log4j12-1.7.30.jar ",
+  "javac": "javac 21.0.13.1",
+  "pmd": "7.30.0",
+  "sonar_image": "sonarqube@sha256:94ee8e7807f7eabc591eb00000a71d6d4e13327e631a3af0cd9b8abe2d3d6be6",
+  "sonar_scanner": "8.5.0.16571",
+  "spotbugs": "4.10.5",
+  "worktree_clean": "yes"
+ },
  "final": {
   "checkstyle_coupling": {
    "class_fan_out_max": 8,
@@ -649,18 +663,19 @@
   },
   "ck": {
    "cbo_max": 12,
-   "cbo_mean": 3.39,
+   "cbo_mean": 3.52,
    "cbo_median": 3.0,
-   "classes": 28,
+   "classes": 25,
    "fanin_max": 18,
    "fanout_max": 12,
    "lcom_max": 1051,
-   "lcom_star_mean": 0.491,
+   "lcom_star_mean": 0.474,
    "rfc_max": 73,
-   "rfc_median": 9.5,
+   "rfc_median": 10.0,
+   "tcc_mean": 0.312,
    "wmc_max": 105,
    "wmc_median": 11.0,
-   "wmc_total": 577
+   "wmc_total": 555
   },
   "ck_classes": {
    "AlreadySelectedException": {
@@ -942,18 +957,19 @@
   },
   "ck": {
    "cbo_max": 11,
-   "cbo_mean": 3.2,
+   "cbo_mean": 3.32,
    "cbo_median": 3.0,
-   "classes": 25,
+   "classes": 22,
    "fanin_max": 15,
    "fanout_max": 11,
    "lcom_max": 790,
-   "lcom_star_mean": 0.537,
+   "lcom_star_mean": 0.524,
    "rfc_max": 67,
-   "rfc_median": 8.0,
+   "rfc_median": 10.5,
+   "tcc_mean": 0.329,
    "wmc_max": 104,
-   "wmc_median": 11.0,
-   "wmc_total": 600
+   "wmc_median": 13.0,
+   "wmc_total": 578
   },
   "ck_classes": {
    "AlreadySelectedException": {
