@@ -282,4 +282,15 @@ public class ModelTest {
         assertTrue(cmd.hasOption('a'));
         assertEquals(Arrays.asList("x"), cmd.getArgList());
     }
+
+    @Test
+    public void optionsWithoutAShortNameAreEqualByLongName() {
+        final Option a = Option.builder().longOpt("alpha").build();
+        assertEquals(a, Option.builder().longOpt("alpha").hasArg().build());
+        assertEquals(a.hashCode(), Option.builder().longOpt("alpha").build().hashCode());
+        assertNotEquals(a, Option.builder().longOpt("beta").build());
+        assertNotEquals(a, Option.builder("alpha").build());
+        assertNotEquals(Option.builder("alpha").build(), a);
+        assertEquals("alpha".hashCode(), a.hashCode());
+    }
 }

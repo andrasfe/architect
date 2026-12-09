@@ -41,8 +41,8 @@ Behaviour is the same as 1.4 for every caller, including subclasses that overrid
 methods. These sources confirm it:
 
 * the 1.4 suite;
-* 16,904 root cases with 0 differences from 1.4;
-* fifteen review rounds with independent differential testing, together about 20 million random comparisons against the 1.4 jar. They covered object reuse across parses, colliding keys and subclasses overriding every protected method.
+* 16,904 root cases with 0 differences from 1.4 (500 more are left open by the roots);
+* sixteen review rounds with independent differential testing, together about 22 million random comparisons against the 1.4 jar. They covered object reuse across parses, colliding keys and subclasses overriding every protected method.
 
 Two 1.4 defects are fixed on purpose. `DefectFixesTest` pins both, and its tests fail on 1.4:
 
