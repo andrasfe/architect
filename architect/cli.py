@@ -419,7 +419,8 @@ def cmd_report(run, args):
     if args.check:
         ok = r["result"] == "same" and r["check"] == "pass"
         return _out(args, r, ("the report is current" if r["result"] == "same" else
-                              "the report differs from a fresh check: " + ", ".join(r["differences"]))
+                              "the report differs from a fresh check: " + ", ".join(r["differences"])
+                              + ("\n" + r["diff"] if r.get("diff") else ""))
                     + f"; the tree's check: {r['check']}", 0 if ok else 20)
     return _out(args, r, f"wrote {', '.join(r['files'])}: check {r['check']}" +
                 "".join(f"\n  {p}" for p in r["problems"]), 0 if r["check"] == "pass" else 20)
