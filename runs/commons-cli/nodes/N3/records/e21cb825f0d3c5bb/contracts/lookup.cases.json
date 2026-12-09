@@ -1,0 +1,2870 @@
+{
+ "_doc": "Cases for N6 (Lookup), written out: eight command lines (repeated names, a name that is short and long, values and properties) with 17 names (hyphenated, empty, null).",
+ "domain": {
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:",
+    "S002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:",
+    "S002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:",
+    "S002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:",
+    "S002d002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:",
+    "S002d002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:",
+    "S002d002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:",
+    "S002d002d0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:",
+    "S002d002d0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:",
+    "S002d002d0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:",
+    "S0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:",
+    "S0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:",
+    "S0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:",
+    "S002d0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:",
+    "S002d0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:",
+    "S002d0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:",
+    "S006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:",
+    "S006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:",
+    "S006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:",
+    "S002d002d006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:",
+    "S002d002d006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:",
+    "S002d002d006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:",
+    "S0071"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:",
+    "S0071"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:",
+    "S0071"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:",
+    "S002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:",
+    "S002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:",
+    "S002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:",
+    "S002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:",
+    "S002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:",
+    "S002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:#a;b",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:#a;b",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:#a;b",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:#a;b",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:#a;b",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:#a;b",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:#a;b",
+    "S002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:#a;b",
+    "S002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:#a;b",
+    "S002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:#a;b",
+    "S002d002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:#a;b",
+    "S002d002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:#a;b",
+    "S002d002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:#a;b",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:#a;b",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:#a;b",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:#a;b",
+    "S002d002d0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:#a;b",
+    "S002d002d0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:#a;b",
+    "S002d002d0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:#a;b",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:#a;b",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:#a;b",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:#a;b",
+    "S0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:#a;b",
+    "S0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:#a;b",
+    "S0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:#a;b",
+    "S002d0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:#a;b",
+    "S002d0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:#a;b",
+    "S002d0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:#a;b",
+    "S006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:#a;b",
+    "S006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:#a;b",
+    "S006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:#a;b",
+    "S002d002d006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:#a;b",
+    "S002d002d006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:#a;b",
+    "S002d002d006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:#a;b",
+    "S0071"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:#a;b",
+    "S0071"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:#a;b",
+    "S0071"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:#a;b",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:#a;b",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:#a;b",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:#a;b",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:#a;b",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:#a;b",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:#a;b",
+    "S002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:#a;b",
+    "S002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:#a;b",
+    "S002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:#a;b",
+    "S002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:#a;b",
+    "S002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:#a;b",
+    "S002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:#a;b",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:#a;b",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:#a;b",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S002d002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S002d002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S002d002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S002d002d0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S002d002d0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S002d002d0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S002d0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S002d0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S002d0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S002d002d006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S002d002d006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S002d002d006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S0071"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S0071"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S0071"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "S002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|l=alpha~o=b|n=1|v=bv#rest",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S002d002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S002d002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S002d002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S002d002d0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S002d002d0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S002d002d0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S002d0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S002d0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S002d0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S002d002d006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S002d002d006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S002d002d006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S0071"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S0071"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S0071"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "S002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1;k2#",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S002d002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S002d002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S002d002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S002d002d0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S002d002d0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S002d002d0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S002d0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S002d0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S002d0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S002d002d006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S002d002d006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S002d002d006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S0071"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S0071"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S0071"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "S002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=D|n=-2|v=k1;v1~o=D|n=-2|v=k2#x",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S002d002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S002d002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S002d002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S002d002d0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S002d002d0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S002d002d0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S002d0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S002d0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S002d0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S002d002d006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S002d002d006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S002d002d006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S0071"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S0071"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S0071"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "S002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=-|l=long|n=2|v=x;y~o=q|n=1|v=only#p;q",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S002d002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S002d002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S002d002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S002d002d0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S002d002d0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S002d002d0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S002d0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S002d0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S002d0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S002d002d006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S002d002d006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S002d002d006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S0071"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S0071"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S0071"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "S002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a|v=~o=a|n=1|v=second",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S002d002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S002d002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S002d002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S002d002d0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S002d002d0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S002d002d0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S002d0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S002d0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S002d0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S002d002d006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S002d002d006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S002d002d006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S0071"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S0071"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S0071"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "S002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;",
+   "args": [
+    "Xa:o=a~o=a|l=a|n=1|v=z~o=b|l=a|n=-2|v=p;q;r",
+    "N"
+   ]
+  }
+ ],
+ "samples_per_entry": 0,
+ "entries": []
+}

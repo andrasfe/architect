@@ -1,0 +1,784 @@
+{
+  "format": 2,
+  "hybrid": 6,
+  "nodes": {
+    "N0": {
+      "contract": {
+        "kind": "root",
+        "statements": [
+          "R1",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R2",
+          "R20",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8",
+          "R9"
+        ]
+      },
+      "glue": {
+        "classes": [],
+        "rewrites": {
+          "org.apache.commons.cli.Option": {
+            "public String toString()": "final StringBuilder buf = new StringBuilder(\"[ option: \").append(opt);\nif (longOpt != null) {\n    buf.append(' ').append(longOpt);\n}\nbuf.append(' ');\nif (hasArgs()) {\n    buf.append(\"[ARG...]\");\n} else if (hasArg()) {\n    buf.append(\" [ARG]\");\n}\nbuf.append(\" :: \").append(description);\nif (type != null) {\n    buf.append(\" :: \").append(type);\n}\nreturn buf.append(\" ]\").toString();",
+            "public boolean equals(Object o)": "if (this == o) {\n    return true;\n}\nif (o == null || getClass() != o.getClass()) {\n    return false;\n}\nfinal Option other = (Option) o;\nreturn java.util.Objects.equals(opt, other.opt) && java.util.Objects.equals(longOpt, other.longOpt);",
+            "public boolean hasArg()": "return numberOfArgs > 0 || numberOfArgs == UNLIMITED_VALUES;",
+            "public boolean hasArgName()": "return argName != null && !argName.isEmpty();",
+            "public boolean hasArgs()": "return numberOfArgs > 1 || numberOfArgs == UNLIMITED_VALUES;",
+            "public int getId()": "final String key = opt == null ? longOpt : opt;\nreturn key.charAt(0);",
+            "public int hashCode()": "return java.util.Objects.hash(opt, longOpt);"
+          },
+          "org.apache.commons.cli.OptionGroup": {
+            "public String toString()": "final StringBuilder buff = new StringBuilder(\"[\");\nString sep = \"\";\nfor (final Option option : optionMap.values()) {\n    buff.append(sep);\n    sep = \", \";\n    buff.append(option.getOpt() != null ? \"-\" + option.getOpt() : \"--\" + option.getLongOpt());\n    if (option.getDescription() != null) {\n        buff.append(' ').append(option.getDescription());\n    }\n}\nreturn buff.append(']').toString();",
+            "public void setSelected(Option option) throws AlreadySelectedException": "if (option == null) {\n    selected = null;\n} else if (selected == null || selected.equals(option.getKey())) {\n    selected = option.getKey();\n} else {\n    throw new AlreadySelectedException(this, option);\n}"
+          },
+          "org.apache.commons.cli.Options": {
+            "public List<String> getMatchingOptions(String opt)": "return Names.matching(longOpts.keySet(), Names.strip(opt));",
+            "public Option getOption(String opt)": "final String key = Names.strip(opt);\nreturn shortOpts.containsKey(key) ? shortOpts.get(key) : longOpts.get(key);",
+            "public Options addOption(Option opt)": "final String key = opt.getKey();\nif (opt.hasLongOpt()) {\n    longOpts.put(opt.getLongOpt(), opt);\n}\nif (opt.isRequired()) {\n    // a required key appears once, at the end: re-adding moves it there\n    requiredOpts.remove(key);\n    requiredOpts.add(key);\n}\nshortOpts.put(key, opt);\nreturn this;",
+            "public Options addOption(String opt, String description)": "return addOption(new Option(opt, null, false, description));",
+            "public Options addOption(String opt, String longOpt, boolean hasArg, String description)": "return addOption(new Option(opt, longOpt, hasArg, description));",
+            "public Options addOption(String opt, boolean hasArg, String description)": "return addOption(new Option(opt, null, hasArg, description));",
+            "public boolean hasLongOption(String opt)": "return longOpts.containsKey(Names.strip(opt));",
+            "public boolean hasOption(String opt)": "final String key = Names.strip(opt);\nreturn shortOpts.containsKey(key) || longOpts.containsKey(key);",
+            "public boolean hasShortOption(String opt)": "return shortOpts.containsKey(Names.strip(opt));"
+          },
+          "org.apache.commons.cli.PatternOptionBuilder": {
+            "public static Object getValueClass(char ch)": "return Patterns.valueClass(ch);",
+            "public static Options parsePattern(String pattern)": "final Options options = new Options();\nchar opt = ' ';\nboolean required = false;\nClass<?> type = null;\n// a character that is not a code names the next option; the codes after it describe it\nfor (int i = 0; i <= pattern.length(); i++) {\n    final boolean end = i == pattern.length();\n    final char ch = end ? ' ' : pattern.charAt(i);\n    if (end || !Patterns.isCode(ch)) {\n        if (opt != ' ') {\n            final Option option = new Option(String.valueOf(opt), null, type != null, null);\n            option.setRequired(required);\n            option.setType(type);\n            options.addOption(option);\n            required = false;\n            type = null;\n        }\n        opt = ch;\n    } else if (ch == '!') {\n        required = true;\n    } else {\n        type = Patterns.valueClass(ch);\n    }\n}\nreturn options;",
+            "public static boolean isValueCode(char ch)": "return Patterns.isCode(ch);"
+          }
+        },
+        "source_digests": {},
+        "sources": []
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.cli.BasicParser.flatten(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Z)[Ljava/lang/String;",
+        "org.apache.commons.cli.CommandLine$Builder.addArg(Ljava/lang/String;)Lorg/apache/commons/cli/CommandLine$Builder;",
+        "org.apache.commons.cli.CommandLine$Builder.addOption(Lorg/apache/commons/cli/Option;)Lorg/apache/commons/cli/CommandLine$Builder;",
+        "org.apache.commons.cli.CommandLine$Builder.build()Lorg/apache/commons/cli/CommandLine;",
+        "org.apache.commons.cli.CommandLine.getArgList()Ljava/util/List;",
+        "org.apache.commons.cli.CommandLine.getArgs()[Ljava/lang/String;",
+        "org.apache.commons.cli.CommandLine.getOptionObject(C)Ljava/lang/Object;",
+        "org.apache.commons.cli.CommandLine.getOptionObject(Ljava/lang/String;)Ljava/lang/Object;",
+        "org.apache.commons.cli.CommandLine.getOptionProperties(Ljava/lang/String;)Ljava/util/Properties;",
+        "org.apache.commons.cli.CommandLine.getOptionValue(C)Ljava/lang/String;",
+        "org.apache.commons.cli.CommandLine.getOptionValue(CLjava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.cli.CommandLine.getOptionValue(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.cli.CommandLine.getOptionValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.cli.CommandLine.getOptionValues(C)[Ljava/lang/String;",
+        "org.apache.commons.cli.CommandLine.getOptionValues(Ljava/lang/String;)[Ljava/lang/String;",
+        "org.apache.commons.cli.CommandLine.getOptions()[Lorg/apache/commons/cli/Option;",
+        "org.apache.commons.cli.CommandLine.getParsedOptionValue(Ljava/lang/String;)Ljava/lang/Object;",
+        "org.apache.commons.cli.CommandLine.hasOption(C)Z",
+        "org.apache.commons.cli.CommandLine.hasOption(Ljava/lang/String;)Z",
+        "org.apache.commons.cli.DefaultParser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;)Lorg/apache/commons/cli/CommandLine;",
+        "org.apache.commons.cli.DefaultParser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Ljava/util/Properties;)Lorg/apache/commons/cli/CommandLine;",
+        "org.apache.commons.cli.DefaultParser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Ljava/util/Properties;Z)Lorg/apache/commons/cli/CommandLine;",
+        "org.apache.commons.cli.DefaultParser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Z)Lorg/apache/commons/cli/CommandLine;",
+        "org.apache.commons.cli.GnuParser.flatten(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Z)[Ljava/lang/String;",
+        "org.apache.commons.cli.HelpFormatter.createPadding(I)Ljava/lang/String;",
+        "org.apache.commons.cli.HelpFormatter.findWrapPos(Ljava/lang/String;II)I",
+        "org.apache.commons.cli.HelpFormatter.getArgName()Ljava/lang/String;",
+        "org.apache.commons.cli.HelpFormatter.getDescPadding()I",
+        "org.apache.commons.cli.HelpFormatter.getLeftPadding()I",
+        "org.apache.commons.cli.HelpFormatter.getLongOptPrefix()Ljava/lang/String;",
+        "org.apache.commons.cli.HelpFormatter.getLongOptSeparator()Ljava/lang/String;",
+        "org.apache.commons.cli.HelpFormatter.getNewLine()Ljava/lang/String;",
+        "org.apache.commons.cli.HelpFormatter.getOptPrefix()Ljava/lang/String;",
+        "org.apache.commons.cli.HelpFormatter.getSyntaxPrefix()Ljava/lang/String;",
+        "org.apache.commons.cli.HelpFormatter.getWidth()I",
+        "org.apache.commons.cli.HelpFormatter.printHelp(Ljava/io/PrintWriter;ILjava/lang/String;Ljava/lang/String;Lorg/apache/commons/cli/Options;IILjava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.printHelp(Ljava/io/PrintWriter;ILjava/lang/String;Ljava/lang/String;Lorg/apache/commons/cli/Options;IILjava/lang/String;Z)V",
+        "org.apache.commons.cli.HelpFormatter.printOptions(Ljava/io/PrintWriter;ILorg/apache/commons/cli/Options;II)V",
+        "org.apache.commons.cli.HelpFormatter.printUsage(Ljava/io/PrintWriter;ILjava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.printUsage(Ljava/io/PrintWriter;ILjava/lang/String;Lorg/apache/commons/cli/Options;)V",
+        "org.apache.commons.cli.HelpFormatter.printWrapped(Ljava/io/PrintWriter;IILjava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.printWrapped(Ljava/io/PrintWriter;ILjava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.renderOptions(Ljava/lang/StringBuffer;ILorg/apache/commons/cli/Options;II)Ljava/lang/StringBuffer;",
+        "org.apache.commons.cli.HelpFormatter.renderWrappedText(Ljava/lang/StringBuffer;IILjava/lang/String;)Ljava/lang/StringBuffer;",
+        "org.apache.commons.cli.HelpFormatter.rtrim(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.cli.HelpFormatter.setArgName(Ljava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.setDescPadding(I)V",
+        "org.apache.commons.cli.HelpFormatter.setLeftPadding(I)V",
+        "org.apache.commons.cli.HelpFormatter.setLongOptPrefix(Ljava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.setLongOptSeparator(Ljava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.setNewLine(Ljava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.setOptPrefix(Ljava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.setOptionComparator(Ljava/util/Comparator;)V",
+        "org.apache.commons.cli.HelpFormatter.setSyntaxPrefix(Ljava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.setWidth(I)V",
+        "org.apache.commons.cli.Option$Builder.argName(Ljava/lang/String;)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.build()Lorg/apache/commons/cli/Option;",
+        "org.apache.commons.cli.Option$Builder.desc(Ljava/lang/String;)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.hasArg()Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.hasArg(Z)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.hasArgs()Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.longOpt(Ljava/lang/String;)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.numberOfArgs(I)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.optionalArg(Z)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.required()Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.required(Z)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.type(Ljava/lang/Class;)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.valueSeparator()Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.valueSeparator(C)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option.addValue(Ljava/lang/String;)Z",
+        "org.apache.commons.cli.Option.builder()Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option.builder(Ljava/lang/String;)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option.clone()Ljava/lang/Object;",
+        "org.apache.commons.cli.Option.equals(Ljava/lang/Object;)Z",
+        "org.apache.commons.cli.Option.getArgName()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getArgs()I",
+        "org.apache.commons.cli.Option.getDescription()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getId()I",
+        "org.apache.commons.cli.Option.getLongOpt()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getOpt()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getType()Ljava/lang/Object;",
+        "org.apache.commons.cli.Option.getValue()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getValue(I)Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getValue(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getValueSeparator()C",
+        "org.apache.commons.cli.Option.getValues()[Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getValuesList()Ljava/util/List;",
+        "org.apache.commons.cli.Option.hasArg()Z",
+        "org.apache.commons.cli.Option.hasArgName()Z",
+        "org.apache.commons.cli.Option.hasArgs()Z",
+        "org.apache.commons.cli.Option.hasLongOpt()Z",
+        "org.apache.commons.cli.Option.hasOptionalArg()Z",
+        "org.apache.commons.cli.Option.hasValueSeparator()Z",
+        "org.apache.commons.cli.Option.hashCode()I",
+        "org.apache.commons.cli.Option.isRequired()Z",
+        "org.apache.commons.cli.Option.setArgName(Ljava/lang/String;)V",
+        "org.apache.commons.cli.Option.setArgs(I)V",
+        "org.apache.commons.cli.Option.setDescription(Ljava/lang/String;)V",
+        "org.apache.commons.cli.Option.setLongOpt(Ljava/lang/String;)V",
+        "org.apache.commons.cli.Option.setOptionalArg(Z)V",
+        "org.apache.commons.cli.Option.setRequired(Z)V",
+        "org.apache.commons.cli.Option.setType(Ljava/lang/Class;)V",
+        "org.apache.commons.cli.Option.setType(Ljava/lang/Object;)V",
+        "org.apache.commons.cli.Option.setValueSeparator(C)V",
+        "org.apache.commons.cli.Option.toString()Ljava/lang/String;",
+        "org.apache.commons.cli.OptionBuilder.create()Lorg/apache/commons/cli/Option;",
+        "org.apache.commons.cli.OptionBuilder.create(C)Lorg/apache/commons/cli/Option;",
+        "org.apache.commons.cli.OptionBuilder.create(Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+        "org.apache.commons.cli.OptionGroup.addOption(Lorg/apache/commons/cli/Option;)Lorg/apache/commons/cli/OptionGroup;",
+        "org.apache.commons.cli.OptionGroup.getNames()Ljava/util/Collection;",
+        "org.apache.commons.cli.OptionGroup.getOptions()Ljava/util/Collection;",
+        "org.apache.commons.cli.OptionGroup.getSelected()Ljava/lang/String;",
+        "org.apache.commons.cli.OptionGroup.isRequired()Z",
+        "org.apache.commons.cli.OptionGroup.setRequired(Z)V",
+        "org.apache.commons.cli.OptionGroup.setSelected(Lorg/apache/commons/cli/Option;)V",
+        "org.apache.commons.cli.OptionGroup.toString()Ljava/lang/String;",
+        "org.apache.commons.cli.Options.addOption(Ljava/lang/String;Ljava/lang/String;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.addOption(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.addOption(Ljava/lang/String;ZLjava/lang/String;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.addOption(Lorg/apache/commons/cli/Option;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.addOptionGroup(Lorg/apache/commons/cli/OptionGroup;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.addRequiredOption(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.getMatchingOptions(Ljava/lang/String;)Ljava/util/List;",
+        "org.apache.commons.cli.Options.getOption(Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+        "org.apache.commons.cli.Options.getOptionGroup(Lorg/apache/commons/cli/Option;)Lorg/apache/commons/cli/OptionGroup;",
+        "org.apache.commons.cli.Options.getOptions()Ljava/util/Collection;",
+        "org.apache.commons.cli.Options.getRequiredOptions()Ljava/util/List;",
+        "org.apache.commons.cli.Options.hasLongOption(Ljava/lang/String;)Z",
+        "org.apache.commons.cli.Options.hasOption(Ljava/lang/String;)Z",
+        "org.apache.commons.cli.Options.hasShortOption(Ljava/lang/String;)Z",
+        "org.apache.commons.cli.Options.toString()Ljava/lang/String;",
+        "org.apache.commons.cli.Parser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;)Lorg/apache/commons/cli/CommandLine;",
+        "org.apache.commons.cli.Parser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Ljava/util/Properties;)Lorg/apache/commons/cli/CommandLine;",
+        "org.apache.commons.cli.Parser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Ljava/util/Properties;Z)Lorg/apache/commons/cli/CommandLine;",
+        "org.apache.commons.cli.Parser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Z)Lorg/apache/commons/cli/CommandLine;",
+        "org.apache.commons.cli.PatternOptionBuilder.getValueClass(C)Ljava/lang/Object;",
+        "org.apache.commons.cli.PatternOptionBuilder.isValueCode(C)Z",
+        "org.apache.commons.cli.PatternOptionBuilder.parsePattern(Ljava/lang/String;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.PosixParser.flatten(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Z)[Ljava/lang/String;",
+        "org.apache.commons.cli.TypeHandler.createClass(Ljava/lang/String;)Ljava/lang/Class;",
+        "org.apache.commons.cli.TypeHandler.createDate(Ljava/lang/String;)Ljava/util/Date;",
+        "org.apache.commons.cli.TypeHandler.createFile(Ljava/lang/String;)Ljava/io/File;",
+        "org.apache.commons.cli.TypeHandler.createFiles(Ljava/lang/String;)[Ljava/io/File;",
+        "org.apache.commons.cli.TypeHandler.createNumber(Ljava/lang/String;)Ljava/lang/Number;",
+        "org.apache.commons.cli.TypeHandler.createObject(Ljava/lang/String;)Ljava/lang/Object;",
+        "org.apache.commons.cli.TypeHandler.createURL(Ljava/lang/String;)Ljava/net/URL;",
+        "org.apache.commons.cli.TypeHandler.createValue(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;",
+        "org.apache.commons.cli.TypeHandler.createValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "parent": null,
+      "split": {
+        "children": [
+          "N1",
+          "N2",
+          "N3",
+          "N7"
+        ],
+        "digest": "0b4efeb8acdad22ff868b9d2d3fc4dbe784fffcd425dfabb8feb33610f10d7f0",
+        "proposal": "nodes/N0/records/f6124c10f45166f3"
+      },
+      "status": "frozen"
+    },
+    "N1": {
+      "contract": {
+        "cases": "nodes/N1/contract/contracts/names.cases.json",
+        "check_digest": "00caca51f0a5aae233c7939ed46c354caaeb60ea75065a0d2f7766012dabe97b",
+        "depends": [
+          "harvest/lean/Cli.lean"
+        ],
+        "digest": "98e6b3207e86afb228dc9013e88f52a48fd82d799075236db6bebd4f4feaddd9",
+        "kind": "child",
+        "lean": "nodes/N1/contract/contracts/Names.lean",
+        "oracle_class": "examples.cli.n0.ModelOracle",
+        "oracle_sources": [
+          "nodes/N1/contract/contracts/ModelOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.cli.Names"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N1/impl/witness/Names.java": "678ec8056f3a64b68c1814e68c9647a3c4fcda2b99db66dab2067a96d15afd0e"
+        },
+        "sources": [
+          "nodes/N1/impl/witness/Names.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+        "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;"
+      ],
+      "parent": "N0",
+      "status": "leaf"
+    },
+    "N10": {
+      "contract": {
+        "cases": "nodes/N10/contract/contracts/table.cases.json",
+        "check_digest": "3797d4323eee1c60ea5733d46bd506053f38a5ca6253689c989aa67a28381e55",
+        "depends": [
+          "harvest/lean/Cli.lean"
+        ],
+        "digest": "454c83369f5e985fa45508e19e058750d887fb7915fc465f3e791579f341fd99",
+        "kind": "child",
+        "lean": "nodes/N10/contract/contracts/Table.lean",
+        "oracle_class": "examples.cli.n7.HelpSplitOracle",
+        "oracle_sources": [
+          "nodes/N10/contract/contracts/HelpSplitOracle.java",
+          "nodes/N10/contract/contracts/Recipes.java",
+          "nodes/N10/contract/contracts/Show.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.cli.Table"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N10/impl/witness/Table.java": "f99effc193de86058a4e4d9907b457ae08b46d3157883efa905c3a93dacd62fb"
+        },
+        "sources": [
+          "nodes/N10/impl/witness/Table.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+      ],
+      "parent": "N7",
+      "status": "leaf"
+    },
+    "N2": {
+      "contract": {
+        "cases": "nodes/N2/contract/contracts/patterns.cases.json",
+        "check_digest": "b2dad7a043a119163240778c81354846828520703fbc89bd7233a5d5f56091da",
+        "depends": [
+          "harvest/lean/Cli.lean"
+        ],
+        "digest": "a4ed6578a68c61719d223f64fa6d0d89118749792676aed552632b85b139596d",
+        "kind": "child",
+        "lean": "nodes/N2/contract/contracts/Patterns.lean",
+        "oracle_class": "examples.cli.n0.ModelOracle",
+        "oracle_sources": [
+          "nodes/N2/contract/contracts/ModelOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.cli.Patterns"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N2/impl/witness/Patterns.java": "645420c619b15801ed881cf7bbceb0bf4826d4d723369290e7ee7765fdca4456"
+        },
+        "sources": [
+          "nodes/N2/impl/witness/Patterns.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+        "org.apache.commons.cli.Patterns.isCode(C)Z"
+      ],
+      "parent": "N0",
+      "status": "leaf"
+    },
+    "N3": {
+      "contract": {
+        "cases": "harvest/waves/W1/cases.json",
+        "check_digest": "d1a5a4336329d0c70fc0174d7c2b7cdca87acb55e958af80ac87d31ed735f271",
+        "depends": [
+          "harvest/lean/Cli.lean",
+          "harvest/waves/W1/lean/Parse.lean",
+          "harvest/waves/W1/statements/R11.lean",
+          "harvest/waves/W1/statements/R12.lean",
+          "harvest/waves/W1/statements/R13.lean",
+          "harvest/waves/W1/statements/R14.lean",
+          "harvest/waves/W1/statements/R15.lean",
+          "harvest/waves/W1/statements/R16.lean"
+        ],
+        "digest": "d2e07df243be55e5bfb78253acc6ed555130fcd5c9f91a14172daa590ec54c18",
+        "kind": "child",
+        "lean": "harvest/waves/W1/statements/R10.lean",
+        "oracle_class": "examples.cli.w1.ParseOracle",
+        "oracle_sources": [
+          "harvest/waves/W1/oracle/examples/cli/w1/ParseOracle.java",
+          "harvest/waves/W1/oracle/examples/cli/w1/Recipes.java",
+          "harvest/waves/W1/oracle/examples/cli/w1/Show.java"
+        ],
+        "statements": [
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R16"
+        ]
+      },
+      "extension": [
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "io:filesystem",
+          "io:stderr",
+          "network:java.net.URL.<init>",
+          "reflection:java.lang.Class.forName",
+          "reflection:java.lang.Class.newInstance"
+        ],
+        "network": [
+          "network:java.net.URL.<init>"
+        ],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [
+          "org.apache.commons.cli.TokenParse",
+          "org.apache.commons.cli.LegacyTokens"
+        ],
+        "rewrites": {
+          "org.apache.commons.cli.CommandLine": {
+            "public Properties getOptionProperties(String opt)": "return Lookup.properties(getOptions(), opt);",
+            "public String getOptionValue(String opt)": "final String[] values = Lookup.values(getOptions(), opt);\nreturn values == null ? null : values[0];",
+            "public String[] getOptionValues(String opt)": "return Lookup.values(getOptions(), opt);",
+            "public boolean hasOption(String opt)": "return Lookup.find(getOptions(), opt) != null;"
+          },
+          "org.apache.commons.cli.DefaultParser": {
+            "public CommandLine parse(Options options, String[] arguments, Properties properties, boolean stopAtNonOption)": "if (options == null) {\n    throw new NullPointerException(\"options\");\n}\nreturn new TokenParse(options, stopAtNonOption).parse(arguments, properties);"
+          },
+          "org.apache.commons.cli.GnuParser": {
+            "protected String[] flatten(Options options, String[] arguments, boolean stopAtNonOption)": "return LegacyTokens.gnu(options, arguments, stopAtNonOption);"
+          },
+          "org.apache.commons.cli.PosixParser": {
+            "protected String[] flatten(Options options, String[] arguments, boolean stopAtNonOption) throws ParseException": "return LegacyTokens.posix(options, arguments, stopAtNonOption);"
+          }
+        },
+        "source_digests": {
+          "nodes/N3/glue/glue/LegacyTokens.java": "028bdeb5b6a4300266913e24fbcd8bda46026671dab7cddd29362bae3249e34d",
+          "nodes/N3/glue/glue/TokenParse.java": "163b14357dc7bd3a905772d3eb49f09e8f8e52251be758322b5f9dc5d08def8b"
+        },
+        "sources": [
+          "nodes/N3/glue/glue/TokenParse.java",
+          "nodes/N3/glue/glue/LegacyTokens.java"
+        ]
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.cli.BasicParser.flatten(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Z)[Ljava/lang/String;",
+        "org.apache.commons.cli.CommandLine$Builder.addArg(Ljava/lang/String;)Lorg/apache/commons/cli/CommandLine$Builder;",
+        "org.apache.commons.cli.CommandLine$Builder.addOption(Lorg/apache/commons/cli/Option;)Lorg/apache/commons/cli/CommandLine$Builder;",
+        "org.apache.commons.cli.CommandLine$Builder.build()Lorg/apache/commons/cli/CommandLine;",
+        "org.apache.commons.cli.CommandLine.getArgList()Ljava/util/List;",
+        "org.apache.commons.cli.CommandLine.getArgs()[Ljava/lang/String;",
+        "org.apache.commons.cli.CommandLine.getOptionObject(C)Ljava/lang/Object;",
+        "org.apache.commons.cli.CommandLine.getOptionObject(Ljava/lang/String;)Ljava/lang/Object;",
+        "org.apache.commons.cli.CommandLine.getOptionProperties(Ljava/lang/String;)Ljava/util/Properties;",
+        "org.apache.commons.cli.CommandLine.getOptionValue(C)Ljava/lang/String;",
+        "org.apache.commons.cli.CommandLine.getOptionValue(CLjava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.cli.CommandLine.getOptionValue(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.cli.CommandLine.getOptionValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.cli.CommandLine.getOptionValues(C)[Ljava/lang/String;",
+        "org.apache.commons.cli.CommandLine.getOptionValues(Ljava/lang/String;)[Ljava/lang/String;",
+        "org.apache.commons.cli.CommandLine.getOptions()[Lorg/apache/commons/cli/Option;",
+        "org.apache.commons.cli.CommandLine.getParsedOptionValue(Ljava/lang/String;)Ljava/lang/Object;",
+        "org.apache.commons.cli.CommandLine.hasOption(C)Z",
+        "org.apache.commons.cli.CommandLine.hasOption(Ljava/lang/String;)Z",
+        "org.apache.commons.cli.DefaultParser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;)Lorg/apache/commons/cli/CommandLine;",
+        "org.apache.commons.cli.DefaultParser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Ljava/util/Properties;)Lorg/apache/commons/cli/CommandLine;",
+        "org.apache.commons.cli.DefaultParser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Ljava/util/Properties;Z)Lorg/apache/commons/cli/CommandLine;",
+        "org.apache.commons.cli.DefaultParser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Z)Lorg/apache/commons/cli/CommandLine;",
+        "org.apache.commons.cli.GnuParser.flatten(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Z)[Ljava/lang/String;",
+        "org.apache.commons.cli.Parser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;)Lorg/apache/commons/cli/CommandLine;",
+        "org.apache.commons.cli.Parser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Ljava/util/Properties;)Lorg/apache/commons/cli/CommandLine;",
+        "org.apache.commons.cli.Parser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Ljava/util/Properties;Z)Lorg/apache/commons/cli/CommandLine;",
+        "org.apache.commons.cli.Parser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Z)Lorg/apache/commons/cli/CommandLine;",
+        "org.apache.commons.cli.PosixParser.flatten(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Z)[Ljava/lang/String;",
+        "org.apache.commons.cli.TypeHandler.createClass(Ljava/lang/String;)Ljava/lang/Class;",
+        "org.apache.commons.cli.TypeHandler.createDate(Ljava/lang/String;)Ljava/util/Date;",
+        "org.apache.commons.cli.TypeHandler.createFile(Ljava/lang/String;)Ljava/io/File;",
+        "org.apache.commons.cli.TypeHandler.createFiles(Ljava/lang/String;)[Ljava/io/File;",
+        "org.apache.commons.cli.TypeHandler.createNumber(Ljava/lang/String;)Ljava/lang/Number;",
+        "org.apache.commons.cli.TypeHandler.createObject(Ljava/lang/String;)Ljava/lang/Object;",
+        "org.apache.commons.cli.TypeHandler.createURL(Ljava/lang/String;)Ljava/net/URL;",
+        "org.apache.commons.cli.TypeHandler.createValue(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;",
+        "org.apache.commons.cli.TypeHandler.createValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N4",
+          "N5",
+          "N6"
+        ],
+        "digest": "7b6c513a9b9cbcfa9a43708c8ef3ebc31ff761e3c53b73c0a8403bb6d7b9294d",
+        "proposal": "nodes/N3/records/e21cb825f0d3c5bb"
+      },
+      "status": "frozen"
+    },
+    "N4": {
+      "contract": {
+        "cases": "nodes/N4/contract/contracts/tokens.cases.json",
+        "check_digest": "dbbfa73b90a65c2ad05211f31c9d3e3f08d1c075d4915c60bef07d841cf974d3",
+        "depends": [
+          "harvest/lean/Cli.lean"
+        ],
+        "digest": "740a290165d5bd2b9334e0de0f8cd7eb835ad6c69b6ec57c1710929d94ecb463",
+        "kind": "child",
+        "lean": "nodes/N4/contract/contracts/Tokens.lean",
+        "oracle_class": "examples.cli.n3.SplitOracle",
+        "oracle_sources": [
+          "nodes/N4/contract/contracts/SplitOracle.java",
+          "nodes/N4/contract/contracts/Recipes.java",
+          "nodes/N4/contract/contracts/Show.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.cli.Tokens"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N4/impl/witness/Tokens.java": "99ef6d8ee7ff6649a0602479a1fae8b3aaf330bac855b2159e82956fa057b304"
+        },
+        "sources": [
+          "nodes/N4/impl/witness/Tokens.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.cli.Tokens.strip(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.cli.Tokens.unquote(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.cli.Tokens.isArgument(Lorg/apache/commons/cli/Options;Ljava/lang/String;)Z",
+        "org.apache.commons.cli.Tokens.longPrefix(Lorg/apache/commons/cli/Options;Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.cli.Tokens.isJavaProperty(Lorg/apache/commons/cli/Options;Ljava/lang/String;)Z"
+      ],
+      "parent": "N3",
+      "status": "leaf"
+    },
+    "N5": {
+      "contract": {
+        "cases": "nodes/N5/contract/contracts/required.cases.json",
+        "check_digest": "d408c192963917eaf22c9606273d1dfe0aeb04091c35cfdc4a35d30aa0c96e38",
+        "depends": [
+          "harvest/lean/Cli.lean"
+        ],
+        "digest": "7c0cf5cbd792dc21d7be2dfaaf1e30825ba1e43cf0c009c826ddf8abb83b8de4",
+        "kind": "child",
+        "lean": "nodes/N5/contract/contracts/Required.lean",
+        "oracle_class": "examples.cli.n3.SplitOracle",
+        "oracle_sources": [
+          "nodes/N5/contract/contracts/SplitOracle.java",
+          "nodes/N5/contract/contracts/Recipes.java",
+          "nodes/N5/contract/contracts/Show.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.cli.Required"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N5/impl/witness/Required.java": "404cb5e70c7b18931acc68033ab81189dd2a275261d6e6b840e29e665da70c4f"
+        },
+        "sources": [
+          "nodes/N5/impl/witness/Required.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.cli.Required.start(Lorg/apache/commons/cli/Options;)Ljava/util/List;",
+        "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+        "org.apache.commons.cli.Required.check(Ljava/util/List;)V",
+        "org.apache.commons.cli.Required.selected(Lorg/apache/commons/cli/OptionGroup;)Z"
+      ],
+      "parent": "N3",
+      "status": "leaf"
+    },
+    "N6": {
+      "contract": {
+        "cases": "nodes/N6/contract/contracts/lookup.cases.json",
+        "check_digest": "962292c73582f472cda9998c39d9517788f2712d0083e21d9ffdbc024d9e30f4",
+        "depends": [
+          "harvest/lean/Cli.lean"
+        ],
+        "digest": "b5b05a8403f32f357681985491f40cbd7eab90b0a1191d74b7a7f5691b980a9f",
+        "kind": "child",
+        "lean": "nodes/N6/contract/contracts/Lookup.lean",
+        "oracle_class": "examples.cli.n3.SplitOracle",
+        "oracle_sources": [
+          "nodes/N6/contract/contracts/SplitOracle.java",
+          "nodes/N6/contract/contracts/Recipes.java",
+          "nodes/N6/contract/contracts/Show.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.cli.Lookup"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N6/impl/witness/Lookup.java": "e766206a07f469b70389ce7cf3085479218d3003e2131c5f1abca4a55c4467f9"
+        },
+        "sources": [
+          "nodes/N6/impl/witness/Lookup.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+        "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+        "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;"
+      ],
+      "parent": "N3",
+      "status": "leaf"
+    },
+    "N7": {
+      "contract": {
+        "cases": "harvest/waves/W2/cases.json",
+        "check_digest": "13ac59502b02814d372a9c857231a903222d99adc61e3c2be30ee6d83fe0ede1",
+        "depends": [
+          "harvest/lean/Cli.lean",
+          "harvest/waves/W2/lean/Help.lean",
+          "harvest/waves/W2/statements/R18.lean",
+          "harvest/waves/W2/statements/R19.lean",
+          "harvest/waves/W2/statements/R20.lean"
+        ],
+        "digest": "4304f16183ab09d90e0a90de736e996cc7fc905bc52c3f8f3d47975d4958834e",
+        "kind": "child",
+        "lean": "harvest/waves/W2/statements/R17.lean",
+        "oracle_class": "examples.cli.w2.HelpOracle",
+        "oracle_sources": [
+          "harvest/waves/W2/oracle/examples/cli/w2/HelpOracle.java",
+          "harvest/waves/W2/oracle/examples/cli/w2/Recipes.java",
+          "harvest/waves/W2/oracle/examples/cli/w2/Show.java"
+        ],
+        "statements": [
+          "R17",
+          "R18",
+          "R19",
+          "R20"
+        ]
+      },
+      "extension": [
+        "R17",
+        "R18",
+        "R19",
+        "R20"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "io:filesystem",
+          "io:stderr",
+          "network:java.net.URL.<init>",
+          "reflection:java.lang.Class.forName",
+          "reflection:java.lang.Class.newInstance"
+        ],
+        "network": [
+          "network:java.net.URL.<init>"
+        ],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [],
+        "rewrites": {
+          "org.apache.commons.cli.HelpFormatter": {
+            "protected String createPadding(int len)": "return Wrap.pad(len);",
+            "protected String rtrim(String s)": "return Wrap.rtrim(s);",
+            "protected StringBuffer renderOptions(StringBuffer sb, int width, Options options, int leftPad, int descPad)": "final String lpad = createPadding(leftPad);\nfinal String dpad = createPadding(descPad);\nfinal List<Option> optList = options.helpOptions();\nif (getOptionComparator() != null) {\n    Collections.sort(optList, getOptionComparator());\n}\n// the left column of every option, then the widest of them\nfinal List<String> left = new ArrayList<String>();\nint max = 0;\nfor (final Option option : optList) {\n    final String prefix = lpad + Table.prefix(option, getOptPrefix(), getLongOptPrefix(), getLongOptSeparator(), getArgName());\n    left.add(prefix);\n    max = Math.max(max, prefix.length());\n}\n// each row: the column padded to the widest, the description wrapped under the description column\nfor (int i = 0; i < optList.size(); i++) {\n    final StringBuilder row = new StringBuilder(left.get(i));\n    if (row.length() < max) {\n        row.append(createPadding(max - row.length()));\n    }\n    row.append(dpad);\n    if (optList.get(i).getDescription() != null) {\n        row.append(optList.get(i).getDescription());\n    }\n    renderWrappedText(sb, width, max + descPad, row.toString());\n    if (i + 1 < optList.size()) {\n        sb.append(getNewLine());\n    }\n}\nreturn sb;",
+            "protected StringBuffer renderWrappedText(StringBuffer sb, int width,": "if (text == null) {\n    throw new NullPointerException(\"text\");\n}\nreturn sb.append(Wrap.wrap(text, width, nextLineTabStop, String.valueOf(getNewLine())));",
+            "protected int findWrapPos(String text, int width, int startPos)": "return Wrap.wrapPos(text, width, startPos);",
+            "public void printUsage(PrintWriter pw, int width, String app, Options options)": "final String line = new StringBuilder(getSyntaxPrefix()).append(app).append(' ')\n        .append(Usage.items(options, getOptionComparator(), getArgName(), getLongOptSeparator())).toString();\nprintWrapped(pw, width, line.indexOf(' ') + 1, line);"
+          }
+        },
+        "source_digests": {},
+        "sources": []
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.cli.HelpFormatter.createPadding(I)Ljava/lang/String;",
+        "org.apache.commons.cli.HelpFormatter.findWrapPos(Ljava/lang/String;II)I",
+        "org.apache.commons.cli.HelpFormatter.getArgName()Ljava/lang/String;",
+        "org.apache.commons.cli.HelpFormatter.getDescPadding()I",
+        "org.apache.commons.cli.HelpFormatter.getLeftPadding()I",
+        "org.apache.commons.cli.HelpFormatter.getLongOptPrefix()Ljava/lang/String;",
+        "org.apache.commons.cli.HelpFormatter.getLongOptSeparator()Ljava/lang/String;",
+        "org.apache.commons.cli.HelpFormatter.getNewLine()Ljava/lang/String;",
+        "org.apache.commons.cli.HelpFormatter.getOptPrefix()Ljava/lang/String;",
+        "org.apache.commons.cli.HelpFormatter.getSyntaxPrefix()Ljava/lang/String;",
+        "org.apache.commons.cli.HelpFormatter.getWidth()I",
+        "org.apache.commons.cli.HelpFormatter.printHelp(Ljava/io/PrintWriter;ILjava/lang/String;Ljava/lang/String;Lorg/apache/commons/cli/Options;IILjava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.printHelp(Ljava/io/PrintWriter;ILjava/lang/String;Ljava/lang/String;Lorg/apache/commons/cli/Options;IILjava/lang/String;Z)V",
+        "org.apache.commons.cli.HelpFormatter.printOptions(Ljava/io/PrintWriter;ILorg/apache/commons/cli/Options;II)V",
+        "org.apache.commons.cli.HelpFormatter.printUsage(Ljava/io/PrintWriter;ILjava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.printUsage(Ljava/io/PrintWriter;ILjava/lang/String;Lorg/apache/commons/cli/Options;)V",
+        "org.apache.commons.cli.HelpFormatter.printWrapped(Ljava/io/PrintWriter;IILjava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.printWrapped(Ljava/io/PrintWriter;ILjava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.renderOptions(Ljava/lang/StringBuffer;ILorg/apache/commons/cli/Options;II)Ljava/lang/StringBuffer;",
+        "org.apache.commons.cli.HelpFormatter.renderWrappedText(Ljava/lang/StringBuffer;IILjava/lang/String;)Ljava/lang/StringBuffer;",
+        "org.apache.commons.cli.HelpFormatter.rtrim(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.cli.HelpFormatter.setArgName(Ljava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.setDescPadding(I)V",
+        "org.apache.commons.cli.HelpFormatter.setLeftPadding(I)V",
+        "org.apache.commons.cli.HelpFormatter.setLongOptPrefix(Ljava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.setLongOptSeparator(Ljava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.setNewLine(Ljava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.setOptPrefix(Ljava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.setOptionComparator(Ljava/util/Comparator;)V",
+        "org.apache.commons.cli.HelpFormatter.setSyntaxPrefix(Ljava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.setWidth(I)V"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N10",
+          "N8",
+          "N9"
+        ],
+        "digest": "27bcbf8d368bc1de457d0a5ffbe009bb72cc275bc5f0576c32e2eb58b41a1302",
+        "proposal": "nodes/N7/records/a46f1b2e4f65d833"
+      },
+      "status": "frozen"
+    },
+    "N8": {
+      "contract": {
+        "cases": "nodes/N8/contract/contracts/wrap.cases.json",
+        "check_digest": "2b488bf594c31ec9d23d1c09482d82692af8d4cf56bccd4f25a1a316ccfa9d9e",
+        "depends": [
+          "harvest/lean/Cli.lean"
+        ],
+        "digest": "fa9973b7c83d6ad7e2abe312c21dc3e69b659a04f9a3136eb6e4800bb666c561",
+        "kind": "child",
+        "lean": "nodes/N8/contract/contracts/Wrap.lean",
+        "oracle_class": "examples.cli.n7.HelpSplitOracle",
+        "oracle_sources": [
+          "nodes/N8/contract/contracts/HelpSplitOracle.java",
+          "nodes/N8/contract/contracts/Recipes.java",
+          "nodes/N8/contract/contracts/Show.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.cli.Wrap"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N8/impl/witness/Wrap.java": "e02dfd2ccdd5eaed038730bf0d20c4ce7f77d6e78531624851b858f40f1afafd"
+        },
+        "sources": [
+          "nodes/N8/impl/witness/Wrap.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.cli.Wrap.wrap(Ljava/lang/String;IILjava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.cli.Wrap.wrapPos(Ljava/lang/String;II)I",
+        "org.apache.commons.cli.Wrap.pad(I)Ljava/lang/String;",
+        "org.apache.commons.cli.Wrap.rtrim(Ljava/lang/String;)Ljava/lang/String;"
+      ],
+      "parent": "N7",
+      "status": "leaf"
+    },
+    "N9": {
+      "contract": {
+        "cases": "nodes/N9/contract/contracts/usage.cases.json",
+        "check_digest": "e88de14a225e1e81725201072fab93b68e8c5f578038178f21712d1162a13e61",
+        "depends": [
+          "harvest/lean/Cli.lean",
+          "harvest/waves/W2/lean/Help.lean"
+        ],
+        "digest": "1ff90dd5f547c0c929f1b75397c77cecc9926d2b947c7d8af2d3fa7c391f47aa",
+        "kind": "child",
+        "lean": "nodes/N9/contract/contracts/Usage.lean",
+        "oracle_class": "examples.cli.n7.HelpSplitOracle",
+        "oracle_sources": [
+          "nodes/N9/contract/contracts/HelpSplitOracle.java",
+          "nodes/N9/contract/contracts/Recipes.java",
+          "nodes/N9/contract/contracts/Show.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.cli.Usage"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N9/impl/witness/Usage.java": "e481b7655aff15ec8b1bb050f0ccef7d973a94ad6362b8e75063c52821a80034"
+        },
+        "sources": [
+          "nodes/N9/impl/witness/Usage.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+      ],
+      "parent": "N7",
+      "status": "leaf"
+    }
+  },
+  "seed": 20261208
+}

@@ -1,0 +1,819 @@
+{
+  "_doc": "Evidence for the root statements R1-R9 (the option model). Each quote is checked against the pinned sources: main = commons-cli-1.4-sources.jar, test = commons-cli-1.4-test-sources.jar. ' … ' separates quoted fragments inside the cited lines.",
+  "evidence": [
+    {
+      "file": "org/apache/commons/cli/Option.java",
+      "id": "E1",
+      "kind": "javadoc",
+      "lines": [
+        765,
+        770
+      ],
+      "quote": "Returns a {@link Builder} to create an {@link Option} using descriptive … @throws IllegalArgumentException if there are any non valid Option characters in {@code opt}",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/Option.java",
+      "id": "E2",
+      "kind": "javadoc",
+      "lines": [
+        1001,
+        1004
+      ],
+      "quote": "Constructs an Option with the values declared by this {@link Builder}. … @return the new {@link Option} … @throws IllegalArgumentException if neither {@code opt} or {@code longOpt} has been set",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/Option.java",
+      "id": "E3",
+      "kind": "javadoc",
+      "lines": [
+        835,
+        838
+      ],
+      "quote": "Sets the display name for the argument value. … @return this builder, to allow method chaining",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/OptionValidator.java",
+      "id": "E4",
+      "kind": "javadoc",
+      "lines": [
+        29,
+        43
+      ],
+      "quote": "Validates whether <code>opt</code> is a permissible Option … In case {@code opt} is {@code null} no further validation is performed. … @throws IllegalArgumentException if the Option is not valid.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/OptionBuilderTest.java",
+      "id": "E5",
+      "kind": "test",
+      "lines": [
+        105,
+        115
+      ],
+      "quote": "Option opt1 = OptionBuilder.withDescription(\"help options\").create('?'); … Option opt2 = OptionBuilder.withDescription(\"read from stdin\").create('@'); … OptionBuilder.create(' '); … fail( \"IllegalArgumentException not caught\" );",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/cli/Option.java",
+      "id": "E6",
+      "kind": "javadoc",
+      "lines": [
+        417,
+        423
+      ],
+      "quote": "Returns the number of argument values this Option can take. … A value equal to the constant {@link #UNINITIALIZED} (= -1) indicates … the number of arguments has not been specified. … A value equal to the constant {@link #UNLIMITED_VALUES} (= -2) indicates … that this options takes an unlimited amount of values.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/Option.java",
+      "id": "E7",
+      "kind": "javadoc",
+      "lines": [
+        274,
+        286
+      ],
+      "quote": "Query to see if this Option has a long name … @return boolean flag indicating existence of a long name … Query to see if this Option requires an argument … @return boolean flag indicating if an argument is required",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/Option.java",
+      "id": "E8",
+      "kind": "javadoc",
+      "lines": [
+        365,
+        367
+      ],
+      "quote": "Query to see if this Option can take many values. … @return boolean flag indicating if multiple values are allowed",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/OptionTest.java",
+      "id": "E9",
+      "kind": "test",
+      "lines": [
+        112,
+        130
+      ],
+      "quote": "assertFalse(option.hasArgName()); … assertTrue(option.hasArgName()); … assertFalse(option.hasArgs()); … assertTrue(option.hasArgs());",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/cli/Option.java",
+      "id": "E10",
+      "kind": "javadoc",
+      "lines": [
+        516,
+        522
+      ],
+      "quote": "Returns the specified value of this Option or … <code>null</code> if there is no value. … public String getValue()",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/Option.java",
+      "id": "E11",
+      "kind": "javadoc",
+      "lines": [
+        545,
+        563
+      ],
+      "quote": "Returns the value/first value of this Option or the … <code>defaultValue</code> if there is no value. … Return the values of this Option as a String array … or null if there are no values",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/OptionTest.java",
+      "id": "E12",
+      "kind": "test",
+      "lines": [
+        145,
+        151
+      ],
+      "quote": "assertEquals(\"default\", option.getValue(\"default\")); … assertEquals(null, option.getValue(0)); … assertEquals(\"foo\", option.getValue()); … assertEquals(\"foo\", option.getValue(0));",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/cli/Option.java",
+      "id": "E13",
+      "kind": "javadoc",
+      "lines": [
+        669,
+        676
+      ],
+      "quote": "A rather odd clone method … @return a clone of this Option instance",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/OptionTest.java",
+      "id": "E14",
+      "kind": "test",
+      "lines": [
+        63,
+        72
+      ],
+      "quote": "assertEquals(a, b); … assertNotSame(a, b); … assertEquals(1, a.getArgs()); … assertEquals(0, a.getValuesList().size()); … assertEquals(2, b.getValues().length);",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/cli/Option.java",
+      "id": "E15",
+      "kind": "javadoc",
+      "lines": [
+        707,
+        712
+      ],
+      "quote": "This method is not intended to be used. … It currently throws an UnsupportedOperationException. … @throws UnsupportedOperationException always",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/Option.java",
+      "id": "E16",
+      "kind": "javadoc",
+      "lines": [
+        583,
+        585
+      ],
+      "quote": "Dump state, suitable for debugging. … @return Stringified form of this object",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/OptionGroup.java",
+      "id": "E17",
+      "kind": "javadoc",
+      "lines": [
+        46,
+        71
+      ],
+      "quote": "Add the specified <code>Option</code> to this group. … @return this option group with the option added … @return the names of the options in this group as a … @return the options in this group as a <code>Collection</code>",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/OptionGroup.java",
+      "id": "E18",
+      "kind": "javadoc",
+      "lines": [
+        80,
+        109
+      ],
+      "quote": "Set the selected option of this group to <code>name</code>. … @throws AlreadySelectedException if an option from this group has … already been selected. … @return the selected option name",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/OptionGroupTest.java",
+      "id": "E19",
+      "kind": "test",
+      "lines": [
+        231,
+        243
+      ],
+      "quote": "group1.addOption(new Option(null, \"foo\", false, \"Foo\")); … assertEquals(\"[--foo Foo, --bar Bar]\", group1.toString()); … assertEquals(\"[-f Foo, -b Bar]\", group2.toString());",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/cli/Options.java",
+      "id": "E20",
+      "kind": "javadoc",
+      "lines": [
+        155,
+        164
+      ],
+      "quote": "Add an option that contains a short-name and a long-name. … The added option is set as required. … Options option = new Option(opt, longOpt, hasArg, description); … option.setRequired(true);",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/Options.java",
+      "id": "E21",
+      "kind": "javadoc",
+      "lines": [
+        185,
+        216
+      ],
+      "quote": "Adds an option instance … @return the resulting Options instance … Retrieve a read-only list of options in this set",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/Options.java",
+      "id": "E22",
+      "kind": "javadoc",
+      "lines": [
+        236,
+        238
+      ],
+      "quote": "Returns the required options. … @return read-only List of required options",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/Options.java",
+      "id": "E23",
+      "kind": "javadoc",
+      "lines": [
+        246,
+        249
+      ],
+      "quote": "Retrieve the {@link Option} matching the long or short name specified. … The leading hyphens in the name are ignored (up to 2).",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/Options.java",
+      "id": "E24",
+      "kind": "javadoc",
+      "lines": [
+        268,
+        271
+      ],
+      "quote": "Returns the options with a long name starting with the name specified. … @return the options matching the partial name specified, or an empty list if none matches",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/OptionsTest.java",
+      "id": "E25",
+      "kind": "test",
+      "lines": [
+        181,
+        183
+      ],
+      "quote": "assertTrue(options.getMatchingOptions(\"foo\").isEmpty()); … assertEquals(1, options.getMatchingOptions(\"version\").size()); … assertEquals(2, options.getMatchingOptions(\"ver\").size());",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/cli/OptionsTest.java",
+      "id": "E26",
+      "kind": "test",
+      "lines": [
+        52,
+        52
+      ],
+      "quote": "assertEquals(\"last one in wins\", \"toggle -a*\", opts.getOption(\"a\").getDescription());",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/cli/Options.java",
+      "id": "E27",
+      "kind": "javadoc",
+      "lines": [
+        298,
+        327
+      ],
+      "quote": "Returns whether the named {@link Option} is a member of this {@link Options}. … @param opt short or long name of the {@link Option} … @param opt long name of the {@link Option} … @param opt short name of the {@link Option}",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/OptionBuilder.java",
+      "id": "E28",
+      "kind": "javadoc",
+      "lines": [
+        344,
+        347
+      ],
+      "quote": "Create an Option using the current settings … @throws IllegalArgumentException if <code>longOpt</code> has not been set.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/OptionBuilderTest.java",
+      "id": "E29",
+      "kind": "test",
+      "lines": [
+        180,
+        187
+      ],
+      "quote": "OptionBuilder.withDescription(\"JUnit\").create('\"'); … fail(\"IllegalArgumentException expected\"); … assertNull(\"we inherited a description\", OptionBuilder.create('x').getDescription());",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/cli/OptionBuilder.java",
+      "id": "E30",
+      "kind": "javadoc",
+      "lines": [
+        92,
+        105
+      ],
+      "quote": "The next Option created will have the following long option value. … The next Option created will require an argument value.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/PatternOptionBuilder.java",
+      "id": "E31",
+      "kind": "javadoc",
+      "lines": [
+        26,
+        44
+      ],
+      "quote": "Allows Options to be created from a single String. … <tr><td>a</td><td>-a flag</td></tr> … <tr><td>g:</td><td>-g [string]</td></tr> … The exclamation mark precede a mandatory option.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/PatternOptionBuilderTest.java",
+      "id": "E32",
+      "kind": "test",
+      "lines": [
+        90,
+        91
+      ],
+      "quote": "Options options = PatternOptionBuilder.parsePattern(\"\"); … assertTrue(options.getOptions().isEmpty());",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/cli/Options.java",
+      "id": "E33",
+      "kind": "javadoc",
+      "lines": [
+        63,
+        66
+      ],
+      "quote": "Add the specified option group. … @return the resulting Options instance",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/CommandLineParser.java",
+      "id": "E101",
+      "kind": "javadoc",
+      "lines": [
+        21,
+        23
+      ],
+      "quote": "A class that implements the <code>CommandLineParser</code> interface … can parse a String array according to the {@link Options} specified … and return a {@link CommandLine}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/DefaultParser.java",
+      "id": "E102",
+      "kind": "javadoc",
+      "lines": [
+        85,
+        96
+      ],
+      "quote": "Parse the arguments according to the specified options and properties. … the parsing and the remaining arguments are added to the … {@link CommandLine}s args list. If <tt>false</tt> an unrecognized … argument triggers a ParseException. … @throws ParseException if there are any problems encountered",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/DefaultParser.java",
+      "id": "E103",
+      "kind": "javadoc",
+      "lines": [
+        188,
+        189
+      ],
+      "quote": "Throws a {@link MissingOptionException} if all of the required options … are not present.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/ParserTestCase.java",
+      "id": "E104",
+      "kind": "test",
+      "lines": [
+        125,
+        134
+      ],
+      "quote": "String[] args = new String[] { \"-a\", \"-d\", \"-b\", \"toast\", \"foo\", \"bar\" }; … fail(\"UnrecognizedOptionException wasn't thrown\"); … assertEquals(\"-d\", e.getOption());",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/cli/ParserTestCase.java",
+      "id": "E105",
+      "kind": "test",
+      "lines": [
+        161,
+        168
+      ],
+      "quote": "String[] args = new String[] { \"--copt\", … \"--\", … assertTrue(\"Confirm -c is set\", cl.hasOption(\"c\")); … assertTrue(\"Confirm -b is not set\", !cl.hasOption(\"b\"));",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/cli/ParserTestCase.java",
+      "id": "E106",
+      "kind": "test",
+      "lines": [
+        240,
+        241
+      ],
+      "quote": "CommandLine cl = parser.parse(options, args, true); … assertFalse(\"Confirm -a is not set\", cl.hasOption(\"a\"));",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/cli/ParserTestCase.java",
+      "id": "E107",
+      "kind": "test",
+      "lines": [
+        549,
+        566
+      ],
+      "quote": "String[] args = new String[] { \"--ver\" }; … assertEquals(\"Partial option\", \"--ver\", e.getOption()); … assertEquals(\"Matching options size\", 2, e.getMatchingOptions().size());",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/cli/ParserTestCase.java",
+      "id": "E108",
+      "kind": "test",
+      "lines": [
+        141,
+        152
+      ],
+      "quote": "String[] args = new String[] { \"-b\" }; … catch (MissingArgumentException e) … assertEquals(\"option missing an argument\", \"b\", e.getOption().getOpt());",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/cli/Parser.java",
+      "id": "E109",
+      "kind": "javadoc",
+      "lines": [
+        109,
+        117
+      ],
+      "quote": "Parses the specified <code>arguments</code> … based on the specified {@link Options}. … the parsing and the remaining arguments are added to the … argument triggers a ParseException.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/Parser.java",
+      "id": "E110",
+      "kind": "javadoc",
+      "lines": [
+        62,
+        69
+      ],
+      "quote": "Subclasses must implement this method to reduce … the <code>arguments</code> that have been passed to the parse method. … @return a String array of the flattened arguments",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/GnuParser.java",
+      "id": "E111",
+      "kind": "javadoc",
+      "lines": [
+        34,
+        41
+      ],
+      "quote": "This flatten method does so using the following rules: … <li>Otherwise just add the token to the processed tokens list.</li>",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/PosixParser.java",
+      "id": "E112",
+      "kind": "javadoc",
+      "lines": [
+        62,
+        69
+      ],
+      "quote": "<p>The following are the rules used by this flatten method.</p> … if the current <code>arguments</code> entry is \"<b>--</b>\" … just add the entry to the list of processed tokens",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/BasicParser.java",
+      "id": "E113",
+      "kind": "javadoc",
+      "lines": [
+        31,
+        32
+      ],
+      "quote": "A simple implementation of {@link Parser}'s abstract … {@link Parser#flatten(Options, String[], boolean) flatten} method.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/CommandLine.java",
+      "id": "E114",
+      "kind": "javadoc",
+      "lines": [
+        60,
+        63
+      ],
+      "quote": "Query to see if an option has been set. … @return true if set, false if not",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/CommandLine.java",
+      "id": "E115",
+      "kind": "javadoc",
+      "lines": [
+        136,
+        140
+      ],
+      "quote": "Retrieve the first argument, if any, of this option. … @return Value of the argument if option is set, and has an argument, … otherwise null.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/CommandLine.java",
+      "id": "E116",
+      "kind": "javadoc",
+      "lines": [
+        162,
+        165
+      ],
+      "quote": "Retrieves the array of values, if any, of an option. … @return Values of the argument if option is set, and has an argument,",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/CommandLine.java",
+      "id": "E117",
+      "kind": "javadoc",
+      "lines": [
+        251,
+        259
+      ],
+      "quote": "Retrieve the map of values associated to the option. … The first argument of the option is the key, and … the 2nd argument is the value. If the option has only one argument … <tt>\"true\"</tt>. … @return The Properties mapped by the option, never <tt>null</tt>",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/CommandLine.java",
+      "id": "E118",
+      "kind": "javadoc",
+      "lines": [
+        289,
+        291
+      ],
+      "quote": "Retrieve any left-over non-recognized options and arguments … @return remaining items passed in but not parsed as an array",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/CommandLine.java",
+      "id": "E119",
+      "kind": "javadoc",
+      "lines": [
+        103,
+        107
+      ],
+      "quote": "Return a version of this <code>Option</code> converted to a particular type. … @throws ParseException if there are problems turning the option value into the desired type",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/CommandLineTest.java",
+      "id": "E120",
+      "kind": "test",
+      "lines": [
+        45,
+        47
+      ],
+      "quote": "assertEquals(\"property 1\", \"value1\", props.getProperty(\"param1\")); … assertEquals(\"property 3\", \"true\", props.getProperty(\"param3\"));",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/cli/TypeHandler.java",
+      "id": "E121",
+      "kind": "javadoc",
+      "lines": [
+        53,
+        60
+      ],
+      "quote": "Returns the <code>Object</code> of type <code>clazz</code> … with the value of <code>str</code>. … @throws ParseException if the value creation for the given class failed",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/TypeHandler.java",
+      "id": "E122",
+      "kind": "javadoc",
+      "lines": [
+        137,
+        142
+      ],
+      "quote": "Create a number from a String. If a . is present, it creates a … Double, otherwise a Long. … @throws ParseException if <code>str</code> is not a number",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/TypeHandler.java",
+      "id": "E123",
+      "kind": "javadoc",
+      "lines": [
+        228,
+        233
+      ],
+      "quote": "This method is not yet implemented and always throws an … {@link UnsupportedOperationException}. … @throws UnsupportedOperationException always",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/TypeHandler.java",
+      "id": "E124",
+      "kind": "javadoc",
+      "lines": [
+        196,
+        215
+      ],
+      "quote": "Returns the URL represented by <code>str</code>. … @throws ParseException if the URL in <code>str</code> is not well-formed … Returns the File represented by <code>str</code>.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/TypeHandler.java",
+      "id": "E125",
+      "kind": "javadoc",
+      "lines": [
+        107,
+        165
+      ],
+      "quote": "Create an Object from the classname and empty constructor. … @throws ParseException if the class could not be found or the object could not be created … Returns the class whose name is <code>classname</code>. … @throws ParseException if the class could not be found",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/CommandLine.java",
+      "id": "E126",
+      "kind": "javadoc",
+      "lines": [
+        382,
+        399
+      ],
+      "quote": "A nested builder class to create <code>CommandLine</code> instance … Add an option to the command line. … @return this Builder instance for method chaining.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatter.java",
+      "id": "E201",
+      "kind": "javadoc",
+      "lines": [
+        191,
+        261
+      ],
+      "quote": "Sets the 'width'. … Returns the 'width'. … Sets the 'leftPadding'. … Returns the 'leftPadding'. … Sets the 'descPadding'. … Returns the 'descPadding'. … Sets the 'syntaxPrefix'. … Returns the 'syntaxPrefix'.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatter.java",
+      "id": "E202",
+      "kind": "javadoc",
+      "lines": [
+        331,
+        365
+      ],
+      "quote": "Set the separator displayed between a long option and its value. … Returns the separator displayed between a long option and its value. … Sets the 'argName'. … Returns the 'argName'.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatter.java",
+      "id": "E203",
+      "kind": "javadoc",
+      "lines": [
+        387,
+        388
+      ],
+      "quote": "Set the comparator used to sort the options when they output in help text. … Passing in a null comparator will keep the options in the order they were declared.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatter.java",
+      "id": "E204",
+      "kind": "javadoc",
+      "lines": [
+        497,
+        500
+      ],
+      "quote": "Print the help for <code>options</code> with the specified … command line syntax. … @param pw the writer to which the help will be written",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatter.java",
+      "id": "E205",
+      "kind": "javadoc",
+      "lines": [
+        572,
+        572
+      ],
+      "quote": "Prints the usage statement for the specified application.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatterTest.java",
+      "id": "E206",
+      "kind": "test",
+      "lines": [
+        334,
+        336
+      ],
+      "quote": "formatter.printUsage(new PrintWriter(out), 80, \"app\", options); … assertEquals(\"usage: app [-a | -b | -c]\" + EOL, out.toString());",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatter.java",
+      "id": "E207",
+      "kind": "javadoc",
+      "lines": [
+        712,
+        713
+      ],
+      "quote": "Print the cmdLineSyntax to the specified writer, using the … specified width.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatter.java",
+      "id": "E208",
+      "kind": "javadoc",
+      "lines": [
+        727,
+        728
+      ],
+      "quote": "Print the help for the specified Options to the specified writer, … using the specified width, left padding and description padding.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatter.java",
+      "id": "E209",
+      "kind": "javadoc",
+      "lines": [
+        748,
+        760
+      ],
+      "quote": "Print the specified text to the specified PrintWriter. … Print the specified text to the specified PrintWriter.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatter.java",
+      "id": "E210",
+      "kind": "javadoc",
+      "lines": [
+        778,
+        789
+      ],
+      "quote": "Render the specified Options and return the rendered Options … in a StringBuffer. … @return the StringBuffer with the rendered Options contents.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatter.java",
+      "id": "E211",
+      "kind": "javadoc",
+      "lines": [
+        880,
+        881
+      ],
+      "quote": "Render the specified text and return the rendered Options … in a StringBuffer.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatter.java",
+      "id": "E212",
+      "kind": "javadoc",
+      "lines": [
+        971,
+        982
+      ],
+      "quote": "Finds the next text wrap position after <code>startPos</code> for the … @return position on which the text must be wrapped or -1 if the wrap … position is at the end of the text",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatter.java",
+      "id": "E213",
+      "kind": "javadoc",
+      "lines": [
+        1027,
+        1042
+      ],
+      "quote": "Return a String of padding of length <code>len</code>. … Remove the trailing whitespace from the specified String.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatterTest.java",
+      "id": "E214",
+      "kind": "test",
+      "lines": [
+        70,
+        72
+      ],
+      "quote": "String text = \"Thisisatest.\"; … String expected = \"Thisisa\" + EOL + … \"test.\";",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/cli/HelpFormatter.java",
+      "id": "E215",
+      "kind": "javadoc",
+      "lines": [
+        271,
+        321
+      ],
+      "quote": "Sets the 'newLine'. … Returns the 'newLine'. … Sets the 'optPrefix'. … Returns the 'optPrefix'. … Sets the 'longOptPrefix'. … Returns the 'longOptPrefix'.",
+      "source": "main"
+    }
+  ]
+}

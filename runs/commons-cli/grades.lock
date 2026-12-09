@@ -1,0 +1,583 @@
+{
+  "evidence_gates": [
+    "model_differential"
+  ],
+  "model_slice": 10,
+  "obligations": {
+    "composition:N0:6058fe4a2f67": {
+      "basis": {},
+      "gates": {
+        "lean": "unavailable"
+      },
+      "grade": "G1",
+      "kind": "composition",
+      "node": "N0"
+    },
+    "composition:N3:4c287af1ba3b": {
+      "basis": {},
+      "gates": {
+        "lean": "unavailable"
+      },
+      "grade": "G1",
+      "kind": "composition",
+      "node": "N3"
+    },
+    "composition:N7:8c581734392f": {
+      "basis": {},
+      "gates": {
+        "lean": "unavailable"
+      },
+      "grade": "G1",
+      "kind": "composition",
+      "node": "N7"
+    },
+    "contract:N10:57dfce19545e": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G1",
+      "kind": "contract",
+      "node": "N10",
+      "unverified": {
+        "gap": "G-9",
+        "issues": [
+          "https://github.com/andrasfe/jvm2lean/issues/14"
+        ],
+        "network": [
+          "network:java.net.URL.<init>"
+        ]
+      }
+    },
+    "contract:N1:837616f2949e": {
+      "basis": {
+        "sample": {
+          "cases": 150,
+          "generator": "nodes/N1/contract/contracts/names.cases.json@7ea895a3e3c8",
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "contract",
+      "node": "N1"
+    },
+    "contract:N2:f08fa0af53df": {
+      "basis": {
+        "sample": {
+          "cases": 196,
+          "generator": "nodes/N2/contract/contracts/patterns.cases.json@06c663f53e40",
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "contract",
+      "node": "N2"
+    },
+    "contract:N4:7cc0f938d1d2": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G1",
+      "kind": "contract",
+      "node": "N4",
+      "unverified": {
+        "gap": "G-9",
+        "issues": [
+          "https://github.com/andrasfe/jvm2lean/issues/14"
+        ],
+        "network": [
+          "network:java.net.URL.<init>"
+        ]
+      }
+    },
+    "contract:N5:ddbe3a6be04d": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G1",
+      "kind": "contract",
+      "node": "N5",
+      "unverified": {
+        "gap": "G-9",
+        "issues": [
+          "https://github.com/andrasfe/jvm2lean/issues/14"
+        ],
+        "network": [
+          "network:java.net.URL.<init>"
+        ]
+      }
+    },
+    "contract:N6:1f36c8238023": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G1",
+      "kind": "contract",
+      "node": "N6",
+      "unverified": {
+        "gap": "G-9",
+        "issues": [
+          "https://github.com/andrasfe/jvm2lean/issues/14"
+        ],
+        "network": [
+          "network:java.net.URL.<init>"
+        ]
+      }
+    },
+    "contract:N8:0f60d7e62607": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G1",
+      "kind": "contract",
+      "node": "N8",
+      "unverified": {
+        "gap": "G-9",
+        "issues": [
+          "https://github.com/andrasfe/jvm2lean/issues/14"
+        ],
+        "network": [
+          "network:java.net.URL.<init>"
+        ]
+      }
+    },
+    "contract:N9:9785cda737c8": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G1",
+      "kind": "contract",
+      "node": "N9",
+      "unverified": {
+        "gap": "G-9",
+        "issues": [
+          "https://github.com/andrasfe/jvm2lean/issues/14"
+        ],
+        "network": [
+          "network:java.net.URL.<init>"
+        ]
+      }
+    },
+    "realizability:N3:b8a336b0054c": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "partial"
+      },
+      "grade": "G1",
+      "kind": "realizability",
+      "node": "N3",
+      "unverified": {
+        "gap": "G-9",
+        "issues": [
+          "https://github.com/andrasfe/jvm2lean/issues/14"
+        ],
+        "network": [
+          "network:java.net.URL.<init>"
+        ]
+      }
+    },
+    "realizability:N7:b8a336b0054c": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G1",
+      "kind": "realizability",
+      "node": "N7",
+      "unverified": {
+        "gap": "G-9",
+        "issues": [
+          "https://github.com/andrasfe/jvm2lean/issues/14"
+        ],
+        "network": [
+          "network:java.net.URL.<init>"
+        ]
+      }
+    },
+    "root:R1": {
+      "basis": {
+        "sample": {
+          "cases": 276,
+          "generator": "harvest/cases.json@7f864b5ee80d",
+          "satisfied_pre": 276,
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "root",
+      "node": "N0"
+    },
+    "root:R10": {
+      "basis": {
+        "sample": {
+          "cases": 704,
+          "generator": "harvest/waves/W1/cases.json@15444fad5f37",
+          "satisfied_pre": 704,
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "root",
+      "node": "N0"
+    },
+    "root:R11": {
+      "basis": {
+        "sample": {
+          "cases": 2112,
+          "generator": "harvest/waves/W1/cases.json@15444fad5f37",
+          "satisfied_pre": 2112,
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "root",
+      "node": "N0"
+    },
+    "root:R12": {
+      "basis": {
+        "sample": {
+          "cases": 1440,
+          "generator": "harvest/waves/W1/cases.json@15444fad5f37",
+          "satisfied_pre": 1440,
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "root",
+      "node": "N0"
+    },
+    "root:R13": {
+      "basis": {
+        "sample": {
+          "cases": 2442,
+          "generator": "harvest/waves/W1/cases.json@15444fad5f37",
+          "satisfied_pre": 2442,
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "root",
+      "node": "N0"
+    },
+    "root:R14": {
+      "basis": {
+        "sample": {
+          "cases": 8,
+          "generator": "harvest/waves/W1/cases.json@15444fad5f37",
+          "satisfied_pre": 8,
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "root",
+      "node": "N0"
+    },
+    "root:R15": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "partial"
+      },
+      "grade": "G1",
+      "kind": "root",
+      "node": "N0"
+    },
+    "root:R16": {
+      "basis": {
+        "sample": {
+          "cases": 15,
+          "generator": "harvest/waves/W1/cases.json@15444fad5f37",
+          "satisfied_pre": 15,
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "root",
+      "node": "N0"
+    },
+    "root:R17": {
+      "basis": {
+        "sample": {
+          "cases": 528,
+          "generator": "harvest/waves/W2/cases.json@f60e2de3d4dd",
+          "satisfied_pre": 528,
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "root",
+      "node": "N0"
+    },
+    "root:R18": {
+      "basis": {
+        "sample": {
+          "cases": 3920,
+          "generator": "harvest/waves/W2/cases.json@f60e2de3d4dd",
+          "satisfied_pre": 3920,
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "root",
+      "node": "N0"
+    },
+    "root:R19": {
+      "basis": {
+        "sample": {
+          "cases": 864,
+          "generator": "harvest/waves/W2/cases.json@f60e2de3d4dd",
+          "satisfied_pre": 864,
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "root",
+      "node": "N0"
+    },
+    "root:R2": {
+      "basis": {
+        "sample": {
+          "cases": 882,
+          "generator": "harvest/cases.json@7f864b5ee80d",
+          "satisfied_pre": 882,
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "root",
+      "node": "N0"
+    },
+    "root:R20": {
+      "basis": {
+        "sample": {
+          "cases": 928,
+          "generator": "harvest/waves/W2/cases.json@f60e2de3d4dd",
+          "satisfied_pre": 928,
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "root",
+      "node": "N0"
+    },
+    "root:R3": {
+      "basis": {
+        "sample": {
+          "cases": 140,
+          "generator": "harvest/cases.json@7f864b5ee80d",
+          "satisfied_pre": 140,
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "root",
+      "node": "N0"
+    },
+    "root:R4": {
+      "basis": {
+        "sample": {
+          "cases": 210,
+          "generator": "harvest/cases.json@7f864b5ee80d",
+          "satisfied_pre": 210,
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "root",
+      "node": "N0"
+    },
+    "root:R5": {
+      "basis": {
+        "sample": {
+          "cases": 132,
+          "generator": "harvest/cases.json@7f864b5ee80d",
+          "satisfied_pre": 132,
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "root",
+      "node": "N0"
+    },
+    "root:R6": {
+      "basis": {
+        "sample": {
+          "cases": 763,
+          "generator": "harvest/cases.json@7f864b5ee80d",
+          "satisfied_pre": 763,
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "root",
+      "node": "N0"
+    },
+    "root:R7": {
+      "basis": {
+        "sample": {
+          "cases": 1092,
+          "generator": "harvest/cases.json@7f864b5ee80d",
+          "satisfied_pre": 1092,
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "root",
+      "node": "N0"
+    },
+    "root:R8": {
+      "basis": {
+        "sample": {
+          "cases": 169,
+          "generator": "harvest/cases.json@7f864b5ee80d",
+          "satisfied_pre": 169,
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "root",
+      "node": "N0"
+    },
+    "root:R9": {
+      "basis": {
+        "sample": {
+          "cases": 213,
+          "generator": "harvest/cases.json@7f864b5ee80d",
+          "satisfied_pre": 213,
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "root",
+      "node": "N0"
+    }
+  },
+  "retired": {}
+}

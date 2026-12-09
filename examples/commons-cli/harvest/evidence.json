@@ -1,0 +1,368 @@
+{
+ "_doc": "Evidence for the root statements R1-R9 (the option model). Each quote is checked against the pinned sources: main = commons-cli-1.4-sources.jar, test = commons-cli-1.4-test-sources.jar. ' … ' separates quoted fragments inside the cited lines.",
+ "evidence": [
+  {
+   "id": "E1",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/Option.java",
+   "lines": [
+    765,
+    770
+   ],
+   "quote": "Returns a {@link Builder} to create an {@link Option} using descriptive … @throws IllegalArgumentException if there are any non valid Option characters in {@code opt}"
+  },
+  {
+   "id": "E2",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/Option.java",
+   "lines": [
+    1001,
+    1004
+   ],
+   "quote": "Constructs an Option with the values declared by this {@link Builder}. … @return the new {@link Option} … @throws IllegalArgumentException if neither {@code opt} or {@code longOpt} has been set"
+  },
+  {
+   "id": "E3",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/Option.java",
+   "lines": [
+    835,
+    838
+   ],
+   "quote": "Sets the display name for the argument value. … @return this builder, to allow method chaining"
+  },
+  {
+   "id": "E4",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/OptionValidator.java",
+   "lines": [
+    29,
+    43
+   ],
+   "quote": "Validates whether <code>opt</code> is a permissible Option … In case {@code opt} is {@code null} no further validation is performed. … @throws IllegalArgumentException if the Option is not valid."
+  },
+  {
+   "id": "E5",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/cli/OptionBuilderTest.java",
+   "lines": [
+    105,
+    115
+   ],
+   "quote": "Option opt1 = OptionBuilder.withDescription(\"help options\").create('?'); … Option opt2 = OptionBuilder.withDescription(\"read from stdin\").create('@'); … OptionBuilder.create(' '); … fail( \"IllegalArgumentException not caught\" );"
+  },
+  {
+   "id": "E6",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/Option.java",
+   "lines": [
+    417,
+    423
+   ],
+   "quote": "Returns the number of argument values this Option can take. … A value equal to the constant {@link #UNINITIALIZED} (= -1) indicates … the number of arguments has not been specified. … A value equal to the constant {@link #UNLIMITED_VALUES} (= -2) indicates … that this options takes an unlimited amount of values."
+  },
+  {
+   "id": "E7",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/Option.java",
+   "lines": [
+    274,
+    286
+   ],
+   "quote": "Query to see if this Option has a long name … @return boolean flag indicating existence of a long name … Query to see if this Option requires an argument … @return boolean flag indicating if an argument is required"
+  },
+  {
+   "id": "E8",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/Option.java",
+   "lines": [
+    365,
+    367
+   ],
+   "quote": "Query to see if this Option can take many values. … @return boolean flag indicating if multiple values are allowed"
+  },
+  {
+   "id": "E9",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/cli/OptionTest.java",
+   "lines": [
+    112,
+    130
+   ],
+   "quote": "assertFalse(option.hasArgName()); … assertTrue(option.hasArgName()); … assertFalse(option.hasArgs()); … assertTrue(option.hasArgs());"
+  },
+  {
+   "id": "E10",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/Option.java",
+   "lines": [
+    516,
+    522
+   ],
+   "quote": "Returns the specified value of this Option or … <code>null</code> if there is no value. … public String getValue()"
+  },
+  {
+   "id": "E11",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/Option.java",
+   "lines": [
+    545,
+    563
+   ],
+   "quote": "Returns the value/first value of this Option or the … <code>defaultValue</code> if there is no value. … Return the values of this Option as a String array … or null if there are no values"
+  },
+  {
+   "id": "E12",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/cli/OptionTest.java",
+   "lines": [
+    145,
+    151
+   ],
+   "quote": "assertEquals(\"default\", option.getValue(\"default\")); … assertEquals(null, option.getValue(0)); … assertEquals(\"foo\", option.getValue()); … assertEquals(\"foo\", option.getValue(0));"
+  },
+  {
+   "id": "E13",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/Option.java",
+   "lines": [
+    669,
+    676
+   ],
+   "quote": "A rather odd clone method … @return a clone of this Option instance"
+  },
+  {
+   "id": "E14",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/cli/OptionTest.java",
+   "lines": [
+    63,
+    72
+   ],
+   "quote": "assertEquals(a, b); … assertNotSame(a, b); … assertEquals(1, a.getArgs()); … assertEquals(0, a.getValuesList().size()); … assertEquals(2, b.getValues().length);"
+  },
+  {
+   "id": "E15",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/Option.java",
+   "lines": [
+    707,
+    712
+   ],
+   "quote": "This method is not intended to be used. … It currently throws an UnsupportedOperationException. … @throws UnsupportedOperationException always"
+  },
+  {
+   "id": "E16",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/Option.java",
+   "lines": [
+    583,
+    585
+   ],
+   "quote": "Dump state, suitable for debugging. … @return Stringified form of this object"
+  },
+  {
+   "id": "E17",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/OptionGroup.java",
+   "lines": [
+    46,
+    71
+   ],
+   "quote": "Add the specified <code>Option</code> to this group. … @return this option group with the option added … @return the names of the options in this group as a … @return the options in this group as a <code>Collection</code>"
+  },
+  {
+   "id": "E18",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/OptionGroup.java",
+   "lines": [
+    80,
+    109
+   ],
+   "quote": "Set the selected option of this group to <code>name</code>. … @throws AlreadySelectedException if an option from this group has … already been selected. … @return the selected option name"
+  },
+  {
+   "id": "E19",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/cli/OptionGroupTest.java",
+   "lines": [
+    231,
+    243
+   ],
+   "quote": "group1.addOption(new Option(null, \"foo\", false, \"Foo\")); … assertEquals(\"[--foo Foo, --bar Bar]\", group1.toString()); … assertEquals(\"[-f Foo, -b Bar]\", group2.toString());"
+  },
+  {
+   "id": "E20",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/Options.java",
+   "lines": [
+    155,
+    164
+   ],
+   "quote": "Add an option that contains a short-name and a long-name. … The added option is set as required. … Options option = new Option(opt, longOpt, hasArg, description); … option.setRequired(true);"
+  },
+  {
+   "id": "E21",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/Options.java",
+   "lines": [
+    185,
+    216
+   ],
+   "quote": "Adds an option instance … @return the resulting Options instance … Retrieve a read-only list of options in this set"
+  },
+  {
+   "id": "E22",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/Options.java",
+   "lines": [
+    236,
+    238
+   ],
+   "quote": "Returns the required options. … @return read-only List of required options"
+  },
+  {
+   "id": "E23",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/Options.java",
+   "lines": [
+    246,
+    249
+   ],
+   "quote": "Retrieve the {@link Option} matching the long or short name specified. … The leading hyphens in the name are ignored (up to 2)."
+  },
+  {
+   "id": "E24",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/Options.java",
+   "lines": [
+    268,
+    271
+   ],
+   "quote": "Returns the options with a long name starting with the name specified. … @return the options matching the partial name specified, or an empty list if none matches"
+  },
+  {
+   "id": "E25",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/cli/OptionsTest.java",
+   "lines": [
+    181,
+    183
+   ],
+   "quote": "assertTrue(options.getMatchingOptions(\"foo\").isEmpty()); … assertEquals(1, options.getMatchingOptions(\"version\").size()); … assertEquals(2, options.getMatchingOptions(\"ver\").size());"
+  },
+  {
+   "id": "E26",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/cli/OptionsTest.java",
+   "lines": [
+    52,
+    52
+   ],
+   "quote": "assertEquals(\"last one in wins\", \"toggle -a*\", opts.getOption(\"a\").getDescription());"
+  },
+  {
+   "id": "E27",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/Options.java",
+   "lines": [
+    298,
+    327
+   ],
+   "quote": "Returns whether the named {@link Option} is a member of this {@link Options}. … @param opt short or long name of the {@link Option} … @param opt long name of the {@link Option} … @param opt short name of the {@link Option}"
+  },
+  {
+   "id": "E28",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/OptionBuilder.java",
+   "lines": [
+    344,
+    347
+   ],
+   "quote": "Create an Option using the current settings … @throws IllegalArgumentException if <code>longOpt</code> has not been set."
+  },
+  {
+   "id": "E29",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/cli/OptionBuilderTest.java",
+   "lines": [
+    180,
+    187
+   ],
+   "quote": "OptionBuilder.withDescription(\"JUnit\").create('\"'); … fail(\"IllegalArgumentException expected\"); … assertNull(\"we inherited a description\", OptionBuilder.create('x').getDescription());"
+  },
+  {
+   "id": "E30",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/OptionBuilder.java",
+   "lines": [
+    92,
+    105
+   ],
+   "quote": "The next Option created will have the following long option value. … The next Option created will require an argument value."
+  },
+  {
+   "id": "E31",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/PatternOptionBuilder.java",
+   "lines": [
+    26,
+    44
+   ],
+   "quote": "Allows Options to be created from a single String. … <tr><td>a</td><td>-a flag</td></tr> … <tr><td>g:</td><td>-g [string]</td></tr> … The exclamation mark precede a mandatory option."
+  },
+  {
+   "id": "E32",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/cli/PatternOptionBuilderTest.java",
+   "lines": [
+    90,
+    91
+   ],
+   "quote": "Options options = PatternOptionBuilder.parsePattern(\"\"); … assertTrue(options.getOptions().isEmpty());"
+  },
+  {
+   "id": "E33",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/Options.java",
+   "lines": [
+    63,
+    66
+   ],
+   "quote": "Add the specified option group. … @return the resulting Options instance"
+  }
+ ]
+}
