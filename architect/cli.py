@@ -303,9 +303,10 @@ def cmd_target(run, args):
 
 def cmd_reopen(run, args):
     """§17.3: reopen a leaf for a round of improvement toward an unmet goal."""
-    r = machine.reopen(run, args.node, args.goal)
-    _commit(run, args, f"architect: reopen {args.node} for {args.goal}")
-    return _out(args, r, f"reopened {args.node} (goal {args.goal}): it is open again; implement or split it", 0)
+    r = machine.reopen(run, args.node, args.goal, args.veto)
+    why = f"goal {args.goal}" if args.goal else f"veto: {args.veto}"
+    _commit(run, args, f"architect: reopen {args.node} ({why})")
+    return _out(args, r, f"reopened {args.node} ({why}): it is open again; implement or split it", 0)
 
 
 def cmd_audit(run, args):
@@ -321,6 +322,10 @@ def cmd_audit(run, args):
         o, n = a["measures"]["original"], a["measures"]["now"]
         lines += ["", "| measure | original | now |", "|---|---:|---:|"]
         lines += [f"| {k} | {o[k]} | {n[k]} |" for k in sorted(o)]
+    if a.get("since_first_round"):
+        lines += ["", f"trade-offs over {len(a['rounds'])} improvement round(s):", "",
+                  "| goal | at the first round | now |", "|---|---:|---:|"]
+        lines += [f"| {k} | {v[0]} | {v[1]} |" for k, v in sorted(a["since_first_round"].items())]
     lines += ["", f"spec goals cover {a['spec_covers']} of {a['boundary_entries']} entries"]
     for g in a["goals"]:
         if not g["met"] and g["detail"]:
@@ -583,9 +588,12 @@ def main(argv=None):
     s.add_argument("--goal", help="§17.3: a round of improvement toward this unmet goal of the target (target's rounds)")
     s = sub.add_parser("target", help="§17.1: adopt a target design (modules, budgets, exceptions); only ever stricter")
     s.add_argument("file")
-    s = sub.add_parser("reopen", help="§17.3: reopen a leaf for a round of improvement toward an unmet goal")
+    s = sub.add_parser("reopen", help="§17.3: reopen a leaf for a round of improvement toward an unmet goal, or "
+                                      "(--veto) because a design review rejected its code (§17.13)")
     s.add_argument("node")
-    s.add_argument("--goal", required=True)
+    s.add_argument("--goal")
+    s.add_argument("--veto", metavar="WHY", help="a design review rejected this leaf although its numbers passed: "
+                                                 "its code may not come back, the next step is held to the round start")
     s = sub.add_parser("candidates", help="§17.4: candidate splits of a node from the code: kernel, entry clusters, "
                                           "shared state, clones (advice for propose)")
     s.add_argument("node")

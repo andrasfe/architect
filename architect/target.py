@@ -44,6 +44,13 @@ compared with the original, and the original's own test suite (its framework jar
 `test_libs`; `tests` excludes named tests, class or Class#method patterns -> reason). `unsupported` states, up front, usage the tree promises nothing about (usage ->
 reason); a later target may not add to it.
 
+The improvement loop (DESIGN.md §17.13): past its budget, max_cc's distance is the summed excess
+of every live method over it; `round_margin` ({goal: share}) caps how far a goal may rise above its
+value at the start of an improvement round; `exempt` (method -> reason, exact names) leaves a
+method out of max_cc, forwarders and clone groups; a constant-only static initialiser costs
+nothing in entry costs; `negative_control` bugs are planted in the finished tree's changed code
+and at least one must be caught.
+
 What the driving agent decides is the design: the modules, which classes stay old on
 purpose, what may be dropped from the API, and budgets stricter than the defaults. Those
 are judgment; everything they are checked against is code.
@@ -65,7 +72,7 @@ DEFAULTS = {"live_cc": "original", "max_cc": "original", "classes": None, "forwa
 ORIGINAL_OK = ("live_cc", "max_cc", "classes", "forwarders", "clone_groups", "lcom4_over_1")
 KEYS = {"version", "_doc", "budgets", "entry_growth", "keep_old", "drop_api", "unbound", "modules",
         "min_nonfree", "max_free_share", "free_ok", "rounds", "tests", "unsupported", "min_kill", "min_oracle_kill",
-        "adequacy_sample", "differential_seeds", "test_libs"}
+        "adequacy_sample", "differential_seeds", "test_libs", "exempt", "round_margin", "negative_control"}
 
 
 def _num(x):
@@ -90,10 +97,24 @@ def validate(t):
     for k in ("keep_old",):
         if not isinstance(t.get(k, []), list) or not all(isinstance(x, str) for x in t.get(k, [])):
             p.append(f"{k}: a list of class name patterns")
-    for k in ("drop_api", "unbound", "free_ok", "unsupported", "tests"):
+    for k in ("drop_api", "unbound", "free_ok", "unsupported", "tests", "exempt"):
         v = t.get(k, {})
         if not isinstance(v, dict) or not all(isinstance(a, str) and isinstance(r, str) and r.strip() for a, r in v.items()):
             p.append(f"{k}: an object of member pattern -> reason (a reason may not be empty)")
+    for pat in sorted(t.get("exempt", {}) if isinstance(t.get("exempt", {}), dict) else ()):
+        head = pat.split("(", 1)[0]
+        if "." not in head or any(ch in head for ch in "*?["):
+            p.append(f"exempt: {pat}: name one method (Class.method, a descriptor pattern may follow), not a pattern "
+                     "of classes or methods")
+    rm = t.get("round_margin", {})
+    if not isinstance(rm, dict):
+        p.append("round_margin: an object of goal -> share")
+        rm = {}
+    for k, v in sorted(rm.items()):
+        if k not in DESIGN_GOALS:
+            p.append(f"round_margin: unknown design goal {k} (one of {', '.join(DESIGN_GOALS)})")
+        elif not (_num(v) and v <= 10):
+            p.append(f"round_margin.{k}: a share from 0 to 10")
     mods = t.get("modules", {})
     if not isinstance(mods, dict):
         p.append("modules: an object of name -> {classes, may_use}")
@@ -120,7 +141,7 @@ def validate(t):
     if not isinstance(libs, list) or not all(isinstance(x, dict) and isinstance(x.get("url"), str) and
                                              isinstance(x.get("sha256"), str) and len(x["sha256"]) == 64 for x in libs):
         p.append("test_libs: a list of {url, sha256} (the original's test framework jars)")
-    for k in ("min_nonfree", "rounds", "adequacy_sample", "differential_seeds"):
+    for k in ("min_nonfree", "rounds", "adequacy_sample", "differential_seeds", "negative_control"):
         if k in t and not (isinstance(t[k], int) and not isinstance(t[k], bool) and t[k] >= 0):
             p.append(f"{k}: a whole number >= 0")
     return p
@@ -147,7 +168,7 @@ def normalized(t):
     out = {"version": VERSION, "budgets": dict(DEFAULTS), "entry_growth": 0.10, "keep_old": [], "drop_api": {},
            "unbound": {}, "modules": {}, "min_nonfree": 5, "max_free_share": 0.5, "free_ok": {}, "rounds": 6,
            "tests": {}, "unsupported": {}, "min_kill": None, "min_oracle_kill": None, "adequacy_sample": 150,
-           "differential_seeds": 3, "test_libs": []}
+           "differential_seeds": 3, "test_libs": [], "exempt": {}, "round_margin": {}, "negative_control": 3}
     for k, v in t.items():
         if k == "budgets":
             out["budgets"].update(v)
@@ -181,14 +202,18 @@ def looser(old, new, original, goals=GOALS, first=False):
         # the defaults it is held only to budgets and the thresholds of the spec goals
         for k, worse in (("entry_growth", lambda a, b: b > a), ("max_free_share", lambda a, b: b > a),
                          ("min_nonfree", lambda a, b: b < a), ("adequacy_sample", lambda a, b: b < a),
-                         ("differential_seeds", lambda a, b: b < a)):
+                         ("differential_seeds", lambda a, b: b < a), ("negative_control", lambda a, b: b < a)):
             if worse(old[k], new[k]):
                 out.append(f"{k}: {new[k]} is looser than the default {old[k]}")
         return out
-    for k in ("drop_api", "unbound", "free_ok", "unsupported", "tests"):
+    for k in ("drop_api", "unbound", "free_ok", "unsupported", "tests", "exempt"):
         more = sorted(set(new.get(k, {})) - set(old.get(k, {})))
         if more:
             out.append(f"{k}: new exceptions {more[:5]}")
+    for k, a in sorted(old.get("round_margin", {}).items()):
+        b = new.get("round_margin", {}).get(k)
+        if b is None or b > a:
+            out.append(f"round_margin.{k}: {b} is looser than {a}")
     if old.get("test_libs") and new.get("test_libs") != old.get("test_libs"):
         out.append("test_libs: the original's suite is required with the pinned jars; they may not be removed or changed")
     more = sorted(set(new.get("keep_old", [])) - set(old.get("keep_old", [])))
@@ -197,6 +222,7 @@ def looser(old, new, original, goals=GOALS, first=False):
     for k, worse in (("entry_growth", lambda a, b: b > a), ("max_free_share", lambda a, b: b > a),
                      ("min_nonfree", lambda a, b: b < a), ("rounds", lambda a, b: b > a),
                      ("adequacy_sample", lambda a, b: b < a), ("differential_seeds", lambda a, b: b < a),
+                     ("negative_control", lambda a, b: (a or 0) > (b or 0)),
                      ("min_kill", lambda a, b: a is not None and (b is None or b < a)),
                      ("min_oracle_kill", lambda a, b: a is not None and (b is None or b < a))):
         if worse(old.get(k), new.get(k)):
@@ -256,7 +282,7 @@ def measures(cache, orig_dir, hybrid_dir, tree, entries, recompile, t):
     """Everything the design goals read, for one hybrid."""
     excluded = sorted(t.get("drop_api", {}))
     o, n, m = quality.of_hybrid(cache, orig_dir, hybrid_dir, tree, recompile, excluded)
-    per = architecture.measure_entries(m, entries)
+    per = _entry_costs(m, entries)
     keep = t.get("keep_old", [])
     alive = set(quality.live(m.ix, sorted(set(n["api_methods"]) - set(_expand(excluded, n["api_methods"])))))
     old_live = []
@@ -270,6 +296,35 @@ def measures(cache, orig_dir, hybrid_dir, tree, entries, recompile, t):
     oc = sum(m.cc.get(concerns.split_mid(x)[0], {}).get(concerns.split_mid(x)[1], [1, 0])[0] for x in old_live)
     return {"orig": o, "now": n, "entries": per, "old_live": old_live, "old_live_cc": oc,
             "modules": _modules(m, alive, t.get("modules", {}))}
+
+
+def free_clinit(ix, cc, c):
+    """A static initialiser that only sets up constants: straight-line code (no branch, no
+    handler) that calls nothing but the JDK. It runs once per class, whatever entry runs
+    first, so the target's entry costs leave it out: a private static constant table must not
+    make every getter of its class look costlier (the Commons CLI rounds, §17.13)."""
+    for sig, meth in ix.get(c, {}).get("methods", {}).items():
+        if sig.startswith("<clinit>"):
+            return cc.get(c, {}).get(sig, [1, 0])[0] == 1 and all(op not in ("indy", "monitorenter") and
+                       (not op.startswith("invoke") or owner.startswith("java."))
+                       for op, owner, _, _ in meth["insns"])
+    return False
+
+
+def _entry_costs(m, entries):
+    """architecture.measure_entries with constant-only static initialisers costing nothing,
+    on both sides (the architecture gate's own ratchet still counts them)."""
+    def free(ix, cc):
+        out = dict(cc)
+        for c in ix:
+            sig = next((s for s in cc.get(c, {}) if s.startswith("<clinit>")), None)
+            if sig and free_clinit(ix, cc, c):
+                out[c] = dict(cc[c], **{sig: [0, cc[c][sig][1]]})
+        return out
+    before = architecture.entry_costs(m.orig, free(m.orig, m.cc_orig), entries)
+    after = architecture.entry_costs(m.ix, free(m.ix, m.cc), entries)
+    return {e: {"original": {k: before[e][k] for k in ("cost", "footprint", "methods")},
+                "now": {k: after[e][k] for k in ("cost", "footprint", "methods")}} for e in sorted(entries)}
 
 
 _JDK_THROWABLES = ("java.lang.Throwable", "java.lang.Exception", "java.lang.Error", "java.lang.RuntimeException")
@@ -320,13 +375,23 @@ def design_values(t, ms, boundary):
     costlier = sorted(e for e, v in ms["entries"].items()
                       if v["now"]["cost"] > v["original"]["cost"] * (1 + growth))
     removed = [x for x in quality.compare_api(o, n) if not _match(x, t.get("drop_api", {}))]
+    ex = t.get("exempt", {})
+    # exempt methods (a stated reason each, §17.13) are left out of the method-level goals of
+    # the hybrid; the original's values, which "original" budgets stand for, keep them
+    ccs = [x for x in n.get("cc_live", []) if not _match(x[1], ex)]
+    top = ccs[0] if ccs else ([1, None] if n["live_methods"] else [0, None])
+    max_budget = budget("max_cc", so["max_cc"])
+    fwd = [x for x in n["forwarders"] if not _match(x, ex)]
+    groups = [g for g in ([x for x in g if not _match(x, ex)] for g in n["clones"]) if len(g) > 1]
     out = {
         "live_cc": (sn["live_cc"], budget("live_cc", so["live_cc"]), []),
-        "max_cc": (sn["max_cc"], budget("max_cc", so["max_cc"]), [n["max_cc"][1]]),
+        # past its budget, max_cc's distance counts every method over it (summed excess), so
+        # bringing down the second-worst method shows as progress (§17.13)
+        "max_cc": (top[0], max_budget, [f"{m} ({c})" for c, m in ccs[:20]] if top[1] else [],
+                   [c for c, _ in ccs]),
         "classes": (sn["classes"], budget("classes", so["classes"]), []),
-        "forwarders": (sn["forwarders"], budget("forwarders", so["forwarders"]), n["forwarders"]),
-        "clone_groups": (sn["clone_groups"], budget("clone_groups", so["clone_groups"]),
-                         [" = ".join(g) for g in n["clones"]]),
+        "forwarders": (len(fwd), budget("forwarders", so["forwarders"]), fwd),
+        "clone_groups": (len(groups), budget("clone_groups", so["clone_groups"]), [" = ".join(g) for g in groups]),
         "lcom4_over_1": (sn["lcom4_over_1"], budget("lcom4_over_1", so["lcom4_over_1"]), n["lcom4"]["over_1"]),
         "old_live_cc": (ms["old_live_cc"], budget("old_live_cc", None), ms["old_live"]),
         "entries_costlier": (len(costlier), budget("entries_costlier", None), costlier),
@@ -347,24 +412,38 @@ def goals(values):
     for k in GOALS:
         if k not in values:
             continue
-        v, bud, det = values[k]
+        v, bud, det = values[k][:3]
         met = bud is None or v <= bud
+        parts = values[k][3] if len(values[k]) > 3 else None
+        over = 0 if met else (sum(max(x - bud, 0) for x in parts) if parts else v - bud)
         out.append({"goal": k, "value": v, "budget": bud, "met": met,
-                    "over": 0 if met else v - bud, "detail": det[:20], "more": max(len(det) - 20, 0)})
+                    "over": over, "detail": det[:20], "more": max(len(det) - 20, 0)})
     return out
 
 
 def gap(gs):
     """One number for how far a state is from its target: the sum over unmet goals of how far
-    each is over its budget, relative to the budget (an absolute count when the budget is 0)."""
+    each is over its budget, relative to the budget (an absolute count when the budget is 0).
+    For max_cc "how far" is the summed excess of every method over the budget."""
     return round(sum(g["over"] / max(g["budget"] or 0, 1) for g in gs if not g["met"]), 6)
 
 
-def ratchet(before, after):
+def ratchet(before, after, margin=None, start=None):
     """Goals a step makes worse: a met goal that is no longer met, or an unmet goal that
-    moves further from its budget."""
-    b = {g["goal"]: g for g in before}
+    moves further from its budget (its value rises, or stays and its summed excess rises).
+    `margin` ({goal: share}, the target's round_margin) with `start` ({goal: value} when the
+    improvement round began): within a round a goal may not rise more than that share above
+    where the round started, budget or not (§17.13)."""
     out = []
+    for k, share in sorted((margin or {}).items()):
+        g = next((x for x in after if x["goal"] == k), None)
+        if g is None or start is None or start.get(k) is None:
+            continue
+        cap = start[k] * (1 + share)
+        if g["value"] > cap:
+            out.append(f"target: {k} rose from {start[k]} at the start of the improvement round to {g['value']}, "
+                       f"past the round margin {share:g} (at most {cap:g}); a trade-off this large needs a new target")
+    b = {g["goal"]: g for g in before}
     for g in after:
         x = b.get(g["goal"])
         if x is None or g["goal"] not in DESIGN_GOALS:
@@ -375,6 +454,9 @@ def ratchet(before, after):
         elif not x["met"] and g["value"] > x["value"]:
             out.append(f"target: {g['goal']} is over its budget {g['budget']} and rose from {x['value']} to {g['value']}"
                        + (f": {', '.join(map(str, g['detail'][:3]))}" if g["detail"] else ""))
+        elif not x["met"] and not g["met"] and g["value"] == x["value"] and g["over"] > x["over"]:
+            out.append(f"target: {g['goal']} is over its budget {g['budget']} and its summed excess rose from "
+                       f"{x['over']} to {g['over']}" + (f": {', '.join(map(str, g['detail'][:3]))}" if g["detail"] else ""))
     return out
 
 

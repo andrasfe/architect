@@ -124,25 +124,30 @@ def compile_hybrid(cache, base_jar, sources_dir, plan):
     Returns (classes_dir, {class name: sha256 of its class file}). The directory is keyed by
     the digest of everything that went in, so the same plan is compiled once.
     """
+    # the key holds the text that is compiled (each rewritten class as rewritten), not only
+    # the plan: a cache that outlives a change of the sources or of rewrite_methods must not
+    # hand back classes compiled from other text
+    texts = {}
+    for cls, methods in sorted(plan["rewrites"].items()):
+        rel = cls.replace(".", "/") + ".java"
+        with open(os.path.join(sources_dir, rel), encoding="utf-8") as f:
+            texts[rel] = rewrite_methods(f.read(), methods)
     ins = {"jar": canon.sha256_file(base_jar), "javac": java_version(),
            "sources": sorted([os.path.basename(s), canon.sha256_file(s)] for s in plan["sources"]),
-           "rewrites": plan["rewrites"]}
+           "rewritten": {r: canon.sha256_text(t) for r, t in texts.items()}}
     key = canon.digest_obj(ins)[:20]
     out = os.path.join(cache, "hybrids", key)
     classes = os.path.join(out, "classes")
     if not os.path.isdir(classes):
-        work = out + ".part"
+        work = f"{out}.part{os.getpid()}"      # one per process: concurrent builds never share it
         shutil.rmtree(work, ignore_errors=True)
         os.makedirs(os.path.join(work, "classes"))
         srcs = list(plan["sources"])
-        for cls, methods in sorted(plan["rewrites"].items()):
-            rel = cls.replace(".", "/") + ".java"
-            with open(os.path.join(sources_dir, rel), encoding="utf-8") as f:
-                text = f.read()
+        for rel, text in texts.items():
             dst = os.path.join(work, "src", rel)
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             with open(dst, "w", encoding="utf-8") as f:
-                f.write(rewrite_methods(text, methods))
+                f.write(text)
             srcs.append(dst)
         if srcs:
             rc, log = _run(["javac", "-nowarn", "-encoding", "UTF-8", "--release", "8", "-Xlint:-options",
@@ -150,7 +155,12 @@ def compile_hybrid(cache, base_jar, sources_dir, plan):
             if rc:
                 shutil.rmtree(work, ignore_errors=True)
                 raise GateError("hybrid does not compile:\n" + log[-4000:])
-        os.replace(work, out)
+        try:
+            os.replace(work, out)
+        except OSError:
+            if not os.path.isdir(classes):
+                raise
+            shutil.rmtree(work, ignore_errors=True)    # another process finished the same build first
     hashes = {}
     for dp, _, fs in os.walk(classes):
         for f in fs:

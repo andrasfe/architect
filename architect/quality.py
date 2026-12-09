@@ -9,6 +9,7 @@ target is met:
   dead         methods and classes nothing in the API can reach: old code left behind
   live_cc      cyclomatic complexity of the live code, each method counted once
   max_cc       the most complex live method
+  cc_live      [cc, method] of every live method with cc > 1, most complex first
   classes      top-level classes with live code
   forwarders   live non-API methods whose whole body passes its call on to one other method
   lcom4        per class, the number of groups of methods that share no field and no call
@@ -323,6 +324,9 @@ def measure(ix, cc, code_of, access, excluded=()):
         "api_methods": sorted(a["methods"]), "api_fields": sorted(a["fields"]),
         "live_methods": len(alive), "live_cc": live_cc,
         "max_cc": [k(worst), worst] if worst else [0, None],
+        # every live method with a branch, most complex first: what max_cc's gap and the
+        # exemptions of a target read (target.py)
+        "cc_live": sorted(([k(m), m] for m in alive if k(m) > 1), key=lambda x: (-x[0], x[1])),
         "classes": len(live_classes),
         "dead_methods": dead, "dead_classes": dead_classes,
         "forwarders": fwd,

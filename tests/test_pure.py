@@ -1332,6 +1332,74 @@ public class L {
         self.assertTrue(target.validate({"min_kill": -0.1}))
 
 
+    def test_improve_loop_lessons(self):
+        """§17.13: max_cc's distance counts every method over the budget; exemptions with a
+        reason leave methods out of the method-level goals; a round margin caps a trade-off;
+        a constant-only static initialiser costs nothing in entry cost."""
+        from architect import architecture, quality, target
+        # gap tie-break: the worst method stays at 20, the second drops from 18 to 11
+        a = target.goals({"max_cc": (20, 10, [], [20, 18, 4])})
+        b = target.goals({"max_cc": (20, 10, [], [20, 11, 4])})
+        self.assertLess(target.gap(b), target.gap(a))
+        self.assertEqual((a[0]["over"], b[0]["over"]), (18, 11))
+        self.assertEqual(target.ratchet(a, b), [])
+        worse = target.ratchet(b, target.goals({"max_cc": (20, 10, [], [20, 13, 12])}))
+        self.assertTrue(worse and "summed excess" in worse[0])
+        # round margin: a met goal may rise only so far above the round's start
+        g0 = target.goals({"live_cc": (2913, 2990, [])})
+        g1 = target.goals({"live_cc": (2988, 2990, [])})
+        self.assertEqual(target.ratchet(g0, g1), [])
+        self.assertTrue(target.ratchet(g0, g1, {"live_cc": 0.01}, {"live_cc": 2913}))
+        self.assertEqual(target.ratchet(g0, g1, {"live_cc": 0.03}, {"live_cc": 2913}), [])
+        # validation and "only stricter"
+        self.assertEqual(target.validate({"exempt": {"p.Api.sumA([I)I": "a flat dispatch reads best as one switch"},
+                                          "round_margin": {"live_cc": 0.02}, "negative_control": 5}), [])
+        self.assertTrue(target.validate({"exempt": {"p.*.sumA([I)I": "x"}}))
+        self.assertTrue(target.validate({"exempt": {"p.Api.sum*": "x"}}))
+        self.assertTrue(target.validate({"exempt": {"p.Api.sumA([I)I": ""}}))
+        self.assertTrue(target.validate({"round_margin": {"thin_entries": 0.1}}))
+        orig = {"live_cc": 100, "max_cc": 10, "classes": 5, "forwarders": 1, "clone_groups": 0, "lcom4_over_1": 2}
+        t1 = target.normalized({"round_margin": {"live_cc": 0.02}})
+        self.assertEqual(target.looser(target.normalized({}), t1, orig, first=True), [])
+        self.assertTrue(target.looser(t1, target.normalized({"round_margin": {"live_cc": 0.05}}), orig))
+        self.assertTrue(target.looser(t1, target.normalized({}), orig))
+        self.assertTrue(target.looser(t1, target.normalized({"round_margin": {"live_cc": 0.02},
+                                                             "exempt": {"p.A.m()V": "why"}}), orig))
+        self.assertTrue(target.looser(t1, target.normalized({"round_margin": {"live_cc": 0.02},
+                                                             "negative_control": 0}), orig))
+        # exemptions on the measures of a compiled program
+        out = self._compile(self.d, self.SRC)
+        ix = concerns.index(self.cache, out)
+        cc = architecture.cc_index(self.cache, out)
+        m = quality.measure(ix, cc, lambda c: architecture._code(self.cache, out, c), quality.class_access(self.cache, out))
+        self.assertEqual(m["cc_live"][0][0], m["max_cc"][0])
+        ms = {"orig": m, "now": m, "entries": {}, "old_live_cc": 0, "old_live": [], "modules": []}
+        v = target.design_values(target.normalized({}), ms, {"entries": []})
+        self.assertEqual((v["forwarders"][0], v["clone_groups"][0]), (1, 1))
+        ex = target.normalized({"exempt": {"p.Api.pass(I)I": "kept as the named step of usesPass",
+                                           "p.Api.sumB([I)I": "the B half of a symmetric pair"}})
+        v = target.design_values(ex, ms, {"entries": []})
+        self.assertEqual((v["forwarders"][0], v["clone_groups"][0]), (0, 0))
+        top = m["cc_live"][0][1]
+        v = target.design_values(target.normalized({"exempt": {top: "why"}}), ms, {"entries": []})
+        self.assertLessEqual(v["max_cc"][0], m["max_cc"][0])
+        self.assertNotIn(top, " ".join(v["max_cc"][2]))
+        # a static constant table is free in entry cost; a computed initialiser is not
+        out2 = self._compile(os.path.join(self.d, "k"), {"k.K": """package k;
+public class K {
+    private static final java.util.List<String> NAMES = java.util.Arrays.asList("a", "b");
+    public static int n() { return NAMES.size(); }
+}""", "k.L": """package k;
+public class L {
+    private static final int SEED = System.getProperty("x") == null ? 1 : 2;
+    public static int s() { return SEED; }
+}"""})
+        ix2 = concerns.index(self.cache, out2)
+        cc2 = architecture.cc_index(self.cache, out2)
+        self.assertTrue(target.free_clinit(ix2, cc2, "k.K"))
+        self.assertFalse(target.free_clinit(ix2, cc2, "k.L"))      # it branches
+
+
 class Perturb(unittest.TestCase):
     """treecheck: perturbed arguments and how they are shown."""
 

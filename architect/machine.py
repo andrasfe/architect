@@ -2071,7 +2071,7 @@ def _check_split(run, ins, node, p, rel, res):
         res["revived_uses"] = {d: _uses_of(tree, d) for d in sorted(again, key=_idkey) if _uses_of(tree, d)}
     if uses["glue"] or any(uses["children"].values()):
         res["uses"] = uses
-    _architecture(run, ins, tree, classes, g, split=node)
+    _architecture(run, ins, tree, classes, g, split=node, node=node)
     # the concern scan (§14.6): a concern two children reach must be stated in both contracts
     g["concerns"] = _concern_gate(run, ins, tree, p, classes)
     if g["concerns"]["status"] != "pass":
@@ -2097,7 +2097,7 @@ def _check_split(run, ins, node, p, rel, res):
     res["hybrid_classes"] = hashes
 
 
-def _architecture(run, ins, tree, classes, g, split=None):
+def _architecture(run, ins, tree, classes, g, split=None, node=None):
     """The architecture rules on the candidate hybrid, and the ratchet from the hybrid before
     this step to it (architecture.py, DESIGN.md §16.10). Re-run on every record by replay.
     A split replaces the witness of the node it splits: that is decomposition, a first
@@ -2122,8 +2122,13 @@ def _architecture(run, ins, tree, classes, g, split=None):
             ga = _goals(run, ins, tree, classes, t)
         except (hotspot.GateError, concerns.ScanError) as e:
             raise Rejected("target", str(e))
-        bad = target.ratchet(gb, ga)
         start = round_start(run)
+        if node is not None and vetoed(run, node):
+            # the step that replaces vetoed code is measured against the start of the round, not
+            # against the vetoed code whose numbers the review rejected (§17.13)
+            bad = target.ratchet([x for x in ga], ga, t.get("round_margin"), start)
+        else:
+            bad = target.ratchet(gb, ga, t.get("round_margin"), start)
         if start is not None and not any(v["status"] == "open" for v in tree["nodes"].values()):
             # this step closes an improvement round: no goal may end worse than it began
             began = [dict(x, value=start[x["goal"]], met=x["budget"] is None or start[x["goal"]] <= x["budget"])
@@ -2190,7 +2195,10 @@ def _check_leaf(run, ins, node, p, rel, res):
     if g["leaf_shape"]["uses"]:
         tree["nodes"][node]["impl"]["uses"] = g["leaf_shape"]["uses"]
         res["uses"] = {"glue": {}, "children": {node: g["leaf_shape"]["uses"]}}
-    _architecture(run, ins, tree, classes, g)
+    if veto_digest(run, tree["nodes"][node]["impl"]["sources"]) in vetoes(run, node):
+        raise Rejected("lessons", "this leaf's code was vetoed by a design review at this contract "
+                                  "(`reopen --veto`); write a different implementation (§17.13)")
+    _architecture(run, ins, tree, classes, g, node=node)
     sc = node_scan(run, ins, tree, node, classes)
     g["concerns"] = {"version": concerns.VERSION, "concerns": sorted(sc["concerns"]),
                      "network": concerns.network(sc["concerns"])}
@@ -3015,23 +3023,68 @@ def _improvement_round(run, goal):
     return a["gap"], {k: v[0] for k, v in a["goals"].items()}
 
 
-def reopen(run, node, goal):
+def reopen(run, node, goal=None, veto=None):
     """Reopen a leaf for a round of improvement (§17.3): it becomes open again with its code
     as its implementation, so it can be implemented again or split. Its code stays in the
-    hybrid until a step replaces it, and every grade stays (the ratchet still holds)."""
+    hybrid until a step replaces it, and every grade stays (the ratchet still holds).
+
+    With `veto` (a reason): an independent design review rejected the leaf although its
+    numbers passed (metric gaming, §17.13). Allowed while an improvement round's start is on
+    record, whatever `next` says; the leaf's code, by content, may not be submitted at this
+    contract again, and the step that replaces it is held to the start of the round instead
+    of to the vetoed code. Charged to the target's rounds like any round."""
     _not_in_worktree(run)
     tree = run.tree()
     n = tree["nodes"].get(node)
     if n is None or n["status"] != "leaf":
         raise Rejected("state", f"{node} is not a leaf: only a leaf is reopened (a split is revisited)")
-    gap_now, values = _improvement_round(run, goal)
+    if veto is not None:
+        if not veto.strip():
+            raise Rejected("syntax", "a veto states its reason")
+        if goal is not None:
+            raise Rejected("syntax", "a veto reopens for the review's reason, not toward a goal: give one of them")
+        if round_start(run) is None:
+            raise Rejected("state", "a veto is for code accepted in an improvement round: no round is on record "
+                                    "since the last target or wave")
+        t, _ = target.adopted(run)
+        if run.budget().get("improvements", 0) >= t["rounds"]:
+            raise Rejected("budget", f"the target's {t['rounds']} improvement rounds are used")
+        digest = veto_digest(run, n["impl"]["sources"])
+        key = contract_key(run, tree, node)
+        les = run.lessons(key)
+        les["nogoods"].append({"digest": digest, "kind": "veto", "node": node, "why": veto})
+        run.write(f"lessons/{key}.json", les)
+        entry = {"cmd": "reopen", "node": node, "veto": veto, "digest": digest}
+    else:
+        if goal is None:
+            raise Rejected("syntax", "reopen names the unmet goal of the round (--goal) or a review's veto (--veto)")
+        gap_now, values = _improvement_round(run, goal)
+        entry = {"cmd": "reopen", "node": node, "goal": goal, "gap": gap_now, "goals": values}
     n["status"] = "open"
     b = run.budget()
     b["improvements"] = b.get("improvements", 0) + 1
     run.write("budget.json", b)
     run.write("tree.lock", tree)
-    step = run.log({"cmd": "reopen", "node": node, "goal": goal, "gap": gap_now, "goals": values})
-    return {"result": "reopened", "node": node, "goal": goal, "step": step}
+    step = run.log(entry)
+    return {"result": "reopened", "node": node, **({"goal": goal} if goal else {"veto": veto}), "step": step}
+
+
+def veto_digest(run, sources):
+    """What a veto names: a leaf's code by content (its normalised sources, not their paths)."""
+    return canon.digest_obj(sorted(canon.sha256_text(canon.normalized_text(run.p(x))) for x in sources))
+
+
+def vetoes(run, node, tree=None):
+    les = lessons_of(run, tree or run.tree(), node)
+    return {g["digest"] for g in les["nogoods"] if g.get("kind") == "veto"}
+
+
+def vetoed(run, node):
+    """Whether `node` is open because a review vetoed its code (the latest step about it)."""
+    for e in reversed(run.log_entries()):
+        if e.get("node") == node:
+            return e["cmd"] == "reopen" and "veto" in e
+    return False
 
 
 def audit(run):
@@ -3049,7 +3102,19 @@ def audit(run):
     ms = target.measures(run.cache, ins["classes"], classes, tree, run.boundary()["entries"], recompiled(run, ins), t) \
         if classes else None
     gs = design + spec
+    # the trade-offs of the improvement rounds: every goal that moved since the first round
+    # under this target began (a goal can pay for another inside its budget; this shows it)
+    first = None
+    for e in run.log_entries():
+        if e["cmd"] in ("target", "extend"):
+            first = None
+        elif first is None and e["cmd"] in ("reopen", "revisit") and "goals" in e:
+            first = e
+    moved = {g["goal"]: [first["goals"][g["goal"]], g["value"]] for g in gs
+             if first and g["goal"] in first["goals"] and first["goals"][g["goal"]] != g["value"]}
     return {"target": rel or "default (none adopted)", "goals": gs, "gap": target.gap(gs),
+            "rounds": [{"step": s_, "goal": g_, "gap": p_} for s_, g_, p_ in _rounds(run)],
+            "since_first_round": moved,
             "unmet": [g["goal"] for g in gs if not g["met"]], "entries": counts,
             "spec_covers": len(covered), "boundary_entries": len(run.boundary()["entries"]),
             "measures": {"original": target.quality.summary(ms["orig"]), "now": target.quality.summary(ms["now"])}
