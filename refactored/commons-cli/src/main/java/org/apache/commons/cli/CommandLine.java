@@ -64,7 +64,7 @@ public class CommandLine implements Serializable
      */
     public boolean hasOption(String opt)
     {
-        return Lookup.find(getOptions(), opt) != null;
+        return options.contains(resolveOption(opt));
     }
 
     /** 
@@ -111,7 +111,7 @@ public class CommandLine implements Serializable
     public Object getParsedOptionValue(String opt) throws ParseException
     {
         String res = getOptionValue(opt);
-        Option option = Lookup.find(getOptions(), opt);
+        Option option = resolveOption(opt);
         
         if (option == null || res == null)
         {
@@ -141,8 +141,9 @@ public class CommandLine implements Serializable
      */
     public String getOptionValue(String opt)
     {
-        final String[] values = Lookup.values(getOptions(), opt);
-        return values == null ? null : values[0];
+        String[] values = getOptionValues(opt);
+
+        return (values == null) ? null : values[0];
     }
 
     /** 
@@ -166,7 +167,42 @@ public class CommandLine implements Serializable
      */
     public String[] getOptionValues(String opt)
     {
-        return Lookup.values(getOptions(), opt);
+        List<String> values = new ArrayList<String>();
+
+        for (Option option : options)
+        {
+            if (opt.equals(option.getOpt()) || opt.equals(option.getLongOpt()))
+            {
+                values.addAll(option.getValuesList());
+            }
+        }
+
+        return values.isEmpty() ? null : values.toArray(new String[values.size()]);
+    }
+
+    /**
+     * Retrieves the option object given the long or short option as a String
+     * 
+     * @param opt short or long name of the option
+     * @return Canonicalized option
+     */
+    private Option resolveOption(String opt)
+    {
+        opt = Util.stripLeadingHyphens(opt);
+        for (Option option : options)
+        {
+            if (opt.equals(option.getOpt()))
+            {
+                return option;
+            }
+
+            if (opt.equals(option.getLongOpt()))
+            {
+                return option;
+            }
+
+        }
+        return null;
     }
 
     /** 
@@ -226,7 +262,27 @@ public class CommandLine implements Serializable
      */
     public Properties getOptionProperties(String opt)
     {
-        return Lookup.properties(getOptions(), opt);
+        Properties props = new Properties();
+
+        for (Option option : options)
+        {
+            if (opt.equals(option.getOpt()) || opt.equals(option.getLongOpt()))
+            {
+                List<String> values = option.getValuesList();
+                if (values.size() >= 2)
+                {
+                    // use the first 2 arguments as the key/value pair
+                    props.put(values.get(0), values.get(1));
+                }
+                else if (values.size() == 1)
+                {
+                    // no explicit value, handle it as a boolean
+                    props.put(values.get(0), "true");
+                }
+            }
+        }
+
+        return props;
     }
 
     /** 

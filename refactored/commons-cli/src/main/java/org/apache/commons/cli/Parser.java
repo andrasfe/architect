@@ -150,98 +150,51 @@ public abstract class Parser implements CommandLineParser
         {
             opt.clearValues();
         }
-        
-        // clear the data from the groups
         for (OptionGroup group : options.getOptionGroups())
         {
             group.setSelected(null);
-        }        
-
-        // initialise members
-        setOptions(options);
-
-        cmd = new CommandLine();
-
-        boolean eatTheRest = false;
-
-        if (arguments == null)
-        {
-            arguments = new String[0];
         }
-
-        List<String> tokenList = Arrays.asList(flatten(getOptions(), arguments, stopAtNonOption));
-
-        ListIterator<String> iterator = tokenList.listIterator();
-
-        // process each flattened token
+        setOptions(options);
+        cmd = new CommandLine();
+        final String[] tokens = flatten(getOptions(), arguments == null ? new String[0] : arguments, stopAtNonOption);
+        final ListIterator<String> iterator = Arrays.asList(tokens).listIterator();
         while (iterator.hasNext())
         {
-            String t = iterator.next();
-
-            // the value is the double-dash
-            if ("--".equals(t))
+            final String t = iterator.next();
+            if ("--".equals(t) || stopAtNonOption && "-".equals(t))
             {
-                eatTheRest = true;
+                addRest(iterator);
             }
-
-            // the value is a single dash
-            else if ("-".equals(t))
+            else if (t.startsWith("-") && !"-".equals(t) && (!stopAtNonOption || getOptions().hasOption(t)))
             {
-                if (stopAtNonOption)
-                {
-                    eatTheRest = true;
-                }
-                else
-                {
-                    cmd.addArg(t);
-                }
+                processOption(t, iterator);
             }
-
-            // the value is an option
-            else if (t.startsWith("-"))
-            {
-                if (stopAtNonOption && !getOptions().hasOption(t))
-                {
-                    eatTheRest = true;
-                    cmd.addArg(t);
-                }
-                else
-                {
-                    processOption(t, iterator);
-                }
-            }
-
-            // the value is an argument
             else
             {
                 cmd.addArg(t);
-
                 if (stopAtNonOption)
                 {
-                    eatTheRest = true;
-                }
-            }
-
-            // eat the remaining tokens
-            if (eatTheRest)
-            {
-                while (iterator.hasNext())
-                {
-                    String str = iterator.next();
-
-                    // ensure only one double-dash is added
-                    if (!"--".equals(str))
-                    {
-                        cmd.addArg(str);
-                    }
+                    addRest(iterator);
                 }
             }
         }
-
         processProperties(properties);
         checkRequiredOptions();
 
         return cmd;
+    }
+
+    /** Every token left is an argument, but for any further "--". */
+    private void addRest(final ListIterator<String> iterator)
+    {
+        while (iterator.hasNext())
+        {
+            final String t = iterator.next();
+            if (!"--".equals(t))
+            {
+                cmd.addArg(t);
+            }
+        }
     }
 
     /**
@@ -257,52 +210,22 @@ public abstract class Parser implements CommandLineParser
         {
             return;
         }
-
         for (Enumeration<?> e = properties.propertyNames(); e.hasMoreElements();)
         {
-            String option = e.nextElement().toString();
-            
-            Option opt = options.getOption(option);
+            final String name = e.nextElement().toString();
+            final Option opt = Defaults.pick(options, cmd, properties, name);
             if (opt == null)
             {
-                throw new UnrecognizedOptionException("Default option wasn't defined", option);
+                continue;
             }
-            
-            // if the option is part of a group, check if another option of the group has been selected
-            OptionGroup group = options.getOptionGroup(opt);
-            boolean selected = group != null && group.getSelected() != null;
-            
-            if (!cmd.hasOption(option) && !selected)
+            final String value = properties.getProperty(name);
+            // a value that is not a String reads as null, which a value separator cannot split
+            if (opt.hasArg() && opt.getValues() == null && (value != null || !opt.hasValueSeparator()))
             {
-                // get the value from the properties instance
-                String value = properties.getProperty(option);
-
-                if (opt.hasArg())
-                {
-                    if (opt.getValues() == null || opt.getValues().length == 0)
-                    {
-                        try
-                        {
-                            opt.addValueForProcessing(value);
-                        }
-                        catch (RuntimeException exp) //NOPMD
-                        {
-                            // if we cannot add the value don't worry about it
-                        }
-                    }
-                }
-                else if (!("yes".equalsIgnoreCase(value)
-                        || "true".equalsIgnoreCase(value)
-                        || "1".equalsIgnoreCase(value)))
-                {
-                    // if the value is not yes, true or 1 then don't add the
-                    // option to the CommandLine
-                    continue;
-                }
-
-                cmd.addOption(opt);
-                updateRequiredOptions(opt);
+                opt.addValueForProcessing(value);
             }
+            cmd.addOption(opt);
+            Required.update(options, opt, getRequiredOptions());
         }
     }
 
@@ -334,28 +257,16 @@ public abstract class Parser implements CommandLineParser
      */
     public void processArgs(Option opt, ListIterator<String> iter) throws ParseException
     {
-        // loop until an option is found
+        // take values until a token is an option, or the option takes no more
         while (iter.hasNext())
         {
-            String str = iter.next();
-            
-            // found an Option, not an argument
-            if (getOptions().hasOption(str) && str.startsWith("-"))
+            final String str = iter.next();
+            if (str == null || !opt.acceptsArg() || str.startsWith("-") && getOptions().hasOption(str))
             {
                 iter.previous();
                 break;
             }
-
-            // found a value
-            try
-            {
-                opt.addValueForProcessing(Util.stripLeadingAndTrailingQuotes(str));
-            }
-            catch (RuntimeException exp)
-            {
-                iter.previous();
-                break;
-            }
+            opt.addValueForProcessing(Tokens.unquote(str));
         }
 
         if (opt.getValues() == null && !opt.hasOptionalArg())
@@ -386,8 +297,7 @@ public abstract class Parser implements CommandLineParser
         // get the option represented by arg
         Option opt = (Option) getOptions().getOption(arg).clone();
         
-        // update the required options and groups
-        updateRequiredOptions(opt);
+        Required.update(getOptions(), opt, getRequiredOptions());
         
         // if the option takes an argument value
         if (opt.hasArg())
@@ -397,34 +307,5 @@ public abstract class Parser implements CommandLineParser
         
         // set the option on the command line
         cmd.addOption(opt);
-    }
-
-    /**
-     * Removes the option or its group from the list of expected elements.
-     * 
-     * @param opt
-     */
-    private void updateRequiredOptions(Option opt) throws ParseException
-    {
-        // if the option is a required option remove the option from
-        // the requiredOptions list
-        if (opt.isRequired())
-        {
-            getRequiredOptions().remove(opt.getKey());
-        }
-
-        // if the option is in an OptionGroup make that option the selected
-        // option of the group
-        if (getOptions().getOptionGroup(opt) != null)
-        {
-            OptionGroup group = getOptions().getOptionGroup(opt);
-
-            if (group.isRequired())
-            {
-                getRequiredOptions().remove(group);
-            }
-
-            group.setSelected(opt);
-        }
     }
 }

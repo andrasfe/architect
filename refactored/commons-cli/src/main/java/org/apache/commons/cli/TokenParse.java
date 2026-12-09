@@ -66,20 +66,12 @@ final class TokenParse {
         }
         for (final Enumeration<?> e = properties.propertyNames(); e.hasMoreElements();) {
             final String name = e.nextElement().toString();
-            final Option option = options.getOption(name);
+            final Option option = Defaults.pick(options, cmd, properties, name);
             if (option == null) {
-                throw new UnrecognizedOptionException("Default option wasn't defined", name);
-            }
-            if (cmd.hasOption(name) || Required.selected(options.getOptionGroup(option))) {
                 continue;
             }
-            final String value = properties.getProperty(name);
-            if (option.hasArg()) {
-                if (option.getValues() == null || option.getValues().length == 0) {
-                    option.addValueForProcessing(value);
-                }
-            } else if (!("yes".equalsIgnoreCase(value) || "true".equalsIgnoreCase(value) || "1".equalsIgnoreCase(value))) {
-                continue;
+            if (option.hasArg() && (option.getValues() == null || option.getValues().length == 0)) {
+                option.addValueForProcessing(properties.getProperty(name));
             }
             take(option);
             current = null;
