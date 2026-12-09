@@ -463,6 +463,65 @@ final class CiMatcher implements Matcher {
 MATH3 = os.path.join(HERE, "examples", "commons-math3")
 
 
+class TargetDesign(unittest.TestCase):
+    """§17: a target design on the finished demo run. Done waits for its goals; a round of
+    improvement that gains nothing counts, and two in a row stop the run at a plateau; the
+    rounds replay, and the target files cannot be edited or loosened."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.mkdtemp(prefix="architect-target-")
+        cls.code, cls.out = demo(cls.tmp)
+        cls.dir = cls.out["final"]["dir"]
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def test_rounds_until_plateau(self):
+        run = Run(self.dir)
+        self.assertEqual(machine.decide(run)["action"], "done")
+        a = machine.audit(run)
+        self.assertEqual(a["target"], "default (none adopted)")
+        self.assertIn("live_cc", [g["goal"] for g in a["goals"]])
+        bad = os.path.join(self.tmp, "bad.json")
+        write(bad, json.dumps({"budgets": {"live_cc": -1, "nosuch": 1}}))
+        with self.assertRaises(machine.Rejected):
+            machine.adopt_target(run, bad)
+        t1 = os.path.join(self.tmp, "t1.json")
+        write(t1, json.dumps({"_doc": "a budget no design can meet", "budgets": {"live_cc": 0}, "rounds": 4}))
+        r = machine.adopt_target(run, t1)
+        self.assertEqual(r["file"], "targets/T1.json")
+        a = machine.decide(run)
+        self.assertEqual(a["action"], "improve")
+        self.assertIn("live_cc", [g["goal"] for g in a["unmet"]])
+        with self.assertRaises(machine.Rejected):         # only a leaf is reopened, toward an unmet goal
+            machine.reopen(run, "N0", "live_cc")
+        with self.assertRaises(machine.Rejected):
+            machine.reopen(run, "N1", "api_removed")
+        # a looser target is refused
+        t2 = os.path.join(self.tmp, "t2.json")
+        write(t2, json.dumps({"budgets": {"live_cc": 5}, "rounds": 4}))
+        with self.assertRaises(machine.Rejected):
+            machine.adopt_target(run, t2)
+        leaf_dir = os.path.join(SCRIPTED, "N1-implement")
+        for _ in range(2):                                 # two rounds that change nothing
+            machine.reopen(run, "N1", "live_cc")
+            self.assertEqual(machine.decide(run)["action"], "work")
+            put_work(run, "N1", leaf_dir)
+            r = machine.submit(run, "N1", "implement")
+            self.assertEqual(r["result"], "leaf", r)
+            self.assertEqual(run.log_entries()[-1]["cmd"], "leaf")
+        a = machine.decide(run)
+        self.assertEqual(a["action"], "plateau", a)
+        self.assertEqual(machine.EXIT["plateau"], 12)
+        v = verify.verify(run, full=True)
+        self.assertTrue(v["ok"], (v["problems"], v["notes"], read(run.p("runlog.jsonl"))[-3000:]))
+        # a target file is never edited by hand
+        write(run.p("targets", "T1.json"), json.dumps({"budgets": {"live_cc": 9}}))
+        self.assertTrue(any("targets/T1.json" in p for p in verify.verify(run)["problems"]))
+
+
 class AutomaticApproval(unittest.TestCase):
     """The automatic policy re-decides drifted roots before split work, and only then."""
 

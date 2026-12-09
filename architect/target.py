@@ -1,0 +1,337 @@
+"""The target design of a run and the goals it sets (DESIGN.md §17).
+
+A run without a target stops when no node is open. That is "done" in the sense of covered,
+not of good: the Commons CLI run ended with total complexity up 8% and a third of its live
+code still the original's. A target makes "good" measurable. It is a JSON file the driving
+agent writes once (`architect target FILE`); architect checks it, fills in defaults, and
+keeps every adopted version under targets/ (state, logged, replayed). After that:
+
+  * every split and leaf passes gate **target**: no goal may move further past its budget,
+    and no goal that is met may stop being met (a ratchet on the whole design, not only on
+    entries whose new code is replaced);
+  * `decide` says "done" only when every goal is met. While some are not, it says
+    "improve" (exit 10): reopen a leaf (`architect reopen`) or revisit a split with
+    `--goal`, then propose again. Each such round is charged to the target's `rounds`;
+    two rounds in a row that do not reduce the total gap, or no rounds left, stop the run
+    with "plateau" (exit 12) and the remaining gaps;
+  * a later target may only be stricter (budgets lower, fewer exceptions).
+
+Goals (all computed by quality.py and architecture.py from class files, nothing judged):
+
+  live_cc          complexity of the code the published API can run       <= original
+  max_cc           complexity of the most complex live method              <= original
+  classes          top-level classes with live code                         <= budget if set
+  forwarders       live non-API methods that only pass a call on            <= 0
+  clone_groups     groups of live methods with (nearly) the same bytecode   <= 0
+  lcom4_over_1     live classes whose methods fall into unrelated groups    <= original
+  old_live_cc      live complexity still in the original's code             <= 0 (keep_old aside)
+  entries_costlier boundary entries costlier than the original by more than
+                   `entry_growth` (default 10%)                             <= 0
+  api_removed      published members of the original no longer published    <= 0 (drop_api aside)
+  api_unbound      published members that are neither a boundary entry nor
+                   an observer and have no stated reason (unbound)          <= 0
+  modules          dependencies between the target's modules that its
+                   `may_use` does not allow, and live classes in no module  <= 0
+  thin_entries     entries of roots added since the target with fewer than
+                   `min_nonfree` admitted cases whose outcome is pinned      <= 0
+  free_heavy       such entries where more than `max_free_share` of the
+                   admitted cases are left open (free)                       <= 0
+
+What the driving agent decides is the design: the modules, which classes stay old on
+purpose, what may be dropped from the API, and budgets stricter than the defaults. Those
+are judgment; everything they are checked against is code.
+"""
+import fnmatch
+import os
+
+from architect import architecture, canon, concerns, quality
+
+VERSION = "target-1"
+CODE = __import__("hashlib").sha256(open(__file__, "rb").read()).hexdigest()[:12]   # caches follow the code
+DESIGN_GOALS = ("live_cc", "max_cc", "classes", "forwarders", "clone_groups", "lcom4_over_1", "old_live_cc",
+                "entries_costlier", "api_removed", "modules")
+GOALS = DESIGN_GOALS + ("api_unbound", "thin_entries", "free_heavy")
+DEFAULTS = {"live_cc": "original", "max_cc": "original", "classes": None, "forwarders": 0, "clone_groups": 0,
+            "lcom4_over_1": "original", "old_live_cc": 0, "entries_costlier": 0, "api_removed": 0,
+            "api_unbound": 0, "modules": 0, "thin_entries": 0, "free_heavy": 0}
+KEYS = {"version", "_doc", "budgets", "entry_growth", "keep_old", "drop_api", "unbound", "modules",
+        "min_nonfree", "max_free_share", "free_ok", "rounds", "tests"}
+
+
+def _num(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and x >= 0
+
+
+def validate(t):
+    """Problems with a target file (a list; empty when it is well formed)."""
+    p = []
+    if not isinstance(t, dict):
+        return ["the target is not a JSON object"]
+    p += [f"unknown key {k}" for k in sorted(set(t) - KEYS)]
+    b = t.get("budgets", {})
+    if not isinstance(b, dict):
+        p.append("budgets: not an object")
+        b = {}
+    for k, v in sorted(b.items()):
+        if k not in GOALS:
+            p.append(f"budgets: unknown goal {k} (one of {', '.join(GOALS)})")
+        elif not (v is None or v == "original" or _num(v)):
+            p.append(f"budgets.{k}: a number >= 0, \"original\" or null")
+    for k in ("keep_old",):
+        if not isinstance(t.get(k, []), list) or not all(isinstance(x, str) for x in t.get(k, [])):
+            p.append(f"{k}: a list of class name patterns")
+    for k in ("drop_api", "unbound", "free_ok"):
+        v = t.get(k, {})
+        if not isinstance(v, dict) or not all(isinstance(a, str) and isinstance(r, str) and r.strip() for a, r in v.items()):
+            p.append(f"{k}: an object of member pattern -> reason (a reason may not be empty)")
+    mods = t.get("modules", {})
+    if not isinstance(mods, dict):
+        p.append("modules: an object of name -> {classes, may_use}")
+        mods = {}
+    for name, m in sorted(mods.items()):
+        if not isinstance(m, dict) or not isinstance(m.get("classes"), list) or not m["classes"]:
+            p.append(f"modules.{name}: needs a non-empty list of class name patterns under classes")
+            continue
+        for u in m.get("may_use", []):
+            if u not in mods:
+                p.append(f"modules.{name}: may_use names unknown module {u}")
+    if mods and _cyclic({n: m.get("may_use", []) for n, m in mods.items() if isinstance(m, dict)}):
+        p.append("modules: may_use has a cycle; a target design layers its modules")
+    for k, lo, hi in (("entry_growth", 0, 10), ("max_free_share", 0, 1)):
+        if k in t and not (_num(t[k]) and lo <= t[k] <= hi):
+            p.append(f"{k}: a number from {lo} to {hi}")
+    for k in ("min_nonfree", "rounds"):
+        if k in t and not (isinstance(t[k], int) and not isinstance(t[k], bool) and t[k] >= 0):
+            p.append(f"{k}: a whole number >= 0")
+    return p
+
+
+def _cyclic(g):
+    seen, stack = set(), set()
+
+    def visit(n):
+        if n in stack:
+            return True
+        if n in seen:
+            return False
+        seen.add(n)
+        stack.add(n)
+        r = any(visit(m) for m in g.get(n, []))
+        stack.discard(n)
+        return r
+    return any(visit(n) for n in sorted(g))
+
+
+def normalized(t):
+    """The target with every default filled in: what architect checks against."""
+    out = {"version": VERSION, "budgets": dict(DEFAULTS), "entry_growth": 0.10, "keep_old": [], "drop_api": {},
+           "unbound": {}, "modules": {}, "min_nonfree": 5, "max_free_share": 0.5, "free_ok": {}, "rounds": 6,
+           "tests": {}}
+    for k, v in t.items():
+        if k == "budgets":
+            out["budgets"].update(v)
+        elif k != "_doc":
+            out[k] = v
+    return out
+
+
+def looser(old, new):
+    """Ways a new target is less strict than the one adopted before (it may only tighten)."""
+    out = []
+    for k in GOALS:
+        a, b = old["budgets"].get(k), new["budgets"].get(k)
+        if a is None:
+            continue
+        if b is None:
+            out.append(f"budgets.{k}: dropped (was {a})")
+        elif a == "original" and b != "original" and not _num(b):
+            out.append(f"budgets.{k}: {b} instead of original")
+        elif _num(a) and (b == "original" or (_num(b) and b > a)):
+            out.append(f"budgets.{k}: {b} is looser than {a}")
+    for k in ("drop_api", "unbound", "free_ok"):
+        more = sorted(set(new.get(k, {})) - set(old.get(k, {})))
+        if more:
+            out.append(f"{k}: new exceptions {more[:5]}")
+    more = sorted(set(new.get("keep_old", [])) - set(old.get("keep_old", [])))
+    if more:
+        out.append(f"keep_old: new classes kept old {more[:5]}")
+    for k, worse in (("entry_growth", lambda a, b: b > a), ("max_free_share", lambda a, b: b > a),
+                     ("min_nonfree", lambda a, b: b < a), ("rounds", lambda a, b: b > a)):
+        if worse(old[k], new[k]):
+            out.append(f"{k}: {new[k]} is looser than {old[k]}")
+    if old.get("modules") and new.get("modules") != old.get("modules"):
+        for name, m in old["modules"].items():
+            n = new.get("modules", {}).get(name)
+            if n is None or set(n.get("may_use", [])) - set(m.get("may_use", [])):
+                out.append(f"modules.{name}: removed or allowed to use more")
+    return out
+
+
+# ---------------------------------------------------------------- state
+
+def adopted(run):
+    """The current target of a run (normalized) and its file, or (None, None)."""
+    d = run.p("targets")
+    if not os.path.isdir(d):
+        return None, None
+    names = sorted((f for f in os.listdir(d) if f.startswith("T") and f.endswith(".json")), key=lambda f: int(f[1:-5]))
+    if not names:
+        return None, None
+    hidden = getattr(run, "hidden_targets", None)
+    if hidden:
+        names = [n for n in names if f"targets/{n}" not in hidden]
+        if not names:
+            return None, None
+    rel = f"targets/{names[-1]}"
+    return normalized(canon.load(run.p(rel))), rel
+
+
+def _match(name, patterns):
+    return any(fnmatch.fnmatchcase(name, p) for p in patterns)
+
+
+# ---------------------------------------------------------------- goals
+
+def measures(cache, orig_dir, hybrid_dir, tree, entries, recompile, t):
+    """Everything the design goals read, for one hybrid."""
+    excluded = sorted(t.get("drop_api", {}))
+    o, n, m = quality.of_hybrid(cache, orig_dir, hybrid_dir, tree, recompile)
+    per = architecture.measure_entries(m, entries)
+    keep = t.get("keep_old", [])
+    alive = set(quality.live(m.ix, sorted(set(n["api_methods"]) - set(_expand(excluded, n["api_methods"])))))
+    old_live = []
+    for mid in sorted(alive):
+        c, sig = concerns.split_mid(mid)
+        if c in m.new or sig in m.changed.get(c, ()):
+            continue
+        if _match(architecture.top(c), keep) or c in m.ix and _throwable(m.ix, c):
+            continue           # exceptions are data carriers; the API keeps their classes as they are
+        old_live.append(mid)
+    oc = sum(m.cc.get(concerns.split_mid(x)[0], {}).get(concerns.split_mid(x)[1], [1, 0])[0] for x in old_live)
+    return {"orig": o, "now": n, "entries": per, "old_live": old_live, "old_live_cc": oc,
+            "modules": _modules(m, alive, t.get("modules", {}))}
+
+
+_JDK_THROWABLES = ("java.lang.Throwable", "java.lang.Exception", "java.lang.Error", "java.lang.RuntimeException")
+
+
+def _throwable(ix, c):
+    """An exception class: what it carries is fixed by the API, so it stays as it is."""
+    return any(s in _JDK_THROWABLES or (s.startswith("java.") and s.endswith(("Exception", "Error")))
+               for s in [c] + concerns._supers(ix, c))
+
+
+def _expand(patterns, members):
+    return [x for x in members if _match(x, patterns)]
+
+
+def _modules(m, alive, mods):
+    if not mods:
+        return []
+    def mod(c):
+        for name, v in sorted(mods.items()):
+            if _match(architecture.top(c), v["classes"]):
+                return name
+        return None
+    live_classes = sorted({architecture.top(concerns.split_mid(x)[0]) for x in alive})
+    out = [f"class {c} is live but in no module of the target" for c in live_classes if mod(c) is None]
+    for c in live_classes:
+        a = mod(c)
+        if a is None:
+            continue
+        for sig, used in sorted(architecture.class_refs(m.ix, c).items()):
+            for u in sorted(used):
+                b = mod(u)
+                if b and b != a and b not in mods[a].get("may_use", []):
+                    out.append(f"{a} -> {b}: {c} uses {u}, but {a} may not use {b}")
+    return sorted(set(out))
+
+
+def design_values(t, ms, boundary):
+    """{goal: (value, budget, detail)} for the design goals (those a step can change)."""
+    o, n = ms["orig"], ms["now"]
+    so, sn = quality.summary(o), quality.summary(n)
+    b = t["budgets"]
+
+    def budget(k, orig_value):
+        v = b.get(k)
+        return orig_value if v == "original" else v
+    growth = t["entry_growth"]
+    costlier = sorted(e for e, v in ms["entries"].items()
+                      if v["now"]["cost"] > v["original"]["cost"] * (1 + growth))
+    removed = [x for x in quality.compare_api(o, n) if not _match(x, t.get("drop_api", {}))]
+    out = {
+        "live_cc": (sn["live_cc"], budget("live_cc", so["live_cc"]), []),
+        "max_cc": (sn["max_cc"], budget("max_cc", so["max_cc"]), [n["max_cc"][1]]),
+        "classes": (sn["classes"], budget("classes", so["classes"]), []),
+        "forwarders": (sn["forwarders"], budget("forwarders", so["forwarders"]), n["forwarders"]),
+        "clone_groups": (sn["clone_groups"], budget("clone_groups", so["clone_groups"]),
+                         [" = ".join(g) for g in n["clones"]]),
+        "lcom4_over_1": (sn["lcom4_over_1"], budget("lcom4_over_1", so["lcom4_over_1"]), n["lcom4"]["over_1"]),
+        "old_live_cc": (ms["old_live_cc"], budget("old_live_cc", None), ms["old_live"]),
+        "entries_costlier": (len(costlier), budget("entries_costlier", None), costlier),
+        "api_removed": (len(removed), budget("api_removed", None), removed),
+        "modules": (len(ms["modules"]), budget("modules", None), ms["modules"]),
+    }
+    bound = set(boundary.get("entries", [])) | set(boundary.get("observers", []))
+    unbound = sorted(x for x in o["api_methods"] if x not in bound and not _match(x, t.get("unbound", {}))
+                     and not _match(x, t.get("drop_api", {})))
+    out["api_unbound"] = (len(unbound), budget("api_unbound", None), unbound)
+    return out
+
+
+def goals(values):
+    """[{goal, value, budget, met, over, detail}] in GOALS order; a goal without budget is met."""
+    out = []
+    for k in GOALS:
+        if k not in values:
+            continue
+        v, bud, det = values[k]
+        met = bud is None or v <= bud
+        out.append({"goal": k, "value": v, "budget": bud, "met": met,
+                    "over": 0 if met else v - bud, "detail": det[:20], "more": max(len(det) - 20, 0)})
+    return out
+
+
+def gap(gs):
+    """One number for how far a state is from its target: the sum over unmet goals of how far
+    each is over its budget, relative to the budget (an absolute count when the budget is 0)."""
+    return round(sum(g["over"] / max(g["budget"] or 0, 1) for g in gs if not g["met"]), 6)
+
+
+def ratchet(before, after):
+    """Goals a step makes worse: a met goal that is no longer met, or an unmet goal that
+    moves further from its budget."""
+    b = {g["goal"]: g for g in before}
+    out = []
+    for g in after:
+        x = b.get(g["goal"])
+        if x is None or g["goal"] not in DESIGN_GOALS:
+            continue
+        if x["met"] and not g["met"]:
+            out.append(f"target: {g['goal']} was within its budget ({x['value']} <= {g['budget']}), now {g['value']}"
+                       + (f": {', '.join(map(str, g['detail'][:3]))}" if g["detail"] else ""))
+        elif not x["met"] and g["value"] > x["value"]:
+            out.append(f"target: {g['goal']} is over its budget {g['budget']} and rose from {x['value']} to {g['value']}"
+                       + (f": {', '.join(map(str, g['detail'][:3]))}" if g["detail"] else ""))
+    return out
+
+
+def spec_values(t, per_entry, new_entries):
+    """The specification goals, over the entries of roots added since the target was adopted
+    (earlier roots are frozen: their weaknesses are reported by `audit`, not enforced).
+    per_entry: {entry: {"ok", "free", "pre", "fail"}} on the original."""
+    thin, heavy = [], []
+    for e in sorted(new_entries):
+        if _match(e, t.get("free_ok", {})):
+            continue
+        c = per_entry.get(e, {"ok": 0, "free": 0, "fail": 0})
+        pinned = c["ok"] + c.get("fail", 0)
+        if pinned < t["min_nonfree"]:
+            thin.append(f"{e}: {pinned} pinned case(s), {c['free']} free")
+        adm = pinned + c["free"]
+        if adm and c["free"] / adm > t["max_free_share"]:
+            heavy.append(f"{e}: {c['free']} of {adm} admitted cases free")
+    b = t["budgets"]
+    return {"thin_entries": (len(thin), b.get("thin_entries"), thin),
+            "free_heavy": (len(heavy), b.get("free_heavy"), heavy)}

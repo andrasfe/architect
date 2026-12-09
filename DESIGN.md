@@ -2544,3 +2544,180 @@ them the summed cost fell from 77,290 to 35,301 and the summed footprint from 9,
 161 entries are cheaper than in the original and 154 costlier (most by a glue class or two); no
 rule is broken; and the 69 new classes have a median CBO of 1 and RFC of 7, against 4 and 16
 for the original's classes.
+
+## 17. A target design, goals, and a stop rule (method v2)
+
+### 17.0 Why
+
+Three independent adversarial reviews (soundness, design quality, determinism and speed) attacked
+the method as it stood after the Commons CLI 1.4 run (`runs/commons-cli`). Their main findings,
+each measured on that run:
+
+* **Covered is not the same as good.** `decide` said `done` once no node was open. At that point
+  93 of the 148 boundary entries ran no new code. Splits were one level deep with no leaf step.
+  The complexity of the code the API can run rose from 669 to 723, and every method of the jar
+  together went from 671 to 843. The ratchet of §16.10 never fired, because it compares new code
+  with new code and every child was `direct`.
+* **A contract that leaves everything open checked nothing.** A root whose admitted cases were all
+  `free` passed the vacuity check, and `free` cases are not compared with the original. Some
+  entries rested on one case.
+* **Not all of the published API was accounted for.** 69 public or protected methods of the
+  original are neither entries nor observers, and nothing records why.
+* **The cost lay in the CI and in mechanical writing.** CI took 165 minutes, mostly a unit test
+  that grew and split the whole Commons Math run, which the state check then replayed a second
+  time. About 6 MB of case files came from LLM-written generators.
+
+The changes below move "good" into code. A run gets a measurable target. Every step is held to
+it, and the run ends when the target is met or when rounds of improvement stop paying off. The
+LLM is left only what is judgment (§17.6).
+
+### 17.1 The target (`architect target FILE`)
+
+A target is a JSON file the driving agent writes once, ideally right after the harvest. It holds:
+
+* `modules`: names, the class patterns of each, and which other modules each `may_use`. These
+  must be acyclic.
+* `budgets`: per goal, a number, `"original"` (no worse than the original), or `null` (no budget).
+* `keep_old`: classes left as they are on purpose.
+* `drop_api` and `unbound`: published members that are dropped, or that are not boundary entries,
+  each with a reason.
+* `free_ok`: entries allowed to be mostly free.
+* `min_nonfree`, `max_free_share`, `entry_growth`, and `rounds` (the improvement budget).
+
+`target.py` checks the file and fills in defaults. Each adopted version is kept as
+`targets/T<k>.json`, logged and replayed, and `status --check` rejects any edit to one.
+
+A later target may only be stricter. That means lower budgets, no new exceptions, the same
+number of rounds or fewer, and no module allowed to use more. This is the same one-way rule as
+the grades.
+
+A target adopted before split work begins covers every root, and its specification goals must
+already hold. Otherwise harvest again (§6.3 allows that until split work begins). A target
+adopted later covers the roots of the waves grown after it.
+
+### 17.2 Goals
+
+All goals are computed from class files by `quality.py`, `architecture.py` and `target.py`. No
+goal involves judgment.
+
+| goal | what it measures | default budget |
+|---|---|---|
+| `live_cc` | cyclomatic complexity of every method the published API can reach, each counted once | original |
+| `max_cc` | the most complex live method | original |
+| `classes` | top-level classes with live code | none |
+| `forwarders` | live non-API methods whose whole body passes one call on | 0 |
+| `clone_groups` | live methods with the same opcodes and callees, or ≥ 80% shared 5-opcode shingles | 0 |
+| `lcom4_over_1` | live classes with instance fields whose methods fall into unrelated groups (LCOM4) | original |
+| `old_live_cc` | live complexity still in the original's code (exceptions and `keep_old` aside) | 0 |
+| `entries_costlier` | boundary entries whose cost (§16.10) grew more than `entry_growth` over the original | 0 |
+| `api_removed` | published members of the original that are no longer published (`drop_api` aside) | 0 |
+| `api_unbound` | published members that are neither an entry nor an observer, with no stated reason | 0 |
+| `modules` | dependencies the target's `may_use` forbids, and live classes in no module | 0 |
+| `thin_entries` | covered entries with fewer than `min_nonfree` (5) pinned cases on the original | 0 |
+| `free_heavy` | covered entries whose free share exceeds `max_free_share` (0.5) | 0 |
+
+"Published" means public, or protected in a non-final class, in an exported public class.
+"Live" is the class-hierarchy closure of the published API (§16.10), plus the JDK's callbacks
+(`toString`, `compareTo`, `run`, ...) on every class the live code makes.
+
+Dead code is not a goal on the hybrid. A hybrid always keeps old code behind its frontier. The
+clean assembly (§17.7) prunes it.
+
+### 17.3 The gate and the loop
+
+**Gate `target`.** In a run with a target, this gate runs at every split and every leaf, right
+after gate `architecture`. It runs again on replay. A step is rejected if:
+
+* it takes a met design goal past its budget, or
+* it moves an unmet goal further from its budget.
+
+This replaces the per-entry ratchet's blind spot: a first refactoring that makes the design worse
+is now stopped too.
+
+**`decide` once no node is open.**
+
+* **done**: every goal is met.
+* **improve** (exit 10): goals are still unmet. `next` lists them with examples and the gap. The
+  gap is the sum, over unmet goals, of how far each is over its budget, relative to that budget.
+  The agent starts a round toward one unmet goal, in one of two ways:
+  * `architect reopen <leaf> --goal G`: the leaf becomes open again with its code as its
+    implementation, so it can be implemented again or split. Grades stay.
+  * `architect revisit <node> --goal G --why ...`: the split is withdrawn, becomes a nogood, and is
+    proposed again.
+
+  Each round is charged to the target's `rounds`, not to a contract's budget, and the log records
+  the gap the round started from.
+* **plateau** (exit 12): the run stops, with the remaining gaps, when either:
+  * the last two rounds both ended with a gap at least as large as the one they started from, or
+  * the rounds are used up.
+
+The loop is deterministic. The gap and the decision are pure functions of the state, so a replay
+reproduces them byte for byte.
+
+**`architect audit`.** It gives every goal of the target (or of the default target) on the
+current hybrid, the original's and the hybrid's measures, and per-entry case counts. CI appends
+it to every pull request's summary, next to `architect metrics`. It is a report, not a gate.
+
+### 17.4 Candidate splits (`architect candidates <node>`)
+
+The split is judgment. What it is chosen from can be computed (`candidates.py`):
+
+* **kernel**: the methods most of the node's entries run.
+* **clusters**: groups of entries that run the same code once the kernel is set aside.
+  Average-link clustering is applied to the Jaccard similarity of their closures, with
+  deterministic tie-breaks.
+* **state**: per cluster, the static fields it writes and reads, and which clusters share them.
+* **clones**: groups of repeated code under the node.
+
+On Commons CLI's N7, for example, it separates the help printers (C12, complexity 105) from the
+wrapping code (C13, 35) and lists 20 trivial accessor clusters. The agent picks among these and
+names them, instead of reading the old code to find them.
+
+### 17.5 Smaller soundness fixes
+
+* **Vacuity.** A sample is vacuous when no admitted case is pinned, i.e. `ok + failed == 0`. That
+  covers roots at harvest and extension, and entries of child contracts. Before this change, all
+  `free` passed. No merged run had such a root or entry.
+* **Recipe crashes.** When building a case's arguments throws (an oracle's recipe calls the
+  program under test), the harness records a failed case, `FAIL:building the arguments threw`.
+  The same holds when an observer throws while the outcome is encoded. Before this change, either
+  one stopped the whole harness.
+* **CI.** The unit tests, the model gate's tests, and one full state check per run directory now
+  run as parallel jobs. The Commons Math unit test stops after N2, because the state check
+  replays the rest. Caches fall back to any earlier entry, since every one is content-keyed
+  inside. `javac -version`, `javap -version` and `javap` per class file are asked once per
+  process.
+
+### 17.6 Where an LLM is still needed, and why
+
+1. **What a root pins and what it leaves free.** Telling intent from accident needs judgment. The
+   goals above bound how much may be left free.
+2. **Object recipes**, where the API needs a construction sequence.
+3. **The target design and each split.** Which concepts the code should have is a design choice.
+   `candidates` computes what it is chosen from, and the goals check the result.
+4. **Child contracts and their oracles.** These are specifications of new interfaces, with no
+   original to compare them to.
+5. **Leaf code.**
+6. **Diagnosis** when `explain` says `unknown`.
+7. **Lean statements and proofs**, once jvm2lean supports them.
+
+Everything else is code: the order of nodes, budgets, approvals, the gates, the goals, the stop
+rule, and the analysis behind a split.
+
+### 17.7 Next (planned, not yet built)
+
+* **Mutation adequacy of the roots** (`architect adequacy`). Seeded source mutants of the
+  original are run against the root oracles and the comparison. The review's sample killed 12 of
+  15 mutants, 5 of them by oracles alone. The kill rate becomes a target goal.
+* **The original test suite as gate `tests`** on every hybrid.
+* **Deterministic scaffolding.** Entries, types, exceptions, observers, domains and evidence
+  candidates come from javap and the Javadoc. Root cases are recorded from the original tests,
+  and child cases from the calls the glue makes, so the LLM writes only the judgment in §17.6.
+* **`architect assemble` and `check-tree`.** These build the clean standalone tree from a
+  finished run (no scaffolding, unreachable non-API code pruned, forwarders inlined,
+  reproducible). The tree is then checked with:
+  * the original tests;
+  * every root and node case;
+  * the target's goals;
+  * generated per-leaf tests;
+  * OpenClover branch coverage and PIT mutation score (both Apache-2.0).

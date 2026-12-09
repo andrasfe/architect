@@ -594,8 +594,16 @@ def summarize(cases, results, seed, generator):
             fails.append({"entry": c[1], "args": [str(dec_value(a)) if a[0] in "SNIJ" else a for a in c[2:]],
                           "outcome": outcome, "value": str(dec_value(value)), "identity": ident, "reason": verdict[5:]})
     sample = {"generator": generator, "seed": seed, "cases": len(cases), "satisfied_pre": ok + free + len(fails)}
+    # what a sample pins: admitted cases whose outcome the contract decides. A free case is
+    # admitted but decides nothing, and is not compared with the original either, so a
+    # contract whose admitted cases are all free checks nothing at all (vacuous, §7.2)
     return {"status": "refuted" if fails else "pass", "sample": sample, "ok": ok, "free": free, "vacuous": pre,
             "counterexamples": fails[:5], "failures": len(fails)}
+
+
+def pinned(summary):
+    """Admitted cases whose outcome the contract decides (ok or failed, not free)."""
+    return summary["ok"] + summary["failures"]
 
 
 def free(original, now):

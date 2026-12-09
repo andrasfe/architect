@@ -143,11 +143,22 @@ jobs:
             --base "origin/${{ github.base_ref || github.event.repository.default_branch }}"
       - name: architecture report (rules and metrics against the original)
         if: always()
+        env:
+          ARCHITECT_CACHE: ${{ github.workspace }}/.cache-architect
         run: |       # the run's own cache, which the state check above has filled: seconds, not minutes
           mkdir -p architecture-report
           if [ -f "${{ matrix.dir }}/tree.lock" ]; then
             python3 -m architect --run "${{ matrix.dir }}" metrics --title "${{ matrix.dir }}" \
               --markdown "$GITHUB_STEP_SUMMARY" --out "architecture-report/${{ steps.name.outputs.name }}.json" > /dev/null
+          fi
+      - name: target audit (every goal of the run's target design, or the default one; a report, not a gate)
+        if: always()
+        env:
+          ARCHITECT_CACHE: ${{ github.workspace }}/.cache-architect
+        run: |      # unmet goals are normal while a run is under way: gate target holds every step to them
+          if [ -f "${{ matrix.dir }}/tree.lock" ]; then
+            python3 -m architect --run "${{ matrix.dir }}" audit --title "${{ matrix.dir }}" \
+              --markdown "$GITHUB_STEP_SUMMARY" --out "architecture-report/${{ steps.name.outputs.name }}-audit.json" > /dev/null || true
           fi
       - uses: actions/upload-artifact@v4
         if: always()

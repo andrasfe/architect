@@ -10,6 +10,7 @@
     budget.json       re-decompositions and revisits per contract, and the limit
     nodes/<id>/       frozen contract, glue, implementation, proposals and their check results
     hybrids/<k>.json  the class set of hybrid k and the result of every gate on it
+    targets/T<k>.json the target designs adopted, in order (target.py; only ever stricter)
     runlog.jsonl      append-only log of every step
     .cache/           downloads and build products (not committed; reproducible)
 """
@@ -30,6 +31,7 @@ class Run:
         # during a replay: the roots, entries and other boundary items (types, exceptions,
         # observers) a later `extend` adds, which are not there yet at the step replayed
         self.hidden_roots, self.hidden_entries, self.hidden_boundary = set(), set(), {}
+        self.hidden_targets = set()      # target files (targets/T<k>.json) a later step adopts
 
     def p(self, *parts):
         return os.path.join(self.dir, *parts)

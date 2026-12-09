@@ -1209,3 +1209,68 @@ public class A {
         m, _, _ = self._model(orig, hyb, tree)
         self.assertEqual(m.changed["p.A"], {"f()I"})     # g's A$2 became A$1, same code
         self.assertEqual(m.new, set())
+
+
+class Quality(unittest.TestCase):
+    """quality.py and target.py on small compiled classes: the published API, dead code,
+    forwarders, clones, LCOM4, and the target's rules (validation, only stricter, ratchet)."""
+    _compile, setUp, tearDown = Architecture._compile, Architecture.setUp, Architecture.tearDown
+
+    SRC = {
+        "p.Api": """package p;
+public class Api {
+    private int a, b;
+    public int sumA(int[] xs) { int s = 0; for (int x : xs) { if (x > 0) s += x; else s -= x; } a = s; return Help.twice(s); }
+    public int sumB(int[] ys) { int t = 0; for (int y : ys) { if (y > 0) t += y; else t -= y; } a = t; return Help.twice(t); }
+    public int getB() { return b; }
+    protected int fwd(int x) { return Help.twice(x); }
+    private int unused(int x) { return x > 3 ? x : -x; }
+    int pass(int x) { return Help.twice(x); }
+    public int usesPass(int x) { return pass(x) + 1; }
+}""",
+        "p.Help": """package p;
+final class Help {
+    static int twice(int x) { return x + x; }
+    static int never(int x) { if (x > 1) return 1; return 0; }
+}""",
+        "p.Gone": """package p;
+class Gone { int f() { return 1; } }""",
+    }
+
+    def test_measures(self):
+        from architect import architecture, quality
+        out = self._compile(self.d, self.SRC)
+        ix = concerns.index(self.cache, out)
+        cc = architecture.cc_index(self.cache, out)
+        acc = quality.class_access(self.cache, out)
+        m = quality.measure(ix, cc, lambda c: architecture._code(self.cache, out, c), acc)
+        self.assertIn("p.Api.fwd(I)I", m["api_methods"])               # protected in a non-final class
+        self.assertNotIn("p.Help.twice(I)I", m["api_methods"])         # Help is not public
+        self.assertIn("p.Api.unused(I)I", m["dead_methods"])
+        self.assertIn("p.Help.never(I)I", m["dead_methods"])
+        self.assertIn("p.Gone", m["dead_classes"])
+        self.assertEqual(m["forwarders"], ["p.Api.pass(I)I"])          # fwd is API, so not counted
+        self.assertEqual(m["clones"], [["p.Api.sumA([I)I", "p.Api.sumB([I)I"]])
+        self.assertEqual(m["lcom4"]["over_1"], ["p.Api"])               # getB shares nothing with the rest
+        removed = quality.compare_api(m, dict(m, api_methods=[x for x in m["api_methods"] if "getB" not in x]))
+        self.assertEqual(removed, ["p.Api.getB()I"])
+
+    def test_target_rules(self):
+        from architect import target
+        self.assertEqual(target.validate({}), [])
+        self.assertTrue(target.validate({"budgets": {"nosuch": 1}}))
+        self.assertTrue(target.validate({"modules": {"a": {"classes": ["x.*"], "may_use": ["b"]},
+                                                     "b": {"classes": ["y.*"], "may_use": ["a"]}}}))   # a cycle
+        self.assertTrue(target.validate({"drop_api": {"x.Y.z()V": ""}}))                         # no reason
+        a = target.normalized({"budgets": {"live_cc": 100}, "rounds": 3})
+        self.assertEqual(target.looser(a, target.normalized({"budgets": {"live_cc": 90}, "rounds": 3})), [])
+        self.assertTrue(target.looser(a, target.normalized({"budgets": {"live_cc": 110}, "rounds": 3})))
+        self.assertTrue(target.looser(a, target.normalized({"budgets": {"live_cc": 100}, "rounds": 3,
+                                                            "keep_old": ["p.X"]})))
+        before = target.goals({"live_cc": (90, 100, []), "clone_groups": (2, 0, ["x"])})
+        self.assertEqual(target.ratchet(before, target.goals({"live_cc": (95, 100, []), "clone_groups": (1, 0, [])})), [])
+        self.assertEqual(len(target.ratchet(before, target.goals({"live_cc": (101, 100, []), "clone_groups": (3, 0, [])}))), 2)
+        self.assertEqual(target.gap(before), 2)
+        sv = target.spec_values(target.normalized({}), {"e1": {"ok": 2, "free": 0, "pre": 0, "fail": 0},
+                                                       "e2": {"ok": 9, "free": 30, "pre": 0, "fail": 0}}, ["e1", "e2"])
+        self.assertEqual((sv["thin_entries"][0], sv["free_heavy"][0]), (1, 1))

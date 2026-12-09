@@ -134,6 +134,44 @@ Rules, checked by `grow` (nothing changes if one fails):
 
 The new roots become the contract of a new open child of N0, which `next` then lists.
 
+## target: the design the run must reach (`architect target FILE`, DESIGN.md §17)
+
+Write it once, right after the harvest, before the first split. It is where the design is
+decided. Everything in it is then checked by code.
+
+```json
+{
+  "_doc": "why this design",
+  "modules": {"model": {"classes": ["org.x.Option*", "org.x.Names"]},
+              "parse": {"classes": ["org.x.*Parser", "org.x.Tokens"], "may_use": ["model"]}},
+  "budgets": {"live_cc": 600, "classes": 24, "max_cc": 15},
+  "keep_old": ["org.x.OptionBuilder"],
+  "drop_api": {"org.x.Parser.processOption(Ljava/lang/String;Ljava/util/ListIterator;)V": "protected hook of a deprecated parser"},
+  "unbound": {"org.x.*Exception.<init>*": "made by the parsers; observed through getMessage"},
+  "rounds": 6
+}
+```
+
+Unlisted budgets take their defaults: no worse than the original for `live_cc`, `max_cc` and
+`lcom4_over_1`, and 0 for forwarders, clone groups, old live code, costlier entries, removed or
+unbound API, module violations, thin entries and free-heavy entries. `architect audit` shows each
+goal now. A later target may only be stricter.
+
+* **Before a split,** run `architect candidates <node>`. It lists the kernel (code most entries
+  run), clusters of entries that run the same code, the static state each cluster shares, and
+  clone groups. Pick among these and name the children. Give each clone group, and each piece of
+  shared state, one home.
+* **Gate target** rejects a split or leaf that makes a goal worse: a met goal that is no longer
+  met, or an unmet goal that moves further from its budget. Read the goal and the examples it
+  names.
+* **When `next` says `improve`,** start one round toward one unmet goal, then propose again.
+  * `architect reopen <leaf> --goal G` lets you implement the leaf again, or split it.
+  * `architect revisit <node> --goal G --why TEXT` withdraws a split, so you can propose a deeper
+    or different one.
+  * A goal about the API or about thin specifications needs a wave instead (`grow`).
+* **When `next` says `plateau`,** two rounds in a row gained nothing, or the rounds ran out.
+  Report the unmet goals and stop.
+
 ## prove, formalise
 
 Both need Lean and jvm2lean features that are not there yet (`architect capabilities`).

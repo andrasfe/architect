@@ -71,7 +71,13 @@ public final class Main {
     static String runCase(String[] f, Oracle oracle) throws Exception {
         String entry = f[1];
         Object[] args = new Object[f.length - 2];
-        for (int i = 2; i < f.length; i++) args[i - 2] = decode(f[i], oracle);
+        try {
+            for (int i = 2; i < f.length; i++) args[i - 2] = decode(f[i], oracle);
+        } catch (Throwable e) {
+            // the arguments are built by the program under test (an oracle's recipe calls its
+            // constructors): a version that breaks them fails this case, not the whole run
+            return "-\t-\t-\tFAIL:" + ("building the arguments threw " + e).replace('\t', ' ').replace('\n', ' ');
+        }
         Method m = resolve(entry);
         Object[] box = new Object[4];
         Oracle o = oracle;
@@ -117,7 +123,8 @@ public final class Main {
             throw new Diverged();
         }
         if (box[3] != null) {
-            throw new IllegalStateException("encoding the outcome: " + box[3], (Throwable) box[3]);
+            // an observer of the version under test threw while its result was encoded
+            return "-\t-\t-\tFAIL:" + ("encoding the outcome threw " + box[3]).replace('\t', ' ').replace('\n', ' ');
         }
         return (String) box[2];
     }
