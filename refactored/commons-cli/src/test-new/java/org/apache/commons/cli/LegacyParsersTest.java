@@ -311,6 +311,13 @@ public class LegacyParsersTest {
     }
 
     @Test
+    public void posixParserKeepsAnUnknownShortTokenWholeWhenStopping() throws ParseException {
+        final Options options = new Options().addOption("a", false, "");
+        assertEquals(Arrays.asList("-z", "x"),
+                new PosixParser().parse(options, new String[] {"-z", "x"}, true).getArgList());
+    }
+
+    @Test
     public void posixParserRejectsAShortTokenThatOnlyStartsALongName() throws ParseException {
         final Options options = new Options().addOption(Option.builder().longOpt("zeta").build());
         try {

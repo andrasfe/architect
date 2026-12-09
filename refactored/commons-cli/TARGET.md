@@ -56,7 +56,7 @@ The first plan had more parts, but measurement and review showed them to be wors
 Goals 1-10 are met. `tools/quality.py --survivors` lists the 13 surviving mutants:
 
 * two are returns after calls that always throw in 1.4 (`TypeHandler.createDate`, `createFiles`), never reached;
-* the other 11 no test tells apart. Some are equivalent, for example `token.length() == 2` in `PosixParser.processToken` (an unknown two-character token reaches the same result through `burstToken`); others matter only to subclasses that override getters or hooks, for example `rest.length() > width` in `renderWrappedText`, kept because 1.4 has them.
+* the other 11 no test tells apart: conditions whose other outcome led to the same result on every input the reviews tried (not proven equivalent), or that matter only to subclasses that override getters or hooks, for example `rest.length() > width` in `renderWrappedText`, kept because 1.4 has it.
 
 Review round 17 turned five earlier survivors into tests (`Required.update`, `Option.equals`/`hashCode`, `PosixParser`, `DefaultParser`).
 
