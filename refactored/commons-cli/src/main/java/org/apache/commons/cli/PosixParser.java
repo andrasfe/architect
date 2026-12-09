@@ -62,7 +62,8 @@ public class PosixParser extends Parser
      *  entry to the list of processed tokens and set the current {@link Option}
      *  member.  If it is not a valid id and <code>stopAtNonOption</code>
      *  is true, then the remaining entries are copied to the list of
-     *  processed tokens.  Otherwise, the current entry is ignored.</li>
+     *  processed tokens.  Otherwise, the entry is added as it is (and
+     *  later rejected as unrecognized).</li>
      *  <li>if the current <code>arguments</code> entry is more than two
      *  characters in length and the first character is "<b>-</b>" then
      *  we need to {@link PosixParser#burstToken(String, boolean) burst}
@@ -159,10 +160,11 @@ public class PosixParser extends Parser
     }
 
     /**
-     * Adds the special token "<b>--</b>" and the current <code>value</code>
-     * to the processed tokens list, then all the remaining arguments, when
-     * stopping at the first non-option and no option before takes a value;
-     * otherwise just the value.
+     * Adds the current <code>value</code> to the processed tokens list. When
+     * stopping at the first non-option and the last option takes no value, it
+     * first adds the special token "<b>--</b>" and makes
+     * {@link #flatten(Options, String[], boolean) flatten} copy the remaining
+     * arguments unprocessed.
      */
     private void processNonOptionToken(final String value, final boolean stopAtNonOption)
     {

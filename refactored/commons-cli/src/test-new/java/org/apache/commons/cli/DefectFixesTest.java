@@ -28,7 +28,7 @@ import org.junit.Test;
 /**
  * 1.4 defects fixed on purpose (README.md, "Behaviour"). These tests fail on 1.4.
  */
-public class FixedBehaviourTest {
+public class DefectFixesTest {
     @Test
     @SuppressWarnings("deprecation")
     public void aPosixParserKeepsNoStateBetweenParses() throws ParseException {

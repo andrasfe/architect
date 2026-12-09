@@ -39,9 +39,9 @@ methods. These sources confirm it:
 
 * the 1.4 suite;
 * 16,904 root cases with 0 differences from 1.4;
-* four rounds of independent differential reviews, together about 4.5 million random comparisons against the 1.4 jar. They covered object reuse across parses, colliding keys and subclasses overriding every protected method.
+* five rounds of independent differential reviews, together about 5 million random comparisons against the 1.4 jar. They covered object reuse across parses, colliding keys and subclasses overriding every protected method.
 
-Two 1.4 defects are fixed on purpose. `FixedBehaviourTest` pins both, and its tests fail on 1.4:
+Two 1.4 defects are fixed on purpose. `DefectFixesTest` pins both, and its tests fail on 1.4:
 
 * `-=value` given to `DefaultParser` is an unrecognized option. 1.4 threw `StringIndexOutOfBoundsException`.
 * A reused `PosixParser` keeps nothing from its previous parse. 1.4 kept the last option, which changed how `-ab` was burst in the next parse.
@@ -53,9 +53,9 @@ differently.
 ## Tests
 
 * `src/test`: the original 1.4 suite, unchanged.
-* `src/test-new`: about 90 tests.
+* `src/test-new`: about 100 tests.
   * The `*BehaviourTest`, `LegacyParsersTest` and `ModelTest` classes state public behaviour. They also pass on 1.4 (`tools/new_tests_on_original.sh`), so they pin 1.4's behaviour rather than the refactoring's.
   * `TokensTest`, `RequiredTest` and `DefaultsTest` test the new parts directly.
-  * `FixedBehaviourTest` covers the two fixes above.
+  * `DefectFixesTest` covers the two fixes above.
 
 Licence: Apache License 2.0, as the original (`LICENSE.txt`, `NOTICE.txt`).

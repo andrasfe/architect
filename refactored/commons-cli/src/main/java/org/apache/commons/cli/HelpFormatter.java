@@ -862,7 +862,7 @@ public class HelpFormatter
     }
 
     /**
-     * Render the specified text and return the rendered Options
+     * Render the specified text and return the rendered text
      * in a StringBuffer: each line at most <code>width</code> wide and
      * right-trimmed, later lines indented by <code>nextLineTabStop</code>
      * spaces (one when that is not below the width). Where a line breaks
@@ -873,7 +873,7 @@ public class HelpFormatter
      * @param nextLineTabStop The position on the next line for the first tab.
      * @param text The text to be rendered.
      *
-     * @return the StringBuffer with the rendered Options contents.
+     * @return the StringBuffer with the rendered text.
      */
     protected StringBuffer renderWrappedText(StringBuffer sb, int width,
                                              int nextLineTabStop, String text)
@@ -933,8 +933,8 @@ public class HelpFormatter
     /**
      * Finds the next text wrap position after <code>startPos</code> for the
      * text in <code>text</code> with the column width <code>width</code>.
-     * A new line or a tab within the first <code>width</code> characters of the
-     * text wraps right after it. Otherwise the wrap point is the last space,
+     * A new line or a tab at an index of at most <code>width</code> (counted
+     * from the start of the text) wraps right after it. Otherwise the wrap point is the last space,
      * \n or \r between startPos and startPos+width (inclusive) that lies after
      * startPos; if there is none, it is startPos+width.
      *

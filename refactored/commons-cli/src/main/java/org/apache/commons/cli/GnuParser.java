@@ -37,7 +37,7 @@ public class GnuParser extends Parser
      *   the <code>arguments</code> entry <b>AND</b> an {@link Option}
      *   does not exist for the whole <code>argument</code> then
      *   add the first character as an option to the processed tokens
-     *   list e.g. "-D" and add the rest of the entry to the also.</li>
+     *   list e.g. "-D" and add the rest of the entry to it as well.</li>
      *   <li>Otherwise just add the token to the processed tokens list.</li>
      * </ol>
      *
@@ -51,13 +51,13 @@ public class GnuParser extends Parser
     protected String[] flatten(Options options, String[] arguments, boolean stopAtNonOption)
     {
         final List<String> tokens = new ArrayList<String>();
-        boolean rest = false;
+        boolean eatTheRest = false;
         for (int i = 0; i < arguments.length; i++)
         {
             final String arg = arguments[i];
             if ("--".equals(arg))
             {
-                rest = true;
+                eatTheRest = true;
                 tokens.add("--");
             }
             else if ("-".equals(arg))
@@ -87,7 +87,7 @@ public class GnuParser extends Parser
                 }
                 else
                 {
-                    rest = stopAtNonOption;
+                    eatTheRest = stopAtNonOption;
                     tokens.add(arg);
                 }
             }
@@ -95,7 +95,7 @@ public class GnuParser extends Parser
             {
                 tokens.add(arg);
             }
-            if (rest)
+            if (eatTheRest)
             {
                 for (i++; i < arguments.length; i++)
                 {
