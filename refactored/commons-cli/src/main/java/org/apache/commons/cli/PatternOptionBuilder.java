@@ -132,18 +132,15 @@ public class PatternOptionBuilder
         boolean required = false;
         Class<?> type = null;
         // a character that is not a code names the next option; the codes after it describe it
-        for (int i = 0; i <= pattern.length(); i++)
+        for (int i = 0; i < pattern.length(); i++)
         {
-            final boolean end = i == pattern.length();
-            final char ch = end ? ' ' : pattern.charAt(i);
-            if (end || !isValueCode(ch))
+            final char ch = pattern.charAt(i);
+            if (!isValueCode(ch))
             {
+                // codes before the first name describe that first option
                 if (opt != ' ')
                 {
-                    final Option option = new Option(String.valueOf(opt), null, type != null, null);
-                    option.setRequired(required);
-                    option.setType(type);
-                    options.addOption(option);
+                    options.addOption(option(opt, required, type));
                     required = false;
                     type = null;
                 }
@@ -158,6 +155,19 @@ public class PatternOptionBuilder
                 type = (Class<?>) getValueClass(ch);
             }
         }
+        if (opt != ' ')
+        {
+            options.addOption(option(opt, required, type));
+        }
         return options;
+    }
+
+    /** The option a pattern describes: a value when it has a type. */
+    private static Option option(final char opt, final boolean required, final Class<?> type)
+    {
+        final Option option = new Option(String.valueOf(opt), null, type != null, null);
+        option.setRequired(required);
+        option.setType(type);
+        return option;
     }
 }

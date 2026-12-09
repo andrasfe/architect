@@ -21,8 +21,10 @@ import java.io.PrintWriter;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.Iterator;
 import java.util.List;
 
 /**
@@ -573,9 +575,134 @@ public class HelpFormatter
      */
     public void printUsage(PrintWriter pw, int width, String app, Options options)
     {
-        final String line = new StringBuilder(getSyntaxPrefix()).append(app).append(' ')
-                .append(Usage.items(options, getOptionComparator(), getArgName(), getLongOptSeparator())).toString();
-        printWrapped(pw, width, line.indexOf(' ') + 1, line);
+        // initialise the string buffer
+        StringBuffer buff = new StringBuffer(getSyntaxPrefix()).append(app).append(" ");
+
+        // create a list for processed option groups
+        Collection<OptionGroup> processedGroups = new ArrayList<OptionGroup>();
+
+        List<Option> optList = new ArrayList<Option>(options.getOptions());
+        if (getOptionComparator() != null)
+        {
+            Collections.sort(optList, getOptionComparator());
+        }
+        // iterate over the options
+        for (Iterator<Option> it = optList.iterator(); it.hasNext();)
+        {
+            // get the next Option
+            Option option = it.next();
+
+            // check if the option is part of an OptionGroup
+            OptionGroup group = options.getOptionGroup(option);
+
+            // if the option is part of a group 
+            if (group != null)
+            {
+                // and if the group has not already been processed
+                if (!processedGroups.contains(group))
+                {
+                    // add the group to the processed list
+                    processedGroups.add(group);
+
+
+                    // add the usage clause
+                    appendOptionGroup(buff, group);
+                }
+
+                // otherwise the option was displayed in the group
+                // previously so ignore it.
+            }
+
+            // if the Option is not part of an OptionGroup
+            else
+            {
+                appendOption(buff, option, option.isRequired());
+            }
+
+            if (it.hasNext())
+            {
+                buff.append(" ");
+            }
+        }
+
+
+        // call printWrapped
+        printWrapped(pw, width, buff.toString().indexOf(' ') + 1, buff.toString());
+    }
+
+    /**
+     * Appends the usage clause for an OptionGroup to a StringBuffer.  
+     * The clause is wrapped in square brackets if the group is required.
+     * The display of the options is handled by appendOption
+     * @param buff the StringBuffer to append to
+     * @param group the group to append
+     * @see #appendOption(StringBuffer,Option,boolean)
+     */
+    private void appendOptionGroup(StringBuffer buff, OptionGroup group)
+    {
+        if (!group.isRequired())
+        {
+            buff.append("[");
+        }
+
+        List<Option> optList = new ArrayList<Option>(group.getOptions());
+        if (getOptionComparator() != null)
+        {
+            Collections.sort(optList, getOptionComparator());
+        }
+        // for each option in the OptionGroup
+        for (Iterator<Option> it = optList.iterator(); it.hasNext();)
+        {
+            // whether the option is required or not is handled at group level
+            appendOption(buff, it.next(), true);
+
+            if (it.hasNext())
+            {
+                buff.append(" | ");
+            }
+        }
+
+        if (!group.isRequired())
+        {
+            buff.append("]");
+        }
+    }
+
+    /**
+     * Appends the usage clause for an Option to a StringBuffer.  
+     *
+     * @param buff the StringBuffer to append to
+     * @param option the Option to append
+     * @param required whether the Option is required or not
+     */
+    private void appendOption(StringBuffer buff, Option option, boolean required)
+    {
+        if (!required)
+        {
+            buff.append("[");
+        }
+
+        if (option.getOpt() != null)
+        {
+            buff.append("-").append(option.getOpt());
+        }
+        else
+        {
+            buff.append("--").append(option.getLongOpt());
+        }
+        
+        // if the Option has a value and a non blank argname
+        if (option.hasArg() && (option.getArgName() == null || option.getArgName().length() != 0))
+        {
+            buff.append(option.getOpt() == null ? longOptSeparator : " ");
+            buff.append("<").append(option.getArgName() != null ? option.getArgName() : getArgName()).append(">");
+        }
+        
+        // if the Option is not a required option
+        if (!required)
+        {
+            buff.append("]");
+        }
     }
 
     /**
@@ -680,7 +807,12 @@ public class HelpFormatter
         for (int i = 0; i < optList.size(); i++)
         {
             final StringBuilder row = new StringBuilder(left.get(i));
-            row.append(createPadding(max - row.length())).append(dpad);
+            // createPadding may be overridden: it is asked for padding only where some is needed
+            if (row.length() < max)
+            {
+                row.append(createPadding(max - row.length()));
+            }
+            row.append(dpad);
             if (optList.get(i).getDescription() != null)
             {
                 row.append(optList.get(i).getDescription());
@@ -722,7 +854,7 @@ public class HelpFormatter
             }
             else
             {
-                b.append(option.hasLongOpt() ? getLongOptSeparator() : " ");
+                b.append(option.hasLongOpt() ? longOptSeparator : " ");
                 b.append('<').append(name != null ? name : getArgName()).append('>');
             }
         }

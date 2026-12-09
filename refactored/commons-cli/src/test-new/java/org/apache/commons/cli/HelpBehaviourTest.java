@@ -1,3 +1,21 @@
+/**
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+
 package org.apache.commons.cli;
 
 import static org.junit.Assert.assertEquals;
@@ -43,6 +61,43 @@ public class HelpBehaviourTest {
         f.setNewLine("\n");
         f.setLongOptSeparator("=");
         assertEquals(" -e\n -g,--gee\n -l,--ell=<arg>\n -s <arg>", f.renderOptions(new StringBuffer(), 80, o, 1, 2).toString());
+    }
+
+    @Test
+    public void theSeparatorIsTheFieldNotAnOverriddenGetterAndPaddingIsAskedOnlyWhereNeeded() {
+        final HelpFormatter f = new HelpFormatter() {
+            @Override
+            public String getLongOptSeparator() {
+                return "=";
+            }
+
+            @Override
+            protected String createPadding(final int len) {
+                return len == 0 ? "|" : super.createPadding(len);
+            }
+        };
+        f.setNewLine("\n");
+        final Options o = new Options().addOption(Option.builder().longOpt("file").hasArg().desc("input").build());
+        final StringWriter out = new StringWriter();
+        f.printUsage(new PrintWriter(out), 80, "app", o);
+        assertEquals("usage: app [--file <arg>]" + NL, out.toString());
+        assertEquals("|   --file <arg>   input", f.renderOptions(new StringBuffer(), 80, o, 0, 3).toString());
+    }
+
+    @Test
+    public void usageShowsAGroupOnceInComparatorOrder() {
+        final OptionGroup group = new OptionGroup().addOption(new Option("y", "y")).addOption(new Option("x", "x"));
+        final Options o = new Options().addOption("a", false, "").addOptionGroup(group).addOption("z", false, "");
+        final StringWriter out = new StringWriter();
+        new HelpFormatter().printUsage(new PrintWriter(out), 80, "app", o);
+        // 1.4 leaves a double blank where the group's second option would have come
+        assertEquals("usage: app [-a] [-x | -y]  [-z]" + NL, out.toString());
+        group.setRequired(true);
+        final StringWriter required = new StringWriter();
+        final HelpFormatter unsorted = new HelpFormatter();
+        unsorted.setOptionComparator(null);
+        unsorted.printUsage(new PrintWriter(required), 80, "app", new Options().addOptionGroup(group));
+        assertEquals("usage: app -y | -x" + NL, required.toString());
     }
 
     @Test

@@ -219,16 +219,14 @@ public abstract class Parser implements CommandLineParser
                 continue;
             }
             final String value = properties.getProperty(name);
-            // unlike DefaultParser, the Options' own option takes the value and goes into the
-            // command line; one that already holds values (its key was taken over by another
-            // option, so the parse did not clear it) keeps them, and a value that is not a
-            // String reads as null, which a value separator cannot split
+            // an option that already holds values keeps them; a property that is not a String
+            // reads as null, which a value separator cannot split
             if (opt.hasArg() && opt.getValues() == null && (value != null || !opt.hasValueSeparator()))
             {
                 opt.addValueForProcessing(value);
             }
             cmd.addOption(opt);
-            Required.update(options, opt, getRequiredOptions());
+            Required.update(getOptions(), opt, getRequiredOptions());
         }
     }
 

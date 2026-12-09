@@ -1,78 +1,61 @@
-# Commons CLI: target design
+# Commons CLI: target design and measured result
 
-The design the refactoring of Commons CLI 1.4 aims at. It is written before the splits that
-realise it. Every goal has a number that `architect metrics`, the build or a review can
-check, so "done" is decided by measurement, not by opinion.
+This file records three things for the Commons CLI 1.4 refactoring:
 
-## Constraint: the 1.4 API stays
+* the design it aims at;
+* the goals that decide when it is done;
+* where it stands now.
 
-The public and protected API of 1.4 stays, the deprecated parts too (`OptionBuilder`,
-`Parser`, `BasicParser`, `GnuParser`, `PosixParser`). The roots of `runs/commons-cli` pin its
-behaviour exactly, and the original test suite must pass unchanged. Deprecated classes become
-thin layers over the new design.
+Every goal is a number that a tool or a review round produces. `tools/measure.py` computes the
+same cost and CK metrics as `architect metrics`. It compiles both trees with the same javac, so
+1.4 counts 2,990, where the jar's bytecode gives 2,687.
 
-The exceptions are hooks that the new design no longer calls, which are removed rather than
-kept inert:
+## Constraint: the 1.4 API and its behaviour stay
 
-* `DefaultParser`'s protected fields and `handleConcatenatedOptions`;
-* `PosixParser.burstToken`.
+* The public and protected API of 1.4 stays, deprecated parts included, down to signatures, exceptions and messages.
+* A protected method that a subclass may override is still called wherever 1.4 called it. That covers `HelpFormatter`'s wrap, padding and trim hooks, `DefaultParser.handleConcatenatedOptions` and `PosixParser.burstToken`. `DefaultParser`'s protected fields still hold the parse state.
+* The 1.4 test suite passes unchanged.
+* Behaviour is identical for every caller, except two documented defect fixes (README.md, "Behaviour").
 
-`HelpFormatter`'s protected render methods stay, because tests and subclasses call them.
+## What was wrong with 1.4, and what was done
 
-## What is wrong with the original
+1. **Two parse engines with duplicated rules.** `DefaultParser` and `Parser` each kept their own copy of three things:
+   * the required-option and group bookkeeping;
+   * the rule for default properties;
+   * the token tests.
 
-1. **Four parsers, two engines, no shared code.**
-   * `DefaultParser` is a 700-line state machine whose state lives in protected fields.
-   * `Parser` (with Basic, Gnu and Posix) first rewrites the tokens (`flatten`) and then runs
-     a second loop.
-   * They duplicate the token tests, the required-option bookkeeping and the handling of
-     default properties.
-   * `PosixParser` keeps state in instance fields across calls.
-2. **Control flow by exception.** `Parser.processArgs` and `processProperties` add values
-   until `Option` throws a `RuntimeException` ("list full").
-3. **Naming rules in three places.** Valid names are in `OptionValidator`, hyphen stripping in
-   `Util`, and partial-name matching in `Options`.
-4. **Type codes in three places.** They appear in `PatternOptionBuilder.getValueClass`, in
-   `isValueCode`, and in `TypeHandler.createValue`'s if-chain.
-5. **`CommandLine` repeats the name test** in four lookups.
-6. **`HelpFormatter`** is 1,100 lines. Layout runs through overridable methods, and the usage
-   line is spread over three methods.
-7. **`OptionBuilder`** keeps a whole builder in static fields and duplicates `Option.Builder`.
+   *Done:* `Required` and `Defaults` hold the shared rules. `Tokens` holds what a token is. Both engines use them.
+2. **Control flow by exception.** `Parser.processArgs` added values until `Option` threw "list full". *Done:* it asks `acceptsArg()` first.
+3. **State leaking between calls.** `PosixParser` carried its last option into the next parse. *Done:* each flatten starts afresh. This is one of the two documented fixes.
+4. **Type codes in parallel switches.** *Done:* `PatternOptionBuilder` has one table, built from its public constants.
+5. **`HelpFormatter` rendering.** *Done:* the left column is a single method, and the redundant line-splitting reader is gone.
 
-## Target structure
+The first plan had more parts, but measurement and review showed them to be worse than 1.4:
 
-All of it stays in package `org.apache.commons.cli`, because the API and package-private
-access require it. The new classes are package-private.
+* **`Names`, `Lookup`, `LegacyTokens` and `Wrap`** made callers pay for an extra hop on every call. `Util`, `OptionValidator`, `CommandLine` and `Options` were already the right homes.
+* **`Wrap`, `Usage` and `Table`** also bypassed `HelpFormatter`'s overridable methods.
+* **`TokenParse`** (one object per parse) removed `DefaultParser`'s protected fields and its hook.
+* **Moving `OptionBuilder` onto `Option.Builder`** was dropped: `OptionBuilder`'s static fields are its API.
 
-| layer | parts | responsibility |
-|---|---|---|
-| model | `Option`, `Option.Builder`, `OptionGroup`, `Options`; `Names`; `OptionBuilder` → `Option.Builder` | options and their rules; one home for naming rules |
-| tokens | `Tokens` | what a token is (option or argument, long-name prefix, Java property, quotes) |
-| requirements | `Required` | what a parse still owes the Options (required options, group selection) |
-| engines | `TokenParse` (default); `LegacyParse` (the `Parser` loop); `LegacyTokens` (Gnu and Posix flattening as functions) | one object per parse, state in locals, not in fields of the parser |
-| defaults | `Defaults` | default properties applied after the tokens, shared by both engines, differences as parameters |
-| results | `CommandLine`, `CommandLine.Builder`; `Lookup` | the parsed result and its lookups |
-| conversion | `TypeCodes` (code → class), `Converters` (class → conversion) | one table for pattern codes, one for conversions; `TypeHandler` and `PatternOptionBuilder` delegate |
-| help | `HelpFormatter` (settings and facade); `Wrap`, `Usage`, `Table` | pure layout functions; the formatter only passes its settings |
+## Goals
 
-Dependencies point downwards only: help and engines use model, tokens, requirements and
-results; model uses nothing above it.
-
-## Goals (measured)
-
-| # | goal | measure | original | first pass | target |
+| # | goal | measure | 1.4 | now | target |
 |---|---|---|---:|---:|---:|
-| 1 | complexity callers pay | `metrics` cost, summed over re-architected entries | 2,687 | 2,873 | ≤ 2,687 |
-| 2 | no entry much costlier | entries whose cost grew by more than 10% | – | ? | 0 |
-| 3 | small classes | median WMC of new classes | 14 | 23.5 | ≤ 14 |
-| 4 | low coupling | median CBO of new classes | 2 | 1.5 | ≤ 2 |
-| 5 | no cycles | package pairs in a cycle; architecture rules | 0 | 0 | 0 |
-| 6 | no dead code | unreachable private or package members in the tree | many | some | 0 |
-| 7 | one place per rule | duplicate implementations (strip, unquote, codes, required bookkeeping) | 3-4 each | 1-2 | 1 |
-| 8 | behaviour | original suite; root cases against the original | pass; – | pass; 0 diffs | pass; 0 diffs |
-| 9 | tests reach the code | branch coverage (OpenClover, Apache-2.0) | ? | ? | ≥ 90% |
-| 10 | tests detect changes | mutation score (PIT, Apache-2.0) | ? | ? | ≥ 85% |
-| 11 | design review | independent review rounds with an actionable finding | – | – | last two: none |
+| 1 | complexity callers pay | summed cost of the 148 boundary entries | 2,990 | 2,818 | ≤ 2,990 |
+| 2 | no entry much costlier | entries more than 10% costlier than in 1.4 | – | 0 (32 cheaper) | 0 |
+| 3 | small classes | median WMC | 14 | 12 | ≤ 14 |
+| 4 | low coupling | median CBO | 2 | 2 | ≤ 2 |
+| 5 | no new cycles | class cycles (the one in 1.4, `OptionGroup` ↔ `AlreadySelectedException`, is public API) | 1 | 1 | ≤ 1 |
+| 6 | no dead code | uncalled private or package members | 2 | 0 | 0 |
+| 7 | one place per rule | implementations of the required bookkeeping, defaults rule, token tests, code table | 2 each | 1 | 1 |
+| 8 | behaviour | original suite; root cases against 1.4; differential reviews | – | pass; 0 differences in 16,904; only documented differences in about 3 million | as now |
+| 9 | tests reach the code | branch coverage (OpenClover) | – | 99.8% | ≥ 90% |
+| 10 | tests detect changes | mutation score (PIT, STRONGER) | – | 98.5% | ≥ 90% |
+| 11 | design review | independent review rounds with a MUST or SHOULD finding | – | rounds 1 and 2 found some | the last two find none |
 
-The iteration stops when every goal is met, or when two consecutive rounds improve none of
-goals 1-7 and the remaining gaps are explained here.
+Goals 1-10 are met. The surviving mutants fall into two groups:
+
+* conditions that matter only when a subclass overrides a hook (for example `rest.length() > width` in `renderWrappedText`), so they stay;
+* returns after calls that always throw in 1.4 (`createDate`, `createFiles`).
+
+Goal 11 decides when this is finished: review rounds continue until two in a row find nothing.
