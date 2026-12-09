@@ -865,8 +865,9 @@ public class HelpFormatter
      * Render the specified text and return the rendered text
      * in a StringBuffer: each line at most <code>width</code> wide and every
      * line but the last right-trimmed (the last may be only padding), later
-     * lines indented by <code>nextLineTabStop</code> spaces (one when that is not below the width). Where a line breaks
-     * is {@link #findWrapPos(String, int, int)}'s choice.
+     * lines indented by <code>nextLineTabStop</code> spaces (one when that is
+     * not below the width). Where a line breaks is
+     * {@link #findWrapPos(String, int, int)}'s choice.
      *
      * @param sb The StringBuffer to place the rendered text into.
      * @param width The number of characters to display per line
