@@ -2858,3 +2858,52 @@ Reviews of a tree then count only findings that a check could fail on (MUST) and
 about code; wording of hand-written prose is reviewed once, separately, and does not reset the stop
 rule.
 
+### 17.12 In-place leaves, and revisits that leave settled entries alone
+
+Re-running Commons CLI with the design evolving over measured rounds showed that the best design
+found by hand could not be expressed in a run. A split could only replace whole bodies of
+interface entries (glue) or move code into new classes that may not use old code, so every design
+a run could hold was an extraction design. Extraction adds indirection and tends to stop calling
+overridable hooks. The run's design came out at entry cost 3,176 with 5 hooks bypassed. The clean
+tree, which edits inside the original classes, came out at 2,913 with none bypassed. The original
+is 2,990.
+
+**In-place leaf.** A leaf's sources may now replace whole classes of the original. The node owns
+those classes and may change them freely inside: it may add, change and remove private and
+package members. Gate **leaf-shape** holds it to everything that others can see:
+
+* every public and protected method and field of the original stays: same signature and
+  static-ness, no less visible, not newly final or abstract. No new abstract method is added.
+* The class keeps its superclass, interfaces, kind and class modifiers.
+* Every class of the original under an owned file is produced again, so no stale nested class
+  loads from the jar.
+* Constants other classes may have inlined keep their values. A Serializable class keeps its
+  `serialVersionUID` and its non-transient fields.
+* Code outside the owned classes, old or new, resolves every member it uses the same way
+  (static-ness, access).
+* Subclasses outside the leaf override exactly the methods they overrode before.
+* Boundary entries on owned classes that belong to other nodes keep the bytecode of everything
+  they run inside the owned classes. This is compared with the original recompiled by the same
+  javac.
+* No other node depends on an owned class by contract. It is not a type in another node's
+  interface (ancestors and descendants aside), no other node's glue rewrites it (the glue gate
+  checks this from the other side too), no other node produces it, and no settled entry that
+  other code calls runs it.
+* the usual leaf rule still applies: the code uses only the JDK, its own classes, the types in its
+  interface and settled entries.
+
+Roots, end-to-end, architecture, the ratchet and gate target (including `hooks_bypassed`) apply
+as for any leaf. `reopen --goal` can then improve the leaf in rounds.
+
+**Revisits.** Withdrawing a split used to be refused whenever new code outside it called an entry
+settled by one of its ancestors. That is too strict when the entry's code cannot reach the
+withdrawn subtree. Now such an entry stays settled if its closure in the current hybrid names no
+class of the subtree's new code and no class in the subtree's interfaces. "Names" covers calls,
+fields and types in descriptors, so a JDK callback on such an object (`toString`, `compare`)
+keeps it unsettled.
+
+**Trial.** On a copy of the Commons CLI run: `revisit N7` (HelpFormatter; it was refused before
+this change). Then N7's leaf became the clean tree's `HelpFormatter.java`. It passed every gate,
+including jvm2lean's model gate. Summed entry cost went from 2,873 to 2,839, and entries costlier
+than the original from 37 to 25.
+

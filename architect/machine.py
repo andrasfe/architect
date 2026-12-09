@@ -9,6 +9,7 @@ decision (a signed commit), or the budget is spent.
 import os
 import re
 import shutil
+import subprocess
 
 from architect import architecture, canon, concerns, gates, grades, hotspot, jvm2lean, model, target
 from architect.state import ROOT_NODE, Run
@@ -1490,6 +1491,10 @@ def _glue_gate(run, ins, tree, nid, classes):
         owner, m = gates.method_key(sig)
         entries.setdefault(owner, set()).add(m)
     own = {run.p(x) for x in n["glue"]["sources"]}
+    for oid, on in sorted(tree["nodes"].items()):
+        if oid != nid and on["status"] == "leaf":
+            for cls in set(n["glue"].get("rewrites", {})) & set(on["impl"].get("classes", [])):
+                v.append(f"{cls}: owned by {oid}'s in-place leaf; {nid}'s glue may not rewrite it")
     for cls in sorted(n["glue"].get("rewrites", {})):
         plan = _base_plan(run, tree, nid, cls, own)
         base, _ = hotspot.compile_hybrid(run.cache, ins["jar"], ins["sources"], plan)
@@ -1532,7 +1537,180 @@ def _leaf_gate(run, ins, tree, nid, classes):
     r = gates.references_only(run.cache, classes, produced, allowed, what="a leaf",
                               entry=_entry_check(run, ins, run.tree(), classes, cand))
     v += r["violations"]
-    return {"status": "fail" if v else "pass", "violations": v, "uses": {e: cand[e]["node"] for e in r["uses"]}}
+    owned = sorted(c for c in produced if os.path.exists(os.path.join(ins["classes"], c.replace(".", os.sep) + ".class")))
+    if owned:
+        v += _in_place(run, ins, tree, nid, classes, owned, produced)
+    return {"status": "fail" if v else "pass", "violations": v, "uses": {e: cand[e]["node"] for e in r["uses"]},
+            **({"owns": owned} if owned else {})}
+
+
+_VIS = {"public": 3, "protected": 2, "private": 0}
+
+
+def _vis(flags):
+    return next((_VIS[f] for f in flags if f in _VIS), 1)
+
+
+def _constants(classes_dir, cls):
+    """{field: value} of the static final constants of a class (javap -constants)."""
+    path = os.path.join(classes_dir, cls.replace(".", os.sep) + ".class")
+    r = subprocess.run(["javap", "-constants", "-p", path], capture_output=True, text=True)
+    out = {}
+    for line in r.stdout.splitlines():
+        m = re.match(r"\s+.*\bstatic final\b.*?(\w+) = (.*);$", line)
+        if m:
+            out[m.group(1)] = m.group(2)
+    return out
+
+
+def _resolve(ix, owner, name, desc, field):
+    """The (class, flags) declaring a member as the JVM resolves it from owner, or None."""
+    for x in [owner] + concerns._supers(ix, owner):
+        c = ix.get(x)
+        if c is None:
+            continue
+        if field:
+            f = c["fields"].get(name)
+            if f is not None and f[1] == desc:
+                return x, f[0]
+        else:
+            m = c["methods"].get(name + desc)
+            if m is not None:
+                return x, m["flags"]
+    return None
+
+
+def _in_place(run, ins, tree, nid, classes, owned, produced=()):
+    """An in-place leaf (DESIGN.md §17.12): its sources replace whole classes of the original,
+    which it may edit freely inside. What anything outside can see or rely on stays (each rule
+    is listed in §17.12)."""
+    v = []
+    o_ix = concerns.index(run.cache, ins["classes"])
+    h_ix = concerns.index(run.cache, classes)
+    p_ix = dict(o_ix)
+    p_ix.update(h_ix)                          # the hybrid program: changed classes over the jar
+    own = set(owned)
+    tops = {architecture.top(c) for c in owned}
+    # 1. every original class of an owned file is replaced, so no stale nested class loads
+    stale = sorted(c for c in o_ix if architecture.top(c) in tops and c not in set(produced) | own)
+    v += [f"{c}: a class of the original under an owned class, not produced by the leaf (the jar's copy would "
+          "still load)" for c in stale]
+    o_acc, n_acc = target.quality.class_access(run.cache, ins["classes"]), target.quality.class_access(run.cache, classes)
+    for c in owned:
+        a, b = o_ix[c], h_ix.get(c)
+        if b is None:
+            v.append(f"{c}: owned but not produced")
+            continue
+        if a["super"] != b["super"] or set(a["interfaces"]) - set(b["interfaces"]) or a["kind"] != b["kind"]:
+            v.append(f"{c}: its supertypes or kind changed (an in-place leaf keeps the class's place in the type hierarchy)")
+        fa, fb = o_acc.get(c, 0), n_acc.get(c, 0)
+        if (fa ^ fb) & 0x0001 or (fb & ~fa) & (0x0010 | 0x0400):
+            v.append(f"{c}: its class modifiers changed (public, final or abstract)")
+        for sig, m in a["methods"].items():
+            if _vis(m["flags"]) < 2 or sig.startswith("<clinit>"):
+                continue
+            nm = b["methods"].get(sig)
+            if nm is None or _vis(nm["flags"]) < _vis(m["flags"]) or ("static" in m["flags"]) != ("static" in nm["flags"]) \
+                    or ("final" in nm["flags"] and "final" not in m["flags"]) \
+                    or ("abstract" in nm["flags"] and "abstract" not in m["flags"]):
+                v.append(f"{c}.{sig}: a {['', '', 'protected', 'public'][_vis(m['flags'])]} member of the original, "
+                         "removed or changed in what callers and subclasses see")
+        for sig, m in b["methods"].items():
+            if "abstract" in m["flags"] and ("abstract" not in a["methods"].get(sig, {}).get("flags", ["abstract"])
+                                             or sig not in a["methods"]):
+                v.append(f"{c}.{sig}: a new abstract method (subclasses outside the leaf would not implement it)")
+        for name, (fl, desc) in a["fields"].items():
+            nf = b["fields"].get(name)
+            if _vis(fl) >= 2 and (nf is None or nf[1] != desc or _vis(nf[0]) < _vis(fl) or
+                                  ("static" in fl) != ("static" in nf[0]) or ("final" in nf[0] and "final" not in fl)):
+                v.append(f"{c}.{name}: a published field of the original, removed or changed")
+        oc, nc = _constants(ins["classes"], c), _constants(classes, c)
+        for name, val in sorted(oc.items()):
+            if _vis(a["fields"].get(name, [[], ""])[0]) >= 1 and nc.get(name) != val:
+                v.append(f"{c}.{name}: a constant other classes may have inlined, now {nc.get(name)} (was {val})")
+        if "java.io.Serializable" in concerns._supers(o_ix, c) + a["interfaces"]:
+            def form(k):
+                return sorted((n, f[1]) for n, f in k["fields"].items()
+                              if "static" not in f[0] and "transient" not in f[0])
+            if form(a) != form(b) or oc.get("serialVersionUID") != nc.get("serialVersionUID"):
+                v.append(f"{c}: Serializable, and its serialized form changed (serialVersionUID or non-transient fields)")
+    # 2. what code outside the owned classes uses still resolves, the same way
+    for c, cv in sorted(p_ix.items()):
+        if architecture.top(c) in tops:
+            continue
+        for sig, m in cv["methods"].items():
+            for op, owner, name, desc in m["insns"]:
+                if owner not in own:
+                    continue
+                field = op in ("getfield", "putfield", "getstatic", "putstatic")
+                if not field and op not in ("invokevirtual", "invokespecial", "invokestatic", "invokeinterface"):
+                    continue
+                before, after = _resolve(o_ix, owner, name, desc, field), _resolve(p_ix, owner, name, desc, field)
+                if before is None:
+                    continue
+                if after is None or ("static" in before[1]) != ("static" in after[1]) or _vis(after[1]) < _vis(before[1]) \
+                        and (_vis(after[1]) == 0 or architecture.package(c) != architecture.package(owner)):
+                    v.append(f"{c}.{sig} uses {owner}.{name}{desc}, which the in-place leaf removed or changed")
+    # 3. subclasses outside the leaf override the same methods as before
+    for c, cv in sorted(p_ix.items()):
+        if architecture.top(c) in tops:
+            continue
+        sup = [x for x in concerns._supers(p_ix, c) if x in own]
+        if not sup:
+            continue
+        for sig, m in cv["methods"].items():
+            if sig.startswith("<") or "static" in m["flags"] or "private" in m["flags"]:
+                continue
+            def overrides(ix):
+                return any(sig in ix.get(x, {}).get("methods", {}) and "private" not in ix[x]["methods"][sig]["flags"]
+                           and (_vis(ix[x]["methods"][sig]["flags"]) >= 2 or
+                                architecture.package(x) == architecture.package(c)) for x in sup)
+            if overrides(o_ix) != overrides(p_ix):
+                v.append(f"{c}.{sig}: overrode a method of an owned class before and not now, or the other way round")
+    # 4. code of other nodes' boundary entries on owned classes keeps its bytecode, all the way
+    #    through the owned classes it reaches
+    anc, desc_ = set(_ancestors(tree, nid)), set(subtree(tree, nid))
+    mine = set(tree["nodes"][nid]["interface"])
+    others = [e for e in run.boundary()["entries"] if gates.method_key(e)[0] in own and e not in mine]
+    if others:
+        base = recompiled(run, ins)(sorted(tops))
+        subs, memo = architecture._subtypes(p_ix), {}
+        reach = set()
+        for e in others:
+            reach |= {x for x in architecture.closure(p_ix, subs, [e], memo) if concerns.split_mid(x)[0] in own}
+        for x in sorted(reach):
+            cls, m = concerns.split_mid(x)
+            if hotspot.methods_code(base, cls).get(m) != hotspot.methods_code(classes, cls).get(m):
+                v.append(f"{x}: run by a boundary entry outside {nid}'s interface, changed by its in-place leaf")
+    # 5. nobody else depends on an owned class's behaviour by contract: it is not a type of
+    #    another node's interface (apart from this node's ancestors and descendants), not
+    #    rewritten or produced by another node, and not reached by a settled entry another
+    #    node calls
+    for oid, on in sorted(tree["nodes"].items()):
+        if oid == nid or on["status"] == "withdrawn":
+            continue
+        if oid not in anc and oid not in desc_:
+            named = set().union(*(gates.types_in(sig) for sig in on["interface"])) if on["interface"] else set()
+            for c in sorted(own & named):
+                v.append(f"{c}: a type of {oid}'s interface; {oid}'s contract relies on its behaviour, so it cannot be "
+                         "owned by an in-place leaf elsewhere")
+        for cls in (on.get("glue") or {}).get("rewrites", {}) or {}:
+            if cls in own:
+                v.append(f"{cls}: owned by {nid}'s in-place leaf, but {oid}'s glue rewrites it")
+        for cls in (on.get("impl") or {}).get("classes", []) or []:
+            if cls in own:
+                v.append(f"{cls}: owned by {nid}'s in-place leaf and produced by {oid} too")
+    used = sorted({e for x, on in tree["nodes"].items() if on["status"] != "withdrawn" and x not in desc_
+                   for e in _uses_of(tree, x)})
+    if used:
+        subs, memo = architecture._subtypes(p_ix), {}
+        for e in used:
+            if concerns.split_mid(e)[0] not in p_ix:
+                continue
+            hit = sorted({concerns.split_mid(x)[0] for x in architecture.closure(p_ix, subs, [e], memo)} & own)
+            if hit:
+                v.append(f"{e}: a settled entry other code calls, and it runs {hit[0]}, which the leaf owns")
+    return v
 
 
 # ================================================================ settled entries (§5.2a)
@@ -2430,12 +2608,49 @@ def subtree(tree, nid):
     return out
 
 
-def _code_users(run, tree, below, unsettled):
+def _still_settled(run, tree, below, unsettled):
+    """Entries settled by an ancestor of the withdrawn subtree whose code cannot reach it:
+    their closure in the current hybrid touches no class of the subtree's new code and no
+    class its interface names. Withdrawing below changes nothing they run, so they stay
+    settled (an ancestor's own glue entry, for example, that calls only other children)."""
+    cand = {e: c["node"] for e, c in settled_candidates(run, tree).items() if c["node"] in unsettled - below}
+    if not cand or "inputs" not in run.config:
+        return set()                  # nothing to read the code from: keep the strict rule
+    ins = inputs(run)
+    classes, _ = build(run, ins, tree)
+    near = set()
+    for b in below:
+        near |= {architecture.top(gates.method_key(sig)[0]) for sig in tree["nodes"][b]["interface"]}
+        near |= {architecture.top(c) for c in _new_classes({"nodes": {b: dict(tree["nodes"][b], parent=None)}}, b, classes)}
+    ix = dict(concerns.index(run.cache, ins["classes"]))
+    ix.update(concerns.index(run.cache, classes))
+    subs, memo = architecture._subtypes(ix), {}
+    keep = set()
+    for e in sorted(cand):
+        if concerns.split_mid(e)[0] not in ix:
+            continue
+        reach = architecture.closure(ix, subs, [e], memo)
+        # a near class named anywhere in the closure (a call, a field, a type in a descriptor)
+        # could reach the subtree, through a JDK callback too (toString, compare): not kept
+        named = set()
+        for x in reach:
+            c, sig = concerns.split_mid(x)
+            named.add(c)
+            named |= {t.replace("/", ".") for t in re.findall(r"L([^;]+);", sig)}
+            for _, owner, _, d in ix[c]["methods"][sig]["insns"]:
+                named.add(owner)
+                named |= {t.replace("/", ".") for t in re.findall(r"L([^;]+);", d or "")}
+        if not any(architecture.top(n) in near for n in named):
+            keep.add(e)
+    return keep
+
+
+def _code_users(run, tree, below, unsettled, keep=()):
     """New code outside `below` (glue, the rewritten entries of a split, leaves) that calls a
     settled entry of a node in `unsettled`, read from the class files of the current hybrid.
     This also finds calls that older rules admit without recording them (a method of a class
     the glue rewrites, or of an interface type), so no withdrawal puts old code under them."""
-    ents = {e: c["node"] for e, c in settled_candidates(run, tree).items() if c["node"] in unsettled}
+    ents = {e: c["node"] for e, c in settled_candidates(run, tree).items() if c["node"] in unsettled and e not in keep}
     if not ents:
         return []
     ins = inputs(run)
@@ -2473,11 +2688,12 @@ def _withdraw(run, target, why):
     # it would put old code back under that caller, whose checks relied on the entry's roots
     below = set(subtree(tree, target))
     unsettled = below | set(_ancestors(tree, target))
+    keep = _still_settled(run, tree, below, unsettled)
     users = [f"{x} calls {e} (settled by {m})" for x, v in sorted(tree["nodes"].items())
              if v["status"] != "withdrawn" and x not in below
-             for e, m in sorted(_uses_of(tree, x).items()) if m in unsettled]
+             for e, m in sorted(_uses_of(tree, x).items()) if m in unsettled and e not in keep]
     if not users:
-        users = _code_users(run, tree, below, unsettled)
+        users = _code_users(run, tree, below, unsettled, keep)
     if users:
         raise Rejected("uses", f"withdrawing {target}'s split would unsettle entries that new code outside it "
                                f"calls: {'; '.join(users[:5])}. Climb to a node that contains those callers too "
