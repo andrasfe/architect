@@ -10,11 +10,15 @@ mvn test                                     # the original 1.4 suite (src/test)
 python3 tools/check_roots.py                 # every root case of runs/commons-cli on this tree, against 1.4
 python3 tools/measure.py [--all]             # cost, CK metrics and cycles against 1.4 (TARGET.md goals 1-5)
 python3 tools/quality.py --survivors         # branch coverage (OpenClover) and mutation score (PIT)
-python3 -m architect --run runs/commons-cli check-tree refactored/commons-cli   # from the architect root: API, hooks, dead code (goal 6)
+python3 -m architect --run runs/commons-cli report refactored/commons-cli --target refactored/commons-cli/architect-target.json [--check]
+                                             # from the architect root: writes REPORT.md (roots, original suite, perturbed cases, API, hooks, dead code, root adequacy)
 tools/new_tests_on_original.sh 1.4.jar       # the new public-behaviour tests must pass on 1.4 too
 ```
 
-The design, its goals and the measured results are in [TARGET.md](TARGET.md).
+The design and its goals are in [TARGET.md](TARGET.md). Every number about behaviour, the
+original suite, root adequacy and dead code is in [REPORT.md](REPORT.md), which
+`architect report` generates from `architect-target.json` (the scope this tree promises,
+declared up front) and CI checks is current.
 
 ## What changed against 1.4
 
@@ -38,29 +42,29 @@ Kept on purpose: 1.4's `BufferedReader` loop for splitting help text into lines.
 ## Behaviour
 
 Behaviour is the same as 1.4 for every caller, including subclasses that override protected
-methods. These sources confirm it:
+methods, within the scope `architect-target.json` declares. The evidence:
 
-* the 1.4 suite;
-* 16,904 root cases with 0 differences from 1.4 (500 more are left open by the roots);
-* eighteen review rounds with independent differential testing, together about 23 million random comparisons against the 1.4 jar. They covered object reuse across parses, colliding keys and subclasses overriding every protected method.
+* [REPORT.md](REPORT.md): the 1.4 suite run on the tree, every root case, and perturbed root
+  cases on the entries that reach changed code, all compared with 1.4;
+* eighteen review rounds with independent differential testing (random comparisons against
+  the 1.4 jar, covering object reuse across parses, colliding keys and subclasses overriding
+  every protected method).
 
 Two 1.4 defects are fixed on purpose. `DefectFixesTest` pins both, and its tests fail on 1.4:
 
 * `-=value` given to `DefaultParser` is an unrecognized option (an argument when stopping at non-options), even when an option is named `""`. 1.4 threw `StringIndexOutOfBoundsException`.
 * A reused `PosixParser` keeps nothing from its previous parse. 1.4 kept the last option, which decided whether a non-option stopped the next parse (so `-ab` was burst after it).
 
-Otherwise only the number of times some getters and `Options` queries are called differs (a subclass that counts
-calls could see it), and the JVM's text of a `NullPointerException` may name a variable
-differently. As in 1.4, a `HelpFormatter` width below 2 is not supported (both versions loop
-forever on some texts). Starting a second parse on the same parser object from inside a hook,
-while a parse is running, is not supported: 1.4's parsers keep their state in fields and are
-not re-entrant. The two such cases the reviews found behave as in 1.4
-(`HookEdgeBehaviourTest`), but this tree promises nothing more there.
+Beyond those, the tree promises nothing about what `architect-target.json` lists under
+`unsupported` (REPORT.md, "Not supported"): how often getters and `Options` queries are called,
+the text of a `NullPointerException`, a `HelpFormatter` width below 2, and starting a second
+parse on the same parser from inside a hook. The two re-entrant cases the reviews found behave
+as in 1.4 (`HookEdgeBehaviourTest`).
 
 ## Tests
 
 * `src/test`: the original 1.4 suite, unchanged.
-* `src/test-new`: about 100 tests.
+* `src/test-new`: the new tests.
   * The `*BehaviourTest`, `LegacyParsersTest` and `ModelTest` classes state public behaviour. They also pass on 1.4 (`tools/new_tests_on_original.sh`), so they pin 1.4's behaviour rather than the refactoring's.
   * `TokensTest`, `RequiredTest` and `DefaultsTest` test the new parts directly.
   * `DefectFixesTest` covers the two fixes above.

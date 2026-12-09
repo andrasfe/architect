@@ -48,14 +48,14 @@ The first plan had more parts, but measurement and review showed them to be wors
 | 3 | small classes | median WMC | 14 | 12 | ≤ 14 |
 | 4 | low coupling | median CBO | 2 | 2 | ≤ 2 |
 | 5 | no new cycles | class cycles (the one in 1.4, `OptionGroup` ↔ `AlreadySelectedException`, is public API) | 1 | 1 | ≤ 1 |
-| 6 | no dead code | uncalled members that could be removed (`architect check-tree`; constructors of static-only classes do not count: the implicit ones of `Util` and `OptionValidator` in 1.4, those plus the private ones of `Defaults`, `Required` and `Tokens` in the tree) | 0 | 0 | 0 |
+| 6 | no dead code | removable dead methods (REPORT.md; constructors of static-only classes do not count) | 0 | see REPORT.md | 0 |
 | 7 | one place per rule | implementations of the required bookkeeping, the defaults rule, the code table | 2 each | 1 | 1 |
-| 8 | behaviour | original suite; root cases against 1.4; differential reviews | – | pass; 0 differences in 16,904 (500 more left open by the roots); only documented differences in about 23 million | as now |
-| 9 | tests reach the code | branch coverage (OpenClover) | – | 99.5% | ≥ 90% |
-| 10 | tests detect changes | mutation score (PIT, STRONGER) | – | 98.8% | ≥ 90% |
+| 8 | behaviour | original suite, root cases and perturbed root cases against 1.4 (REPORT.md); differential reviews | – | see REPORT.md | no failing test or case |
+| 9 | tests reach the code | branch coverage (OpenClover, `tools/quality.py`) | – | 99.5% | ≥ 90% |
+| 10 | tests detect changes | mutation score of the tree's own tests (PIT, STRONGER, `tools/quality.py`); the roots' kill rate on mutants of 1.4 is in REPORT.md | – | 98.8% | ≥ 90% |
 | 11 | design review | independent review rounds with a MUST or SHOULD finding | – | rounds 1-7, 9, 10 and 13 found some (round 13: three cases where hooks throw undeclared exceptions or re-enter the parser); rounds 8, 11 and 12 none; round 14 found two comments and a re-entrant-parse case, now declared unsupported (README.md, "Behaviour"); rounds 15-18 found no behaviour difference (about 4 million scenarios), but false sentences in README and here, and missing tests (fixed) | the last two find none |
 
-Goals 1-10 are met. `tools/quality.py --survivors` lists the 12 surviving mutants:
+Goals 1-10 are met (goals 1-5 by `tools/measure.py`, 6 and 8 by REPORT.md, 9-10 by `tools/quality.py`). `tools/quality.py --survivors` lists the 12 surviving mutants:
 
 * two are returns after calls that always throw in 1.4 (`TypeHandler.createDate`, `createFiles`), never reached;
 * the other 10 no test tells apart: conditions whose other outcome led to the same result on every input the reviews tried (not proven equivalent), or that matter only to subclasses that override getters or hooks, for example `rest.length() > width` in `renderWrappedText`, kept because 1.4 has it.

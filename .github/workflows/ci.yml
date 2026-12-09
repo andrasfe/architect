@@ -194,4 +194,8 @@ jobs:
           for d in refactored/*/; do
             (cd "$d" && mvn -q -B test)
             python3 "$d/tools/check_roots.py"
+            if [ -f "$d/architect-target.json" ]; then   # REPORT.md is current and the tree passes
+              python3 -m architect --run "runs/$(basename "$d")" report "${d%/}" \
+                --target "$d/architect-target.json" --check
+            fi
           done
