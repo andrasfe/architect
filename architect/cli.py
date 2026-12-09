@@ -417,8 +417,10 @@ def cmd_report(run, args):
     from architect import assemble
     r = assemble.report(run, os.path.abspath(args.dir), args.target, args.check)
     if args.check:
-        return _out(args, r, "the report is current" if r["result"] == "same" else
-                    "the report differs from a fresh check: " + ", ".join(r["differences"]), 0 if r["result"] == "same" else 20)
+        ok = r["result"] == "same" and r["check"] == "pass"
+        return _out(args, r, ("the report is current" if r["result"] == "same" else
+                              "the report differs from a fresh check: " + ", ".join(r["differences"]))
+                    + f"; the tree's check: {r['check']}", 0 if ok else 20)
     return _out(args, r, f"wrote {', '.join(r['files'])}: check {r['check']}" +
                 "".join(f"\n  {p}" for p in r["problems"]), 0 if r["check"] == "pass" else 20)
 

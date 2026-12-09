@@ -510,11 +510,14 @@ def check_tree(run, d, target_file=None):
             problems.append(f"{len(hooks)} overridable hook(s) no longer called: {hooks[:5]}")
         if dead:
             problems.append(f"{len(dead)} removable dead method(s): {dead[:5]}")
-        if suite["status"] == "fail":
+        if suite["status"] == "fail" and suite["broken"]:
             problems.append(f"{len(suite['broken'])} test(s) of the original's suite pass on the original but not on "
                             f"the tree: {[b['test'] for b in suite['broken'][:5]]}")
+        problems += suite.get("problems", [])
         if diff["status"] == "fail":
-            problems.append(f"{diff['differences']} perturbed case(s) of {diff['variants']} differ from the original")
+            problems.append(f"{diff['differences']} perturbed case(s) of {diff['variants']} differ from the original"
+                            + (f"; {diff['not_run']} could not be run after cases that did not terminate"
+                               if diff.get("not_run") else ""))
         if adq is not None:
             for k, rate in (("min_kill", "kill_rate"), ("min_oracle_kill", "oracle_kill_rate")):
                 if t.get(k) is not None and (adq[rate] or 0) < t[k]:
@@ -551,13 +554,16 @@ def _report_md(r, run_name):
         L.append(f"* The original's test suite: {su['tests']} tests in {su['classes']} classes; {su['passing_on_original']} pass on "
                  f"the original, {su['passing_on_tree']} of those pass on the tree"
                  + (f"; excused by the target: {len(su['excused'])}" if su["excused"] else "")
-                 + (f"; test files that no longer compile: {', '.join(su['uncompiled'])}" if su["uncompiled"] else "") + ".")
+                 + (f"; test files that no longer compile: {', '.join(su['uncompiled'])}" if su["uncompiled"] else "")
+                 + (f"; test files that do not compile even on the original: {', '.join(su['uncompiled_on_original'])}"
+                    if su["uncompiled_on_original"] else "") + ".")
     else:
         L.append(f"* The original's test suite: not run ({su['why']}).")
     if df.get("variants"):
         L.append(f"* Perturbed root cases ({df['seeds']} seeds, on the {df['entries_reaching_changes']} entries that reach "
                  f"changed code): {df['variants']}; differences: {df['differences']}; outside the roots' domain: "
-                 f"{df['outside']}; left open: {df['free']}.")
+                 f"{df['outside']}; left open: {df['free']}; not terminating on both: {df['hangs']}; not run: "
+                 f"{df['not_run']}.")
     L.append(f"* Published members removed: {len(r['api_removed'])}; overridable hooks no longer called: "
              f"{len(r['hooks_bypassed'])}; removable dead methods: {len(r['dead'])}.")
     L += [f"  * hook: `{h}`" for h in r["hooks_bypassed"]]

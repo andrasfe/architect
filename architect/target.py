@@ -114,7 +114,7 @@ def validate(t):
         if k in t and not (_num(t[k]) and lo <= t[k] <= hi):
             p.append(f"{k}: a number from {lo} to {hi}")
     for k in ("min_kill", "min_oracle_kill"):
-        if t.get(k) is not None and not (_num(t[k]) and t[k] <= 1):
+        if t.get(k) is not None and not (_num(t[k]) and 0 <= t[k] <= 1):
             p.append(f"{k}: a share from 0 to 1, or null")
     libs = t.get("test_libs", [])
     if not isinstance(libs, list) or not all(isinstance(x, dict) and isinstance(x.get("url"), str) and
@@ -189,6 +189,8 @@ def looser(old, new, original, goals=GOALS, first=False):
         more = sorted(set(new.get(k, {})) - set(old.get(k, {})))
         if more:
             out.append(f"{k}: new exceptions {more[:5]}")
+    if old.get("test_libs") and new.get("test_libs") != old.get("test_libs"):
+        out.append("test_libs: the original's suite is required with the pinned jars; they may not be removed or changed")
     more = sorted(set(new.get("keep_old", [])) - set(old.get("keep_old", [])))
     if more:
         out.append(f"keep_old: new classes kept old {more[:5]}")

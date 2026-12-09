@@ -1327,6 +1327,9 @@ public class L {
                       {"min_kill": 0.8, "unsupported": {"re-entrance": "state in fields"}, "tests": {"p.T": "why"}}):
             self.assertTrue(target.looser(first, target.normalized(later), orig), later)
         self.assertEqual(target.looser(first, target.normalized({"min_kill": 0.9}), orig), [])
+        lib = {"test_libs": [{"url": "https://x/j.jar", "sha256": "0" * 64}]}
+        self.assertTrue(target.looser(target.normalized(lib), target.normalized({}), orig))
+        self.assertTrue(target.validate({"min_kill": -0.1}))
 
 
 class Perturb(unittest.TestCase):

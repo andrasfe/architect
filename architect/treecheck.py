@@ -30,7 +30,8 @@ RUNNER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "suite", "Suit
 
 def _javac(cp, out, srcs):
     os.makedirs(out, exist_ok=True)
-    return subprocess.run(["javac", "-nowarn", "-g", "-encoding", "UTF-8", "--release", "8", "-Xlint:-options",
+    return subprocess.run(["javac", "-J-Duser.language=en", "-Xmaxerrs", "1000000", "-nowarn", "-g", "-encoding", "UTF-8",
+                           "--release", "8", "-Xlint:-options",
                            "-cp", os.pathsep.join(cp), "-d", out] + srcs, capture_output=True, text=True)
 
 
@@ -112,14 +113,19 @@ def _run_suite(cache, cp, classes, work):
     with open(lst, "w") as f:
         f.write("\n".join(classes) + "\n")
     out = os.path.join(work, "results.tsv")
-    subprocess.run(["java", "-cp", os.pathsep.join(cp), "SuiteRunner", lst, out], capture_output=True, text=True,
-                   timeout=3600)
+    try:
+        r = subprocess.run(["java", "-cp", os.pathsep.join(cp), "SuiteRunner", lst, out], capture_output=True, text=True,
+                           timeout=3600)
+        rc, log = r.returncode, (r.stdout + r.stderr)[-2000:]
+    except subprocess.TimeoutExpired:
+        rc, log = "timeout", "the suite did not finish within an hour"
     res = {}
     if os.path.exists(out):
         for line in canon.read_text(out).splitlines():
             v, c, m, x = (line.split("\t") + ["-"] * 4)[:4]
             res[f"{c}#{m}"] = v if v != "FAIL" else f"FAIL:{x}"
-    return res
+    seen = {k.split("#")[0] for k in res}
+    return res, rc, log, sorted(set(classes) - seen)
 
 
 def suite(run, ins, tree_classes, t, work):
@@ -131,11 +137,11 @@ def suite(run, ins, tree_classes, t, work):
         return {"status": "not-run", "why": "the target names no test_libs (the original's test framework jars)"}
     libs = [hotspot.fetch(run.cache, x) for x in t["test_libs"]]
     runner = _runner(run.cache, libs)
-    o_cls, _ = _compile_tests(ins["tests"], [ins["jar"]] + libs, os.path.join(work, "tests-orig"))
+    o_cls, o_uncompiled = _compile_tests(ins["tests"], [ins["jar"]] + libs, os.path.join(work, "tests-orig"))
     n_cls, uncompiled = _compile_tests(ins["tests"], [tree_classes] + libs, os.path.join(work, "tests-tree"))
     names = _test_classes(o_cls, ins["tests"])
-    orig = _run_suite(run.cache, [runner, o_cls, ins["tests"], ins["jar"]] + libs, names, os.path.join(work, "tests-orig"))
-    now = _run_suite(run.cache, [runner, n_cls, ins["tests"], tree_classes] + libs,
+    orig, o_rc, o_log, o_silent = _run_suite(run.cache, [runner, o_cls, ins["tests"], ins["jar"]] + libs, names, os.path.join(work, "tests-orig"))
+    now, n_rc, n_log, _ = _run_suite(run.cache, [runner, n_cls, ins["tests"], tree_classes] + libs,
                      [c for c in names if os.path.exists(os.path.join(n_cls, c.replace(".", os.sep) + ".class"))],
                      os.path.join(work, "tests-tree"))
     excused = t.get("tests", {})
@@ -145,7 +151,15 @@ def suite(run, ins, tree_classes, t, work):
     passing = sorted(k for k, v in orig.items() if v == "PASS")
     broken = sorted(k for k in passing if now.get(k) != "PASS" and not ok_excused(k))
     excused_hits = sorted(k for k in passing if now.get(k) != "PASS" and ok_excused(k))
-    return {"status": "fail" if broken else "pass", "classes": len(names), "tests": len(orig), "passing_on_original": len(passing),
+    problems = []
+    if o_rc != 0 or not orig and names:
+        problems.append(f"the suite did not run through on the original (exit {o_rc}): {o_log[-500:]}")
+    if n_rc != 0:
+        problems.append(f"the suite did not run through on the tree (exit {n_rc}): {n_log[-500:]}")
+    if o_silent:
+        problems.append(f"test classes with no result on the original: {o_silent[:5]}")
+    return {"status": "fail" if broken or problems else "pass", "problems": problems, "classes": len(names),
+            "uncompiled_on_original": o_uncompiled, "tests": len(orig), "passing_on_original": len(passing),
             "failing_on_original": sorted(k for k, v in orig.items() if v.startswith("FAIL")),
             "broken": [{"test": k, "now": now.get(k, "not run")} for k in broken],
             "excused": excused_hits, "uncompiled": uncompiled,
@@ -242,8 +256,9 @@ def _string_pool(cases, sources):
 
 def changed_entries(run, ins, tree_classes, entries):
     """Entries whose closure on the original runs a method that the tree changed or removed:
-    opcodes and called members compared with the original recompiled by this javac."""
-    from architect import machine, quality
+    its bytecode listing (constants, slots and owners included) compared with the original
+    recompiled by this javac."""
+    from architect import machine
     o = concerns.index(run.cache, ins["classes"])
     base = machine.recompiled(run, ins)(sorted({architecture.top(c) for c in o}))
     n = concerns.index(run.cache, tree_classes)
@@ -255,11 +270,27 @@ def changed_entries(run, ins, tree_classes, entries):
         bc = architecture._code(run.cache, base, c)
         nc = architecture._code(run.cache, tree_classes, c) if c in n else {}
         for sig in v["methods"]:
-            if sig not in nc or quality._ops(bc.get(sig, ""))[1] != quality._ops(nc[sig])[1]:
+            if sig not in nc or bc.get(sig) != nc[sig]:
                 changed.add(f"{c}.{sig}")
     subs, memo = architecture._subtypes(o), {}
     return {e for e in entries if concerns.split_mid(e)[0] in o and
             architecture.closure(o, subs, [e], memo) & changed}
+
+
+NOT_RUN = "FAIL:not run (an earlier case did not terminate)"
+HANG = "FAIL:did not terminate"
+
+
+def _run_all(cache, cp, cases, ocls, tag, obs, restarts=50):
+    """run_cases, run again from the case after one that did not terminate (the harness stops
+    there), up to `restarts` times; what is still not run keeps its "not run" verdict."""
+    res = dict(hotspot.run_cases(cache, cp, cases, ocls, tag, obs))
+    for _ in range(restarts):
+        rest = [c for c in cases if res[c[0]][3:4] == (NOT_RUN,)]
+        if not rest:
+            break
+        res.update(hotspot.run_cases(cache, cp, rest, ocls, tag, obs))
+    return res
 
 
 def differential(run, ins, odir, tree_classes, groups, seeds, obs, reach=None, tree_cp=None, tag="diff"):
@@ -272,7 +303,7 @@ def differential(run, ins, odir, tree_classes, groups, seeds, obs, reach=None, t
     if reach is None:
         reach = changed_entries(run, ins, tree_classes, sorted({c[1] for c in allc}))
     pool = _string_pool(allc, ins["sources"])
-    totals = {"variants": 0, "free": 0, "outside": 0, "differences": 0}
+    totals = {"variants": 0, "free": 0, "outside": 0, "differences": 0, "hangs": 0, "not_run": 0}
     examples, outside = [], []
     for k in range(1, seeds + 1):
         for gi, (ocls, cs, name) in enumerate(groups):
@@ -294,11 +325,18 @@ def differential(run, ins, odir, tree_classes, groups, seeds, obs, reach=None, t
                 var.append([f"c{len(var)}", c[1]] + args)
             if not var:
                 continue
-            a = hotspot.run_cases(run.cache, [odir, ins["jar"]], var, ocls, "diff", obs)
-            b = hotspot.run_cases(run.cache, [odir] + (tree_cp or [tree_classes]), var, ocls, tag, obs)
+            a = _run_all(run.cache, [odir, ins["jar"]], var, ocls, "diff", obs)
+            b = _run_all(run.cache, [odir] + (tree_cp or [tree_classes]), var, ocls, tag, obs)
             totals["variants"] += len(var)
             for c in var:
                 x, y = a.get(c[0]), b.get(c[0])
+                vx, vy = (x[3] if len(x) > 3 else ""), (y[3] if len(y) > 3 else "")
+                if NOT_RUN in (vx, vy):
+                    totals["not_run"] += 1
+                    continue
+                if vx.startswith(HANG) and vy.startswith(HANG):
+                    totals["hangs"] += 1          # both versions loop: the same behaviour
+                    continue
                 if hotspot.free(x, y):
                     totals["free"] += 1
                     continue
@@ -306,7 +344,7 @@ def differential(run, ins, odir, tree_classes, groups, seeds, obs, reach=None, t
                     continue
                 d = {"entry": c[1], "args": [show(v) for v in c[2:]],
                      "original": [str(hotspot.dec_value(x[1])), x[0], x[2]], "tree": [str(hotspot.dec_value(y[1])), y[0], y[2]]}
-                if x[3] == "pre":
+                if vx == "pre":
                     totals["outside"] += 1
                     if len(outside) < 5:
                         outside.append(d)
@@ -314,5 +352,5 @@ def differential(run, ins, odir, tree_classes, groups, seeds, obs, reach=None, t
                     totals["differences"] += 1
                     if len(examples) < 10:
                         examples.append(d)
-    return dict(totals, status="fail" if totals["differences"] else "pass", seeds=seeds,
+    return dict(totals, status="fail" if totals["differences"] or totals["not_run"] else "pass", seeds=seeds,
                 entries_reaching_changes=len(reach), examples=examples, outside_examples=outside)
