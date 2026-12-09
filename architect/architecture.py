@@ -130,7 +130,7 @@ def cc_index(cache, classes_dir):
     in a few classes costs a javap of those classes only."""
     files = sorted(os.path.relpath(os.path.join(dp, f), classes_dir)
                    for dp, _, fs in os.walk(classes_dir) for f in fs if f.endswith(".class"))
-    store = os.path.join(cache, "architecture", VERSION, canon.digest_obj(_javap_version())[:12])
+    store = os.path.join(cache, "architecture", VERSION, canon.digest_obj([_javap_version(), _listing_code()])[:12])
     out, todo = {}, []
     for f in files:
         h = canon.sha256_file(os.path.join(classes_dir, f))
@@ -191,13 +191,31 @@ def class_refs(ix, c):
     return {k: {x for x in s if x in ix and top(x) != top(c)} for k, s in out.items()}
 
 
+_LISTING = []
+
+
+def _listing_code():
+    """A digest of the code that writes a method listing (hotspot.methods_code and its helpers,
+    _code's switch-map rule) and of the cc parser: part of every cache key of theirs, so a
+    long-lived cache never serves listings an older version wrote under the same VERSION
+    (which made methods look changed in one cache and not in another)."""
+    if not _LISTING:
+        import inspect
+        fs = [hotspot.methods_code, hotspot._strip_pool, hotspot._canonical_offsets, hotspot._anon_names,
+              hotspot._javap, hotspot._run, hotspot._quiet, _code, _parse_cc]
+        _LISTING.append(canon.digest_obj([inspect.getsource(f) for f in fs] +
+                                         [_SWITCHMAP.pattern, _BRANCH.pattern, _SWITCH.pattern, _CASE.pattern,
+                                          _HANDLER.pattern])[:16])
+    return _LISTING[0]
+
+
 def _family_key(classes_dir, cls):
     t = top(cls).replace(".", os.sep)
     d = os.path.dirname(os.path.join(classes_dir, t))
     base = os.path.basename(t)
     files = sorted(f for f in os.listdir(d) if f == base + ".class" or (f.startswith(base + "$") and f.endswith(".class"))) \
         if os.path.isdir(d) else []
-    return canon.digest_obj({"v": VERSION + "-code-2", "javap": _javap_version(), "cls": cls,
+    return canon.digest_obj({"v": VERSION + "-code-2", "code": _listing_code(), "javap": _javap_version(), "cls": cls,
                              "files": [[f, canon.sha256_file(os.path.join(d, f))] for f in files]})[:24]
 
 

@@ -515,6 +515,32 @@ class TargetDesign(unittest.TestCase):
         a = machine.decide(run)
         self.assertEqual(a["action"], "plateau", a)
         self.assertEqual(machine.EXIT["plateau"], 12)
+        # §17.13: a design review vetoes the leaf. Its code may not come back at this contract;
+        # a different implementation closes the round (held to the round's start)
+        with self.assertRaises(machine.Rejected):
+            machine.reopen(run, "N1", veto=" ")
+        with self.assertRaises(machine.Rejected):
+            machine.reopen(run, "N1", "live_cc", veto="both")
+        r = machine.reopen(run, "N1", veto="the loop only moves complexity into a new array")
+        self.assertEqual(r["veto"], "the loop only moves complexity into a new array")
+        self.assertTrue(machine.vetoed(run, "N1"))
+        put_work(run, "N1", leaf_dir)
+        r = machine.submit(run, "N1", "implement")
+        self.assertEqual((r["result"], r["gate"]), ("rejected", "lessons"), r)
+        other = os.path.join(self.tmp, "N1-other")
+        shutil.copytree(leaf_dir, other)
+        java = os.path.join(other, "CsMatcher.java")
+        text = read(java).rstrip()
+        write(java, text[:-1] + "    private static int unusedHelper() { return 0; }\n}\n")
+        put_work(run, "N1", other)
+        r = machine.submit(run, "N1", "implement")
+        self.assertEqual(r["result"], "leaf", r)
+        self.assertFalse(machine.vetoed(run, "N1"))
+        for other in sorted(k for k, v in run.tree()["nodes"].items() if v["status"] == "leaf" and k != "N1"):
+            with self.assertRaises(machine.Rejected):     # not accepted in this round
+                machine.reopen(run, other, veto="not this round's code")
+        v = verify.verify(run, full=True)
+        self.assertTrue(v["ok"], (v["problems"], v["notes"]))
         v = verify.verify(run, full=True)
         self.assertTrue(v["ok"], (v["problems"], v["notes"], read(run.p("runlog.jsonl"))[-3000:]))
         # a target file is never edited by hand
@@ -562,6 +588,9 @@ class Assemble(unittest.TestCase):
         c = json.loads(read(os.path.join(tree, "report.json")))
         self.assertGreater(c["differential"]["variants"], 0)
         self.assertEqual(c["differential"]["differences"], 0)
+        nc = c["negative_control"]                            # §17.13: planted bugs are caught
+        self.assertGreater(nc["planted"], 0, nc)
+        self.assertEqual(nc["status"], "pass", nc)
         self.assertEqual(c["suite"]["status"], "not-run")         # no test_libs in the demo's target
         self.assertEqual(assemble.report(run, tree, check=True)["result"], "same")
         # §17.10: a wave scaffold whose evidence the gate accepts as written

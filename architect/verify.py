@@ -341,7 +341,7 @@ def replay_compare(run):
                 elif cmd == "target":
                     machine.adopt_target(r, canon.load(r.p(e["file"])))
                 elif cmd == "reopen":
-                    machine.reopen(r, e["node"], e["goal"])
+                    machine.reopen(r, e["node"], e.get("goal"), e.get("veto"))
                 else:
                     problems.append(f"replay step {e['step']}: unknown command {cmd}")
                     break

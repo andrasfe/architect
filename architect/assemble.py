@@ -494,6 +494,9 @@ def check_tree(run, d, target_file=None):
         from architect import adequacy, treecheck
         suite = treecheck.suite(run, ins, classes, t, work)
         diff = treecheck.differential(run, ins, odir, classes, groups, t.get("differential_seeds", 0), machine.observers(run))
+        neg = treecheck.negative_control(run, ins, odir, d, classes, groups, now, {f["root"] for f in failing},
+                                         t.get("differential_seeds", 0),
+                                         machine.observers(run), t.get("negative_control", 3))
         adq = None
         if t.get("min_kill") is not None or t.get("min_oracle_kill") is not None:
             adq = adequacy.run(run, t.get("adequacy_sample", adequacy.LIMIT), t.get("differential_seeds", 0))
@@ -518,6 +521,13 @@ def check_tree(run, d, target_file=None):
             problems.append(f"{diff['differences']} perturbed case(s) of {diff['variants']} differ from the original"
                             + (f"; {diff['not_run']} could not be run after cases that did not terminate"
                                if diff.get("not_run") else ""))
+        if neg["status"] == "fail":
+            problems.append("negative control: the tree changed code, but no root reaches any of it" if not neg["sites"]
+                            and not neg["planted"] and neg["unreached"] == neg["changed"] else
+                            f"negative control: none of {neg['planted']} bug(s) planted in the tree's changed code was "
+                            "caught by the roots, the comparison or the perturbed cases: the checks do not reach it"
+                            if neg["planted"] else f"negative control: none of the {neg['sites']} site(s) in the "
+                            "tree's changed code gave a mutant that compiles")
         if adq is not None:
             for k, rate in (("min_kill", "kill_rate"), ("min_oracle_kill", "oracle_kill_rate")):
                 if t.get(k) is not None and (adq[rate] or 0) < t[k]:
@@ -529,6 +539,8 @@ def check_tree(run, d, target_file=None):
                 "roots": per_root, "failing": failing, "compare_with_original": cmp,
                 "measures": {"original": so, "tree": sn}, "api_removed": removed_api, "hooks_bypassed": hooks,
                 "dead": dead, "suite": suite, "differential": diff,
+                "negative_control": {k: neg.get(k) for k in ("status", "planted", "caught", "sites", "changed", "unreached",
+                                                               "uncaught")},
                 "adequacy": None if adq is None else {k: adq[k] for k in ("sampled", "viable", "counts", "kill_rate",
                                                                        "oracle_kill_rate", "survivors", "probe_killed")},
                 "unsupported": t.get("unsupported", {})}
@@ -564,6 +576,13 @@ def _report_md(r, run_name):
                  f"changed code): {df['variants']}; differences: {df['differences']}; outside the roots' domain: "
                  f"{df['outside']}; left open: {df['free']}; not terminating on both: {df['hangs']}; not run: "
                  f"{df['not_run']}.")
+    nc = r.get("negative_control") or {}
+    if nc.get("planted"):
+        L.append(f"* Negative control: {nc['planted']} bug(s) planted in the tree's changed code that roots reach, "
+                 f"{nc['caught']} caught "
+                 "by these checks" + (": " + "; ".join(f"`{u['file']}:{u['line']}` {u['from']} -> {u['to']} not caught"
+                                                      for u in nc["uncaught"]) if nc["uncaught"] else "") + "."
+                 + (f" Changed methods no root reaches: {nc['unreached']} of {nc['changed']}." if nc.get("unreached") else ""))
     L.append(f"* Published members removed: {len(r['api_removed'])}; overridable hooks no longer called: "
              f"{len(r['hooks_bypassed'])}; removable dead methods: {len(r['dead'])}.")
     L += [f"  * hook: `{h}`" for h in r["hooks_bypassed"]]

@@ -184,6 +184,12 @@ goal now. A later target may only be stricter.
   * `architect revisit <node> --goal G --why TEXT` withdraws a split, so you can propose a deeper
     or different one.
   * A goal about the API or about thin specifications needs a wave instead (`grow`).
+  * Have an independent reviewer read each accepted round. If it judges the change to game the
+    numbers (an arbitrary split of a flat dispatch, a loop over a new array that only hides
+    branches), run `architect reopen <leaf> --veto WHY`: that code may not come back at this
+    contract, and the next step is measured against the round's start (DESIGN.md §17.13).
+  * A method whose complexity is inherent can be exempted in the FIRST target, by its exact name
+    and with a reason (`exempt`); later targets may not add exemptions.
 * **When `next` says `plateau`,** two rounds in a row gained nothing, or the rounds ran out.
   Report the unmet goals and stop.
 * **When `next` says `done`,** run `architect assemble OUT` to write the clean standalone tree
@@ -195,6 +201,8 @@ goal now. A later target may only be stricter.
   (`differential_seeds`), and `min_kill` / `min_oracle_kill` for the roots. Write `unsupported`
   (usage the tree promises nothing about, with reasons) in the FIRST target: later ones may not
   add to it. `check-tree OUT --target FILE` tries a stricter target without adopting it.
+* **check-tree also plants bugs** in the tree's own changed code (`negative_control`, default 3)
+  and fails if none is caught: a check that cannot fail proves nothing.
 * **Then `architect report OUT`.** It writes `REPORT.md` and `report.json` into the tree. Cite them
   for every number and every claim about tests, mutants and metrics; never type a number by hand.
   `report OUT --check` fails when they are stale. Never call a surviving mutant equivalent without

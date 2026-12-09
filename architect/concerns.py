@@ -41,6 +41,7 @@ import subprocess
 from architect import canon
 
 VERSION = "concern-scan-3"
+CODE = __import__("hashlib").sha256(open(__file__, "rb").read()).hexdigest()[:12]   # caches follow the parser
 
 # Network I/O does not run on jvm2lean's proof machine (JVM.run): every socket read and write
 # is `unsupported` there, HTTP and TLS run only on the threads machine. A child that reaches
@@ -301,7 +302,7 @@ def index(cache, classes_dir):
     version and the javap that read it."""
     files = sorted(os.path.relpath(os.path.join(dp, f), classes_dir)
                    for dp, _, fs in os.walk(classes_dir) for f in fs if f.endswith(".class"))
-    key = canon.digest_obj({"v": VERSION, "javap": javap_version(),
+    key = canon.digest_obj({"v": VERSION, "code": CODE, "javap": javap_version(),
                             "files": [[f, canon.sha256_file(os.path.join(classes_dir, f))] for f in files]})[:20]
     path = os.path.join(cache, "concerns", key + ".json")
     if os.path.exists(path):

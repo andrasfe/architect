@@ -392,6 +392,15 @@
       "max_cc": 10
     }
   },
+  "negative_control": {
+    "caught": 3,
+    "changed": 79,
+    "planted": 3,
+    "sites": 231,
+    "status": "pass",
+    "uncaught": [],
+    "unreached": 3
+  },
   "problems": [],
   "result": "pass",
   "roots": {
