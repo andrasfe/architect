@@ -1397,3 +1397,18 @@ class MutationSites(unittest.TestCase):
         got = [(o, n) for _, o, n in adequacy.sites(src, {2, 3, 4})]
         self.assertEqual(got, [("<", "<="), ("+", "-"), ("-", "+"), ("true", "false")])
         self.assertEqual(adequacy.sites(src, {3}), [])
+
+    def test_not_sites(self):
+        """Type arguments, string concatenation and constant initializers are not mutated."""
+        from architect import adequacy
+        src = ('class A {\n  static final int K = 1 + 2;\n'
+               '  java.util.List<String> f(java.util.Map<String, Integer> m, int a) { return a < 2 ? null : g("x" + a); }\n}\n')
+        got = [(o, n) for _, o, n in adequacy.sites(src, {2, 3})]
+        self.assertEqual(got, [("<", "<=")])
+
+    def test_javadoc_not_borrowed(self):
+        """A method without Javadoc does not get the class's."""
+        from architect import scaffold
+        src = "/** Class doc. */\npublic class Foo {\n  public int a(int x) { return x + 1; }\n  /** B doc. */\n  public int b() { return 2; }\n}\n"
+        self.assertIsNone(scaffold.javadoc(src, 3, "a"))
+        self.assertEqual(scaffold.javadoc(src, 5, "b"), (4, 4))

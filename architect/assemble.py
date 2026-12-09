@@ -224,24 +224,37 @@ def compile_tree(out, classes):
     return classes
 
 
-def first_lines(classes_dir, cls):
-    """{method sig: first source line of its code} from the LineNumberTable (javap -l)."""
+def line_ranges(classes_dir, cls):
+    """{method sig: (first line, last line)} from the LineNumberTable (javap -l). Every member
+    header resets the current method, so a static initializer (`static {};`, mapped to
+    <clinit>) or a field never lends its lines to the method listed before it."""
     path = os.path.join(classes_dir, cls.replace(".", os.sep) + ".class")
     r = subprocess.run(["javap", "-l", "-p", "-s", path], capture_output=True, text=True)
     out, cur, name = {}, None, None
     for line in r.stdout.splitlines():
         s = line.strip()
-        if line.startswith("  ") and not line.startswith("   ") and s.endswith(";") and "(" in s:
-            tok = concerns.strip_generics(s[:-1]).split("(")[0].split()[-1]
-            name = "<init>" if "." in tok else tok
+        if line.startswith("  ") and not line.startswith("   ") and s.endswith(";"):
             cur = None
+            if s == "static {};":
+                name = "<clinit>"
+            elif "(" in s:
+                tok = concerns.strip_generics(s[:-1]).split("(")[0].split()[-1]
+                name = "<init>" if tok == cls or tok == cls.rsplit(".", 1)[-1] or "." in tok else tok
+            else:
+                name = None
         elif s.startswith("descriptor:") and name:
             cur = name + s.split(":", 1)[1].strip()
             name = None
         elif cur and s.startswith("line "):
             n = int(s.split()[1].rstrip(":"))
-            out[cur] = min(out.get(cur, n), n)
+            lo, hi = out.get(cur, (n, n))
+            out[cur] = (min(lo, n), max(hi, n))
     return out
+
+
+def first_lines(classes_dir, cls):
+    """{method sig: first source line of its code}."""
+    return {k: v[0] for k, v in line_ranges(classes_dir, cls).items()}
 
 
 # ---------------------------------------------------------------- prune

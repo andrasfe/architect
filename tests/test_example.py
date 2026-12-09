@@ -559,7 +559,9 @@ class Assemble(unittest.TestCase):
         self.assertEqual(r["evidence_check"], "pass", r["violations"])
         self.assertGreater(r["entries"], 5)
         w = read(os.path.join(sc, "wave.json"))
-        self.assertEqual(scaffold.scaffold(run, ["org.apache.commons.lang3.CharUtils"], sc, "W9", 90, 900), r)
+        with self.assertRaises(machine.Rejected):          # never overwrites a wave silently
+            scaffold.scaffold(run, ["org.apache.commons.lang3.CharUtils"], sc, "W9", 90, 900)
+        self.assertEqual(scaffold.scaffold(run, ["org.apache.commons.lang3.CharUtils"], sc, "W9", 90, 900, force=True), r)
         self.assertEqual(read(os.path.join(sc, "wave.json")), w)
 
 

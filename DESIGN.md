@@ -2784,15 +2784,18 @@ them with no judgment involved, and changes nothing in the run:
 1. **Sites.** Every operator in the source lines of methods that some root entry can run (the
    class-hierarchy closure of gate architecture, lines from the LineNumberTable): `<`/`<=`,
    `>`/`>=`, `==`/`!=`, `&&`/`||`, `+`/`-`, `*`/`/`, `%`, `++`/`--`, `true`/`false`. Only code
-   characters count, never strings or comments.
+   characters count, never strings or comments; type arguments, string concatenation and
+   constant initializers (javac inlines those into other classes) are skipped.
 2. **Sample.** The sites are sorted and `--limit` of them (default 150) are drawn with the run's
    seed, so the same run gives the same mutants.
 3. **Mutants.** Each is the original file with one token swapped, compiled alone against the
    original jar. One that does not compile is *stillborn* and not counted. The unchanged file is
    compiled the same way first as a control; if the control already changes an outcome, that
    file's mutants are *excluded*.
-4. **Kill.** The mutant's classes go in front of the original jar, and the root cases whose
-   entries can reach the mutated method run with the root oracles. A mutant is *killed by the
+4. **Kill.** The mutant's classes go in front of the original jar, and every case group with a
+   case on an entry that can reach the mutated method runs whole with the root oracles, exactly
+   as the original's baseline ran it (cases share static state in one JVM, and code reached
+   through JDK callbacks or observers is invisible to the static closure). A mutant is *killed by the
    oracle* when some root statement fails, *killed by the comparison* when only the comparison
    with the original (§5.6) sees it, and *survives* otherwise.
 

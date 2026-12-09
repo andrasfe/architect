@@ -40,25 +40,7 @@ TOKEN = re.compile(r">>>=|>>=|<<=|>>>|>>|<<|->|\+\+|--|&&|\|\||==|!=|<=|>=|\+=|-
                    r"|[<>+\-*/%]|\btrue\b|\bfalse\b")
 
 
-def line_ranges(classes_dir, cls):
-    """{method sig: (first line, last line)} from the LineNumberTable (javap -l)."""
-    path = os.path.join(classes_dir, cls.replace(".", os.sep) + ".class")
-    r = subprocess.run(["javap", "-l", "-p", "-s", path], capture_output=True, text=True)
-    out, cur, name = {}, None, None
-    for line in r.stdout.splitlines():
-        s = line.strip()
-        if line.startswith("  ") and not line.startswith("   ") and s.endswith(";") and "(" in s:
-            tok = concerns.strip_generics(s[:-1]).split("(")[0].split()[-1]
-            name = "<init>" if "." in tok else tok
-            cur = None
-        elif s.startswith("descriptor:") and name:
-            cur = name + s.split(":", 1)[1].strip()
-            name = None
-        elif cur and s.startswith("line "):
-            n = int(s.split()[1].rstrip(":"))
-            lo, hi = out.get(cur, (n, n))
-            out[cur] = (min(lo, n), max(hi, n))
-    return out
+line_ranges = assemble.line_ranges
 
 
 def sites(text, lines):
@@ -72,10 +54,25 @@ def sites(text, lines):
             continue
         a = starts[ln - 1]
         b = starts[ln] if ln < len(starts) else len(text)
+        line = code[a:b]
+        if re.search(r"\bstatic\s+final\b[^;(]*=", line):
+            continue          # a constant's initializer: javac inlines it into other classes
+        generic = 0
         for m in TOKEN.finditer(code, a, b):
-            t = m.group(0)
+            t, i, j = m.group(0), m.start(), m.end()
+            before = code[a:i].rstrip()[-1:]
+            after = code[j:b].lstrip()[:1]
+            if t == "<" and (before.isalnum() or before == "_") and code[j:j + 1] and \
+                    (code[j:j + 1].isupper() or code[j:j + 1] in "?>"):
+                generic += 1          # a type argument list, not a comparison
+                continue
+            if t in (">", ">>", ">>>") and generic:
+                generic = max(0, generic - len(t))
+                continue
+            if t == "+" and (text[a:i].rstrip()[-1:] == '"' or text[j:b].lstrip()[:1] == '"'):
+                continue              # string concatenation
             if t in SWAP:
-                out.append((m.start(), t, SWAP[t]))
+                out.append((i, t, SWAP[t]))
     return out
 
 
@@ -142,10 +139,13 @@ def run(run_, limit=LIMIT):
         orig.update(hotspot.run_cases(run_.cache, [odir, ins["jar"]], cs, ocls, "roots", obs))
 
     def outcome(classes, reach_entries):
-        """(failing roots, comparison) of the root cases on entries in reach_entries."""
+        """(failing roots, comparison) of every case group that has a case on an entry in
+        reach_entries. Whole groups, exactly as the baseline ran them: cases share static
+        state in one JVM, and code reached through JDK callbacks or observers is invisible to
+        the static closure."""
         now, cases, gen = {}, [], {}
         for ocls, cs, name in groups:
-            mine = [c for c in cs if c[1] in reach_entries]
+            mine = cs if any(c[1] in reach_entries for c in cs) else []
             gen[ocls, name.split("@")[0]] = mine
             if mine:
                 cases += mine

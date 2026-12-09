@@ -400,7 +400,8 @@ def cmd_adequacy(run, args):
 def cmd_scaffold(run, args):
     """§17.10: the mechanical part of a wave from the original's bytecode and Javadoc."""
     from architect import scaffold
-    r = scaffold.scaffold(run, args.classes.split(","), os.path.abspath(args.out), args.name, args.root, args.evidence)
+    r = scaffold.scaffold(run, args.classes.split(","), os.path.abspath(args.out), args.name, args.root, args.evidence,
+                          args.force)
     return _out(args, r, f"scaffolded {r['dir']}: {r['entries']} entries, {r['types']} types, {r['exceptions']} "
                          f"exceptions, roots {', '.join(r['roots'])}, {r['evidence']} Javadoc evidence "
                          f"(gate: {r['evidence_check']}); {len(r['without_javadoc'])} entries without Javadoc. "
@@ -576,8 +577,9 @@ def main(argv=None):
     s.add_argument("out")
     s.add_argument("--classes", required=True, help="comma-separated binary class names")
     s.add_argument("--name", required=True, help="wave name, e.g. W3")
-    s.add_argument("--root", type=int, required=True, help="number of the first new root (R<n>)")
-    s.add_argument("--evidence", type=int, required=True, help="number of the first new evidence id (E<n>)")
+    s.add_argument("--root", type=int, help="number of the first new root (default: after the run's highest)")
+    s.add_argument("--evidence", type=int, help="number of the first new evidence id (default: after the run's highest)")
+    s.add_argument("--force", action="store_true", help="overwrite an existing wave.json")
     s = sub.add_parser("adequacy", help="§17.9: how much the roots pin down: seeded source mutants of the original, "
                                         "killed by the root oracles or the comparison (read-only)")
     s.add_argument("--limit", type=int, default=150, help="mutants to sample (default 150)")

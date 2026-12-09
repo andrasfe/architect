@@ -49,20 +49,26 @@ def _params(sig):
     return out
 
 
-def javadoc(text, first_line):
+def javadoc(text, first_line, name=None):
     """(first line, last line) of the Javadoc comment right above the declaration whose code
-    starts at first_line, or None. Walks up over the header and annotations only."""
+    starts at first_line, or None. Walks up over the header and annotations only: never past a
+    class header, and the lines between the comment and the code must name the method."""
     lines = text.split("\n")
     k = first_line - 1
+    head_end = k
     # up to the declaration header: the line where the code begins may be the header itself
     while k > 0 and not lines[k - 1].strip().endswith("*/"):
         s = lines[k - 1].strip()
-        if s.endswith(";") or s.endswith("}") or k < first_line - 12:
+        if s.endswith(";") or s.endswith("}") or k < first_line - 12 or \
+                re.search(r"\b(class|interface|enum)\s+\w", s):
             return None
         k -= 1
     if k == 0:
         return None
     end = k
+    header = "\n".join(lines[end:head_end + 1])
+    if name and not re.search(r"\b" + re.escape(name) + r"\s*\(", header):
+        return None
     while k > 0 and "/**" not in lines[k - 1]:
         if "*/" in lines[k - 1] and k != end:
             return None
@@ -90,8 +96,25 @@ def fragments(text, a, b):
     return [f for f in out if f]
 
 
-def scaffold(run, classes, out, name, first_root, first_evidence):
+def _next_ids(run):
+    """Numbers after the highest root id and evidence id the run has."""
+    st = run.roots()["statements"]
+    r = max([int(k[1:]) for k in st if k[1:].isdigit()] + [0]) + 1
+    ev = {e for v in st.values() for e in v.get("evidence", [])}
+    for f in ("harvest/evidence.json",):
+        if os.path.exists(run.p(f)):
+            ev |= {e["id"] for e in canon.load(run.p(f)).get("evidence", [])}
+    e = max([int(x[1:]) for x in ev if x[1:].isdigit()] + [0]) + 1
+    return r, e
+
+
+def scaffold(run, classes, out, name, first_root=None, first_evidence=None, force=False):
     from architect import machine
+    if os.path.exists(os.path.join(out, "wave.json")) and not force:
+        raise machine.Rejected("state", f"{out}/wave.json exists: scaffold writes a new wave (--force overwrites it)")
+    nr, ne = _next_ids(run)
+    first_root = first_root or nr
+    first_evidence = first_evidence or ne
     ins = machine.inputs(run)
     ix = concerns.index(run.cache, ins["classes"])
     b = canon.load(run.p("boundary.json"))
@@ -137,7 +160,7 @@ def scaffold(run, classes, out, name, first_root, first_evidence):
                     if o == "new" and owner in ix and target._throwable(ix, owner):
                         excs.add(owner)
             h = {"static": "static" in fl, "params": _params(sig), "evidence": None}
-            jd = javadoc(text, lines[sig][0]) if text and sig in lines else None
+            jd = javadoc(text, lines[sig][0], sig.split("(")[0]) if text and sig in lines else None
             if jd:
                 fr = fragments(text, *jd)
                 if fr:
