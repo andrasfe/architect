@@ -44,7 +44,7 @@ final class Tokens {
         if (!token.startsWith("-") || token.length() == 1) {
             return false;
         }
-        // the token before any '=' (eq > 0, since the token starts with "-")
+        // the token before any '=' (an '=' is never at index 0, since the token starts with "-")
         final int eq = token.indexOf('=');
         final String head = eq == -1 ? token : token.substring(0, eq);
         // a long name or a prefix of one

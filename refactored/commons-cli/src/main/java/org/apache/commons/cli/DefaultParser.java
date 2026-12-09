@@ -314,33 +314,33 @@ public class DefaultParser implements CommandLineParser
     }
 
     /**
-     * "-S", "-L", "-Lvalue", "-Kkey" or concatenated short options: no "=" in <code>t</code>, or
-     * <code>t</code> is one character (even "="), which is a short name or unknown.
+     * "-S", "-L", "-Lvalue", "-Kkey" or concatenated short options: no "=" in <code>name</code>, or
+     * <code>name</code> is one character (even "="), which is a short name or unknown.
      */
-    private void handleWithoutEquals(final String token, final String t) throws ParseException
+    private void handleWithoutEquals(final String token, final String name) throws ParseException
     {
-        if (options.hasShortOption(t))
+        if (options.hasShortOption(name))
         {
-            take(options.getOption(t));
+            take(options.getOption(name));
         }
-        else if (t.length() == 1)
+        else if (name.length() == 1)
         {
             handleUnknown(token);
         }
-        else if (!options.getMatchingOptions(t).isEmpty())
+        else if (!options.getMatchingOptions(name).isEmpty())
         {
             handleLongName(token);
         }
         else
         {
-            final String prefix = Tokens.longPrefix(options, t);
+            final String prefix = Tokens.longPrefix(options, name);
             if (prefix != null && options.getOption(prefix).acceptsArg())
             {
-                takeWith(options.getOption(prefix), t.substring(prefix.length()));
+                takeWith(options.getOption(prefix), name.substring(prefix.length()));
             }
-            else if (Tokens.isJavaProperty(options, t))
+            else if (Tokens.isJavaProperty(options, name))
             {
-                takeWith(options.getOption(t.substring(0, 1)), t.substring(1));
+                takeWith(options.getOption(name.substring(0, 1)), name.substring(1));
             }
             else
             {

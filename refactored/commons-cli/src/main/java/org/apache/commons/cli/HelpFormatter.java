@@ -983,26 +983,29 @@ public class HelpFormatter
     protected int findWrapPos(String text, int width, int startPos)
     {
         // a new line, else a tab, within the width ends the line after it
-        for (final char brk : new char[] {'\n', '\t'})
+        int pos = text.indexOf('\n', startPos);
+        if (pos != -1 && pos <= width)
         {
-            final int at = text.indexOf(brk, startPos);
-            if (at != -1 && at <= width)
-            {
-                return at + 1;
-            }
+            return pos + 1;
+        }
+        pos = text.indexOf('\t', startPos);
+        if (pos != -1 && pos <= width)
+        {
+            return pos + 1;
         }
         if (startPos + width >= text.length())
         {
             return -1;
         }
-        return lastBlank(text, width, startPos);
+        return breakBeforeWidth(text, width, startPos);
     }
 
     /**
-     * The last blank within the width, else a cut after width characters; only for
-     * <code>startPos + width &lt; text.length()</code>.
+     * Where to wrap a line that is longer than the width: at the last space, new line or carriage
+     * return within the width (one at <code>startPos</code> does not count), else a hard cut at
+     * <code>startPos + width</code>. Only for <code>startPos + width &lt; text.length()</code>.
      */
-    private static int lastBlank(final String text, final int width, final int startPos)
+    private static int breakBeforeWidth(final String text, final int width, final int startPos)
     {
         int pos;
         for (pos = startPos + width; pos >= startPos; --pos)

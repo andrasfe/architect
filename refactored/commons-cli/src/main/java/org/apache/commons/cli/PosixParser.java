@@ -163,19 +163,20 @@ public class PosixParser extends Parser
         if (token.length() == 2 || given.hasOption(token))
         {
             processOptionToken(token, stopAtNonOption);
+            return;
         }
-        else if (!given.getMatchingOptions(token).isEmpty())
+        final List<String> matching = given.getMatchingOptions(token);
+        if (matching.isEmpty())
         {
-            final List<String> matching = given.getMatchingOptions(token);
-            if (matching.size() > 1)
-            {
-                throw new AmbiguousOptionException(token, matching);
-            }
-            processOptionToken("-" + given.getOption(matching.get(0)).getLongOpt(), stopAtNonOption);
+            burstToken(token, stopAtNonOption);
+        }
+        else if (matching.size() > 1)
+        {
+            throw new AmbiguousOptionException(token, matching);
         }
         else
         {
-            burstToken(token, stopAtNonOption);
+            processOptionToken("-" + given.getOption(matching.get(0)).getLongOpt(), stopAtNonOption);
         }
     }
 

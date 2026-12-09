@@ -30,7 +30,7 @@
  ],
  "exempt": {
   "max_cc": {
-   "TypeHandler.createValue": "a flat dispatch over PatternOptionBuilder's nine types (CC 10 once the two file types share a branch). A lookup table was rejected (round 7: every TypeHandler entry pays for building it) and a split at an arbitrary point was accepted by the numbers (round 11) but vetoed by the design review."
+   "TypeHandler.createValue": "a flat dispatch over PatternOptionBuilder's nine types (CC 10). A lookup table was rejected (round 7: every TypeHandler entry pays for building it) and a split at an arbitrary point was accepted by the numbers (round 11) but vetoed by design review 1; design review 2 agreed with the exemption."
   }
  }
 }
