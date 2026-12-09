@@ -2587,9 +2587,13 @@ A target is a JSON file the driving agent writes once, ideally right after the h
 `target.py` checks the file and fills in defaults. Each adopted version is kept as
 `targets/T<k>.json`, logged and replayed, and `status --check` rejects any edit to one.
 
-A later target may only be stricter. That means lower budgets, no new exceptions, the same
-number of rounds or fewer, and no module allowed to use more. This is the same one-way rule as
-the grades.
+A later target may only be stricter. That means lower budgets (an `"original"` budget counts as
+the original's number), no new exceptions, the same number of rounds or fewer, no new module, and
+no module given more classes or allowed to use more. This is the same one-way rule as the grades.
+The first target is held to the defaults the same way on budgets and spec thresholds. The design
+decisions it states (modules, `keep_old`, `drop_api`, `unbound`, `free_ok`) are the agent's to
+make, but every pattern must match something. A pattern matching most of the API is refused: it
+would hide decisions rather than state them.
 
 A target adopted before split work begins covers every root, and its specification goals must
 already hold. Otherwise harvest again (§6.3 allows that until split work begins). A target
@@ -2611,7 +2615,8 @@ goal involves judgment.
 | `old_live_cc` | live complexity still in the original's code (exceptions and `keep_old` aside) | 0 |
 | `entries_costlier` | boundary entries whose cost (§16.10) grew more than `entry_growth` over the original | 0 |
 | `api_removed` | published members of the original that are no longer published (`drop_api` aside) | 0 |
-| `api_unbound` | published members that are neither an entry nor an observer, with no stated reason | 0 |
+| `hooks_bypassed` | overridable published methods the original's code calls and the new code no longer does: a subclass override stops being asked | 0 |
+| `api_unbound` | published methods and fields that are neither an entry nor an observer, with no stated reason | 0 |
 | `modules` | dependencies the target's `may_use` forbids, and live classes in no module | 0 |
 | `thin_entries` | covered entries with fewer than `min_nonfree` (5) pinned cases on the original | 0 |
 | `free_heavy` | covered entries whose free share exceeds `max_free_share` (0.5) | 0 |
@@ -2619,6 +2624,14 @@ goal involves judgment.
 "Published" means public, or protected in a non-final class, in an exported public class.
 "Live" is the class-hierarchy closure of the published API (§16.10), plus the JDK's callbacks
 (`toString`, `compareTo`, `run`, ...) on every class the live code makes.
+
+A budget may be `"original"` only for a goal the original has a value for (the first six rows).
+`drop_api` members are not roots of reachability in the new version, so dropping an API member can
+lower `live_cc`. The original is always measured whole.
+
+`hooks_bypassed` comes from the Commons CLI test bed. Moving help-formatting code into pure helpers
+stopped calls to `HelpFormatter.findWrapPos`, `rtrim` and `createPadding` through `this`. Subclass
+overrides then silently stopped working, and no root noticed.
 
 Dead code is not a goal on the hybrid. A hybrid always keeps old code behind its frontier. The
 clean assembly (§17.7) prunes it.
@@ -2647,12 +2660,17 @@ is now stopped too.
 
   Each round is charged to the target's `rounds`, not to a contract's budget, and the log records
   the gap the round started from.
+  The step that closes a round (after it no node is open) is held to the goals as they were when
+  the round began, as well as to the state just before it. So a withdrawal in between can never
+  leave the design worse than the round found it.
 * **plateau** (exit 12): the run stops, with the remaining gaps, when either:
   * the last two rounds both ended with a gap at least as large as the one they started from, or
   * the rounds are used up.
 
 The loop is deterministic. The gap and the decision are pure functions of the state, so a replay
-reproduces them byte for byte.
+reproduces them byte for byte. In a replay, a round is checked against the target alone, so the
+result does not depend on which jvm2lean gates the replaying machine has. Rounds are counted from
+the latest target: gaps measured under different targets are not compared.
 
 **`architect audit`.** It gives every goal of the target (or of the default target) on the
 current hybrid, the original's and the hybrid's measures, and per-entry case counts. CI appends
@@ -2679,9 +2697,10 @@ names them, instead of reading the old code to find them.
   covers roots at harvest and extension, and entries of child contracts. Before this change, all
   `free` passed. No merged run had such a root or entry.
 * **Recipe crashes.** When building a case's arguments throws (an oracle's recipe calls the
-  program under test), the harness records a failed case, `FAIL:building the arguments threw`.
-  The same holds when an observer throws while the outcome is encoded. Before this change, either
-  one stopped the whole harness.
+  program under test), the harness records a failed case, `FAIL:building the arguments threw
+  <class>`. The same holds when an observer throws while the outcome is encoded. Arguments are
+  built under the case's timeout. Only the exception class is recorded, since a message can hold
+  identity hash codes. Before this change, either failure stopped the whole harness.
 * **CI.** The unit tests, the model gate's tests, and one full state check per run directory now
   run as parallel jobs. The Commons Math unit test stops after N2, because the state check
   replays the rest. Caches fall back to any earlier entry, since every one is content-keyed
@@ -2710,6 +2729,12 @@ rule, and the analysis behind a split.
   original are run against the root oracles and the comparison. The review's sample killed 12 of
   15 mutants, 5 of them by oracles alone. The kill rate becomes a target goal.
 * **The original test suite as gate `tests`** on every hybrid.
+* **A broad random differential** of every new version against the original, as a gate before
+  `done`. On the Commons CLI test bed, two conditions that PIT reported as surviving mutants were
+  removed as "redundant". In fact they were only unexercised, and they decided 1.4 behaviour on
+  rare inputs. The 16,904 root cases did not notice the removal. 860,000 random comparisons did.
+  So a surviving mutant is a prompt to add a case, never evidence that code is redundant. Case
+  generators should also reuse objects across calls, such as one `Options` parsed twice.
 * **Deterministic scaffolding.** Entries, types, exceptions, observers, domains and evidence
   candidates come from javap and the Javadoc. Root cases are recorded from the original tests,
   and child cases from the calls the glue makes, so the LLM writes only the judgment in §17.6.

@@ -1254,6 +1254,24 @@ class Gone { int f() { return 1; } }""",
         self.assertEqual(m["lcom4"]["over_1"], ["p.Api"])               # getB shares nothing with the rest
         removed = quality.compare_api(m, dict(m, api_methods=[x for x in m["api_methods"] if "getB" not in x]))
         self.assertEqual(removed, ["p.Api.getB()I"])
+        # a lambda body belongs to its method; a static helper with arithmetic is no forwarder
+        d2 = os.path.join(self.d, "two")
+        out2 = self._compile(d2, {"q.L": """package q;
+public class L {
+    private int x;
+    public int f() { java.util.function.IntSupplier s = () -> helper("a", x); return s.getAsInt(); }
+    static int helper(String s, int k) { return s.length() + k; }
+    public Runnable g() { return () -> toString(); }
+}"""})
+        ix2 = concerns.index(self.cache, out2)
+        m2 = quality.measure(ix2, architecture.cc_index(self.cache, out2),
+                             lambda c: architecture._code(self.cache, out2, c), quality.class_access(self.cache, out2))
+        self.assertEqual(m2["forwarders"], [])
+        # an overridable hook the original's code called and the new code does not
+        ix3 = {c: dict(v, methods={s: dict(mm, insns=[i for i in mm["insns"] if i[2] != "getB"])
+                                   for s, mm in v["methods"].items()}) for c, v in ix.items()}
+        ix["p.Api"]["methods"]["usesPass(I)I"]["insns"].append(["invokevirtual", "p.Api", "getB", "()I"])
+        self.assertEqual(quality.bypassed_hooks(ix, ix3, m["api_methods"], acc), ["p.Api.getB()I"])
 
     def test_target_rules(self):
         from architect import target
@@ -1262,11 +1280,24 @@ class Gone { int f() { return 1; } }""",
         self.assertTrue(target.validate({"modules": {"a": {"classes": ["x.*"], "may_use": ["b"]},
                                                      "b": {"classes": ["y.*"], "may_use": ["a"]}}}))   # a cycle
         self.assertTrue(target.validate({"drop_api": {"x.Y.z()V": ""}}))                         # no reason
+        self.assertTrue(target.validate({"budgets": {"thin_entries": "original"}}))   # no original value
+        self.assertTrue(target.validate({"modules": {"a": {"classes": ["x.*"], "may_use": "b"}, "b": {"classes": ["y"]}}}))
+        orig = {"live_cc": 100, "max_cc": 10, "classes": 5, "forwarders": 1, "clone_groups": 0, "lcom4_over_1": 2}
         a = target.normalized({"budgets": {"live_cc": 100}, "rounds": 3})
-        self.assertEqual(target.looser(a, target.normalized({"budgets": {"live_cc": 90}, "rounds": 3})), [])
-        self.assertTrue(target.looser(a, target.normalized({"budgets": {"live_cc": 110}, "rounds": 3})))
+        self.assertEqual(target.looser(a, target.normalized({"budgets": {"live_cc": 90}, "rounds": 3}), orig), [])
+        self.assertTrue(target.looser(a, target.normalized({"budgets": {"live_cc": 110}, "rounds": 3}), orig))
         self.assertTrue(target.looser(a, target.normalized({"budgets": {"live_cc": 100}, "rounds": 3,
-                                                            "keep_old": ["p.X"]})))
+                                                            "keep_old": ["p.X"]}), orig))
+        # "original" stands for the original's number: a large number is looser than it
+        d = target.normalized({})
+        self.assertTrue(target.looser(d, target.normalized({"budgets": {"live_cc": 100000}}), orig))
+        self.assertTrue(target.looser(d, target.normalized({"budgets": {"max_cc": None}}), orig, first=True))
+        self.assertEqual(target.looser(d, target.normalized({"budgets": {"live_cc": 80}, "keep_old": ["p.X"],
+                                                             "rounds": 9}), orig, first=True), [])
+        m1 = target.normalized({"modules": {"a": {"classes": ["x.A*"]}}})
+        self.assertTrue(target.looser(m1, target.normalized({"modules": {"a": {"classes": ["*"]}}}), orig))
+        self.assertTrue(target.unmatched({"unbound": {"*": "everything"}}, [f"x.Y.m{i}()V" for i in range(50)], []))
+        self.assertTrue(target.unmatched({"drop_api": {"x.Z.q()V": "gone"}}, ["x.Y.m()V"], []))
         before = target.goals({"live_cc": (90, 100, []), "clone_groups": (2, 0, ["x"])})
         self.assertEqual(target.ratchet(before, target.goals({"live_cc": (95, 100, []), "clone_groups": (1, 0, [])})), [])
         self.assertEqual(len(target.ratchet(before, target.goals({"live_cc": (101, 100, []), "clone_groups": (3, 0, [])}))), 2)

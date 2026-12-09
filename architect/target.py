@@ -47,13 +47,15 @@ import os
 from architect import architecture, canon, concerns, quality
 
 VERSION = "target-1"
-CODE = __import__("hashlib").sha256(open(__file__, "rb").read()).hexdigest()[:12]   # caches follow the code
+CODE = __import__("hashlib").sha256(open(__file__, "rb").read()).hexdigest()[:12] + quality.CODE   # caches follow the code
 DESIGN_GOALS = ("live_cc", "max_cc", "classes", "forwarders", "clone_groups", "lcom4_over_1", "old_live_cc",
-                "entries_costlier", "api_removed", "modules")
+                "entries_costlier", "api_removed", "hooks_bypassed", "modules")
 GOALS = DESIGN_GOALS + ("api_unbound", "thin_entries", "free_heavy")
 DEFAULTS = {"live_cc": "original", "max_cc": "original", "classes": None, "forwarders": 0, "clone_groups": 0,
-            "lcom4_over_1": "original", "old_live_cc": 0, "entries_costlier": 0, "api_removed": 0,
+            "lcom4_over_1": "original", "old_live_cc": 0, "entries_costlier": 0, "api_removed": 0, "hooks_bypassed": 0,
             "api_unbound": 0, "modules": 0, "thin_entries": 0, "free_heavy": 0}
+# goals whose budget may be "original": those the original program has a value for
+ORIGINAL_OK = ("live_cc", "max_cc", "classes", "forwarders", "clone_groups", "lcom4_over_1")
 KEYS = {"version", "_doc", "budgets", "entry_growth", "keep_old", "drop_api", "unbound", "modules",
         "min_nonfree", "max_free_share", "free_ok", "rounds", "tests"}
 
@@ -75,8 +77,8 @@ def validate(t):
     for k, v in sorted(b.items()):
         if k not in GOALS:
             p.append(f"budgets: unknown goal {k} (one of {', '.join(GOALS)})")
-        elif not (v is None or v == "original" or _num(v)):
-            p.append(f"budgets.{k}: a number >= 0, \"original\" or null")
+        elif not (v is None or (v == "original" and k in ORIGINAL_OK) or _num(v)):
+            p.append(f"budgets.{k}: a number >= 0" + (", \"original\"" if k in ORIGINAL_OK else "") + " or null")
     for k in ("keep_old",):
         if not isinstance(t.get(k, []), list) or not all(isinstance(x, str) for x in t.get(k, [])):
             p.append(f"{k}: a list of class name patterns")
@@ -91,6 +93,9 @@ def validate(t):
     for name, m in sorted(mods.items()):
         if not isinstance(m, dict) or not isinstance(m.get("classes"), list) or not m["classes"]:
             p.append(f"modules.{name}: needs a non-empty list of class name patterns under classes")
+            continue
+        if not isinstance(m.get("may_use", []), list):
+            p.append(f"modules.{name}: may_use is a list of module names")
             continue
         for u in m.get("may_use", []):
             if u not in mods:
@@ -135,19 +140,34 @@ def normalized(t):
     return out
 
 
-def looser(old, new):
-    """Ways a new target is less strict than the one adopted before (it may only tighten)."""
+def resolve(budget, k, original):
+    """A budget as a number ("original" is the original's value), or None."""
+    return original.get(k) if budget == "original" else budget
+
+
+def looser(old, new, original, goals=GOALS, first=False):
+    """Ways a new target is less strict than an earlier one (a target may only tighten).
+    `original`: the original's values (quality.summary) that "original" budgets stand for.
+    The first target is compared with the defaults on the design goals: it may set stricter
+    budgets and state design decisions, never relax a goal."""
     out = []
-    for k in GOALS:
-        a, b = old["budgets"].get(k), new["budgets"].get(k)
+    for k in goals:
+        a = resolve(old["budgets"].get(k), k, original)
+        b = resolve(new["budgets"].get(k), k, original)
         if a is None:
             continue
         if b is None:
             out.append(f"budgets.{k}: dropped (was {a})")
-        elif a == "original" and b != "original" and not _num(b):
-            out.append(f"budgets.{k}: {b} instead of original")
-        elif _num(a) and (b == "original" or (_num(b) and b > a)):
+        elif b > a:
             out.append(f"budgets.{k}: {b} is looser than {a}")
+    if first:
+        # the first target states the design decisions (exceptions, modules, rounds); against
+        # the defaults it is held only to budgets and the thresholds of the spec goals
+        for k, worse in (("entry_growth", lambda a, b: b > a), ("max_free_share", lambda a, b: b > a),
+                         ("min_nonfree", lambda a, b: b < a)):
+            if worse(old[k], new[k]):
+                out.append(f"{k}: {new[k]} is looser than the default {old[k]}")
+        return out
     for k in ("drop_api", "unbound", "free_ok"):
         more = sorted(set(new.get(k, {})) - set(old.get(k, {})))
         if more:
@@ -162,8 +182,26 @@ def looser(old, new):
     if old.get("modules") and new.get("modules") != old.get("modules"):
         for name, m in old["modules"].items():
             n = new.get("modules", {}).get(name)
-            if n is None or set(n.get("may_use", [])) - set(m.get("may_use", [])):
-                out.append(f"modules.{name}: removed or allowed to use more")
+            if n is None or set(n.get("may_use", [])) - set(m.get("may_use", [])) or \
+                    set(n["classes"]) - set(m["classes"]):
+                out.append(f"modules.{name}: removed, allowed to use more, or given more classes")
+        for name in sorted(set(new.get("modules", {})) - set(old["modules"])):
+            out.append(f"modules.{name}: a new module (it could take classes from the others' rules)")
+    return out
+
+
+def unmatched(t, api_members, boundary_entries):
+    """Exception patterns that match nothing: every keep_old pattern must name a class of the
+    original, every drop_api and unbound pattern a published member, every free_ok pattern an
+    entry. A pattern that names nothing is a mistake, and a catch-all hides decisions."""
+    out = []
+    for k, universe in (("drop_api", api_members), ("unbound", api_members), ("free_ok", boundary_entries)):
+        for pat in sorted(t.get(k, {})):
+            hits = [x for x in universe if fnmatch.fnmatchcase(x, pat)]
+            if not hits:
+                out.append(f"{k}: {pat} matches nothing")
+            elif universe and len(hits) > max(10, len(universe) // 4):
+                out.append(f"{k}: {pat} matches {len(hits)} of {len(universe)}: name the members, not most of the API")
     return out
 
 
@@ -195,7 +233,7 @@ def _match(name, patterns):
 def measures(cache, orig_dir, hybrid_dir, tree, entries, recompile, t):
     """Everything the design goals read, for one hybrid."""
     excluded = sorted(t.get("drop_api", {}))
-    o, n, m = quality.of_hybrid(cache, orig_dir, hybrid_dir, tree, recompile)
+    o, n, m = quality.of_hybrid(cache, orig_dir, hybrid_dir, tree, recompile, excluded)
     per = architecture.measure_entries(m, entries)
     keep = t.get("keep_old", [])
     alive = set(quality.live(m.ix, sorted(set(n["api_methods"]) - set(_expand(excluded, n["api_methods"])))))
@@ -271,11 +309,12 @@ def design_values(t, ms, boundary):
         "old_live_cc": (ms["old_live_cc"], budget("old_live_cc", None), ms["old_live"]),
         "entries_costlier": (len(costlier), budget("entries_costlier", None), costlier),
         "api_removed": (len(removed), budget("api_removed", None), removed),
+        "hooks_bypassed": (len(n.get("bypassed_hooks", [])), budget("hooks_bypassed", None), n.get("bypassed_hooks", [])),
         "modules": (len(ms["modules"]), budget("modules", None), ms["modules"]),
     }
     bound = set(boundary.get("entries", [])) | set(boundary.get("observers", []))
-    unbound = sorted(x for x in o["api_methods"] if x not in bound and not _match(x, t.get("unbound", {}))
-                     and not _match(x, t.get("drop_api", {})))
+    unbound = sorted(x for x in o["api_methods"] + o["api_fields"] if x not in bound
+                     and not _match(x, t.get("unbound", {})) and not _match(x, t.get("drop_api", {})))
     out["api_unbound"] = (len(unbound), budget("api_unbound", None), unbound)
     return out
 

@@ -211,8 +211,9 @@ def cmd_grow(run, args):
 
 def cmd_revisit(run, args):
     r = machine.revisit(run, args.node, args.why, args.goal)
-    _commit(run, args, f"architect: revisit {args.node} for cost")
-    return _out(args, r, f"withdrew the split of {args.node} ({', '.join(r['withdrawn']) or 'no children'}) for cost; "
+    why = f"toward goal {args.goal}" if args.goal else "for cost"
+    _commit(run, args, f"architect: revisit {args.node} {why}")
+    return _out(args, r, f"withdrew the split of {args.node} ({', '.join(r['withdrawn']) or 'no children'}) {why}; "
                          f"it is a nogood there now; hybrid {r['hybrid']}", 0)
 
 
@@ -309,6 +310,8 @@ def cmd_reopen(run, args):
 
 def cmd_audit(run, args):
     """§17: every goal of the target design on the current hybrid, read-only."""
+    if not run.roots() or not run.tree():
+        return _out(args, {"result": "nothing", "why": "no roots yet"}, "nothing to audit yet: harvest first", 0)
     a = machine.audit(run)
     lines = [f"target: {a['target']}   gap: {a['gap']}", "", "| goal | now | budget | |", "|---|---:|---:|---|"]
     for g in a["goals"]:
@@ -337,7 +340,7 @@ def cmd_candidates(run, args):
     from architect import candidates
     ins = machine.inputs(run)
     tree = run.tree()
-    if args.node not in tree["nodes"]:
+    if not tree or args.node not in tree["nodes"]:
         return _out(args, {"result": "rejected", "gate": "state", "explanation": f"no node {args.node}"},
                     f"no node {args.node}", 20)
     classes = machine.build(run, ins, tree)[0]

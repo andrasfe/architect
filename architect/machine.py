@@ -1945,6 +1945,12 @@ def _architecture(run, ins, tree, classes, g, split=None):
         except (hotspot.GateError, concerns.ScanError) as e:
             raise Rejected("target", str(e))
         bad = target.ratchet(gb, ga)
+        start = round_start(run)
+        if start is not None and not any(v["status"] == "open" for v in tree["nodes"].values()):
+            # this step closes an improvement round: no goal may end worse than it began
+            began = [dict(x, value=start[x["goal"]], met=x["budget"] is None or start[x["goal"]] <= x["budget"])
+                     for x in ga if x["goal"] in start]
+            bad += [f"{v} (against the start of the improvement round)" for v in target.ratchet(began, ga) if v not in bad]
         was = {x["goal"]: x["value"] for x in gb}
         g["target"] = {"status": "fail" if bad else "pass", "version": target.VERSION, "violations": bad,
                        "gap": [target.gap(gb), target.gap(ga)],
@@ -2594,7 +2600,7 @@ def revisit(run, node, why, goal=None):
     key = contract_key(run, tree, node)
     b = run.budget()
     limit = run.config.get("revisit_budget", 1)
-    gap_now = _improvement_round(run, goal) if goal is not None else None
+    gap_now, values = _improvement_round(run, goal) if goal is not None else (None, None)
     if goal is None and b.setdefault("revisits", {}).get(key, 0) >= limit:
         raise Rejected("budget", f"the revisit budget of {node}'s contract ({limit}) is spent; a human decides")
     les = lessons_of(run, tree, node)
@@ -2611,7 +2617,7 @@ def revisit(run, node, why, goal=None):
     run.write("grades.lock", gl)
     write_hybrid(run, tree["hybrid"], hashes, e2e, f"revisit of {node} for cost")
     step = run.log({"cmd": "revisit", "node": node, "withdrawn": gone, "hybrid": tree["hybrid"], "why": why,
-                    **({"goal": goal, "gap": gap_now} if goal is not None else {})})
+                    **({"goal": goal, "gap": gap_now, "goals": values} if goal is not None else {})})
     return {"result": "revisited", "node": node, "withdrawn": gone, "hybrid": tree["hybrid"], "step": step}
 
 
@@ -2685,14 +2691,21 @@ def adopt_target(run, path):
     # is already in the directory)
     prev = [e for e in run.log_entries() if e["cmd"] == "target"]
     old = target.normalized(canon.load(run.p(prev[-1]["file"]))) if prev else None
+    ins = inputs(run)
+    orig, _, _ = target.quality.of_hybrid(run.cache, ins["classes"], None, {"nodes": {}}, recompiled(run, ins))
+    o_sum = target.quality.summary(orig)
     if old is not None:
-        loose = target.looser(old, t)
-        if loose:
-            raise Rejected("target", ["a target may only become stricter (§17.1): " + x for x in loose])
+        loose = target.looser(old, t, o_sum)
         inherited = sorted(_inherited_roots(run))
     else:
+        loose = target.looser(target.normalized({}), t, o_sum, first=True)
         inherited = sorted(run.roots()["statements"]) if progressed(run.tree()) else []
-    ins = inputs(run)
+    if loose:
+        raise Rejected("target", ["a target may only be stricter than the one before it, and the first one than "
+                                  "the defaults (§17.1): " + x for x in loose])
+    miss = target.unmatched(t, orig["api_methods"] + orig["api_fields"], run.boundary()["entries"])
+    if miss:
+        raise Rejected("target", miss)
     covered = sorted({en for rid, st in run.roots()["statements"].items() if rid not in set(inherited)
                       for en in st["entries"]})
     spec, _ = spec_goals(run, ins, t, covered)
@@ -2712,9 +2725,28 @@ def adopt_target(run, path):
 
 
 def _rounds(run):
-    """Improvement rounds so far: [(log step, goal, gap when the round began)]."""
-    return [(e["step"], e["goal"], e["gap"]) for e in run.log_entries()
-            if e["cmd"] in ("reopen", "revisit") and "goal" in e]
+    """Improvement rounds since the latest target was adopted: [(log step, goal, gap when the
+    round began)]. Gaps under different targets are not compared."""
+    out = []
+    for e in run.log_entries():
+        if e["cmd"] == "target":
+            out = []
+        elif e["cmd"] in ("reopen", "revisit") and "goal" in e:
+            out.append((e["step"], e["goal"], e["gap"]))
+    return out
+
+
+def round_start(run):
+    """The goal values an improvement round in progress started from, or None: the latest
+    reopen or revisit with a goal, when no target or wave came after it. Gate target holds the
+    step that closes the round (leaves no node open) to them, so a round never ends with a
+    design worse than it began with, whatever a withdrawal did in between (§17.3)."""
+    for e in reversed(run.log_entries()):
+        if e["cmd"] in ("target", "extend"):
+            return None
+        if e["cmd"] in ("reopen", "revisit") and "goal" in e:
+            return e.get("goals")
+    return None
 
 
 def _target_decision(run):
@@ -2755,16 +2787,19 @@ def _target_decision(run):
 
 
 def _improvement_round(run, goal):
-    """Check that a round toward `goal` may start now; returns the gap it starts from."""
-    a = decide(run)
+    """Check that a round toward `goal` may start now; returns (gap, goal values) it starts
+    from. In a replay the round is checked against the target alone: whether the replaying
+    machine has jvm2lean's gates does not change it."""
+    a = _target_decision(run) if getattr(run, "replaying", False) and target.adopted(run)[0] is not None \
+        and not any(v["status"] == "open" for v in run.tree()["nodes"].values()) else decide(run)
     if a["action"] != "improve":
         raise Rejected("state", f"an improvement round starts only when `next` says improve (it says {a['action']})")
     if goal not in [g["goal"] for g in a["unmet"]]:
         raise Rejected("target", f"{goal} is not an unmet goal (unmet: {', '.join(g['goal'] for g in a['unmet'])})")
-    return a["gap"]
+    return a["gap"], {k: v[0] for k, v in a["goals"].items()}
 
 
-def reopen(run, node, goal, gap_now=None):
+def reopen(run, node, goal):
     """Reopen a leaf for a round of improvement (§17.3): it becomes open again with its code
     as its implementation, so it can be implemented again or split. Its code stays in the
     hybrid until a step replaces it, and every grade stays (the ratchet still holds)."""
@@ -2773,14 +2808,13 @@ def reopen(run, node, goal, gap_now=None):
     n = tree["nodes"].get(node)
     if n is None or n["status"] != "leaf":
         raise Rejected("state", f"{node} is not a leaf: only a leaf is reopened (a split is revisited)")
-    if gap_now is None:
-        gap_now = _improvement_round(run, goal)
+    gap_now, values = _improvement_round(run, goal)
     n["status"] = "open"
     b = run.budget()
     b["improvements"] = b.get("improvements", 0) + 1
     run.write("budget.json", b)
     run.write("tree.lock", tree)
-    step = run.log({"cmd": "reopen", "node": node, "goal": goal, "gap": gap_now})
+    step = run.log({"cmd": "reopen", "node": node, "goal": goal, "gap": gap_now, "goals": values})
     return {"result": "reopened", "node": node, "goal": goal, "step": step}
 
 

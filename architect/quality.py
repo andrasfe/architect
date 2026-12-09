@@ -17,6 +17,7 @@ target is met:
 All of it is read from javap output (concerns.index, architecture.cc_index, the canonical
 code of hotspot.methods_code) and class file headers parsed here. Nothing here runs code.
 """
+import fnmatch
 import os
 import re
 import struct
@@ -24,7 +25,9 @@ import struct
 from architect import architecture, canon, concerns
 
 VERSION = "quality-1"
-CODE = __import__("hashlib").sha256(open(__file__, "rb").read()).hexdigest()[:12]   # caches follow the code
+# caches follow the code: this module and the ones whose index, closures and complexity it reads
+CODE = __import__("hashlib").sha256(b"".join(open(__import__("os").path.join(__import__("os").path.dirname(__file__), f), "rb").read()
+                                             for f in ("quality.py", "architecture.py", "concerns.py", "hotspot.py"))).hexdigest()[:12]
 
 # Methods the JDK calls on a program's objects: reachable whenever their class is, whatever
 # the API says (toString through string concatenation, compareTo through sorting, ...).
@@ -230,42 +233,50 @@ def clones(code_of, methods, min_ops=24, threshold=0.8):
     return sorted(sorted(g) for g in groups.values() if len(g) > 1)
 
 
-def forwarder(ix, cc, mid):
-    """A method whose whole body calls one other method and returns: one invoke, nothing else
-    the index records, complexity 1, and no more instructions than loading the arguments takes."""
+_LOAD = re.compile(r"^[ailfd]load(_\d)?$")
+
+
+def forwarder(ix, code_of, mid):
+    """A method whose whole body passes its arguments on to one other method: loads of its
+    arguments (and this), one invoke, perhaps a cast, and a return. Read from the opcodes, so
+    arithmetic or a constant in the body makes it more than a forwarder. Synthetic and bridge
+    methods (lambda bodies, javac's bridges) are the compiler's, not the design's."""
     c, sig = concerns.split_mid(mid)
     m = ix[c]["methods"][sig]
-    if sig.startswith("<") or "abstract" in m["flags"] or "native" in m["flags"]:
+    if sig.startswith("<") or {"abstract", "native", "synthetic", "bridge"} & set(m["flags"]):
         return False
-    insns = m["insns"]
-    if len(insns) != 1 or not insns[0][0].startswith("invoke"):
+    ops, _ = _ops(code_of(c).get(sig, ""))
+    if len(ops) < 2 or not ops[-1].endswith("return"):
         return False
-    n = len(re.findall(r"\[*(?:L[^;]+;|[ZBCSIJFD])", sig[sig.index("(") + 1:sig.index(")")]))
-    k = cc.get(c, {}).get(sig, [1, 0])
-    return k[0] == 1 and k[1] <= n + 3
+    body = [o for o in ops[:-1] if o != "checkcast"]
+    return sum(o.startswith("invoke") for o in body) == 1 and body[-1].startswith("invoke") and \
+        all(_LOAD.match(o) or o == "load" for o in body[:-1])
 
 
 def lcom4(ix, c):
-    """Connected components of c's methods, joined when they use a common field of c or one
-    calls the other (Hitz and Montazeri's LCOM4). Constructors and initialisers are left out."""
-    ms = [s for s, m in ix[c]["methods"].items() if not s.startswith("<") and "synthetic" not in m["flags"]
-          and "abstract" not in m["flags"]]
+    """Connected components of c's methods, joined when they use a common instance field of c
+    or one calls the other (Hitz and Montazeri's LCOM4). A lambda body (a synthetic method,
+    reached through invokedynamic) belongs to the method that makes it. Constructors and
+    initialisers are left out."""
+    every = [s for s, m in ix[c]["methods"].items() if not s.startswith("<") and "abstract" not in m["flags"]]
+    ms = [s for s in every if "synthetic" not in ix[c]["methods"][s]["flags"]]
     if not ms:
         return 0
-    parent = {s: s for s in ms}
+    parent = {s: s for s in every}
+    inst = {n for n, (fl, _) in ix[c]["fields"].items() if "static" not in fl}
 
     def find(x):
         while parent[x] != x:
             x = parent[x]
         return x
     by_field = {}
-    for s in ms:
+    for s in every:
         for op, owner, name, desc in ix[c]["methods"][s]["insns"]:
             if owner != c:
                 continue
-            if op in ("getfield", "putfield", "getstatic", "putstatic"):
+            if op in ("getfield", "putfield") and name in inst:
                 by_field.setdefault(name, []).append(s)
-            elif op.startswith("invoke") and (name + desc) in parent:
+            elif (op.startswith("invoke") or op == "handle") and (name + desc) in parent:
                 a, b = find(s), find(name + desc)
                 if a != b:
                     parent[a] = b
@@ -284,7 +295,7 @@ def measure(ix, cc, code_of, access, excluded=()):
     (class_access); `excluded`: API members the target drops on purpose (not roots of
     reachability)."""
     a = api(ix, access)
-    roots = sorted(m for m in a["methods"] if m not in set(excluded))
+    roots = sorted(m for m in a["methods"] if not any(fnmatch.fnmatchcase(m, p) for p in excluded))
     alive = live(ix, roots)
     program = [c for c in ix]
     every = {f"{c}.{s}" for c in program for s, m in ix[c]["methods"].items()
@@ -292,14 +303,14 @@ def measure(ix, cc, code_of, access, excluded=()):
     dead = sorted(every - alive)
     live_classes = sorted({architecture.top(concerns.split_mid(m)[0]) for m in alive})
     dead_classes = sorted({architecture.top(c) for c in program} - set(live_classes)
-                          - {architecture.top(c) for c in program if ix[c]["kind"] == "interface"})
+                          - {c for c in program if c == architecture.top(c) and ix[c]["kind"] == "interface"})
 
     def k(mid):
         c, sig = concerns.split_mid(mid)
         return cc.get(c, {}).get(sig, [1, 0])[0]
     live_cc = sum(k(m) for m in alive)
     worst = max(alive, key=lambda m: (k(m), m)) if alive else None
-    fwd = sorted(m for m in alive if m not in a["methods"] and forwarder(ix, cc, m))
+    fwd = sorted(m for m in alive if m not in a["methods"] and forwarder(ix, code_of, m))
     lc = {}
     for c in sorted({concerns.split_mid(m)[0] for m in alive}):
         # cohesion through shared state: a class with no instance field (a set of static
@@ -322,11 +333,40 @@ def measure(ix, cc, code_of, access, excluded=()):
 
 def compare_api(orig_api, now_api, excluded=()):
     """Published members of the original that the version does not publish (binary
-    compatibility), minus those the target drops on purpose."""
-    ex = set(excluded)
-    gone = sorted((set(orig_api["api_methods"]) - set(now_api["api_methods"])) - ex)
-    gone += sorted((set(orig_api["api_fields"]) - set(now_api["api_fields"])) - ex)
-    return gone
+    compatibility), minus those the target drops on purpose (patterns)."""
+    gone = sorted(set(orig_api["api_methods"]) - set(now_api["api_methods"]))
+    gone += sorted(set(orig_api["api_fields"]) - set(now_api["api_fields"]))
+    return [x for x in gone if not any(fnmatch.fnmatchcase(x, p) for p in excluded)]
+
+
+def bypassed_hooks(orig_ix, now_ix, api_methods, access):
+    """Overridable published methods (not static, final or private, in a non-final class)
+    that the original's own code calls and the version's code no longer calls: a subclass
+    that overrides one (as users of HelpFormatter override findWrapPos) silently stops being
+    asked. Read from call sites in the bytecode (virtual, interface and special calls and
+    method handles naming the method on its class or a subtype)."""
+    def calls(ix):
+        out = set()
+        for v in ix.values():
+            for m in v["methods"].values():
+                for op, owner, name, desc in m["insns"]:
+                    if op in ("invokevirtual", "invokeinterface", "invokespecial", "handle"):
+                        out.add((owner, name + desc))
+        return out
+    before, after = calls(orig_ix), calls(now_ix)
+    subs_o, subs_n = architecture._subtypes(orig_ix), architecture._subtypes(now_ix)
+    out = []
+    for mid in sorted(api_methods):
+        c, sig = concerns.split_mid(mid)
+        m = orig_ix.get(c, {}).get("methods", {}).get(sig)
+        if m is None or sig.startswith("<") or {"static", "final", "private"} & set(m["flags"]) or \
+                access.get(c, 0) & 0x0010:
+            continue
+        owners = {c} | subs_o.get(c, set())
+        if any((o, sig) in before for o in owners) and \
+                not any((o, sig) in after for o in owners | subs_n.get(c, set())):
+            out.append(mid)
+    return out
 
 
 def of_hybrid(cache, orig_dir, hybrid_dir, tree, recompile=None, excluded=()):
@@ -336,11 +376,12 @@ def of_hybrid(cache, orig_dir, hybrid_dir, tree, recompile=None, excluded=()):
     acc = dict(acc_o)
     if hybrid_dir:
         acc.update(class_access(cache, hybrid_dir))
-    key = canon.digest_obj({"v": VERSION, "code": CODE, "orig": architecture._javap_version(),
-                            "ex": sorted(excluded)})[:8]
+    # the original is measured as it is, whole API included: the baseline budgets compare with
+    key = canon.digest_obj({"v": VERSION, "code": CODE, "orig": architecture._javap_version()})[:8]
     orig = _cached(cache, "orig", orig_dir, key,
-                   lambda: measure(m.orig, m.cc_orig, lambda c: architecture._code(cache, orig_dir, c), acc_o, excluded))
+                   lambda: measure(m.orig, m.cc_orig, lambda c: architecture._code(cache, orig_dir, c), acc_o))
     now = measure(m.ix, m.cc, m.code, acc, excluded)
+    now["bypassed_hooks"] = bypassed_hooks(m.orig, m.ix, orig["api_methods"], acc_o)
     return orig, now, m
 
 

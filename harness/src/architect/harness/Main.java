@@ -71,19 +71,22 @@ public final class Main {
     static String runCase(String[] f, Oracle oracle) throws Exception {
         String entry = f[1];
         Object[] args = new Object[f.length - 2];
-        try {
-            for (int i = 2; i < f.length; i++) args[i - 2] = decode(f[i], oracle);
-        } catch (Throwable e) {
-            // the arguments are built by the program under test (an oracle's recipe calls its
-            // constructors): a version that breaks them fails this case, not the whole run
-            return "-\t-\t-\tFAIL:" + ("building the arguments threw " + e).replace('\t', ' ').replace('\n', ' ');
-        }
         Method m = resolve(entry);
         Object[] box = new Object[4];
         Oracle o = oracle;
         // the oracle's admits, the call, its check and the encoding through observers all run
         // under the timeout: a rewritten observer is subject code too, and may loop or throw
         Thread t = new Thread(null, () -> {
+            // the arguments are built by the program under test (an oracle's recipe calls its
+            // constructors), so under the timeout too, and a version that breaks them fails this
+            // case, not the whole run. Only the exception's class is recorded: its message may
+            // hold identity hash codes, and verdicts are replayed byte for byte
+            try {
+                for (int i = 2; i < f.length; i++) args[i - 2] = decode(f[i], o);
+            } catch (Throwable e) {
+                box[2] = "-\t-\t-\tFAIL:building the arguments threw " + e.getClass().getName();
+                return;
+            }
             if (o != null) {
                 boolean in;
                 try {
@@ -124,7 +127,7 @@ public final class Main {
         }
         if (box[3] != null) {
             // an observer of the version under test threw while its result was encoded
-            return "-\t-\t-\tFAIL:" + ("encoding the outcome threw " + box[3]).replace('\t', ' ').replace('\n', ' ');
+            return "-\t-\t-\tFAIL:encoding the outcome threw " + box[3].getClass().getName();
         }
         return (String) box[2];
     }
