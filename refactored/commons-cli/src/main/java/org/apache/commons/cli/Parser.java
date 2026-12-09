@@ -173,7 +173,7 @@ public abstract class Parser implements CommandLineParser
         {
             addRest(iterator);
         }
-        else if (isOption(t, stopAtNonOption))
+        else if (isOptionToProcess(t, stopAtNonOption))
         {
             processOption(t, iterator);
         }
@@ -188,7 +188,7 @@ public abstract class Parser implements CommandLineParser
     }
 
     /** A token that starts with "-" (but is not "-"), and when stopping at a non-option, names an option. */
-    private boolean isOption(final String t, final boolean stopAtNonOption)
+    private boolean isOptionToProcess(final String t, final boolean stopAtNonOption)
     {
         return t.startsWith("-") && !"-".equals(t) && (!stopAtNonOption || getOptions().hasOption(t));
     }

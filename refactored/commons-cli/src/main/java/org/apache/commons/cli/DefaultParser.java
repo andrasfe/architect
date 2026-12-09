@@ -138,7 +138,7 @@ public class DefaultParser implements CommandLineParser
         }
         else
         {
-            handleOptionToken(token);
+            handleNonValueToken(token);
         }
         if (!takesValue())
         {
@@ -153,7 +153,7 @@ public class DefaultParser implements CommandLineParser
     }
 
     /** A token that is not a value of the current option: "--name[=value]", "-..." or anything else. */
-    private void handleOptionToken(final String token) throws ParseException
+    private void handleNonValueToken(final String token) throws ParseException
     {
         if (token.startsWith("--"))
         {
@@ -305,16 +305,19 @@ public class DefaultParser implements CommandLineParser
         final int eq = t.indexOf('=');
         if (t.length() == 1 || eq == -1)
         {
-            handleWithoutValue(token, t);
+            handleWithoutEquals(token, t);
         }
         else
         {
-            handleWithValue(token, t.substring(0, eq), t.substring(eq + 1));
+            handleWithEquals(token, t.substring(0, eq), t.substring(eq + 1));
         }
     }
 
-    /** "-S", "--L", "-Lvalue", "-Kkey" or concatenated short options: no "=" in <code>t</code> (or one character). */
-    private void handleWithoutValue(final String token, final String t) throws ParseException
+    /**
+     * "-S", "-L", "-Lvalue", "-Kkey" or concatenated short options: no "=" in <code>t</code>, or
+     * <code>t</code> is one character (even "="), which is a short name or unknown.
+     */
+    private void handleWithoutEquals(final String token, final String t) throws ParseException
     {
         if (options.hasShortOption(t))
         {
@@ -346,8 +349,8 @@ public class DefaultParser implements CommandLineParser
         }
     }
 
-    /** "-S=value", "-Kkey=value" or "--L=value": <code>name</code> before the first "=", <code>value</code> after it. */
-    private void handleWithValue(final String token, final String name, final String value) throws ParseException
+    /** "-S=value", "-Kkey=value" or "-L=value": <code>name</code> before the first "=", <code>value</code> after it. */
+    private void handleWithEquals(final String token, final String name, final String value) throws ParseException
     {
         if (name.isEmpty())
         {

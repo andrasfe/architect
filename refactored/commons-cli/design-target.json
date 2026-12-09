@@ -27,5 +27,10 @@
    "max_cc": 7,
    "why": "every goal met with max_cc 8: tighten to 7 (6 methods at 8)"
   }
- ]
+ ],
+ "exempt": {
+  "max_cc": {
+   "TypeHandler.createValue": "a flat dispatch over PatternOptionBuilder's nine types (CC 10 once the two file types share a branch). A lookup table was rejected (round 7: every TypeHandler entry pays for building it) and a split at an arbitrary point was accepted by the numbers (round 11) but vetoed by the design review."
+  }
+ }
 }

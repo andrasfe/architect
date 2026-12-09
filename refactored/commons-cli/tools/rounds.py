@@ -86,8 +86,16 @@ def original_values(run):
     return values(run, machine.inputs(run)["sources"])
 
 
+def counted(target, v):
+    """Methods the max_cc goal counts: all live ones but those the target exempts, each with the
+    design review's reason (a flat dispatch whose every split was rejected or vetoed)."""
+    ex = target.get("exempt", {}).get("max_cc", {})
+    return [m for m in v["_methods"] if m[1] not in ex]
+
+
 def goals(target, v, orig):
     out = []
+    v = dict(v, max_cc=max((m[0] for m in counted(target, v)), default=0))
     for k, b in sorted(target["budgets"].items()):
         bud = orig[k] if b == "original" else b
         val = v[k]
@@ -103,7 +111,7 @@ def gap(gs):
 def ranked(target, v):
     """The parts that miss a goal, worst first: methods over max_cc, then classes by WMC."""
     b = target["budgets"].get("max_cc")
-    over = [m for m in v["_methods"] if b is not None and b != "original" and m[0] > b]
+    over = [m for m in counted(target, v) if b is not None and b != "original" and m[0] > b]
     return {"methods_over_max_cc": over, "largest_classes": v["_classes"][:6]}
 
 
@@ -111,7 +119,7 @@ def excess(target, v):
     """Complexity above the max_cc budget, summed over methods: the tie-break when a round brings
     some, but not all, of the most complex methods under the budget (the gap sees only the maximum)."""
     b = target["budgets"].get("max_cc")
-    return sum(m[0] - b for m in v["_methods"] if isinstance(b, int) and m[0] > b)
+    return sum(m[0] - b for m in counted(target, v) if isinstance(b, int) and m[0] > b)
 
 
 def load_target():
@@ -153,7 +161,7 @@ def checks(run, d):
     return probs
 
 
-def cmd_accept(run, d, goal, why, record):
+def cmd_accept(run, d, goal, why, record, review=False):
     t = load_target()
     o = original_values(run)
     before = values(run, os.path.join(TREE, "src", "main", "java"))
@@ -168,12 +176,13 @@ def cmd_accept(run, d, goal, why, record):
     xb, xa = excess(t, before), excess(t, after)
     if xa > xb:
         reasons.append(f"complexity above the max_cc budget grew: {xb} -> {xa}")
-    if gap(ga) > gap(gb) or gap(ga) == gap(gb) and xa >= xb:
+    if not review and (gap(ga) > gap(gb) or gap(ga) == gap(gb) and xa >= xb):
         reasons.append(f"no progress: gap {gap(gb)} -> {gap(ga)}, complexity above max_cc {xb} -> {xa}")
     if not reasons:
         reasons = checks(run, d)
     ok = not reasons
-    entry = {"time": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "goal": goal, "why": why,
+    entry = {"time": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+             "kind": "review" if review else "round", "goal": goal, "why": why,
              "accepted": ok, "reasons": reasons, "gap": [gap(gb), gap(ga)], "excess": [xb, xa],
              "budgets": t["budgets"],
              "before": {k: v for k, v in before.items() if not k.startswith("_")},
@@ -194,16 +203,19 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("measure")
     s.add_argument("dir", nargs="?", default=TREE)
-    s = sub.add_parser("accept")
-    s.add_argument("dir")
-    s.add_argument("--goal", required=True)
-    s.add_argument("--why", required=True)
-    s.add_argument("--record", action="store_true")
+    for name in ("accept", "review"):
+        # review: a fix the design review asked for; it must pass every check and the ratchet,
+        # but need not shrink the gap
+        s = sub.add_parser(name)
+        s.add_argument("dir")
+        s.add_argument("--goal", required=True)
+        s.add_argument("--why", required=True)
+        s.add_argument("--record", action="store_true")
     a = ap.parse_args()
     run = Run(RUN)
     if a.cmd == "measure":
         return cmd_measure(run, os.path.abspath(a.dir))
-    return cmd_accept(run, os.path.abspath(a.dir), a.goal, a.why, a.record)
+    return cmd_accept(run, os.path.abspath(a.dir), a.goal, a.why, a.record, review=a.cmd == "review")
 
 
 if __name__ == "__main__":

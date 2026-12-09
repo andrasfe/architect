@@ -695,7 +695,7 @@ public class HelpFormatter
             buff.append("--").append(option.getLongOpt());
         }
         
-        appendArgName(buff, option);
+        appendUsageArgName(buff, option);
 
         // if the Option is not a required option
         if (!required)
@@ -704,8 +704,8 @@ public class HelpFormatter
         }
     }
 
-    /** " &lt;name&gt;" (after a long name, the long option separator) when the option has a value and a non blank argname. */
-    private void appendArgName(StringBuffer buff, Option option)
+    /** " &lt;name&gt;" (after a long name, the long option separator) when the option has a value and its argname is not empty. */
+    private void appendUsageArgName(StringBuffer buff, Option option)
     {
         if (option.hasArg() && (option.getArgName() == null || option.getArgName().length() != 0))
         {
@@ -844,7 +844,7 @@ public class HelpFormatter
     {
         final StringBuilder b = new StringBuilder();
         appendNames(b, option);
-        appendValueName(b, option);
+        appendColumnArgName(b, option);
         return b.toString();
     }
 
@@ -866,7 +866,7 @@ public class HelpFormatter
     }
 
     /** " &lt;name&gt;" (after a long name, the long option separator) for an option with a value; a blank for an empty name. */
-    private void appendValueName(final StringBuilder b, final Option option)
+    private void appendColumnArgName(final StringBuilder b, final Option option)
     {
         if (option.hasArg())
         {
@@ -998,7 +998,10 @@ public class HelpFormatter
         return lastBlank(text, width, startPos);
     }
 
-    /** The last blank within the width, else a cut after width characters. */
+    /**
+     * The last blank within the width, else a cut after width characters; only for
+     * <code>startPos + width &lt; text.length()</code>.
+     */
     private static int lastBlank(final String text, final int width, final int startPos)
     {
         int pos;
