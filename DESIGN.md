@@ -2948,7 +2948,9 @@ Independent design reviews caught both. There are two remedies:
   listings (so comments and local names do not matter), becomes a veto nogood at its contract
   and is rejected if submitted again. The node carries a `vetoed` mark in tree.lock until a leaf
   or split replaces it, and that step is held to the goal values at the round's start, not to
-  the vetoed code's numbers. Judging whether a change games a
+  the vetoed code's numbers. A veto names a leaf's code at its contract only: the same code moved into
+  a child of a split is not refused mechanically. The round-start ratchet and the next review
+  still apply to it. Judging whether a change games a
   metric stays with an agent: it is the one place this loop needs judgment (§17.6).
 
 **A check that cannot fail proves nothing.** A bug planted by hand was caught by all three checks,
