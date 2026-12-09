@@ -78,6 +78,46 @@ def build(run, ins, tree):
     return classes, hashes
 
 
+def export(run, out):
+    """Write the system the tree describes as one plain source tree under `out`: every original
+    source file, with the frozen glue's method rewrites applied, and the new classes (glue,
+    witnesses, leaves) beside them. Nothing of the harness, the oracles or the run's state is
+    in it. Returns {"original": [...], "rewritten": [...], "new": [...]} (paths under out)."""
+    ins = inputs(run)
+    plan = _plan(run, run.tree())
+    res = {"original": [], "rewritten": [], "new": []}
+    for dp, _, fs in os.walk(ins["sources"]):
+        for f in sorted(fs):
+            if not f.endswith(".java"):
+                continue
+            src = os.path.join(dp, f)
+            rel = os.path.relpath(src, ins["sources"])
+            cls = rel[:-5].replace(os.sep, ".")
+            with open(src, encoding="utf-8") as fh:
+                text = fh.read()
+            if cls in plan["rewrites"]:
+                text = hotspot.rewrite_methods(text, plan["rewrites"][cls])
+                res["rewritten"].append(rel)
+            else:
+                res["original"].append(rel)
+            dst = os.path.join(out, rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            with open(dst, "w", encoding="utf-8") as fh:
+                fh.write(text)
+    for src in plan["sources"]:
+        with open(src, encoding="utf-8") as fh:
+            text = fh.read()
+        m = re.search(r"^\s*package\s+([\w.]+)\s*;", text, re.M)
+        rel = os.path.join(*(m.group(1).split(".") if m else []), os.path.basename(src))
+        dst = os.path.join(out, rel)
+        if os.path.exists(dst):
+            raise Rejected("export", f"{rel}: a new class has the name of an original one")
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copyfile(src, dst)
+        res["new"].append(rel)
+    return {k: sorted(v) for k, v in res.items()}
+
+
 def observers(run):
     """The boundary's observer methods (boundary.json): how a returned object of a boundary
     type is seen, by its observations and never by its fields (§5.6, §9.4)."""

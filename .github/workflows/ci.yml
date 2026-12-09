@@ -64,6 +64,14 @@ jobs:
               python3 -m architect --run "$d" status --check --full --base "origin/${{ github.base_ref || github.event.repository.default_branch }}"
             fi
           done
+      - name: refactored source trees (Maven build, the original test suite, every root case against the original)
+        env:
+          ARCHITECT_CACHE: ${{ github.workspace }}/.cache-architect
+        run: |
+          for d in refactored/*/; do
+            (cd "$d" && mvn -q -B test)
+            python3 "$d/tools/check_roots.py"
+          done
       - name: architecture report (rules and CK metrics against the original)
         if: always()
         run: |       # the run's own cache, which the state check above has filled: seconds, not minutes

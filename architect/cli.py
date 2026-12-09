@@ -291,6 +291,13 @@ def _commit(run, args, msg):
     subprocess.run(["git", "-C", run.dir, "commit", "-q", "-m", msg], check=False)
 
 
+def cmd_export(run, args):
+    r = machine.export(run, args.out)
+    text = (f"wrote {args.out}: {len(r['original'])} original, {len(r['rewritten'])} rewritten, "
+            f"{len(r['new'])} new source files")
+    return _out(args, {"result": "exported", "dir": args.out, **r}, text, 0)
+
+
 def cmd_demo(args):
     """The worked example end to end, in a scratch copy, with the scripted creative steps
     standing in for the driving agent; the roots are approved automatically."""
@@ -446,6 +453,9 @@ def main(argv=None):
     s.add_argument("--model-slice", type=int, default=machine.DEFAULT_MODEL_SLICE,
                    help="admitted cases of each entry the model runs (default %(default)s; 0: every case); "
                         "a later evidence may raise it, never lower it")
+    s = sub.add_parser("export", help="write the refactored system as a plain source tree (original sources with "
+                                      "the glue's rewrites, and the new classes)")
+    s.add_argument("out")
     s = sub.add_parser("demo", help="the commons-lang3 example end to end, in a scratch directory")
     s.add_argument("--climb", action="store_true", help="the variant where a too-weak contract is found at a leaf and climbed")
     s.add_argument("--dir")
@@ -460,7 +470,8 @@ def main(argv=None):
         return {"next": cmd_next, "status": cmd_status, "harvest": cmd_harvest, "approve": cmd_approve,
                 "check": cmd_check, "submit": cmd_submit, "explain": cmd_explain, "climb": cmd_climb, "run": cmd_run,
                 "revisit": cmd_revisit, "grow": cmd_grow, "scan": cmd_scan, "assign": cmd_assign,
-                "capabilities": cmd_capabilities, "metrics": cmd_metrics, "evidence": cmd_evidence}[args.cmd](run, args)
+                "capabilities": cmd_capabilities, "metrics": cmd_metrics, "evidence": cmd_evidence,
+                "export": cmd_export}[args.cmd](run, args)
     except machine.Rejected as e:
         return _out(args, {"result": "rejected", "gate": e.gate, "explanation": e.detail}, f"REJECTED by {e.gate}: {_short(e.detail, 3000)}", 20)
     except SystemExit:
