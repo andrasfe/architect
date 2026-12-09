@@ -933,11 +933,12 @@ public class HelpFormatter
     /**
      * Finds the next text wrap position after <code>startPos</code> for the
      * text in <code>text</code> with the column width <code>width</code>.
-     * The first new line, if its index (counted from the start of the text) is
-     * at most <code>width</code>, wraps right after it; otherwise the first tab
-     * at such an index does. Otherwise the wrap point is the last space, \n or
-     * \r between startPos and startPos+width (inclusive) that lies after
-     * startPos; if there is none, it is startPos+width.
+     * The first new line at or after startPos, if its index (counted from the
+     * start of the text) is at most <code>width</code>, wraps right after it;
+     * otherwise the first such tab does. Otherwise, if the text ends within
+     * startPos+width, the result is -1. Otherwise the wrap point is the last
+     * space, \n or \r between startPos and startPos+width (inclusive) that
+     * lies after startPos; if there is none, it is startPos+width.
      *
      * @param text The text being searched for the wrap position
      * @param width width of the wrapped text

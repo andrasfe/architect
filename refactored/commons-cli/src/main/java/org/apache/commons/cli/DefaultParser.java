@@ -161,7 +161,7 @@ public class DefaultParser implements CommandLineParser
         }
     }
 
-    /** A default property names an option not given on the command line. */
+    /** Applies each default property whose option {@link Defaults#pick} accepts. */
     private void applyDefaults(final Properties properties) throws ParseException
     {
         if (properties == null)

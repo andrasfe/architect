@@ -62,8 +62,9 @@ public class PosixParser extends Parser
      *  entry to the list of processed tokens and set the current {@link Option}
      *  member.  If it is not a valid id and <code>stopAtNonOption</code>
      *  is true, then the remaining entries are copied to the list of
-     *  processed tokens.  Otherwise, the entry is added as it is (and
-     *  later rejected as unrecognized).</li>
+     *  processed tokens.  Otherwise, the entry is added as it is
+     *  ({@link Parser} then takes it as a value of the previous option or
+     *  rejects it as unrecognized).</li>
      *  <li>if the current <code>arguments</code> entry is more than two
      *  characters in length and the first character is "<b>-</b>" then
      *  we need to {@link PosixParser#burstToken(String, boolean) burst}
