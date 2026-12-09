@@ -112,9 +112,15 @@ def _javap(paths):
     return r.stdout
 
 
+_JAVAP_VERSION = {}
+
+
 def javap_version():
-    r = subprocess.run(["javap", "-version"], capture_output=True, text=True)
-    return r.stdout.strip() or "unknown"     # stderr carries JVM banners ("Picked up ..."), not the version
+    path = os.environ.get("PATH", "")
+    if path not in _JAVAP_VERSION:
+        r = subprocess.run(["javap", "-version"], capture_output=True, text=True)
+        _JAVAP_VERSION[path] = r.stdout.strip() or "unknown"   # stderr carries JVM banners ("Picked up ..."), not the version
+    return _JAVAP_VERSION[path]
 
 
 def strip_generics(s):

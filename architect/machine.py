@@ -10,10 +10,11 @@ import os
 import re
 import shutil
 
-from architect import architecture, canon, concerns, gates, grades, hotspot, jvm2lean, model
+from architect import architecture, canon, concerns, gates, grades, hotspot, jvm2lean, model, target
 from architect.state import ROOT_NODE, Run
 
-EXIT = {"ok": 0, "done": 0, "await-proposal": 10, "await-human": 11, "budget": 12, "rejected": 20, "error": 1}
+EXIT = {"ok": 0, "done": 0, "await-proposal": 10, "improve": 10, "await-human": 11, "budget": 12, "plateau": 12,
+        "rejected": 20, "error": 1}
 
 
 class Rejected(Exception):
@@ -76,46 +77,6 @@ def build(run, ins, tree):
     plan = _plan(run, tree)
     classes, hashes = hotspot.compile_hybrid(run.cache, ins["jar"], ins["sources"], plan)
     return classes, hashes
-
-
-def export(run, out):
-    """Write the system the tree describes as one plain source tree under `out`: every original
-    source file, with the frozen glue's method rewrites applied, and the new classes (glue,
-    witnesses, leaves) beside them. Nothing of the harness, the oracles or the run's state is
-    in it. Returns {"original": [...], "rewritten": [...], "new": [...]} (paths under out)."""
-    ins = inputs(run)
-    plan = _plan(run, run.tree())
-    res = {"original": [], "rewritten": [], "new": []}
-    for dp, _, fs in os.walk(ins["sources"]):
-        for f in sorted(fs):
-            if not f.endswith(".java"):
-                continue
-            src = os.path.join(dp, f)
-            rel = os.path.relpath(src, ins["sources"])
-            cls = rel[:-5].replace(os.sep, ".")
-            with open(src, encoding="utf-8") as fh:
-                text = fh.read()
-            if cls in plan["rewrites"]:
-                text = hotspot.rewrite_methods(text, plan["rewrites"][cls])
-                res["rewritten"].append(rel)
-            else:
-                res["original"].append(rel)
-            dst = os.path.join(out, rel)
-            os.makedirs(os.path.dirname(dst), exist_ok=True)
-            with open(dst, "w", encoding="utf-8") as fh:
-                fh.write(text)
-    for src in plan["sources"]:
-        with open(src, encoding="utf-8") as fh:
-            text = fh.read()
-        m = re.search(r"^\s*package\s+([\w.]+)\s*;", text, re.M)
-        rel = os.path.join(*(m.group(1).split(".") if m else []), os.path.basename(src))
-        dst = os.path.join(out, rel)
-        if os.path.exists(dst):
-            raise Rejected("export", f"{rel}: a new class has the name of an original one")
-        os.makedirs(os.path.dirname(dst), exist_ok=True)
-        shutil.copyfile(src, dst)
-        res["new"].append(rel)
-    return {k: sorted(v) for k, v in res.items()}
 
 
 def observers(run):
@@ -730,6 +691,8 @@ def decide(run):
     open_nodes = sorted((n for n, v in tree["nodes"].items() if v["status"] == "open" and (not mine or n == mine)),
                         key=lambda n: (depth(tree, n), n))
     if not open_nodes:
+        if target.adopted(run)[0] is not None and not mine:
+            return _target_decision(run)
         return {"action": "done", "why": "every node is a leaf or decomposed: no old code is left behind the boundary slice"}
     waiting, spent = [], []
     ins = inputs(run)
@@ -873,7 +836,7 @@ def harvest(run):
     classes, hashes = build(run, ins, tree)
     e2e = end_to_end(run, ins, tree, classes)
     refuted = {r: s["counterexamples"] for r, s in e2e["roots_on_hotspot"].items() if s["status"] != "pass"}
-    vacuous = [r for r, s in e2e["roots_on_hotspot"].items() if s["sample"]["satisfied_pre"] == 0]
+    vacuous = [r for r, s in e2e["roots_on_hotspot"].items() if hotspot.pinned(s) == 0]
     e2e["prove_on_original"] = gates.lean_gate("prove_on_original")
     if refuted or vacuous:
         os.remove(run.p("roots.lock"))
@@ -1034,9 +997,16 @@ def _extend(run):
         e0 = end_to_end(run, ins, t0, c0)
         refuted = {r: e0["roots_on_hotspot"][r]["counterexamples"] for r in plan["roots"]
                    if e0["roots_on_hotspot"][r]["status"] != "pass"}
-        vacuous = [r for r in plan["roots"] if e0["roots_on_hotspot"][r]["sample"]["satisfied_pre"] == 0]
+        vacuous = [r for r in plan["roots"] if hotspot.pinned(e0["roots_on_hotspot"][r]) == 0]
         if refuted or vacuous:
             raise Rejected("decide-on-original", {"refuted on HotSpot (§9.1)": refuted, "vacuous (§7.2)": vacuous})
+        t, _ = target.adopted(run)
+        if t is not None:
+            # the spec goals of the target (§17.2): each new entry pinned on enough cases
+            spec, _ = spec_goals(run, ins, t, plan["entries"])
+            bad = [g for g in spec if not g["met"]]
+            if bad:
+                raise Rejected("target", [f"{g['goal']}: " + "; ".join(g["detail"][:5]) for g in bad])
         # ... and on the current hybrid, where every root must still hold and nothing differ
         classes, hashes = build(run, ins, tree)
         e2e = end_to_end(run, ins, tree, classes)
@@ -1465,7 +1435,7 @@ def _check_contract_on_hotspot(run, ins, tree, nid, classes):
         out[e] = hotspot.summarize(mine, {k: v for k, v in res.items() if k in ids}, run.config["seed"],
                                    c["cases"] + "@" + canon.digest_obj(spec)[:12])
     status = "refuted" if any(s["status"] == "refuted" for s in out.values()) else "pass"
-    vac = [e for e, s in out.items() if s["sample"]["satisfied_pre"] == 0]
+    vac = [e for e, s in out.items() if hotspot.pinned(s) == 0]
     return {"status": "fail" if vac and status == "pass" else status, "per_entry": out, "vacuous": vac}
 
 
@@ -1966,6 +1936,27 @@ def _architecture(run, ins, tree, classes, g, split=None):
         raise Rejected("architecture", str(e))
     if g["architecture"]["status"] != "pass":
         raise Rejected("architecture", g["architecture"]["violations"])
+    t, _ = target.adopted(run)
+    if t is not None and before_classes is not None:
+        # gate target (§17): no goal of the run's target design may get worse with this step
+        try:
+            gb = _goals(run, ins, before, before_classes, t)
+            ga = _goals(run, ins, tree, classes, t)
+        except (hotspot.GateError, concerns.ScanError) as e:
+            raise Rejected("target", str(e))
+        bad = target.ratchet(gb, ga)
+        start = round_start(run)
+        if start is not None and not any(v["status"] == "open" for v in tree["nodes"].values()):
+            # this step closes an improvement round: no goal may end worse than it began
+            began = [dict(x, value=start[x["goal"]], met=x["budget"] is None or start[x["goal"]] <= x["budget"])
+                     for x in ga if x["goal"] in start]
+            bad += [f"{v} (against the start of the improvement round)" for v in target.ratchet(began, ga) if v not in bad]
+        was = {x["goal"]: x["value"] for x in gb}
+        g["target"] = {"status": "fail" if bad else "pass", "version": target.VERSION, "violations": bad,
+                       "gap": [target.gap(gb), target.gap(ga)],
+                       "goals": {x["goal"]: [was.get(x["goal"]), x["value"], x["budget"]] for x in ga}}
+        if bad:
+            raise Rejected("target", bad)
 
 
 def recompiled(run, ins):
@@ -2591,11 +2582,13 @@ def climb(run, node, explanation, lesson):
     return {"result": "climbed", "target": target, "withdrawn": gone, "hybrid": tree["hybrid"], "step": step}
 
 
-def revisit(run, node, why):
+def revisit(run, node, why, goal=None):
     """Withdraw a frozen split because another alternative looks cheaper (§14.5, §15.3). No
     lesson is recorded, but the split becomes a nogood at its contract, so it is not proposed
     again, and the withdrawal is charged to the contract's small revisit budget, not to the
-    budget meant for discoveries."""
+    budget meant for discoveries. With `goal` (a run with a target, when `decide` says
+    improve): a round of improvement toward that unmet goal, charged to the target's rounds
+    instead (§17.3)."""
     _not_in_worktree(run)
     tree = run.tree()
     n = tree["nodes"].get(node)
@@ -2607,20 +2600,244 @@ def revisit(run, node, why):
     key = contract_key(run, tree, node)
     b = run.budget()
     limit = run.config.get("revisit_budget", 1)
-    if b.setdefault("revisits", {}).get(key, 0) >= limit:
+    gap_now, values = _improvement_round(run, goal) if goal is not None else (None, None)
+    if goal is None and b.setdefault("revisits", {}).get(key, 0) >= limit:
         raise Rejected("budget", f"the revisit budget of {node}'s contract ({limit}) is spent; a human decides")
     les = lessons_of(run, tree, node)
     tree, gl, hashes, e2e, gone, digest, carried = _withdraw(run, node, "revisit")
     _add_lessons(les, carried)
     les["nogoods"].append({"digest": digest, "kind": "cost", "node": node, "why": why})
     run.write(f"lessons/{key}.json", les)
-    b["revisits"][key] = b["revisits"].get(key, 0) + 1
+    if goal is not None:
+        b["improvements"] = b.get("improvements", 0) + 1
+    else:
+        b["revisits"][key] = b["revisits"].get(key, 0) + 1
     run.write("budget.json", b)
     run.write("tree.lock", tree)
     run.write("grades.lock", gl)
     write_hybrid(run, tree["hybrid"], hashes, e2e, f"revisit of {node} for cost")
-    step = run.log({"cmd": "revisit", "node": node, "withdrawn": gone, "hybrid": tree["hybrid"], "why": why})
+    step = run.log({"cmd": "revisit", "node": node, "withdrawn": gone, "hybrid": tree["hybrid"], "why": why,
+                    **({"goal": goal, "gap": gap_now, "goals": values} if goal is not None else {})})
     return {"result": "revisited", "node": node, "withdrawn": gone, "hybrid": tree["hybrid"], "step": step}
+
+
+# ================================================================ the target design (§17)
+
+def _goals(run, ins, tree, classes, t):
+    """The design goals of the run's target on one hybrid (target.py), cached by the hybrid's
+    content (its class directory is named by what was compiled into it), the tree's shape and
+    the target."""
+    where = os.path.relpath(classes, run.cache) if classes.startswith(run.cache + os.sep) else \
+        canon.digest_obj(sorted([os.path.relpath(os.path.join(dp, f), classes), canon.sha256_file(os.path.join(dp, f))]
+                                for dp, _, fs in os.walk(classes) for f in fs))
+    key = canon.digest_obj({"v": target.VERSION, "code": [target.CODE, target.quality.CODE], "t": t, "classes": where, "tree": architecture._shape(tree),
+                            "boundary": run.boundary()})[:24]
+    p = os.path.join(run.cache, "target", key + ".json")
+    if os.path.exists(p):
+        return canon.load(p)
+    ms = target.measures(run.cache, ins["classes"], classes, tree, run.boundary()["entries"], recompiled(run, ins), t)
+    out = target.goals(target.design_values(t, ms, run.boundary()))
+    canon.dump(p, out)
+    return out
+
+
+def entry_counts(run, ins):
+    """Per boundary entry, how its root cases fare on the original: {entry: {ok, free, pre,
+    fail}} (ok and fail are pinned: the oracle decides them; free is admitted but left open)."""
+    odir = _root_oracle(run, ins)
+    out = {}
+    for ocls, cs, name in _root_cases(run):
+        q0 = hotspot.run_cases(run.cache, [odir, ins["jar"]], cs, ocls, "roots", observers(run))
+        for c in cs:
+            v = q0[c[0]][3]
+            k = v if v in ("ok", "free", "pre") else "fail"
+            out.setdefault(c[1], {"ok": 0, "free": 0, "pre": 0, "fail": 0})[k] += 1
+    return out
+
+
+def _inherited_roots(run):
+    first = next((e for e in run.log_entries() if e["cmd"] == "target"), None)
+    return set(first.get("inherited_roots", [])) if first else set()
+
+
+def _target_entries(run):
+    """The entries whose roots the spec goals cover: every root when the first target was
+    adopted before split work began, else the roots of the waves grown since."""
+    inherited = _inherited_roots(run)
+    sts = run.roots()["statements"]
+    return sorted({en for rid, st in sts.items() if rid not in inherited for en in st["entries"]})
+
+
+def spec_goals(run, ins, t, entries=None):
+    counts = entry_counts(run, ins)
+    return target.goals(target.spec_values(t, counts, _target_entries(run) if entries is None else entries)), counts
+
+
+def adopt_target(run, path):
+    """`architect target FILE` (§17.1): check a target design, fill in its defaults, and adopt
+    it as targets/T<k>.json. A target adopted before split work begins covers every root, and
+    its spec goals must hold on them (harvest again if not); one adopted later covers the roots
+    of later waves. A later target may only be stricter."""
+    _not_in_worktree(run)
+    ok, w = roots_approved(run)
+    if not ok:
+        raise Rejected("state", w)
+    t_raw = canon.load(path) if isinstance(path, str) else path
+    probs = target.validate(t_raw)
+    if probs:
+        raise Rejected("target", probs)
+    t = target.normalized(t_raw)
+    # the target adopted before this one, from the log (in a replay the file this step adopts
+    # is already in the directory)
+    prev = [e for e in run.log_entries() if e["cmd"] == "target"]
+    old = target.normalized(canon.load(run.p(prev[-1]["file"]))) if prev else None
+    ins = inputs(run)
+    orig, _, _ = target.quality.of_hybrid(run.cache, ins["classes"], None, {"nodes": {}}, recompiled(run, ins))
+    o_sum = target.quality.summary(orig)
+    if old is not None:
+        loose = target.looser(old, t, o_sum)
+        inherited = sorted(_inherited_roots(run))
+    else:
+        loose = target.looser(target.normalized({}), t, o_sum, first=True)
+        inherited = sorted(run.roots()["statements"]) if progressed(run.tree()) else []
+    if loose:
+        raise Rejected("target", ["a target may only be stricter than the one before it, and the first one than "
+                                  "the defaults (§17.1): " + x for x in loose])
+    miss = target.unmatched(t, orig["api_methods"] + orig["api_fields"], run.boundary()["entries"])
+    if miss:
+        raise Rejected("target", miss)
+    covered = sorted({en for rid, st in run.roots()["statements"].items() if rid not in set(inherited)
+                      for en in st["entries"]})
+    spec, _ = spec_goals(run, ins, t, covered)
+    bad = [g for g in spec if not g["met"]]
+    if bad:
+        raise Rejected("target", [f"{g['goal']}: {g['value']} > {g['budget']}: " + "; ".join(g["detail"][:5]) for g in bad])
+    k = 1 + sum(1 for e in run.log_entries() if e["cmd"] == "target")
+    rel = f"targets/T{k}.json"
+    if getattr(run, "replaying", False):
+        if canon.digest_obj(canon.load(run.p(rel))) != canon.digest_obj(t_raw):
+            raise Rejected("target", f"{rel} is not the target that was adopted")
+    else:
+        os.makedirs(run.p("targets"), exist_ok=True)
+        canon.dump(run.p(rel), t_raw)
+    step = run.log({"cmd": "target", "file": rel, "digest": canon.digest_obj(t_raw)[:16], "inherited_roots": inherited})
+    return {"result": "target", "file": rel, "step": step, "inherited_roots": len(inherited)}
+
+
+def _rounds(run):
+    """Improvement rounds since the latest target was adopted: [(log step, goal, gap when the
+    round began)]. Gaps under different targets are not compared."""
+    out = []
+    for e in run.log_entries():
+        if e["cmd"] == "target":
+            out = []
+        elif e["cmd"] in ("reopen", "revisit") and "goal" in e:
+            out.append((e["step"], e["goal"], e["gap"]))
+    return out
+
+
+def round_start(run):
+    """The goal values an improvement round in progress started from, or None: the latest
+    reopen or revisit with a goal, when no target or wave came after it. Gate target holds the
+    step that closes the round (leaves no node open) to them, so a round never ends with a
+    design worse than it began with, whatever a withdrawal did in between (§17.3)."""
+    for e in reversed(run.log_entries()):
+        if e["cmd"] in ("target", "extend"):
+            return None
+        if e["cmd"] in ("reopen", "revisit") and "goal" in e:
+            return e.get("goals")
+    return None
+
+
+def _target_decision(run):
+    """`decide` once no node is open, in a run with a target: done when every goal is met;
+    otherwise improve, until the rounds run out or two rounds in a row gain nothing
+    (plateau). A pure function of the state."""
+    t, rel = target.adopted(run)
+    ins = inputs(run)
+    tree = run.tree()
+    classes = build(run, ins, tree)[0]
+    gs = _goals(run, ins, tree, classes, t) + spec_goals(run, ins, t)[0]
+    unmet = [g for g in gs if not g["met"]]
+    gp = target.gap(gs)
+    summary = {g["goal"]: [g["value"], g["budget"]] for g in gs}
+    if not unmet:
+        return {"action": "done", "why": f"every goal of the target design ({rel}) is met", "goals": summary}
+    rounds = _rounds(run)
+    ends = [r[2] for r in rounds[1:]] + [gp]
+    nogain = [end >= r[2] for r, end in zip(rounds, ends)]
+    used = run.budget().get("improvements", 0)
+    if len(nogain) >= 2 and nogain[-1] and nogain[-2]:
+        why = "the last two improvement rounds did not reduce the gap to the target"
+    elif used >= t["rounds"]:
+        why = f"the target's {t['rounds']} improvement rounds are used"
+    else:
+        why = None
+    report = [{k: g[k] for k in ("goal", "value", "budget", "detail", "more")} for g in unmet]
+    if why:
+        return {"action": "plateau", "why": f"{why}; {len(unmet)} goal(s) unmet (gap {gp})", "unmet": report,
+                "goals": summary, "gap": gp}
+    leaves = sorted(n for n, v in tree["nodes"].items() if v["status"] == "leaf")
+    frozen = sorted(n for n, v in tree["nodes"].items() if v["status"] == "frozen")
+    return {"action": "improve", "why": f"{len(unmet)} goal(s) of {rel} unmet (gap {gp})", "unmet": report,
+            "goals": summary, "gap": gp, "rounds_left": t["rounds"] - used, "leaves": leaves, "frozen": frozen,
+            "how": "reopen a leaf (`architect reopen <node> --goal G`) to implement or split it again, or withdraw a "
+                   "split (`architect revisit <node> --goal G --why TEXT`) to propose a better one; the step after it "
+                   "is held to gate target. A goal about the API or the specification needs a wave (`architect grow`)"}
+
+
+def _improvement_round(run, goal):
+    """Check that a round toward `goal` may start now; returns (gap, goal values) it starts
+    from. In a replay the round is checked against the target alone: whether the replaying
+    machine has jvm2lean's gates does not change it."""
+    a = _target_decision(run) if getattr(run, "replaying", False) and target.adopted(run)[0] is not None \
+        and not any(v["status"] == "open" for v in run.tree()["nodes"].values()) else decide(run)
+    if a["action"] != "improve":
+        raise Rejected("state", f"an improvement round starts only when `next` says improve (it says {a['action']})")
+    if goal not in [g["goal"] for g in a["unmet"]]:
+        raise Rejected("target", f"{goal} is not an unmet goal (unmet: {', '.join(g['goal'] for g in a['unmet'])})")
+    return a["gap"], {k: v[0] for k, v in a["goals"].items()}
+
+
+def reopen(run, node, goal):
+    """Reopen a leaf for a round of improvement (§17.3): it becomes open again with its code
+    as its implementation, so it can be implemented again or split. Its code stays in the
+    hybrid until a step replaces it, and every grade stays (the ratchet still holds)."""
+    _not_in_worktree(run)
+    tree = run.tree()
+    n = tree["nodes"].get(node)
+    if n is None or n["status"] != "leaf":
+        raise Rejected("state", f"{node} is not a leaf: only a leaf is reopened (a split is revisited)")
+    gap_now, values = _improvement_round(run, goal)
+    n["status"] = "open"
+    b = run.budget()
+    b["improvements"] = b.get("improvements", 0) + 1
+    run.write("budget.json", b)
+    run.write("tree.lock", tree)
+    step = run.log({"cmd": "reopen", "node": node, "goal": goal, "gap": gap_now, "goals": values})
+    return {"result": "reopened", "node": node, "goal": goal, "step": step}
+
+
+def audit(run):
+    """Every goal of the target design (the default target when none is adopted) on the
+    current hybrid, how each entry's root cases fare on the original, and the measures of the
+    original and the hybrid. Read-only."""
+    t, rel = target.adopted(run)
+    t = t or target.normalized({})
+    ins = inputs(run)
+    tree = run.tree()
+    classes = build(run, ins, tree)[0] if tree and tree["nodes"] else None
+    design = _goals(run, ins, tree, classes, t) if classes else []
+    covered = _target_entries(run) if rel else run.boundary()["entries"]
+    spec, counts = spec_goals(run, ins, t, covered)
+    ms = target.measures(run.cache, ins["classes"], classes, tree, run.boundary()["entries"], recompiled(run, ins), t) \
+        if classes else None
+    gs = design + spec
+    return {"target": rel or "default (none adopted)", "goals": gs, "gap": target.gap(gs),
+            "unmet": [g["goal"] for g in gs if not g["met"]], "entries": counts,
+            "spec_covers": len(covered), "boundary_entries": len(run.boundary()["entries"]),
+            "measures": {"original": target.quality.summary(ms["orig"]), "now": target.quality.summary(ms["now"])}
+            if ms else None}
 
 
 # ================================================================ run

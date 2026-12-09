@@ -22,9 +22,9 @@ approved what in `roots.lock` and `runlog.jsonl`; nobody signs anything. Read th
 | exit | meaning | what you do |
 |---|---|---|
 | 0 | a step was done, or nothing is left | `next` again |
-| 10 | a creative step is needed at a node | write it in `nodes/<id>/work/` (AGENTS.md), then `submit` |
+| 10 | a creative step is needed at a node, or `improve`: the target's goals are not met yet | write it in `nodes/<id>/work/` (AGENTS.md), then `submit`; for `improve`, start a round (`reopen` a leaf or `revisit --goal` a split, AGENTS.md) |
 | 11 | only on a run that opted into a person's sign-off (`human_gate` in `run.json`) | stop; tell the person what `next` printed. Never sign for them |
-| 12 | a node's budget is spent | stop; report what the run reached |
+| 12 | a node's budget is spent, or `plateau`: improvement rounds stopped paying off | stop; report what the run reached and the unmet goals |
 | 20 | a gate rejected your work (state unchanged) | read the reasons (`--json`, and `nodes/<id>/work/check.json`), fix, `submit` again |
 | 1 | an error (tool missing, broken file, roots changed after split work began) | report it; do not work around it. A run that uses jvm2lean's model on a machine without it: run `scripts/setup-jvm2lean.sh` and `. ~/.cache/architect-jvm2lean/env.sh` |
 
@@ -40,6 +40,15 @@ raises grades in place; it never lowers one. Set it up with `scripts/setup-jvm2l
 while you iterate. `architect scan <node>` lists the concerns in the old code under a node
 (shared state, reflection, effects, network) that a split has to account for.
 `architect explain <node>` locates the contract an end-to-end failure points to.
+`architect target FILE` adopts the run's target design (modules, budgets; DESIGN.md §17): write
+one right after the harvest. From then on gate **target** holds every step to it, and the run is
+done only when its goals are met. `architect audit` shows every goal; `architect candidates <node>`
+computes what a split of a node is chosen from (entry clusters, shared code and state, clones).
+Once `done`, `architect assemble OUT` writes the clean standalone tree and `architect check-tree OUT`
+checks it against the original.
+`architect adequacy` runs seeded mutants of the original against the root cases and reports
+which ones the roots miss (read-only): add cases or tighten oracles where they survive.
+`architect scaffold DIR --classes ...` writes the mechanical part of a new wave.
 `architect status` shows the tree and grades; `architect capabilities` shows which jvm2lean
 features this machine and pin have. `architect metrics` reports the architecture rules and the
 CK metrics of the current hybrid against the original (CI attaches it to every pull request);

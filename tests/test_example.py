@@ -463,6 +463,108 @@ final class CiMatcher implements Matcher {
 MATH3 = os.path.join(HERE, "examples", "commons-math3")
 
 
+class TargetDesign(unittest.TestCase):
+    """§17: a target design on the finished demo run. Done waits for its goals; a round of
+    improvement that gains nothing counts, and two in a row stop the run at a plateau; the
+    rounds replay, and the target files cannot be edited or loosened."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.mkdtemp(prefix="architect-target-")
+        cls.code, cls.out = demo(cls.tmp)
+        cls.dir = cls.out["final"]["dir"]
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def test_rounds_until_plateau(self):
+        run = Run(self.dir)
+        self.assertEqual(machine.decide(run)["action"], "done")
+        a = machine.audit(run)
+        self.assertEqual(a["target"], "default (none adopted)")
+        self.assertIn("live_cc", [g["goal"] for g in a["goals"]])
+        bad = os.path.join(self.tmp, "bad.json")
+        write(bad, json.dumps({"budgets": {"live_cc": -1, "nosuch": 1}}))
+        with self.assertRaises(machine.Rejected):
+            machine.adopt_target(run, bad)
+        t1 = os.path.join(self.tmp, "t1.json")
+        write(t1, json.dumps({"_doc": "a budget no design can meet", "budgets": {"live_cc": 0}, "rounds": 4}))
+        r = machine.adopt_target(run, t1)
+        self.assertEqual(r["file"], "targets/T1.json")
+        a = machine.decide(run)
+        self.assertEqual(a["action"], "improve")
+        self.assertIn("live_cc", [g["goal"] for g in a["unmet"]])
+        with self.assertRaises(machine.Rejected):         # only a leaf is reopened, toward an unmet goal
+            machine.reopen(run, "N0", "live_cc")
+        with self.assertRaises(machine.Rejected):
+            machine.reopen(run, "N1", "api_removed")
+        # a looser target is refused
+        t2 = os.path.join(self.tmp, "t2.json")
+        write(t2, json.dumps({"budgets": {"live_cc": 5}, "rounds": 4}))
+        with self.assertRaises(machine.Rejected):
+            machine.adopt_target(run, t2)
+        leaf_dir = os.path.join(SCRIPTED, "N1-implement")
+        for _ in range(2):                                 # two rounds that change nothing
+            machine.reopen(run, "N1", "live_cc")
+            self.assertEqual(machine.decide(run)["action"], "work")
+            put_work(run, "N1", leaf_dir)
+            r = machine.submit(run, "N1", "implement")
+            self.assertEqual(r["result"], "leaf", r)
+            self.assertEqual(run.log_entries()[-1]["cmd"], "leaf")
+        a = machine.decide(run)
+        self.assertEqual(a["action"], "plateau", a)
+        self.assertEqual(machine.EXIT["plateau"], 12)
+        v = verify.verify(run, full=True)
+        self.assertTrue(v["ok"], (v["problems"], v["notes"], read(run.p("runlog.jsonl"))[-3000:]))
+        # a target file is never edited by hand
+        write(run.p("targets", "T1.json"), json.dumps({"budgets": {"live_cc": 9}}))
+        self.assertTrue(any("targets/T1.json" in p for p in verify.verify(run)["problems"]))
+
+
+class Assemble(unittest.TestCase):
+    """§17.8: the finished demo run as a clean standalone tree: dead code pruned, the tree
+    checked alone against the roots and the original, and rebuilt byte for byte."""
+
+    def test_assemble_and_check(self):
+        from architect import assemble
+        tmp = tempfile.mkdtemp(prefix="architect-assemble-")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        code, out = demo(tmp)
+        run = Run(out["final"]["dir"])
+        tree = os.path.join(tmp, "tree")
+        r = assemble.assemble(run, tree)
+        self.assertEqual(r["result"], "assembled")
+        self.assertGreater(r["files"]["new"], 0)
+        c = assemble.check_tree(run, tree)
+        self.assertEqual(c["compare_with_original"]["status"], "same", c["problems"])
+        self.assertFalse(c["failing"])
+        self.assertEqual(c["dead"], [])
+        self.assertEqual(assemble.assemble(run, tree, check=True)["result"], "same")
+        # a hand edit is caught
+        java = sorted(os.path.join(dp, f) for dp, _, fs in os.walk(os.path.join(tree, "src")) for f in fs)[0]
+        write(java, read(java) + "\n// edited\n")
+        self.assertEqual(assemble.assemble(run, tree, check=True)["result"], "differs")
+        # §17.9: mutants of the original against the roots; deterministic, cached
+        from architect import adequacy
+        q = adequacy.run(run, 12)
+        self.assertEqual(sum(q["counts"].values()), q["sampled"])
+        self.assertGreater(q["viable"], 0)
+        self.assertGreater(q["counts"]["killed-by-oracle"], 0)
+        self.assertEqual(adequacy.run(run, 12), q)
+        # §17.10: a wave scaffold whose evidence the gate accepts as written
+        from architect import scaffold
+        sc = os.path.join(tmp, "W9")
+        r = scaffold.scaffold(run, ["org.apache.commons.lang3.CharUtils"], sc, "W9", 90, 900)
+        self.assertEqual(r["evidence_check"], "pass", r["violations"])
+        self.assertGreater(r["entries"], 5)
+        w = read(os.path.join(sc, "wave.json"))
+        with self.assertRaises(machine.Rejected):          # never overwrites a wave silently
+            scaffold.scaffold(run, ["org.apache.commons.lang3.CharUtils"], sc, "W9", 90, 900)
+        self.assertEqual(scaffold.scaffold(run, ["org.apache.commons.lang3.CharUtils"], sc, "W9", 90, 900, force=True), r)
+        self.assertEqual(read(os.path.join(sc, "wave.json")), w)
+
+
 class AutomaticApproval(unittest.TestCase):
     """The automatic policy re-decides drifted roots before split work, and only then."""
 
@@ -523,7 +625,8 @@ class AutomaticApproval(unittest.TestCase):
 class CommonsMathHarvest(unittest.TestCase):
     """The first slice of the real refactoring: Fraction of Commons Math 3.6.1. Every root
     statement holds on the original program, none is vacuous, and the run waits for the
-    split of N0. The roots are approved automatically."""
+    split of N0. The roots are approved automatically. Then N0's split, wave W1 (a rejected
+    and an accepted grow) and N2's split; the rest of the run is replayed by the state check."""
 
     def test_roots_hold_on_the_original(self):
         tmp = tempfile.mkdtemp(prefix="architect-math3-")
@@ -605,413 +708,9 @@ class CommonsMathHarvest(unittest.TestCase):
         self.assertEqual(e2e["compare_with_original"]["status"], "same")
         v = verify.verify(run, full=True)
         self.assertTrue(v["ok"], v["problems"])
-        # wave W2 (CombinatoricsUtils, Primes): N4, split into Counting and IntPrimes
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W2"))
-        self.assertEqual((r["node"], r["entries"]), ("N4", 6))
-        put_work(run, "N4", os.path.join(MATH3, "scripted", "N4-propose"))
-        r = machine.submit(run, "N4", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "5.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 22)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R18"]["free"], 0)     # stirlingS2, n >= 26
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W3 (BigFraction): N7, split onto one normal form, N8 BigRationals.of
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W3"))
-        self.assertEqual((r["node"], r["entries"]), ("N7", 27))
-        put_work(run, "N7", os.path.join(MATH3, "scripted", "N7-propose"))
-        r = machine.submit(run, "N7", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "7.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 31)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W4 (Complex arithmetic): N9, the scaled kernels split off into N10 Scaled
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W4"))
-        self.assertEqual(r["node"], "N9")
-        put_work(run, "N9", os.path.join(MATH3, "scripted", "N9-propose"))
-        r = machine.submit(run, "N9", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "9.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 39)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertTrue(all(not e2e["roots_on_hotspot"][f"R{i}"].get("free") for i in range(31, 39)))
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W5 (StatUtils descriptive statistics): N11, the kernels split off into N12 Moments
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W5"))
-        self.assertEqual((r["node"], r["entries"]), ("N11", 24))
-        put_work(run, "N11", os.path.join(MATH3, "scripted", "N11-propose"))
-        r = machine.submit(run, "N11", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "11.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 50)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R43"]["free"], 0)     # variance(null, mean), overflowing ranges
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W6 (ArrayRealVector arithmetic): N13, one operand rule, the loops in N14 DenseOps
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W6"))
-        self.assertEqual((r["node"], r["entries"]), ("N13", 22))
-        put_work(run, "N13", os.path.join(MATH3, "scripted", "N13-propose"))
-        r = machine.submit(run, "N13", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "13.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 60)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W7 (Array2DRowRealMatrix): N15, shape rules in the glue, the loops in N16 DenseMatrix
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W7"))
-        self.assertEqual((r["node"], r["entries"]), ("N15", 13))
-        put_work(run, "N15", os.path.join(MATH3, "scripted", "N15-propose"))
-        r = machine.submit(run, "N15", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "15.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 66)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W8 (MathArrays helpers): N17, argument rules in the glue, the loops in N18 ArrayKernels
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W8"))
-        self.assertEqual((r["node"], r["entries"]), ("N17", 24))
-        put_work(run, "N17", os.path.join(MATH3, "scripted", "N17-propose"))
-        r = machine.submit(run, "N17", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "17.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 77)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R69"]["free"], 0)     # int distances that overflow
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W9 (Precision comparisons, MathUtils helpers): N19, rules in the glue, arithmetic in N20 Closeness
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W9"))
-        self.assertEqual((r["node"], r["entries"]), ("N19", 16))
-        put_work(run, "N19", os.path.join(MATH3, "scripted", "N19-propose"))
-        r = machine.submit(run, "N19", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "19.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 84)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R77"]["free"], 0)     # maxUlps < 1
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W10 (ArithmeticUtils powers): N21, rules in the glue, arithmetic in N22 Exponentiation.
-        # ArithmeticUtils was rewritten by N2 (W1) already: the glue gate charges N21 only for its own methods
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W10"))
-        self.assertEqual((r["node"], r["entries"]), ("N21", 8))
-        put_work(run, "N21", os.path.join(MATH3, "scripted", "N21-propose"))
-        r = machine.submit(run, "N21", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "21.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 88)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R85"]["free"], 0)     # deprecated powers that wrap
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W11 (Frequency): N23, rules in the glue, the table arithmetic in N24 Tally
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W11"))
-        self.assertEqual((r["node"], r["entries"]), ("N23", 29))
-        put_work(run, "N23", os.path.join(MATH3, "scripted", "N23-propose"))
-        r = machine.submit(run, "N23", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "23.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 95)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R90"]["free"], 0)     # tables with a non-positive count
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W12 (Mean and Variance evaluate): N25, argument rules in the glue, formulas in N26 Spread
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W12"))
-        self.assertEqual((r["node"], r["entries"]), ("N25", 12))
-        put_work(run, "N25", os.path.join(MATH3, "scripted", "N25-propose"))
-        r = machine.submit(run, "N25", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "25.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 99)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R98"]["free"], 0)     # weighted calls on invalid ranges
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W13 (Sum, SumOfSquares, Product evaluate): N27, argument rules in the glue, folds in N28 Totals
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W13"))
-        self.assertEqual((r["node"], r["entries"]), ("N27", 8))
-        put_work(run, "N27", os.path.join(MATH3, "scripted", "N27-propose"))
-        r = machine.submit(run, "N27", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "27.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 103)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R100"]["free"], 0)    # weighted calls on invalid or empty ranges
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W14 (Max and Min evaluate): N29, argument rules in the glue, folds in N30 Extremes
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W14"))
-        self.assertEqual((r["node"], r["entries"]), ("N29", 4))
-        put_work(run, "N29", os.path.join(MATH3, "scripted", "N29-propose"))
-        r = machine.submit(run, "N29", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "29.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 105)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R103"]["free"], 0)    # range ends past Integer.MAX_VALUE
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W15 (SemiVariance evaluate): N31, the split follows the Javadoc where the original strays
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W15"))
-        self.assertEqual((r["node"], r["entries"]), ("N31", 6))
-        put_work(run, "N31", os.path.join(MATH3, "scripted", "N31-propose"))
-        r = machine.submit(run, "N31", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "31.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 108)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R107"]["free"], 0)    # where the Javadoc and the original differ
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W16 (Covariance of two arrays): N33, argument rules in the glue, arithmetic in N34 CoMoments
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W16"))
-        self.assertEqual((r["node"], r["entries"]), ("N33", 2))
-        put_work(run, "N33", os.path.join(MATH3, "scripted", "N33-propose"))
-        r = machine.submit(run, "N33", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "33.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 109)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R108"]["free"], 0)    # null arrays
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W17 (Skewness evaluate): N35, argument rules in the glue, arithmetic in N36 Skews
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W17"))
-        self.assertEqual((r["node"], r["entries"]), ("N35", 2))
-        put_work(run, "N35", os.path.join(MATH3, "scripted", "N35-propose"))
-        r = machine.submit(run, "N35", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "35.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 110)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R109"]["free"], 0)    # whole arrays where the two paths differ, NaN bits
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W18 (MathArrays argument checks): N37, every throw in the glue, the scans in N38 Scans
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W18"))
-        self.assertEqual((r["node"], r["entries"]), ("N37", 12))
-        put_work(run, "N37", os.path.join(MATH3, "scripted", "N37-propose"))
-        r = machine.submit(run, "N37", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "37.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 114)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R110"]["free"], 0)    # empty arrays, NaN, null directions
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W19 (MathArrays.linearCombination): N39, the length check in the glue, the algorithm in N40 Accurate
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W19"))
-        self.assertEqual((r["node"], r["entries"]), ("N39", 4))
-        put_work(run, "N39", os.path.join(MATH3, "scripted", "N39-propose"))
-        r = machine.submit(run, "N39", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "39.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 115)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R114"]["free"], 0)    # NaN bits, null and empty arrays
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W20 (Vector3D): N41, the vector shape in the glue, the arithmetic on three components in N42 Triples
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W20"))
-        self.assertEqual((r["node"], r["entries"]), ("N41", 28))
-        put_work(run, "N41", os.path.join(MATH3, "scripted", "N41-propose"))
-        r = machine.submit(run, "N41", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "41.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 120)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R119"]["free"], 0)    # hashCode of -0.0, lost norms, NaN bits
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W21 (Vector2D): N43, the vector shape in the glue, the arithmetic on two components in N44 Planar
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W21"))
-        self.assertEqual((r["node"], r["entries"]), ("N43", 25))
-        put_work(run, "N43", os.path.join(MATH3, "scripted", "N43-propose"))
-        r = machine.submit(run, "N43", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "43.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 125)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R124"]["free"], 0)    # hashCode of -0.0, lost norms, NaN bits
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W22 (Precision.round, MathUtils.normalizeAngle): N45, special cases in the glue, decimal rounding in N46 Decimals
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W22"))
-        self.assertEqual((r["node"], r["entries"]), ("N45", 3))
-        put_work(run, "N45", os.path.join(MATH3, "scripted", "N45-propose"))
-        r = machine.submit(run, "N45", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "45.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 127)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R125"]["free"], 0)    # the two readings of x differ, NaN bits
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W23 (Percentile, Median): N47, the argument checks in the glue, the estimate in N48 Quantiles
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W23"))
-        self.assertEqual((r["node"], r["entries"]), ("N47", 4))
-        put_work(run, "N47", os.path.join(MATH3, "scripted", "N47-propose"))
-        r = machine.submit(run, "N47", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "47.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 129)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R127"]["free"], 0)    # NaN kept or removed, zero signs, exception subclasses
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W24 (Kurtosis): N49, the range checks in the glue, the arithmetic (FastMath.pow's double-double power included) in N50 Kurts
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W24"))
-        self.assertEqual((r["node"], r["entries"]), ("N49", 2))
-        put_work(run, "N49", os.path.join(MATH3, "scripted", "N49-propose"))
-        r = machine.submit(run, "N49", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "49.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 130)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R129"]["free"], 0)    # range form or increment path, NaN bits
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W25 (StandardDeviation): N51, the range checks in the glue, the arithmetic in N52 Deviations
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W25"))
-        self.assertEqual((r["node"], r["entries"]), ("N51", 4))
-        put_work(run, "N51", os.path.join(MATH3, "scripted", "N51-propose"))
-        r = machine.submit(run, "N51", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "51.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 131)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R130"]["free"], 0)    # NaN bits, null array with a given mean
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W26 (StatUtils.percentile): N53, the checks in the glue, the LEGACY estimate in N54 Pcts
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W26"))
-        self.assertEqual((r["node"], r["entries"]), ("N53", 2))
-        put_work(run, "N53", os.path.join(MATH3, "scripted", "N53-propose"))
-        r = machine.submit(run, "N53", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "53.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 132)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R131"]["free"], 0)    # NaN kept or removed, NaN p, wide slices
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W27 (StatUtils.mode): N55, the checks in the glue, the counting in N56 Modes
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W27"))
-        self.assertEqual((r["node"], r["entries"]), ("N55", 2))
-        put_work(run, "N55", os.path.join(MATH3, "scripted", "N55-propose"))
-        r = machine.submit(run, "N55", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "55.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 133)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R132"]["free"], 0)    # both zeros, slices past the end
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W28 (MathArrays.safeNorm, cosAngle): N57, null checks in the glue, the norm in N58 Norms
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W28"))
-        self.assertEqual((r["node"], r["entries"]), ("N57", 2))
-        put_work(run, "N57", os.path.join(MATH3, "scripted", "N57-propose"))
-        r = machine.submit(run, "N57", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "57.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 134)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R133"]["free"], 0)    # NaN bits, empty pairs, overflowing products
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W29 (MathArrays.verifyValues): N59, the checks in the glue, the weight scan in N60 Weights
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W29"))
-        self.assertEqual((r["node"], r["entries"]), ("N59", 4))
-        put_work(run, "N59", os.path.join(MATH3, "scripted", "N59-propose"))
-        r = machine.submit(run, "N59", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "59.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 135)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R134"]["free"], 0)    # wide slices, weighted slices outside or empty
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W30 (MathArrays.sortInPlace, MathUtils.hash): N61, checks in the glue, N62 Orders and Hashes
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W30"))
-        self.assertEqual((r["node"], r["entries"]), ("N61", 4))
-        put_work(run, "N61", os.path.join(MATH3, "scripted", "N61-propose"))
-        r = machine.submit(run, "N61", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "61.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 137)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R135"]["free"], 0)    # null direction, null list, aliasing
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W31 (Precision on floats, copySign on byte and short): N63, rules in the glue, N64 FloatCloseness and NarrowSigns
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W31"))
-        self.assertEqual((r["node"], r["entries"]), ("N63", 8))
-        put_work(run, "N63", os.path.join(MATH3, "scripted", "N63-propose"))
-        r = machine.submit(run, "N63", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "63.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 140)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R137"]["free"], 0)    # maxUlps = 0 on the same float
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W32 (AbstractRealMatrix generic operations): N65, shape rules in the glue, N66 Grids
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W32"))
-        self.assertEqual((r["node"], r["entries"]), ("N65", 9))
-        put_work(run, "N65", os.path.join(MATH3, "scripted", "N65-propose"))
-        r = machine.submit(run, "N65", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "65.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 143)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R141"]["free"], 0)    # getNorm column or row sums, Frobenius overflow
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W33 (AbstractRealMatrix sub-matrices): N67, index checks in the glue, N68 Blocks
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W33"))
-        self.assertEqual((r["node"], r["entries"]), ("N67", 6))
-        put_work(run, "N67", os.path.join(MATH3, "scripted", "N67-propose"))
-        r = machine.submit(run, "N67", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "67.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 146)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R145"]["free"], 0)    # null, empty destinations, partial writes
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W34 (AbstractRealMatrix setters): N69, index checks in the glue, N70 Writes
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W34"))
-        self.assertEqual((r["node"], r["entries"]), ("N69", 4))
-        put_work(run, "N69", os.path.join(MATH3, "scripted", "N69-propose"))
-        r = machine.submit(run, "N69", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "69.json")))["gates"]
-        self.assertEqual(sorted(e2e["roots_on_hotspot"]), sorted(f"R{i}" for i in range(1, 148)))
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R146"]["free"], 0)    # null arrays
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
-        # wave W60 (FastMath exp, expm1, log, log1p, log10, pow): N71, delegations in the glue, N72 ExpLog
-        r = machine.grow(run, os.path.join(MATH3, "waves", "W60"))
-        self.assertEqual((r["node"], r["entries"]), ("N71", 9))
-        put_work(run, "N71", os.path.join(MATH3, "scripted", "N71-propose"))
-        r = machine.submit(run, "N71", "propose")
-        self.assertEqual(r["result"], "frozen", r)
-        self.assertEqual(machine.run_loop(run)[1], "done")
-        e2e = json.loads(read(run.p("hybrids", "71.json")))["gates"]
-        self.assertEqual(len(e2e["roots_on_hotspot"]), 150)
-        self.assertTrue(all(s["status"] == "pass" for s in e2e["roots_on_hotspot"].values()))
-        self.assertGreater(e2e["roots_on_hotspot"]["R300"]["free"], 0)    # NaN bits, expm1's lost overflow
-        self.assertGreater(e2e["roots_on_hotspot"]["R301"]["free"], 0)    # log(base, x) zero rules
-        self.assertEqual(e2e["compare_with_original"]["status"], "same")
+        # waves W2 onwards are not repeated here: CI's state check replays all of
+        # runs/commons-math3 from its log on HotSpot (status --check --full), which re-runs
+        # every grow and split this test used to run a second time (about 45-78 minutes)
         # every freeze records who approved it and on which gates
         fr = [e for e in run.log_entries() if e["cmd"] in ("freeze", "leaf")]
         self.assertTrue(fr and all(e["approved"]["by"] == "architect" and e["approved"]["gates"] for e in fr), fr)
