@@ -45,7 +45,8 @@ one right after the harvest. From then on gate **target** holds every step to it
 done only when its goals are met. `architect audit` shows every goal; `architect candidates <node>`
 computes what a split of a node is chosen from (entry clusters, shared code and state, clones).
 Once `done`, `architect assemble OUT` writes the clean standalone tree and `architect check-tree OUT`
-checks it against the original.
+checks it against the original (the original's suite, perturbed cases, root adequacy);
+`architect report OUT` writes the numbers a tree's docs may cite.
 `architect adequacy` runs seeded mutants of the original against the root cases and reports
 which ones the roots miss (read-only): add cases or tighten oracles where they survive.
 `architect scaffold DIR --classes ...` writes the mechanical part of a new wave.

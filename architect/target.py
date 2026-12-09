@@ -37,6 +37,13 @@ Goals (all computed by quality.py and architecture.py from class files, nothing 
   free_heavy       such entries where more than `max_free_share` of the
                    admitted cases are left open (free)                       <= 0
 
+The finished tree (assemble.check_tree, DESIGN.md §17.11) is held to more of the target:
+`min_kill` / `min_oracle_kill` (shares of seeded mutants of the original the roots must catch,
+adequacy.py, on `adequacy_sample` mutants), `differential_seeds` rounds of perturbed root cases
+compared with the original, and the original's own test suite (its framework jars pinned in
+`test_libs`; `tests` excludes named tests, class or Class#method patterns -> reason). `unsupported` states, up front, usage the tree promises nothing about (usage ->
+reason); a later target may not add to it.
+
 What the driving agent decides is the design: the modules, which classes stay old on
 purpose, what may be dropped from the API, and budgets stricter than the defaults. Those
 are judgment; everything they are checked against is code.
@@ -57,7 +64,8 @@ DEFAULTS = {"live_cc": "original", "max_cc": "original", "classes": None, "forwa
 # goals whose budget may be "original": those the original program has a value for
 ORIGINAL_OK = ("live_cc", "max_cc", "classes", "forwarders", "clone_groups", "lcom4_over_1")
 KEYS = {"version", "_doc", "budgets", "entry_growth", "keep_old", "drop_api", "unbound", "modules",
-        "min_nonfree", "max_free_share", "free_ok", "rounds", "tests"}
+        "min_nonfree", "max_free_share", "free_ok", "rounds", "tests", "unsupported", "min_kill", "min_oracle_kill",
+        "adequacy_sample", "differential_seeds", "test_libs"}
 
 
 def _num(x):
@@ -82,7 +90,7 @@ def validate(t):
     for k in ("keep_old",):
         if not isinstance(t.get(k, []), list) or not all(isinstance(x, str) for x in t.get(k, [])):
             p.append(f"{k}: a list of class name patterns")
-    for k in ("drop_api", "unbound", "free_ok"):
+    for k in ("drop_api", "unbound", "free_ok", "unsupported", "tests"):
         v = t.get(k, {})
         if not isinstance(v, dict) or not all(isinstance(a, str) and isinstance(r, str) and r.strip() for a, r in v.items()):
             p.append(f"{k}: an object of member pattern -> reason (a reason may not be empty)")
@@ -105,7 +113,14 @@ def validate(t):
     for k, lo, hi in (("entry_growth", 0, 10), ("max_free_share", 0, 1)):
         if k in t and not (_num(t[k]) and lo <= t[k] <= hi):
             p.append(f"{k}: a number from {lo} to {hi}")
-    for k in ("min_nonfree", "rounds"):
+    for k in ("min_kill", "min_oracle_kill"):
+        if t.get(k) is not None and not (_num(t[k]) and 0 <= t[k] <= 1):
+            p.append(f"{k}: a share from 0 to 1, or null")
+    libs = t.get("test_libs", [])
+    if not isinstance(libs, list) or not all(isinstance(x, dict) and isinstance(x.get("url"), str) and
+                                             isinstance(x.get("sha256"), str) and len(x["sha256"]) == 64 for x in libs):
+        p.append("test_libs: a list of {url, sha256} (the original's test framework jars)")
+    for k in ("min_nonfree", "rounds", "adequacy_sample", "differential_seeds"):
         if k in t and not (isinstance(t[k], int) and not isinstance(t[k], bool) and t[k] >= 0):
             p.append(f"{k}: a whole number >= 0")
     return p
@@ -131,7 +146,8 @@ def normalized(t):
     """The target with every default filled in: what architect checks against."""
     out = {"version": VERSION, "budgets": dict(DEFAULTS), "entry_growth": 0.10, "keep_old": [], "drop_api": {},
            "unbound": {}, "modules": {}, "min_nonfree": 5, "max_free_share": 0.5, "free_ok": {}, "rounds": 6,
-           "tests": {}}
+           "tests": {}, "unsupported": {}, "min_kill": None, "min_oracle_kill": None, "adequacy_sample": 150,
+           "differential_seeds": 3, "test_libs": []}
     for k, v in t.items():
         if k == "budgets":
             out["budgets"].update(v)
@@ -164,20 +180,26 @@ def looser(old, new, original, goals=GOALS, first=False):
         # the first target states the design decisions (exceptions, modules, rounds); against
         # the defaults it is held only to budgets and the thresholds of the spec goals
         for k, worse in (("entry_growth", lambda a, b: b > a), ("max_free_share", lambda a, b: b > a),
-                         ("min_nonfree", lambda a, b: b < a)):
+                         ("min_nonfree", lambda a, b: b < a), ("adequacy_sample", lambda a, b: b < a),
+                         ("differential_seeds", lambda a, b: b < a)):
             if worse(old[k], new[k]):
                 out.append(f"{k}: {new[k]} is looser than the default {old[k]}")
         return out
-    for k in ("drop_api", "unbound", "free_ok"):
+    for k in ("drop_api", "unbound", "free_ok", "unsupported", "tests"):
         more = sorted(set(new.get(k, {})) - set(old.get(k, {})))
         if more:
             out.append(f"{k}: new exceptions {more[:5]}")
+    if old.get("test_libs") and new.get("test_libs") != old.get("test_libs"):
+        out.append("test_libs: the original's suite is required with the pinned jars; they may not be removed or changed")
     more = sorted(set(new.get("keep_old", [])) - set(old.get("keep_old", [])))
     if more:
         out.append(f"keep_old: new classes kept old {more[:5]}")
     for k, worse in (("entry_growth", lambda a, b: b > a), ("max_free_share", lambda a, b: b > a),
-                     ("min_nonfree", lambda a, b: b < a), ("rounds", lambda a, b: b > a)):
-        if worse(old[k], new[k]):
+                     ("min_nonfree", lambda a, b: b < a), ("rounds", lambda a, b: b > a),
+                     ("adequacy_sample", lambda a, b: b < a), ("differential_seeds", lambda a, b: b < a),
+                     ("min_kill", lambda a, b: a is not None and (b is None or b < a)),
+                     ("min_oracle_kill", lambda a, b: a is not None and (b is None or b < a))):
+        if worse(old.get(k), new.get(k)):
             out.append(f"{k}: {new[k]} is looser than {old[k]}")
     if old.get("modules") and new.get("modules") != old.get("modules"):
         for name, m in old["modules"].items():

@@ -2725,20 +2725,16 @@ rule, and the analysis behind a split.
 
 ### 17.7 Next (planned, not yet built)
 
-* **Mutation adequacy as a target goal.** `architect adequacy` (§17.9) measures it; a minimum
-  oracle kill rate in the target, checked before `done`, is the next step.
-* **The original test suite as gate `tests`** on every hybrid.
-* **A broad random differential** of every new version against the original, as a gate before
-  `done`. On the Commons CLI test bed, two conditions that PIT reported as surviving mutants were
-  removed as "redundant". In fact they were only unexercised, and they decided 1.4 behaviour on
-  rare inputs. The 16,904 root cases did not notice the removal. 860,000 random comparisons did.
-  So a surviving mutant is a prompt to add a case, never evidence that code is redundant. Case
-  generators should also reuse objects across calls, such as one `Options` parsed twice.
-* **Recorded cases.** `architect scaffold` (§17.10) writes the mechanical part of a wave; next,
-  root cases recorded from the original tests and child cases from the calls the glue makes.
-* **More checks for the assembled tree** (§17.8): the original test suite, generated per-leaf
-  tests, OpenClover branch coverage and PIT mutation score (both Apache-2.0), and inlining
-  forwarders.
+* **Recorded root cases.** `architect scaffold` (§17.10) writes the mechanical part of a wave.
+  Recording root cases from the original's tests needs each call at a boundary entry captured
+  with its receiver as a case recipe (the `X` objects the oracles build). Arbitrary receivers
+  cannot be written back as recipes without knowing how they were built, and rewriting the
+  original's bytecode to log calls needs a class-file library under MIT or Apache-2.0 (ASM is
+  BSD-3). Until then the suite runs whole (§17.11) and the perturbation differential widens the
+  root cases.
+* **Child cases from the calls the glue makes,** recorded while the root cases run.
+* **Object reuse in perturbations** (one `Options` parsed twice) and generated per-leaf tests.
+* **Coverage and mutation of the tree itself** with OpenClover and PIT (both Apache-2.0).
 
 ### 17.8 The clean tree (`architect assemble OUT`, `architect check-tree OUT`)
 
@@ -2822,4 +2818,43 @@ needs that follows from the original alone:
 
 What stays with the agent is what §17.6 lists: the statements, the oracle and the cases, and
 trimming entries that are out of scope. The same class list always gives the same files.
+
+### 17.11 What a finished tree is held to (`check-tree`, `architect report`)
+
+The Commons CLI clean tree went through 18 rounds of adversarial review. Behaviour converged by
+round 4; the documentation never did, because every round found a hand-written number or claim
+that was false. Four checks and one rule follow from that, all deterministic:
+
+1. **The original's own suite.** check-tree compiles the original's test sources against the
+   tree alone and against the original jar, and runs them with the framework jars the target
+   pins (`test_libs`; the framework is the project's own dependency, not architect's). Every test
+   that passes on the original must pass on the tree, unless the target's `tests` names it with
+   a reason. A test file that no longer compiles against the tree counts as failing. On Commons
+   CLI: 318 of 318 passing tests pass on the tree.
+2. **A perturbation differential aimed at changed code.** The entries whose closure runs a
+   method the tree changed (opcodes and called members against the original recompiled by the
+   same javac) get their root cases perturbed, `differential_seeds` rounds: strings swapped for
+   other strings the cases and the original's literals use, cut, extended or prefixed with `-`;
+   integers moved by one, to 0 or -1; booleans flipped; string arrays edited element by element.
+   Each variant runs on the original and on the tree with the root oracles. A variant whose
+   outcome the roots leave open, or that is outside their domain on the original, is counted but
+   does not fail; any other difference fails. With 3 seeds on Commons CLI it caught 4 of 8 changes
+   that had survived the 16,904 root cases.
+3. **Adequacy as a goal.** `min_kill` and `min_oracle_kill` in the target hold the roots to a
+   share of seeded mutants (§17.9). Each survivor is probed with the same perturbations; one that a
+   perturbed case tells apart is `killed-by-probe` and comes with the input to add. On Commons CLI
+   5 of 16 survivors were. The kill rates still measure the roots alone.
+4. **Declared scope.** The target's `unsupported` lists, up front, usage the tree promises nothing
+   about (for Commons CLI: re-entrant parses from a hook, a HelpFormatter width below 2, how often
+   getters are called). A later target may not add to it, so a review cannot be answered by
+   widening the excuse list.
+5. **Generated numbers.** `architect report DIR` writes check-tree's whole result into the tree as
+   `REPORT.md` and `report.json`, and `report DIR --check` fails when they are not current. A
+   tree's README cites REPORT.md for every number and every claim about tests, mutants and
+   metrics; prose states design only. A survivor is called equivalent only with a case or a
+   per-mutant argument, never in bulk.
+
+Reviews of a tree then count only findings that a check could fail on (MUST) and SHOULD findings
+about code; wording of hand-written prose is reviewed once, separately, and does not reset the stop
+rule.
 

@@ -552,6 +552,18 @@ class Assemble(unittest.TestCase):
         self.assertGreater(q["viable"], 0)
         self.assertGreater(q["counts"]["killed-by-oracle"], 0)
         self.assertEqual(adequacy.run(run, 12), q)
+        p = adequacy.run(run, 12, probe=1)                  # survivors probed with perturbed cases
+        self.assertEqual(p["viable"], q["viable"])
+        self.assertLessEqual(p["counts"]["survived"], q["counts"]["survived"])
+        # §17.11: check-tree also runs perturbed cases on entries reaching changed code, and a
+        # generated report that --check keeps current
+        rp = assemble.report(run, tree)
+        self.assertIn(rp["check"], ("pass", "fail"))
+        c = json.loads(read(os.path.join(tree, "report.json")))
+        self.assertGreater(c["differential"]["variants"], 0)
+        self.assertEqual(c["differential"]["differences"], 0)
+        self.assertEqual(c["suite"]["status"], "not-run")         # no test_libs in the demo's target
+        self.assertEqual(assemble.report(run, tree, check=True)["result"], "same")
         # §17.10: a wave scaffold whose evidence the gate accepts as written
         from architect import scaffold
         sc = os.path.join(tmp, "W9")

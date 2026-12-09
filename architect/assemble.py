@@ -443,8 +443,10 @@ def assemble(run, out, check=False):
             "removed_classes": len(removed["classes"]), "kept_dead": removed["kept_dead"], "files": man["files"]}
 
 
-def check_tree(run, d):
-    """`architect check-tree DIR` (module doc)."""
+def check_tree(run, d, target_file=None):
+    """`architect check-tree DIR [--target FILE]` (module doc). FILE holds the tree to a target
+    the run has not adopted (a run without one, or a stricter one); it may not be looser
+    than the adopted target."""
     from architect import machine, target
     ins = machine.inputs(run)
     work = tempfile.mkdtemp(prefix="architect-check-tree-")
@@ -454,7 +456,8 @@ def check_tree(run, d):
                                                     for f in s["oracle_sources"]}), classes, [classes])
         roots = run.roots()
         cases, now, orig, gen = [], {}, {}, {}
-        for ocls, cs, name in machine._root_cases(run):
+        groups = machine._root_cases(run)
+        for ocls, cs, name in groups:
             cases += cs
             now.update(hotspot.run_cases(run.cache, [odir, classes], cs, ocls, "tree", machine.observers(run)))
             orig.update(hotspot.run_cases(run.cache, [odir, ins["jar"]], cs, ocls, "roots", machine.observers(run)))
@@ -470,6 +473,16 @@ def check_tree(run, d):
                 failing.append({"root": rid, "counterexamples": s["counterexamples"][:3]})
         cmp = hotspot.compare(cases, orig, now)
         t, rel = target.adopted(run)
+        if target_file:
+            raw = canon.load(target_file)
+            probs = target.validate(raw)
+            new = target.normalized(raw)
+            o0, _, _ = quality.of_hybrid(run.cache, ins["classes"], None, {"nodes": {}}, machine.recompiled(run, ins))
+            probs += target.looser(t, new, quality.summary(o0)) if t else \
+                target.looser(target.normalized({}), new, quality.summary(o0), first=True)
+            if probs:
+                raise machine.Rejected("target", probs)
+            t, rel = new, os.path.abspath(target_file)
         t = t or target.normalized({})
         excluded = sorted(t.get("drop_api", {}))
         o, _, _ = quality.of_hybrid(run.cache, ins["classes"], None, {"nodes": {}}, machine.recompiled(run, ins))
@@ -478,6 +491,12 @@ def check_tree(run, d):
         removed_api = quality.compare_api(o, ms, excluded)
         hooks = quality.bypassed_hooks(orig_ix, ix, o["api_methods"], quality.class_access(run.cache, ins["classes"]))
         dead = [x for x in ms["dead_methods"] if _removable(ix, x)]
+        from architect import adequacy, treecheck
+        suite = treecheck.suite(run, ins, classes, t, work)
+        diff = treecheck.differential(run, ins, odir, classes, groups, t.get("differential_seeds", 0), machine.observers(run))
+        adq = None
+        if t.get("min_kill") is not None or t.get("min_oracle_kill") is not None:
+            adq = adequacy.run(run, t.get("adequacy_sample", adequacy.LIMIT), t.get("differential_seeds", 0))
         problems = []
         if failing:
             problems.append(f"{len(failing)} root(s) fail on the tree")
@@ -491,11 +510,101 @@ def check_tree(run, d):
             problems.append(f"{len(hooks)} overridable hook(s) no longer called: {hooks[:5]}")
         if dead:
             problems.append(f"{len(dead)} removable dead method(s): {dead[:5]}")
+        if suite["status"] == "fail" and suite["broken"]:
+            problems.append(f"{len(suite['broken'])} test(s) of the original's suite pass on the original but not on "
+                            f"the tree: {[b['test'] for b in suite['broken'][:5]]}")
+        problems += suite.get("problems", [])
+        if diff["status"] == "fail":
+            problems.append(f"{diff['differences']} perturbed case(s) of {diff['variants']} differ from the original"
+                            + (f"; {diff['not_run']} could not be run after cases that did not terminate"
+                               if diff.get("not_run") else ""))
+        if adq is not None:
+            for k, rate in (("min_kill", "kill_rate"), ("min_oracle_kill", "oracle_kill_rate")):
+                if t.get(k) is not None and (adq[rate] or 0) < t[k]:
+                    problems.append(f"{rate} {adq[rate]} of the roots is below the target's {k} {t[k]} "
+                                    f"({len(adq['survivors'])} surviving mutants: add cases in a wave)")
         so = quality.summary(o)
         sn = quality.summary(ms)
         return {"result": "pass" if not problems else "fail", "problems": problems, "target": rel,
                 "roots": per_root, "failing": failing, "compare_with_original": cmp,
                 "measures": {"original": so, "tree": sn}, "api_removed": removed_api, "hooks_bypassed": hooks,
-                "dead": dead}
+                "dead": dead, "suite": suite, "differential": diff,
+                "adequacy": None if adq is None else {k: adq[k] for k in ("sampled", "viable", "counts", "kill_rate",
+                                                                       "oracle_kill_rate", "survivors", "probe_killed")},
+                "unsupported": t.get("unsupported", {})}
     finally:
         shutil.rmtree(work, ignore_errors=True)
+
+
+# ---------------------------------------------------------------- the tree's report
+
+def _report_md(r, run_name):
+    """REPORT.md of a tree: every number in it comes from check-tree's result (§17.11)."""
+    c, su, df, a = r["compare_with_original"], r["suite"], r["differential"], r["adequacy"]
+    o, n = r["measures"]["original"], r["measures"]["tree"]
+    L = [f"# Check report: {run_name}", "",
+         "Generated by `architect report`; do not edit. `architect report DIR --check` regenerates it and",
+         "fails if it differs. Cite numbers from here, never by hand.", "",
+         f"**Result: {r['result'].upper()}**", ""]
+    L += [f"* {p}" for p in r["problems"]] + ([""] if r["problems"] else [])
+    L += ["## Behaviour against the original", "",
+          f"* Root statements: {len(r['roots'])}; failing on the tree: {len(r['failing'])}.",
+          f"* Root cases: {c['cases']}; differences from the original: {c['differences']}; left open by the roots: {c['free']}."]
+    if su["status"] in ("pass", "fail"):
+        L.append(f"* The original's test suite: {su['tests']} tests in {su['classes']} classes; {su['passing_on_original']} pass on "
+                 f"the original, {su['passing_on_tree']} of those pass on the tree"
+                 + (f"; excused by the target: {len(su['excused'])}" if su["excused"] else "")
+                 + (f"; test files that no longer compile: {', '.join(su['uncompiled'])}" if su["uncompiled"] else "")
+                 + (f"; test files that do not compile even on the original: {', '.join(su['uncompiled_on_original'])}"
+                    if su["uncompiled_on_original"] else "") + ".")
+    else:
+        L.append(f"* The original's test suite: not run ({su['why']}).")
+    if df.get("variants"):
+        L.append(f"* Perturbed root cases ({df['seeds']} seeds, on the {df['entries_reaching_changes']} entries that reach "
+                 f"changed code): {df['variants']}; differences: {df['differences']}; outside the roots' domain: "
+                 f"{df['outside']}; left open: {df['free']}; not terminating on both: {df['hangs']}; not run: "
+                 f"{df['not_run']}.")
+    L.append(f"* Published members removed: {len(r['api_removed'])}; overridable hooks no longer called: "
+             f"{len(r['hooks_bypassed'])}; removable dead methods: {len(r['dead'])}.")
+    L += [f"  * hook: `{h}`" for h in r["hooks_bypassed"]]
+    if a:
+        k = a["counts"]
+        L += ["", "## How much the roots catch (seeded mutants of the original)", "",
+              f"* Sampled {a['sampled']}, viable {a['viable']}, stillborn {k['stillborn']}, excluded {k['excluded']}.",
+              f"* Killed: {k['killed-by-oracle'] + k['killed-by-comparison']} ({a['kill_rate']}); by the root oracles alone: "
+              f"{k['killed-by-oracle']} ({a['oracle_kill_rate']}); told apart only by perturbed cases (the roots "
+              f"miss them; not equivalent): {k['killed-by-probe']}; survived both: {k['survived']}."]
+        if a["probe_killed"]:
+            L += ["* Missed by the roots, told apart by a perturbed case (add such an input):", ""]
+            L += [f"  * `{m['file']}:{m['line']}` `{m['from']}` -> `{m['to']}`: `{m['code']}`; e.g. "
+                  f"`{m['example'][0]['entry'].split('(')[0].rsplit('.', 1)[-1]}({', '.join(m['example'][0]['args'])})`"
+                  for m in a["probe_killed"]]
+        if a["survivors"]:
+            L += ["", "* Survived both. Not shown equivalent: a claim that one is needs a case or an argument per mutant:", ""]
+            L += [f"  * `{m['file']}:{m['line']}` `{m['from']}` -> `{m['to']}`: `{m['code']}`" for m in a["survivors"]]
+    if r["unsupported"]:
+        L += ["", "## Not supported (declared in the target)", ""]
+        L += [f"* {k}: {v}" for k, v in sorted(r["unsupported"].items())]
+    L += ["", "## Measures", "", "| measure | original | tree |", "|---|---:|---:|"]
+    L += [f"| {k} | {o[k]} | {n[k]} |" for k in sorted(o)]
+    return "\n".join(L) + "\n"
+
+
+def report(run, d, target_file=None, check=False):
+    """`architect report DIR [--target FILE] [--check]`: check-tree's result as DIR/REPORT.md and
+    DIR/report.json. With check, compare the files there with a fresh result instead."""
+    r = check_tree(run, d, target_file)
+    if r["target"] and os.path.isabs(r["target"]):
+        r["target"] = os.path.basename(r["target"])
+    md = _report_md(r, os.path.basename(run.dir))
+    pj, pm = os.path.join(d, "report.json"), os.path.join(d, "REPORT.md")
+    if check:
+        diff = []
+        if not os.path.exists(pm) or canon.read_text(pm) != md:
+            diff.append("REPORT.md")
+        if not os.path.exists(pj) or canon.digest_obj(canon.load(pj)) != canon.digest_obj(r):
+            diff.append("report.json")
+        return {"result": "same" if not diff else "differs", "differences": diff, "check": r["result"]}
+    _write(pm, md)
+    canon.dump(pj, r)
+    return {"result": "reported", "check": r["result"], "problems": r["problems"], "files": [pm, pj]}
