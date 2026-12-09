@@ -179,6 +179,10 @@ goal now. A later target may only be stricter.
 * **Gate target** rejects a split or leaf that makes a goal worse: a met goal that is no longer
   met, or an unmet goal that moves further from its budget. Read the goal and the examples it
   names.
+* **The bar includes source and class-graph measures** (DESIGN.md §17.14): worst NPath, worst
+  and total cognitive complexity, longest method, class-to-class dependencies, propagation cost,
+  and the worst class's WMC and RFC, none worse than the original by default. An extraction that
+  splits methods but adds dependencies shows up here; prefer in-place leaves when it does.
 * **When `next` says `improve`,** start one round toward one unmet goal, then propose again.
   * `architect reopen <leaf> --goal G` lets you implement the leaf again, or split it.
   * `architect revisit <node> --goal G --why TEXT` withdraws a split, so you can propose a deeper
