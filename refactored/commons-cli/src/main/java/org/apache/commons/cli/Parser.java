@@ -150,10 +150,7 @@ public abstract class Parser implements CommandLineParser
         {
             opt.clearValues();
         }
-        for (OptionGroup group : options.getOptionGroups())
-        {
-            group.setSelected(null);
-        }
+        Required.clearSelections(options);
         setOptions(options);
         cmd = new CommandLine();
         final String[] tokens = flatten(getOptions(), arguments == null ? new String[0] : arguments, stopAtNonOption);
@@ -218,12 +215,16 @@ public abstract class Parser implements CommandLineParser
             {
                 continue;
             }
-            final String value = properties.getProperty(name);
-            // an option that already holds values keeps them; a property that is not a String
-            // reads as null, which a value separator cannot split
-            if (opt.hasArg() && opt.getValues() == null && (value != null || !opt.hasValueSeparator()))
+            if (opt.hasArg() && (opt.getValues() == null || opt.getValues().length == 0))
             {
-                opt.addValueForProcessing(value);
+                try
+                {
+                    opt.addValueForProcessing(properties.getProperty(name));
+                }
+                catch (RuntimeException exp) //NOPMD
+                {
+                    // a value the option cannot take is left out
+                }
             }
             cmd.addOption(opt);
             Required.update(getOptions(), opt, getRequiredOptions());
@@ -254,16 +255,25 @@ public abstract class Parser implements CommandLineParser
      */
     public void processArgs(Option opt, ListIterator<String> iter) throws ParseException
     {
-        // take values until a token is an option, or the option takes no more
+        // take values until a token is an option, or the option refuses a value
         while (iter.hasNext())
         {
             final String str = iter.next();
-            if (str == null || !opt.acceptsArg() || str.startsWith("-") && getOptions().hasOption(str))
+            if (getOptions().hasOption(str) && str.startsWith("-"))
             {
                 iter.previous();
                 break;
             }
-            opt.addValueForProcessing(Util.stripLeadingAndTrailingQuotes(str));
+            try
+            {
+                opt.addValueForProcessing(Util.stripLeadingAndTrailingQuotes(str));
+            }
+            catch (RuntimeException exp)
+            {
+                // the option takes no (more) values: the token is not one of them
+                iter.previous();
+                break;
+            }
         }
 
         if (opt.getValues() == null && !opt.hasOptionalArg())

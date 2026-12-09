@@ -18,7 +18,6 @@
 
 package org.apache.commons.cli;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -29,19 +28,21 @@ final class Required {
     private Required() {
     }
 
-    /** Clears every group's selection and returns a new list of what the Options require
-     *  (keys and groups, in the Options' order). */
-    static List<Object> start(final Options options) throws AlreadySelectedException {
-        final List<Object> expected = new ArrayList<Object>(options.getRequiredOptions());
+    /**
+     * Clears the selection of every group of the Options, as a parse starts.
+     */
+    static void clearSelections(final Options options) throws AlreadySelectedException {
         for (final OptionGroup group : options.getOptionGroups()) {
             group.setSelected(null);
         }
-        return expected;
     }
 
-    /** Records that the option was seen: its key (when the option is required) and its group
-     *  (by identity, when the group is required) are no longer expected, and the option becomes its group's selection, which throws
-     *  AlreadySelectedException when another option of the group was selected. */
+    /**
+     * Records that the option was seen. Its key (when the option is required) and its group
+     * (by identity, when the group is required) are no longer expected, and the option becomes
+     * its group's selection, which throws AlreadySelectedException when another option of the
+     * group was selected.
+     */
     static void update(final Options options, final Option option, final List<Object> expected)
             throws AlreadySelectedException {
         if (option.isRequired()) {
@@ -56,7 +57,9 @@ final class Required {
         }
     }
 
-    /** Throws MissingOptionException with the list when something is still expected. */
+    /**
+     * Throws MissingOptionException with the list when something is still expected.
+     */
     static void check(final List<Object> expected) throws MissingOptionException {
         if (!expected.isEmpty()) {
             throw new MissingOptionException(expected);

@@ -20,12 +20,11 @@ same cost and CK metrics as `architect metrics`. It compiles both trees with the
 ## What was wrong with 1.4, and what was done
 
 1. **Two parse engines with duplicated rules.** `DefaultParser` and `Parser` each kept their own copy of three things:
-   * the required-option and group bookkeeping;
-   * the rule for default properties;
-   * the token tests.
+   * the required-option and group bookkeeping, including clearing group selections;
+   * the rule for default properties.
 
-   *Done:* `Required` and `Defaults` hold the shared rules. `Tokens` holds what a token is. Both engines use them.
-2. **Control flow by exception.** `Parser.processArgs` added values until `Option` threw "list full". *Done:* it asks `acceptsArg()` first.
+   *Done:* `Required` and `Defaults` hold them and both engines use them. `DefaultParser`'s token tests moved to `Tokens`.
+2. **Control flow by exception.** `Parser.processArgs` and `processProperties` add values until `Option` throws. *Kept:* a pre-check differs from the catch for options with only an optional argument and for overridden `Option` getters, so removing it would change behaviour of the deprecated parsers.
 3. **State leaking between calls.** `PosixParser` carried its last option into the next parse. *Done:* each flatten starts afresh. This is one of the two documented fixes.
 4. **Type codes in parallel switches.** *Done:* `PatternOptionBuilder` has one table, built from its public constants.
 5. **`HelpFormatter` rendering.** *Done:* the left column is a single method, and the redundant line-splitting reader is gone.
@@ -35,23 +34,24 @@ The first plan had more parts, but measurement and review showed them to be wors
 * **`Names`, `Lookup`, `LegacyTokens` and `Wrap`** made callers pay for an extra hop on every call. `Util`, `OptionValidator`, `CommandLine` and `Options` were already the right homes.
 * **`Wrap`, `Usage` and `Table`** also bypassed `HelpFormatter`'s overridable methods.
 * **`TokenParse`** (one object per parse) removed `DefaultParser`'s protected fields and its hook.
+* **Hand-tidied code in overridable classes** (routing `Options.addOption` overloads directly, `OptionGroup.toString` over the map, a pre-check instead of the catch in `Parser`) changed what subclasses see; 1.4's call structure is back in each case.
 * **Moving `OptionBuilder` onto `Option.Builder`** was dropped: `OptionBuilder`'s static fields are its API.
 
 ## Goals
 
 | # | goal | measure | 1.4 | now | target |
 |---|---|---|---:|---:|---:|
-| 1 | complexity callers pay | summed cost of the 148 boundary entries | 2,990 | 2,818 | ≤ 2,990 |
-| 2 | no entry much costlier | entries more than 10% costlier than in 1.4 | – | 0 (32 cheaper) | 0 |
+| 1 | complexity callers pay | summed cost of the 148 boundary entries | 2,990 | 2,869 | ≤ 2,990 |
+| 2 | no entry much costlier | entries more than 10% costlier than in 1.4 | – | 0 (26 cheaper) | 0 |
 | 3 | small classes | median WMC | 14 | 12 | ≤ 14 |
 | 4 | low coupling | median CBO | 2 | 2 | ≤ 2 |
 | 5 | no new cycles | class cycles (the one in 1.4, `OptionGroup` ↔ `AlreadySelectedException`, is public API) | 1 | 1 | ≤ 1 |
-| 6 | no dead code | uncalled private or package members | 2 | 0 | 0 |
-| 7 | one place per rule | implementations of the required bookkeeping, defaults rule, token tests, code table | 2 each | 1 | 1 |
+| 6 | no dead code | uncalled private or package members (bytecode scan; `architect assemble` prunes them) | 2 | 0 | 0 |
+| 7 | one place per rule | implementations of the required bookkeeping, the defaults rule, the code table | 2 each | 1 | 1 |
 | 8 | behaviour | original suite; root cases against 1.4; differential reviews | – | pass; 0 differences in 16,904; only documented differences in about 3 million | as now |
-| 9 | tests reach the code | branch coverage (OpenClover) | – | 99.8% | ≥ 90% |
-| 10 | tests detect changes | mutation score (PIT, STRONGER) | – | 98.5% | ≥ 90% |
-| 11 | design review | independent review rounds with a MUST or SHOULD finding | – | rounds 1 and 2 found some | the last two find none |
+| 9 | tests reach the code | branch coverage (OpenClover) | – | 99.5% | ≥ 90% |
+| 10 | tests detect changes | mutation score (PIT, STRONGER) | – | 97.9% | ≥ 90% |
+| 11 | design review | independent review rounds with a MUST or SHOULD finding | – | rounds 1-3 found some | the last two find none |
 
 Goals 1-10 are met. The surviving mutants fall into two groups:
 

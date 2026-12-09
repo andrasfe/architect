@@ -17,12 +17,12 @@ The design, its goals and the measured results are in [TARGET.md](TARGET.md).
 
 | area | 1.4 | now |
 |---|---|---|
-| `DefaultParser` | 700 lines: every token rule as a private method, required-option bookkeeping and default properties inline | a state machine with one dispatch per token. What a token is lives in `Tokens`. The required-option bookkeeping lives in `Required`, and the rule for default properties in `Defaults`; both are shared with `Parser`. |
-| `Parser` (Basic, Gnu, Posix) | a parse loop with flags; values added until `Option` throws "list full"; its own copy of the bookkeeping and the defaults rule | one decision per token and no control flow by exception. It shares `Required` and `Defaults` with `DefaultParser`. |
+| `DefaultParser` | 700 lines: every token rule as a private method, required-option bookkeeping and default properties inline | a state machine with one dispatch per token, its state still in the protected fields of 1.4. What a token is lives in `Tokens`, the required-option bookkeeping in `Required`, and the rule for default properties in `Defaults`; the last two are shared with `Parser`. |
+| `Parser` (Basic, Gnu, Posix) | a parse loop with an "eat the rest" flag; its own copy of the bookkeeping and the defaults rule | one decision per token; it shares `Required` and `Defaults` with `DefaultParser`. |
 | `PosixParser` | keeps the last option of one parse into the next | each `flatten` starts afresh |
 | `PatternOptionBuilder` | two parallel switches over the pattern codes | one table built from its public type constants |
 | `HelpFormatter` | the left column and the padding inline in `renderOptions` | the left column is one private method. The wrap, padding and trim hooks are still called exactly where 1.4 calls them, so subclasses see no difference. |
-| `Option` | `equals`, `hashCode` and `toString` hand-written field by field | `Objects.equals` / `Objects.hash`; `getId` uses `getKey` |
+| `Option`, `OptionGroup`, `Options` | | tidied (`toString`, `equals`, lookups); same results, same calls to overridable methods |
 
 New package-private classes:
 
@@ -30,8 +30,7 @@ New package-private classes:
 * `Required`: what a parse still owes the Options;
 * `Defaults`: when a default property applies.
 
-Removed: a `BufferedReader` round trip for splitting help text into lines, and conditions that
-mutation testing and the differential reviews showed to be redundant.
+Removed: a `BufferedReader` round trip for splitting help text into lines.
 
 ## Behaviour
 
@@ -40,17 +39,16 @@ methods. These sources confirm it:
 
 * the 1.4 suite;
 * 16,904 root cases with 0 differences from 1.4;
-* two independent differential reviews, about 860,000 and 2.1 million random comparisons against the 1.4 jar. They covered object reuse across parses, colliding keys and overriding subclasses.
+* three rounds of independent differential reviews, together about 4 million random comparisons against the 1.4 jar. They covered object reuse across parses, colliding keys and subclasses overriding every protected method.
 
 Two 1.4 defects are fixed on purpose. `FixedBehaviourTest` pins both, and its tests fail on 1.4:
 
 * `-=value` given to `DefaultParser` is an unrecognized option. 1.4 threw `StringIndexOutOfBoundsException`.
 * A reused `PosixParser` keeps nothing from its previous parse. 1.4 kept the last option, which changed how `-ab` was burst in the next parse.
 
-Other differences are visible only by inspection:
-
-* `Option.hashCode` values differ. Equal options still have equal hashes.
-* `DefaultParser.parse(null, …)` throws the same `NullPointerException` with the JVM's message.
+Otherwise only the number of times some getters are called differs (a subclass that counts
+calls could see it), and the JVM's text of a `NullPointerException` may name a variable
+differently.
 
 ## Tests
 

@@ -58,8 +58,10 @@ final class Tokens {
         return options.hasShortOption(name) || !name.isEmpty() && options.hasShortOption(name.substring(0, 1));
     }
 
-    /** The longest long name, at least two characters long, that the token (without leading
-     *  hyphens) starts with and that leaves at least two characters after it; null if none. */
+    /**
+     * The longest long name, at least two characters long, that the token (without leading
+     * hyphens) starts with and that leaves at least two characters after it; null if none.
+     */
     static String longPrefix(final Options options, final String token) {
         final String t = Util.stripLeadingHyphens(token);
         for (int i = t.length() - 2; i > 1; i--) {
@@ -71,8 +73,10 @@ final class Tokens {
         return null;
     }
 
-    /** The token's first character names an option of the Options that takes two or more
-     *  values (a Java property such as "Dkey=value"). The token is not empty. */
+    /**
+     * The token's first character names an option of the Options that takes two or more values
+     * (a Java property such as "Dkey=value"). The token is not empty.
+     */
     static boolean isJavaProperty(final Options options, final String token) {
         final Option option = options.getOption(token.substring(0, 1));
         return option != null && (option.getArgs() >= 2 || option.getArgs() == Option.UNLIMITED_VALUES);

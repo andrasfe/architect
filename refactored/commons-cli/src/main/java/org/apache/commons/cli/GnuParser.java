@@ -74,11 +74,14 @@ public class GnuParser extends Parser
                 }
                 else if (eq != -1 && options.hasOption(opt.substring(0, eq)))
                 {
-                    tokens.add(arg.substring(0, arg.indexOf('=')));
-                    tokens.add(arg.substring(arg.indexOf('=') + 1));
+                    // --foo=value, -foo=value: the name and the value
+                    final int at = arg.indexOf('=');
+                    tokens.add(arg.substring(0, at));
+                    tokens.add(arg.substring(at + 1));
                 }
                 else if (options.hasOption(arg.substring(0, 2)))
                 {
+                    // -Dproperty=value: the option and its value
                     tokens.add(arg.substring(0, 2));
                     tokens.add(arg.substring(2));
                 }

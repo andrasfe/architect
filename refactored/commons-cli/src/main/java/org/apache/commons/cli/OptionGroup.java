@@ -134,7 +134,7 @@ public class OptionGroup implements Serializable
     {
         final StringBuilder buff = new StringBuilder("[");
         String sep = "";
-        for (final Option option : optionMap.values())
+        for (final Option option : getOptions())
         {
             buff.append(sep);
             sep = ", ";

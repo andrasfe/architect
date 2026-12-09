@@ -962,15 +962,15 @@ public class HelpFormatter
             return -1;
         }
         // the last blank within the width, else a cut after width characters
-        for (pos = startPos + width; pos > startPos; --pos)
+        for (pos = startPos + width; pos >= startPos; --pos)
         {
             final char c = text.charAt(pos);
             if (c == ' ' || c == '\n' || c == '\r')
             {
-                return pos;
+                break;
             }
         }
-        return startPos + width;
+        return pos > startPos ? pos : startPos + width;
     }
 
     /**

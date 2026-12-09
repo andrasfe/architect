@@ -110,7 +110,8 @@ public class Options implements Serializable
      */
     public Options addOption(String opt, String description)
     {
-        return addOption(new Option(opt, null, false, description));
+        addOption(opt, null, false, description);
+        return this;
     }
 
     /**
@@ -127,7 +128,8 @@ public class Options implements Serializable
      */
     public Options addOption(String opt, boolean hasArg, String description)
     {
-        return addOption(new Option(opt, null, hasArg, description));
+        addOption(opt, null, hasArg, description);
+        return this;
     }
 
     /**
@@ -145,7 +147,8 @@ public class Options implements Serializable
      */
     public Options addOption(String opt, String longOpt, boolean hasArg, String description)
     {
-        return addOption(new Option(opt, longOpt, hasArg, description));
+        addOption(new Option(opt, longOpt, hasArg, description));
+        return this;
     }
 
     /**

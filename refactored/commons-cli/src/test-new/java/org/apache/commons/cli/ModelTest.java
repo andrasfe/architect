@@ -241,6 +241,39 @@ public class ModelTest {
     }
 
     @Test
+    public void theShortAddOptionMethodsGoThroughTheFullOne() {
+        final StringBuilder seen = new StringBuilder();
+        final Options o = new Options() {
+            private static final long serialVersionUID = 1L;
+
+            @Override
+            public Options addOption(final String opt, final String longOpt, final boolean hasArg, final String description) {
+                seen.append(opt).append(' ');
+                return super.addOption(opt, longOpt, hasArg, description);
+            }
+        };
+        assertSame(o, o.addOption("a", "x"));
+        assertSame(o, o.addOption("b", true, "y"));
+        assertEquals("a b ", seen.toString());
+    }
+
+    @Test
+    public void groupToStringListsTheGroupsOptionsAsGetOptionsGivesThem() {
+        final OptionGroup g = new OptionGroup() {
+            private static final long serialVersionUID = 1L;
+
+            @Override
+            public java.util.Collection<Option> getOptions() {
+                final java.util.List<Option> l = new java.util.ArrayList<Option>(super.getOptions());
+                java.util.Collections.reverse(l);
+                return l;
+            }
+        };
+        g.addOption(new Option("a", "x")).addOption(new Option("b", "y"));
+        assertEquals("[-b y, -a x]", g.toString());
+    }
+
+    @Test
     public void commandLineBuilder() {
         final CommandLine.Builder b = new CommandLine.Builder();
         assertSame(b, b.addOption(new Option("a", "")));

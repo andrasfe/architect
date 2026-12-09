@@ -17,6 +17,7 @@
 
 package org.apache.commons.cli;
 
+import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.List;
 import java.util.Properties;
@@ -104,7 +105,8 @@ public class DefaultParser implements CommandLineParser
         this.stopAtNonOption = stopAtNonOption;
         skipParsing = false;
         currentOption = null;
-        expectedOpts = Required.start(options);
+        expectedOpts = new ArrayList(options.getRequiredOptions());
+        Required.clearSelections(options);
         cmd = new CommandLine();
         if (arguments != null)
         {
@@ -114,7 +116,7 @@ public class DefaultParser implements CommandLineParser
             }
         }
         checkArgument();
-        defaults(properties);
+        applyDefaults(properties);
         Required.check(expectedOpts);
         return cmd;
     }
@@ -138,20 +140,20 @@ public class DefaultParser implements CommandLineParser
         {
             if (token.indexOf('=') == -1)
             {
-                longName(token);
+                handleLongName(token);
             }
             else
             {
-                longNameWithValue(token);
+                handleLongNameWithValue(token);
             }
         }
         else if (token.startsWith("-") && !"-".equals(token))
         {
-            shortName(token);
+            handleShortName(token);
         }
         else
         {
-            unknown(token);
+            handleUnknown(token);
         }
         if (currentOption != null && !currentOption.acceptsArg())
         {
@@ -160,7 +162,7 @@ public class DefaultParser implements CommandLineParser
     }
 
     /** A default property names an option not given on the command line. */
-    private void defaults(final Properties properties) throws ParseException
+    private void applyDefaults(final Properties properties) throws ParseException
     {
         if (properties == null)
         {
@@ -213,7 +215,7 @@ public class DefaultParser implements CommandLineParser
         currentOption = null;
     }
 
-    private void unknown(final String token) throws ParseException
+    private void handleUnknown(final String token) throws ParseException
     {
         if (token.startsWith("-") && token.length() > 1 && !stopAtNonOption)
         {
@@ -227,12 +229,12 @@ public class DefaultParser implements CommandLineParser
     }
 
     /** "--name" or "-name": a long name or the prefix of exactly one. */
-    private void longName(final String token) throws ParseException
+    private void handleLongName(final String token) throws ParseException
     {
         final List<String> matching = options.getMatchingOptions(token);
         if (matching.isEmpty())
         {
-            unknown(token);
+            handleUnknown(token);
         }
         else if (matching.size() > 1)
         {
@@ -245,14 +247,14 @@ public class DefaultParser implements CommandLineParser
     }
 
     /** "--name=value" or "-name=value". */
-    private void longNameWithValue(final String token) throws ParseException
+    private void handleLongNameWithValue(final String token) throws ParseException
     {
         final int eq = token.indexOf('=');
         final String name = token.substring(0, eq);
         final List<String> matching = options.getMatchingOptions(name);
         if (matching.isEmpty())
         {
-            unknown(token);
+            handleUnknown(token);
         }
         else if (matching.size() > 1)
         {
@@ -267,14 +269,14 @@ public class DefaultParser implements CommandLineParser
             }
             else
             {
-                unknown(token);
+                handleUnknown(token);
             }
         }
     }
 
     /** A token with one leading hyphen: a short name, a long name, a long name followed by
      *  its value, a Java property, or several short names together. */
-    private void shortName(final String token) throws ParseException
+    private void handleShortName(final String token) throws ParseException
     {
         final String t = Util.stripLeadingHyphens(token);
         final int eq = t.indexOf('=');
@@ -286,7 +288,7 @@ public class DefaultParser implements CommandLineParser
             }
             else
             {
-                unknown(token);
+                handleUnknown(token);
             }
         }
         else if (eq == -1)
@@ -297,7 +299,7 @@ public class DefaultParser implements CommandLineParser
             }
             else if (!options.getMatchingOptions(t).isEmpty())
             {
-                longName(token);
+                handleLongName(token);
             }
             else
             {
@@ -329,7 +331,7 @@ public class DefaultParser implements CommandLineParser
                 }
                 else
                 {
-                    unknown(token);
+                    handleUnknown(token);
                 }
             }
             else if (Tokens.isJavaProperty(options, name))
@@ -338,12 +340,33 @@ public class DefaultParser implements CommandLineParser
             }
             else
             {
-                longNameWithValue(token);
+                handleLongNameWithValue(token);
             }
         }
     }
 
-    /** "-abc": short names together; the first that takes a value takes the skipParsing. */
+    /**
+     * Breaks <code>token</code> into its constituent parts
+     * using the following algorithm.
+     *
+     * <ul>
+     *  <li>ignore the first character ("<b>-</b>")</li>
+     *  <li>for each remaining character check if an {@link Option}
+     *  exists with that id.</li>
+     *  <li>if an {@link Option} does exist then it is given; if it
+     *  can have an argument value and there are remaining characters
+     *  in the token, they are its value and the token is done.</li>
+     *  <li>if an {@link Option} does <b>NOT</b> exist, the token is
+     *  unrecognized: an exception, unless <code>stopAtNonOption</code>
+     *  is set, in which case the rest of the token (from that character,
+     *  or the whole token if it is the first) and every token after it
+     *  are arguments.</li>
+     * </ul>
+     *
+     * @param token The current token to be <b>burst</b>
+     * @throws ParseException if there are any problems encountered
+     *                        while parsing the command line token.
+     */
     protected void handleConcatenatedOptions(final String token) throws ParseException
     {
         for (int i = 1; i < token.length(); i++)
@@ -351,7 +374,7 @@ public class DefaultParser implements CommandLineParser
             final String name = String.valueOf(token.charAt(i));
             if (!options.hasOption(name))
             {
-                unknown(stopAtNonOption && i > 1 ? token.substring(i) : token);
+                handleUnknown(stopAtNonOption && i > 1 ? token.substring(i) : token);
                 return;
             }
             take(options.getOption(name));

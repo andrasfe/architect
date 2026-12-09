@@ -105,6 +105,33 @@ public class LegacyParsersTest {
     }
 
     @Test
+    public void processArgsLeavesATokenAnOptionCannotTake() throws ParseException {
+        final Option d = new Option("d", "desc");
+        d.setOptionalArg(true);
+        final BasicParser p = new BasicParser() {
+            {
+                setOptions(new Options().addOption(d));
+            }
+        };
+        final java.util.ListIterator<String> it = Arrays.asList("v").listIterator();
+        p.processArgs(d, it);
+        assertEquals(0, it.nextIndex());
+        assertNull(d.getValues());
+    }
+
+    @Test
+    public void anUnknownShortTokenKeepsTheCurrentOptionOfThePosixParser() throws ParseException {
+        final Options o = new Options().addOption("a", true, "");
+        final PosixParser p = new PosixParser() {
+            @Override
+            protected void burstToken(final String token, final boolean stopAtNonOption) {
+                super.burstToken(token, true);
+            }
+        };
+        assertArrayEquals(new String[] {"-a", "-q", "xy", "-a", "v"}, p.flatten(o, new String[] {"-a", "-q", "-xy", "-a", "v"}, false));
+    }
+
+    @Test
     public void theParseLoop() throws ParseException {
         for (final Parser p : new Parser[] {new BasicParser(), new GnuParser(), new PosixParser()}) {
             final CommandLine cmd = p.parse(options, new String[] {"-a", "-f", "\"x\"", "arg", "--", "-b", "--"});

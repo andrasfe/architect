@@ -36,6 +36,11 @@ public class WrappingBehaviourTest {
         return F.renderWrappedText(new StringBuffer(), width, tab, text).toString();
     }
 
+    @Test(expected = StringIndexOutOfBoundsException.class)
+    public void aNegativeStartFailsAsIn14() {
+        F.findWrapPos("abcdef", 3, -1);
+    }
+
     @Test
     public void anOverriddenWrapPositionIsUsed() {
         final HelpFormatter halves = new HelpFormatter() {

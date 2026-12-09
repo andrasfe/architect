@@ -31,7 +31,7 @@ import java.util.List;
 public class PosixParser extends Parser
 {
     /** holder for flattened tokens */
-    private List<String> tokens = new ArrayList<String>();
+    private List<String> tokens;
 
     /** specifies if bursting should continue */
     private boolean eatTheRest;
@@ -174,13 +174,17 @@ public class PosixParser extends Parser
     }
 
     /**
-     * Adds the token to the processed tokens list; an unknown option stops the
-     * flattening when stopping at the first non-option.
+     * Adds the token to the processed tokens list. A known option becomes the
+     * current option; an unknown one stops the flattening when stopping at the
+     * first non-option.
      */
     private void processOptionToken(final String token, final boolean stopAtNonOption)
     {
-        currentOption = options.getOption(token);
-        if (stopAtNonOption && currentOption == null)
+        if (options.hasOption(token))
+        {
+            currentOption = options.getOption(token);
+        }
+        else if (stopAtNonOption)
         {
             eatTheRest = true;
         }

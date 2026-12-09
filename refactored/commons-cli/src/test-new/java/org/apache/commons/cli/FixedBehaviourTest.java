@@ -21,6 +21,8 @@ package org.apache.commons.cli;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.fail;
 
+import java.util.Arrays;
+
 import org.junit.Test;
 
 /**
@@ -34,7 +36,7 @@ public class FixedBehaviourTest {
         final Options o = new Options().addOption("f", true, "").addOption("a", false, "").addOption("b", false, "");
         final PosixParser p = new PosixParser();
         p.parse(o, new String[] {"-f", "v"});
-        assertEquals(java.util.Arrays.asList("foo", "-ab"), p.parse(o, new String[] {"foo", "-ab"}, true).getArgList());
+        assertEquals(Arrays.asList("foo", "-ab"), p.parse(o, new String[] {"foo", "-ab"}, true).getArgList());
     }
 
     @Test
