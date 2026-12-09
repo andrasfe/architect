@@ -67,17 +67,17 @@ public class GnuParser extends Parser
             else if (arg.startsWith("-"))
             {
                 final String opt = Util.stripLeadingHyphens(arg);
-                final int eq = opt.indexOf('=');
+                final int nameEq = opt.indexOf('=');
                 if (options.hasOption(opt))
                 {
                     tokens.add(arg);
                 }
-                else if (eq != -1 && options.hasOption(opt.substring(0, eq)))
+                else if (nameEq != -1 && options.hasOption(opt.substring(0, nameEq)))
                 {
                     // --foo=value, -foo=value: the name and the value
-                    final int at = arg.indexOf('=');
-                    tokens.add(arg.substring(0, at));
-                    tokens.add(arg.substring(at + 1));
+                    final int argEq = arg.indexOf('=');
+                    tokens.add(arg.substring(0, argEq));
+                    tokens.add(arg.substring(argEq + 1));
                 }
                 else if (options.hasOption(arg.substring(0, 2)))
                 {

@@ -827,8 +827,9 @@ public class HelpFormatter
     }
 
     /**
-     * The left column of the options table for one option: "-o,--long &lt;arg&gt;", or
-     * "   --long &lt;arg&gt;" for an option without a short name.
+     * The left column of the options table for one option, with the default prefixes and
+     * separator "-o,--long &lt;arg&gt;", or "   --long &lt;arg&gt;" for an option without a
+     * short name.
      */
     private String optionColumn(final Option option)
     {

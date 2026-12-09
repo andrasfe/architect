@@ -231,10 +231,10 @@ public class DefaultParser implements CommandLineParser
     /** "--name" or "-name": a long name or the prefix of exactly one. */
     private void handleLongName(final String token) throws ParseException
     {
-        final Option option = uniqueMatch(token, token);
-        if (option != null)
+        final String name = uniqueMatch(token, token);
+        if (name != null)
         {
-            take(option);
+            take(options.getOption(name));
         }
     }
 
@@ -242,11 +242,12 @@ public class DefaultParser implements CommandLineParser
     private void handleLongNameWithValue(final String token) throws ParseException
     {
         final int eq = token.indexOf('=');
-        final Option option = uniqueMatch(token.substring(0, eq), token);
-        if (option == null)
+        final String name = uniqueMatch(token.substring(0, eq), token);
+        if (name == null)
         {
             return;
         }
+        final Option option = options.getOption(name);
         if (option.acceptsArg())
         {
             takeWith(option, token.substring(eq + 1));
@@ -258,12 +259,12 @@ public class DefaultParser implements CommandLineParser
     }
 
     /**
-     * The one option whose long name is or starts with name; null, after handling the token as
-     * unknown, when there is none.
+     * The one long name that is or starts with name; null, after handling the token as unknown,
+     * when there is none.
      *
      * @throws AmbiguousOptionException when several match
      */
-    private Option uniqueMatch(final String name, final String token) throws ParseException
+    private String uniqueMatch(final String name, final String token) throws ParseException
     {
         final List<String> matching = options.getMatchingOptions(name);
         if (matching.isEmpty())
@@ -275,7 +276,7 @@ public class DefaultParser implements CommandLineParser
         {
             throw new AmbiguousOptionException(name, matching);
         }
-        return options.getOption(matching.get(0));
+        return matching.get(0);
     }
 
     /**

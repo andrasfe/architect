@@ -277,4 +277,15 @@ public class DefaultParserBehaviourTest {
         }
         assertTrue(new DefaultParser().parse(o, new String[] {"-r", "-y"}).hasOption("y"));
     }
+
+    /** A long name that starts with "-" matches but cannot be looked up again (1.4 fails the same way). */
+    @Test(expected = NullPointerException.class)
+    public void aLongNameStartingWithHyphenIsNotSilentlyDropped() throws ParseException {
+        new DefaultParser().parse(new Options().addOption(new Option("f", "-z", true, "")), new String[] {"---z", "x"});
+    }
+
+    @Test(expected = NullPointerException.class)
+    public void aLongNameStartingWithHyphenAndAValueIsNotSilentlyDropped() throws ParseException {
+        new DefaultParser().parse(new Options().addOption(new Option("f", "-z", true, "")), new String[] {"---z=v"});
+    }
 }

@@ -210,6 +210,7 @@ public abstract class Parser implements CommandLineParser
         for (Enumeration<?> e = properties.propertyNames(); e.hasMoreElements();)
         {
             final String name = e.nextElement().toString();
+            // 1.4 read the options field here and called getOptions() for the bookkeeping below
             final Option opt = Defaults.pick(options, cmd, properties, name);
             if (opt == null)
             {

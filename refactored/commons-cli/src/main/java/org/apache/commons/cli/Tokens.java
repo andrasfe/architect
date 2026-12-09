@@ -19,7 +19,7 @@ package org.apache.commons.cli;
 
 /**
  * How the default parser reads a single token against the Options: telling an
- * option from an argument (a negative number is an argument), the longest
+ * option from an argument (a number such as -1 is an argument), the longest
  * long name a token starts with, and whether a token names a Java-property option ("-Dk=v").
  */
 final class Tokens {
