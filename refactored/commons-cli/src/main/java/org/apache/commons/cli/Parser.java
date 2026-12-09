@@ -157,28 +157,40 @@ public abstract class Parser implements CommandLineParser
         final ListIterator<String> iterator = Arrays.asList(tokens).listIterator();
         while (iterator.hasNext())
         {
-            final String t = iterator.next();
-            if ("--".equals(t) || stopAtNonOption && "-".equals(t))
-            {
-                addRest(iterator);
-            }
-            else if (t.startsWith("-") && !"-".equals(t) && (!stopAtNonOption || getOptions().hasOption(t)))
-            {
-                processOption(t, iterator);
-            }
-            else
-            {
-                cmd.addArg(t);
-                if (stopAtNonOption)
-                {
-                    addRest(iterator);
-                }
-            }
+            processFlattened(iterator.next(), iterator, stopAtNonOption);
         }
         processProperties(properties);
         checkRequiredOptions();
 
         return cmd;
+    }
+
+    /** One flattened token: the end of the options, an option, or an argument. */
+    private void processFlattened(final String t, final ListIterator<String> iterator, final boolean stopAtNonOption)
+            throws ParseException
+    {
+        if ("--".equals(t) || stopAtNonOption && "-".equals(t))
+        {
+            addRest(iterator);
+        }
+        else if (isOptionToProcess(t, stopAtNonOption))
+        {
+            processOption(t, iterator);
+        }
+        else
+        {
+            cmd.addArg(t);
+            if (stopAtNonOption)
+            {
+                addRest(iterator);
+            }
+        }
+    }
+
+    /** A token that starts with "-" (but is not "-"), and when stopping at a non-option, names an option. */
+    private boolean isOptionToProcess(final String t, final boolean stopAtNonOption)
+    {
+        return t.startsWith("-") && !"-".equals(t) && (!stopAtNonOption || getOptions().hasOption(t));
     }
 
     /** Every token left is an argument, but for any further "--". */

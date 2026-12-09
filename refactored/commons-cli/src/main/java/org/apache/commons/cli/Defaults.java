@@ -41,14 +41,21 @@ final class Defaults {
         if (option == null) {
             throw new UnrecognizedOptionException("Default option wasn't defined", name);
         }
-        // if the option is part of a group, check if another option of the group was chosen
-        final OptionGroup group = options.getOptionGroup(option);
-        final boolean selected = group != null && group.getSelected() != null;
-        if (cmd.hasOption(name) || selected) {
+        if (cmd.hasOption(name) || groupChosen(options, option)) {
             return null;
         }
         final String value = properties.getProperty(name);
-        return option.hasArg() || "yes".equalsIgnoreCase(value) || "true".equalsIgnoreCase(value)
-                || "1".equalsIgnoreCase(value) ? option : null;
+        return option.hasArg() || isTrue(value) ? option : null;
+    }
+
+    /** Whether the option is part of a group in which an option was chosen. */
+    private static boolean groupChosen(final Options options, final Option option) {
+        final OptionGroup group = options.getOptionGroup(option);
+        return group != null && group.getSelected() != null;
+    }
+
+    /** "yes", "true" or "1", in any case: the values that give a flag (an option without a value). */
+    private static boolean isTrue(final String value) {
+        return "yes".equalsIgnoreCase(value) || "true".equalsIgnoreCase(value) || "1".equalsIgnoreCase(value);
     }
 }

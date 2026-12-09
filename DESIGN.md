@@ -2968,7 +2968,10 @@ be an equivalent mutant, so it is not a failure by itself.
 56 on the Commons CLI tree; 311 changed methods against 31 on the demo). Bytecode listings
 (architecture._code), cc indexes and concern-scan indexes were keyed by the class files and a
 hand-kept VERSION string. Listings an older architect wrote under the same VERSION were served
-after the listing code changed. Their keys now include a digest of the code that writes them.
+after the listing code changed. Their keys now include a digest of the code that writes them. The deeper cause was javap's stderr: the JVM's
+"Picked up JAVA_TOOL_OPTIONS ..." banner names a proxy port that changes per session, and it was
+appended to javap's output, so it became part of the last method's listing and that method
+looked changed in some caches. Tool output is now read without those banners.
 Compiled hybrids were keyed by the plan rather than by what is compiled; they are now keyed by
 each rewritten source file's content and the rewriter's code, and each process builds in its own
 scratch directory.

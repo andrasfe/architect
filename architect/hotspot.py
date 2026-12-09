@@ -26,7 +26,15 @@ class GateError(Exception):
 
 def _run(cmd, cwd=None, timeout=1800):
     r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
-    return r.returncode, r.stdout + r.stderr
+    return r.returncode, r.stdout + _quiet(r.stderr)
+
+
+def _quiet(err):
+    """stderr without the JVM's "Picked up JAVA_TOOL_OPTIONS ..." banners. They name the
+    machine's settings (a proxy port that changes per session), and javap's output is parsed and
+    cached: a banner appended to it became part of the last method's listing, so one cache saw
+    a method as changed and another did not."""
+    return "".join(l for l in err.splitlines(True) if not l.startswith("Picked up "))
 
 
 _JAVA_VERSION = {}

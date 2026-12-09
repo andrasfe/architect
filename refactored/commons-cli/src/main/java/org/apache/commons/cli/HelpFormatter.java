@@ -555,16 +555,17 @@ public class HelpFormatter
             printUsage(pw, width, cmdLineSyntax);
         }
 
-        if (header != null && header.trim().length() > 0)
-        {
-            printWrapped(pw, width, header);
-        }
-
+        printBanner(pw, width, header);
         printOptions(pw, width, options, leftPad, descPad);
+        printBanner(pw, width, footer);
+    }
 
-        if (footer != null && footer.trim().length() > 0)
+    /** The header or footer, wrapped, unless it is null or blank. */
+    private void printBanner(PrintWriter pw, int width, String text)
+    {
+        if (text != null && text.trim().length() > 0)
         {
-            printWrapped(pw, width, footer);
+            printWrapped(pw, width, text);
         }
     }
 
@@ -694,17 +695,22 @@ public class HelpFormatter
             buff.append("--").append(option.getLongOpt());
         }
         
-        // if the Option has a value and a non blank argname
-        if (option.hasArg() && (option.getArgName() == null || option.getArgName().length() != 0))
-        {
-            buff.append(option.getOpt() == null ? longOptSeparator : " ");
-            buff.append("<").append(option.getArgName() != null ? option.getArgName() : getArgName()).append(">");
-        }
-        
+        appendUsageArgName(buff, option);
+
         // if the Option is not a required option
         if (!required)
         {
             buff.append("]");
+        }
+    }
+
+    /** " &lt;name&gt;" (after a long name, the long option separator) when the option has a value and its argname is not empty. */
+    private void appendUsageArgName(StringBuffer buff, Option option)
+    {
+        if (option.hasArg() && (option.getArgName() == null || option.getArgName().length() != 0))
+        {
+            buff.append(option.getOpt() == null ? longOptSeparator : " ");
+            buff.append("<").append(option.getArgName() != null ? option.getArgName() : getArgName()).append(">");
         }
     }
 
@@ -837,6 +843,14 @@ public class HelpFormatter
     private String optionColumn(final Option option)
     {
         final StringBuilder b = new StringBuilder();
+        appendNames(b, option);
+        appendColumnArgName(b, option);
+        return b.toString();
+    }
+
+    /** "-o,--long" or "   --long" (prefixes as set). */
+    private void appendNames(final StringBuilder b, final Option option)
+    {
         if (option.getOpt() == null)
         {
             b.append("   ").append(getLongOptPrefix()).append(option.getLongOpt());
@@ -849,6 +863,11 @@ public class HelpFormatter
                 b.append(',').append(getLongOptPrefix()).append(option.getLongOpt());
             }
         }
+    }
+
+    /** " &lt;name&gt;" (after a long name, the long option separator) for an option with a value; a blank for an empty name. */
+    private void appendColumnArgName(final StringBuilder b, final Option option)
+    {
         if (option.hasArg())
         {
             final String name = option.getArgName();
@@ -862,7 +881,6 @@ public class HelpFormatter
                 b.append('<').append(name != null ? name : getArgName()).append('>');
             }
         }
-        return b.toString();
     }
 
     /**
@@ -964,7 +982,7 @@ public class HelpFormatter
      */
     protected int findWrapPos(String text, int width, int startPos)
     {
-        // a new line or a tab within the width ends the line after it
+        // a new line, else a tab, within the width ends the line after it
         int pos = text.indexOf('\n', startPos);
         if (pos != -1 && pos <= width)
         {
@@ -979,7 +997,17 @@ public class HelpFormatter
         {
             return -1;
         }
-        // the last blank within the width, else a cut after width characters
+        return breakBeforeWidth(text, width, startPos);
+    }
+
+    /**
+     * Where to wrap a line that is longer than the width: at the last space, new line or carriage
+     * return within the width (one at <code>startPos</code> does not count), else a hard cut at
+     * <code>startPos + width</code>. Only for <code>startPos + width &lt; text.length()</code>.
+     */
+    private static int breakBeforeWidth(final String text, final int width, final int startPos)
+    {
+        int pos;
         for (pos = startPos + width; pos >= startPos; --pos)
         {
             final char c = text.charAt(pos);
