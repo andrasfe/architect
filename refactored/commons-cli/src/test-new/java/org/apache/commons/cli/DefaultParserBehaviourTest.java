@@ -288,4 +288,14 @@ public class DefaultParserBehaviourTest {
     public void aLongNameStartingWithHyphenAndAValueIsNotSilentlyDropped() throws ParseException {
         new DefaultParser().parse(new Options().addOption(new Option("f", "-z", true, "")), new String[] {"---z=v"});
     }
+
+    @Test
+    public void anUnknownShortNameWithAValueIsUnrecognized() throws ParseException {
+        try {
+            parse("-z=x");
+            fail();
+        } catch (final UnrecognizedOptionException e) {
+            assertEquals("-z=x", e.getOption());
+        }
+    }
 }

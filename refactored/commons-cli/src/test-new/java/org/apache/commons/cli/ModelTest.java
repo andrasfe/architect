@@ -293,4 +293,14 @@ public class ModelTest {
         assertNotEquals(Option.builder("alpha").build(), a);
         assertEquals("alpha".hashCode(), a.hashCode());
     }
+
+    @Test
+    public void optionsAreEqualByNamesAlone() {
+        assertEquals(new Option("a", "d"), new Option("a", "e"));
+        assertEquals(new Option("a", "d").hashCode(), new Option("a", "e").hashCode());
+        final Option longOnly = Option.builder().longOpt("alpha").build();
+        final Option both = Option.builder("x").longOpt("alpha").build();
+        assertNotEquals(longOnly, both);
+        assertNotEquals(both, longOnly);
+    }
 }

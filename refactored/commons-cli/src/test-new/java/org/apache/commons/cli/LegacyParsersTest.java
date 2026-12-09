@@ -288,4 +288,36 @@ public class LegacyParsersTest {
         assertTrue(new LateRequired().parse(options, new String[] {"-a"}).hasOption("a"));
         assertTrue(new LateRequired().parse(options, new String[0], props).hasOption("a"));
     }
+
+    @Test
+    public void aGroupMadeOptionalAfterItWasAddedIsStillRequired() throws ParseException {
+        final OptionGroup group = new OptionGroup();
+        group.addOption(new Option("x", ""));
+        group.setRequired(true);
+        final Options options = new Options().addOptionGroup(group);
+        group.setRequired(false);
+        try {
+            new BasicParser().parse(options, new String[] {"-x"});
+            fail();
+        } catch (final MissingOptionException e) {
+            assertEquals(1, e.getMissingOptions().size());
+        }
+    }
+
+    @Test
+    public void posixParserTakesAMultiCharacterShortName() throws ParseException {
+        final Options options = new Options().addOption("ab", false, "").addOption("b", false, "");
+        assertTrue(new PosixParser().parse(options, new String[] {"-ab"}).hasOption("ab"));
+    }
+
+    @Test
+    public void posixParserRejectsAShortTokenThatOnlyStartsALongName() throws ParseException {
+        final Options options = new Options().addOption(Option.builder().longOpt("zeta").build());
+        try {
+            new PosixParser().parse(options, new String[] {"-z"});
+            fail();
+        } catch (final UnrecognizedOptionException e) {
+            assertEquals("-z", e.getOption());
+        }
+    }
 }
