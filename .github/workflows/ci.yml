@@ -166,3 +166,32 @@ jobs:
           name: architecture-report-${{ steps.name.outputs.name }}
           path: architecture-report/
           if-no-files-found: ignore
+
+  refactored:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - uses: actions/cache@v4
+        with:
+          path: .cache-architect
+          key: architect-refactored-${{ github.run_id }}
+          restore-keys: |
+            architect-refactored-
+            architect-inputs-
+            architect-
+      - name: refactored source trees (Maven build, the original suite and the new tests, every root case against the original)
+        env:
+          ARCHITECT_CACHE: ${{ github.workspace }}/.cache-architect
+        run: |
+          for d in refactored/*/; do
+            (cd "$d" && mvn -q -B test)
+            python3 "$d/tools/check_roots.py"
+          done

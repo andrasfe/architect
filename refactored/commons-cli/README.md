@@ -1,0 +1,68 @@
+# Apache Commons CLI 1.4, refactored
+
+Commons CLI 1.4 with the same public and protected API, re-architected inside. This is a
+standalone Maven project: it contains no harness, oracles, adapters or wave scaffolding.
+`mvn` needs nothing else; `tools/check_roots.py` and `tools/measure.py` need the architect
+checkout around it (they import `architect` and read `../../runs/commons-cli`).
+
+```sh
+mvn test                                     # the original 1.4 suite (src/test) and the new tests (src/test-new)
+python3 tools/check_roots.py                 # every root case of runs/commons-cli on this tree, against 1.4
+python3 tools/measure.py [--all]             # cost, CK metrics and cycles against 1.4 (TARGET.md goals 1-5)
+python3 tools/quality.py --survivors         # branch coverage (OpenClover) and mutation score (PIT)
+python3 -m architect --run runs/commons-cli check-tree refactored/commons-cli   # from the architect root: API, hooks, dead code (goal 6)
+tools/new_tests_on_original.sh 1.4.jar       # the new public-behaviour tests must pass on 1.4 too
+```
+
+The design, its goals and the measured results are in [TARGET.md](TARGET.md).
+
+## What changed against 1.4
+
+| area | 1.4 | now |
+|---|---|---|
+| `DefaultParser` | 700 lines: every token rule as a private method, required-option bookkeeping and default properties inline | a state machine with one dispatch per token, its state still in the protected fields of 1.4. What a token is lives in `Tokens`, the required-option bookkeeping in `Required`, and the rule for default properties in `Defaults`; the last two are shared with `Parser`. |
+| `Parser` (Basic, Gnu, Posix) | a parse loop with an "eat the rest" flag; its own copy of the bookkeeping and the defaults rule | one decision per token; it shares `Required` and `Defaults` with `DefaultParser`. |
+| `PosixParser` | keeps the last option of one parse into the next | each `flatten` starts afresh |
+| `PatternOptionBuilder` | the pattern codes listed twice: an `||` chain and a switch | one code table (a code string and a parallel type array) built from its public type constants |
+| `HelpFormatter` | the left column and the padding inline in `renderOptions` | the left column is one private method. The wrap, padding and trim hooks are still called exactly where 1.4 calls them, so subclasses see no difference. |
+| `Option`, `OptionGroup`, `Options` | | tidied (`toString`, `equals`, lookups); same results, same calls to overridable methods |
+
+New package-private classes:
+
+* `Tokens`: what a token is;
+* `Required`: what a parse still owes the Options;
+* `Defaults`: when a default property applies.
+
+Kept on purpose: 1.4's `BufferedReader` loop for splitting help text into lines. It has its own reading of `\r`, `\r\n` and a final line break, and it ends quietly when a hook throws an `IOException` without declaring it; a replacement would have to match all of that.
+
+## Behaviour
+
+Behaviour is the same as 1.4 for every caller, including subclasses that override protected
+methods. These sources confirm it:
+
+* the 1.4 suite;
+* 16,904 root cases with 0 differences from 1.4 (500 more are left open by the roots);
+* eighteen review rounds with independent differential testing, together about 23 million random comparisons against the 1.4 jar. They covered object reuse across parses, colliding keys and subclasses overriding every protected method.
+
+Two 1.4 defects are fixed on purpose. `DefectFixesTest` pins both, and its tests fail on 1.4:
+
+* `-=value` given to `DefaultParser` is an unrecognized option (an argument when stopping at non-options), even when an option is named `""`. 1.4 threw `StringIndexOutOfBoundsException`.
+* A reused `PosixParser` keeps nothing from its previous parse. 1.4 kept the last option, which decided whether a non-option stopped the next parse (so `-ab` was burst after it).
+
+Otherwise only the number of times some getters and `Options` queries are called differs (a subclass that counts
+calls could see it), and the JVM's text of a `NullPointerException` may name a variable
+differently. As in 1.4, a `HelpFormatter` width below 2 is not supported (both versions loop
+forever on some texts). Starting a second parse on the same parser object from inside a hook,
+while a parse is running, is not supported: 1.4's parsers keep their state in fields and are
+not re-entrant. The two such cases the reviews found behave as in 1.4
+(`HookEdgeBehaviourTest`), but this tree promises nothing more there.
+
+## Tests
+
+* `src/test`: the original 1.4 suite, unchanged.
+* `src/test-new`: about 100 tests.
+  * The `*BehaviourTest`, `LegacyParsersTest` and `ModelTest` classes state public behaviour. They also pass on 1.4 (`tools/new_tests_on_original.sh`), so they pin 1.4's behaviour rather than the refactoring's.
+  * `TokensTest`, `RequiredTest` and `DefaultsTest` test the new parts directly.
+  * `DefectFixesTest` covers the two fixes above.
+
+Licence: Apache License 2.0, as the original (`LICENSE.txt`, `NOTICE.txt`); it covers the whole tree, `tools/` included.
