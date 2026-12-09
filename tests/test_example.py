@@ -522,6 +522,31 @@ class TargetDesign(unittest.TestCase):
         self.assertTrue(any("targets/T1.json" in p for p in verify.verify(run)["problems"]))
 
 
+class Assemble(unittest.TestCase):
+    """§17.8: the finished demo run as a clean standalone tree: dead code pruned, the tree
+    checked alone against the roots and the original, and rebuilt byte for byte."""
+
+    def test_assemble_and_check(self):
+        from architect import assemble
+        tmp = tempfile.mkdtemp(prefix="architect-assemble-")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        code, out = demo(tmp)
+        run = Run(out["final"]["dir"])
+        tree = os.path.join(tmp, "tree")
+        r = assemble.assemble(run, tree)
+        self.assertEqual(r["result"], "assembled")
+        self.assertGreater(r["files"]["new"], 0)
+        c = assemble.check_tree(run, tree)
+        self.assertEqual(c["compare_with_original"]["status"], "same", c["problems"])
+        self.assertFalse(c["failing"])
+        self.assertEqual(c["dead"], [])
+        self.assertEqual(assemble.assemble(run, tree, check=True)["result"], "same")
+        # a hand edit is caught
+        java = sorted(os.path.join(dp, f) for dp, _, fs in os.walk(os.path.join(tree, "src")) for f in fs)[0]
+        write(java, read(java) + "\n// edited\n")
+        self.assertEqual(assemble.assemble(run, tree, check=True)["result"], "differs")
+
+
 class AutomaticApproval(unittest.TestCase):
     """The automatic policy re-decides drifted roots before split work, and only then."""
 

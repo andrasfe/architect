@@ -171,6 +171,10 @@ goal now. A later target may only be stricter.
   * A goal about the API or about thin specifications needs a wave instead (`grow`).
 * **When `next` says `plateau`,** two rounds in a row gained nothing, or the rounds ran out.
   Report the unmet goals and stop.
+* **When `next` says `done`,** run `architect assemble OUT` to write the clean standalone tree
+  (dead code pruned, reproducible with `assemble OUT --check`), then `architect check-tree OUT`.
+  It runs every root case on the tree against the original and fails on removed API, bypassed
+  overridable hooks, or leftover dead code. A failure there means another improvement round.
 
 ## prove, formalise
 

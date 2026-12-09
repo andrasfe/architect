@@ -366,6 +366,33 @@ def cmd_candidates(run, args):
     return _out(args, r, "\n".join(lines), 0)
 
 
+def cmd_assemble(run, args):
+    """§17.8: the clean standalone tree of a finished run (dead code pruned, reproducible)."""
+    from architect import assemble
+    r = assemble.assemble(run, os.path.abspath(args.out), check=args.check)
+    if args.check:
+        return _out(args, r, "the tree is what the run assembles" if r["result"] == "same" else
+                    "the tree differs from what the run assembles:\n  " + "\n  ".join(r["differences"][:20]),
+                    0 if r["result"] == "same" else 20)
+    return _out(args, r, f"assembled {args.out}: {r['files']['original']} original, {r['files']['rewritten']} rewritten, "
+                         f"{r['files']['new']} new files; removed {r['removed_methods']} dead methods and "
+                         f"{r['removed_classes']} dead classes" + (f"; {len(r['kept_dead'])} dead methods could not be "
+                                                                    "removed safely" if r["kept_dead"] else ""), 0)
+
+
+def cmd_check_tree(run, args):
+    """§17.8: hold a standalone tree to what the run proved of its hybrids."""
+    from architect import assemble
+    r = assemble.check_tree(run, os.path.abspath(args.dir))
+    c = r["compare_with_original"]
+    o, n = r["measures"]["original"], r["measures"]["tree"]
+    lines = [f"{'PASS' if r['result'] == 'pass' else 'FAIL'}: {len(r['roots'])} roots, {c['cases']} cases, "
+             f"{c['differences']} differences from the original ({c['free']} left open)"]
+    lines += [f"  {p}" for p in r["problems"]]
+    lines += ["", "| measure | original | tree |", "|---|---:|---:|"] + [f"| {k} | {o[k]} | {n[k]} |" for k in sorted(o)]
+    return _out(args, r, "\n".join(lines), 0 if r["result"] == "pass" else 20)
+
+
 def _commit(run, args, msg):
     if not getattr(args, "commit", False):
         return
@@ -510,6 +537,13 @@ def main(argv=None):
                                           "shared state, clones (advice for propose)")
     s.add_argument("node")
     s.add_argument("--threshold", type=float, default=0.3, help="similarity at which entry groups merge (default 0.3)")
+    s = sub.add_parser("assemble", help="§17.8: write the finished run as a clean standalone source tree (dead "
+                                        "code pruned, reproducible); --check compares an existing tree with it")
+    s.add_argument("out")
+    s.add_argument("--check", action="store_true")
+    s = sub.add_parser("check-tree", help="§17.8: compile a standalone tree alone and hold it to the run's roots, the "
+                                          "original's API and hooks, and no dead code")
+    s.add_argument("dir")
     s = sub.add_parser("audit", help="§17: every goal of the target design on the current hybrid (read-only)")
     s.add_argument("--markdown", help="append the report as Markdown to this file (e.g. $GITHUB_STEP_SUMMARY)")
     s.add_argument("--out", help="write the full audit as JSON to this file")
@@ -559,7 +593,7 @@ def main(argv=None):
                 "revisit": cmd_revisit, "grow": cmd_grow, "scan": cmd_scan, "assign": cmd_assign,
                 "capabilities": cmd_capabilities, "metrics": cmd_metrics, "evidence": cmd_evidence,
                 "target": cmd_target, "reopen": cmd_reopen, "audit": cmd_audit,
-                "candidates": cmd_candidates}[args.cmd](run, args)
+                "candidates": cmd_candidates, "assemble": cmd_assemble, "check-tree": cmd_check_tree}[args.cmd](run, args)
     except machine.Rejected as e:
         return _out(args, {"result": "rejected", "gate": e.gate, "explanation": e.detail}, f"REJECTED by {e.gate}: {_short(e.detail, 3000)}", 20)
     except SystemExit:

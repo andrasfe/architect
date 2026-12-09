@@ -2738,11 +2738,36 @@ rule, and the analysis behind a split.
 * **Deterministic scaffolding.** Entries, types, exceptions, observers, domains and evidence
   candidates come from javap and the Javadoc. Root cases are recorded from the original tests,
   and child cases from the calls the glue makes, so the LLM writes only the judgment in §17.6.
-* **`architect assemble` and `check-tree`.** These build the clean standalone tree from a
-  finished run (no scaffolding, unreachable non-API code pruned, forwarders inlined,
-  reproducible). The tree is then checked with:
-  * the original tests;
-  * every root and node case;
-  * the target's goals;
-  * generated per-leaf tests;
-  * OpenClover branch coverage and PIT mutation score (both Apache-2.0).
+* **More checks for the assembled tree** (§17.8): the original test suite, generated per-leaf
+  tests, OpenClover branch coverage and PIT mutation score (both Apache-2.0), and inlining
+  forwarders.
+
+### 17.8 The clean tree (`architect assemble OUT`, `architect check-tree OUT`)
+
+A finished run is a hybrid: original classes, frozen glue and leaves, recorded in run state.
+That is evidence, not a product. `assemble` turns it into a standalone source tree, with no
+step left to an agent:
+
+1. **Export.** Once no node is open, it writes the hybrid's sources (the original's files where
+   untouched, the new glue and leaves where they replaced it) to `OUT/src/main/java`.
+2. **Prune.** It compiles the tree alone (`javac -g --release 8`), measures liveness from the
+   published API with the same reachability as gate **target** (§17.2), and removes dead code
+   that nobody outside can reach: private or static methods, package-private methods that
+   override nothing, and package-private classes no live code names. Constructors and nested
+   classes are kept. A method is located by its LineNumberTable and removed with its Javadoc and
+   annotations by a lexer-aware surgery that skips strings, characters and comments; where the
+   cut is not clearly safe it is left alone. Unused imports go too. It repeats until nothing
+   changes (at most 10 rounds) and recompiles after each round.
+3. **Record.** `OUT/assembly.json` lists the inputs' digests and every removal.
+   `assemble OUT --check` rebuilds into a scratch directory and reports `differs` if OUT was
+   changed by hand, so the tree is reproducible from the run.
+
+`check-tree OUT` compiles the tree on its own and runs every root case of the run on it, compared
+with the original as the HotSpot gate does. It also reports published API removed, overridable
+hooks the new code bypasses (§17.2, `hooks_bypassed`), and dead code that is still removable. It
+fails on any of them.
+
+On the Commons CLI run, assemble removed 20 dead methods. All 16,904 root cases agree with the
+original, and check-tree fails only on 5 bypassed hooks (`handleConcatenatedOptions`,
+`findWrapPos`, `rtrim`, `burstToken`, one `Options.addOption` overload). The test-bed thread had
+found the first of those by hand; the check now finds all five.

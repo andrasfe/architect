@@ -1305,3 +1305,47 @@ public class L {
         sv = target.spec_values(target.normalized({}), {"e1": {"ok": 2, "free": 0, "pre": 0, "fail": 0},
                                                        "e2": {"ok": 9, "free": 30, "pre": 0, "fail": 0}}, ["e1", "e2"])
         self.assertEqual((sv["thin_entries"][0], sv["free_heavy"][0]), (1, 1))
+
+
+class AssembleText(unittest.TestCase):
+    """The text surgery of assemble.py: removing one method with its Javadoc, leaving strings,
+    comments and overloads alone; unused imports."""
+
+    SRC = """package p;
+
+import java.util.List;
+import java.util.Map;
+
+class A {
+    /** keep */
+    int keep(int x) { return x; }
+
+    /**
+     * gone, with "braces { in a string" and // a comment {
+     */
+    @Deprecated
+    private int gone(int x) {
+        String s = "}";
+        return x + 1;
+    }
+
+    private int gone(String s) { return s.length(); }
+
+    List<String> l;
+}
+"""
+
+    def test_remove(self):
+        from architect import assemble
+        lines = self.SRC.split("\n")
+        first = next(i for i, l in enumerate(lines, 1) if 'String s = "}"' in l)
+        t = assemble.remove_method(self.SRC, "gone", first)
+        self.assertNotIn('String s = "}"', t)
+        self.assertNotIn("@Deprecated", t)
+        self.assertIn("gone(String s)", t)                 # the overload stays
+        self.assertIn("int keep(int x)", t)
+        self.assertIn("/** keep */", t)
+        u = assemble.unused_imports(t)
+        self.assertIn("import java.util.List;", u)
+        self.assertNotIn("import java.util.Map;", u)
+        self.assertIsNone(assemble.remove_method(self.SRC, "nosuch", 8))
