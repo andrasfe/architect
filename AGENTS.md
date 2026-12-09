@@ -134,6 +134,10 @@ Rules, checked by `grow` (nothing changes if one fails):
 
 The new roots become the contract of a new open child of N0, which `next` then lists.
 
+Start a wave with `architect scaffold DIR --classes C1,C2 --name W<n> --root <next R> --evidence
+<next E>`. It writes the entries, types, exceptions, Javadoc evidence and root skeletons; you
+write the statements, oracle and cases (hints per entry in `scaffold.json`).
+
 ## target: the design the run must reach (`architect target FILE`, DESIGN.md §17)
 
 Write it once, right after the harvest, before the first split. It is where the design is

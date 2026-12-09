@@ -397,6 +397,16 @@ def cmd_adequacy(run, args):
     return _out(args, r, "\n".join(lines), 0)
 
 
+def cmd_scaffold(run, args):
+    """§17.10: the mechanical part of a wave from the original's bytecode and Javadoc."""
+    from architect import scaffold
+    r = scaffold.scaffold(run, args.classes.split(","), os.path.abspath(args.out), args.name, args.root, args.evidence)
+    return _out(args, r, f"scaffolded {r['dir']}: {r['entries']} entries, {r['types']} types, {r['exceptions']} "
+                         f"exceptions, roots {', '.join(r['roots'])}, {r['evidence']} Javadoc evidence "
+                         f"(gate: {r['evidence_check']}); {len(r['without_javadoc'])} entries without Javadoc. "
+                         "Write the statements, oracle and cases (scaffold.json lists hints), then `grow`.", 0)
+
+
 def cmd_check_tree(run, args):
     """§17.8: hold a standalone tree to what the run proved of its hybrids."""
     from architect import assemble
@@ -561,6 +571,13 @@ def main(argv=None):
     s = sub.add_parser("check-tree", help="§17.8: compile a standalone tree alone and hold it to the run's roots, the "
                                           "original's API and hooks, and no dead code")
     s.add_argument("dir")
+    s = sub.add_parser("scaffold", help="§17.10: write the mechanical part of a wave (entries, types, exceptions, "
+                                        "Javadoc evidence, root skeletons, hints) for some classes of the original")
+    s.add_argument("out")
+    s.add_argument("--classes", required=True, help="comma-separated binary class names")
+    s.add_argument("--name", required=True, help="wave name, e.g. W3")
+    s.add_argument("--root", type=int, required=True, help="number of the first new root (R<n>)")
+    s.add_argument("--evidence", type=int, required=True, help="number of the first new evidence id (E<n>)")
     s = sub.add_parser("adequacy", help="§17.9: how much the roots pin down: seeded source mutants of the original, "
                                         "killed by the root oracles or the comparison (read-only)")
     s.add_argument("--limit", type=int, default=150, help="mutants to sample (default 150)")
@@ -614,7 +631,7 @@ def main(argv=None):
                 "revisit": cmd_revisit, "grow": cmd_grow, "scan": cmd_scan, "assign": cmd_assign,
                 "capabilities": cmd_capabilities, "metrics": cmd_metrics, "evidence": cmd_evidence,
                 "target": cmd_target, "reopen": cmd_reopen, "audit": cmd_audit,
-                "candidates": cmd_candidates, "assemble": cmd_assemble, "check-tree": cmd_check_tree, "adequacy": cmd_adequacy}[args.cmd](run, args)
+                "candidates": cmd_candidates, "assemble": cmd_assemble, "check-tree": cmd_check_tree, "adequacy": cmd_adequacy, "scaffold": cmd_scaffold}[args.cmd](run, args)
     except machine.Rejected as e:
         return _out(args, {"result": "rejected", "gate": e.gate, "explanation": e.detail}, f"REJECTED by {e.gate}: {_short(e.detail, 3000)}", 20)
     except SystemExit:

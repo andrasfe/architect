@@ -552,6 +552,15 @@ class Assemble(unittest.TestCase):
         self.assertGreater(q["viable"], 0)
         self.assertGreater(q["counts"]["killed-by-oracle"], 0)
         self.assertEqual(adequacy.run(run, 12), q)
+        # §17.10: a wave scaffold whose evidence the gate accepts as written
+        from architect import scaffold
+        sc = os.path.join(tmp, "W9")
+        r = scaffold.scaffold(run, ["org.apache.commons.lang3.CharUtils"], sc, "W9", 90, 900)
+        self.assertEqual(r["evidence_check"], "pass", r["violations"])
+        self.assertGreater(r["entries"], 5)
+        w = read(os.path.join(sc, "wave.json"))
+        self.assertEqual(scaffold.scaffold(run, ["org.apache.commons.lang3.CharUtils"], sc, "W9", 90, 900), r)
+        self.assertEqual(read(os.path.join(sc, "wave.json")), w)
 
 
 class AutomaticApproval(unittest.TestCase):

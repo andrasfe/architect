@@ -2734,9 +2734,8 @@ rule, and the analysis behind a split.
   rare inputs. The 16,904 root cases did not notice the removal. 860,000 random comparisons did.
   So a surviving mutant is a prompt to add a case, never evidence that code is redundant. Case
   generators should also reuse objects across calls, such as one `Options` parsed twice.
-* **Deterministic scaffolding.** Entries, types, exceptions, observers, domains and evidence
-  candidates come from javap and the Javadoc. Root cases are recorded from the original tests,
-  and child cases from the calls the glue makes, so the LLM writes only the judgment in §17.6.
+* **Recorded cases.** `architect scaffold` (§17.10) writes the mechanical part of a wave; next,
+  root cases recorded from the original tests and child cases from the calls the glue makes.
 * **More checks for the assembled tree** (§17.8): the original test suite, generated per-leaf
   tests, OpenClover branch coverage and PIT mutation score (both Apache-2.0), and inlining
   forwarders.
@@ -2803,4 +2802,21 @@ asks for a new case or a tighter oracle; it may also be an equivalent mutant (fo
 changed exception message, which the comparison does not observe by design). It is never
 evidence that the code is redundant (§17.7). Compiled mutants and their runs are cached by
 content.
+
+### 17.10 The mechanical part of a wave (`architect scaffold`)
+
+`architect scaffold OUT --classes C,... --name W<n> --root N --evidence M` writes what a wave
+needs that follows from the original alone:
+
+* entries: the public and protected methods the classes declare (no constructors, synthetic or
+  bridge methods) that the boundary lacks;
+* types in their signatures and exception classes their closure throws, that the boundary lacks;
+* each entry's Javadoc as evidence, at its exact lines, quoted with fragments of the comment
+  itself (first sentence, then every block tag), so gate evidence accepts it as written;
+* one root skeleton per class (entries, evidence ids, a statement file marked TODO);
+* `scaffold.json` hints per entry: static or not, parameter types, what the Javadoc says
+  about null, and the original test files that call it.
+
+What stays with the agent is what §17.6 lists: the statements, the oracle and the cases, and
+trimming entries that are out of scope. The same class list always gives the same files.
 
