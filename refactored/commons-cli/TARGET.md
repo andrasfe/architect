@@ -56,7 +56,7 @@ The first plan had more parts, but measurement and review showed them to be wors
 Goals 1-10 are met. `tools/quality.py --survivors` lists the 17 surviving mutants. They are of three kinds:
 
 * conditions that matter only when a subclass overrides a hook or getter (for example `rest.length() > width` in `renderWrappedText`), kept because 1.4 has them;
-* mutants that do not change behaviour: a check whose both outcomes lead to the same result (for example the `group.isRequired()` test in `Required.update`, the null checks in `Option.equals` and `hashCode`, the `currentOption != null` tests in `DefaultParser.handleToken`);
+* mutants no test tells apart, most likely equivalent (both outcomes of the check lead to the same result, not proven) (for example the `group.isRequired()` test in `Required.update`, the null checks in `Option.equals` and `hashCode`, the `currentOption != null` tests in `DefaultParser.handleToken`);
 * returns after calls that always throw in 1.4 (`createDate`, `createFiles`), never reached.
 
 Goal 11 decides when this is finished: review rounds continue until two in a row find nothing.
