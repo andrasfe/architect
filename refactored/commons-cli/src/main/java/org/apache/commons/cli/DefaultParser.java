@@ -263,6 +263,7 @@ public class DefaultParser implements CommandLineParser
      * unknown, when there is none.
      *
      * @throws AmbiguousOptionException when several match
+     * @throws UnrecognizedOptionException when none matches and unknown tokens are not arguments
      */
     private String uniqueMatch(final String name) throws ParseException
     {

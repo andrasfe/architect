@@ -105,8 +105,11 @@ public class PosixParser extends Parser
         return tokens.toArray(new String[tokens.size()]);
     }
 
-    /** One argument, read against the Options flatten was given (as 1.4 read them). */
-    private void processToken(final Options options, final String token, final boolean stopAtNonOption)
+    /**
+     * One argument. As in 1.4, the dispatch here reads the Options flatten was given, while
+     * processOptionToken and burstToken read the field.
+     */
+    private void processToken(final Options given, final String token, final boolean stopAtNonOption)
             throws ParseException
     {
         if ("-".equals(token) || "--".equals(token))
@@ -117,7 +120,7 @@ public class PosixParser extends Parser
         {
             final int eq = token.indexOf('=');
             final String opt = eq == -1 ? token : token.substring(0, eq);
-            final List<String> matching = options.getMatchingOptions(opt);
+            final List<String> matching = given.getMatchingOptions(opt);
             if (matching.isEmpty())
             {
                 processNonOptionToken(token, stopAtNonOption);
@@ -128,7 +131,7 @@ public class PosixParser extends Parser
             }
             else
             {
-                currentOption = options.getOption(matching.get(0));
+                currentOption = given.getOption(matching.get(0));
                 tokens.add("--" + currentOption.getLongOpt());
                 if (eq != -1)
                 {
@@ -138,18 +141,18 @@ public class PosixParser extends Parser
         }
         else if (token.startsWith("-"))
         {
-            if (token.length() == 2 || options.hasOption(token))
+            if (token.length() == 2 || given.hasOption(token))
             {
                 processOptionToken(token, stopAtNonOption);
             }
-            else if (!options.getMatchingOptions(token).isEmpty())
+            else if (!given.getMatchingOptions(token).isEmpty())
             {
-                final List<String> matching = options.getMatchingOptions(token);
+                final List<String> matching = given.getMatchingOptions(token);
                 if (matching.size() > 1)
                 {
                     throw new AmbiguousOptionException(token, matching);
                 }
-                processOptionToken("-" + options.getOption(matching.get(0)).getLongOpt(), stopAtNonOption);
+                processOptionToken("-" + given.getOption(matching.get(0)).getLongOpt(), stopAtNonOption);
             }
             else
             {

@@ -52,7 +52,10 @@ Two 1.4 defects are fixed on purpose. `DefectFixesTest` pins both, and its tests
 Otherwise only the number of times some getters and `Options` queries are called differs (a subclass that counts
 calls could see it), and the JVM's text of a `NullPointerException` may name a variable
 differently. As in 1.4, a `HelpFormatter` width below 2 is not supported (both versions loop
-forever on some texts).
+forever on some texts). Starting a second parse on the same parser object from inside a hook,
+while a parse is running, is not supported: 1.4's parsers keep their state in fields and are
+not re-entrant. The two such cases the reviews found behave as in 1.4
+(`HookEdgeBehaviourTest`), but this tree promises nothing more there.
 
 ## Tests
 

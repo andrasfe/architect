@@ -51,7 +51,7 @@ The first plan had more parts, but measurement and review showed them to be wors
 | 8 | behaviour | original suite; root cases against 1.4; differential reviews | – | pass; 0 differences in 16,904; only documented differences in about 16 million | as now |
 | 9 | tests reach the code | branch coverage (OpenClover) | – | 99.1% | ≥ 90% |
 | 10 | tests detect changes | mutation score (PIT, STRONGER) | – | 98.1% | ≥ 90% |
-| 11 | design review | independent review rounds with a MUST or SHOULD finding | – | rounds 1-7, 9, 10 and 13 found some (round 13: three cases where hooks throw undeclared exceptions or re-enter the parser); rounds 8, 11 and 12 none; round 14 re-checks | the last two find none |
+| 11 | design review | independent review rounds with a MUST or SHOULD finding | – | rounds 1-7, 9, 10 and 13 found some (round 13: three cases where hooks throw undeclared exceptions or re-enter the parser); rounds 8, 11 and 12 none; round 14 found two comments and a re-entrant-parse case, now declared unsupported (README.md, "Behaviour") | the last two find none |
 
 Goals 1-10 are met. The surviving mutants fall into two groups:
 
