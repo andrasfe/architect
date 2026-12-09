@@ -36,10 +36,20 @@ public final class Structure {
         StandardJavaFileManager fm = jc.getStandardFileManager(null, null, StandardCharsets.UTF_8);
         List<String> opts = new ArrayList<>(Arrays.asList("-proc:none", "-encoding", "UTF-8", "-Xlint:none", "-nowarn"));
         if (args.length > 0 && !args[0].isEmpty()) { opts.add("-cp"); opts.add(args[0]); }
-        DiagnosticListener<JavaFileObject> quiet = d -> { };
+        List<String> errors = new ArrayList<>();
+        DiagnosticListener<JavaFileObject> quiet = d -> {
+            if (d.getKind() == Diagnostic.Kind.ERROR) errors.add(String.valueOf(d.getSource() == null ? "" : d.getSource().getName())
+                                                              + ":" + d.getLineNumber() + ": " + d.getMessage(null));
+        };
         JavacTask task = (JavacTask) jc.getTask(null, fm, quiet, opts, null, fm.getJavaFileObjectsFromFiles(files));
         Iterable<? extends CompilationUnitTree> units = task.parse();
         task.analyze();
+        if (!errors.isEmpty()) {
+            // a member whose types do not resolve cannot be named as bytecode names it: measuring
+            // the rest would leave it out silently, so nothing is measured
+            for (String e : errors.subList(0, Math.min(20, errors.size()))) System.err.println(e);
+            System.exit(3);
+        }
         Trees trees = Trees.instance(task);
         Elements elements = task.getElements();
         Types types = task.getTypes();
@@ -56,37 +66,59 @@ public final class Structure {
                         return null;                 // measured with the member that contains it
                     }
                     String bin = elements.getBinaryName((TypeElement) ce).toString();
-                    int init = 0, clinit = 0;
+                    // initializer code (blocks and field initializers) runs as part of <clinit>
+                    // or of every constructor that does not call this(...): it is counted there
+                    boolean clinit = false;
                     long ipath = 1, spath = 1;
                     int icog = 0, scog = 0, ist = 0, sst = 0;
+                    List<Object[]> ctors = new ArrayList<>();
                     for (Tree m : ct.getMembers()) {
                         TreePath mp = new TreePath(here, m);
+                        Measure ms = new Measure(m instanceof MethodTree ? trees.getElement(mp) : null, trees, mp);
                         if (m instanceof MethodTree) {
                             MethodTree mt = (MethodTree) m;
                             Element me = trees.getElement(mp);
                             if (!(me instanceof ExecutableElement) || mt.getBody() == null) continue;
                             String sig = sig((ExecutableElement) me, elements, types);
-                            Measure ms = new Measure(me, trees, mp);
-                            long np = ms.npath(mt.getBody());
-                            int cog = ms.cognitive(mt.getBody(), 0);
-                            int st = ms.statements(mt.getBody());
-                            lines.add(bin + "\t" + sig + "\t" + np + "\t" + cog + "\t" + st);
-                        } else if (m instanceof BlockTree) {
-                            BlockTree b = (BlockTree) m;
-                            Measure ms = new Measure(null, trees, mp);
-                            if (b.isStatic()) { clinit++; spath = mul(spath, ms.npath(b)); scog += ms.cognitive(b, 0); sst += ms.statements(b); }
-                            else { init++; ipath = mul(ipath, ms.npath(b)); icog += ms.cognitive(b, 0); ist += ms.statements(b); }
+                            Object[] row = {bin + "\t" + sig, ms.npath(mt.getBody()), ms.cognitive(mt.getBody(), 0),
+                                            ms.statements(mt.getBody())};
+                            if (me.getKind() == ElementKind.CONSTRUCTOR) {
+                                if (!callsThis(mt)) ctors.add(row);
+                                else lines.add(row[0] + "\t" + row[1] + "\t" + row[2] + "\t" + row[3]);
+                            } else {
+                                lines.add(row[0] + "\t" + row[1] + "\t" + row[2] + "\t" + row[3]);
+                            }
+                        } else if (m instanceof BlockTree || m instanceof VariableTree) {
+                            Tree body = m instanceof BlockTree ? m : ((VariableTree) m).getInitializer();
+                            if (body == null) continue;
+                            boolean isStatic = m instanceof BlockTree ? ((BlockTree) m).isStatic()
+                                    : ((VariableTree) m).getModifiers().getFlags().contains(Modifier.STATIC)
+                                      || ct.getKind() == Tree.Kind.INTERFACE;
+                            long np = m instanceof BlockTree ? ms.npath(body) : ms.npath(m);
+                            int cog = ms.cognitive(body, 0), st = m instanceof BlockTree ? ms.statements(body) : 0;
+                            if (isStatic) { clinit = true; spath = mul(spath, np); scog += cog; sst += st; }
+                            else { ipath = mul(ipath, np); icog += cog; ist += st; }
                         } else if (m instanceof ClassTree) {
                             scan(mp, null);
                         }
                     }
-                    if (clinit > 0) lines.add(bin + "\t<clinit>()V\t" + spath + "\t" + scog + "\t" + sst);
+                    for (Object[] r : ctors) {
+                        lines.add(r[0] + "\t" + mul((Long) r[1], ipath) + "\t" + ((Integer) r[2] + icog) + "\t" + ((Integer) r[3] + ist));
+                    }
+                    if (clinit) lines.add(bin + "\t<clinit>()V\t" + spath + "\t" + scog + "\t" + sst);
                     return null;
                 }
             }.scan(new TreePath(unit), null);
         }
         Collections.sort(lines);
         for (String l : lines) out.println(l);
+    }
+
+    static boolean callsThis(MethodTree mt) {
+        List<? extends StatementTree> st = mt.getBody().getStatements();
+        if (st.isEmpty() || !(st.get(0) instanceof ExpressionStatementTree)) return false;
+        ExpressionTree e = ((ExpressionStatementTree) st.get(0)).getExpression();
+        return e instanceof MethodInvocationTree && ((MethodInvocationTree) e).getMethodSelect().toString().equals("this");
     }
 
     static long mul(long a, long b) { return (a > 0 && b > CAP / a) ? CAP : Math.min(CAP, a * b); }
@@ -163,6 +195,7 @@ public final class Structure {
                     for (CaseTree c : s.getCases()) {
                         long cp = 1;
                         if (c.getStatements() != null) for (StatementTree st : c.getStatements()) cp = mul(cp, npath(st));
+                        else if (c.getBody() != null) cp = npath(c.getBody());
                         r = add(r, cp);
                     }
                     return r;
@@ -171,15 +204,38 @@ public final class Structure {
                     TryTree tt = (TryTree) t;
                     long r = npath(tt.getBlock());
                     for (CatchTree c : tt.getCatches()) r = add(r, npath(c.getBlock()));
-                    return tt.getFinallyBlock() == null ? r : mul(r, npath(tt.getFinallyBlock()));
+                    return tt.getFinallyBlock() == null ? r : add(r, npath(tt.getFinallyBlock()));
                 }
                 case SYNCHRONIZED: return npath(((SynchronizedTree) t).getBlock());
                 case LABELED_STATEMENT: return npath(((LabeledStatementTree) t).getStatement());
-                case RETURN: return ternaries(((ReturnTree) t).getExpression());
-                case EXPRESSION_STATEMENT: return ternaries(((ExpressionStatementTree) t).getExpression());
-                case VARIABLE: return ternaries(((VariableTree) t).getInitializer());
-                default: return 1;
+                case RETURN: return mul(ternaries(((ReturnTree) t).getExpression()), nested(t));
+                case EXPRESSION_STATEMENT: return mul(ternaries(((ExpressionStatementTree) t).getExpression()), nested(t));
+                case VARIABLE: return mul(ternaries(((VariableTree) t).getInitializer()), nested(t));
+                default:
+                    if (t instanceof ExpressionTree) return 1;
+                    return nested(t);
             }
+        }
+
+        /** The paths of lambda bodies and of the methods of anonymous and local classes inside a
+         *  simple statement: they are code of this member, multiplied in. */
+        long nested(Tree t) {
+            long[] r = {1};
+            new TreeScanner<Void, Void>() {
+                @Override public Void visitLambdaExpression(LambdaExpressionTree l, Void v) {
+                    r[0] = mul(r[0], l.getBody() instanceof BlockTree ? npath(l.getBody())
+                                     : ternaries((ExpressionTree) l.getBody()));
+                    return null;
+                }
+                @Override public Void visitClass(ClassTree c, Void v) {
+                    for (Tree m : c.getMembers()) {
+                        if (m instanceof MethodTree && ((MethodTree) m).getBody() != null) r[0] = mul(r[0], npath(((MethodTree) m).getBody()));
+                        else if (m instanceof BlockTree) r[0] = mul(r[0], npath(m));
+                    }
+                    return null;
+                }
+            }.scan(t, null);
+            return r[0];
         }
 
         /** PMD: a statement whose expression holds ?: has the paths of its conditionals. */
@@ -248,6 +304,13 @@ public final class Structure {
                     return null;
                 }
 
+                @Override public Void visitSwitchExpression(SwitchExpressionTree t, Integer n) {
+                    total[0] += 1 + n;
+                    scan(t.getExpression(), n);
+                    for (CaseTree c : t.getCases()) scan(c, n + 1);
+                    return null;
+                }
+
                 Void loop(Tree cond, Tree body, int n, Tree... rest) {
                     total[0] += 1 + n;
                     if (cond instanceof ExpressionTree) logical((ExpressionTree) cond, n);
@@ -296,7 +359,11 @@ public final class Structure {
                     return super.visitBinary(t, n);
                 }
                 @Override public Void visitMethodInvocation(MethodInvocationTree t, Integer n) {
-                    if (self != null) {
+                    ExpressionTree sel = t.getMethodSelect();
+                    String called_name = sel instanceof MemberSelectTree ? ((MemberSelectTree) sel).getIdentifier().toString()
+                            : sel instanceof IdentifierTree ? ((IdentifierTree) sel).getName().toString() : "";
+                    if (self != null && called_name.equals(self.getSimpleName().toString())
+                            && t.getArguments().size() == ((ExecutableElement) self).getParameters().size()) {
                         TreePath p = TreePath.getPath(root.getCompilationUnit(), t);
                         Element called = p == null ? null : trees.getElement(p);
                         if (self.equals(called)) total[0] += 1;   // recursion
@@ -334,11 +401,18 @@ public final class Structure {
 
         int statements(Tree body) {
             int[] r = {0};
+            Deque<Tree> parents = new ArrayDeque<>();
             new TreeScanner<Void, Void>() {
                 @Override public Void scan(Tree t, Void v) {
+                    if (t == null) return null;
+                    Tree parent = parents.peek();
+                    boolean declaration = t instanceof VariableTree;       // parameters, catch and loop variables are not statements
+                    boolean inBody = parent instanceof BlockTree || parent instanceof CaseTree;
                     if (t instanceof StatementTree && !(t instanceof BlockTree) && !(t instanceof ClassTree)
-                            && !(t instanceof EmptyStatementTree) && !(t instanceof LabeledStatementTree)) r[0]++;
-                    return super.scan(t, v);
+                            && !(t instanceof EmptyStatementTree) && !(t instanceof LabeledStatementTree)
+                            && (!declaration || inBody)) r[0]++;
+                    parents.push(t);
+                    try { return super.scan(t, v); } finally { parents.pop(); }
                 }
             }.scan(body, null);
             return r[0];

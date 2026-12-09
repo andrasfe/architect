@@ -2997,12 +2997,17 @@ architect already runs; `architect/suite/Structure.java`):
 
 * **NPath** (Nejmeh), counted as PMD's NPathComplexity rule counts it: the number of acyclic
   paths. It multiplies along a sequence, so it exposes methods that combine many independent
-  decisions.
+  decisions. try, catch and finally add up; the bodies of lambdas and anonymous classes in a
+  statement are multiplied in.
 * **Cognitive complexity** (SonarSource, white paper 1.7): breaks in linear flow, weighted by
-  nesting.
+  nesting. Direct recursion counts, as Sonar's Java analyzer counts it.
 * **Statements**: executable statements, a method's length.
 
-Lambdas, anonymous and local classes count toward the member that contains them.
+Lambdas, anonymous and local classes count toward the member that contains them. Initializer
+blocks and field initializers count toward `<clinit>` or toward every constructor that does not
+call `this(...)`, where javac puts them. When the sources do not resolve against the classpath
+(a missing library), nothing is measured and the gate reports an error: a member that cannot be
+named as the bytecode names it would otherwise drop out of the measures unseen.
 
 Over the live top-level classes, from bytecode:
 
@@ -3022,8 +3027,14 @@ class, so they run higher than CK's source-level numbers.
 **Goals.** `npath_max`, `cognitive_max`, `cognitive` (total), `longest_method`, `class_deps`,
 `propagation_cost`, `wmc_max` and `rfc_max` are design goals. Their default budget is the
 original's value, so by default a design must be no worse than the original on each. Gate target
-holds every split and leaf to them like any other goal: a met goal must stay met, and an unmet
-one may not get worse. The class-graph goals are the counterweight to extraction. An extraction
+holds every split and leaf to the method goals and `wmc_max` like any other goal: a met goal must
+stay met, and an unmet one may not get worse. A split moves through states where total cognitive
+complexity, dependencies, propagation cost and the response set rise: it adds glue and child
+classes while the old code is still live, and the leaves bring them down. So those four are held
+at the end of every improvement round, against its start, and by `done`, against their budgets,
+not at every single step. Every step's gate result still records them, so a step that raises
+them is visible. `propagation_cost` is a share, so adding small classes lowers it; read it with
+`classes` and `class_deps`. The class-graph goals are the counterweight to extraction. An extraction
 that lowers method complexity by adding classes and dependencies shows up in `class_deps` and
 `propagation_cost`. `exempt` applies to the method goals. `audit`, `architect report` (REPORT.md's
 Measures table) and the goals' details name the worst methods and classes.

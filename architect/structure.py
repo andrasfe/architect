@@ -26,6 +26,7 @@ and 36, total cognitive complexity 481 and 387, as PMD and SonarQube report them
 
 Lambdas, anonymous and local classes count toward the member that contains them.
 """
+import math
 import os
 import re
 import subprocess
@@ -91,6 +92,9 @@ def measure(cache, files, classpath):
         return canon.load(p)
     r = subprocess.run(["java", "-cp", _tool(cache), "Structure", classpath or ""], input="\n".join(files) + "\n",
                        capture_output=True, text=True)
+    if r.returncode == 3:
+        raise hotspot.GateError("the sources do not resolve against the classpath, so their members cannot be named "
+                                "as the bytecode names them (no member is measured):\n" + hotspot._quiet(r.stderr)[-3000:])
     if r.returncode:
         raise hotspot.GateError("the source measures failed:\n" + (r.stdout + r.stderr)[-3000:])
     out = {}
@@ -102,41 +106,41 @@ def measure(cache, files, classpath):
     return out
 
 
+_DESC = re.compile(r"\[*(?:[ZBCSIJFD]|L[^;]+;)")
+
+
 def match(measured, methods):
-    """Measured members keyed by the bytecode's method ids where they differ (a constructor of
-    an inner class or an enum takes extra leading parameters in bytecode)."""
-    by_cls = {}
-    for m in methods:
-        c, _, sig = m.partition("(")
-        cls, name = c.rsplit(".", 1)
-        by_cls.setdefault((cls, name), []).append(m)
-    out = {}
+    """Measured members keyed by the bytecode's method ids. Only a constructor's id can differ:
+    an inner class's takes its outer instance first, an enum's its name and ordinal; such a
+    constructor is matched when exactly those leading parameters are what is missing."""
+    out = {m: v for m, v in measured.items() if m in methods}
     for mid, v in measured.items():
-        if mid in methods:
-            out[mid] = v
+        if mid in methods or ".<init>(" not in mid:
             continue
-        c, _, rest = mid.partition("(")
-        cls, name = c.rsplit(".", 1)
-        params = rest.split(")")[0]
-        cands = [x for x in by_cls.get((cls, name), []) if x.partition("(")[2].split(")")[0].endswith(params)]
-        if len(cands) == 1:
-            out[cands[0]] = v
+        cls = mid.split(".<init>(")[0]
+        params = _DESC.findall(mid.split(".<init>(")[1].split(")")[0])
+        outer = "L" + cls.rsplit("$", 1)[0].replace(".", "/") + ";"
+        for extra in ([outer], ["Ljava/lang/String;", "I"]):
+            cand = f"{cls}.<init>(" + "".join(extra + params) + ")V"
+            if cand in methods and cand not in measured:
+                out[cand] = v
+                break
     return out
 
 
-def methods(measured, live, exempt=()):
-    """[(npath, cognitive, statements, method)] of live, non-exempt members, worst first by npath."""
-    return sorted(((v[0], v[1], v[2], m) for m, v in measured.items() if m in live and m not in exempt),
-                  key=lambda x: (-x[0], x[3]))
+def methods(measured, live):
+    """[(npath, cognitive, statements, method)] of live members, worst first by npath."""
+    return sorted(((v[0], v[1], v[2], m) for m, v in measured.items() if m in live), key=lambda x: (-x[0], x[3]))
 
 
-def summary(rows):
-    """The method goals' values from methods()."""
-    if not rows:
-        return {"npath_max": 0, "cognitive_max": 0, "cognitive": 0, "longest_method": 0, "npath_over_200": 0}
-    return {"npath_max": max(r[0] for r in rows), "cognitive_max": max(r[1] for r in rows),
-            "cognitive": sum(r[1] for r in rows), "longest_method": max(r[2] for r in rows),
-            "npath_over_200": sum(1 for r in rows if r[0] > 200)}
+def summary(rows, exempt=()):
+    """The method goals' values from methods(). `exempt` methods are left out of the worst-method
+    values, never out of the total (an exemption says a method may be complex, not that its
+    complexity is free)."""
+    worst = [r for r in rows if r[3] not in exempt]
+    return {"npath_max": max((r[0] for r in worst), default=0), "cognitive_max": max((r[1] for r in worst), default=0),
+            "cognitive": sum(r[1] for r in rows), "longest_method": max((r[2] for r in worst), default=0),
+            "npath_over_200": sum(1 for r in worst if r[0] > 200), "measured_methods": len(rows)}
 
 
 # ---------------------------------------------------------------- the class graph
@@ -158,7 +162,6 @@ def graph(deps):
                     seen.add(y)
                     todo.append(y)
         reach_total += len(seen)
-    import math
     balanced = (n + 1) * math.log2(n + 1) - n
     return {"class_deps": edges, "propagation_cost": round(100.0 * reach_total / (n * n), 1),
             "nccd": round(reach_total / balanced, 2) if balanced else 0.0}

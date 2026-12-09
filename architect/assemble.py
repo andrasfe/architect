@@ -536,7 +536,7 @@ def check_tree(run, d, target_file=None):
         _, so = machine.original_summary(run, ins)
         tf = sorted(structure.overlay(os.path.join(d, SRC)).values())
         sn = {**quality.summary(ms), **structure.summary(structure.methods(
-            structure.match(structure.measure(run.cache, tf, classes), set(ms["live"])), set(ms["live"])))}
+            structure.match(structure.measure(run.cache, tf, ins["jar"]), set(ms["live"])), set(ms["live"])))}
         return {"result": "pass" if not problems else "fail", "problems": problems, "target": rel,
                 "roots": per_root, "failing": failing, "compare_with_original": cmp,
                 "measures": {"original": so, "tree": sn}, "api_removed": removed_api, "hooks_bypassed": hooks,

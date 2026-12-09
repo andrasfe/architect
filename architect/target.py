@@ -76,6 +76,11 @@ DESIGN_GOALS = ("live_cc", "max_cc", "classes", "forwarders", "clone_groups", "l
                 "wmc_max", "rfc_max")
 STRUCTURE_GOALS = ("npath_max", "cognitive_max", "cognitive", "longest_method")
 GRAPH_GOALS = ("class_deps", "propagation_cost", "wmc_max", "rfc_max")
+# goals a split moves through on its way: it adds glue and child classes while the old code it
+# routes through is still live, so dependencies, totals and response sets rise before the
+# leaves bring them down. Gate target holds them at the end of an improvement round (against
+# its start) and `done` holds them to their budgets; single steps are not held to them.
+ROUND_GOALS = ("cognitive", "class_deps", "propagation_cost", "rfc_max")
 GOALS = DESIGN_GOALS + ("api_unbound", "thin_entries", "free_heavy")
 DEFAULTS = {"live_cc": "original", "max_cc": "original", "classes": None, "forwarders": 0, "clone_groups": 0,
             "lcom4_over_1": "original", "old_live_cc": 0, "entries_costlier": 0, "api_removed": 0, "hooks_bypassed": 0,
@@ -302,8 +307,9 @@ def measures(cache, orig_dir, hybrid_dir, tree, entries, recompile, t, sources=N
         of, nf, jar = sources
         ex = set(t.get("exempt", {}))
         orows = structure.methods(structure.match(structure.measure(cache, of, jar), set(o["live"])), set(o["live"]))
-        nrows = structure.methods(structure.match(structure.measure(cache, nf, jar), set(n["live"])), set(n["live"]), ex)
-        st = {"orig": structure.summary(orows), "now": structure.summary(nrows), "rows": nrows}
+        nrows = structure.methods(structure.match(structure.measure(cache, nf, jar), set(n["live"])), set(n["live"]))
+        st = {"orig": structure.summary(orows), "now": structure.summary(nrows, ex),
+              "rows": [r for r in nrows if r[3] not in ex]}
     per = _entry_costs(m, entries)
     keep = t.get("keep_old", [])
     alive = set(quality.live(m.ix, sorted(set(n["api_methods"]) - set(_expand(excluded, n["api_methods"])))))
@@ -481,7 +487,7 @@ def gap(gs):
     return round(sum(g["over"] / max(g["budget"] or 0, 1) for g in gs if not g["met"]), 6)
 
 
-def ratchet(before, after, margin=None, start=None):
+def ratchet(before, after, margin=None, start=None, skip=()):
     """Goals a step makes worse: a met goal that is no longer met, or an unmet goal that
     moves further from its budget (its value rises, or stays and its summed excess rises).
     `margin` ({goal: share}, the target's round_margin) with `start` ({goal: value} when the
@@ -499,7 +505,7 @@ def ratchet(before, after, margin=None, start=None):
     b = {g["goal"]: g for g in before}
     for g in after:
         x = b.get(g["goal"])
-        if x is None or g["goal"] not in DESIGN_GOALS:
+        if x is None or g["goal"] not in DESIGN_GOALS or g["goal"] in skip:
             continue
         if x["met"] and not g["met"]:
             out.append(f"target: {g['goal']} was within its budget ({x['value']} <= {g['budget']}), now {g['value']}"

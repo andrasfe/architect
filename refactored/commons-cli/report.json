@@ -365,9 +365,12 @@
   "measures": {
     "original": {
       "api": 253,
+      "class_deps": 56,
       "classes": 22,
       "clone_groups": 0,
       "cloned_methods": 0,
+      "cognitive": 481,
+      "cognitive_max": 32,
       "dead_classes": 0,
       "dead_methods": 2,
       "forwarders": 1,
@@ -375,13 +378,24 @@
       "lcom4_over_1": 7,
       "live_cc": 669,
       "live_methods": 282,
-      "max_cc": 31
+      "longest_method": 36,
+      "max_cc": 31,
+      "measured_methods": 266,
+      "nccd": 1.97,
+      "npath_max": 774,
+      "npath_over_200": 3,
+      "propagation_cost": 33.5,
+      "rfc_max": 131,
+      "wmc_max": 119
     },
     "tree": {
       "api": 253,
+      "class_deps": 69,
       "classes": 25,
       "clone_groups": 0,
       "cloned_methods": 0,
+      "cognitive": 387,
+      "cognitive_max": 11,
       "dead_classes": 0,
       "dead_methods": 5,
       "forwarders": 1,
@@ -389,7 +403,15 @@
       "lcom4_over_1": 7,
       "live_cc": 626,
       "live_methods": 304,
-      "max_cc": 10
+      "longest_method": 23,
+      "max_cc": 10,
+      "measured_methods": 286,
+      "nccd": 2.08,
+      "npath_max": 36,
+      "npath_over_200": 0,
+      "propagation_cost": 32.3,
+      "rfc_max": 142,
+      "wmc_max": 117
     }
   },
   "negative_control": {

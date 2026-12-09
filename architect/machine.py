@@ -2129,9 +2129,9 @@ def _architecture(run, ins, tree, classes, g, split=None, node=None):
             # against the vetoed code whose numbers the review rejected (§17.13)
             began = [dict(x, value=start[x["goal"]], met=x["budget"] is None or start[x["goal"]] <= x["budget"])
                      for x in ga if x["goal"] in start]
-            bad = target.ratchet(began, ga, t.get("round_margin"), start)
+            bad = target.ratchet(began, ga, t.get("round_margin"), start, skip=target.ROUND_GOALS)
         else:
-            bad = target.ratchet(gb, ga, t.get("round_margin"), start)
+            bad = target.ratchet(gb, ga, t.get("round_margin"), start, skip=target.ROUND_GOALS)
         if start is not None and not any(v["status"] == "open" for v in tree["nodes"].values()):
             # this step closes an improvement round: no goal may end worse than it began
             began = [dict(x, value=start[x["goal"]], met=x["budget"] is None or start[x["goal"]] <= x["budget"])
