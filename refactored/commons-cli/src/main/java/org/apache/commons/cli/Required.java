@@ -5,7 +5,7 @@ import java.util.List;
 
 /**
  * What a parse still owes the Options: the required options and groups not yet seen, and the
- * selection of each group. Before, this bookkeeping was spread over DefaultParser and Parser.
+ * selection of each group.
  */
 final class Required {
     private Required() {
@@ -21,12 +21,14 @@ final class Required {
         return expected;
     }
 
-    /** Records that the option was seen: its key and its group (by identity) are no longer
-     *  expected, and the option becomes its group's selection, which throws
+    /** Records that the option was seen: its key (when the option is required) and its group
+     *  (by identity, when the group is required) are no longer expected, and the option becomes its group's selection, which throws
      *  AlreadySelectedException when another option of the group was selected. */
     static void update(final Options options, final Option option, final List<Object> expected)
             throws AlreadySelectedException {
-        expected.remove(option.getKey());
+        if (option.isRequired()) {
+            expected.remove(option.getKey());
+        }
         final OptionGroup group = options.getOptionGroup(option);
         if (group != null) {
             if (group.isRequired()) {

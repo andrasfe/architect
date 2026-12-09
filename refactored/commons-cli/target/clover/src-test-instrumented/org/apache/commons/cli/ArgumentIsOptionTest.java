@@ -25,60 +25,60 @@ import org.junit.Test;
 
 @SuppressWarnings("deprecation") // tests some deprecated classes
 public class ArgumentIsOptionTest
-{static class __CLR5_1_11av1avmxfoy2mg{public static org_openclover_runtime.CoverageRecorder R;public static org_openclover_runtime.CloverProfile[] profiles = { };@java.lang.SuppressWarnings("unchecked") public static <I, T extends I> I lambdaInc(final int i,final T l,final int si){java.lang.reflect.InvocationHandler h=new java.lang.reflect.InvocationHandler(){public java.lang.Object invoke(java.lang.Object p,java.lang.reflect.Method m,java.lang.Object[] a) throws Throwable{R.inc(i);R.inc(si);try{return m.invoke(l,a);}catch(java.lang.reflect.InvocationTargetException e){throw e.getCause()!=null?e.getCause():new RuntimeException("OpenClover failed to invoke instrumented lambda",e);}}};return (I)java.lang.reflect.Proxy.newProxyInstance(l.getClass().getClassLoader(),l.getClass().getInterfaces(),h);}static{org_openclover_runtime.CoverageRecorder _R=null;try{org_openclover_runtime.CloverVersionInfo.An_old_version_of_OpenClover_is_on_compilation_classpath_Required_version_is_5_1_1();if(20261001185458L!=org_openclover_runtime.CloverVersionInfo.getBuildStamp()){org_openclover_runtime.Clover.l("WARNING: The OpenClover version used in instrumentation shall match the runtime version.");org_openclover_runtime.Clover.l("WARNING: Instr=5.1.1#20261001185458,Runtime="+org_openclover_runtime.CloverVersionInfo.getReleaseNum()+"#"+org_openclover_runtime.CloverVersionInfo.getBuildStamp());}R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getRecorder("\u002f\u0068\u006f\u006d\u0065\u002f\u0075\u0073\u0065\u0072\u002f\u0061\u0072\u0063\u0068\u0069\u0074\u0065\u0063\u0074\u002f\u0072\u0065\u0066\u0061\u0063\u0074\u006f\u0072\u0065\u0064\u002f\u0063\u006f\u006d\u006d\u006f\u006e\u0073\u002d\u0063\u006c\u0069\u002f\u0074\u0061\u0072\u0067\u0065\u0074\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002e\u0064\u0062",1796794320305L,8589935092L,1710,profiles,new java.lang.String[]{"clover.distributed.coverage",null});}catch(java.lang.SecurityException e){java.lang.System.err.println("ERROR: OpenClover could not be initialised because it has insufficient security privileges. Please consult the OpenClover documentation on the security policy file changes required. ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.NoClassDefFoundError e){java.lang.System.err.println("ERROR: OpenClover could not be initialised. Are you sure you have OpenClover in the runtime classpath? ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.Throwable t){java.lang.System.err.println("ERROR: OpenClover could not be initialised because of an unexpected error. ("+t.getClass()+":"+t.getMessage()+")");}R=_R;}}public static final org_openclover_runtime.TestNameSniffer __CLR5_1_1_TEST_NAME_SNIFFER=org_openclover_runtime.TestNameSniffer.NULL_INSTANCE;
+{static class __CLR5_1_11ae1aemxfqco0t{public static org_openclover_runtime.CoverageRecorder R;public static org_openclover_runtime.CloverProfile[] profiles = { };@java.lang.SuppressWarnings("unchecked") public static <I, T extends I> I lambdaInc(final int i,final T l,final int si){java.lang.reflect.InvocationHandler h=new java.lang.reflect.InvocationHandler(){public java.lang.Object invoke(java.lang.Object p,java.lang.reflect.Method m,java.lang.Object[] a) throws Throwable{R.inc(i);R.inc(si);try{return m.invoke(l,a);}catch(java.lang.reflect.InvocationTargetException e){throw e.getCause()!=null?e.getCause():new RuntimeException("OpenClover failed to invoke instrumented lambda",e);}}};return (I)java.lang.reflect.Proxy.newProxyInstance(l.getClass().getClassLoader(),l.getClass().getInterfaces(),h);}static{org_openclover_runtime.CoverageRecorder _R=null;try{org_openclover_runtime.CloverVersionInfo.An_old_version_of_OpenClover_is_on_compilation_classpath_Required_version_is_5_1_1();if(20261001185458L!=org_openclover_runtime.CloverVersionInfo.getBuildStamp()){org_openclover_runtime.Clover.l("WARNING: The OpenClover version used in instrumentation shall match the runtime version.");org_openclover_runtime.Clover.l("WARNING: Instr=5.1.1#20261001185458,Runtime="+org_openclover_runtime.CloverVersionInfo.getReleaseNum()+"#"+org_openclover_runtime.CloverVersionInfo.getBuildStamp());}R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getRecorder("\u002f\u0068\u006f\u006d\u0065\u002f\u0075\u0073\u0065\u0072\u002f\u0061\u0072\u0063\u0068\u0069\u0074\u0065\u0063\u0074\u002f\u0072\u0065\u0066\u0061\u0063\u0074\u006f\u0072\u0065\u0064\u002f\u0063\u006f\u006d\u006d\u006f\u006e\u0073\u002d\u0063\u006c\u0069\u002f\u0074\u0061\u0072\u0067\u0065\u0074\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002e\u0064\u0062",1796796680841L,8589935092L,1693,profiles,new java.lang.String[]{"clover.distributed.coverage",null});}catch(java.lang.SecurityException e){java.lang.System.err.println("ERROR: OpenClover could not be initialised because it has insufficient security privileges. Please consult the OpenClover documentation on the security policy file changes required. ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.NoClassDefFoundError e){java.lang.System.err.println("ERROR: OpenClover could not be initialised. Are you sure you have OpenClover in the runtime classpath? ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.Throwable t){java.lang.System.err.println("ERROR: OpenClover could not be initialised because of an unexpected error. ("+t.getClass()+":"+t.getMessage()+")");}R=_R;}}public static final org_openclover_runtime.TestNameSniffer __CLR5_1_1_TEST_NAME_SNIFFER=org_openclover_runtime.TestNameSniffer.NULL_INSTANCE;
     private Options options = null;
     private CommandLineParser parser = null;
 
     @Before
     public void setUp()
-    {try{__CLR5_1_11av1avmxfoy2mg.R.inc(1687);
-        __CLR5_1_11av1avmxfoy2mg.R.inc(1688);options = new Options().addOption("p", false, "Option p").addOption("attr", true, "Option accepts argument");
+    {try{__CLR5_1_11ae1aemxfqco0t.R.inc(1670);
+        __CLR5_1_11ae1aemxfqco0t.R.inc(1671);options = new Options().addOption("p", false, "Option p").addOption("attr", true, "Option accepts argument");
 
-        __CLR5_1_11av1avmxfoy2mg.R.inc(1689);parser = new PosixParser();
-    }finally{__CLR5_1_11av1avmxfoy2mg.R.flushNeeded();}}
+        __CLR5_1_11ae1aemxfqco0t.R.inc(1672);parser = new PosixParser();
+    }finally{__CLR5_1_11ae1aemxfqco0t.R.flushNeeded();}}
 
     @Test
     public void testOptionAndOptionWithArgument() throws Exception
-    {__CLR5_1_11av1avmxfoy2mg.R.globalSliceStart(getClass().getName(),1690);int $CLV_p$=0;java.lang.Throwable $CLV_t$=null;try{__CLR5_1_13xahbl1ay();$CLV_p$=1;}catch(java.lang.Throwable $CLV_t2$){if($CLV_p$==0&&$CLV_t$==null){$CLV_t$=$CLV_t2$;}__CLR5_1_11av1avmxfoy2mg.R.rethrow($CLV_t2$);}finally{__CLR5_1_11av1avmxfoy2mg.R.globalSliceEnd(getClass().getName(),"org.apache.commons.cli.ArgumentIsOptionTest.testOptionAndOptionWithArgument",__CLR5_1_1_TEST_NAME_SNIFFER.getTestName(),1690,$CLV_p$,$CLV_t$);}}private void  __CLR5_1_13xahbl1ay() throws Exception{try{__CLR5_1_11av1avmxfoy2mg.R.inc(1690);
-        __CLR5_1_11av1avmxfoy2mg.R.inc(1691);String[] args = new String[]{
+    {__CLR5_1_11ae1aemxfqco0t.R.globalSliceStart(getClass().getName(),1673);int $CLV_p$=0;java.lang.Throwable $CLV_t$=null;try{__CLR5_1_13xahbl1ah();$CLV_p$=1;}catch(java.lang.Throwable $CLV_t2$){if($CLV_p$==0&&$CLV_t$==null){$CLV_t$=$CLV_t2$;}__CLR5_1_11ae1aemxfqco0t.R.rethrow($CLV_t2$);}finally{__CLR5_1_11ae1aemxfqco0t.R.globalSliceEnd(getClass().getName(),"org.apache.commons.cli.ArgumentIsOptionTest.testOptionAndOptionWithArgument",__CLR5_1_1_TEST_NAME_SNIFFER.getTestName(),1673,$CLV_p$,$CLV_t$);}}private void  __CLR5_1_13xahbl1ah() throws Exception{try{__CLR5_1_11ae1aemxfqco0t.R.inc(1673);
+        __CLR5_1_11ae1aemxfqco0t.R.inc(1674);String[] args = new String[]{
                 "-p",
                 "-attr",
                 "p"
         };
 
-        __CLR5_1_11av1avmxfoy2mg.R.inc(1692);CommandLine cl = parser.parse(options, args);
-        __CLR5_1_11av1avmxfoy2mg.R.inc(1693);assertTrue("Confirm -p is set", cl.hasOption("p"));
-        __CLR5_1_11av1avmxfoy2mg.R.inc(1694);assertTrue("Confirm -attr is set", cl.hasOption("attr"));
-        __CLR5_1_11av1avmxfoy2mg.R.inc(1695);assertTrue("Confirm arg of -attr", cl.getOptionValue("attr").equals("p"));
-        __CLR5_1_11av1avmxfoy2mg.R.inc(1696);assertTrue("Confirm all arguments recognized", cl.getArgs().length == 0);
-    }finally{__CLR5_1_11av1avmxfoy2mg.R.flushNeeded();}}
+        __CLR5_1_11ae1aemxfqco0t.R.inc(1675);CommandLine cl = parser.parse(options, args);
+        __CLR5_1_11ae1aemxfqco0t.R.inc(1676);assertTrue("Confirm -p is set", cl.hasOption("p"));
+        __CLR5_1_11ae1aemxfqco0t.R.inc(1677);assertTrue("Confirm -attr is set", cl.hasOption("attr"));
+        __CLR5_1_11ae1aemxfqco0t.R.inc(1678);assertTrue("Confirm arg of -attr", cl.getOptionValue("attr").equals("p"));
+        __CLR5_1_11ae1aemxfqco0t.R.inc(1679);assertTrue("Confirm all arguments recognized", cl.getArgs().length == 0);
+    }finally{__CLR5_1_11ae1aemxfqco0t.R.flushNeeded();}}
 
     @Test
     public void testOptionWithArgument() throws Exception
-    {__CLR5_1_11av1avmxfoy2mg.R.globalSliceStart(getClass().getName(),1697);int $CLV_p$=0;java.lang.Throwable $CLV_t$=null;try{__CLR5_1_19my7sh1b5();$CLV_p$=1;}catch(java.lang.Throwable $CLV_t2$){if($CLV_p$==0&&$CLV_t$==null){$CLV_t$=$CLV_t2$;}__CLR5_1_11av1avmxfoy2mg.R.rethrow($CLV_t2$);}finally{__CLR5_1_11av1avmxfoy2mg.R.globalSliceEnd(getClass().getName(),"org.apache.commons.cli.ArgumentIsOptionTest.testOptionWithArgument",__CLR5_1_1_TEST_NAME_SNIFFER.getTestName(),1697,$CLV_p$,$CLV_t$);}}private void  __CLR5_1_19my7sh1b5() throws Exception{try{__CLR5_1_11av1avmxfoy2mg.R.inc(1697);
-        __CLR5_1_11av1avmxfoy2mg.R.inc(1698);String[] args = new String[]{
+    {__CLR5_1_11ae1aemxfqco0t.R.globalSliceStart(getClass().getName(),1680);int $CLV_p$=0;java.lang.Throwable $CLV_t$=null;try{__CLR5_1_19my7sh1ao();$CLV_p$=1;}catch(java.lang.Throwable $CLV_t2$){if($CLV_p$==0&&$CLV_t$==null){$CLV_t$=$CLV_t2$;}__CLR5_1_11ae1aemxfqco0t.R.rethrow($CLV_t2$);}finally{__CLR5_1_11ae1aemxfqco0t.R.globalSliceEnd(getClass().getName(),"org.apache.commons.cli.ArgumentIsOptionTest.testOptionWithArgument",__CLR5_1_1_TEST_NAME_SNIFFER.getTestName(),1680,$CLV_p$,$CLV_t$);}}private void  __CLR5_1_19my7sh1ao() throws Exception{try{__CLR5_1_11ae1aemxfqco0t.R.inc(1680);
+        __CLR5_1_11ae1aemxfqco0t.R.inc(1681);String[] args = new String[]{
                 "-attr",
                 "p"
         };
 
-        __CLR5_1_11av1avmxfoy2mg.R.inc(1699);CommandLine cl = parser.parse(options, args);
-        __CLR5_1_11av1avmxfoy2mg.R.inc(1700);assertFalse("Confirm -p is set", cl.hasOption("p"));
-        __CLR5_1_11av1avmxfoy2mg.R.inc(1701);assertTrue("Confirm -attr is set", cl.hasOption("attr"));
-        __CLR5_1_11av1avmxfoy2mg.R.inc(1702);assertTrue("Confirm arg of -attr",
+        __CLR5_1_11ae1aemxfqco0t.R.inc(1682);CommandLine cl = parser.parse(options, args);
+        __CLR5_1_11ae1aemxfqco0t.R.inc(1683);assertFalse("Confirm -p is set", cl.hasOption("p"));
+        __CLR5_1_11ae1aemxfqco0t.R.inc(1684);assertTrue("Confirm -attr is set", cl.hasOption("attr"));
+        __CLR5_1_11ae1aemxfqco0t.R.inc(1685);assertTrue("Confirm arg of -attr",
                 cl.getOptionValue("attr").equals("p"));
-        __CLR5_1_11av1avmxfoy2mg.R.inc(1703);assertTrue("Confirm all arguments recognized", cl.getArgs().length == 0);
-    }finally{__CLR5_1_11av1avmxfoy2mg.R.flushNeeded();}}
+        __CLR5_1_11ae1aemxfqco0t.R.inc(1686);assertTrue("Confirm all arguments recognized", cl.getArgs().length == 0);
+    }finally{__CLR5_1_11ae1aemxfqco0t.R.flushNeeded();}}
 
     @Test
     public void testOption() throws Exception
-    {__CLR5_1_11av1avmxfoy2mg.R.globalSliceStart(getClass().getName(),1704);int $CLV_p$=0;java.lang.Throwable $CLV_t$=null;try{__CLR5_1_1lqju9e1bc();$CLV_p$=1;}catch(java.lang.Throwable $CLV_t2$){if($CLV_p$==0&&$CLV_t$==null){$CLV_t$=$CLV_t2$;}__CLR5_1_11av1avmxfoy2mg.R.rethrow($CLV_t2$);}finally{__CLR5_1_11av1avmxfoy2mg.R.globalSliceEnd(getClass().getName(),"org.apache.commons.cli.ArgumentIsOptionTest.testOption",__CLR5_1_1_TEST_NAME_SNIFFER.getTestName(),1704,$CLV_p$,$CLV_t$);}}private void  __CLR5_1_1lqju9e1bc() throws Exception{try{__CLR5_1_11av1avmxfoy2mg.R.inc(1704);
-        __CLR5_1_11av1avmxfoy2mg.R.inc(1705);String[] args = new String[]{
+    {__CLR5_1_11ae1aemxfqco0t.R.globalSliceStart(getClass().getName(),1687);int $CLV_p$=0;java.lang.Throwable $CLV_t$=null;try{__CLR5_1_1lqju9e1av();$CLV_p$=1;}catch(java.lang.Throwable $CLV_t2$){if($CLV_p$==0&&$CLV_t$==null){$CLV_t$=$CLV_t2$;}__CLR5_1_11ae1aemxfqco0t.R.rethrow($CLV_t2$);}finally{__CLR5_1_11ae1aemxfqco0t.R.globalSliceEnd(getClass().getName(),"org.apache.commons.cli.ArgumentIsOptionTest.testOption",__CLR5_1_1_TEST_NAME_SNIFFER.getTestName(),1687,$CLV_p$,$CLV_t$);}}private void  __CLR5_1_1lqju9e1av() throws Exception{try{__CLR5_1_11ae1aemxfqco0t.R.inc(1687);
+        __CLR5_1_11ae1aemxfqco0t.R.inc(1688);String[] args = new String[]{
                 "-p"
         };
 
-        __CLR5_1_11av1avmxfoy2mg.R.inc(1706);CommandLine cl = parser.parse(options, args);
-        __CLR5_1_11av1avmxfoy2mg.R.inc(1707);assertTrue("Confirm -p is set", cl.hasOption("p"));
-        __CLR5_1_11av1avmxfoy2mg.R.inc(1708);assertFalse("Confirm -attr is not set", cl.hasOption("attr"));
-        __CLR5_1_11av1avmxfoy2mg.R.inc(1709);assertTrue("Confirm all arguments recognized", cl.getArgs().length == 0);
-    }finally{__CLR5_1_11av1avmxfoy2mg.R.flushNeeded();}}
+        __CLR5_1_11ae1aemxfqco0t.R.inc(1689);CommandLine cl = parser.parse(options, args);
+        __CLR5_1_11ae1aemxfqco0t.R.inc(1690);assertTrue("Confirm -p is set", cl.hasOption("p"));
+        __CLR5_1_11ae1aemxfqco0t.R.inc(1691);assertFalse("Confirm -attr is not set", cl.hasOption("attr"));
+        __CLR5_1_11ae1aemxfqco0t.R.inc(1692);assertTrue("Confirm all arguments recognized", cl.getArgs().length == 0);
+    }finally{__CLR5_1_11ae1aemxfqco0t.R.flushNeeded();}}
 }

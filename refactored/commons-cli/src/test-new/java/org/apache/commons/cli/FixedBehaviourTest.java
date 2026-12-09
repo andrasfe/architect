@@ -11,6 +11,16 @@ import org.junit.Test;
  */
 public class FixedBehaviourTest {
     @Test
+    @SuppressWarnings("deprecation")
+    public void aPosixParserKeepsNoStateBetweenParses() throws ParseException {
+        // 1.4 keeps the last option of the previous parse, and so bursts "-ab" here
+        final Options o = new Options().addOption("f", true, "").addOption("a", false, "").addOption("b", false, "");
+        final PosixParser p = new PosixParser();
+        p.parse(o, new String[] {"-f", "v"});
+        assertEquals(java.util.Arrays.asList("foo", "-ab"), p.parse(o, new String[] {"foo", "-ab"}, true).getArgList());
+    }
+
+    @Test
     public void aTokenWithAnEmptyNameIsUnrecognized() throws ParseException {
         // 1.4 throws StringIndexOutOfBoundsException
         try {

@@ -40,7 +40,7 @@ public class DefaultParser implements CommandLineParser
      * @param options    the specified Options
      * @param arguments  the command line arguments
      * @param properties command line option name-value pairs
-     * @return the list of atomic option and value tokens
+     * @return the parsed CommandLine
      *
      * @throws ParseException if there are any problems encountered
      * while parsing the command line tokens.
@@ -66,7 +66,7 @@ public class DefaultParser implements CommandLineParser
      *     {@link CommandLine}s args list. If <tt>false</tt> an unrecognized
      *     argument triggers a ParseException.
      *
-     * @return the list of atomic option and value tokens
+     * @return the parsed CommandLine
      * @throws ParseException if there are any problems encountered
      * while parsing the command line tokens.
      */

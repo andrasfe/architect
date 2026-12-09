@@ -20,6 +20,7 @@ package org.apache.commons.cli;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Describes a single command-line option.  It maintains
@@ -166,8 +167,7 @@ public class Option implements Cloneable, Serializable
      */
     public int getId()
     {
-        final String key = opt == null ? longOpt : opt;
-        return key.charAt(0);
+        return getKey().charAt(0);
     }
 
     /**
@@ -589,17 +589,22 @@ public class Option implements Cloneable, Serializable
     public String toString()
     {
         final StringBuilder buf = new StringBuilder("[ option: ").append(opt);
-        if (longOpt != null) {
+        if (longOpt != null)
+        {
             buf.append(' ').append(longOpt);
         }
         buf.append(' ');
-        if (hasArgs()) {
+        if (hasArgs())
+        {
             buf.append("[ARG...]");
-        } else if (hasArg()) {
+        }
+        else if (hasArg())
+        {
             buf.append(" [ARG]");
         }
         buf.append(" :: ").append(description);
-        if (type != null) {
+        if (type != null)
+        {
             buf.append(" :: ").append(type);
         }
         return buf.append(" ]").toString();
@@ -618,20 +623,22 @@ public class Option implements Cloneable, Serializable
     @Override
     public boolean equals(Object o)
     {
-        if (this == o) {
+        if (this == o)
+        {
             return true;
         }
-        if (o == null || getClass() != o.getClass()) {
+        if (o == null || getClass() != o.getClass())
+        {
             return false;
         }
         final Option other = (Option) o;
-        return java.util.Objects.equals(opt, other.opt) && java.util.Objects.equals(longOpt, other.longOpt);
+        return Objects.equals(opt, other.opt) && Objects.equals(longOpt, other.longOpt);
     }
 
     @Override
     public int hashCode()
     {
-        return java.util.Objects.hash(opt, longOpt);
+        return Objects.hash(opt, longOpt);
     }
 
     /**

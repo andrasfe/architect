@@ -28,7 +28,7 @@ import java.util.Map;
  * @version $Id: OptionGroup.java 1749596 2016-06-21 20:27:06Z britter $
  */
 public class OptionGroup implements Serializable
-{public static class __CLR5_1_1jbjbmxfoy2hd{public static org_openclover_runtime.CoverageRecorder R;public static org_openclover_runtime.CloverProfile[] profiles = { };@java.lang.SuppressWarnings("unchecked") public static <I, T extends I> I lambdaInc(final int i,final T l,final int si){java.lang.reflect.InvocationHandler h=new java.lang.reflect.InvocationHandler(){public java.lang.Object invoke(java.lang.Object p,java.lang.reflect.Method m,java.lang.Object[] a) throws Throwable{R.inc(i);R.inc(si);try{return m.invoke(l,a);}catch(java.lang.reflect.InvocationTargetException e){throw e.getCause()!=null?e.getCause():new RuntimeException("OpenClover failed to invoke instrumented lambda",e);}}};return (I)java.lang.reflect.Proxy.newProxyInstance(l.getClass().getClassLoader(),l.getClass().getInterfaces(),h);}static{org_openclover_runtime.CoverageRecorder _R=null;try{org_openclover_runtime.CloverVersionInfo.An_old_version_of_OpenClover_is_on_compilation_classpath_Required_version_is_5_1_1();if(20261001185458L!=org_openclover_runtime.CloverVersionInfo.getBuildStamp()){org_openclover_runtime.Clover.l("WARNING: The OpenClover version used in instrumentation shall match the runtime version.");org_openclover_runtime.Clover.l("WARNING: Instr=5.1.1#20261001185458,Runtime="+org_openclover_runtime.CloverVersionInfo.getReleaseNum()+"#"+org_openclover_runtime.CloverVersionInfo.getBuildStamp());}R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getRecorder("\u002f\u0068\u006f\u006d\u0065\u002f\u0075\u0073\u0065\u0072\u002f\u0061\u0072\u0063\u0068\u0069\u0074\u0065\u0063\u0074\u002f\u0072\u0065\u0066\u0061\u0063\u0074\u006f\u0072\u0065\u0064\u002f\u0063\u006f\u006d\u006d\u006f\u006e\u0073\u002d\u0063\u006c\u0069\u002f\u0074\u0061\u0072\u0067\u0065\u0074\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002e\u0064\u0062",1796794319971L,8589935092L,732,profiles,new java.lang.String[]{"clover.distributed.coverage",null});}catch(java.lang.SecurityException e){java.lang.System.err.println("ERROR: OpenClover could not be initialised because it has insufficient security privileges. Please consult the OpenClover documentation on the security policy file changes required. ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.NoClassDefFoundError e){java.lang.System.err.println("ERROR: OpenClover could not be initialised. Are you sure you have OpenClover in the runtime classpath? ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.Throwable t){java.lang.System.err.println("ERROR: OpenClover could not be initialised because of an unexpected error. ("+t.getClass()+":"+t.getMessage()+")");}R=_R;}}public static final org_openclover_runtime.TestNameSniffer __CLR5_1_1_TEST_NAME_SNIFFER=org_openclover_runtime.TestNameSniffer.NULL_INSTANCE;
+{public static class __CLR5_1_1lhlhmxfqcnwx{public static org_openclover_runtime.CoverageRecorder R;public static org_openclover_runtime.CloverProfile[] profiles = { };@java.lang.SuppressWarnings("unchecked") public static <I, T extends I> I lambdaInc(final int i,final T l,final int si){java.lang.reflect.InvocationHandler h=new java.lang.reflect.InvocationHandler(){public java.lang.Object invoke(java.lang.Object p,java.lang.reflect.Method m,java.lang.Object[] a) throws Throwable{R.inc(i);R.inc(si);try{return m.invoke(l,a);}catch(java.lang.reflect.InvocationTargetException e){throw e.getCause()!=null?e.getCause():new RuntimeException("OpenClover failed to invoke instrumented lambda",e);}}};return (I)java.lang.reflect.Proxy.newProxyInstance(l.getClass().getClassLoader(),l.getClass().getInterfaces(),h);}static{org_openclover_runtime.CoverageRecorder _R=null;try{org_openclover_runtime.CloverVersionInfo.An_old_version_of_OpenClover_is_on_compilation_classpath_Required_version_is_5_1_1();if(20261001185458L!=org_openclover_runtime.CloverVersionInfo.getBuildStamp()){org_openclover_runtime.Clover.l("WARNING: The OpenClover version used in instrumentation shall match the runtime version.");org_openclover_runtime.Clover.l("WARNING: Instr=5.1.1#20261001185458,Runtime="+org_openclover_runtime.CloverVersionInfo.getReleaseNum()+"#"+org_openclover_runtime.CloverVersionInfo.getBuildStamp());}R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getRecorder("\u002f\u0068\u006f\u006d\u0065\u002f\u0075\u0073\u0065\u0072\u002f\u0061\u0072\u0063\u0068\u0069\u0074\u0065\u0063\u0074\u002f\u0072\u0065\u0066\u0061\u0063\u0074\u006f\u0072\u0065\u0064\u002f\u0063\u006f\u006d\u006d\u006f\u006e\u0073\u002d\u0063\u006c\u0069\u002f\u0074\u0061\u0072\u0067\u0065\u0074\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002e\u0064\u0062",1796796680546L,8589935092L,810,profiles,new java.lang.String[]{"clover.distributed.coverage",null});}catch(java.lang.SecurityException e){java.lang.System.err.println("ERROR: OpenClover could not be initialised because it has insufficient security privileges. Please consult the OpenClover documentation on the security policy file changes required. ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.NoClassDefFoundError e){java.lang.System.err.println("ERROR: OpenClover could not be initialised. Are you sure you have OpenClover in the runtime classpath? ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.Throwable t){java.lang.System.err.println("ERROR: OpenClover could not be initialised because of an unexpected error. ("+t.getClass()+":"+t.getMessage()+")");}R=_R;}}public static final org_openclover_runtime.TestNameSniffer __CLR5_1_1_TEST_NAME_SNIFFER=org_openclover_runtime.TestNameSniffer.NULL_INSTANCE;
     /** The serial version UID. */
     private static final long serialVersionUID = 1L;
     
@@ -48,32 +48,32 @@ public class OptionGroup implements Serializable
      * @return this option group with the option added
      */
     public OptionGroup addOption(Option option)
-    {try{__CLR5_1_1jbjbmxfoy2hd.R.inc(695);
+    {try{__CLR5_1_1lhlhmxfqcnwx.R.inc(773);
         // key   - option name
         // value - the option
-        __CLR5_1_1jbjbmxfoy2hd.R.inc(696);optionMap.put(option.getKey(), option);
+        __CLR5_1_1lhlhmxfqcnwx.R.inc(774);optionMap.put(option.getKey(), option);
 
-        __CLR5_1_1jbjbmxfoy2hd.R.inc(697);return this;
-    }finally{__CLR5_1_1jbjbmxfoy2hd.R.flushNeeded();}}
+        __CLR5_1_1lhlhmxfqcnwx.R.inc(775);return this;
+    }finally{__CLR5_1_1lhlhmxfqcnwx.R.flushNeeded();}}
 
     /**
      * @return the names of the options in this group as a 
      * <code>Collection</code>
      */
     public Collection<String> getNames()
-    {try{__CLR5_1_1jbjbmxfoy2hd.R.inc(698);
+    {try{__CLR5_1_1lhlhmxfqcnwx.R.inc(776);
         // the key set is the collection of names
-        __CLR5_1_1jbjbmxfoy2hd.R.inc(699);return optionMap.keySet();
-    }finally{__CLR5_1_1jbjbmxfoy2hd.R.flushNeeded();}}
+        __CLR5_1_1lhlhmxfqcnwx.R.inc(777);return optionMap.keySet();
+    }finally{__CLR5_1_1lhlhmxfqcnwx.R.flushNeeded();}}
 
     /**
      * @return the options in this group as a <code>Collection</code>
      */
     public Collection<Option> getOptions()
-    {try{__CLR5_1_1jbjbmxfoy2hd.R.inc(700);
+    {try{__CLR5_1_1lhlhmxfqcnwx.R.inc(778);
         // the values are the collection of options
-        __CLR5_1_1jbjbmxfoy2hd.R.inc(701);return optionMap.values();
-    }finally{__CLR5_1_1jbjbmxfoy2hd.R.flushNeeded();}}
+        __CLR5_1_1lhlhmxfqcnwx.R.inc(779);return optionMap.values();
+    }finally{__CLR5_1_1lhlhmxfqcnwx.R.flushNeeded();}}
 
     /**
      * Set the selected option of this group to <code>name</code>.
@@ -83,31 +83,36 @@ public class OptionGroup implements Serializable
      * already been selected.
      */
     public void setSelected(Option option) throws AlreadySelectedException
-    {try{__CLR5_1_1jbjbmxfoy2hd.R.inc(702);
-        __CLR5_1_1jbjbmxfoy2hd.R.inc(703);if ((((option == null)&&(__CLR5_1_1jbjbmxfoy2hd.R.iget(704)!=0|true))||(__CLR5_1_1jbjbmxfoy2hd.R.iget(705)==0&false))) {{
-            __CLR5_1_1jbjbmxfoy2hd.R.inc(706);selected = null;
-        } }else {__CLR5_1_1jbjbmxfoy2hd.R.inc(707);if ((((selected == null || selected.equals(option.getKey()))&&(__CLR5_1_1jbjbmxfoy2hd.R.iget(708)!=0|true))||(__CLR5_1_1jbjbmxfoy2hd.R.iget(709)==0&false))) {{
-            __CLR5_1_1jbjbmxfoy2hd.R.inc(710);selected = option.getKey();
-        } }else {{
-            __CLR5_1_1jbjbmxfoy2hd.R.inc(711);throw new AlreadySelectedException(this, option);
+    {try{__CLR5_1_1lhlhmxfqcnwx.R.inc(780);
+        __CLR5_1_1lhlhmxfqcnwx.R.inc(781);if ((((option == null)&&(__CLR5_1_1lhlhmxfqcnwx.R.iget(782)!=0|true))||(__CLR5_1_1lhlhmxfqcnwx.R.iget(783)==0&false)))
+        {{
+            __CLR5_1_1lhlhmxfqcnwx.R.inc(784);selected = null;
         }
-    }}}finally{__CLR5_1_1jbjbmxfoy2hd.R.flushNeeded();}}
+        }else {__CLR5_1_1lhlhmxfqcnwx.R.inc(785);if ((((selected == null || selected.equals(option.getKey()))&&(__CLR5_1_1lhlhmxfqcnwx.R.iget(786)!=0|true))||(__CLR5_1_1lhlhmxfqcnwx.R.iget(787)==0&false)))
+        {{
+            __CLR5_1_1lhlhmxfqcnwx.R.inc(788);selected = option.getKey();
+        }
+        }else
+        {{
+            __CLR5_1_1lhlhmxfqcnwx.R.inc(789);throw new AlreadySelectedException(this, option);
+        }
+    }}}finally{__CLR5_1_1lhlhmxfqcnwx.R.flushNeeded();}}
 
     /**
      * @return the selected option name
      */
     public String getSelected()
-    {try{__CLR5_1_1jbjbmxfoy2hd.R.inc(712);
-        __CLR5_1_1jbjbmxfoy2hd.R.inc(713);return selected;
-    }finally{__CLR5_1_1jbjbmxfoy2hd.R.flushNeeded();}}
+    {try{__CLR5_1_1lhlhmxfqcnwx.R.inc(790);
+        __CLR5_1_1lhlhmxfqcnwx.R.inc(791);return selected;
+    }finally{__CLR5_1_1lhlhmxfqcnwx.R.flushNeeded();}}
 
     /**
      * @param required specifies if this group is required
      */
     public void setRequired(boolean required)
-    {try{__CLR5_1_1jbjbmxfoy2hd.R.inc(714);
-        __CLR5_1_1jbjbmxfoy2hd.R.inc(715);this.required = required;
-    }finally{__CLR5_1_1jbjbmxfoy2hd.R.flushNeeded();}}
+    {try{__CLR5_1_1lhlhmxfqcnwx.R.inc(792);
+        __CLR5_1_1lhlhmxfqcnwx.R.inc(793);this.required = required;
+    }finally{__CLR5_1_1lhlhmxfqcnwx.R.flushNeeded();}}
 
     /**
      * Returns whether this option group is required.
@@ -115,9 +120,9 @@ public class OptionGroup implements Serializable
      * @return whether this option group is required
      */
     public boolean isRequired()
-    {try{__CLR5_1_1jbjbmxfoy2hd.R.inc(716);
-        __CLR5_1_1jbjbmxfoy2hd.R.inc(717);return required;
-    }finally{__CLR5_1_1jbjbmxfoy2hd.R.flushNeeded();}}
+    {try{__CLR5_1_1lhlhmxfqcnwx.R.inc(794);
+        __CLR5_1_1lhlhmxfqcnwx.R.inc(795);return required;
+    }finally{__CLR5_1_1lhlhmxfqcnwx.R.flushNeeded();}}
 
     /**
      * Returns the stringified version of this OptionGroup.
@@ -126,17 +131,19 @@ public class OptionGroup implements Serializable
      */
     @Override
     public String toString()
-    {try{__CLR5_1_1jbjbmxfoy2hd.R.inc(718);
-        __CLR5_1_1jbjbmxfoy2hd.R.inc(719);final StringBuilder buff = new StringBuilder("[");
-        __CLR5_1_1jbjbmxfoy2hd.R.inc(720);String sep = "";
-        __CLR5_1_1jbjbmxfoy2hd.R.inc(721);for (final Option option : optionMap.values()) {{
-            __CLR5_1_1jbjbmxfoy2hd.R.inc(722);buff.append(sep);
-            __CLR5_1_1jbjbmxfoy2hd.R.inc(723);sep = ", ";
-            __CLR5_1_1jbjbmxfoy2hd.R.inc(724);buff.append((((option.getOpt() != null )&&(__CLR5_1_1jbjbmxfoy2hd.R.iget(725)!=0|true))||(__CLR5_1_1jbjbmxfoy2hd.R.iget(726)==0&false))? "-" + option.getOpt() : "--" + option.getLongOpt());
-            __CLR5_1_1jbjbmxfoy2hd.R.inc(727);if ((((option.getDescription() != null)&&(__CLR5_1_1jbjbmxfoy2hd.R.iget(728)!=0|true))||(__CLR5_1_1jbjbmxfoy2hd.R.iget(729)==0&false))) {{
-                __CLR5_1_1jbjbmxfoy2hd.R.inc(730);buff.append(' ').append(option.getDescription());
+    {try{__CLR5_1_1lhlhmxfqcnwx.R.inc(796);
+        __CLR5_1_1lhlhmxfqcnwx.R.inc(797);final StringBuilder buff = new StringBuilder("[");
+        __CLR5_1_1lhlhmxfqcnwx.R.inc(798);String sep = "";
+        __CLR5_1_1lhlhmxfqcnwx.R.inc(799);for (final Option option : optionMap.values())
+        {{
+            __CLR5_1_1lhlhmxfqcnwx.R.inc(800);buff.append(sep);
+            __CLR5_1_1lhlhmxfqcnwx.R.inc(801);sep = ", ";
+            __CLR5_1_1lhlhmxfqcnwx.R.inc(802);buff.append((((option.getOpt() != null )&&(__CLR5_1_1lhlhmxfqcnwx.R.iget(803)!=0|true))||(__CLR5_1_1lhlhmxfqcnwx.R.iget(804)==0&false))? "-" + option.getOpt() : "--" + option.getLongOpt());
+            __CLR5_1_1lhlhmxfqcnwx.R.inc(805);if ((((option.getDescription() != null)&&(__CLR5_1_1lhlhmxfqcnwx.R.iget(806)!=0|true))||(__CLR5_1_1lhlhmxfqcnwx.R.iget(807)==0&false)))
+            {{
+                __CLR5_1_1lhlhmxfqcnwx.R.inc(808);buff.append(' ').append(option.getDescription());
             }
         }}
-        }__CLR5_1_1jbjbmxfoy2hd.R.inc(731);return buff.append(']').toString();
-    }finally{__CLR5_1_1jbjbmxfoy2hd.R.flushNeeded();}}
+        }__CLR5_1_1lhlhmxfqcnwx.R.inc(809);return buff.append(']').toString();
+    }finally{__CLR5_1_1lhlhmxfqcnwx.R.flushNeeded();}}
 }

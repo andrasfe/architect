@@ -52,33 +52,50 @@ public class GnuParser extends Parser
     {
         final List<String> tokens = new ArrayList<String>();
         boolean rest = false;
-        for (int i = 0; i < arguments.length; i++) {
+        for (int i = 0; i < arguments.length; i++)
+        {
             final String arg = arguments[i];
-            if ("--".equals(arg)) {
+            if ("--".equals(arg))
+            {
                 rest = true;
                 tokens.add("--");
-            } else if ("-".equals(arg)) {
+            }
+            else if ("-".equals(arg))
+            {
                 tokens.add("-");
-            } else if (arg.startsWith("-")) {
+            }
+            else if (arg.startsWith("-"))
+            {
                 final String opt = Util.stripLeadingHyphens(arg);
                 final int eq = opt.indexOf('=');
-                if (options.hasOption(opt)) {
+                if (options.hasOption(opt))
+                {
                     tokens.add(arg);
-                } else if (eq != -1 && options.hasOption(opt.substring(0, eq))) {
+                }
+                else if (eq != -1 && options.hasOption(opt.substring(0, eq)))
+                {
                     tokens.add(arg.substring(0, arg.indexOf('=')));
                     tokens.add(arg.substring(arg.indexOf('=') + 1));
-                } else if (options.hasOption(arg.substring(0, 2))) {
+                }
+                else if (options.hasOption(arg.substring(0, 2)))
+                {
                     tokens.add(arg.substring(0, 2));
                     tokens.add(arg.substring(2));
-                } else {
+                }
+                else
+                {
                     rest = stopAtNonOption;
                     tokens.add(arg);
                 }
-            } else {
+            }
+            else
+            {
                 tokens.add(arg);
             }
-            if (rest) {
-                for (i++; i < arguments.length; i++) {
+            if (rest)
+            {
+                for (i++; i < arguments.length; i++)
+                {
                     tokens.add(arguments[i]);
                 }
             }

@@ -84,11 +84,16 @@ public class OptionGroup implements Serializable
      */
     public void setSelected(Option option) throws AlreadySelectedException
     {
-        if (option == null) {
+        if (option == null)
+        {
             selected = null;
-        } else if (selected == null || selected.equals(option.getKey())) {
+        }
+        else if (selected == null || selected.equals(option.getKey()))
+        {
             selected = option.getKey();
-        } else {
+        }
+        else
+        {
             throw new AlreadySelectedException(this, option);
         }
     }
@@ -129,11 +134,13 @@ public class OptionGroup implements Serializable
     {
         final StringBuilder buff = new StringBuilder("[");
         String sep = "";
-        for (final Option option : optionMap.values()) {
+        for (final Option option : optionMap.values())
+        {
             buff.append(sep);
             sep = ", ";
             buff.append(option.getOpt() != null ? "-" + option.getOpt() : "--" + option.getLongOpt());
-            if (option.getDescription() != null) {
+            if (option.getDescription() != null)
+            {
                 buff.append(' ').append(option.getDescription());
             }
         }

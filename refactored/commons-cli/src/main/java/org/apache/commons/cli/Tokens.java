@@ -4,7 +4,6 @@ package org.apache.commons.cli;
  * How the default parser reads a single token against the Options: telling an
  * option from an argument (a negative number is an argument), the longest
  * long name a token starts with, and whether a token names a Java-property option ("-Dk=v").
- * Before, these lived as private methods of DefaultParser.
  */
 final class Tokens {
     private Tokens() {

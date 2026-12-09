@@ -67,6 +67,7 @@ final class TokenParse {
             if (option == null) {
                 continue;
             }
+            // the Options' own option keeps a default value across parses; the command line gets a copy
             if (option.hasArg() && option.getValues() == null) {
                 option.addValueForProcessing(properties.getProperty(name));
             }

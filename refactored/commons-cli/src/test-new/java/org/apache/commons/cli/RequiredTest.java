@@ -52,6 +52,15 @@ public class RequiredTest {
     }
 
     @Test
+    public void anOptionNoLongerRequiredLeavesItsKeyExpected() throws Exception {
+        final Option x = Option.builder("x").required().build();
+        final Options options = new Options().addOption(x).addOptionGroup(new OptionGroup().addOption(x));
+        final List<Object> expected = Required.start(options);
+        Required.update(options, x, expected);
+        assertEquals(Arrays.<Object>asList("x"), expected);
+    }
+
+    @Test
     public void anOptionalGroupIsSelectedButNotExpected() throws Exception {
         final Option x = new Option("x", "x");
         final OptionGroup group = new OptionGroup().addOption(x);

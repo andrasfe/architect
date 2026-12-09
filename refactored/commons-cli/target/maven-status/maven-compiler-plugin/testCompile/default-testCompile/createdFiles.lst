@@ -2,6 +2,8 @@ org/apache/commons/cli/LegacyParsersTest.class
 org/apache/commons/cli/UsageTest.class
 org/apache/commons/cli/bug/BugCLI18Test.class
 org/apache/commons/cli/bug/BugCLI148Test.class
+org/apache/commons/cli/PatternBehaviourTest.class
+org/apache/commons/cli/WrappingBehaviourTest.class
 org/apache/commons/cli/OptionTest.class
 org/apache/commons/cli/TokensTest.class
 org/apache/commons/cli/CommandLineBehaviourTest.class
@@ -10,6 +12,7 @@ org/apache/commons/cli/bug/BugCLI265Test.class
 org/apache/commons/cli/ValueTest.class
 org/apache/commons/cli/bug/BugCLI133Test.class
 org/apache/commons/cli/bug/BugCLI252Test.class
+org/apache/commons/cli/WrappingBehaviourTest$1.class
 org/apache/commons/cli/HelpFormatterTest$1.class
 org/apache/commons/cli/CommandLineTest.class
 org/apache/commons/cli/ApplicationTest.class
@@ -23,11 +26,9 @@ org/apache/commons/cli/OptionTest$DefaultOption.class
 org/apache/commons/cli/OptionsTest.class
 org/apache/commons/cli/bug/BugCLI266Test.class
 org/apache/commons/cli/UsageTest$1.class
-org/apache/commons/cli/TableTest.class
 org/apache/commons/cli/GnuParserTest.class
 org/apache/commons/cli/PosixParserTest.class
 org/apache/commons/cli/ArgumentIsOptionTest.class
-org/apache/commons/cli/PatternsTest.class
 org/apache/commons/cli/BasicParserTest.class
 org/apache/commons/cli/RequiredTest.class
 org/apache/commons/cli/bug/BugCLI13Test.class
@@ -39,6 +40,5 @@ org/apache/commons/cli/UtilTest.class
 org/apache/commons/cli/DefaultParserTest.class
 org/apache/commons/cli/ModelTest.class
 org/apache/commons/cli/ValuesTest.class
-org/apache/commons/cli/WrapTest.class
 org/apache/commons/cli/DefaultParserBehaviourTest.class
 org/apache/commons/cli/PatternOptionBuilderTest.class

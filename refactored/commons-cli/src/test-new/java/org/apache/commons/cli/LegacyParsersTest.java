@@ -158,6 +158,32 @@ public class LegacyParsersTest {
     }
 
     @Test
+    public void anOptionWhoseKeyWasTakenOverKeepsItsDefaultValue() throws ParseException {
+        final Options o = new Options().addOption(Option.builder("a").longOpt("alpha").hasArg().build())
+                .addOption(Option.builder().longOpt("a").build());
+        final Properties x = new Properties();
+        x.setProperty("alpha", "x");
+        final Properties y = new Properties();
+        y.setProperty("alpha", "y");
+        assertEquals("x", new GnuParser().parse(o, new String[0], x).getOptionValue("alpha"));
+        assertEquals("x", new GnuParser().parse(o, new String[0], y).getOptionValue("alpha"));
+    }
+
+    @Test
+    public void aRequiredOptionPutInAGroupCanNeverBeSatisfied() throws ParseException {
+        final Option x = Option.builder("x").required().build();
+        final Options o = new Options().addOption(x).addOptionGroup(new OptionGroup().addOption(x));
+        for (final CommandLineParser p : new CommandLineParser[] {new BasicParser(), new DefaultParser()}) {
+            try {
+                p.parse(o, new String[] {"-x"});
+                fail();
+            } catch (final MissingOptionException e) {
+                assertEquals(Arrays.asList("x"), e.getMissingOptions());
+            }
+        }
+    }
+
+    @Test
     public void requiredOptionsAndGroups() throws ParseException {
         final OptionGroup group = new OptionGroup().addOption(new Option("x", "x")).addOption(new Option("y", "y"));
         group.setRequired(true);

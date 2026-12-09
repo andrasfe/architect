@@ -1,14 +1,14 @@
 package org.apache.commons.cli;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
 /**
  * The items of a usage line: every option of the Options in the comparator's order, an
- * option of a group as the whole group the first time one of its options comes up. Before,
- * this was spread over three methods of HelpFormatter.
+ * option of a group as the whole group the first time one of its options comes up.
  */
 final class Usage {
     private Usage() {
@@ -56,7 +56,7 @@ final class Usage {
         return b.toString();
     }
 
-    private static List<Option> sorted(final java.util.Collection<Option> options, final Comparator<Option> order) {
+    private static List<Option> sorted(final Collection<Option> options, final Comparator<Option> order) {
         final List<Option> list = new ArrayList<Option>(options);
         if (order != null) {
             Collections.sort(list, order);

@@ -1,0 +1,96 @@
+package org.apache.commons.cli;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
+
+import org.junit.Test;
+
+/** How the help formatter wraps text, through its protected methods, which a subclass may
+ *  override (true of 1.4 as well). */
+public class WrappingBehaviourTest {
+    private static final HelpFormatter F = new HelpFormatter();
+
+    static {
+        F.setNewLine("\n");
+    }
+
+    private static String wrap(final String text, final int width, final int tab) {
+        return F.renderWrappedText(new StringBuffer(), width, tab, text).toString();
+    }
+
+    @Test
+    public void anOverriddenWrapPositionIsUsed() {
+        final HelpFormatter halves = new HelpFormatter() {
+            @Override
+            protected int findWrapPos(final String text, final int width, final int startPos) {
+                return super.findWrapPos(text, width / 2, startPos);
+            }
+        };
+        halves.setNewLine("\n");
+        assertEquals("aaa\n  bbb cc\n  c", halves.renderWrappedText(new StringBuffer(), 8, 2, "aaa bbb ccc").toString());
+    }
+
+    @Test
+    public void textThatFitsIsOnlyTrimmed() {
+        assertEquals("ab", wrap("ab  ", 10, 2));
+    }
+
+    @Test
+    public void breaksAtTheLastBlankAndIndentsLaterLines() {
+        assertEquals("aaa bbb\n  ccc\n  ddd\n  eee", wrap("aaa bbb ccc ddd eee", 8, 2));
+        assertEquals("aaa bbb\n  ccc ddd\n  eee", wrap("aaa bbb ccc ddd eee", 9, 2));
+    }
+
+    @Test
+    public void aTabStopNotBelowTheWidthIndentsByOne() {
+        assertEquals("aaa\n bbb\n ccc", wrap("aaa bbb ccc", 4, 4));
+    }
+
+    @Test
+    public void aWordLongerThanALineIsCut() {
+        assertEquals("abcd\n  efgh\n  ijkl\n  mno", wrap("abcd efghijklmno", 6, 2));
+    }
+
+    @Test
+    public void wrapPosBreaksAfterANewLineOrATabWithinTheWidth() {
+        assertEquals(3, F.findWrapPos("ab\ncdefgh", 5, 0));
+        assertEquals(3, F.findWrapPos("ab\tcdefgh", 5, 0));
+        assertEquals(5, F.findWrapPos("abcd\n", 5, 0));
+    }
+
+    @Test
+    public void wrapPosIgnoresANewLineOrATabBeyondTheWidth() {
+        assertEquals(4, F.findWrapPos("abcdefgh\nij", 4, 0));
+        assertEquals(4, F.findWrapPos("abcdefgh\tij", 4, 0));
+    }
+
+    @Test
+    public void wrapPosIsMinusOneWhenTheRestFits() {
+        assertEquals(-1, F.findWrapPos("abc", 3, 0));
+        assertEquals(-1, F.findWrapPos("abcd", 2, 2));
+    }
+
+    @Test
+    public void wrapPosBreaksAtTheLastBlankAfterTheStart() {
+        assertEquals(2, F.findWrapPos("ab cd ef", 4, 0));
+        assertEquals(5, F.findWrapPos("ab cd\ref", 5, 0));
+        assertEquals(6, F.findWrapPos("xx abc defgh", 4, 3));
+        assertEquals(6, F.findWrapPos("xx abc\ndefgh", 4, 3));
+    }
+
+    @Test
+    public void wrapPosCutsWhenTheOnlyBlankIsAtTheStart() {
+        assertEquals(3, F.findWrapPos(" abcdefgh", 3, 0));
+        assertEquals(4, F.findWrapPos("abcdefgh", 4, 0));
+    }
+
+    @Test
+    public void paddingAndTrimming() {
+        assertEquals("", F.createPadding(0));
+        assertEquals("   ", F.createPadding(3));
+        assertNull(F.rtrim(null));
+        assertEquals("", F.rtrim(""));
+        assertEquals("", F.rtrim(" \t "));
+        assertEquals(" a", F.rtrim(" a \n"));
+    }
+}

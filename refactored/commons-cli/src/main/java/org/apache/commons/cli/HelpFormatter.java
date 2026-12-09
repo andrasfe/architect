@@ -20,6 +20,7 @@ package org.apache.commons.cli;
 import java.io.PrintWriter;
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
@@ -662,26 +663,31 @@ public class HelpFormatter
         final String lpad = createPadding(leftPad);
         final String dpad = createPadding(descPad);
         final List<Option> optList = options.helpOptions();
-        if (getOptionComparator() != null) {
+        if (getOptionComparator() != null)
+        {
             Collections.sort(optList, getOptionComparator());
         }
         // the left column of every option, then the widest of them
         final List<String> left = new ArrayList<String>();
         int max = 0;
-        for (final Option option : optList) {
-            final String prefix = lpad + Table.prefix(option, getOptPrefix(), getLongOptPrefix(), getLongOptSeparator(), getArgName());
-            left.add(prefix);
-            max = Math.max(max, prefix.length());
+        for (final Option option : optList)
+        {
+            final String column = lpad + optionColumn(option);
+            left.add(column);
+            max = Math.max(max, column.length());
         }
         // each row: the column padded to the widest, the description wrapped under the description column
-        for (int i = 0; i < optList.size(); i++) {
+        for (int i = 0; i < optList.size(); i++)
+        {
             final StringBuilder row = new StringBuilder(left.get(i));
             row.append(createPadding(max - row.length())).append(dpad);
-            if (optList.get(i).getDescription() != null) {
+            if (optList.get(i).getDescription() != null)
+            {
                 row.append(optList.get(i).getDescription());
             }
             renderWrappedText(sb, width, max + descPad, row.toString());
-            if (i + 1 < optList.size()) {
+            if (i + 1 < optList.size())
+            {
                 sb.append(getNewLine());
             }
         }
@@ -689,8 +695,46 @@ public class HelpFormatter
     }
 
     /**
+     * The left column of the options table for one option: "-o,--long &lt;arg&gt;", or
+     * "   --long &lt;arg&gt;" for an option without a short name.
+     */
+    private String optionColumn(Option option)
+    {
+        final StringBuilder b = new StringBuilder();
+        if (option.getOpt() == null)
+        {
+            b.append("   ").append(getLongOptPrefix()).append(option.getLongOpt());
+        }
+        else
+        {
+            b.append(getOptPrefix()).append(option.getOpt());
+            if (option.hasLongOpt())
+            {
+                b.append(',').append(getLongOptPrefix()).append(option.getLongOpt());
+            }
+        }
+        if (option.hasArg())
+        {
+            final String name = option.getArgName();
+            if (name != null && name.length() == 0)
+            {
+                b.append(' ');
+            }
+            else
+            {
+                b.append(option.hasLongOpt() ? getLongOptSeparator() : " ");
+                b.append('<').append(name != null ? name : getArgName()).append('>');
+            }
+        }
+        return b.toString();
+    }
+
+    /**
      * Render the specified text and return the rendered Options
-     * in a StringBuffer.
+     * in a StringBuffer: each line at most <code>width</code> wide and
+     * right-trimmed, later lines indented by <code>nextLineTabStop</code>
+     * spaces (one when that is not below the width). Where a line breaks
+     * is {@link #findWrapPos(String, int, int)}'s choice.
      *
      * @param sb The StringBuffer to place the rendered text into.
      * @param width The number of characters to display per line
@@ -699,10 +743,35 @@ public class HelpFormatter
      *
      * @return the StringBuffer with the rendered Options contents.
      */
-    protected StringBuffer renderWrappedText(StringBuffer sb, int width, 
+    protected StringBuffer renderWrappedText(StringBuffer sb, int width,
                                              int nextLineTabStop, String text)
     {
-        return sb.append(Wrap.wrap(text, width, nextLineTabStop, String.valueOf(getNewLine())));
+        int pos = findWrapPos(text, width, 0);
+        if (pos == -1)
+        {
+            return sb.append(rtrim(text));
+        }
+        sb.append(rtrim(text.substring(0, pos))).append(getNewLine());
+
+        // a tab stop not below the width would never leave room for text
+        final int indent = nextLineTabStop >= width ? 1 : nextLineTabStop;
+        final String padding = createPadding(indent);
+        String rest = text;
+        while (true)
+        {
+            rest = padding + rest.substring(pos).trim();
+            pos = findWrapPos(rest, width, 0);
+            if (pos == -1)
+            {
+                return sb.append(rest);
+            }
+            if (rest.length() > width && pos == indent - 1)
+            {
+                // only the padding comes before the first blank: cut the word instead
+                pos = width;
+            }
+            sb.append(rtrim(rest.substring(0, pos))).append(getNewLine());
+        }
     }
 
     /**
@@ -745,7 +814,31 @@ public class HelpFormatter
      */
     protected int findWrapPos(String text, int width, int startPos)
     {
-        return Wrap.wrapPos(text, width, startPos);
+        // a new line or a tab within the width ends the line after it
+        int pos = text.indexOf('\n', startPos);
+        if (pos != -1 && pos <= width)
+        {
+            return pos + 1;
+        }
+        pos = text.indexOf('\t', startPos);
+        if (pos != -1 && pos <= width)
+        {
+            return pos + 1;
+        }
+        if (startPos + width >= text.length())
+        {
+            return -1;
+        }
+        // the last blank within the width, else a cut after width characters
+        for (pos = startPos + width; pos > startPos; --pos)
+        {
+            final char c = text.charAt(pos);
+            if (c == ' ' || c == '\n' || c == '\r')
+            {
+                return pos;
+            }
+        }
+        return startPos + width;
     }
 
     /**
@@ -757,7 +850,9 @@ public class HelpFormatter
      */
     protected String createPadding(int len)
     {
-        return Wrap.pad(len);
+        final char[] padding = new char[len];
+        Arrays.fill(padding, ' ');
+        return new String(padding);
     }
 
     /**
@@ -769,7 +864,16 @@ public class HelpFormatter
      */
     protected String rtrim(String s)
     {
-        return Wrap.rtrim(s);
+        if (s == null)
+        {
+            return null;
+        }
+        int end = s.length();
+        while (end > 0 && Character.isWhitespace(s.charAt(end - 1)))
+        {
+            --end;
+        }
+        return s.substring(0, end);
     }
 
     // ------------------------------------------------------ Package protected

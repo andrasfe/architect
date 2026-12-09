@@ -4,7 +4,7 @@ import java.util.Properties;
 
 /**
  * The rule both parsers follow for a default given as a property: which option it names, and
- * whether it applies. Before, Parser and DefaultParser each had a copy.
+ * whether it applies.
  */
 final class Defaults {
     private Defaults() {

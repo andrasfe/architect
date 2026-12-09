@@ -33,6 +33,19 @@ public class HelpBehaviourTest {
     }
 
     @Test
+    public void argumentNamesInTheLeftColumn() {
+        final Options o = new Options()
+                .addOption(Option.builder("e").hasArg().argName("").build())
+                .addOption(Option.builder("g").longOpt("gee").hasArg().argName("").build())
+                .addOption(Option.builder("s").hasArg().build())
+                .addOption(Option.builder("l").longOpt("ell").hasArg().build());
+        final HelpFormatter f = new HelpFormatter();
+        f.setNewLine("\n");
+        f.setLongOptSeparator("=");
+        assertEquals(" -e\n -g,--gee\n -l,--ell=<arg>\n -s <arg>", f.renderOptions(new StringBuffer(), 80, o, 1, 2).toString());
+    }
+
+    @Test
     public void renderOptionsWithoutAComparatorKeepsTheOrderOfDeclaration() {
         final HelpFormatter f = new HelpFormatter();
         f.setOptionComparator(null);

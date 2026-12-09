@@ -87,6 +87,14 @@ public class PatternOptionBuilder
     /** URL class */
     public static final Class<URL> URL_VALUE = URL.class;
 
+    /** The codes that stand for a type, in the order of {@link #TYPES}; '!' marks a required option. */
+    private static final String CODES = "@:%+#<>*/";
+
+    private static final Class<?>[] TYPES = {
+        OBJECT_VALUE, STRING_VALUE, NUMBER_VALUE, CLASS_VALUE, DATE_VALUE,
+        EXISTING_FILE_VALUE, FILE_VALUE, FILES_VALUE, URL_VALUE,
+    };
+
     /**
      * Retrieve the class that <code>ch</code> represents.
      *
@@ -95,7 +103,8 @@ public class PatternOptionBuilder
      */
     public static Object getValueClass(char ch)
     {
-        return Patterns.valueClass(ch);
+        final int i = CODES.indexOf(ch);
+        return i < 0 ? null : TYPES[i];
     }
 
     /**
@@ -107,7 +116,7 @@ public class PatternOptionBuilder
      */
     public static boolean isValueCode(char ch)
     {
-        return Patterns.isCode(ch);
+        return ch == '!' || CODES.indexOf(ch) >= 0;
     }
 
     /**
@@ -123,11 +132,14 @@ public class PatternOptionBuilder
         boolean required = false;
         Class<?> type = null;
         // a character that is not a code names the next option; the codes after it describe it
-        for (int i = 0; i <= pattern.length(); i++) {
+        for (int i = 0; i <= pattern.length(); i++)
+        {
             final boolean end = i == pattern.length();
             final char ch = end ? ' ' : pattern.charAt(i);
-            if (end || !Patterns.isCode(ch)) {
-                if (opt != ' ') {
+            if (end || !isValueCode(ch))
+            {
+                if (opt != ' ')
+                {
                     final Option option = new Option(String.valueOf(opt), null, type != null, null);
                     option.setRequired(required);
                     option.setType(type);
@@ -136,10 +148,14 @@ public class PatternOptionBuilder
                     type = null;
                 }
                 opt = ch;
-            } else if (ch == '!') {
+            }
+            else if (ch == '!')
+            {
                 required = true;
-            } else {
-                type = Patterns.valueClass(ch);
+            }
+            else
+            {
+                type = (Class<?>) getValueClass(ch);
             }
         }
         return options;

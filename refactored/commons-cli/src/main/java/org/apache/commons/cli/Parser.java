@@ -94,7 +94,7 @@ public abstract class Parser implements CommandLineParser
      * @param options    the specified Options
      * @param arguments  the command line arguments
      * @param properties command line option name-value pairs
-     * @return the list of atomic option and value tokens
+     * @return the parsed CommandLine
      * @throws ParseException if there are any problems encountered
      *                        while parsing the command line tokens.
      *
@@ -135,7 +135,7 @@ public abstract class Parser implements CommandLineParser
      *     {@link CommandLine}s args list. If <tt>false</tt> an unrecognized
      *     argument triggers a ParseException.
      *
-     * @return the list of atomic option and value tokens
+     * @return the parsed CommandLine
      *
      * @throws ParseException if there are any problems encountered
      * while parsing the command line tokens.
@@ -219,8 +219,11 @@ public abstract class Parser implements CommandLineParser
                 continue;
             }
             final String value = properties.getProperty(name);
-            // a value that is not a String reads as null, which a value separator cannot split
-            if (opt.hasArg() && (value != null || !opt.hasValueSeparator()))
+            // unlike DefaultParser, the Options' own option takes the value and goes into the
+            // command line; one that already holds values (its key was taken over by another
+            // option, so the parse did not clear it) keeps them, and a value that is not a
+            // String reads as null, which a value separator cannot split
+            if (opt.hasArg() && opt.getValues() == null && (value != null || !opt.hasValueSeparator()))
             {
                 opt.addValueForProcessing(value);
             }
@@ -237,11 +240,7 @@ public abstract class Parser implements CommandLineParser
      */
     protected void checkRequiredOptions() throws MissingOptionException
     {
-        // if there are required options that have not been processed
-        if (!getRequiredOptions().isEmpty())
-        {
-            throw new MissingOptionException(getRequiredOptions());
-        }
+        Required.check(getRequiredOptions());
     }
 
     /**

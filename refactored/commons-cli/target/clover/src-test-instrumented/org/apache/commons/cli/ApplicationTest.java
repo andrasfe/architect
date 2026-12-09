@@ -40,154 +40,154 @@ import org.junit.Test;
  */
 @SuppressWarnings("deprecation") // tests some deprecated classes
 public class ApplicationTest
-{static class __CLR5_1_118b18bmxfoy2m7{public static org_openclover_runtime.CoverageRecorder R;public static org_openclover_runtime.CloverProfile[] profiles = { };@java.lang.SuppressWarnings("unchecked") public static <I, T extends I> I lambdaInc(final int i,final T l,final int si){java.lang.reflect.InvocationHandler h=new java.lang.reflect.InvocationHandler(){public java.lang.Object invoke(java.lang.Object p,java.lang.reflect.Method m,java.lang.Object[] a) throws Throwable{R.inc(i);R.inc(si);try{return m.invoke(l,a);}catch(java.lang.reflect.InvocationTargetException e){throw e.getCause()!=null?e.getCause():new RuntimeException("OpenClover failed to invoke instrumented lambda",e);}}};return (I)java.lang.reflect.Proxy.newProxyInstance(l.getClass().getClassLoader(),l.getClass().getInterfaces(),h);}static{org_openclover_runtime.CoverageRecorder _R=null;try{org_openclover_runtime.CloverVersionInfo.An_old_version_of_OpenClover_is_on_compilation_classpath_Required_version_is_5_1_1();if(20261001185458L!=org_openclover_runtime.CloverVersionInfo.getBuildStamp()){org_openclover_runtime.Clover.l("WARNING: The OpenClover version used in instrumentation shall match the runtime version.");org_openclover_runtime.Clover.l("WARNING: Instr=5.1.1#20261001185458,Runtime="+org_openclover_runtime.CloverVersionInfo.getReleaseNum()+"#"+org_openclover_runtime.CloverVersionInfo.getBuildStamp());}R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getRecorder("\u002f\u0068\u006f\u006d\u0065\u002f\u0075\u0073\u0065\u0072\u002f\u0061\u0072\u0063\u0068\u0069\u0074\u0065\u0063\u0074\u002f\u0072\u0065\u0066\u0061\u0063\u0074\u006f\u0072\u0065\u0064\u002f\u0063\u006f\u006d\u006d\u006f\u006e\u0073\u002d\u0063\u006c\u0069\u002f\u0074\u0061\u0072\u0067\u0065\u0074\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002e\u0064\u0062",1796794320305L,8589935092L,1687,profiles,new java.lang.String[]{"clover.distributed.coverage",null});}catch(java.lang.SecurityException e){java.lang.System.err.println("ERROR: OpenClover could not be initialised because it has insufficient security privileges. Please consult the OpenClover documentation on the security policy file changes required. ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.NoClassDefFoundError e){java.lang.System.err.println("ERROR: OpenClover could not be initialised. Are you sure you have OpenClover in the runtime classpath? ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.Throwable t){java.lang.System.err.println("ERROR: OpenClover could not be initialised because of an unexpected error. ("+t.getClass()+":"+t.getMessage()+")");}R=_R;}}public static final org_openclover_runtime.TestNameSniffer __CLR5_1_1_TEST_NAME_SNIFFER=org_openclover_runtime.TestNameSniffer.NULL_INSTANCE;
+{static class __CLR5_1_117u17umxfqco0m{public static org_openclover_runtime.CoverageRecorder R;public static org_openclover_runtime.CloverProfile[] profiles = { };@java.lang.SuppressWarnings("unchecked") public static <I, T extends I> I lambdaInc(final int i,final T l,final int si){java.lang.reflect.InvocationHandler h=new java.lang.reflect.InvocationHandler(){public java.lang.Object invoke(java.lang.Object p,java.lang.reflect.Method m,java.lang.Object[] a) throws Throwable{R.inc(i);R.inc(si);try{return m.invoke(l,a);}catch(java.lang.reflect.InvocationTargetException e){throw e.getCause()!=null?e.getCause():new RuntimeException("OpenClover failed to invoke instrumented lambda",e);}}};return (I)java.lang.reflect.Proxy.newProxyInstance(l.getClass().getClassLoader(),l.getClass().getInterfaces(),h);}static{org_openclover_runtime.CoverageRecorder _R=null;try{org_openclover_runtime.CloverVersionInfo.An_old_version_of_OpenClover_is_on_compilation_classpath_Required_version_is_5_1_1();if(20261001185458L!=org_openclover_runtime.CloverVersionInfo.getBuildStamp()){org_openclover_runtime.Clover.l("WARNING: The OpenClover version used in instrumentation shall match the runtime version.");org_openclover_runtime.Clover.l("WARNING: Instr=5.1.1#20261001185458,Runtime="+org_openclover_runtime.CloverVersionInfo.getReleaseNum()+"#"+org_openclover_runtime.CloverVersionInfo.getBuildStamp());}R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getNullRecorder();_R=org_openclover_runtime.Clover.getRecorder("\u002f\u0068\u006f\u006d\u0065\u002f\u0075\u0073\u0065\u0072\u002f\u0061\u0072\u0063\u0068\u0069\u0074\u0065\u0063\u0074\u002f\u0072\u0065\u0066\u0061\u0063\u0074\u006f\u0072\u0065\u0064\u002f\u0063\u006f\u006d\u006d\u006f\u006e\u0073\u002d\u0063\u006c\u0069\u002f\u0074\u0061\u0072\u0067\u0065\u0074\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002f\u0063\u006c\u006f\u0076\u0065\u0072\u002e\u0064\u0062",1796796680841L,8589935092L,1670,profiles,new java.lang.String[]{"clover.distributed.coverage",null});}catch(java.lang.SecurityException e){java.lang.System.err.println("ERROR: OpenClover could not be initialised because it has insufficient security privileges. Please consult the OpenClover documentation on the security policy file changes required. ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.NoClassDefFoundError e){java.lang.System.err.println("ERROR: OpenClover could not be initialised. Are you sure you have OpenClover in the runtime classpath? ("+e.getClass()+":"+e.getMessage()+")");}catch(java.lang.Throwable t){java.lang.System.err.println("ERROR: OpenClover could not be initialised because of an unexpected error. ("+t.getClass()+":"+t.getMessage()+")");}R=_R;}}public static final org_openclover_runtime.TestNameSniffer __CLR5_1_1_TEST_NAME_SNIFFER=org_openclover_runtime.TestNameSniffer.NULL_INSTANCE;
     @Test
-    public void testLs() throws Exception {__CLR5_1_118b18bmxfoy2m7.R.globalSliceStart(getClass().getName(),1595);int $CLV_p$=0;java.lang.Throwable $CLV_t$=null;try{__CLR5_1_1evwn4w18b();$CLV_p$=1;}catch(java.lang.Throwable $CLV_t2$){if($CLV_p$==0&&$CLV_t$==null){$CLV_t$=$CLV_t2$;}__CLR5_1_118b18bmxfoy2m7.R.rethrow($CLV_t2$);}finally{__CLR5_1_118b18bmxfoy2m7.R.globalSliceEnd(getClass().getName(),"org.apache.commons.cli.ApplicationTest.testLs",__CLR5_1_1_TEST_NAME_SNIFFER.getTestName(),1595,$CLV_p$,$CLV_t$);}}private void  __CLR5_1_1evwn4w18b() throws Exception{try{__CLR5_1_118b18bmxfoy2m7.R.inc(1595);
+    public void testLs() throws Exception {__CLR5_1_117u17umxfqco0m.R.globalSliceStart(getClass().getName(),1578);int $CLV_p$=0;java.lang.Throwable $CLV_t$=null;try{__CLR5_1_1evwn4w17u();$CLV_p$=1;}catch(java.lang.Throwable $CLV_t2$){if($CLV_p$==0&&$CLV_t$==null){$CLV_t$=$CLV_t2$;}__CLR5_1_117u17umxfqco0m.R.rethrow($CLV_t2$);}finally{__CLR5_1_117u17umxfqco0m.R.globalSliceEnd(getClass().getName(),"org.apache.commons.cli.ApplicationTest.testLs",__CLR5_1_1_TEST_NAME_SNIFFER.getTestName(),1578,$CLV_p$,$CLV_t$);}}private void  __CLR5_1_1evwn4w17u() throws Exception{try{__CLR5_1_117u17umxfqco0m.R.inc(1578);
         // create the command line parser
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1596);CommandLineParser parser = new PosixParser();
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1597);Options options = new Options();
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1598);options.addOption( "a", "all", false, "do not hide entries starting with ." );
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1599);options.addOption( "A", "almost-all", false, "do not list implied . and .." );
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1600);options.addOption( "b", "escape", false, "print octal escapes for nongraphic characters" );
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1601);options.addOption( OptionBuilder.withLongOpt( "block-size" )
+        __CLR5_1_117u17umxfqco0m.R.inc(1579);CommandLineParser parser = new PosixParser();
+        __CLR5_1_117u17umxfqco0m.R.inc(1580);Options options = new Options();
+        __CLR5_1_117u17umxfqco0m.R.inc(1581);options.addOption( "a", "all", false, "do not hide entries starting with ." );
+        __CLR5_1_117u17umxfqco0m.R.inc(1582);options.addOption( "A", "almost-all", false, "do not list implied . and .." );
+        __CLR5_1_117u17umxfqco0m.R.inc(1583);options.addOption( "b", "escape", false, "print octal escapes for nongraphic characters" );
+        __CLR5_1_117u17umxfqco0m.R.inc(1584);options.addOption( OptionBuilder.withLongOpt( "block-size" )
                                         .withDescription( "use SIZE-byte blocks" )
                                         .hasArg()
                                         .withArgName("SIZE")
                                         .create() );
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1602);options.addOption( "B", "ignore-backups", false, "do not list implied entried ending with ~");
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1603);options.addOption( "c", false, "with -lt: sort by, and show, ctime (time of last modification of file status information) with -l:show ctime and sort by name otherwise: sort by ctime" );
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1604);options.addOption( "C", false, "list entries by columns" );
+        __CLR5_1_117u17umxfqco0m.R.inc(1585);options.addOption( "B", "ignore-backups", false, "do not list implied entried ending with ~");
+        __CLR5_1_117u17umxfqco0m.R.inc(1586);options.addOption( "c", false, "with -lt: sort by, and show, ctime (time of last modification of file status information) with -l:show ctime and sort by name otherwise: sort by ctime" );
+        __CLR5_1_117u17umxfqco0m.R.inc(1587);options.addOption( "C", false, "list entries by columns" );
 
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1605);String[] args = new String[]{ "--block-size=10" };
+        __CLR5_1_117u17umxfqco0m.R.inc(1588);String[] args = new String[]{ "--block-size=10" };
 
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1606);CommandLine line = parser.parse( options, args );
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1607);assertTrue( line.hasOption( "block-size" ) );
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1608);assertEquals( line.getOptionValue( "block-size" ), "10" );
-    }finally{__CLR5_1_118b18bmxfoy2m7.R.flushNeeded();}}
+        __CLR5_1_117u17umxfqco0m.R.inc(1589);CommandLine line = parser.parse( options, args );
+        __CLR5_1_117u17umxfqco0m.R.inc(1590);assertTrue( line.hasOption( "block-size" ) );
+        __CLR5_1_117u17umxfqco0m.R.inc(1591);assertEquals( line.getOptionValue( "block-size" ), "10" );
+    }finally{__CLR5_1_117u17umxfqco0m.R.flushNeeded();}}
 
     /**
      * Ant test
      */
     @Test
-    public void testAnt() throws Exception {__CLR5_1_118b18bmxfoy2m7.R.globalSliceStart(getClass().getName(),1609);int $CLV_p$=0;java.lang.Throwable $CLV_t$=null;try{__CLR5_1_1puxg9o18p();$CLV_p$=1;}catch(java.lang.Throwable $CLV_t2$){if($CLV_p$==0&&$CLV_t$==null){$CLV_t$=$CLV_t2$;}__CLR5_1_118b18bmxfoy2m7.R.rethrow($CLV_t2$);}finally{__CLR5_1_118b18bmxfoy2m7.R.globalSliceEnd(getClass().getName(),"org.apache.commons.cli.ApplicationTest.testAnt",__CLR5_1_1_TEST_NAME_SNIFFER.getTestName(),1609,$CLV_p$,$CLV_t$);}}private void  __CLR5_1_1puxg9o18p() throws Exception{try{__CLR5_1_118b18bmxfoy2m7.R.inc(1609);
+    public void testAnt() throws Exception {__CLR5_1_117u17umxfqco0m.R.globalSliceStart(getClass().getName(),1592);int $CLV_p$=0;java.lang.Throwable $CLV_t$=null;try{__CLR5_1_1puxg9o188();$CLV_p$=1;}catch(java.lang.Throwable $CLV_t2$){if($CLV_p$==0&&$CLV_t$==null){$CLV_t$=$CLV_t2$;}__CLR5_1_117u17umxfqco0m.R.rethrow($CLV_t2$);}finally{__CLR5_1_117u17umxfqco0m.R.globalSliceEnd(getClass().getName(),"org.apache.commons.cli.ApplicationTest.testAnt",__CLR5_1_1_TEST_NAME_SNIFFER.getTestName(),1592,$CLV_p$,$CLV_t$);}}private void  __CLR5_1_1puxg9o188() throws Exception{try{__CLR5_1_117u17umxfqco0m.R.inc(1592);
         // use the GNU parser
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1610);CommandLineParser parser = new GnuParser( );
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1611);Options options = new Options();
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1612);options.addOption( "help", false, "print this message" );
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1613);options.addOption( "projecthelp", false, "print project help information" );
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1614);options.addOption( "version", false, "print the version information and exit" );
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1615);options.addOption( "quiet", false, "be extra quiet" );
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1616);options.addOption( "verbose", false, "be extra verbose" );
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1617);options.addOption( "debug", false, "print debug information" );
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1618);options.addOption( "logfile", true, "use given file for log" );
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1619);options.addOption( "logger", true, "the class which is to perform the logging" );
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1620);options.addOption( "listener", true, "add an instance of a class as a project listener" );
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1621);options.addOption( "buildfile", true, "use given buildfile" );
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1622);options.addOption( OptionBuilder.withDescription( "use value for given property" )
+        __CLR5_1_117u17umxfqco0m.R.inc(1593);CommandLineParser parser = new GnuParser( );
+        __CLR5_1_117u17umxfqco0m.R.inc(1594);Options options = new Options();
+        __CLR5_1_117u17umxfqco0m.R.inc(1595);options.addOption( "help", false, "print this message" );
+        __CLR5_1_117u17umxfqco0m.R.inc(1596);options.addOption( "projecthelp", false, "print project help information" );
+        __CLR5_1_117u17umxfqco0m.R.inc(1597);options.addOption( "version", false, "print the version information and exit" );
+        __CLR5_1_117u17umxfqco0m.R.inc(1598);options.addOption( "quiet", false, "be extra quiet" );
+        __CLR5_1_117u17umxfqco0m.R.inc(1599);options.addOption( "verbose", false, "be extra verbose" );
+        __CLR5_1_117u17umxfqco0m.R.inc(1600);options.addOption( "debug", false, "print debug information" );
+        __CLR5_1_117u17umxfqco0m.R.inc(1601);options.addOption( "logfile", true, "use given file for log" );
+        __CLR5_1_117u17umxfqco0m.R.inc(1602);options.addOption( "logger", true, "the class which is to perform the logging" );
+        __CLR5_1_117u17umxfqco0m.R.inc(1603);options.addOption( "listener", true, "add an instance of a class as a project listener" );
+        __CLR5_1_117u17umxfqco0m.R.inc(1604);options.addOption( "buildfile", true, "use given buildfile" );
+        __CLR5_1_117u17umxfqco0m.R.inc(1605);options.addOption( OptionBuilder.withDescription( "use value for given property" )
                                         .hasArgs()
                                         .withValueSeparator()
                                         .create( 'D' ) );
                            //, null, true, , false, true );
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1623);options.addOption( "find", true, "search for buildfile towards the root of the filesystem and use it" );
+        __CLR5_1_117u17umxfqco0m.R.inc(1606);options.addOption( "find", true, "search for buildfile towards the root of the filesystem and use it" );
 
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1624);String[] args = new String[]{ "-buildfile", "mybuild.xml",
+        __CLR5_1_117u17umxfqco0m.R.inc(1607);String[] args = new String[]{ "-buildfile", "mybuild.xml",
             "-Dproperty=value", "-Dproperty1=value1",
             "-projecthelp" };
 
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1625);CommandLine line = parser.parse( options, args );
+        __CLR5_1_117u17umxfqco0m.R.inc(1608);CommandLine line = parser.parse( options, args );
 
         // check multiple values
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1626);String[] opts = line.getOptionValues( "D" );
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1627);assertEquals( "property", opts[0] );
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1628);assertEquals( "value", opts[1] );
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1629);assertEquals( "property1", opts[2] );
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1630);assertEquals( "value1", opts[3] );
+        __CLR5_1_117u17umxfqco0m.R.inc(1609);String[] opts = line.getOptionValues( "D" );
+        __CLR5_1_117u17umxfqco0m.R.inc(1610);assertEquals( "property", opts[0] );
+        __CLR5_1_117u17umxfqco0m.R.inc(1611);assertEquals( "value", opts[1] );
+        __CLR5_1_117u17umxfqco0m.R.inc(1612);assertEquals( "property1", opts[2] );
+        __CLR5_1_117u17umxfqco0m.R.inc(1613);assertEquals( "value1", opts[3] );
 
         // check single value
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1631);assertEquals( line.getOptionValue( "buildfile"), "mybuild.xml" );
+        __CLR5_1_117u17umxfqco0m.R.inc(1614);assertEquals( line.getOptionValue( "buildfile"), "mybuild.xml" );
 
         // check option
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1632);assertTrue( line.hasOption( "projecthelp") );
-    }finally{__CLR5_1_118b18bmxfoy2m7.R.flushNeeded();}}
+        __CLR5_1_117u17umxfqco0m.R.inc(1615);assertTrue( line.hasOption( "projecthelp") );
+    }finally{__CLR5_1_117u17umxfqco0m.R.flushNeeded();}}
 
     @Test
-    public void testGroovy() throws Exception {__CLR5_1_118b18bmxfoy2m7.R.globalSliceStart(getClass().getName(),1633);int $CLV_p$=0;java.lang.Throwable $CLV_t$=null;try{__CLR5_1_1p1baex19d();$CLV_p$=1;}catch(java.lang.Throwable $CLV_t2$){if($CLV_p$==0&&$CLV_t$==null){$CLV_t$=$CLV_t2$;}__CLR5_1_118b18bmxfoy2m7.R.rethrow($CLV_t2$);}finally{__CLR5_1_118b18bmxfoy2m7.R.globalSliceEnd(getClass().getName(),"org.apache.commons.cli.ApplicationTest.testGroovy",__CLR5_1_1_TEST_NAME_SNIFFER.getTestName(),1633,$CLV_p$,$CLV_t$);}}private void  __CLR5_1_1p1baex19d() throws Exception{try{__CLR5_1_118b18bmxfoy2m7.R.inc(1633);
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1634);Options options = new Options();
+    public void testGroovy() throws Exception {__CLR5_1_117u17umxfqco0m.R.globalSliceStart(getClass().getName(),1616);int $CLV_p$=0;java.lang.Throwable $CLV_t$=null;try{__CLR5_1_1p1baex18w();$CLV_p$=1;}catch(java.lang.Throwable $CLV_t2$){if($CLV_p$==0&&$CLV_t$==null){$CLV_t$=$CLV_t2$;}__CLR5_1_117u17umxfqco0m.R.rethrow($CLV_t2$);}finally{__CLR5_1_117u17umxfqco0m.R.globalSliceEnd(getClass().getName(),"org.apache.commons.cli.ApplicationTest.testGroovy",__CLR5_1_1_TEST_NAME_SNIFFER.getTestName(),1616,$CLV_p$,$CLV_t$);}}private void  __CLR5_1_1p1baex18w() throws Exception{try{__CLR5_1_117u17umxfqco0m.R.inc(1616);
+        __CLR5_1_117u17umxfqco0m.R.inc(1617);Options options = new Options();
 
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1635);options.addOption(
+        __CLR5_1_117u17umxfqco0m.R.inc(1618);options.addOption(
             OptionBuilder.withLongOpt("define").
                 withDescription("define a system property").
                 hasArg(true).
                 withArgName("name=value").
                 create('D'));
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1636);options.addOption(
+        __CLR5_1_117u17umxfqco0m.R.inc(1619);options.addOption(
             OptionBuilder.hasArg(false)
             .withDescription("usage information")
             .withLongOpt("help")
             .create('h'));
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1637);options.addOption(
+        __CLR5_1_117u17umxfqco0m.R.inc(1620);options.addOption(
             OptionBuilder.hasArg(false)
             .withDescription("debug mode will print out full stack traces")
             .withLongOpt("debug")
             .create('d'));
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1638);options.addOption(
+        __CLR5_1_117u17umxfqco0m.R.inc(1621);options.addOption(
             OptionBuilder.hasArg(false)
             .withDescription("display the Groovy and JVM versions")
             .withLongOpt("version")
             .create('v'));
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1639);options.addOption(
+        __CLR5_1_117u17umxfqco0m.R.inc(1622);options.addOption(
             OptionBuilder.withArgName("charset")
             .hasArg()
             .withDescription("specify the encoding of the files")
             .withLongOpt("encoding")
             .create('c'));
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1640);options.addOption(
+        __CLR5_1_117u17umxfqco0m.R.inc(1623);options.addOption(
             OptionBuilder.withArgName("script")
             .hasArg()
             .withDescription("specify a command line script")
             .create('e'));
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1641);options.addOption(
+        __CLR5_1_117u17umxfqco0m.R.inc(1624);options.addOption(
             OptionBuilder.withArgName("extension")
             .hasOptionalArg()
             .withDescription("modify files in place; create backup if extension is given (e.g. \'.bak\')")
             .create('i'));
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1642);options.addOption(
+        __CLR5_1_117u17umxfqco0m.R.inc(1625);options.addOption(
             OptionBuilder.hasArg(false)
             .withDescription("process files line by line using implicit 'line' variable")
             .create('n'));
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1643);options.addOption(
+        __CLR5_1_117u17umxfqco0m.R.inc(1626);options.addOption(
             OptionBuilder.hasArg(false)
             .withDescription("process files line by line and print result (see also -n)")
             .create('p'));
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1644);options.addOption(
+        __CLR5_1_117u17umxfqco0m.R.inc(1627);options.addOption(
             OptionBuilder.withArgName("port")
             .hasOptionalArg()
             .withDescription("listen on a port and process inbound lines")
             .create('l'));
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1645);options.addOption(
+        __CLR5_1_117u17umxfqco0m.R.inc(1628);options.addOption(
             OptionBuilder.withArgName("splitPattern")
             .hasOptionalArg()
             .withDescription("split lines using splitPattern (default '\\s') using implicit 'split' variable")
             .withLongOpt("autosplit")
             .create('a'));
 
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1646);Parser parser = new PosixParser();
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1647);CommandLine line = parser.parse(options, new String[] { "-e", "println 'hello'" }, true);
+        __CLR5_1_117u17umxfqco0m.R.inc(1629);Parser parser = new PosixParser();
+        __CLR5_1_117u17umxfqco0m.R.inc(1630);CommandLine line = parser.parse(options, new String[] { "-e", "println 'hello'" }, true);
 
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1648);assertTrue(line.hasOption('e'));
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1649);assertEquals("println 'hello'", line.getOptionValue('e'));
-    }finally{__CLR5_1_118b18bmxfoy2m7.R.flushNeeded();}}
+        __CLR5_1_117u17umxfqco0m.R.inc(1631);assertTrue(line.hasOption('e'));
+        __CLR5_1_117u17umxfqco0m.R.inc(1632);assertEquals("println 'hello'", line.getOptionValue('e'));
+    }finally{__CLR5_1_117u17umxfqco0m.R.flushNeeded();}}
 
     /**
      * author Slawek Zachcial
      */
     @Test
     public void testMan()
-    {__CLR5_1_118b18bmxfoy2m7.R.globalSliceStart(getClass().getName(),1650);int $CLV_p$=0;java.lang.Throwable $CLV_t$=null;try{__CLR5_1_1kl7xyn19u();$CLV_p$=1;}catch(java.lang.Throwable $CLV_t2$){if($CLV_p$==0&&$CLV_t$==null){$CLV_t$=$CLV_t2$;}__CLR5_1_118b18bmxfoy2m7.R.rethrow($CLV_t2$);}finally{__CLR5_1_118b18bmxfoy2m7.R.globalSliceEnd(getClass().getName(),"org.apache.commons.cli.ApplicationTest.testMan",__CLR5_1_1_TEST_NAME_SNIFFER.getTestName(),1650,$CLV_p$,$CLV_t$);}}private void  __CLR5_1_1kl7xyn19u(){try{__CLR5_1_118b18bmxfoy2m7.R.inc(1650);
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1651);String cmdLine =
+    {__CLR5_1_117u17umxfqco0m.R.globalSliceStart(getClass().getName(),1633);int $CLV_p$=0;java.lang.Throwable $CLV_t$=null;try{__CLR5_1_1kl7xyn19d();$CLV_p$=1;}catch(java.lang.Throwable $CLV_t2$){if($CLV_p$==0&&$CLV_t$==null){$CLV_t$=$CLV_t2$;}__CLR5_1_117u17umxfqco0m.R.rethrow($CLV_t2$);}finally{__CLR5_1_117u17umxfqco0m.R.globalSliceEnd(getClass().getName(),"org.apache.commons.cli.ApplicationTest.testMan",__CLR5_1_1_TEST_NAME_SNIFFER.getTestName(),1633,$CLV_p$,$CLV_t$);}}private void  __CLR5_1_1kl7xyn19d(){try{__CLR5_1_117u17umxfqco0m.R.inc(1633);
+        __CLR5_1_117u17umxfqco0m.R.inc(1634);String cmdLine =
                 "man [-c|-f|-k|-w|-tZT device] [-adlhu7V] [-Mpath] [-Ppager] [-Slist] " +
                         "[-msystem] [-pstring] [-Llocale] [-eextension] [section] page ...";
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1652);Options options = new Options().
+        __CLR5_1_117u17umxfqco0m.R.inc(1635);Options options = new Options().
                 addOption("a", "all", false, "find all matching manual pages.").
                 addOption("d", "debug", false, "emit debugging messages.").
                 addOption("e", "extension", false, "limit search to extension type 'extension'.").
@@ -222,11 +222,11 @@ public class ApplicationTest
                 addOption("V", "version", false, "show version.").
                 addOption("h", "help", false, "show this usage message.");
 
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1653);HelpFormatter hf = new HelpFormatter();
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1654);final String EOL = System.getProperty("line.separator");
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1655);StringWriter out = new StringWriter();
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1656);hf.printHelp(new PrintWriter(out), 60, cmdLine, null, options, HelpFormatter.DEFAULT_LEFT_PAD, HelpFormatter.DEFAULT_DESC_PAD, null, false);
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1657);assertEquals("usage: man [-c|-f|-k|-w|-tZT device] [-adlhu7V] [-Mpath]" + EOL +
+        __CLR5_1_117u17umxfqco0m.R.inc(1636);HelpFormatter hf = new HelpFormatter();
+        __CLR5_1_117u17umxfqco0m.R.inc(1637);final String EOL = System.getProperty("line.separator");
+        __CLR5_1_117u17umxfqco0m.R.inc(1638);StringWriter out = new StringWriter();
+        __CLR5_1_117u17umxfqco0m.R.inc(1639);hf.printHelp(new PrintWriter(out), 60, cmdLine, null, options, HelpFormatter.DEFAULT_LEFT_PAD, HelpFormatter.DEFAULT_DESC_PAD, null, false);
+        __CLR5_1_117u17umxfqco0m.R.inc(1640);assertEquals("usage: man [-c|-f|-k|-w|-tZT device] [-adlhu7V] [-Mpath]" + EOL +
                         "           [-Ppager] [-Slist] [-msystem] [-pstring]" + EOL +
                         "           [-Llocale] [-eextension] [section] page ..." + EOL +
                         " -7,--ascii                display ASCII translation or" + EOL +
@@ -267,59 +267,59 @@ public class ApplicationTest
                         "                           page(s)." + EOL +
                         " -Z,--ditroff              use groff with selected device." + EOL,
                 out.toString());
-    }finally{__CLR5_1_118b18bmxfoy2m7.R.flushNeeded();}}
+    }finally{__CLR5_1_117u17umxfqco0m.R.flushNeeded();}}
 
 
     /**
      * Real world test with long and short options.
      */
     @Test
-    public void testNLT() throws Exception {__CLR5_1_118b18bmxfoy2m7.R.globalSliceStart(getClass().getName(),1658);int $CLV_p$=0;java.lang.Throwable $CLV_t$=null;try{__CLR5_1_1k6howb1a2();$CLV_p$=1;}catch(java.lang.Throwable $CLV_t2$){if($CLV_p$==0&&$CLV_t$==null){$CLV_t$=$CLV_t2$;}__CLR5_1_118b18bmxfoy2m7.R.rethrow($CLV_t2$);}finally{__CLR5_1_118b18bmxfoy2m7.R.globalSliceEnd(getClass().getName(),"org.apache.commons.cli.ApplicationTest.testNLT",__CLR5_1_1_TEST_NAME_SNIFFER.getTestName(),1658,$CLV_p$,$CLV_t$);}}private void  __CLR5_1_1k6howb1a2() throws Exception{try{__CLR5_1_118b18bmxfoy2m7.R.inc(1658);
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1659);Option help = new Option("h", "help", false, "print this message");
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1660);Option version = new Option("v", "version", false, "print version information");
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1661);Option newRun = new Option("n", "new", false, "Create NLT cache entries only for new items");
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1662);Option trackerRun = new Option("t", "tracker", false, "Create NLT cache entries only for tracker items");
+    public void testNLT() throws Exception {__CLR5_1_117u17umxfqco0m.R.globalSliceStart(getClass().getName(),1641);int $CLV_p$=0;java.lang.Throwable $CLV_t$=null;try{__CLR5_1_1k6howb19l();$CLV_p$=1;}catch(java.lang.Throwable $CLV_t2$){if($CLV_p$==0&&$CLV_t$==null){$CLV_t$=$CLV_t2$;}__CLR5_1_117u17umxfqco0m.R.rethrow($CLV_t2$);}finally{__CLR5_1_117u17umxfqco0m.R.globalSliceEnd(getClass().getName(),"org.apache.commons.cli.ApplicationTest.testNLT",__CLR5_1_1_TEST_NAME_SNIFFER.getTestName(),1641,$CLV_p$,$CLV_t$);}}private void  __CLR5_1_1k6howb19l() throws Exception{try{__CLR5_1_117u17umxfqco0m.R.inc(1641);
+        __CLR5_1_117u17umxfqco0m.R.inc(1642);Option help = new Option("h", "help", false, "print this message");
+        __CLR5_1_117u17umxfqco0m.R.inc(1643);Option version = new Option("v", "version", false, "print version information");
+        __CLR5_1_117u17umxfqco0m.R.inc(1644);Option newRun = new Option("n", "new", false, "Create NLT cache entries only for new items");
+        __CLR5_1_117u17umxfqco0m.R.inc(1645);Option trackerRun = new Option("t", "tracker", false, "Create NLT cache entries only for tracker items");
 
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1663);Option timeLimit = OptionBuilder.withLongOpt("limit").hasArg()
+        __CLR5_1_117u17umxfqco0m.R.inc(1646);Option timeLimit = OptionBuilder.withLongOpt("limit").hasArg()
                                         .withValueSeparator()
                                         .withDescription("Set time limit for execution, in minutes")
                                         .create("l");
 
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1664);Option age = OptionBuilder.withLongOpt("age").hasArg()
+        __CLR5_1_117u17umxfqco0m.R.inc(1647);Option age = OptionBuilder.withLongOpt("age").hasArg()
                                   .withValueSeparator()
                                   .withDescription("Age (in days) of cache item before being recomputed")
                                   .create("a");
 
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1665);Option server = OptionBuilder.withLongOpt("server").hasArg()
+        __CLR5_1_117u17umxfqco0m.R.inc(1648);Option server = OptionBuilder.withLongOpt("server").hasArg()
                                      .withValueSeparator()
                                      .withDescription("The NLT server address")
                                      .create("s");
 
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1666);Option numResults = OptionBuilder.withLongOpt("results").hasArg()
+        __CLR5_1_117u17umxfqco0m.R.inc(1649);Option numResults = OptionBuilder.withLongOpt("results").hasArg()
                                          .withValueSeparator()
                                          .withDescription("Number of results per item")
                                          .create("r");
 
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1667);Option configFile = OptionBuilder.withLongOpt("file").hasArg()
+        __CLR5_1_117u17umxfqco0m.R.inc(1650);Option configFile = OptionBuilder.withLongOpt("file").hasArg()
                                          .withValueSeparator()
                                          .withDescription("Use the specified configuration file")
                                          .create();
 
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1668);Options options = new Options();
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1669);options.addOption(help);
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1670);options.addOption(version);
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1671);options.addOption(newRun);
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1672);options.addOption(trackerRun);
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1673);options.addOption(timeLimit);
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1674);options.addOption(age);
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1675);options.addOption(server);
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1676);options.addOption(numResults);
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1677);options.addOption(configFile);
+        __CLR5_1_117u17umxfqco0m.R.inc(1651);Options options = new Options();
+        __CLR5_1_117u17umxfqco0m.R.inc(1652);options.addOption(help);
+        __CLR5_1_117u17umxfqco0m.R.inc(1653);options.addOption(version);
+        __CLR5_1_117u17umxfqco0m.R.inc(1654);options.addOption(newRun);
+        __CLR5_1_117u17umxfqco0m.R.inc(1655);options.addOption(trackerRun);
+        __CLR5_1_117u17umxfqco0m.R.inc(1656);options.addOption(timeLimit);
+        __CLR5_1_117u17umxfqco0m.R.inc(1657);options.addOption(age);
+        __CLR5_1_117u17umxfqco0m.R.inc(1658);options.addOption(server);
+        __CLR5_1_117u17umxfqco0m.R.inc(1659);options.addOption(numResults);
+        __CLR5_1_117u17umxfqco0m.R.inc(1660);options.addOption(configFile);
 
         // create the command line parser
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1678);CommandLineParser parser = new PosixParser();
+        __CLR5_1_117u17umxfqco0m.R.inc(1661);CommandLineParser parser = new PosixParser();
 
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1679);String[] args = new String[] {
+        __CLR5_1_117u17umxfqco0m.R.inc(1662);String[] args = new String[] {
                 "-v",
                 "-l",
                 "10",
@@ -329,12 +329,12 @@ public class ApplicationTest
                 "filename"
             };
 
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1680);CommandLine line = parser.parse(options, args);
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1681);assertTrue(line.hasOption("v"));
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1682);assertEquals(line.getOptionValue("l"), "10");
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1683);assertEquals(line.getOptionValue("limit"), "10");
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1684);assertEquals(line.getOptionValue("a"), "5");
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1685);assertEquals(line.getOptionValue("age"), "5");
-        __CLR5_1_118b18bmxfoy2m7.R.inc(1686);assertEquals(line.getOptionValue("file"), "filename");
-    }finally{__CLR5_1_118b18bmxfoy2m7.R.flushNeeded();}}
+        __CLR5_1_117u17umxfqco0m.R.inc(1663);CommandLine line = parser.parse(options, args);
+        __CLR5_1_117u17umxfqco0m.R.inc(1664);assertTrue(line.hasOption("v"));
+        __CLR5_1_117u17umxfqco0m.R.inc(1665);assertEquals(line.getOptionValue("l"), "10");
+        __CLR5_1_117u17umxfqco0m.R.inc(1666);assertEquals(line.getOptionValue("limit"), "10");
+        __CLR5_1_117u17umxfqco0m.R.inc(1667);assertEquals(line.getOptionValue("a"), "5");
+        __CLR5_1_117u17umxfqco0m.R.inc(1668);assertEquals(line.getOptionValue("age"), "5");
+        __CLR5_1_117u17umxfqco0m.R.inc(1669);assertEquals(line.getOptionValue("file"), "filename");
+    }finally{__CLR5_1_117u17umxfqco0m.R.flushNeeded();}}
 }

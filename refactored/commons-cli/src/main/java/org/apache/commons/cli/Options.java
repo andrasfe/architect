@@ -187,10 +187,12 @@ public class Options implements Serializable
     public Options addOption(Option opt)
     {
         final String key = opt.getKey();
-        if (opt.hasLongOpt()) {
+        if (opt.hasLongOpt())
+        {
             longOpts.put(opt.getLongOpt(), opt);
         }
-        if (opt.isRequired()) {
+        if (opt.isRequired())
+        {
             // a required key appears once, at the end: re-adding moves it there
             requiredOpts.remove(key);
             requiredOpts.add(key);
