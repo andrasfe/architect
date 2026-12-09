@@ -41,17 +41,17 @@ The first plan had more parts, but measurement and review showed them to be wors
 
 | # | goal | measure | 1.4 | now | target |
 |---|---|---|---:|---:|---:|
-| 1 | complexity callers pay | summed cost of the 148 boundary entries | 2,990 | 2,905 | ≤ 2,990 |
+| 1 | complexity callers pay | summed cost of the 148 boundary entries | 2,990 | 2,913 | ≤ 2,990 |
 | 2 | no entry much costlier | entries more than 10% costlier than in 1.4 | – | 0 (22 cheaper) | 0 |
 | 3 | small classes | median WMC | 14 | 12 | ≤ 14 |
 | 4 | low coupling | median CBO | 2 | 2 | ≤ 2 |
 | 5 | no new cycles | class cycles (the one in 1.4, `OptionGroup` ↔ `AlreadySelectedException`, is public API) | 1 | 1 | ≤ 1 |
 | 6 | no dead code | uncalled private or package members (bytecode scan; `architect assemble` prunes them) | 2 | 0 | 0 |
 | 7 | one place per rule | implementations of the required bookkeeping, the defaults rule, the code table | 2 each | 1 | 1 |
-| 8 | behaviour | original suite; root cases against 1.4; differential reviews | – | pass; 0 differences in 16,904; only documented differences in about 10 million | as now |
+| 8 | behaviour | original suite; root cases against 1.4; differential reviews | – | pass; 0 differences in 16,904; only documented differences in about 15 million | as now |
 | 9 | tests reach the code | branch coverage (OpenClover) | – | 99.5% | ≥ 90% |
 | 10 | tests detect changes | mutation score (PIT, STRONGER) | – | 98.1% | ≥ 90% |
-| 11 | design review | independent review rounds with a MUST or SHOULD finding | – | rounds 1-7, 9 and 10 found some; rounds 8 and 11 none | the last two find none |
+| 11 | design review | independent review rounds with a MUST or SHOULD finding | – | rounds 1-7, 9 and 10 found some; rounds 8, 11 and 12 none (round 12 noted that the legacy parsers read their required list earlier than 1.4; now they read it when 1.4 did) | the last two find none |
 
 Goals 1-10 are met. The surviving mutants fall into two groups:
 

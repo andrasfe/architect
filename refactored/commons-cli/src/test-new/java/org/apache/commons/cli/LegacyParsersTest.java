@@ -26,6 +26,7 @@ import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Properties;
 
 import org.junit.Test;
@@ -258,5 +259,33 @@ public class LegacyParsersTest {
         props.setProperty("y", "true");
         assertFalse(new BasicParser().parse(o, new String[] {"-x", "-r"}, props).hasOption("y"));
         assertTrue(new BasicParser().parse(o, new String[] {"-r"}, props).hasOption("y"));
+    }
+
+    /** A parser whose required list may not be read until the check at the end. */
+    private static final class LateRequired extends BasicParser {
+        private boolean checking;
+
+        @Override
+        protected List getRequiredOptions() {
+            if (!checking) {
+                throw new IllegalStateException("required list read during parsing");
+            }
+            return super.getRequiredOptions();
+        }
+
+        @Override
+        protected void checkRequiredOptions() throws MissingOptionException {
+            checking = true;
+            super.checkRequiredOptions();
+        }
+    }
+
+    @Test
+    public void theRequiredListIsReadOnlyForRequiredOptions() throws ParseException {
+        final Options options = new Options().addOption("a", false, "");
+        final Properties props = new Properties();
+        props.setProperty("a", "true");
+        assertTrue(new LateRequired().parse(options, new String[] {"-a"}).hasOption("a"));
+        assertTrue(new LateRequired().parse(options, new String[0], props).hasOption("a"));
     }
 }

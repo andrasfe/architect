@@ -50,13 +50,13 @@ public class RequiredTest {
         final Options options = new Options().addOption(r).addOptionGroup(group);
         final List<Object> expected = new ArrayList<Object>(options.getRequiredOptions());
         Required.clearSelections(options);
-        Required.update(options, r, expected);
+        Required.update(() -> options, r, () -> expected);
         assertEquals(Arrays.<Object>asList(group), expected);
-        Required.update(options, x, expected);
+        Required.update(() -> options, x, () -> expected);
         assertTrue(expected.isEmpty());
         assertEquals("x", group.getSelected());
         try {
-            Required.update(options, options.getOption("y"), expected);
+            Required.update(() -> options, options.getOption("y"), () -> expected);
             fail();
         } catch (final AlreadySelectedException e) {
             assertEquals("y", e.getOption().getOpt());
@@ -69,7 +69,7 @@ public class RequiredTest {
         final Options options = new Options().addOption(x).addOptionGroup(new OptionGroup().addOption(x));
         final List<Object> expected = new ArrayList<Object>(options.getRequiredOptions());
         Required.clearSelections(options);
-        Required.update(options, x, expected);
+        Required.update(() -> options, x, () -> expected);
         assertEquals(Arrays.<Object>asList("x"), expected);
     }
 
@@ -81,7 +81,7 @@ public class RequiredTest {
         final List<Object> expected = new ArrayList<Object>(options.getRequiredOptions());
         Required.clearSelections(options);
         assertTrue(expected.isEmpty());
-        Required.update(options, x, expected);
+        Required.update(() -> options, x, () -> expected);
         assertTrue(expected.isEmpty());
         assertEquals("x", group.getSelected());
     }

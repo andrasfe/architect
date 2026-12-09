@@ -228,7 +228,7 @@ public abstract class Parser implements CommandLineParser
                 }
             }
             cmd.addOption(opt);
-            Required.update(getOptions(), opt, getRequiredOptions());
+            Required.update(this::getOptions, opt, this::getRequiredOptions);
         }
     }
 
@@ -305,7 +305,7 @@ public abstract class Parser implements CommandLineParser
         // get the option represented by arg
         Option opt = (Option) getOptions().getOption(arg).clone();
         
-        Required.update(getOptions(), opt, getRequiredOptions());
+        Required.update(this::getOptions, opt, this::getRequiredOptions);
         
         // if the option takes an argument value
         if (opt.hasArg())

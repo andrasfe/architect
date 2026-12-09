@@ -199,7 +199,7 @@ public class DefaultParser implements CommandLineParser
     {
         checkArgument();
         final Option option = (Option) given.clone();
-        Required.update(options, option, expectedOpts);
+        Required.update(() -> options, option, () -> expectedOpts);
         cmd.addOption(option);
         currentOption = option.hasArg() ? option : null;
     }

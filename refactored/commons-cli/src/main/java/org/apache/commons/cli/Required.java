@@ -18,6 +18,7 @@
 package org.apache.commons.cli;
 
 import java.util.List;
+import java.util.function.Supplier;
 
 /**
  * What a parse still owes the Options: the required options and groups not yet seen, and the
@@ -40,17 +41,19 @@ final class Required {
      * Records that the option was seen. Its key (when the option is required) and its group
      * (when the group is required; found by {@code equals}, which for {@link OptionGroup} is
      * identity) are no longer expected, and the option becomes its group's selection, which
-     * throws AlreadySelectedException when another option of the group was selected.
+     * throws AlreadySelectedException when another option of the group was selected. The
+     * suppliers are asked only when needed, so a parser whose getters a subclass overrides
+     * sees them called exactly when 1.4 called them.
      */
-    static void update(final Options options, final Option option, final List<Object> expected)
-            throws AlreadySelectedException {
+    static void update(final Supplier<Options> options, final Option option,
+            final Supplier<List<Object>> expected) throws AlreadySelectedException {
         if (option.isRequired()) {
-            expected.remove(option.getKey());
+            expected.get().remove(option.getKey());
         }
-        final OptionGroup group = options.getOptionGroup(option);
+        final OptionGroup group = options.get().getOptionGroup(option);
         if (group != null) {
             if (group.isRequired()) {
-                expected.remove(group);
+                expected.get().remove(group);
             }
             group.setSelected(option);
         }
