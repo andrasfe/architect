@@ -1,0 +1,519 @@
+{
+  "adequacy": {
+    "counts": {
+      "excluded": 0,
+      "killed-by-comparison": 26,
+      "killed-by-oracle": 107,
+      "killed-by-probe": 5,
+      "stillborn": 1,
+      "survived": 11
+    },
+    "kill_rate": 0.8926,
+    "oracle_kill_rate": 0.7181,
+    "probe_killed": [
+      {
+        "cases": 6787,
+        "code": "if (!token.startsWith(\"-\") || token.length() == 1)",
+        "column": 36,
+        "example": [
+          {
+            "args": [
+              "Xd:",
+              "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose",
+              "[\"-b\", \"-\"]"
+            ],
+            "entry": "org.apache.commons.cli.DefaultParser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;)Lorg/apache/commons/cli/CommandLine;",
+            "original": [
+              "org.apache.commons.cli.MissingOptionException",
+              "T",
+              "-"
+            ],
+            "tree": [
+              "org.apache.commons.cli.MissingArgumentException",
+              "T",
+              "-"
+            ]
+          }
+        ],
+        "file": "org/apache/commons/cli/DefaultParser.java",
+        "from": "||",
+        "line": 325,
+        "methods": [
+          "org.apache.commons.cli.DefaultParser.isLongOption(Ljava/lang/String;)Z"
+        ],
+        "status": "killed-by-probe",
+        "to": "&&"
+      },
+      {
+        "cases": 6787,
+        "code": "if (values.size() == numberOfArgs - 1)",
+        "column": 51,
+        "example": [
+          {
+            "args": [
+              "XX:",
+              "Xp:o=D|n=2|s=3d~o=P|n=-2~o=x|n=1",
+              "[\"-Dk=v=\", \"-Dx=y\"]"
+            ],
+            "entry": "org.apache.commons.cli.Parser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;)Lorg/apache/commons/cli/CommandLine;",
+            "original": [
+              "Oorg.apache.commons.cli.CommandLine{Q0[],A2[Oorg.apache.commons.cli.Option{S0044,N,N,N,I2,Z0,Z0,C003d,Ojava.lang.Class{S006a006100760061002e006c0061006e0067002e0053007400720069006e0067},Q2[S006b,S0076003d]},Oorg.apache.commons.cli.Option{S0044,N,N,N,I2,Z0,Z0,C003d,Ojava.lang.Class{S006a006100760061002e006c0061006e0067002e0053007400720069006e0067},Q2[S0078,S0079]}]}",
+              "R",
+              "fresh"
+            ],
+            "tree": [
+              "Oorg.apache.commons.cli.CommandLine{Q1[S006b003d0076003d],A2[Oorg.apache.commons.cli.Option{S0044,N,N,N,I2,Z0,Z0,C003d,Ojava.lang.Class{S006a006100760061002e006c0061006e0067002e0053007400720069006e0067},Q2[S006b,S0076]},Oorg.apache.commons.cli.Option{S0044,N,N,N,I2,Z0,Z0,C003d,Ojava.lang.Class{S006a006100760061002e006c0061006e0067002e0053007400720069006e0067},Q2[S0078,S0079]}]}",
+              "R",
+              "fresh"
+            ]
+          }
+        ],
+        "file": "org/apache/commons/cli/Option.java",
+        "from": "-",
+        "line": 475,
+        "methods": [
+          "org.apache.commons.cli.Option.processValue(Ljava/lang/String;)V"
+        ],
+        "status": "killed-by-probe",
+        "to": "+"
+      },
+      {
+        "cases": 6787,
+        "code": "if (length > 1 && str.startsWith(\"\\\"\") && str.endsWith(\"\\\"\") && str.substring(1, length - 1).indexOf('\"') == -1)",
+        "column": 97,
+        "example": [
+          {
+            "args": [
+              "XG:",
+              "Xp:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE",
+              "[\"-Dk=v\", \"\"quoted\"\", \"-Dx=y\"]"
+            ],
+            "entry": "org.apache.commons.cli.Parser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;)Lorg/apache/commons/cli/CommandLine;",
+            "original": [
+              "Oorg.apache.commons.cli.CommandLine{Q0[],A2[Oorg.apache.commons.cli.Option{S0044,N,N,N,I-2,Z0,Z0,C003d,Ojava.lang.Class{S006a006100760061002e006c0061006e0067002e0053007400720069006e0067},Q3[S006b,S0076,S00710075006f007400650064]},Oorg.apache.commons.cli.Option{S0044,N,N,N,I-2,Z0,Z0,C003d,Ojava.lang.Class{S006a006100760061002e006c0061006e0067002e0053007400720069006e0067},Q2[S0078,S0079]}]}",
+              "R",
+              "fresh"
+            ],
+            "tree": [
+              "Oorg.apache.commons.cli.CommandLine{Q1[S002200710075006f0074006500640022],A2[Oorg.apache.commons.cli.Option{S0044,N,N,N,I-2,Z0,Z0,C003d,Ojava.lang.Class{S006a006100760061002e006c0061006e0067002e0053007400720069006e0067},Q2[S006b,S0076]},Oorg.apache.commons.cli.Option{S0044,N,N,N,I-2,Z0,Z0,C003d,Ojava.lang.Class{S006a006100760061002e006c0061006e0067002e0053007400720069006e0067},Q2[S0078,S0079]}]}",
+              "R",
+              "fresh"
+            ]
+          }
+        ],
+        "file": "org/apache/commons/cli/Util.java",
+        "from": "-",
+        "line": 65,
+        "methods": [
+          "org.apache.commons.cli.Util.stripLeadingAndTrailingQuotes(Ljava/lang/String;)Ljava/lang/String;"
+        ],
+        "status": "killed-by-probe",
+        "to": "+"
+      },
+      {
+        "cases": 6787,
+        "code": "if (length > 1 && str.startsWith(\"\\\"\") && str.endsWith(\"\\\"\") && str.substring(1, length - 1).indexOf('\"') == -1)",
+        "column": 118,
+        "example": [
+          {
+            "args": [
+              "XG:",
+              "Xp:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE",
+              "[\"-Dk=v\", \"\"quoted\"\", \"-Dx=y\"]"
+            ],
+            "entry": "org.apache.commons.cli.Parser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;)Lorg/apache/commons/cli/CommandLine;",
+            "original": [
+              "Oorg.apache.commons.cli.CommandLine{Q0[],A2[Oorg.apache.commons.cli.Option{S0044,N,N,N,I-2,Z0,Z0,C003d,Ojava.lang.Class{S006a006100760061002e006c0061006e0067002e0053007400720069006e0067},Q3[S006b,S0076,S00710075006f007400650064]},Oorg.apache.commons.cli.Option{S0044,N,N,N,I-2,Z0,Z0,C003d,Ojava.lang.Class{S006a006100760061002e006c0061006e0067002e0053007400720069006e0067},Q2[S0078,S0079]}]}",
+              "R",
+              "fresh"
+            ],
+            "tree": [
+              "Oorg.apache.commons.cli.CommandLine{Q0[],A2[Oorg.apache.commons.cli.Option{S0044,N,N,N,I-2,Z0,Z0,C003d,Ojava.lang.Class{S006a006100760061002e006c0061006e0067002e0053007400720069006e0067},Q3[S006b,S0076,S002200710075006f0074006500640022]},Oorg.apache.commons.cli.Option{S0044,N,N,N,I-2,Z0,Z0,C003d,Ojava.lang.Class{S006a006100760061002e006c0061006e0067002e0053007400720069006e0067},Q2[S0078,S0079]}]}",
+              "R",
+              "fresh"
+            ]
+          }
+        ],
+        "file": "org/apache/commons/cli/Util.java",
+        "from": "-",
+        "line": 65,
+        "methods": [
+          "org.apache.commons.cli.Util.stripLeadingAndTrailingQuotes(Ljava/lang/String;)Ljava/lang/String;"
+        ],
+        "status": "killed-by-probe",
+        "to": "+"
+      },
+      {
+        "cases": 6787,
+        "code": "str = str.substring(1, length - 1);",
+        "column": 43,
+        "example": [
+          {
+            "args": [
+              "XG:",
+              "Xp:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE",
+              "[\"-Dk=v\", \"\"quoted\"\", \"-Dx=y\"]"
+            ],
+            "entry": "org.apache.commons.cli.Parser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;)Lorg/apache/commons/cli/CommandLine;",
+            "original": [
+              "Oorg.apache.commons.cli.CommandLine{Q0[],A2[Oorg.apache.commons.cli.Option{S0044,N,N,N,I-2,Z0,Z0,C003d,Ojava.lang.Class{S006a006100760061002e006c0061006e0067002e0053007400720069006e0067},Q3[S006b,S0076,S00710075006f007400650064]},Oorg.apache.commons.cli.Option{S0044,N,N,N,I-2,Z0,Z0,C003d,Ojava.lang.Class{S006a006100760061002e006c0061006e0067002e0053007400720069006e0067},Q2[S0078,S0079]}]}",
+              "R",
+              "fresh"
+            ],
+            "tree": [
+              "Oorg.apache.commons.cli.CommandLine{Q1[S002200710075006f0074006500640022],A2[Oorg.apache.commons.cli.Option{S0044,N,N,N,I-2,Z0,Z0,C003d,Ojava.lang.Class{S006a006100760061002e006c0061006e0067002e0053007400720069006e0067},Q2[S006b,S0076]},Oorg.apache.commons.cli.Option{S0044,N,N,N,I-2,Z0,Z0,C003d,Ojava.lang.Class{S006a006100760061002e006c0061006e0067002e0053007400720069006e0067},Q2[S0078,S0079]}]}",
+              "R",
+              "fresh"
+            ]
+          }
+        ],
+        "file": "org/apache/commons/cli/Util.java",
+        "from": "-",
+        "line": 67,
+        "methods": [
+          "org.apache.commons.cli.Util.stripLeadingAndTrailingQuotes(Ljava/lang/String;)Ljava/lang/String;"
+        ],
+        "status": "killed-by-probe",
+        "to": "+"
+      }
+    ],
+    "sampled": 150,
+    "survivors": [
+      {
+        "cases": 6787,
+        "code": "if (option == null || res == null)",
+        "column": 28,
+        "file": "org/apache/commons/cli/CommandLine.java",
+        "from": "||",
+        "line": 116,
+        "methods": [
+          "org.apache.commons.cli.CommandLine.getParsedOptionValue(Ljava/lang/String;)Ljava/lang/Object;"
+        ],
+        "probed": 1122,
+        "status": "survived",
+        "to": "&&"
+      },
+      {
+        "cases": 6787,
+        "code": "boolean selected = group != null && group.getSelected() != null;",
+        "column": 69,
+        "file": "org/apache/commons/cli/DefaultParser.java",
+        "from": "!=",
+        "line": 159,
+        "methods": [
+          "org.apache.commons.cli.DefaultParser.handleProperties(Ljava/util/Properties;)V"
+        ],
+        "probed": 1994,
+        "status": "survived",
+        "to": "=="
+      },
+      {
+        "cases": 6787,
+        "code": "if (opt.getValues() == null || opt.getValues().length == 0)",
+        "column": 75,
+        "file": "org/apache/commons/cli/DefaultParser.java",
+        "from": "==",
+        "line": 168,
+        "methods": [
+          "org.apache.commons.cli.DefaultParser.handleProperties(Ljava/util/Properties;)V"
+        ],
+        "probed": 1994,
+        "status": "survived",
+        "to": "!="
+      },
+      {
+        "cases": 6787,
+        "code": "return true;",
+        "column": 20,
+        "file": "org/apache/commons/cli/DefaultParser.java",
+        "from": "true",
+        "line": 341,
+        "methods": [
+          "org.apache.commons.cli.DefaultParser.isLongOption(Ljava/lang/String;)Z"
+        ],
+        "probed": 1994,
+        "status": "survived",
+        "to": "false"
+      },
+      {
+        "cases": 6240,
+        "code": "max = optBuf.length() > max ? optBuf.length() : max;",
+        "column": 35,
+        "file": "org/apache/commons/cli/HelpFormatter.java",
+        "from": ">",
+        "line": 844,
+        "methods": [
+          "org.apache.commons.cli.HelpFormatter.renderOptions(Ljava/lang/StringBuffer;ILorg/apache/commons/cli/Options;II)Ljava/lang/StringBuffer;"
+        ],
+        "probed": 3321,
+        "status": "survived",
+        "to": ">="
+      },
+      {
+        "cases": 6240,
+        "code": "if (text.length() > width && pos == nextLineTabStop - 1)",
+        "column": 31,
+        "file": "org/apache/commons/cli/HelpFormatter.java",
+        "from": ">",
+        "line": 924,
+        "methods": [
+          "org.apache.commons.cli.HelpFormatter.renderWrappedText(Ljava/lang/StringBuffer;IILjava/lang/String;)Ljava/lang/StringBuffer;"
+        ],
+        "probed": 14140,
+        "status": "survived",
+        "to": ">="
+      },
+      {
+        "cases": 3877,
+        "code": "this(opt, null, false, description);",
+        "column": 25,
+        "file": "org/apache/commons/cli/Option.java",
+        "from": "false",
+        "line": 113,
+        "methods": [
+          "org.apache.commons.cli.Option.<init>(Ljava/lang/String;Ljava/lang/String;)V",
+          "org.apache.commons.cli.Option.<init>(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)V"
+        ],
+        "probed": 1783,
+        "status": "survived",
+        "to": "true"
+      },
+      {
+        "cases": 3877,
+        "code": "return true;",
+        "column": 20,
+        "file": "org/apache/commons/cli/Option.java",
+        "from": "true",
+        "line": 637,
+        "methods": [
+          "org.apache.commons.cli.Option.equals(Ljava/lang/Object;)Z"
+        ],
+        "probed": 84,
+        "status": "survived",
+        "to": "false"
+      },
+      {
+        "cases": 3877,
+        "code": "result = 31 * result + (longOpt != null ? longOpt.hashCode() : 0);",
+        "column": 30,
+        "file": "org/apache/commons/cli/Option.java",
+        "from": "+",
+        "line": 664,
+        "methods": [
+          "org.apache.commons.cli.Option.hashCode()I"
+        ],
+        "probed": 0,
+        "status": "survived",
+        "to": "-"
+      },
+      {
+        "cases": 6787,
+        "code": "return (hasArg() || hasArgs() || hasOptionalArg()) && (numberOfArgs <= 0 || values.size() < numberOfArgs);",
+        "column": 77,
+        "file": "org/apache/commons/cli/Option.java",
+        "from": "<=",
+        "line": 730,
+        "methods": [
+          "org.apache.commons.cli.Option.acceptsArg()Z"
+        ],
+        "probed": 7973,
+        "status": "survived",
+        "to": "<"
+      },
+      {
+        "cases": 6787,
+        "code": "if (opt.getValues() == null || opt.getValues().length == 0)",
+        "column": 75,
+        "file": "org/apache/commons/cli/Parser.java",
+        "from": "==",
+        "line": 282,
+        "methods": [
+          "org.apache.commons.cli.Parser.processProperties(Ljava/util/Properties;)V"
+        ],
+        "probed": 5977,
+        "status": "survived",
+        "to": "!="
+      }
+    ],
+    "viable": 149
+  },
+  "api_removed": [],
+  "compare_with_original": {
+    "cases": 16904,
+    "differences": 0,
+    "examples": [],
+    "free": 500,
+    "status": "same",
+    "unencodable": []
+  },
+  "dead": [],
+  "differential": {
+    "differences": 0,
+    "entries_reaching_changes": 55,
+    "examples": [],
+    "free": 583,
+    "hangs": 0,
+    "not_run": 0,
+    "outside": 0,
+    "outside_examples": [],
+    "seeds": 3,
+    "status": "pass",
+    "variants": 32214
+  },
+  "failing": [],
+  "hooks_bypassed": [],
+  "measures": {
+    "original": {
+      "api": 253,
+      "classes": 22,
+      "clone_groups": 0,
+      "cloned_methods": 0,
+      "dead_classes": 0,
+      "dead_methods": 2,
+      "forwarders": 1,
+      "lcom4_max": 8,
+      "lcom4_over_1": 7,
+      "live_cc": 669,
+      "live_methods": 282,
+      "max_cc": 31
+    },
+    "tree": {
+      "api": 253,
+      "classes": 25,
+      "clone_groups": 0,
+      "cloned_methods": 0,
+      "dead_classes": 0,
+      "dead_methods": 5,
+      "forwarders": 1,
+      "lcom4_max": 8,
+      "lcom4_over_1": 7,
+      "live_cc": 617,
+      "live_methods": 287,
+      "max_cc": 14
+    }
+  },
+  "problems": [],
+  "result": "pass",
+  "roots": {
+    "R1": {
+      "cases": 276,
+      "pinned": 276,
+      "status": "pass"
+    },
+    "R10": {
+      "cases": 704,
+      "pinned": 704,
+      "status": "pass"
+    },
+    "R11": {
+      "cases": 2112,
+      "pinned": 2112,
+      "status": "pass"
+    },
+    "R12": {
+      "cases": 1440,
+      "pinned": 1440,
+      "status": "pass"
+    },
+    "R13": {
+      "cases": 2442,
+      "pinned": 2046,
+      "status": "pass"
+    },
+    "R14": {
+      "cases": 8,
+      "pinned": 8,
+      "status": "pass"
+    },
+    "R15": {
+      "cases": 66,
+      "pinned": 64,
+      "status": "pass"
+    },
+    "R16": {
+      "cases": 15,
+      "pinned": 15,
+      "status": "pass"
+    },
+    "R17": {
+      "cases": 528,
+      "pinned": 528,
+      "status": "pass"
+    },
+    "R18": {
+      "cases": 3920,
+      "pinned": 3912,
+      "status": "pass"
+    },
+    "R19": {
+      "cases": 864,
+      "pinned": 864,
+      "status": "pass"
+    },
+    "R2": {
+      "cases": 882,
+      "pinned": 866,
+      "status": "pass"
+    },
+    "R20": {
+      "cases": 928,
+      "pinned": 928,
+      "status": "pass"
+    },
+    "R3": {
+      "cases": 140,
+      "pinned": 132,
+      "status": "pass"
+    },
+    "R4": {
+      "cases": 210,
+      "pinned": 196,
+      "status": "pass"
+    },
+    "R5": {
+      "cases": 132,
+      "pinned": 132,
+      "status": "pass"
+    },
+    "R6": {
+      "cases": 763,
+      "pinned": 714,
+      "status": "pass"
+    },
+    "R7": {
+      "cases": 1092,
+      "pinned": 1085,
+      "status": "pass"
+    },
+    "R8": {
+      "cases": 169,
+      "pinned": 169,
+      "status": "pass"
+    },
+    "R9": {
+      "cases": 213,
+      "pinned": 213,
+      "status": "pass"
+    }
+  },
+  "suite": {
+    "broken": [],
+    "classes": 26,
+    "excused": [],
+    "failing_on_original": [],
+    "passing_on_original": 318,
+    "passing_on_tree": 318,
+    "problems": [],
+    "status": "pass",
+    "tests": 372,
+    "uncompiled": [],
+    "uncompiled_on_original": []
+  },
+  "target": "architect-target.json",
+  "unsupported": {
+    "HelpFormatter width below 2": "1.4 loops forever on some texts",
+    "NullPointerException message text": "the JVM's helpful NPE text names different variables",
+    "how often getters and Options queries are called": "call counts changed where code was simplified; results and hook order did not",
+    "re-entrant parses from a hook": "1.4's parsers keep state in fields"
+  }
+}
