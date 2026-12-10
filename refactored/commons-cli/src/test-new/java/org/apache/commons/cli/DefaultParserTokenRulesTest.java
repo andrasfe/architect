@@ -26,7 +26,7 @@ import static org.junit.Assert.assertTrue;
 import org.junit.Test;
 
 /** How the default parser reads one token against the Options. */
-public class TokensTest {
+public class DefaultParserTokenRulesTest {
     private final Options options = new Options()
             .addOption("a", "alpha", false, "")
             .addOption("f", "file", true, "")
@@ -36,56 +36,56 @@ public class TokensTest {
 
     @Test
     public void plainWordsAndLoneHyphensAreArguments() {
-        assertTrue(Tokens.isArgument(options, "word"));
-        assertTrue(Tokens.isArgument(options, "-"));
-        assertTrue(Tokens.isArgument(options, "-z"));
-        assertTrue(Tokens.isArgument(options, "--zeta"));
+        assertTrue(DefaultParser.isArgument(options, "word"));
+        assertTrue(DefaultParser.isArgument(options, "-"));
+        assertTrue(DefaultParser.isArgument(options, "-z"));
+        assertTrue(DefaultParser.isArgument(options, "--zeta"));
     }
 
     @Test
     public void numbersAreArgumentsEvenWhenTheyLookLikeOptions() {
         final Options digits = new Options().addOption("1", false, "");
-        assertTrue(Tokens.isArgument(digits, "-1"));
-        assertTrue(Tokens.isArgument(digits, "-1.5"));
+        assertTrue(DefaultParser.isArgument(digits, "-1"));
+        assertTrue(DefaultParser.isArgument(digits, "-1.5"));
     }
 
     @Test
     public void longNamesAndTheirPrefixesAreOptions() {
-        assertFalse(Tokens.isArgument(options, "--alpha"));
-        assertFalse(Tokens.isArgument(options, "--al"));
-        assertFalse(Tokens.isArgument(options, "--file=x"));
-        assertFalse(Tokens.isArgument(options, "-alpha"));
-        assertTrue(Tokens.isArgument(options, "--alphabet"));
+        assertFalse(DefaultParser.isArgument(options, "--alpha"));
+        assertFalse(DefaultParser.isArgument(options, "--al"));
+        assertFalse(DefaultParser.isArgument(options, "--file=x"));
+        assertFalse(DefaultParser.isArgument(options, "-alpha"));
+        assertTrue(DefaultParser.isArgument(options, "--alphabet"));
     }
 
     @Test
     public void aLongNameWithItsValueAttachedIsAnOptionWithOneHyphenOnly() {
-        assertFalse(Tokens.isArgument(options, "-filename"));
+        assertFalse(DefaultParser.isArgument(options, "-filename"));
         final Options longOnly = new Options().addOption(Option.builder().longOpt("file").hasArg().build());
-        assertFalse(Tokens.isArgument(longOnly, "-filename"));
-        assertTrue(Tokens.isArgument(longOnly, "--filename"));
+        assertFalse(DefaultParser.isArgument(longOnly, "-filename"));
+        assertTrue(DefaultParser.isArgument(longOnly, "--filename"));
     }
 
     @Test
     public void shortNamesAndShortNamesWithValuesAreOptions() {
-        assertFalse(Tokens.isArgument(options, "-a"));
-        assertFalse(Tokens.isArgument(options, "-fvalue"));
-        assertFalse(Tokens.isArgument(options, "-f=value"));
-        assertFalse(Tokens.isArgument(options, "-Dkey=value"));
+        assertFalse(DefaultParser.isArgument(options, "-a"));
+        assertFalse(DefaultParser.isArgument(options, "-fvalue"));
+        assertFalse(DefaultParser.isArgument(options, "-f=value"));
+        assertFalse(DefaultParser.isArgument(options, "-Dkey=value"));
         // "-=value": the empty name before '=' is a prefix of every long name
-        assertFalse(Tokens.isArgument(options, "-=value"));
+        assertFalse(DefaultParser.isArgument(options, "-=value"));
     }
 
     @Test
     public void aMultiCharacterShortNameBeforeAnEqualsSignIsAnOption() {
         final Options o = new Options().addOption(Option.builder("abc").hasArg().build());
-        assertFalse(Tokens.isArgument(o, "-abc=x"));
-        assertTrue(Tokens.isArgument(o, "-xbc=x"));
+        assertFalse(DefaultParser.isArgument(o, "-abc=x"));
+        assertTrue(DefaultParser.isArgument(o, "-xbc=x"));
     }
 
     @Test
     public void anEmptyNameIsNoOptionWhenThereAreNoLongNames() {
-        assertTrue(Tokens.isArgument(new Options().addOption("a", false, ""), "-=x"));
+        assertTrue(DefaultParser.isArgument(new Options().addOption("a", false, ""), "-=x"));
     }
 
     @Test
@@ -94,20 +94,20 @@ public class TokensTest {
                 .addOption(Option.builder().longOpt("ab").build())
                 .addOption(Option.builder().longOpt("abc").build())
                 .addOption(Option.builder().longOpt("abcd").build());
-        assertEquals("ab", Tokens.longPrefix(o, "abcd"));
-        assertEquals("abc", Tokens.longPrefix(o, "abcdx"));
-        assertEquals("abcd", Tokens.longPrefix(o, "--abcdxy"));
-        assertNull(Tokens.longPrefix(o, "abc"));
-        assertNull(Tokens.longPrefix(o, "-ab"));
-        assertNull(Tokens.longPrefix(new Options().addOption(Option.builder().longOpt("a").build()), "axx"));
+        assertEquals("ab", DefaultParser.longPrefix(o, "abcd"));
+        assertEquals("abc", DefaultParser.longPrefix(o, "abcdx"));
+        assertEquals("abcd", DefaultParser.longPrefix(o, "--abcdxy"));
+        assertNull(DefaultParser.longPrefix(o, "abc"));
+        assertNull(DefaultParser.longPrefix(o, "-ab"));
+        assertNull(DefaultParser.longPrefix(new Options().addOption(Option.builder().longOpt("a").build()), "axx"));
     }
 
     @Test
     public void javaPropertiesAreOptionsTakingTwoOrMoreValues() {
-        assertTrue(Tokens.isJavaProperty(options, "Dk=v"));
-        assertTrue(Tokens.isJavaProperty(options, "Pk=v"));
-        assertFalse(Tokens.isJavaProperty(options, "Sk=v"));
-        assertFalse(Tokens.isJavaProperty(options, "fk=v"));
-        assertFalse(Tokens.isJavaProperty(options, "Xk=v"));
+        assertTrue(DefaultParser.isJavaProperty(options, "Dk=v"));
+        assertTrue(DefaultParser.isJavaProperty(options, "Pk=v"));
+        assertFalse(DefaultParser.isJavaProperty(options, "Sk=v"));
+        assertFalse(DefaultParser.isJavaProperty(options, "fk=v"));
+        assertFalse(DefaultParser.isJavaProperty(options, "Xk=v"));
     }
 }

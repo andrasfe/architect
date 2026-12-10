@@ -11,7 +11,7 @@ fails if it differs. Cite numbers from here, never by hand.
 * Root cases: 16904; differences from the original: 0; left open by the roots: 500.
 * The original's test suite: 372 tests in 26 classes; 318 pass on the original, 318 of those pass on the tree.
 * Perturbed root cases (3 seeds, on the 56 entries that reach changed code): 32214; differences: 0; outside the roots' domain: 0; left open: 583; not terminating on both: 0; not run: 0.
-* Negative control: 3 bug(s) planted in the tree's changed code that roots reach, 3 caught by these checks. Changed methods no root reaches: 3 of 78.
+* Negative control: 3 bug(s) planted in the tree's changed code that roots reach, 3 caught by these checks. Changed methods no root reaches: 2 of 77.
 * Published members removed: 0; overridable hooks no longer called: 0; removable dead methods: 0.
 
 ## How much the roots catch (seeded mutants of the original)
@@ -52,14 +52,14 @@ fails if it differs. Cite numbers from here, never by hand.
 | measure | original | tree |
 |---|---:|---:|
 | api | 253 | 253 |
-| class_deps | 56 | 69 |
-| classes | 22 | 25 |
+| class_deps | 56 | 65 |
+| classes | 22 | 24 |
 | clone_groups | 0 | 0 |
 | cloned_methods | 0 | 0 |
 | cognitive | 481 | 387 |
 | cognitive_max | 32 | 11 |
 | dead_classes | 0 | 0 |
-| dead_methods | 2 | 5 |
+| dead_methods | 2 | 4 |
 | forwarders | 1 | 1 |
 | lcom4_max | 8 | 8 |
 | lcom4_over_1 | 7 | 7 |
@@ -68,9 +68,9 @@ fails if it differs. Cite numbers from here, never by hand.
 | longest_method | 36 | 23 |
 | max_cc | 31 | 10 |
 | measured_methods | 266 | 286 |
-| nccd | 1.97 | 2.08 |
+| nccd | 1.97 | 2.1 |
 | npath_max | 774 | 36 |
 | npath_over_200 | 3 | 0 |
-| propagation_cost | 33.5 | 32.3 |
+| propagation_cost | 33.5 | 33.5 |
 | rfc_max | 131 | 142 |
 | wmc_max | 119 | 117 |

@@ -25,7 +25,7 @@ entries that run new code in the run's hybrid.)
    * the required-option and group bookkeeping, including clearing group selections;
    * the rule for default properties.
 
-   *Done:* `Required` and `Defaults` hold them and both engines use them. `DefaultParser`'s token tests moved to `Tokens`.
+   *Done:* `Required` and `Defaults` hold them and both engines use them. `DefaultParser`'s token tests are grouped as its token rules (design round 23 folded the separate `Tokens` class back in, which removed four class dependencies).
 2. **Control flow by exception.** `Parser.processArgs` adds values until `Option` throws, and `processProperties` adds a value inside a catch. *Kept:* a pre-check differs from the catch for options with only an optional argument and for overridden `Option` getters, so removing it would change behaviour of the deprecated parsers.
 3. **State leaking between calls.** `PosixParser` carried its last option into the next parse. *Done:* each flatten starts afresh. This is one of the two documented fixes.
 4. **Type codes in parallel switches.** *Done:* `PatternOptionBuilder` has one code table (a code string and a parallel type array), built from its public constants.
@@ -45,7 +45,7 @@ The first plan had more parts, but measurement and review showed them to be wors
 |---|---|---|---:|---:|---:|
 | 1 | complexity callers pay | summed cost of the 148 boundary entries | 2,990 | 2,988 | ≤ 2,990 |
 | 2 | no entry much costlier | entries more than 10% costlier than in 1.4 | – | 0 (17 cheaper) | 0 |
-| 3 | small classes | median WMC | 14 | 14 | ≤ 14 |
+| 3 | small classes | median WMC | 14 | 13 | ≤ 14 |
 | 4 | low coupling | median CBO | 2 | 2 | ≤ 2 |
 | 5 | no new cycles | class cycles (the one in 1.4, `OptionGroup` ↔ `AlreadySelectedException`, is public API) | 1 | 1 | ≤ 1 |
 | 6 | no dead code | removable dead methods (REPORT.md; constructors of static-only classes do not count) | 0 | see REPORT.md | 0 |
@@ -70,3 +70,24 @@ Goal 12 and the numbers of goals 1-3 come from the design rounds in [ROUNDS.md](
 goals 1-3 for smaller methods: before them the entry cost was 2,913 (22 entries cheaper than 1.4),
 median WMC 12 and the largest method CC 14. Every step stayed within goals 1-3, and a step that
 broke one was rejected (steps 5, 6, 9, 11 and 18).
+
+### Class-graph measures (after architect PR 65)
+
+architect later added measures of the class graph and of method shape: NPath, cognitive
+complexity, method length, class dependencies, propagation cost, and the largest class's WMC and
+response set (RFC). Against 1.4 the tree is better or equal on all of them except two:
+
+| measure | 1.4 | now |
+|---|---:|---:|
+| class dependencies | 56 | 65 |
+| largest response set (`HelpFormatter`) | 131 | 142 |
+
+Design rounds 23-25 worked on them. Round 23 (the token rules into `DefaultParser`) cut class
+dependencies from 69 to 65 and was kept. Rounds 24 and 25 folded `Required` and `Defaults` into a
+parser: that cut class dependencies further (to 55) but raised propagation cost above 1.4's, so
+both were rejected. The two measures pull against the method-level goals: fewer small classes
+means larger, more connected ones, and every helper a long method is split into adds to its
+class's response set. On 2026-12-10 the trade-off was accepted: smaller methods and lower
+complexity everywhere, at the price of these two numbers. The run records the same decision
+(`runs/commons-cli/targets/T1.json`: one improvement round, then it stops at plateau with these
+goals unmet).

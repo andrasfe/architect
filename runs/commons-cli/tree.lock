@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "hybrid": 8,
+  "hybrid": 9,
   "nodes": {
     "N0": {
       "contract": {
@@ -46,13 +46,12 @@
           "org.apache.commons.cli.PatternOptionBuilder",
           "org.apache.commons.cli.PosixParser",
           "org.apache.commons.cli.Required",
-          "org.apache.commons.cli.Tokens",
           "org.apache.commons.cli.Util"
         ],
         "kind": "leaf",
-        "proposal": "nodes/N0/records/11be4406b3ff3f49",
+        "proposal": "nodes/N0/records/cf4b90cf49ddbcc0",
         "source_digests": {
-          "nodes/N0/leaf/DefaultParser.java": "04385c27abaab27a16abf8e77e50f81da4720eeb96185a6a7e4672872489f87b",
+          "nodes/N0/leaf/DefaultParser.java": "82c236206564e2297e12fcc6fdea5e89798918bd626f46664f107be27f70b46d",
           "nodes/N0/leaf/Defaults.java": "0a07a6912e10b039104bf772f77d7293a4504dca1772cb42aedba8c41454c60e",
           "nodes/N0/leaf/GnuParser.java": "a0d647c7320b7107111a1b74f0dc9adfaa37d2d3f7a2c7d8bf0ba0b45920d63a",
           "nodes/N0/leaf/HelpFormatter.java": "e12b7d17e1ed72fde8429a82cb4915a02a80e9f44b79097b538bb9455e3f9d75",
@@ -64,7 +63,6 @@
           "nodes/N0/leaf/PatternOptionBuilder.java": "987accd3e9338e71fb843bb40443398c5ed42f5b707fb513d7f63d97fe4cd958",
           "nodes/N0/leaf/PosixParser.java": "69ada546a66d73f24a2fc5f3b11d05c24d5a3dc49faedb191f80a7816459df78",
           "nodes/N0/leaf/Required.java": "9770eadb02dcbce72e9953a4f9de2858342be9292c1ad6c03f483e3f41a29b5c",
-          "nodes/N0/leaf/Tokens.java": "ec265548cdc941238d21326ad9f23ecc95a408d89a044dcc7f615995593c1331",
           "nodes/N0/leaf/Util.java": "b48608db55abf02a9eb28b2f0cfcb8353c49e3c65061a838c9d3d1afceb452c8"
         },
         "sources": [
@@ -80,7 +78,6 @@
           "nodes/N0/leaf/PatternOptionBuilder.java",
           "nodes/N0/leaf/PosixParser.java",
           "nodes/N0/leaf/Required.java",
-          "nodes/N0/leaf/Tokens.java",
           "nodes/N0/leaf/Util.java"
         ]
       },
