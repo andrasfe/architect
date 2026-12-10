@@ -179,7 +179,7 @@ def unused_imports(text):
 
 def export(run, tree, plan, sources_dir, out):
     """Write the system a tree describes as a plain source tree under out/src/main/java."""
-    res = {"original": [], "rewritten": [], "new": []}
+    res = {"original": [], "rewritten": [], "new": [], "replaced": []}
     root = os.path.join(out, SRC)
     for dp, _, fs in sorted(os.walk(sources_dir)):
         for f in sorted(fs):
@@ -200,8 +200,17 @@ def export(run, tree, plan, sources_dir, out):
         m = re.search(r"^\s*package\s+([\w.]+)\s*;", text, re.M)
         rel = os.path.join(*(m.group(1).split(".") if m else []), os.path.basename(src))
         dst = os.path.join(root, rel)
+        if rel in res["new"] or rel in res["replaced"]:
+            raise concerns.ScanError(f"{rel}: two new sources have the same name")
         if os.path.exists(dst):
-            raise concerns.ScanError(f"{rel}: a new class has the name of an original one")
+            # an in-place leaf's whole class (§17.12): the leaf gate checked that it keeps the
+            # original's published shape, so the new source replaces the original file
+            if rel in res["rewritten"]:
+                raise concerns.ScanError(f"{rel}: glue rewrites a class whose whole source a leaf replaces")
+            res["original"].remove(rel)
+            _write(dst, text)
+            res["replaced"].append(rel)
+            continue
         _write(dst, text)
         res["new"].append(rel)
     return {k: sorted(v) for k, v in res.items()}
@@ -436,7 +445,7 @@ def assemble(run, out, check=False):
     files = export(run, tree, machine._plan(run, tree), ins["sources"], out)
     removed = prune(run.cache, out, excluded)
     man = {"version": VERSION, "run": os.path.basename(run.dir), "hybrid": tree["hybrid"], "target": rel,
-           "files": {"original": len(files["original"]), "rewritten": len(files["rewritten"]), "new": len(files["new"])},
+           "files": {"original": len(files["original"]), "rewritten": len(files["rewritten"]), "new": len(files["new"]), "replaced": len(files["replaced"])},
            "removed": removed, "sources": tree_files(os.path.join(out, SRC))}
     canon.dump(os.path.join(out, "assembly.json"), man)
     return {"result": "assembled", "dir": out, "removed_methods": len(removed["methods"]),

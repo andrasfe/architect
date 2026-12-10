@@ -49,6 +49,7 @@ that adds indirection and bypasses hooks.
 | 19 | round | 7 | no | 0.142857 to 0.142857 | 8 to 8 | 626 | 2983 | GnuParser.flattenOne (CC 8): one branch for every argument added as it is | no progress: gap 0.142857 -> 0.142857, complexity above max_cc 1 -> 1 |
 | 20 | review | 7 | yes | 0.142857 to 0.142857 | 8 to 10 | 625 | 2978 | design review 1 (independent agent, 0 MUST, 3 SHOULD, 8 NIT): undo step 13's createResource split (arbitrary; createValue exempted with reason), merge the two file branches, rename handleWithoutValue/handleWithValue to ...Equals, fix Javadoc that named '--' tokens, NIT renames and docs |  |
 | 21 | review | 7 | yes | 0.142857 to 0.142857 | 10 to 10 | 626 | 2988 | design review 2 (independent agent, 0 MUST, 2 SHOULD, 4 NIT): findWrapPos back to its two plain checks (the loop over a new array only lowered the metric), lastBlank renamed breakBeforeWidth with its cut documented, parameter t renamed, PosixParser asks for the matching options once, comment fixes |  |
+| 22 | review | 7 | yes | 0.142857 to 0.142857 | 10 to 10 | 626 | 2988 | port into runs/commons-cli as an in-place leaf: TypeHandler back to 1.4 (a leaf may not own a class that uses reflection, Class.forName; step 20's merged file branch was cosmetic, CC 10 either way) |  |
 
 ## Target changes
 

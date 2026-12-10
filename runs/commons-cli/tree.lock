@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "hybrid": 6,
+  "hybrid": 8,
   "nodes": {
     "N0": {
       "contract": {
@@ -28,46 +28,61 @@
           "R9"
         ]
       },
-      "glue": {
-        "classes": [],
-        "rewrites": {
-          "org.apache.commons.cli.Option": {
-            "public String toString()": "final StringBuilder buf = new StringBuilder(\"[ option: \").append(opt);\nif (longOpt != null) {\n    buf.append(' ').append(longOpt);\n}\nbuf.append(' ');\nif (hasArgs()) {\n    buf.append(\"[ARG...]\");\n} else if (hasArg()) {\n    buf.append(\" [ARG]\");\n}\nbuf.append(\" :: \").append(description);\nif (type != null) {\n    buf.append(\" :: \").append(type);\n}\nreturn buf.append(\" ]\").toString();",
-            "public boolean equals(Object o)": "if (this == o) {\n    return true;\n}\nif (o == null || getClass() != o.getClass()) {\n    return false;\n}\nfinal Option other = (Option) o;\nreturn java.util.Objects.equals(opt, other.opt) && java.util.Objects.equals(longOpt, other.longOpt);",
-            "public boolean hasArg()": "return numberOfArgs > 0 || numberOfArgs == UNLIMITED_VALUES;",
-            "public boolean hasArgName()": "return argName != null && !argName.isEmpty();",
-            "public boolean hasArgs()": "return numberOfArgs > 1 || numberOfArgs == UNLIMITED_VALUES;",
-            "public int getId()": "final String key = opt == null ? longOpt : opt;\nreturn key.charAt(0);",
-            "public int hashCode()": "return java.util.Objects.hash(opt, longOpt);"
-          },
-          "org.apache.commons.cli.OptionGroup": {
-            "public String toString()": "final StringBuilder buff = new StringBuilder(\"[\");\nString sep = \"\";\nfor (final Option option : optionMap.values()) {\n    buff.append(sep);\n    sep = \", \";\n    buff.append(option.getOpt() != null ? \"-\" + option.getOpt() : \"--\" + option.getLongOpt());\n    if (option.getDescription() != null) {\n        buff.append(' ').append(option.getDescription());\n    }\n}\nreturn buff.append(']').toString();",
-            "public void setSelected(Option option) throws AlreadySelectedException": "if (option == null) {\n    selected = null;\n} else if (selected == null || selected.equals(option.getKey())) {\n    selected = option.getKey();\n} else {\n    throw new AlreadySelectedException(this, option);\n}"
-          },
-          "org.apache.commons.cli.Options": {
-            "public List<String> getMatchingOptions(String opt)": "return Names.matching(longOpts.keySet(), Names.strip(opt));",
-            "public Option getOption(String opt)": "final String key = Names.strip(opt);\nreturn shortOpts.containsKey(key) ? shortOpts.get(key) : longOpts.get(key);",
-            "public Options addOption(Option opt)": "final String key = opt.getKey();\nif (opt.hasLongOpt()) {\n    longOpts.put(opt.getLongOpt(), opt);\n}\nif (opt.isRequired()) {\n    // a required key appears once, at the end: re-adding moves it there\n    requiredOpts.remove(key);\n    requiredOpts.add(key);\n}\nshortOpts.put(key, opt);\nreturn this;",
-            "public Options addOption(String opt, String description)": "return addOption(new Option(opt, null, false, description));",
-            "public Options addOption(String opt, String longOpt, boolean hasArg, String description)": "return addOption(new Option(opt, longOpt, hasArg, description));",
-            "public Options addOption(String opt, boolean hasArg, String description)": "return addOption(new Option(opt, null, hasArg, description));",
-            "public boolean hasLongOption(String opt)": "return longOpts.containsKey(Names.strip(opt));",
-            "public boolean hasOption(String opt)": "final String key = Names.strip(opt);\nreturn shortOpts.containsKey(key) || longOpts.containsKey(key);",
-            "public boolean hasShortOption(String opt)": "return shortOpts.containsKey(Names.strip(opt));"
-          },
-          "org.apache.commons.cli.PatternOptionBuilder": {
-            "public static Object getValueClass(char ch)": "return Patterns.valueClass(ch);",
-            "public static Options parsePattern(String pattern)": "final Options options = new Options();\nchar opt = ' ';\nboolean required = false;\nClass<?> type = null;\n// a character that is not a code names the next option; the codes after it describe it\nfor (int i = 0; i <= pattern.length(); i++) {\n    final boolean end = i == pattern.length();\n    final char ch = end ? ' ' : pattern.charAt(i);\n    if (end || !Patterns.isCode(ch)) {\n        if (opt != ' ') {\n            final Option option = new Option(String.valueOf(opt), null, type != null, null);\n            option.setRequired(required);\n            option.setType(type);\n            options.addOption(option);\n            required = false;\n            type = null;\n        }\n        opt = ch;\n    } else if (ch == '!') {\n        required = true;\n    } else {\n        type = Patterns.valueClass(ch);\n    }\n}\nreturn options;",
-            "public static boolean isValueCode(char ch)": "return Patterns.isCode(ch);"
-          }
-        },
-        "source_digests": {},
-        "sources": []
-      },
       "impl": {
-        "classes": [],
-        "kind": "old",
-        "sources": []
+        "classes": [
+          "org.apache.commons.cli.DefaultParser",
+          "org.apache.commons.cli.Defaults",
+          "org.apache.commons.cli.GnuParser",
+          "org.apache.commons.cli.HelpFormatter",
+          "org.apache.commons.cli.HelpFormatter$1",
+          "org.apache.commons.cli.HelpFormatter$OptionComparator",
+          "org.apache.commons.cli.Option",
+          "org.apache.commons.cli.Option$1",
+          "org.apache.commons.cli.Option$Builder",
+          "org.apache.commons.cli.OptionGroup",
+          "org.apache.commons.cli.OptionValidator",
+          "org.apache.commons.cli.Options",
+          "org.apache.commons.cli.Parser",
+          "org.apache.commons.cli.PatternOptionBuilder",
+          "org.apache.commons.cli.PosixParser",
+          "org.apache.commons.cli.Required",
+          "org.apache.commons.cli.Tokens",
+          "org.apache.commons.cli.Util"
+        ],
+        "kind": "leaf",
+        "proposal": "nodes/N0/records/11be4406b3ff3f49",
+        "source_digests": {
+          "nodes/N0/leaf/DefaultParser.java": "04385c27abaab27a16abf8e77e50f81da4720eeb96185a6a7e4672872489f87b",
+          "nodes/N0/leaf/Defaults.java": "0a07a6912e10b039104bf772f77d7293a4504dca1772cb42aedba8c41454c60e",
+          "nodes/N0/leaf/GnuParser.java": "a0d647c7320b7107111a1b74f0dc9adfaa37d2d3f7a2c7d8bf0ba0b45920d63a",
+          "nodes/N0/leaf/HelpFormatter.java": "e12b7d17e1ed72fde8429a82cb4915a02a80e9f44b79097b538bb9455e3f9d75",
+          "nodes/N0/leaf/Option.java": "472bf0782578a436239f6c0a4a5e147e4fd1025b698261915743176577216d37",
+          "nodes/N0/leaf/OptionGroup.java": "e61bb3e31e0ef3062f6436428a60bed143054fc443ada07c3ca3e52184e25dd6",
+          "nodes/N0/leaf/OptionValidator.java": "db495bd2f781e04393442d47a84b0320ee73d711533db15dbf37430a08374885",
+          "nodes/N0/leaf/Options.java": "9723aeeba97e117003dba4713ecdaa3288e7ca248d65efe0facd2ee6216f7aee",
+          "nodes/N0/leaf/Parser.java": "548963d5f1d27e2bb30de4fb76273627620e2d033eaf6130fd7611db9f93230b",
+          "nodes/N0/leaf/PatternOptionBuilder.java": "987accd3e9338e71fb843bb40443398c5ed42f5b707fb513d7f63d97fe4cd958",
+          "nodes/N0/leaf/PosixParser.java": "69ada546a66d73f24a2fc5f3b11d05c24d5a3dc49faedb191f80a7816459df78",
+          "nodes/N0/leaf/Required.java": "9770eadb02dcbce72e9953a4f9de2858342be9292c1ad6c03f483e3f41a29b5c",
+          "nodes/N0/leaf/Tokens.java": "ec265548cdc941238d21326ad9f23ecc95a408d89a044dcc7f615995593c1331",
+          "nodes/N0/leaf/Util.java": "b48608db55abf02a9eb28b2f0cfcb8353c49e3c65061a838c9d3d1afceb452c8"
+        },
+        "sources": [
+          "nodes/N0/leaf/DefaultParser.java",
+          "nodes/N0/leaf/Defaults.java",
+          "nodes/N0/leaf/GnuParser.java",
+          "nodes/N0/leaf/HelpFormatter.java",
+          "nodes/N0/leaf/Option.java",
+          "nodes/N0/leaf/OptionGroup.java",
+          "nodes/N0/leaf/OptionValidator.java",
+          "nodes/N0/leaf/Options.java",
+          "nodes/N0/leaf/Parser.java",
+          "nodes/N0/leaf/PatternOptionBuilder.java",
+          "nodes/N0/leaf/PosixParser.java",
+          "nodes/N0/leaf/Required.java",
+          "nodes/N0/leaf/Tokens.java",
+          "nodes/N0/leaf/Util.java"
+        ]
       },
       "interface": [
         "org.apache.commons.cli.BasicParser.flatten(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Z)[Ljava/lang/String;",
@@ -220,17 +235,7 @@
         "org.apache.commons.cli.TypeHandler.createValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"
       ],
       "parent": null,
-      "split": {
-        "children": [
-          "N1",
-          "N2",
-          "N3",
-          "N7"
-        ],
-        "digest": "0b4efeb8acdad22ff868b9d2d3fc4dbe784fffcd425dfabb8feb33610f10d7f0",
-        "proposal": "nodes/N0/records/f6124c10f45166f3"
-      },
-      "status": "frozen"
+      "status": "leaf"
     },
     "N1": {
       "contract": {
@@ -265,7 +270,11 @@
         "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;"
       ],
       "parent": "N0",
-      "status": "leaf"
+      "retired_obligations": [
+        "contract:N1:837616f2949e"
+      ],
+      "status": "withdrawn",
+      "withdrawn_from": "leaf"
     },
     "N10": {
       "contract": {
@@ -300,7 +309,11 @@
         "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
       ],
       "parent": "N7",
-      "status": "leaf"
+      "retired_obligations": [
+        "contract:N10:57dfce19545e"
+      ],
+      "status": "withdrawn",
+      "withdrawn_from": "leaf"
     },
     "N2": {
       "contract": {
@@ -334,7 +347,11 @@
         "org.apache.commons.cli.Patterns.isCode(C)Z"
       ],
       "parent": "N0",
-      "status": "leaf"
+      "retired_obligations": [
+        "contract:N2:f08fa0af53df"
+      ],
+      "status": "withdrawn",
+      "withdrawn_from": "leaf"
     },
     "N3": {
       "contract": {
@@ -468,6 +485,10 @@
         "org.apache.commons.cli.TypeHandler.createValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;"
       ],
       "parent": "N0",
+      "retired_obligations": [
+        "composition:N3:4c287af1ba3b",
+        "realizability:N3:b8a336b0054c"
+      ],
       "split": {
         "children": [
           "N4",
@@ -477,7 +498,8 @@
         "digest": "7b6c513a9b9cbcfa9a43708c8ef3ebc31ff761e3c53b73c0a8403bb6d7b9294d",
         "proposal": "nodes/N3/records/e21cb825f0d3c5bb"
       },
-      "status": "frozen"
+      "status": "withdrawn",
+      "withdrawn_from": "frozen"
     },
     "N4": {
       "contract": {
@@ -516,7 +538,11 @@
         "org.apache.commons.cli.Tokens.isJavaProperty(Lorg/apache/commons/cli/Options;Ljava/lang/String;)Z"
       ],
       "parent": "N3",
-      "status": "leaf"
+      "retired_obligations": [
+        "contract:N4:7cc0f938d1d2"
+      ],
+      "status": "withdrawn",
+      "withdrawn_from": "leaf"
     },
     "N5": {
       "contract": {
@@ -554,7 +580,11 @@
         "org.apache.commons.cli.Required.selected(Lorg/apache/commons/cli/OptionGroup;)Z"
       ],
       "parent": "N3",
-      "status": "leaf"
+      "retired_obligations": [
+        "contract:N5:ddbe3a6be04d"
+      ],
+      "status": "withdrawn",
+      "withdrawn_from": "leaf"
     },
     "N6": {
       "contract": {
@@ -591,7 +621,11 @@
         "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;"
       ],
       "parent": "N3",
-      "status": "leaf"
+      "retired_obligations": [
+        "contract:N6:1f36c8238023"
+      ],
+      "status": "withdrawn",
+      "withdrawn_from": "leaf"
     },
     "N7": {
       "contract": {
@@ -693,6 +727,10 @@
         "org.apache.commons.cli.HelpFormatter.setWidth(I)V"
       ],
       "parent": "N0",
+      "retired_obligations": [
+        "composition:N7:8c581734392f",
+        "realizability:N7:b8a336b0054c"
+      ],
       "split": {
         "children": [
           "N10",
@@ -702,7 +740,8 @@
         "digest": "27bcbf8d368bc1de457d0a5ffbe009bb72cc275bc5f0576c32e2eb58b41a1302",
         "proposal": "nodes/N7/records/a46f1b2e4f65d833"
       },
-      "status": "frozen"
+      "status": "withdrawn",
+      "withdrawn_from": "frozen"
     },
     "N8": {
       "contract": {
@@ -740,7 +779,11 @@
         "org.apache.commons.cli.Wrap.rtrim(Ljava/lang/String;)Ljava/lang/String;"
       ],
       "parent": "N7",
-      "status": "leaf"
+      "retired_obligations": [
+        "contract:N8:0f60d7e62607"
+      ],
+      "status": "withdrawn",
+      "withdrawn_from": "leaf"
     },
     "N9": {
       "contract": {
@@ -777,7 +820,11 @@
         "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
       ],
       "parent": "N7",
-      "status": "leaf"
+      "retired_obligations": [
+        "contract:N9:9785cda737c8"
+      ],
+      "status": "withdrawn",
+      "withdrawn_from": "leaf"
     }
   },
   "seed": 20261208
