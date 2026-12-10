@@ -2983,3 +2983,66 @@ A method reference's target appears only among the bootstrap's arguments. Every 
 there counts as a reference, so `Old::m` is checked like a call to `Old.m`. Any other bootstrap
 is still refused. Whether jvm2lean's model runs such code is not assumed: the model gate runs it
 and grades what it can.
+
+### 17.14 Measurable architecture: source and class-graph measures as goals
+
+Andras asked for measurable architecture improvements, as a bar for each incremental step too.
+A thread ran outside tools (SonarQube, PMD, Checkstyle, SpotBugs, CK, jdeps) on Commons CLI 1.4,
+the assembled run and the refactored trees (`measurements/commons-cli`). None of those tools may
+be built into architect (MIT or Apache-2.0 only). Their measures that carried the signal are
+reimplemented in `structure.py`, with no new dependency.
+
+Per method, from the source, through the JDK's own compiler API (`com.sun.source`, in the JDK
+architect already runs; `architect/suite/Structure.java`):
+
+* **NPath** (Nejmeh), counted as PMD's NPathComplexity rule counts it: the number of acyclic
+  paths. It multiplies along a sequence, so it exposes methods that combine many independent
+  decisions. try, catch and finally add up; the bodies of lambdas and anonymous classes in a
+  statement are multiplied in.
+* **Cognitive complexity** (SonarSource, white paper 1.7): breaks in linear flow, weighted by
+  nesting. Direct recursion counts, as Sonar's Java analyzer counts it.
+* **Statements**: executable statements, a method's length.
+
+Lambdas, anonymous and local classes count toward the member that contains them. Initializer
+blocks and field initializers count toward `<clinit>` or toward every constructor that does not
+call `this(...)`, where javac puts them. When the sources do not resolve against the classpath
+(a missing library), nothing is measured and the gate reports an error: a member that cannot be
+named as the bytecode names it would otherwise drop out of the measures unseen.
+
+Over the live top-level classes, from bytecode:
+
+* **class-to-class dependencies**;
+* **propagation cost** (MacCormack et al.): the share of class pairs where a change can reach
+  from one to the other;
+* **NCCD** (Lakos), reported only;
+* the **worst class's WMC and RFC** (architecture.ck).
+
+Checked against the outside tools on Commons CLI 1.4 and the refactored tree, they agree. Worst
+NPath is 774 and 36, and total cognitive complexity is 481 and 387, as PMD and SonarQube report.
+Propagation cost (33.5% and 32.3%) and NCCD (1.97 and 2.08) match the jdeps-based figures. The
+dependency count differs from jdeps in level (56 against 61 for 1.4) but moves the same way
+(+23%). WMC and RFC are architect's bytecode CK, which folds nested classes into their top-level
+class, so they run higher than CK's source-level numbers.
+
+**Goals.** `npath_max`, `cognitive_max`, `cognitive` (total), `longest_method`, `class_deps`,
+`propagation_cost`, `wmc_max` and `rfc_max` are design goals. Their default budget is the
+original's value, so by default a design must be no worse than the original on each. Gate target
+holds every split and leaf to the method goals and `wmc_max` like any other goal: a met goal must
+stay met, and an unmet one may not get worse. A split moves through states where total cognitive
+complexity, dependencies, propagation cost and the response set rise: it adds glue and child
+classes while the old code is still live, and the leaves bring them down. So those four are held
+at the end of every improvement round, against its start, and by `done`, against their budgets,
+not at every single step. Every step's gate result still records them, so a step that raises
+them is visible. `propagation_cost` is a share, so adding small classes lowers it; read it with
+`classes` and `class_deps`. The class-graph goals are the counterweight to extraction. An extraction
+that lowers method complexity by adding classes and dependencies shows up in `class_deps` and
+`propagation_cost`. `exempt` applies to the method goals. `audit`, `architect report` (REPORT.md's
+Measures table) and the goals' details name the worst methods and classes.
+
+On the committed Commons CLI run, `audit` shows the trade the rounds could not see:
+
+* NPath improved from 774 to 360.
+* Propagation cost improved from 33.5% to 25.5%.
+* Total cognitive complexity got worse, from 481 to 500.
+* Class dependencies got worse, from 56 to 86.
+

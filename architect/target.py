@@ -32,6 +32,13 @@ Goals (all computed by quality.py and architecture.py from class files, nothing 
                    an observer and have no stated reason (unbound)          <= 0
   modules          dependencies between the target's modules that its
                    `may_use` does not allow, and live classes in no module  <= 0
+  npath_max        the worst live method's NPath (structure.py, source)  <= original
+  cognitive_max    the worst live method's cognitive complexity            <= original
+  cognitive        total cognitive complexity of live methods              <= original
+  longest_method   the most statements in one live method                  <= original
+  class_deps       dependencies between live top-level classes             <= original
+  propagation_cost share of class pairs a change can propagate between     <= original
+  wmc_max, rfc_max the worst live class's WMC and RFC (CK, bytecode)       <= original
   thin_entries     entries of roots added since the target with fewer than
                    `min_nonfree` admitted cases whose outcome is pinned      <= 0
   free_heavy       such entries where more than `max_free_share` of the
@@ -60,16 +67,27 @@ import os
 
 from architect import architecture, canon, concerns, quality
 
-VERSION = "target-2"
+VERSION = "target-3"
 CODE = __import__("hashlib").sha256(open(__file__, "rb").read()).hexdigest()[:12] + quality.CODE   # caches follow the code
 DESIGN_GOALS = ("live_cc", "max_cc", "classes", "forwarders", "clone_groups", "lcom4_over_1", "old_live_cc",
-                "entries_costlier", "api_removed", "hooks_bypassed", "modules")
+                "entries_costlier", "api_removed", "hooks_bypassed", "modules",
+                # §17.14: source measures of methods and the class graph
+                "npath_max", "cognitive_max", "cognitive", "longest_method", "class_deps", "propagation_cost",
+                "wmc_max", "rfc_max")
+STRUCTURE_GOALS = ("npath_max", "cognitive_max", "cognitive", "longest_method")
+GRAPH_GOALS = ("class_deps", "propagation_cost", "wmc_max", "rfc_max")
+# goals a split moves through on its way: it adds glue and child classes while the old code it
+# routes through is still live, so dependencies, totals and response sets rise before the
+# leaves bring them down. Gate target holds them at the end of an improvement round (against
+# its start) and `done` holds them to their budgets; single steps are not held to them.
+ROUND_GOALS = ("cognitive", "class_deps", "propagation_cost", "rfc_max")
 GOALS = DESIGN_GOALS + ("api_unbound", "thin_entries", "free_heavy")
 DEFAULTS = {"live_cc": "original", "max_cc": "original", "classes": None, "forwarders": 0, "clone_groups": 0,
             "lcom4_over_1": "original", "old_live_cc": 0, "entries_costlier": 0, "api_removed": 0, "hooks_bypassed": 0,
-            "api_unbound": 0, "modules": 0, "thin_entries": 0, "free_heavy": 0}
+            "api_unbound": 0, "modules": 0, "thin_entries": 0, "free_heavy": 0,
+            **{k: "original" for k in STRUCTURE_GOALS + GRAPH_GOALS}}
 # goals whose budget may be "original": those the original program has a value for
-ORIGINAL_OK = ("live_cc", "max_cc", "classes", "forwarders", "clone_groups", "lcom4_over_1")
+ORIGINAL_OK = ("live_cc", "max_cc", "classes", "forwarders", "clone_groups", "lcom4_over_1") + STRUCTURE_GOALS + GRAPH_GOALS
 KEYS = {"version", "_doc", "budgets", "entry_growth", "keep_old", "drop_api", "unbound", "modules",
         "min_nonfree", "max_free_share", "free_ok", "rounds", "tests", "unsupported", "min_kill", "min_oracle_kill",
         "adequacy_sample", "differential_seeds", "test_libs", "exempt", "round_margin", "negative_control"}
@@ -277,10 +295,21 @@ def _match(name, patterns):
 
 # ---------------------------------------------------------------- goals
 
-def measures(cache, orig_dir, hybrid_dir, tree, entries, recompile, t):
-    """Everything the design goals read, for one hybrid."""
+def measures(cache, orig_dir, hybrid_dir, tree, entries, recompile, t, sources=None):
+    """Everything the design goals read, for one hybrid. `sources`: (the original's source
+    files, the hybrid's, the jar to attribute them against) for the source measures; without
+    them those goals are left out."""
     excluded = sorted(t.get("drop_api", {}))
     o, n, m = quality.of_hybrid(cache, orig_dir, hybrid_dir, tree, recompile, excluded)
+    st = None
+    if sources is not None:
+        from architect import structure
+        of, nf, jar = sources
+        ex = set(t.get("exempt", {}))
+        orows = structure.methods(structure.match(structure.measure(cache, of, jar), set(o["live"])), set(o["live"]))
+        nrows = structure.methods(structure.match(structure.measure(cache, nf, jar), set(n["live"])), set(n["live"]))
+        st = {"orig": structure.summary(orows), "now": structure.summary(nrows, ex),
+              "rows": [r for r in nrows if r[3] not in ex]}
     per = _entry_costs(m, entries)
     keep = t.get("keep_old", [])
     alive = set(quality.live(m.ix, sorted(set(n["api_methods"]) - set(_expand(excluded, n["api_methods"])))))
@@ -293,7 +322,7 @@ def measures(cache, orig_dir, hybrid_dir, tree, entries, recompile, t):
             continue           # exceptions are data carriers; the API keeps their classes as they are
         old_live.append(mid)
     oc = sum(m.cc.get(concerns.split_mid(x)[0], {}).get(concerns.split_mid(x)[1], [1, 0])[0] for x in old_live)
-    return {"orig": o, "now": n, "entries": per, "old_live": old_live, "old_live_cc": oc,
+    return {"orig": o, "now": n, "entries": per, "old_live": old_live, "old_live_cc": oc, "structure": st,
             "modules": _modules(m, alive, t.get("modules", {}))}
 
 
@@ -416,6 +445,19 @@ def design_values(t, ms, boundary):
         "hooks_bypassed": (len(n.get("bypassed_hooks", [])), budget("hooks_bypassed", None), n.get("bypassed_hooks", [])),
         "modules": (len(ms["modules"]), budget("modules", None), ms["modules"]),
     }
+    st = ms.get("structure")
+    if st is not None:
+        rows = st["rows"]
+        for k, col in (("npath_max", 0), ("cognitive_max", 1), ("longest_method", 2)):
+            worst = sorted(rows, key=lambda r: (-r[col], r[3]))[:20]
+            out[k] = (st["now"][k], budget(k, st["orig"][k]), [f"{r[3]} ({r[col]})" for r in worst if r[col]][:20])
+        out["cognitive"] = (st["now"]["cognitive"], budget("cognitive", st["orig"]["cognitive"]), [])
+    if "graph" in n and "graph" in o:
+        g, go = n["graph"], o["graph"]
+        out["class_deps"] = (g["class_deps"], budget("class_deps", go["class_deps"]), [])
+        out["propagation_cost"] = (g["propagation_cost"], budget("propagation_cost", go["propagation_cost"]), [])
+        out["wmc_max"] = (n["wmc_max"][0], budget("wmc_max", o["wmc_max"][0]), [n["wmc_max"][1]] if n["wmc_max"][1] else [])
+        out["rfc_max"] = (n["rfc_max"][0], budget("rfc_max", o["rfc_max"][0]), [n["rfc_max"][1]] if n["rfc_max"][1] else [])
     bound = set(boundary.get("entries", [])) | set(boundary.get("observers", []))
     unbound = sorted(x for x in o["api_methods"] + o["api_fields"] if x not in bound
                      and not _match(x, t.get("unbound", {})) and not _match(x, t.get("drop_api", {})))
@@ -445,7 +487,7 @@ def gap(gs):
     return round(sum(g["over"] / max(g["budget"] or 0, 1) for g in gs if not g["met"]), 6)
 
 
-def ratchet(before, after, margin=None, start=None):
+def ratchet(before, after, margin=None, start=None, skip=()):
     """Goals a step makes worse: a met goal that is no longer met, or an unmet goal that
     moves further from its budget (its value rises, or stays and its summed excess rises).
     `margin` ({goal: share}, the target's round_margin) with `start` ({goal: value} when the
@@ -463,7 +505,7 @@ def ratchet(before, after, margin=None, start=None):
     b = {g["goal"]: g for g in before}
     for g in after:
         x = b.get(g["goal"])
-        if x is None or g["goal"] not in DESIGN_GOALS:
+        if x is None or g["goal"] not in DESIGN_GOALS or g["goal"] in skip:
             continue
         if x["met"] and not g["met"]:
             out.append(f"target: {g['goal']} was within its budget ({x['value']} <= {g['budget']}), now {g['value']}"

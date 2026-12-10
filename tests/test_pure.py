@@ -1427,6 +1427,60 @@ public class New {
                          "pass")
 
 
+class Structure(unittest.TestCase):
+    """§17.14: NPath (as PMD counts it), cognitive complexity (SonarSource) and statements per
+    method from the source, with the JDK's compiler API; and the class graph's measures."""
+
+    def test_source_measures(self):
+        from architect import structure
+        d = tempfile.mkdtemp(prefix="architect-structure-")
+        self.addCleanup(shutil.rmtree, d, True)
+        src = os.path.join(d, "p", "S1.java")
+        os.makedirs(os.path.dirname(src))
+        with open(src, "w") as f:
+            f.write("""package p;
+public class S1 {
+    int a(int x) { if (x > 0 && x < 9 || x == 20) { return 1; } else if (x < -5) { for (int i = 0; i < x; i++) { if (i == 3) return 2; } } return x > 2 ? 1 : 0; }
+    class In { In(String s) { } java.util.List<String> g(java.util.List<? extends Number> l, int[][] q) { Runnable r = () -> { if (q == null) return; }; return null; } }
+    static { int k = 1; }
+    int fact(int n) { return n <= 1 ? 1 : n * fact(n - 1); }
+    int f = System.nanoTime() > 0 ? 1 : 2;
+}
+""")
+        m = structure.measure(os.path.join(d, "cache"), [src], "")
+        self.assertEqual(m["p.S1.a(I)I"], [14, 10, 8])         # the loop variable is no statement
+        self.assertEqual(m["p.S1.fact(I)I"][:2], [2, 2])                      # a ternary and recursion
+        self.assertEqual(m["p.S1$In.g(Ljava/util/List;[[I)Ljava/util/List;"][:2], [2, 2])   # if in a lambda: its paths and nesting
+        self.assertEqual(m["p.S1.<init>()V"][:2], [2, 1])              # the field initializer's ternary runs in the constructor
+        self.assertIn("p.S1.<clinit>()V", m)
+        # an inner class's constructor takes the outer instance first in bytecode
+        got = structure.match(m, {"p.S1$In.<init>(Lp/S1;Ljava/lang/String;)V", "p.S1.a(I)I"})
+        self.assertIn("p.S1$In.<init>(Lp/S1;Ljava/lang/String;)V", got)
+        self.assertEqual(structure.overlay(d), {"p/S1.java": src})
+        rows = structure.methods(m, set(m))
+        self.assertEqual(structure.summary(rows)["npath_max"], 14)
+        ex = structure.summary(rows, exempt={"p.S1.a(I)I"})
+        self.assertLess(ex["npath_max"], 14)
+        self.assertEqual(ex["cognitive"], structure.summary(rows)["cognitive"])    # an exemption is not free
+        # an exactly measured overload is never given another's numbers
+        self.assertEqual(structure.match({"p.A.f(IJ)V": [1, 0, 0], "p.A.f(J)V": [99, 9, 9]}, {"p.A.f(IJ)V"}),
+                         {"p.A.f(IJ)V": [1, 0, 0]})
+        # sources that do not resolve are refused, not measured in part
+        bad = os.path.join(d, "q", "B.java")
+        os.makedirs(os.path.dirname(bad))
+        with open(bad, "w") as f:
+            f.write("package q; class B { void m(Missing x) { } }")
+        with self.assertRaises(hotspot.GateError):
+            structure.measure(os.path.join(d, "cache"), [bad], "")
+
+    def test_graph(self):
+        from architect import structure
+        g = structure.graph({"a": {"b"}, "b": {"c"}, "c": set()})
+        self.assertEqual(g["class_deps"], 2)
+        self.assertEqual(g["propagation_cost"], round(100 * 6 / 9, 1))       # a reaches 3, b 2, c 1
+        self.assertEqual(structure.graph({})["class_deps"], 0)
+
+
 class Perturb(unittest.TestCase):
     """treecheck: perturbed arguments and how they are shown."""
 

@@ -486,9 +486,8 @@ def check_tree(run, d, target_file=None):
             raw = canon.load(target_file)
             probs = target.validate(raw)
             new = target.normalized(raw)
-            o0, _, _ = quality.of_hybrid(run.cache, ins["classes"], None, {"nodes": {}}, machine.recompiled(run, ins))
-            probs += target.looser(t, new, quality.summary(o0)) if t else \
-                target.looser(target.normalized({}), new, quality.summary(o0), first=True)
+            _, osum = machine.original_summary(run, ins)
+            probs += target.looser(t, new, osum) if t else target.looser(target.normalized({}), new, osum, first=True)
             if probs:
                 raise machine.Rejected("target", probs)
             t, rel = new, os.path.abspath(target_file)
@@ -542,8 +541,11 @@ def check_tree(run, d, target_file=None):
                 if t.get(k) is not None and (adq[rate] or 0) < t[k]:
                     problems.append(f"{rate} {adq[rate]} of the roots is below the target's {k} {t[k]} "
                                     f"({len(adq['survivors'])} surviving mutants: add cases in a wave)")
-        so = quality.summary(o)
-        sn = quality.summary(ms)
+        from architect import structure
+        _, so = machine.original_summary(run, ins)
+        tf = sorted(structure.overlay(os.path.join(d, SRC)).values())
+        sn = {**quality.summary(ms), **structure.summary(structure.methods(
+            structure.match(structure.measure(run.cache, tf, ins["jar"]), set(ms["live"])), set(ms["live"])))}
         return {"result": "pass" if not problems else "fail", "problems": problems, "target": rel,
                 "roots": per_root, "failing": failing, "compare_with_original": cmp,
                 "measures": {"original": so, "tree": sn}, "api_removed": removed_api, "hooks_bypassed": hooks,

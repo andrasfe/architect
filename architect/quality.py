@@ -28,7 +28,7 @@ from architect import architecture, canon, concerns
 VERSION = "quality-1"
 # caches follow the code: this module and the ones whose index, closures and complexity it reads
 CODE = __import__("hashlib").sha256(b"".join(open(__import__("os").path.join(__import__("os").path.dirname(__file__), f), "rb").read()
-                                             for f in ("quality.py", "architecture.py", "concerns.py", "hotspot.py"))).hexdigest()[:12]
+                                             for f in ("quality.py", "architecture.py", "concerns.py", "hotspot.py", "structure.py", "suite/Structure.java"))).hexdigest()[:12]
 
 # Methods the JDK calls on a program's objects: reachable whenever their class is, whatever
 # the API says (toString through string concatenation, compareTo through sorting, ...).
@@ -319,6 +319,18 @@ def measure(ix, cc, code_of, access, excluded=()):
         if ix[c]["kind"] != "interface" and any("static" not in fl for fl, _ in ix[c]["fields"].values()):
             lc[c] = lcom4(ix, c)
     cl = clones(code_of, alive)
+    # the class graph of the live top-level classes (structure.py): dependencies, how far a
+    # change propagates, and the worst class by CK's WMC and RFC
+    from architect import structure
+    deps = {t: set() for t in live_classes}
+    for c in program:
+        t = architecture.top(c)
+        if t in deps:
+            for used in architecture.class_refs(ix, c).values():
+                deps[t] |= {architecture.top(u) for u in used if architecture.top(u) in deps and architecture.top(u) != t}
+    ckm = architecture.ck(ix, cc, live_classes)
+    wmc = max(((v["wmc"], t) for t, v in ckm.items()), default=(0, None))
+    rfc = max(((v["rfc"], t) for t, v in ckm.items()), default=(0, None))
     return {
         "api": len(a["methods"]) + len(a["fields"]),
         "api_methods": sorted(a["methods"]), "api_fields": sorted(a["fields"]),
@@ -332,6 +344,8 @@ def measure(ix, cc, code_of, access, excluded=()):
         "forwarders": fwd,
         "lcom4": {"max": max(lc.values()) if lc else 0, "over_1": sorted(c for c, v in lc.items() if v > 1)},
         "clones": cl, "cloned_methods": sum(len(g) for g in cl),
+        "graph": structure.graph(deps), "wmc_max": [wmc[0], wmc[1]], "rfc_max": [rfc[0], rfc[1]],
+        "live": sorted(alive),
     }
 
 
@@ -406,4 +420,6 @@ def summary(x):
             "dead_methods": len(x["dead_methods"]), "dead_classes": len(x["dead_classes"]),
             "forwarders": len(x["forwarders"]), "lcom4_max": x["lcom4"]["max"],
             "lcom4_over_1": len(x["lcom4"]["over_1"]), "clone_groups": len(x["clones"]),
-            "cloned_methods": x["cloned_methods"], "live_methods": x["live_methods"]}
+            "cloned_methods": x["cloned_methods"], "live_methods": x["live_methods"],
+            **({"class_deps": x["graph"]["class_deps"], "propagation_cost": x["graph"]["propagation_cost"],
+                "nccd": x["graph"]["nccd"], "wmc_max": x["wmc_max"][0], "rfc_max": x["rfc_max"][0]} if "graph" in x else {})}

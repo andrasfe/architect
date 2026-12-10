@@ -52,9 +52,12 @@ fails if it differs. Cite numbers from here, never by hand.
 | measure | original | tree |
 |---|---:|---:|
 | api | 253 | 253 |
+| class_deps | 56 | 69 |
 | classes | 22 | 25 |
 | clone_groups | 0 | 0 |
 | cloned_methods | 0 | 0 |
+| cognitive | 481 | 387 |
+| cognitive_max | 32 | 11 |
 | dead_classes | 0 | 0 |
 | dead_methods | 2 | 5 |
 | forwarders | 1 | 1 |
@@ -62,4 +65,12 @@ fails if it differs. Cite numbers from here, never by hand.
 | lcom4_over_1 | 7 | 7 |
 | live_cc | 669 | 626 |
 | live_methods | 282 | 304 |
+| longest_method | 36 | 23 |
 | max_cc | 31 | 10 |
+| measured_methods | 266 | 286 |
+| nccd | 1.97 | 2.08 |
+| npath_max | 774 | 36 |
+| npath_over_200 | 3 | 0 |
+| propagation_cost | 33.5 | 32.3 |
+| rfc_max | 131 | 142 |
+| wmc_max | 119 | 117 |

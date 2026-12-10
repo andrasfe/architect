@@ -2129,9 +2129,9 @@ def _architecture(run, ins, tree, classes, g, split=None, node=None):
             # against the vetoed code whose numbers the review rejected (§17.13)
             began = [dict(x, value=start[x["goal"]], met=x["budget"] is None or start[x["goal"]] <= x["budget"])
                      for x in ga if x["goal"] in start]
-            bad = target.ratchet(began, ga, t.get("round_margin"), start)
+            bad = target.ratchet(began, ga, t.get("round_margin"), start, skip=target.ROUND_GOALS)
         else:
-            bad = target.ratchet(gb, ga, t.get("round_margin"), start)
+            bad = target.ratchet(gb, ga, t.get("round_margin"), start, skip=target.ROUND_GOALS)
         if start is not None and not any(v["status"] == "open" for v in tree["nodes"].values()):
             # this step closes an improvement round: no goal may end worse than it began
             began = [dict(x, value=start[x["goal"]], met=x["budget"] is None or start[x["goal"]] <= x["budget"])
@@ -2869,10 +2869,34 @@ def _goals(run, ins, tree, classes, t):
     p = os.path.join(run.cache, "target", key + ".json")
     if os.path.exists(p):
         return canon.load(p)
-    ms = target.measures(run.cache, ins["classes"], classes, tree, run.boundary()["entries"], recompiled(run, ins), t)
+    ms = target.measures(run.cache, ins["classes"], classes, tree, run.boundary()["entries"], recompiled(run, ins), t,
+                         sources_of(run, ins, tree, classes))
     out = target.goals(target.design_values(t, ms, run.boundary()))
     canon.dump(p, out)
     return out
+
+
+def sources_of(run, ins, tree, classes):
+    """(the original's source files, the hybrid's, the original jar) for the source measures
+    (structure.py, §17.14): the hybrid's sources are the original's, with the classes its glue
+    rewrote (as compiled, next to the hybrid's classes) and the new sources of its nodes laid
+    over them."""
+    from architect import structure
+    orig = structure.overlay(ins["sources"])
+    rewritten = os.path.join(os.path.dirname(classes), "src")
+    now = structure.overlay(ins["sources"], rewritten if os.path.isdir(rewritten) else None,
+                            _plan(run, tree)["sources"])
+    return sorted(orig.values()), sorted(now.values()), ins["jar"]
+
+
+def original_summary(run, ins):
+    """The original's values that "original" budgets stand for: quality's and the source
+    measures' (§17.14)."""
+    from architect import structure
+    o, _, _ = target.quality.of_hybrid(run.cache, ins["classes"], None, {"nodes": {}}, recompiled(run, ins))
+    of = sorted(structure.overlay(ins["sources"]).values())
+    rows = structure.methods(structure.match(structure.measure(run.cache, of, ins["jar"]), set(o["live"])), set(o["live"]))
+    return o, {**target.quality.summary(o), **structure.summary(rows)}
 
 
 def entry_counts(run, ins):
@@ -2926,8 +2950,7 @@ def adopt_target(run, path):
     prev = [e for e in run.log_entries() if e["cmd"] == "target"]
     old = target.normalized(canon.load(run.p(prev[-1]["file"]))) if prev else None
     ins = inputs(run)
-    orig, _, _ = target.quality.of_hybrid(run.cache, ins["classes"], None, {"nodes": {}}, recompiled(run, ins))
-    o_sum = target.quality.summary(orig)
+    orig, o_sum = original_summary(run, ins)
     if old is not None:
         loose = target.looser(old, t, o_sum)
         inherited = sorted(_inherited_roots(run))
@@ -3122,8 +3145,8 @@ def audit(run):
     design = _goals(run, ins, tree, classes, t) if classes else []
     covered = _target_entries(run) if rel else run.boundary()["entries"]
     spec, counts = spec_goals(run, ins, t, covered)
-    ms = target.measures(run.cache, ins["classes"], classes, tree, run.boundary()["entries"], recompiled(run, ins), t) \
-        if classes else None
+    ms = target.measures(run.cache, ins["classes"], classes, tree, run.boundary()["entries"], recompiled(run, ins), t,
+                         sources_of(run, ins, tree, classes)) if classes else None
     gs = design + spec
     # the trade-offs of the improvement rounds: every goal that moved since the first round
     # under this target began (a goal can pay for another inside its budget; this shows it)
@@ -3140,7 +3163,8 @@ def audit(run):
             "since_first_round": moved,
             "unmet": [g["goal"] for g in gs if not g["met"]], "entries": counts,
             "spec_covers": len(covered), "boundary_entries": len(run.boundary()["entries"]),
-            "measures": {"original": target.quality.summary(ms["orig"]), "now": target.quality.summary(ms["now"])}
+            "measures": {"original": {**target.quality.summary(ms["orig"]), **(ms["structure"] or {}).get("orig", {})},
+                         "now": {**target.quality.summary(ms["now"]), **(ms["structure"] or {}).get("now", {})}}
             if ms else None}
 
 
