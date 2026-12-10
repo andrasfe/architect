@@ -44,7 +44,7 @@ python3 tools/rounds.py log                        # regenerate ROUNDS.md
 
 | area | 1.4 | now |
 |---|---|---|
-| `DefaultParser` | 700 lines: every token rule as a private method, required-option bookkeeping and default properties inline | a state machine with one dispatch per token, its state still in the protected fields of 1.4. What a token is lives in `Tokens`, the required-option bookkeeping in `Required`, and the rule for default properties in `Defaults`; the last two are shared with `Parser`. |
+| `DefaultParser` | 700 lines: every token rule as a private method, required-option bookkeeping and default properties inline | a state machine with one dispatch per token, its state still in the protected fields of 1.4. Its token rules (what a token is) are grouped in one section, the required-option bookkeeping is in `Required`, and the rule for default properties in `Defaults`; the last two are shared with `Parser`. |
 | `Parser` (Basic, Gnu, Posix) | a parse loop with an "eat the rest" flag; its own copy of the bookkeeping and the defaults rule | one decision per token; it shares `Required` and `Defaults` with `DefaultParser`. |
 | `PosixParser` | keeps the last option of one parse into the next | each `flatten` starts afresh |
 | `PatternOptionBuilder` | the pattern codes listed twice: an `||` chain and a switch | one code table (a code string and a parallel type array) built from its public type constants |
@@ -53,7 +53,6 @@ python3 tools/rounds.py log                        # regenerate ROUNDS.md
 
 New package-private classes:
 
-* `Tokens`: what a token is;
 * `Required`: what a parse still owes the Options;
 * `Defaults`: when a default property applies.
 
@@ -86,7 +85,7 @@ as in 1.4 (`HookEdgeBehaviourTest`).
 * `src/test`: the original 1.4 suite, unchanged.
 * `src/test-new`: the new tests.
   * The `*BehaviourTest`, `LegacyParsersTest` and `ModelTest` classes state public behaviour. They also pass on 1.4 (`tools/new_tests_on_original.sh`), so they pin 1.4's behaviour rather than the refactoring's.
-  * `TokensTest`, `RequiredTest` and `DefaultsTest` test the new parts directly.
+  * `DefaultParserTokenRulesTest`, `RequiredTest` and `DefaultsTest` test the new parts directly.
   * `DefectFixesTest` covers the two fixes above.
 
 Licence: Apache License 2.0, as the original (`LICENSE.txt`, `NOTICE.txt`); it covers the whole tree, `tools/` included.

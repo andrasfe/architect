@@ -24,7 +24,7 @@ import java.util.Properties;
 
 /**
  * Default parser: a state machine with one dispatch per token. What a token is (an option, an
- * argument, a Java property) is decided by the package's token rules; the required options
+ * argument, a Java property) is decided by its token rules (below); the required options
  * and groups, and the defaults given as properties, follow the rules both parsers share.
  * 
  * @version $Id: DefaultParser.java 1783175 2017-02-16 07:52:05Z britter $
@@ -132,7 +132,7 @@ public class DefaultParser implements CommandLineParser
         {
             skipParsing = true;
         }
-        else if (takesValue() && Tokens.isArgument(options, token))
+        else if (takesValue() && isArgument(options, token))
         {
             currentOption.addValueForProcessing(Util.stripLeadingAndTrailingQuotes(token));
         }
@@ -333,12 +333,12 @@ public class DefaultParser implements CommandLineParser
         }
         else
         {
-            final String prefix = Tokens.longPrefix(options, name);
+            final String prefix = longPrefix(options, name);
             if (prefix != null && options.getOption(prefix).acceptsArg())
             {
                 takeWith(options.getOption(prefix), name.substring(prefix.length()));
             }
-            else if (Tokens.isJavaProperty(options, name))
+            else if (isJavaProperty(options, name))
             {
                 takeWith(options.getOption(name.substring(0, 1)), name.substring(1));
             }
@@ -369,7 +369,7 @@ public class DefaultParser implements CommandLineParser
                 handleUnknown(token);
             }
         }
-        else if (Tokens.isJavaProperty(options, name))
+        else if (isJavaProperty(options, name))
         {
             takeWith(options.getOption(name.substring(0, 1)), name.substring(1), value);
         }
@@ -418,5 +418,81 @@ public class DefaultParser implements CommandLineParser
                 return;
             }
         }
+    }
+
+    // ---- token rules: how a token reads against the Options
+
+    /** An argument is a token that is no option of the Options, or a number. */
+    static boolean isArgument(final Options options, final String token)
+    {
+        return !isOption(options, token) || isNumber(token);
+    }
+
+    private static boolean isNumber(final String token)
+    {
+        try
+        {
+            Double.parseDouble(token);
+            return true;
+        }
+        catch (final NumberFormatException e)
+        {
+            return false;
+        }
+    }
+
+    private static boolean isOption(final Options options, final String token)
+    {
+        if (!token.startsWith("-") || token.length() == 1)
+        {
+            return false;
+        }
+        // the token before any '=' (an '=' is never at index 0, since the token starts with "-")
+        final int eq = token.indexOf('=');
+        final String head = eq == -1 ? token : token.substring(0, eq);
+        // a long name or a prefix of one
+        if (!options.getMatchingOptions(head).isEmpty())
+        {
+            return true;
+        }
+        if (!token.startsWith("--") && longPrefix(options, token) != null)
+        {
+            return true;
+        }
+        return isShortOption(options, head.substring(1));
+    }
+
+    /** A short name, or a short name followed by its value (<code>name</code> without the hyphen and any "=value"). */
+    private static boolean isShortOption(final Options options, final String name)
+    {
+        return options.hasShortOption(name) || !name.isEmpty() && options.hasShortOption(name.substring(0, 1));
+    }
+
+    /**
+     * The longest long name, at least two characters long, that the token (without leading
+     * hyphens) starts with and that leaves at least two characters after it; null if none.
+     */
+    static String longPrefix(final Options options, final String token)
+    {
+        final String t = Util.stripLeadingHyphens(token);
+        for (int i = t.length() - 2; i > 1; i--)
+        {
+            final String prefix = t.substring(0, i);
+            if (options.hasLongOption(prefix))
+            {
+                return prefix;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * The token's first character names an option of the Options that takes two or more values
+     * (a Java property such as "Dkey=value"). The token is not empty.
+     */
+    static boolean isJavaProperty(final Options options, final String token)
+    {
+        final Option option = options.getOption(token.substring(0, 1));
+        return option != null && (option.getArgs() >= 2 || option.getArgs() == Option.UNLIMITED_VALUES);
     }
 }

@@ -4,7 +4,7 @@
   ],
   "model_slice": 10,
   "obligations": {
-    "contract:N0:fa2fa8c603a6": {
+    "contract:N0:3364ef49c759": {
       "basis": {},
       "gates": {
         "hotspot": "pass",
@@ -405,6 +405,26 @@
       "grade": "G1",
       "kind": "composition",
       "node": "N7"
+    },
+    "contract:N0:fa2fa8c603a6": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "unavailable"
+      },
+      "grade": "G1",
+      "kind": "contract",
+      "node": "N0",
+      "unverified": {
+        "gap": "G-9",
+        "issues": [
+          "https://github.com/andrasfe/jvm2lean/issues/14"
+        ],
+        "network": [
+          "network:java.net.URL.<init>"
+        ]
+      }
     },
     "contract:N10:57dfce19545e": {
       "basis": {},
