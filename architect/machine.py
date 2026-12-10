@@ -2205,9 +2205,15 @@ def _check_leaf(run, ins, node, p, rel, res):
     sc = node_scan(run, ins, tree, node, classes)
     g["concerns"] = {"version": concerns.VERSION, "concerns": sorted(sc["concerns"]),
                      "network": concerns.network(sc["concerns"])}
-    r = _check_contract_on_hotspot(run, ins, tree, node, classes)
-    g["contract"] = {"hotspot": r, "lean": gates.lean_gate("prove_contract")}
-    if r["status"] == "pass":
+    if tree["nodes"][node]["contract"].get("kind") == "root":
+        # a leaf at the root (§17.12: one in-place leaf for the whole system): its contract is
+        # the roots themselves, which the end-to-end gate below runs on every root case
+        r = {"status": "pass", "per_entry": {}, "vacuous": [], "root": True}
+        g["contract"] = {"hotspot": r, "lean": gates.lean_gate("prove_contract")}
+    else:
+        r = _check_contract_on_hotspot(run, ins, tree, node, classes)
+        g["contract"] = {"hotspot": r, "lean": gates.lean_gate("prove_contract")}
+    if r["status"] == "pass" and not r.get("root"):
         g["contract"]["model"] = _model_node(run, ins, tree, node, classes)
     if r["status"] != "pass":
         raise Rejected("contract", {e: s["counterexamples"] for e, s in r["per_entry"].items() if s["status"] != "pass"} or r["vacuous"])

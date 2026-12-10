@@ -4,217 +4,16 @@
   ],
   "model_slice": 10,
   "obligations": {
-    "composition:N0:6058fe4a2f67": {
-      "basis": {},
-      "gates": {
-        "lean": "unavailable"
-      },
-      "grade": "G1",
-      "kind": "composition",
-      "node": "N0"
-    },
-    "composition:N3:4c287af1ba3b": {
-      "basis": {},
-      "gates": {
-        "lean": "unavailable"
-      },
-      "grade": "G1",
-      "kind": "composition",
-      "node": "N3"
-    },
-    "composition:N7:8c581734392f": {
-      "basis": {},
-      "gates": {
-        "lean": "unavailable"
-      },
-      "grade": "G1",
-      "kind": "composition",
-      "node": "N7"
-    },
-    "contract:N10:57dfce19545e": {
+    "contract:N0:fa2fa8c603a6": {
       "basis": {},
       "gates": {
         "hotspot": "pass",
         "lean": "unavailable",
-        "model": "agree"
+        "model": "unavailable"
       },
       "grade": "G1",
       "kind": "contract",
-      "node": "N10",
-      "unverified": {
-        "gap": "G-9",
-        "issues": [
-          "https://github.com/andrasfe/jvm2lean/issues/14"
-        ],
-        "network": [
-          "network:java.net.URL.<init>"
-        ]
-      }
-    },
-    "contract:N1:837616f2949e": {
-      "basis": {
-        "sample": {
-          "cases": 150,
-          "generator": "nodes/N1/contract/contracts/names.cases.json@7ea895a3e3c8",
-          "seed": 20261208
-        }
-      },
-      "gates": {
-        "hotspot": "pass",
-        "lean": "unavailable",
-        "model": "agree"
-      },
-      "grade": "G2",
-      "kind": "contract",
-      "node": "N1"
-    },
-    "contract:N2:f08fa0af53df": {
-      "basis": {
-        "sample": {
-          "cases": 196,
-          "generator": "nodes/N2/contract/contracts/patterns.cases.json@06c663f53e40",
-          "seed": 20261208
-        }
-      },
-      "gates": {
-        "hotspot": "pass",
-        "lean": "unavailable",
-        "model": "agree"
-      },
-      "grade": "G2",
-      "kind": "contract",
-      "node": "N2"
-    },
-    "contract:N4:7cc0f938d1d2": {
-      "basis": {},
-      "gates": {
-        "hotspot": "pass",
-        "lean": "unavailable",
-        "model": "agree"
-      },
-      "grade": "G1",
-      "kind": "contract",
-      "node": "N4",
-      "unverified": {
-        "gap": "G-9",
-        "issues": [
-          "https://github.com/andrasfe/jvm2lean/issues/14"
-        ],
-        "network": [
-          "network:java.net.URL.<init>"
-        ]
-      }
-    },
-    "contract:N5:ddbe3a6be04d": {
-      "basis": {},
-      "gates": {
-        "hotspot": "pass",
-        "lean": "unavailable",
-        "model": "agree"
-      },
-      "grade": "G1",
-      "kind": "contract",
-      "node": "N5",
-      "unverified": {
-        "gap": "G-9",
-        "issues": [
-          "https://github.com/andrasfe/jvm2lean/issues/14"
-        ],
-        "network": [
-          "network:java.net.URL.<init>"
-        ]
-      }
-    },
-    "contract:N6:1f36c8238023": {
-      "basis": {},
-      "gates": {
-        "hotspot": "pass",
-        "lean": "unavailable",
-        "model": "agree"
-      },
-      "grade": "G1",
-      "kind": "contract",
-      "node": "N6",
-      "unverified": {
-        "gap": "G-9",
-        "issues": [
-          "https://github.com/andrasfe/jvm2lean/issues/14"
-        ],
-        "network": [
-          "network:java.net.URL.<init>"
-        ]
-      }
-    },
-    "contract:N8:0f60d7e62607": {
-      "basis": {},
-      "gates": {
-        "hotspot": "pass",
-        "lean": "unavailable",
-        "model": "agree"
-      },
-      "grade": "G1",
-      "kind": "contract",
-      "node": "N8",
-      "unverified": {
-        "gap": "G-9",
-        "issues": [
-          "https://github.com/andrasfe/jvm2lean/issues/14"
-        ],
-        "network": [
-          "network:java.net.URL.<init>"
-        ]
-      }
-    },
-    "contract:N9:9785cda737c8": {
-      "basis": {},
-      "gates": {
-        "hotspot": "pass",
-        "lean": "unavailable",
-        "model": "agree"
-      },
-      "grade": "G1",
-      "kind": "contract",
-      "node": "N9",
-      "unverified": {
-        "gap": "G-9",
-        "issues": [
-          "https://github.com/andrasfe/jvm2lean/issues/14"
-        ],
-        "network": [
-          "network:java.net.URL.<init>"
-        ]
-      }
-    },
-    "realizability:N3:b8a336b0054c": {
-      "basis": {},
-      "gates": {
-        "hotspot": "pass",
-        "lean": "unavailable",
-        "model": "partial"
-      },
-      "grade": "G1",
-      "kind": "realizability",
-      "node": "N3",
-      "unverified": {
-        "gap": "G-9",
-        "issues": [
-          "https://github.com/andrasfe/jvm2lean/issues/14"
-        ],
-        "network": [
-          "network:java.net.URL.<init>"
-        ]
-      }
-    },
-    "realizability:N7:b8a336b0054c": {
-      "basis": {},
-      "gates": {
-        "hotspot": "pass",
-        "lean": "unavailable",
-        "model": "agree"
-      },
-      "grade": "G1",
-      "kind": "realizability",
-      "node": "N7",
+      "node": "N0",
       "unverified": {
         "gap": "G-9",
         "issues": [
@@ -579,5 +378,227 @@
       "node": "N0"
     }
   },
-  "retired": {}
+  "retired": {
+    "composition:N0:6058fe4a2f67": {
+      "basis": {},
+      "gates": {
+        "lean": "unavailable"
+      },
+      "grade": "G1",
+      "kind": "composition",
+      "node": "N0"
+    },
+    "composition:N3:4c287af1ba3b": {
+      "basis": {},
+      "gates": {
+        "lean": "unavailable"
+      },
+      "grade": "G1",
+      "kind": "composition",
+      "node": "N3"
+    },
+    "composition:N7:8c581734392f": {
+      "basis": {},
+      "gates": {
+        "lean": "unavailable"
+      },
+      "grade": "G1",
+      "kind": "composition",
+      "node": "N7"
+    },
+    "contract:N10:57dfce19545e": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G1",
+      "kind": "contract",
+      "node": "N10",
+      "unverified": {
+        "gap": "G-9",
+        "issues": [
+          "https://github.com/andrasfe/jvm2lean/issues/14"
+        ],
+        "network": [
+          "network:java.net.URL.<init>"
+        ]
+      }
+    },
+    "contract:N1:837616f2949e": {
+      "basis": {
+        "sample": {
+          "cases": 150,
+          "generator": "nodes/N1/contract/contracts/names.cases.json@7ea895a3e3c8",
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "contract",
+      "node": "N1"
+    },
+    "contract:N2:f08fa0af53df": {
+      "basis": {
+        "sample": {
+          "cases": 196,
+          "generator": "nodes/N2/contract/contracts/patterns.cases.json@06c663f53e40",
+          "seed": 20261208
+        }
+      },
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G2",
+      "kind": "contract",
+      "node": "N2"
+    },
+    "contract:N4:7cc0f938d1d2": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G1",
+      "kind": "contract",
+      "node": "N4",
+      "unverified": {
+        "gap": "G-9",
+        "issues": [
+          "https://github.com/andrasfe/jvm2lean/issues/14"
+        ],
+        "network": [
+          "network:java.net.URL.<init>"
+        ]
+      }
+    },
+    "contract:N5:ddbe3a6be04d": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G1",
+      "kind": "contract",
+      "node": "N5",
+      "unverified": {
+        "gap": "G-9",
+        "issues": [
+          "https://github.com/andrasfe/jvm2lean/issues/14"
+        ],
+        "network": [
+          "network:java.net.URL.<init>"
+        ]
+      }
+    },
+    "contract:N6:1f36c8238023": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G1",
+      "kind": "contract",
+      "node": "N6",
+      "unverified": {
+        "gap": "G-9",
+        "issues": [
+          "https://github.com/andrasfe/jvm2lean/issues/14"
+        ],
+        "network": [
+          "network:java.net.URL.<init>"
+        ]
+      }
+    },
+    "contract:N8:0f60d7e62607": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G1",
+      "kind": "contract",
+      "node": "N8",
+      "unverified": {
+        "gap": "G-9",
+        "issues": [
+          "https://github.com/andrasfe/jvm2lean/issues/14"
+        ],
+        "network": [
+          "network:java.net.URL.<init>"
+        ]
+      }
+    },
+    "contract:N9:9785cda737c8": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G1",
+      "kind": "contract",
+      "node": "N9",
+      "unverified": {
+        "gap": "G-9",
+        "issues": [
+          "https://github.com/andrasfe/jvm2lean/issues/14"
+        ],
+        "network": [
+          "network:java.net.URL.<init>"
+        ]
+      }
+    },
+    "realizability:N3:b8a336b0054c": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "partial"
+      },
+      "grade": "G1",
+      "kind": "realizability",
+      "node": "N3",
+      "unverified": {
+        "gap": "G-9",
+        "issues": [
+          "https://github.com/andrasfe/jvm2lean/issues/14"
+        ],
+        "network": [
+          "network:java.net.URL.<init>"
+        ]
+      }
+    },
+    "realizability:N7:b8a336b0054c": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "agree"
+      },
+      "grade": "G1",
+      "kind": "realizability",
+      "node": "N7",
+      "unverified": {
+        "gap": "G-9",
+        "issues": [
+          "https://github.com/andrasfe/jvm2lean/issues/14"
+        ],
+        "network": [
+          "network:java.net.URL.<init>"
+        ]
+      }
+    }
+  }
 }

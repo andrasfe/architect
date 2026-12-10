@@ -1550,3 +1550,37 @@ class MutationSites(unittest.TestCase):
         src = "/** Class doc. */\npublic class Foo {\n  public int a(int x) { return x + 1; }\n  /** B doc. */\n  public int b() { return 2; }\n}\n"
         self.assertIsNone(scaffold.javadoc(src, 3, "a"))
         self.assertEqual(scaffold.javadoc(src, 5, "b"), (4, 4))
+
+
+class ExportInPlace(unittest.TestCase):
+    """assemble.export: an in-place leaf's whole class replaces the original file (§17.12);
+    two new sources with one name, or glue and a leaf on one class, are refused."""
+
+    def _tree(self, d):
+        src = os.path.join(d, "orig", "p")
+        os.makedirs(src)
+        for n in ("A", "B"):
+            with open(os.path.join(src, n + ".java"), "w") as f:
+                f.write(f"package p;\npublic class {n} {{ int x() {{ return 1; }} }}\n")
+        return os.path.join(d, "orig")
+
+    def _new(self, d, name, body):
+        path = os.path.join(d, "new", name + ".java")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as f:
+            f.write(f"package p;\npublic class {name} {{ {body} }}\n")
+        return path
+
+    def test_replace_and_refuse(self):
+        from architect import assemble
+        with tempfile.TemporaryDirectory() as d:
+            orig = self._tree(d)
+            a, c = self._new(d, "A", "int x() { return 2; }"), self._new(d, "C", "")
+            r = assemble.export(None, None, {"rewrites": {}, "sources": [a, c]}, orig, os.path.join(d, "out"))
+            self.assertEqual(r["replaced"], [os.path.join("p", "A.java")])
+            self.assertEqual(r["new"], [os.path.join("p", "C.java")])
+            self.assertEqual(r["original"], [os.path.join("p", "B.java")])
+            with open(os.path.join(d, "out", assemble.SRC, "p", "A.java")) as f:
+                self.assertIn("return 2", f.read())
+            with self.assertRaises(concerns.ScanError):
+                assemble.export(None, None, {"rewrites": {}, "sources": [c, c]}, orig, os.path.join(d, "o2"))

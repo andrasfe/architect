@@ -11,7 +11,7 @@ fails if it differs. Cite numbers from here, never by hand.
 * Root cases: 16904; differences from the original: 0; left open by the roots: 500.
 * The original's test suite: 372 tests in 26 classes; 318 pass on the original, 318 of those pass on the tree.
 * Perturbed root cases (3 seeds, on the 56 entries that reach changed code): 32214; differences: 0; outside the roots' domain: 0; left open: 583; not terminating on both: 0; not run: 0.
-* Negative control: 3 bug(s) planted in the tree's changed code that roots reach, 3 caught by these checks. Changed methods no root reaches: 3 of 79.
+* Negative control: 3 bug(s) planted in the tree's changed code that roots reach, 3 caught by these checks. Changed methods no root reaches: 3 of 78.
 * Published members removed: 0; overridable hooks no longer called: 0; removable dead methods: 0.
 
 ## How much the roots catch (seeded mutants of the original)

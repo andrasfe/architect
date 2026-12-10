@@ -1,0 +1,12 @@
+{
+  "contract": "ef0a12c3739faf45",
+  "lessons": [],
+  "nogoods": [
+    {
+      "digest": "0b4efeb8acdad22ff868b9d2d3fc4dbe784fffcd425dfabb8feb33610f10d7f0",
+      "kind": "cost",
+      "node": "N0",
+      "why": "the evolved clean-tree design (refactored/commons-cli: PR 58, design rounds PR 61) edits inside the original classes, which an extraction split cannot hold; hold it as one in-place leaf (DESIGN.md 17.12)"
+    }
+  ]
+}

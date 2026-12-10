@@ -30,6 +30,10 @@ only if it passed every check (the 1.4 suite, the new tests on the tree and on 1
 numbers accepted (two were undone). The rounds stopped after two rejected steps in a row and a
 review with no MUST or SHOULD finding.
 
+The architect run `runs/commons-cli` holds this design as one in-place leaf at its root
+(DESIGN.md §17.12): `architect assemble` reproduces `src/main/java` byte for byte, and CI checks
+that with `architect assemble refactored/commons-cli --check` (`assembly.json`).
+
 ```sh
 python3 tools/rounds.py measure [DIR]              # goals, gap and worst parts (from the architect root's env)
 python3 tools/rounds.py accept DIR --goal G --why TEXT [--record]   # keep or reject a candidate copy

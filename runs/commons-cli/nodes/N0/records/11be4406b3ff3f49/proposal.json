@@ -1,0 +1,40 @@
+{
+ "kind": "leaf",
+ "rationale": "In-place leaf (DESIGN.md 17.12) holding the evolved design of refactored/commons-cli (PR 58; design rounds in PR 61, ROUNDS.md): the parsers, help formatter and option model edited inside the original classes, plus the package-private Tokens, Required and Defaults. Util and OptionValidator are owned unchanged because the leaf calls them.",
+ "sources": [
+  "DefaultParser.java",
+  "Defaults.java",
+  "GnuParser.java",
+  "HelpFormatter.java",
+  "Option.java",
+  "OptionGroup.java",
+  "OptionValidator.java",
+  "Options.java",
+  "Parser.java",
+  "PatternOptionBuilder.java",
+  "PosixParser.java",
+  "Required.java",
+  "Tokens.java",
+  "Util.java"
+ ],
+ "classes": [
+  "org.apache.commons.cli.DefaultParser",
+  "org.apache.commons.cli.Defaults",
+  "org.apache.commons.cli.GnuParser",
+  "org.apache.commons.cli.HelpFormatter",
+  "org.apache.commons.cli.HelpFormatter$1",
+  "org.apache.commons.cli.HelpFormatter$OptionComparator",
+  "org.apache.commons.cli.Option",
+  "org.apache.commons.cli.Option$1",
+  "org.apache.commons.cli.Option$Builder",
+  "org.apache.commons.cli.OptionGroup",
+  "org.apache.commons.cli.OptionValidator",
+  "org.apache.commons.cli.Options",
+  "org.apache.commons.cli.Parser",
+  "org.apache.commons.cli.PatternOptionBuilder",
+  "org.apache.commons.cli.PosixParser",
+  "org.apache.commons.cli.Required",
+  "org.apache.commons.cli.Tokens",
+  "org.apache.commons.cli.Util"
+ ]
+}

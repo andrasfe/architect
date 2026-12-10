@@ -379,7 +379,7 @@ def cmd_assemble(run, args):
         return _out(args, r, "the tree is what the run assembles" if r["result"] == "same" else
                     "the tree differs from what the run assembles:\n  " + "\n  ".join(r["differences"][:20]),
                     0 if r["result"] == "same" else 20)
-    return _out(args, r, f"assembled {args.out}: {r['files']['original']} original, {r['files']['rewritten']} rewritten, "
+    return _out(args, r, f"assembled {args.out}: {r['files']['original']} original, {r['files']['rewritten']} rewritten, {r['files'].get('replaced', 0)} replaced by in-place leaves, "
                          f"{r['files']['new']} new files; removed {r['removed_methods']} dead methods and "
                          f"{r['removed_classes']} dead classes" + (f"; {len(r['kept_dead'])} dead methods could not be "
                                                                     "removed safely" if r["kept_dead"] else ""), 0)
