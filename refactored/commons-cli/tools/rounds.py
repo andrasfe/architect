@@ -37,7 +37,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, HERE)
 
 import measure as M  # noqa: E402
-from architect import architecture as A, assemble, concerns, machine, quality  # noqa: E402
+from architect import architecture as A, assemble, concerns, machine, quality, structure  # noqa: E402
 from architect.state import Run  # noqa: E402
 
 RUN = os.path.join(ROOT, "runs", "commons-cli")
@@ -67,7 +67,14 @@ def values(run, src):
         c, sig = concerns.split_mid(m)
         methods.append([cc.get(c, {}).get(sig, [1])[0], f"{c.rsplit('.', 1)[1]}.{sig.split('(')[0]}"])
     methods.sort(key=lambda x: (-x[0], x[1]))
+    files = _srcs(src)
+    st = structure.summary(structure.methods(structure.match(structure.measure(run.cache, files, ins["jar"]),
+                                                             set(ms["live"])), set(ms["live"])))
     return {
+        # architect's source and graph measures (structure.py, DESIGN.md 17.14)
+        "npath_max": st["npath_max"], "cognitive_max": st["cognitive_max"], "cognitive": st["cognitive"],
+        "longest_method": st["longest_method"], "class_deps": ms["graph"]["class_deps"],
+        "propagation_cost": ms["graph"]["propagation_cost"], "wmc_max": ms["wmc_max"][0], "rfc_max": ms["rfc_max"][0],
         "entry_cost": sum(tc[e]["cost"] for e in common),
         "entries_costlier": sum(tc[e]["cost"] > oc[e]["cost"] * 1.1 for e in common),
         "live_cc": s["live_cc"], "max_cc": s["max_cc"],
@@ -229,14 +236,15 @@ def cmd_log():
            "review asked for: same checks and ratchet, no progress needed.",
            "The rounds stop after two rejected steps in a row and a design review with no MUST or SHOULD finding.", "",
            ROUND1, "## Rounds 2 onwards", "",
-           "| step | kind | max-CC budget | kept | gap | max CC | live CC | entry cost | change | why rejected |",
-           "|---:|---|---:|---|---|---:|---:|---:|---|---|"]
+           "| step | kind | max-CC budget | kept | gap | max CC | live CC | entry cost | class deps | propagation | max RFC | change | why rejected |",
+           "|---:|---|---:|---|---|---:|---:|---:|---:|---:|---:|---|---|"]
     for i, r in enumerate(rows, 2):
         bud = r.get("budgets", {}).get("max_cc", 10)
         why = "; ".join(x.split(":")[0] if x.startswith("check-tree") else x for x in r["reasons"]).replace("|", "/")
         out.append(f"| {i} | {r.get('kind', 'round')} | {bud} | {'yes' if r['accepted'] else 'no'} | "
                    f"{r['gap'][0]} to {r['gap'][1]} | {r['before']['max_cc']} to {r['after']['max_cc']} | "
-                   f"{r['after']['live_cc']} | {r['after']['entry_cost']} | {r['why'].replace('|', '/')} | {why} |")
+                   f"{r['after']['live_cc']} | {r['after']['entry_cost']} | {r['after'].get('class_deps', '')} | "
+                   f"{r['after'].get('propagation_cost', '')} | {r['after'].get('rfc_max', '')} | {r['why'].replace('|', '/')} | {why} |")
     out += ["", "## Target changes", ""]
     out += [f"* after step {h['after_round']}: max CC {h['max_cc']}. {h['why']}" for h in t.get("history", [])]
     for goal, ms in t.get("exempt", {}).items():

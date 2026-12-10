@@ -9,7 +9,15 @@
   "clone_groups": 0,
   "cycles": "original",
   "hooks_bypassed": 0,
-  "api_removed": 0
+  "api_removed": 0,
+  "npath_max": "original",
+  "cognitive_max": "original",
+  "cognitive": "original",
+  "longest_method": "original",
+  "class_deps": "original",
+  "propagation_cost": "original",
+  "wmc_max": "original",
+  "rfc_max": "original"
  },
  "history": [
   {
@@ -26,6 +34,11 @@
    "after_round": 14,
    "max_cc": 7,
    "why": "every goal met with max_cc 8: tighten to 7 (6 methods at 8)"
+  },
+  {
+   "after_round": 22,
+   "max_cc": 7,
+   "why": "architect PR 65 added source and graph measures (NPath, cognitive complexity, method length, class dependencies, propagation cost, worst-class WMC and RFC); each must be at most 1.4's. Class dependencies (69 vs 56) and the largest response set (HelpFormatter 142 vs 131) are not."
   }
  ],
  "exempt": {
