@@ -3207,13 +3207,18 @@ model. Three pieces change that:
     their recipe where they are first used, and passed again as the same object later.
   * The case's own call comes last.
 
-  A case runs only where this does exactly what architect's harness does, in the same order. If
-  not, it is skipped, with the reason. The model's limits make some cases unexpressible: the
+  A case runs only where the sequence builds and calls in the order architect's harness does.
+  If not, it is skipped, with the reason. The model's limits make some cases unexpressible: the
   result of an instance call used later, an element of a step's array, an object first built
   inside another argument and then used again, and more than one script per case. Others would
   run in a different order or with different effects: a build order that differs from the
-  script's, a step whose result nothing uses, an object argument built before the script, and a
-  recorded call that throws on HotSpot (the harness goes on after it, a sequence stops). A skipped
+  script's, a step whose result nothing uses, and an object argument of the case built before
+  the script or between its steps (the harness runs the whole script at the case's first recorded
+  argument). Also skipped: a script that does not start by making an object of the entry's class
+  on plain values (the harness initialises that class before the script, a sequence where it is
+  first used), and a recorded call that throws on HotSpot (the harness goes on after it, a
+  sequence stops). A case that names a script the process has not registered is refused, never
+  run, so it cannot fail to build on both versions alike and pass unnoticed. A skipped
   case is not covered, so its root stays below G2 until another case covers its entry.
 * **A wave that writes itself.** `architect scaffold DIR --classes C,... --recorded --name W<n>`
   writes a whole wave with nothing left to write by hand. Its entries are the entries `scaffold`
@@ -3222,7 +3227,7 @@ model. Three pieces change that:
   compare each outcome with the original's. A call is kept only where the original runs it to an
   outcome the observers can show, and gives the same outcome in two runs (forwards and reversed);
   the rest are counted by reason. The evidence is each kept entry's Javadoc and the declaration
-  line of each test class. An extension may constrain only new entries (§14), so entries the run
+  line of each test class the recorder ran (it does not record which test made which call). An extension may constrain only new entries (§14), so entries the run
   already has cannot get recorded roots this way. check-tree replays those (§17.15). The same
   rule makes such a wave fit the start of a run, or a run whose root is split, never a run whose
   root is one leaf.
@@ -3231,7 +3236,9 @@ On a copy of the Commons CLI run as it stood before its root became one leaf (PR
 `scaffold --recorded` over CommandLine, Parser, PosixParser and DefaultParser found 13 new
 entries. The tests call one of them, CommandLine.addOption, three times, from scripts that build a
 CommandLine and Options through the public API. `grow` accepted the wave. Root R21 passed on
-HotSpot, and all three cases agreed in jvm2lean's model as sequences, so R21 is G2. In the model
-tests, a scripted case that uses an instance call's result, one whose build order differs from
-the script's, and one whose recorded call throws are each skipped with that reason.
+HotSpot, and all three cases agreed in jvm2lean's model as sequences, so R21 is G2. The model
+tests have a scripted case for each of these skip reasons: one that uses an instance call's
+result, one whose build order differs from the script's, one whose recorded call throws, one
+with a static field's object between two recorded objects, and one whose entry class the script
+does not make first. Each is skipped with its reason.
 

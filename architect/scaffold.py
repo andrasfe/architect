@@ -237,7 +237,8 @@ def recorded(run, classes, out, name, first_root=None, first_evidence=None, forc
     the original runs it through to an outcome the observers can show, the same in two runs;
     the rest are counted by reason. An extension constrains only new entries, so entries the
     run has are not recorded here (check-tree replays those, §17.15). Evidence: each kept
-    entry's Javadoc (as `scaffold` quotes it) and the declaration line of each test class."""
+    entry's Javadoc (as `scaffold` quotes it) and the declaration line of each test class the
+    recorder ran (the recorder does not say which test made which call)."""
     from architect import hotspot, machine, recorder, treecheck
     if os.path.exists(os.path.join(out, "wave.json")) and not force:
         raise machine.Rejected("state", f"{out}/wave.json exists: scaffold writes a new wave (--force overwrites it)")
@@ -325,10 +326,11 @@ def recorded(run, classes, out, name, first_root=None, first_evidence=None, forc
         canon.dump(os.path.join(out, "cases.json"), spec)
         ev_ids = [e["id"] for e in evidence]
         with open(os.path.join(out, "statements", f"{rid}.lean"), "w", encoding="utf-8", newline="\n") as f:
-            f.write(f"/-\nRoot statement {rid} (wave {name}, written by `architect scaffold --recorded`). On every call\n"
-                    "the original's own tests make at the boundary, replayed with the objects the test built (the\n"
-                    "scripts in cases.json), the outcome is the original's. Evidence: the tests that make the calls\n"
-                    f"({', '.join(ev_ids[:3])}{', ...' if len(ev_ids) > 3 else ''}). SKETCH.\n-/\n"
+            f.write(f"/-\nRoot statement {rid} (wave {name}, written by `architect scaffold --recorded`). On each call\n"
+                    "in cases.json, the calls the original's own tests make at this wave's entries that the original\n"
+                    "runs through to an outcome the observers show, replayed with the objects the test built (its\n"
+                    "scripts), the outcome is the original's. Evidence: the entries' Javadoc and the test classes\n"
+                    f"the recorder ran ({', '.join(ev_ids[:3])}{', ...' if len(ev_ids) > 3 else ''}). SKETCH.\n-/\n"
                     "import JVM\n\nnamespace Architect.Roots\nopen JVM\n\n"
                     f"def {rid} : (Env → Program) → Prop := fun Q =>\n"
                     "  ∀ c ∈ RecordedCases, Root c.entry (fun P h args o => args = c.args → OriginalOutcome h args o) Q\n\n"

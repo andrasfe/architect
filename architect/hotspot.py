@@ -626,7 +626,13 @@ def script_ids(cases):
 def scripts_file(cache, cases, extra=None):
     """The harness's scripts file for these cases: the registered scripts they name, then the
     lines of `extra` (a scripts file of recorded calls, §17.15); None if neither."""
-    ids = [i for i in script_ids(cases) if i in SCRIPTS]
+    named = script_ids(cases)
+    have = {x.split("\t", 1)[0] for x in canon.read_text(extra).splitlines() if x} if extra else set()
+    unknown = [i for i in named if i not in SCRIPTS and i not in have]
+    if unknown:
+        # a case would fail to build on every version alike and pass unnoticed: never run it so
+        raise GateError(f"cases name recorded scripts this process does not have: {unknown[:3]}")
+    ids = [i for i in named if i in SCRIPTS]
     if not ids:
         return extra
     lines = [("\t".join([i, str(j)] + list(step))) for i in ids for j, step in enumerate(SCRIPTS[i])]
@@ -651,6 +657,8 @@ def _spec_scripts(spec):
         for st in steps:
             if not isinstance(st, list) or not st or not all(isinstance(x, str) for x in st):
                 raise GateError(f"script {name!r}: a step is [entry or '=', argument...]")
+            if any(x[:1] in "YV" and _YTOK.search(x) for x in st[1:]):
+                raise GateError(f"script {name!r}: a step names another script (use R<j> for this script's steps)")
         steps = [list(st) for st in steps]
         out[name] = script_id(steps)
         SCRIPTS[out[name]] = steps

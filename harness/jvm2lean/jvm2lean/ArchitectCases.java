@@ -355,6 +355,7 @@ public final class ArchitectCases {
         final Harness.Recipe[] made;
         final List<Integer> order = new ArrayList<>();   // steps in the order the sequence runs them
         int tops = 0;
+        boolean finalCall = false, impure = false;    // the case's own call: an object argument seen in it
 
         Builder(List<String[]> steps, String maker, ClassLoader scan, String sid) {
             this.steps = steps;
@@ -407,14 +408,20 @@ public final class ArchitectCases {
         Harness.Recipe topArg(String tok, Class<?> t, boolean inStep) throws Skip, ReflectiveOperationException {
             int j = ref(tok, inStep);
             Harness.Recipe r;
+            if (j >= steps.size()) throw new Skip("a reference to recorded step " + j + ", which the script does not have");
             if (j < 0) {
                 if (tok.startsWith("V") && YTOK.matcher(tok).find()) throw new Skip("a recorded object inside an array argument");
+                if (finalCall && "XKFVG".indexOf(tok.charAt(0)) >= 0) impure = true;
                 r = recipe(named(tok), t);
             } else if (top[j] >= 0) {
                 r = Harness.Recipe.same(top[j], made[j]);
             } else if (nested[j]) {
                 throw new Skip("a recorded object is first built inside another argument and used again");
             } else {
+                // architect's harness runs the whole script at the case's first recorded argument,
+                // before the case's other arguments; here a step first used by the case's call is
+                // built in its place, after any object argument before it
+                if (finalCall && impure) throw new Skip("an object argument of the case would be built between recorded steps");
                 r = built(j, t);
                 top[j] = tops;
             }
@@ -423,9 +430,10 @@ public final class ArchitectCases {
         }
 
         /** An argument inside another one's recipe (a constructor's or static call's). */
-        Harness.Recipe innerArg(String tok, Class<?> t) throws Skip, ReflectiveOperationException {
+        Harness.Recipe innerArg(String tok, Class<?> t, int at) throws Skip, ReflectiveOperationException {
             int j = ref(tok, true);
             if (j < 0) return recipe(named(tok), t);
+            if (j >= at) throw new Skip("a recorded step uses the result of itself or of a later step");
             if (top[j] >= 0 || nested[j]) throw new Skip("a recorded object is used inside another argument after it was built");
             Harness.Recipe r = built(j, t);
             nested[j] = true;
@@ -439,7 +447,7 @@ public final class ArchitectCases {
             Harness.Recipe r;
             if (st[0].equals("=")) {
                 if (st.length != 2) throw new Skip("an = step with " + (st.length - 1) + " arguments");
-                r = innerArg(st[1], t);
+                r = innerArg(st[1], t, j);
             } else {
                 int paren = st[0].indexOf('(');
                 String owner = st[0].substring(0, st[0].lastIndexOf('.', paren));
@@ -448,7 +456,7 @@ public final class ArchitectCases {
                 List<Class<?>> ps = params(desc, scan);
                 if (ps.size() != st.length - 1) throw new Skip("a recorded step has the wrong number of arguments");
                 Harness.Recipe[] as = new Harness.Recipe[ps.size()];
-                for (int i = 0; i < as.length; i++) as[i] = innerArg(st[1 + i], ps.get(i));
+                for (int i = 0; i < as.length; i++) as[i] = innerArg(st[1 + i], ps.get(i), j);
                 String io = owner.replace('.', '/');
                 if (name.equals("<init>")) r = Harness.Recipe.make(io, desc, as);
                 else {
@@ -476,6 +484,9 @@ public final class ArchitectCases {
                 if (!isCall(j)) continue;
                 String[] st = steps.get(j);
                 if (used[j]) throw new Skip("the result of a recorded instance call is used later");
+                for (int i = 1; i < st.length; i++) {
+                    if (ref(st[i], true) >= j) throw new Skip("a recorded step uses the result of itself or of a later step");
+                }
                 call(seq, st[0], java.util.Arrays.copyOfRange(st, 1, st.length), true);
                 order.add(j);
             }
@@ -487,12 +498,28 @@ public final class ArchitectCases {
                 if (k0 == 'Y') seenY = true;
                 else if (!seenY && "XKFVG".indexOf(k0) >= 0) throw new Skip("an argument built before the recorded calls");
             }
+            // architect's harness initialises the entry's class (Class.forName) before the script;
+            // here it would be initialised where the sequence first uses it. They agree when the
+            // script's first step is a constructor or static method of that class on plain values
+            String owner = f[1].substring(0, f[1].lastIndexOf('.', f[1].indexOf('(')));
+            String[] s0 = steps.get(0);
+            boolean first = !s0[0].equals("=")
+                && s0[0].substring(0, s0[0].lastIndexOf('.', s0[0].indexOf('('))).equals(owner) && plainValues(s0)
+                && (s0[0].contains(".<init>(") || isStaticEntry(s0[0]));
+            if (!first) throw new Skip("the entry's class would be initialised later than in architect's harness "
+                + "(the script does not start by making one)");
+            finalCall = true;
             call(seq, f[1], java.util.Arrays.copyOfRange(f, 2, f.length), false);
             if (order.size() < steps.size()) throw new Skip("a recorded step whose result nothing uses");
             for (int j = 0; j < order.size(); j++) {
                 if (order.get(j) != j) throw new Skip("the sequence would run the recorded steps in another order");
             }
             return seq;
+        }
+
+        static boolean plainValues(String[] st) {
+            for (int i = 1; i < st.length; i++) if ("NIJSDZCWBH".indexOf(st[i].charAt(0)) < 0) return false;
+            return true;
         }
 
         void call(Seq seq, String entry, String[] args, boolean inStep) throws Skip, ReflectiveOperationException {

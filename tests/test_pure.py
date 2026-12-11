@@ -1662,6 +1662,10 @@ class ScriptedCases(unittest.TestCase):
             hotspot.generate(bad, 1)
         with self.assertRaises(hotspot.GateError):
             hotspot.generate(dict(self.SPEC, scripts={"a b": [["="]]}), 1)
+        with self.assertRaises(hotspot.GateError):          # a step may not name another script
+            hotspot.generate(dict(self.SPEC, scripts={"a": [["=", "Yb.0"]]}), 1)
+        with self.assertRaises(hotspot.GateError):          # a case naming a script nobody registered is never run
+            hotspot.scripts_file(tempfile.gettempdir(), [["c0", "x.Y.f()V", "Ysdeadbeefdeadbeef.0"]])
 
     def test_tree_runner_replays_scripts(self):
         """§17.16/§17.17: the tree's own runner (architect tests) rebuilds recorded objects as the
