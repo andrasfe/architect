@@ -385,6 +385,25 @@ def cmd_assemble(run, args):
                                                                     "removed safely" if r["kept_dead"] else ""), 0)
 
 
+def cmd_children(run, args):
+    """§17.15: each child's contract oracle on the calls the node's glue really makes at it."""
+    from architect import children
+    tree = run.tree()
+    n = tree["nodes"].get(args.node)
+    if not n or n["status"] != "frozen":
+        return _out(args, {"result": "error", "error": f"{args.node} is not a frozen split"},
+                    f"{args.node} is not a frozen split", 1)
+    ins = machine.inputs(run)
+    classes, _ = machine.build(run, ins, tree)
+    r = children.check(run, ins, tree, args.node, classes)
+    lines = []
+    for kid, v in r["children"].items():
+        lines.append(f"{kid}: {v['cases']} recorded calls; ok {v['ok']}, left open {v['free']}, outside the contract "
+                     f"{v['pre_count']}, refuted {v['refuted_count']}, not judged {v['unjudged']}"
+                     + (f"; not replayable: {sum(v['dropped'].values())}" if v["dropped"] else ""))
+    return _out(args, dict(r, result=r["status"]), "\n".join(lines), 0 if r["status"] == "pass" else 20)
+
+
 def cmd_adequacy(run, args):
     """§17.9: seeded source mutants of the original against the root cases and oracles."""
     from architect import adequacy
@@ -625,6 +644,9 @@ def main(argv=None):
     s.add_argument("--limit", type=int, default=150, help="mutants to sample (default 150)")
     s.add_argument("--probe", type=int, default=0, help="seeds of perturbed cases to run on each survivor (default 0)")
     s.add_argument("--out", help="write the full report as JSON to this file")
+    s = sub.add_parser("children", help="§17.15: record the calls a split's glue makes at its children while the root "
+                                        "cases run, and check each against the child's contract (read-only)")
+    s.add_argument("node")
     s = sub.add_parser("audit", help="§17: every goal of the target design on the current hybrid (read-only)")
     s.add_argument("--markdown", help="append the report as Markdown to this file (e.g. $GITHUB_STEP_SUMMARY)")
     s.add_argument("--out", help="write the full audit as JSON to this file")
@@ -674,7 +696,7 @@ def main(argv=None):
                 "revisit": cmd_revisit, "grow": cmd_grow, "scan": cmd_scan, "assign": cmd_assign,
                 "capabilities": cmd_capabilities, "metrics": cmd_metrics, "evidence": cmd_evidence,
                 "target": cmd_target, "reopen": cmd_reopen, "audit": cmd_audit,
-                "candidates": cmd_candidates, "assemble": cmd_assemble, "check-tree": cmd_check_tree, "adequacy": cmd_adequacy, "scaffold": cmd_scaffold, "report": cmd_report}[args.cmd](run, args)
+                "candidates": cmd_candidates, "assemble": cmd_assemble, "check-tree": cmd_check_tree, "adequacy": cmd_adequacy, "children": cmd_children, "scaffold": cmd_scaffold, "report": cmd_report}[args.cmd](run, args)
     except machine.Rejected as e:
         return _out(args, {"result": "rejected", "gate": e.gate, "explanation": e.detail}, f"REJECTED by {e.gate}: {_short(e.detail, 3000)}", 20)
     except SystemExit:

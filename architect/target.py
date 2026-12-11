@@ -58,6 +58,14 @@ method out of max_cc, forwarders and clone groups; a constant-only static initia
 nothing in entry costs; `negative_control` bugs are planted in the finished tree's changed code
 and at least one must be caught.
 
+Real use and the tree's own tests (DESIGN.md §17.15): check-tree replays the calls the original's
+tests make at the boundary (and each again on the same objects) and measures which lines and
+branch outcomes of the tree its checks run; `min_line_coverage` / `min_branch_coverage` are
+shares of the tree's new or changed code they must reach. `tree_mutants` mutants of that code
+are tried against every check, and `min_tree_kill` is the share that must be caught.
+`child_cases` (true) makes every split and leaf check the calls the glue really makes at its
+children against the children's contracts (gate child-cases).
+
 What the driving agent decides is the design: the modules, which classes stay old on
 purpose, what may be dropped from the API, and budgets stricter than the defaults. Those
 are judgment; everything they are checked against is code.
@@ -90,7 +98,8 @@ DEFAULTS = {"live_cc": "original", "max_cc": "original", "classes": None, "forwa
 ORIGINAL_OK = ("live_cc", "max_cc", "classes", "forwarders", "clone_groups", "lcom4_over_1") + STRUCTURE_GOALS + GRAPH_GOALS
 KEYS = {"version", "_doc", "budgets", "entry_growth", "keep_old", "drop_api", "unbound", "modules",
         "min_nonfree", "max_free_share", "free_ok", "rounds", "tests", "unsupported", "min_kill", "min_oracle_kill",
-        "adequacy_sample", "differential_seeds", "test_libs", "exempt", "round_margin", "negative_control"}
+        "adequacy_sample", "differential_seeds", "test_libs", "exempt", "round_margin", "negative_control",
+        "tree_mutants", "min_tree_kill", "min_line_coverage", "min_branch_coverage", "child_cases"}
 
 
 def _num(x):
@@ -151,14 +160,16 @@ def validate(t):
     for k, lo, hi in (("entry_growth", 0, 10), ("max_free_share", 0, 1)):
         if k in t and not (_num(t[k]) and lo <= t[k] <= hi):
             p.append(f"{k}: a number from {lo} to {hi}")
-    for k in ("min_kill", "min_oracle_kill"):
+    for k in ("min_kill", "min_oracle_kill", "min_tree_kill", "min_line_coverage", "min_branch_coverage"):
         if t.get(k) is not None and not (_num(t[k]) and 0 <= t[k] <= 1):
             p.append(f"{k}: a share from 0 to 1, or null")
     libs = t.get("test_libs", [])
     if not isinstance(libs, list) or not all(isinstance(x, dict) and isinstance(x.get("url"), str) and
                                              isinstance(x.get("sha256"), str) and len(x["sha256"]) == 64 for x in libs):
         p.append("test_libs: a list of {url, sha256} (the original's test framework jars)")
-    for k in ("min_nonfree", "rounds", "adequacy_sample", "differential_seeds", "negative_control"):
+    if "child_cases" in t and not isinstance(t["child_cases"], bool):
+        p.append("child_cases: true or false")
+    for k in ("min_nonfree", "rounds", "adequacy_sample", "differential_seeds", "negative_control", "tree_mutants"):
         if k in t and not (isinstance(t[k], int) and not isinstance(t[k], bool) and t[k] >= 0):
             p.append(f"{k}: a whole number >= 0")
     return p
@@ -185,7 +196,9 @@ def normalized(t):
     out = {"version": VERSION, "budgets": dict(DEFAULTS), "entry_growth": 0.10, "keep_old": [], "drop_api": {},
            "unbound": {}, "modules": {}, "min_nonfree": 5, "max_free_share": 0.5, "free_ok": {}, "rounds": 6,
            "tests": {}, "unsupported": {}, "min_kill": None, "min_oracle_kill": None, "adequacy_sample": 150,
-           "differential_seeds": 3, "test_libs": [], "exempt": {}, "round_margin": {}, "negative_control": 3}
+           "differential_seeds": 3, "test_libs": [], "exempt": {}, "round_margin": {}, "negative_control": 3,
+           "tree_mutants": 0, "min_tree_kill": None, "min_line_coverage": None, "min_branch_coverage": None,
+           "child_cases": False}
     for k, v in t.items():
         if k == "budgets":
             out["budgets"].update(v)
@@ -241,7 +254,12 @@ def looser(old, new, original, goals=GOALS, first=False):
                      ("adequacy_sample", lambda a, b: b < a), ("differential_seeds", lambda a, b: b < a),
                      ("negative_control", lambda a, b: (a or 0) > (b or 0)),
                      ("min_kill", lambda a, b: a is not None and (b is None or b < a)),
-                     ("min_oracle_kill", lambda a, b: a is not None and (b is None or b < a))):
+                     ("min_oracle_kill", lambda a, b: a is not None and (b is None or b < a)),
+                     ("tree_mutants", lambda a, b: (a or 0) > (b or 0)),
+                     ("min_tree_kill", lambda a, b: a is not None and (b is None or b < a)),
+                     ("min_line_coverage", lambda a, b: a is not None and (b is None or b < a)),
+                     ("min_branch_coverage", lambda a, b: a is not None and (b is None or b < a)),
+                     ("child_cases", lambda a, b: bool(a) and not b)):
         if worse(old.get(k), new.get(k)):
             out.append(f"{k}: {new[k]} is looser than {old[k]}")
     if old.get("modules") and new.get("modules") != old.get("modules"):

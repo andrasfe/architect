@@ -14,6 +14,10 @@ import org.junit.runner.notification.RunListener;
  *  PASS|FAIL|SKIP, class, method, and for a failure the exception class. architect's
  *  check-tree runs it on the original and on a tree and compares (DESIGN.md §17.11). */
 public final class SuiteRunner {
+    /** Called as each test starts: a mark for architect's recorder (Record.java), which keeps
+     *  the calls of one test apart from the next one's. Does nothing. */
+    static void started(String test) {}
+
     public static void main(String[] args) throws Exception {
         List<String> classes = Files.readAllLines(Paths.get(args[0]));
         final PrintStream out = new PrintStream(new FileOutputStream(args[1]), true, "UTF-8");
@@ -30,6 +34,9 @@ public final class SuiteRunner {
             JUnitCore core = new JUnitCore();
             core.addListener(new RunListener() {
                 private final java.util.Set<String> failed = new java.util.HashSet<String>();
+                @Override public void testStarted(Description d) {
+                    started(d.getDisplayName());
+                }
                 @Override public void testFailure(Failure f) {
                     Description d = f.getDescription();
                     failed.add(d.getDisplayName());

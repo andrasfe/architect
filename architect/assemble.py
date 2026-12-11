@@ -501,10 +501,18 @@ def check_tree(run, d, target_file=None):
         dead = [x for x in ms["dead_methods"] if _removable(ix, x)]
         from architect import adequacy, treecheck
         suite = treecheck.suite(run, ins, classes, t, work)
-        diff = treecheck.differential(run, ins, odir, classes, groups, t.get("differential_seeds", 0), machine.observers(run))
+        reach = treecheck.changed_entries(run, ins, classes, sorted({c[1] for _, cs, _ in groups for c in cs}
+                                                                    | set(run.boundary()["entries"])))
+        diff = treecheck.differential(run, ins, odir, classes, groups, t.get("differential_seeds", 0), machine.observers(run),
+                                      reach={e for e in reach if any(c[1] == e for _, cs, _ in groups for c in cs)})
+        rec = treecheck.recorded(run, ins, odir, classes, t, work, machine.observers(run), groups, reach)
         neg = treecheck.negative_control(run, ins, odir, d, classes, groups, now, {f["root"] for f in failing},
                                          t.get("differential_seeds", 0),
                                          machine.observers(run), t.get("negative_control", 3))
+        cov = treecheck.tree_coverage(run, ins, odir, classes, groups, t, work, machine.observers(run),
+                                      rec.get("_rows", []), rec.get("_scripts"), rec.get("_ocls"))
+        mut = treecheck.tree_mutation(run, ins, odir, d, classes, groups, now, {f["root"] for f in failing}, t, work,
+                                      machine.observers(run), cov, rec, t.get("tree_mutants", 0))
         adq = None
         if t.get("min_kill") is not None or t.get("min_oracle_kill") is not None:
             adq = adequacy.run(run, t.get("adequacy_sample", adequacy.LIMIT), t.get("differential_seeds", 0))
@@ -529,6 +537,14 @@ def check_tree(run, d, target_file=None):
             problems.append(f"{diff['differences']} perturbed case(s) of {diff['variants']} differ from the original"
                             + (f"; {diff['not_run']} could not be run after cases that did not terminate"
                                if diff.get("not_run") else ""))
+        for k, what in (("recorded", "recorded call(s) of the original's tests"),
+                        ("reuse", "call(s) made again on the same objects"),
+                        ("reuse_roots", "root case(s) made twice on the same objects"),
+                        ("perturbed", "perturbed recorded call(s)")):
+            x = rec.get(k, {})
+            if x.get("differences") or x.get("not_run"):
+                problems.append(f"{x['differences']} {what} of {x['cases']} differ from the original"
+                                + (f"; {x['not_run']} could not be run" if x.get("not_run") else ""))
         if neg["status"] == "fail":
             problems.append("negative control: the tree changed code, but no root reaches any of it" if not neg["sites"]
                             and not neg["planted"] and neg["unreached"] == neg["changed"] else
@@ -536,6 +552,12 @@ def check_tree(run, d, target_file=None):
                             "caught by the roots, the comparison or the perturbed cases: the checks do not reach it"
                             if neg["planted"] else f"negative control: none of the {neg['sites']} site(s) in the "
                             "tree's changed code gave a mutant that compiles")
+        for k, part in (("min_line_coverage", "line_rate"), ("min_branch_coverage", "branch_rate")):
+            if t.get(k) is not None and (cov["changed"][part] or 0) < t[k]:
+                problems.append(f"{part} {cov['changed'][part]} of the tree's changed code is below the target's {k} {t[k]}")
+        if t.get("min_tree_kill") is not None and (mut.get("score") or 0) < t["min_tree_kill"]:
+            problems.append(f"tree mutation score {mut.get('score')} is below the target's min_tree_kill {t['min_tree_kill']} "
+                            f"({len(mut.get('survivors', []))} surviving mutants)")
         if adq is not None:
             for k, rate in (("min_kill", "kill_rate"), ("min_oracle_kill", "oracle_kill_rate")):
                 if t.get(k) is not None and (adq[rate] or 0) < t[k]:
@@ -550,6 +572,8 @@ def check_tree(run, d, target_file=None):
                 "roots": per_root, "failing": failing, "compare_with_original": cmp,
                 "measures": {"original": so, "tree": sn}, "api_removed": removed_api, "hooks_bypassed": hooks,
                 "dead": dead, "suite": suite, "differential": diff,
+                "recorded": {k: v for k, v in rec.items() if not k.startswith("_")},
+                "coverage": {k: cov[k] for k in ("all", "changed")}, "tree_mutation": mut,
                 "negative_control": {k: neg.get(k) for k in ("status", "planted", "caught", "sites", "changed", "unreached",
                                                                "uncaught")},
                 "adequacy": None if adq is None else {k: adq[k] for k in ("sampled", "viable", "counts", "kill_rate",
@@ -560,6 +584,13 @@ def check_tree(run, d, target_file=None):
 
 
 # ---------------------------------------------------------------- the tree's report
+
+def _tally_text(x):
+    return (f"differences: {x['differences']}; agreeing: {x['ok']}, of which compared exactly because no root "
+            f"oracle can judge them: {x['exact_ok']}; left open by the roots: {x['free']}; "
+            f"outside the roots' domain: {x['outside']}; not replayable on the original: {x['not_replayable']}; "
+            f"not terminating on both: {x['hangs']}; not run: {x['not_run']}")
+
 
 def _report_md(r, run_name):
     """REPORT.md of a tree: every number in it comes from check-tree's result (§17.11)."""
@@ -587,6 +618,32 @@ def _report_md(r, run_name):
                  f"changed code): {df['variants']}; differences: {df['differences']}; outside the roots' domain: "
                  f"{df['outside']}; left open: {df['free']}; not terminating on both: {df['hangs']}; not run: "
                  f"{df['not_run']}.")
+    cv, tm = r.get("coverage"), r.get("tree_mutation") or {}
+    if cv:
+        for k, what in (("changed", "the tree's new or changed code"), ("all", "all of the tree's code")):
+            x = cv[k]
+            L.append(f"* Coverage of {what} by these checks: lines {x['lines'][0]} of {x['lines'][1]}, "
+                     f"branch outcomes {x['branches'][0]} of {x['branches'][1]}.")
+    if tm.get("mutants"):
+        L.append(f"* Mutants of the tree's changed code: {tm['mutants']} (of {tm['sites']} sites); caught: {tm['killed']} "
+                 f"(roots {tm['by']['roots']}, comparison {tm['by']['comparison']}, recorded calls {tm['by']['recorded']}, "
+                 f"the original's suite {tm['by']['suite']}); on lines no check runs: {tm['not_covered']}.")
+        for sv in tm["survivors"]:
+            L.append(f"  * survives: {sv['file']}:{sv['line']} `{sv['from']}` -> `{sv['to']}` in `{sv['code']}`")
+    rc = r.get("recorded") or {}
+    rr = rc.get("recorded", {})
+    if rr.get("cases") is not None:
+        drop = sum(rr["dropped"].values())
+        L.append(f"* Calls the original's tests make at the boundary, recorded and replayed: {rr['calls']} "
+                 f"calls recorded; {rr['cases']} distinct cases on {rr['entries']} entries"
+                 + (f" (calls left out: {drop}; " + ", ".join(f"{k} {v}" for k, v in rr["dropped"].items()) + ")"
+                    if drop else "") + "; " + _tally_text(rr) + ".")
+    for k, what in (("reuse", "The same recorded calls made a second time on the same objects"),
+                    ("reuse_roots", "Root cases made twice on the same objects"),
+                    ("perturbed", "Recorded calls with one value perturbed")):
+        x = rc.get(k)
+        if x and x.get("cases"):
+            L.append(f"* {what}: {x['cases']}; " + _tally_text(x) + ".")
     nc = r.get("negative_control") or {}
     if nc.get("planted"):
         L.append(f"* Negative control: {nc['planted']} bug(s) planted in the tree's changed code that roots reach, "

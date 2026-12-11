@@ -626,14 +626,16 @@ def generate(spec, seed):
     return [[f"c{i}"] + row for i, row in enumerate(cases)]
 
 
-def run_cases(cache, classpath, cases, oracle_class=None, tag="run", observers=()):
+def run_cases(cache, classpath, cases, oracle_class=None, tag="run", observers=(), scripts=None):
     """Run cases on HotSpot; returns {case id: (outcome, value, identity, verdict)}. A returned
     object of a type with `observers` (no-argument methods, owner.name(descriptor)) is
-    encoded through them, so versions with different internals compare (DESIGN.md §5.6)."""
+    encoded through them, so versions with different internals compare (DESIGN.md §5.6).
+    `scripts`: the file of recorded call scripts that Y arguments name (Scripts.java, §17.15)."""
     harness = compile_harness(cache)
     stamp = canon.load(os.path.join(harness, ".stamp.json"))["digest"]
     observers = [o for o in observers if "()" in o]      # in the boundary's order
-    key = canon.digest_obj([stamp, classpath, cases, oracle_class] + ([observers] if observers else []))[:20]
+    key = canon.digest_obj([stamp, classpath, cases, oracle_class] + ([observers] if observers else [])
+                           + ([canon.sha256_file(scripts)] if scripts else []))[:20]
     d = os.path.join(cache, "runs", f"{tag}-{key}")
     os.makedirs(d, exist_ok=True)
     cf, of = os.path.join(d, "cases.tsv"), os.path.join(d, "out.tsv")
@@ -648,6 +650,8 @@ def run_cases(cache, classpath, cases, oracle_class=None, tag="run", observers=(
             with open(obf, "w", encoding="utf-8") as f:
                 f.write("\n".join(observers) + "\n")
             obs = [f"-Darchitect.observers={obf}"]
+        if scripts:
+            obs.append(f"-Darchitect.scripts={scripts}")
         rc, log = _run(["java", "-Xss8m", "-XX:-OmitStackTraceInFastThrow"] + obs + ["-cp", cp, "architect.harness.Main",
                         cf, of + ".part", oracle_class or "-"])
         if rc not in (0, 3):

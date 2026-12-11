@@ -1638,3 +1638,92 @@ class ExportInPlace(unittest.TestCase):
                 self.assertIn("return 2", f.read())
             with self.assertRaises(concerns.ScanError):
                 assemble.export(None, None, {"rewrites": {}, "sources": [c, c]}, orig, os.path.join(d, "o2"))
+
+
+class Recorded(unittest.TestCase):
+    """§17.15: recorded calls sliced into replayable cases."""
+    O = "p.Opts"
+
+    def log(self):
+        o, b = self.O, "p.B"
+        return [
+            "M",
+            f"C\t0\t{o}.<init>()V\t@1:{o}",
+            f"C\t1\t{b}.with(Ljava/lang/String;)Lp/B;\tS0061",          # static state on B
+            f"R\t1\t@9:{b}",
+            f"C\t2\t{b}.make()Lp/Opt;",
+            f"R\t2\t@2:p.Opt",
+            f"C\t3\t{o}.add(Lp/Opt;)Lp/Opts;\t@1:{o}\t@2:p.Opt",
+            f"R\t3\t@1:{o}",
+            f"C\t4\t{o}.all()[Lp/Opt;\t@1:{o}",
+            f"R\t4\tLLp/Opt;{{@2:p.Opt,N}}",
+            "M",
+            f"C\t5\t{o}.get(Lp/Opt;)Z\t@1:{o}\t@2:p.Opt",                 # objects outlive the test mark
+            f"R\t5\tZ1",
+            f"C\t6\t{o}.add(Lp/Opt;)Lp/Opts;\t@1:{o}\t@7:p.Mine",       # the caller's own object
+            f"C\t7\t{o}.<init>()V\t@8:p.MyOpts",                        # the caller's subclass
+            f"C\t8\t{o}.size()I\t@8:p.MyOpts",
+            f"C\t9\tp.U.pure(I)I\tI3",
+        ]
+
+    def test_slices(self):
+        from architect import recorder
+        o = self.O
+        entries = {f"{o}.get(Lp/Opt;)Z", f"{o}.add(Lp/Opt;)Lp/Opts;", f"{o}.size()I", "p.U.pure(I)I"}
+        rows, scripts, dropped = recorder.cases(self.log(), entries, {"p.B.with(Ljava/lang/String;)Lp/B;",
+                                                                      "p.B.make()Lp/Opt;", "p.U.pure(I)I"})
+        byent = {r[0].split(".")[2].split("(")[0]: r for r in rows}
+        # add(Opt) on the first Options: its script builds the Options and, through B's static
+        # state, the option
+        add = byent["add"]
+        sid = add[1][1:].split(".")[0]
+        self.assertEqual([s[0].split(".")[-1].split("(")[0] for s in scripts[sid]], ["<init>", "with", "make"])
+        self.assertEqual(add[1:], [f"Y{sid}.0", f"Y{sid}.2"])
+        # get(): the add before it changed the Options, so it is in the script; the option came
+        # back from all() as an array element too, but its origin is make()
+        g = byent["get"]
+        gs = scripts[g[1][1:].split(".")[0]]
+        self.assertEqual(len(gs), 5)
+        self.assertEqual(gs[3], [f"{o}.add(Lp/Opt;)Lp/Opts;", "R0", "R2"])
+        self.assertEqual(byent["pure"], ["p.U.pure(I)I", "I3"])          # no objects, no script
+        self.assertNotIn("size", byent)                                  # a subclass is not rebuilt
+        self.assertEqual(dropped, {"object of unknown origin: p.Mine": 1, "object of unknown origin: p.MyOpts": 1})
+        # reuse: the same call again on the same objects
+        again = recorder.reuse(rows, scripts)
+        r = [x for x in again if x[0] == add[0]][0]
+        s2 = scripts[r[1][1:].split(".")[0]]
+        self.assertEqual(s2[:-1], scripts[sid])
+        self.assertEqual(s2[-1], [add[0], "R0", "R2"])
+        x = recorder.reuse_x([["p.E.f(Lp/X;I)I", "Xa:1", "I2"]], scripts)[0]
+        self.assertEqual(scripts[x[1][1:].split(".")[0]], [["=", "Xa:1"], ["p.E.f(Lp/X;I)I", "R0", "I2"]])
+        # deterministic
+        self.assertEqual(recorder.cases(self.log(), entries, set()), recorder.cases(self.log(), entries, set()))
+
+    def test_array_elements(self):
+        from architect import recorder
+        o = self.O
+        log = [f"C\t0\t{o}.<init>()V\t@1:{o}", f"C\t1\t{o}.all()[Lp/Opt;\t@1:{o}", f"R\t1\tLLp/Opt;{{N,@5:p.Opt}}",
+               f"C\t2\tp.Opt.name()Ljava/lang/String;\t@5:p.Opt"]
+        rows, scripts, _ = recorder.cases(log, {"p.Opt.name()Ljava/lang/String;"})
+        sid = rows[0][1][1:].split(".")[0]
+        self.assertEqual(rows[0][1], f"Y{sid}.1[1]")
+
+
+class CoverageProbes(unittest.TestCase):
+    def test_probes(self):
+        from architect import coverage
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, True)
+        src = os.path.join(tmp, "C.java")
+        with open(src, "w") as fh:
+            fh.write("class C {\n  static int f(int x) {\n    if (x > 0) {\n      return 1;\n    }\n"
+                     "    switch (x) { case -1: return 2; case -2: return 3; default: return 4; }\n  }\n}\n")
+        subprocess.run(["javac", "-g", "-d", tmp, src], check=True, capture_output=True)
+        pr = coverage.probes(tmp, "C")
+        f = pr["f(I)I"]
+        self.assertEqual(f["lines"], [3, 4, 6])
+        dests = sorted(len(d) for d in f["branches"].values())
+        self.assertEqual(dests, [2, 3])                       # the if's two ways, the switch's three
+        s = coverage.summary({"C": pr}, {("C", 3), ("C", 6)}, set())
+        self.assertEqual(s["lines"], [2, 4])                   # the constructor's line counts too
+        self.assertEqual(s["missed_lines"], {"C": [1, 4]})
