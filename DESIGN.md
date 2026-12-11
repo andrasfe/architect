@@ -2734,7 +2734,7 @@ built: §17.15. What remains:
   them yet, so they feed check-tree and the child-cases gate, not root statements, whose cases
   the model gate (G2) runs. Teaching the model's case decoder the same scripts is the one
   jvm2lean-dependent step, done once that side settles.
-* **Generated per-leaf tests** (JUnit sources from a leaf's contract cases, for the tree).
+* ~~Generated per-leaf tests~~: built, §17.16.
 
 ### 17.8 The clean tree (`architect assemble OUT`, `architect check-tree OUT`)
 
@@ -3149,4 +3149,40 @@ the reused root cases and the perturbed recorded calls (REPORT.md of refactored/
 the counts). A bug planted in the tree (Options.hasOption missing long names of three or fewer
 characters) is caught by 13 recorded calls. The checks cover about 98% of the tree's changed
 lines and branch outcomes, and all 40 mutants of its changed code are caught.
+
+### 17.16 The run's cases as the tree's own tests (`architect tests OUT`)
+
+check-tree holds a tree to the run's cases, but only with architect beside it. A tree that
+leaves the run must carry those cases as tests its own build runs. `architect tests OUT` writes
+them, deterministically, into `OUT/src/test-contracts`:
+
+* **Groups.** There is one group per root statement: the cases on the entries it names, judged
+  by its oracle and compared with the original's outcome, which is written into the file. There
+  is also one group per leaf below the root: its contract's cases, judged by the contract's
+  oracle. A child entry has no original, so the contract is the whole judge. The pass rule is
+  check-tree's: the oracle accepts the outcome, and for a root the outcome equals the original's
+  unless the oracle leaves it open on both versions (§7.2). Entries the tree no longer has are
+  left out and counted: entries pruned by `assemble`, or entries of a tree whose design differs
+  from the run's (refactored/commons-cli keeps only its root leaf N0, §17.12).
+* **Plain tests.** `ContractCases.java` is a Java 8 runner with no dependency beyond the JDK. It
+  decodes architect's case encoding, makes the call under the harness's timeout, judges it, and
+  encodes the outcome through the boundary's observers. `ContractTest.java` gives one JUnit 4
+  test per group. The oracles' sources and the `Oracle` interface are copied beside them. The
+  cases, the expected outcomes and the observers are resources. A tree's build adds
+  `src/test-contracts/java` as a test source directory and `src/test-contracts/resources` as a
+  test resource directory.
+* **Checked twice before it is written.** First, every case runs on the tree with the harness
+  and must pass: a tree that fails a case gets no tests, and check-tree reports why. Then the
+  written runner runs every group on the tree, and its outcome for every case must be the
+  harness's, byte for byte, so the copy cannot drift from the harness unnoticed. When the
+  target names `test_libs` (JUnit 4), the JUnit class runs too and must pass.
+* **Reproducible.** `contracts.json` lists every file with its digest and the counts. `tests OUT
+  --check` rebuilds the directory and fails on any difference, so the tests cannot be edited by
+  hand and still claim to be the run's.
+
+On the worked example, the tree gets 3,615 cases: 6 roots and the leaves N1-N3. On Commons CLI
+1.4, the refactored tree gets 20 root groups with 16,904 cases. Every case passes, and every
+outcome of the runner agrees with the harness. The 20 JUnit tests pass, and generating them takes
+under a minute. The data is about 5.7 MB, mostly hex-encoded strings and the recipes of
+oracle-built objects.
 

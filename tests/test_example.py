@@ -654,6 +654,42 @@ class ChildCases(unittest.TestCase):
         self.assertEqual(cli.main(["--run", run.dir, "--json", "children", "N0"]), 0)
 
 
+class ContractTests(unittest.TestCase):
+    """§17.16: the run's root and leaf-contract cases written into the tree as its own tests."""
+
+    def test_tests(self):
+        from architect import assemble, contracttests
+        tmp = tempfile.mkdtemp(prefix="architect-tests-")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        code, out = demo(tmp)
+        run = Run(out["final"]["dir"])
+        tree = os.path.join(tmp, "tree")
+        assemble.assemble(run, tree)
+        r = contracttests.tests(run, tree)
+        names = [g["name"] for g in r["groups"]]
+        self.assertEqual(names[:6], ["R1", "R2", "R3", "R4", "R5", "R6"])
+        self.assertIn("N2", names)                           # a leaf below the root, by its contract
+        self.assertEqual({g["mode"] for g in r["groups"] if g["name"].startswith("N")}, {"contract"})
+        self.assertEqual(r["left_out"], 0)
+        self.assertGreater(r["cases"], 1000)
+        self.assertEqual(r["runner"], "agrees with the harness on every case")
+        gen = os.path.join(tree, contracttests.DIR)
+        self.assertTrue(os.path.exists(os.path.join(gen, "java", "architect", "contracts", "ContractTest.java")))
+        self.assertEqual(contracttests.tests(run, tree, check=True)["check"], "same")
+        self.assertEqual(cli.main(["--run", run.dir, "--json", "tests", tree, "--check"]), 0)
+        # a hand edit is caught
+        f = os.path.join(gen, "resources", "architect", "contracts", "index.tsv")
+        write(f, read(f).replace("\tcompare", "\tcontract", 1))
+        with self.assertRaises(machine.Rejected):
+            contracttests.tests(run, tree, check=True)
+        # a tree that breaks a leaf's contract gets no tests
+        src = os.path.join(tree, assemble.SRC, "org", "apache", "commons", "lang3", "CiMatcher.java")
+        write(src, read(src).replace("i <= last", "i < last"))
+        with self.assertRaises(machine.Rejected) as e:
+            contracttests.tests(run, tree)
+        self.assertIn("fail on the tree", str(e.exception))
+
+
 class AutomaticApproval(unittest.TestCase):
     """The automatic policy re-decides drifted roots before split work, and only then."""
 

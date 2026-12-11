@@ -450,6 +450,16 @@ def cmd_report(run, args):
                 "".join(f"\n  {p}" for p in r["problems"]), 0 if r["check"] == "pass" else 20)
 
 
+def cmd_tests(run, args):
+    """§17.16: the run's cases written into a tree as its own tests (src/test-contracts)."""
+    from architect import contracttests
+    r = contracttests.tests(run, os.path.abspath(args.dir), check=args.check)
+    absent = sum(1 for g in r["groups"] if g["entries_absent"])
+    return _out(args, r, (f"{contracttests.DIR} is what the run generates; " if args.check else f"wrote {contracttests.DIR}: ")
+                + f"{len(r['groups'])} groups, {r['cases']} cases ({r['left_out']} left out: {absent} group(s) name entries "
+                f"the tree does not have); runner {r['runner']}; JUnit: {r['junit']}", 0)
+
+
 def cmd_check_tree(run, args):
     """§17.8: hold a standalone tree to what the run proved of its hybrids."""
     from architect import assemble
@@ -631,6 +641,10 @@ def main(argv=None):
     s.add_argument("dir")
     s.add_argument("--target", help="hold the tree to this target file (no looser than the adopted one)")
     s.add_argument("--check", action="store_true")
+    s = sub.add_parser("tests", help="§17.16: write the run's root and leaf-contract cases into a tree as plain "
+                                     "JUnit tests (src/test-contracts); --check fails if they are not current")
+    s.add_argument("dir")
+    s.add_argument("--check", action="store_true")
     s = sub.add_parser("scaffold", help="§17.10: write the mechanical part of a wave (entries, types, exceptions, "
                                         "Javadoc evidence, root skeletons, hints) for some classes of the original")
     s.add_argument("out")
@@ -696,7 +710,7 @@ def main(argv=None):
                 "revisit": cmd_revisit, "grow": cmd_grow, "scan": cmd_scan, "assign": cmd_assign,
                 "capabilities": cmd_capabilities, "metrics": cmd_metrics, "evidence": cmd_evidence,
                 "target": cmd_target, "reopen": cmd_reopen, "audit": cmd_audit,
-                "candidates": cmd_candidates, "assemble": cmd_assemble, "check-tree": cmd_check_tree, "adequacy": cmd_adequacy, "children": cmd_children, "scaffold": cmd_scaffold, "report": cmd_report}[args.cmd](run, args)
+                "candidates": cmd_candidates, "assemble": cmd_assemble, "check-tree": cmd_check_tree, "adequacy": cmd_adequacy, "children": cmd_children, "scaffold": cmd_scaffold, "report": cmd_report, "tests": cmd_tests}[args.cmd](run, args)
     except machine.Rejected as e:
         return _out(args, {"result": "rejected", "gate": e.gate, "explanation": e.detail}, f"REJECTED by {e.gate}: {_short(e.detail, 3000)}", 20)
     except SystemExit:
