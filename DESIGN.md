@@ -3160,10 +3160,13 @@ them, deterministically, into `OUT/src/test-contracts`:
   by its oracle and compared with the original's outcome, which is written into the file. There
   is also one group per leaf below the root: its contract's cases, judged by the contract's
   oracle. A child entry has no original, so the contract is the whole judge. The pass rule is
-  check-tree's: the oracle accepts the outcome, and for a root the outcome equals the original's
-  unless the oracle leaves it open on both versions (§7.2). Entries the tree no longer has are
-  left out and counted: entries pruned by `assemble`, or entries of a tree whose design differs
-  from the run's (refactored/commons-cli keeps only its root leaf N0, §17.12).
+  check-tree's. The oracle must accept the outcome, and the outcome must be observable (no
+  `?type` value). For a root, the outcome must equal the original's unless the oracle leaves it
+  open on both versions (§7.2). No root, and no leaf entry, may have an oracle that decides none
+  of its cases. A leaf entry the tree no longer has is left out and counted. That happens when
+  `assemble` pruned it, or when the tree's design differs from the run's (refactored/commons-cli
+  keeps only its root leaf N0, §17.12). A tree without a root entry is rejected: root entries are
+  published.
 * **Plain tests.** `ContractCases.java` is a Java 8 runner with no dependency beyond the JDK. It
   decodes architect's case encoding, makes the call under the harness's timeout, judges it, and
   encodes the outcome through the boundary's observers. `ContractTest.java` gives one JUnit 4
@@ -3175,7 +3178,9 @@ them, deterministically, into `OUT/src/test-contracts`:
   and must pass: a tree that fails a case gets no tests, and check-tree reports why. Then the
   written runner runs every group on the tree, and its outcome for every case must be the
   harness's, byte for byte, so the copy cannot drift from the harness unnoticed. When the
-  target names `test_libs` (JUnit 4), the JUnit class runs too and must pass.
+  target names `test_libs` (JUnit 4), the JUnit class runs too and must pass (`--target FILE`
+  lends the jars of another target). The old directory is replaced only after every step passes.
+  The runner runs all groups in one JVM, in index order, which is the order it was checked in.
 * **Reproducible.** `contracts.json` lists every file with its digest and the counts. `tests OUT
   --check` rebuilds the directory and fails on any difference, so the tests cannot be edited by
   hand and still claim to be the run's.

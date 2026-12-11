@@ -15,15 +15,20 @@ Groups: every root statement (its cases on the entries it names, judged by its o
 compared with the original's outcomes, which are recorded in the file), and every leaf of the
 tree below the root (its contract's cases, judged by the contract's oracle; a child entry has
 no original to compare with). Entries the tree no longer has (pruned by assemble, or a tree
-whose design differs from the run's) are left out and counted.
+whose design differs from the run's) are left out and counted, for leaves only: a root entry is
+published, so a tree without it is rejected.
 
 Before writing, every case runs on the tree with architect's harness, and must pass (a tree
-that fails a case gets no tests: check-tree is where that is reported). After writing, the
+that fails a case gets no tests: check-tree is where that is reported). The pass rule is
+check-tree's: no oracle failure, no outcome that cannot be observed (?type), a root's outcome
+equal to the original's unless left open on both versions, and no root (and no leaf entry)
+whose oracle decides none of its cases. After writing, the
 generated runner runs every group on the tree, and its outcome for every case must be the
 harness's, byte for byte: the runner cannot drift from the harness unnoticed. With the
 target's test_libs (JUnit 4), the JUnit class runs too and must pass.
 
-`--check` rebuilds the directory and reports any difference, like `assemble --check`.
+Nothing is replaced until the new directory has passed every step. `--check` rebuilds the
+directory and reports any difference, like `assemble --check`.
 """
 import os
 import re
@@ -97,18 +102,32 @@ def _sources(run, gs):
             p = run.p(s)
             rel = (_package(p).replace(".", "/") + "/" if _package(p) else "") + os.path.basename(p)
             if rel in out and canon.sha256_file(out[rel]) != canon.sha256_file(p):
-                raise hotspot.GateError(f"two different oracle sources would be {rel}: {out[rel]} and {p}")
+                from architect import machine
+                raise machine.Rejected("tests", f"two different oracle sources would be {rel}: {out[rel]} and {p}")
             out[rel] = p
     return out
+
+
+def _fails(mode, want, got):
+    """Why a case fails the pass rule (module doc), or None."""
+    if got[3].startswith("FAIL"):
+        return got[3]
+    if got[1].startswith("?"):
+        return "an outcome that cannot be observed"
+    if mode == "compare" and not hotspot.free(want, got) and tuple(want[:3]) != tuple(got[:3]):
+        return "differs from the original"
+    return None
 
 
 def _line(c, want):
     return "\t".join([c[0]] + list(want) + c[1:])
 
 
-def build(run, d, out):
+def build(run, d, out, target_file=None):
     """Write the tests for the tree at d into out (a src/test-contracts directory). Returns
-    the summary (contracts.json) or raises Rejected with what is wrong."""
+    the summary (contracts.json) or raises Rejected with what is wrong; out is replaced only
+    when everything passed. target_file: a target whose test_libs (JUnit 4) run the JUnit class
+    (default: the adopted target's)."""
     from architect import assemble, machine, target
     ins = machine.inputs(run)
     work = tempfile.mkdtemp(prefix="architect-tests-")
@@ -120,22 +139,31 @@ def build(run, d, out):
         problems, summary = [], {"version": VERSION, "run": run.config.get("name", os.path.basename(run.dir)),
                                  "groups": [], "cases": 0, "left_out": 0}
         files, index = {}, []
+        odirs = _oracle_dirs(run, ins, gs, classes)
         for k, g in enumerate(gs):
             keep = [c for c in g["cases"] if _has(ix, c[1])]
             gone = sorted({c[1] for c in g["cases"]} - {c[1] for c in keep})
-            odir = machine.oracle_dir(run, ins, [run.p(s) for s in g["oracle_sources"]], classes, [classes, ins["jar"]])
+            if gone and g["mode"] == "compare":
+                problems.append(f"{g['name']}: the tree lacks root entries {gone[:5]}")
+            odir = odirs[g["name"]]
             now = hotspot.run_cases(run.cache, [odir, classes], keep, g["oracle_class"], "tests-tree", obs) if keep else {}
             orig = (hotspot.run_cases(run.cache, [odir, ins["jar"]], keep, g["oracle_class"], "tests-orig", obs)
                     if keep and g["mode"] == "compare" else {})
-            lines, fails = [], []
+            lines, fails, pinned = [], [], {}
             for c in keep:
                 got = now[c[0]]
                 want = orig[c[0]] if g["mode"] == "compare" else ("-", "-", "-", "-")
-                if got[3].startswith("FAIL") or g["mode"] == "compare" and not hotspot.free(want, got) and want[:3] != got[:3]:
-                    fails.append({"case": c[0], "entry": c[1], "want": list(want), "got": list(got)})
+                why = _fails(g["mode"], want, got)
+                if why:
+                    fails.append({"case": c[0], "entry": c[1], "why": why, "want": list(want), "got": list(got)})
+                unit = g["name"] if g["mode"] == "compare" else c[1]
+                pinned[unit] = pinned.get(unit, 0) + (got[3] == "ok" or got[3].startswith("FAIL"))
                 lines.append(_line(c, want))
             if fails:
                 problems.append(f"{g['name']}: {len(fails)} case(s) fail on the tree, e.g. {fails[:2]}")
+            if not keep and g["mode"] == "compare" or any(v == 0 for v in pinned.values()):
+                problems.append(f"{g['name']}: the oracle decides none of the cases of "
+                                f"{sorted(u for u, v in pinned.items() if v == 0)[:5] or [g['name']]}")
             fname = f"{k:03d}-{g['name']}.tsv"
             files[f"{RES}/{fname}"] = "\n".join(lines) + "\n" if lines else ""
             index.append("\t".join([g["name"], g["oracle_class"], fname, g["mode"]]))
@@ -149,18 +177,32 @@ def build(run, d, out):
         files[f"{RES}/index.tsv"] = "\n".join(index) + "\n"
         files[f"{RES}/observers.txt"] = "".join(o + "\n" for o in obs if "()" in o)
         srcs = _sources(run, gs)
-        shutil.rmtree(out, ignore_errors=True)
+        new = os.path.join(work, "new")
         for rel, text in sorted(files.items()):
-            _write(os.path.join(out, rel), text)
+            _write(os.path.join(new, rel), text)
         for rel, src in sorted(srcs.items()):
-            _write(os.path.join(out, "java", rel), canon.read_text(src))
-        summary["files"] = {rel: canon.sha256_file(os.path.join(out, rel))
+            _write(os.path.join(new, "java", rel), canon.read_text(src))
+        summary["files"] = {rel: canon.sha256_file(os.path.join(new, rel))
                             for rel in sorted([f"java/{r}" for r in srcs] + list(files))}
-        _verify(run, out, classes, gs, ins, work, summary)
-        canon.dump(os.path.join(out, "contracts.json"), summary)
+        _verify(run, new, classes, gs, odirs, ins, work, summary, target_file)
+        canon.dump(os.path.join(new, "contracts.json"), summary)
+        shutil.rmtree(out, ignore_errors=True)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        shutil.move(new, out)
         return summary
     finally:
         shutil.rmtree(work, ignore_errors=True)
+
+
+def _oracle_dirs(run, ins, gs, classes):
+    """{group name: compiled oracles}: the root oracles together, as check-tree compiles them
+    (a case may name another root oracle's objects), each leaf's contract oracles apart."""
+    from architect import machine
+    roots = sorted({run.p(f) for g in gs if g["mode"] == "compare" for f in g["oracle_sources"]})
+    rdir = machine.oracle_dir(run, ins, roots, classes, [classes]) if roots else None
+    return {g["name"]: rdir if g["mode"] == "compare" else
+            machine.oracle_dir(run, ins, [run.p(s) for s in g["oracle_sources"]], classes, [classes, ins["jar"]])
+            for g in gs}
 
 
 def _write(path, text):
@@ -176,7 +218,7 @@ def _javac(cp, dest, srcs):
                           capture_output=True, text=True)
 
 
-def _verify(run, out, classes, gs, ins, work, summary):
+def _verify(run, out, classes, gs, odirs, ins, work, summary, target_file=None):
     """Run the written tests on the tree: the runner's outcome for every case must be the
     harness's, and every group must pass (module doc)."""
     from architect import machine, target, treecheck
@@ -190,8 +232,11 @@ def _verify(run, out, classes, gs, ins, work, summary):
                                          + (r.stdout + r.stderr)[-2000:]])
     res = os.path.join(out, "resources")
     got_file = os.path.join(work, "outcomes.tsv")
-    p = subprocess.run(["java", "-cp", os.pathsep.join([tc, res, classes]), "architect.contracts.ContractCases", got_file],
-                       capture_output=True, text=True, timeout=7200)
+    try:
+        p = subprocess.run(["java", "-cp", os.pathsep.join([tc, res, classes]), "architect.contracts.ContractCases",
+                            got_file], capture_output=True, text=True, timeout=7200)
+    except subprocess.TimeoutExpired:
+        raise machine.Rejected("tests", ["the generated tests did not finish on the tree within two hours"])
     if p.returncode:
         raise machine.Rejected("tests", ["the generated tests fail on the tree:\n" + p.stdout[-2000:] + p.stderr[-1000:]])
     got = {}
@@ -204,15 +249,14 @@ def _verify(run, out, classes, gs, ins, work, summary):
         keep = [c for c in g["cases"] if (g["name"], c[0]) in got]
         if not keep:
             continue
-        odir = machine.oracle_dir(run, ins, [run.p(s) for s in g["oracle_sources"]], classes, [classes, ins["jar"]])
-        now = hotspot.run_cases(run.cache, [odir, classes], keep, g["oracle_class"], "tests-tree", obs)
+        now = hotspot.run_cases(run.cache, [odirs[g["name"]], classes], keep, g["oracle_class"], "tests-tree", obs)
         drift += [(g["name"], c[0], now[c[0]], got[g["name"], c[0]]) for c in keep if tuple(now[c[0]]) != got[g["name"], c[0]]]
     if drift or sum(1 for _ in got) != summary["cases"]:
         raise machine.Rejected("tests", [f"the generated runner disagrees with architect's harness on {len(drift)} case(s) "
                                          f"(ran {len(got)} of {summary['cases']}): {drift[:3]}"])
     summary["runner"] = "agrees with the harness on every case"
-    t, _ = target.adopted(run)
-    libs = [hotspot.fetch(run.cache, x) for x in (t or {}).get("test_libs", [])]
+    t = canon.load(target_file) if target_file else (target.adopted(run)[0] or {})
+    libs = [hotspot.fetch(run.cache, x) for x in t.get("test_libs", [])]
     if not libs:
         summary["junit"] = "not run (the target names no test_libs)"
         return
@@ -229,15 +273,15 @@ def _verify(run, out, classes, gs, ins, work, summary):
     summary["junit"] = f"{len(res_run)} tests pass"
 
 
-def tests(run, d, check=False):
-    """`architect tests DIR [--check]` (module doc)."""
+def tests(run, d, check=False, target_file=None):
+    """`architect tests DIR [--check] [--target FILE]` (module doc)."""
     from architect import machine
     dest = os.path.join(d, DIR)
     if not check:
-        return build(run, d, dest)
+        return build(run, d, dest, target_file)
     tmp = tempfile.mkdtemp(prefix="architect-tests-check-")
     try:
-        s = build(run, d, os.path.join(tmp, "t"))
+        s = build(run, d, os.path.join(tmp, "t"), target_file)
         mine = _listing(os.path.join(tmp, "t"))
         theirs = _listing(dest) if os.path.isdir(dest) else {}
         diff = sorted(k for k in set(mine) | set(theirs) if mine.get(k) != theirs.get(k))

@@ -28,7 +28,9 @@ import architect.harness.Oracle;
  * the original library returned) or one leaf's contract (its cases, judged by the contract's
  * oracle). A case passes when its oracle accepts it and, for a root, when the outcome
  * (returned value through the library's observers, or the exception's class) is the
- * original's, unless the oracle leaves that outcome open on both versions.
+ * original's, unless the oracle leaves that outcome open on both versions. An outcome that
+ * cannot be observed (a value written ?type) fails, and so does a group (for a leaf: an
+ * entry) where the oracle decides no case at all: a check that pins nothing proves nothing.
  *
  * The data is in resources: architect/contracts/index.tsv (name, oracle class, file, mode),
  * one file per group (id, outcome, value, identity, verdict, entry, arguments) and
@@ -86,6 +88,7 @@ public final class ContractCases {
     static List<String> check(Group g, PrintWriter outcomes) throws Exception {
         Oracle oracle = (Oracle) Class.forName(g.oracle).getDeclaredConstructor().newInstance();
         List<String> fails = new ArrayList<String>();
+        Map<String, Integer> pinned = new java.util.TreeMap<String, Integer>();
         int n = 0;
         for (String line : lines(g.file)) {
             String[] f = line.split("\t", -1);
@@ -99,18 +102,27 @@ public final class ContractCases {
                 got = "D\t-\t-\tFAIL:did not terminate within " + TIMEOUT_MS + " ms";
             }
             if (outcomes != null) outcomes.println(g.name + "\t" + f[0] + "\t" + got);
-            String why = verdict(g.mode, new String[] {f[1], f[2], f[3], f[4]}, got.split("\t", -1));
+            String[] gf = got.split("\t", -1);
+            String why = verdict(g.mode, new String[] {f[1], f[2], f[3], f[4]}, gf);
+            String unit = g.mode.equals("compare") ? g.name : c[1];
+            Integer k = pinned.get(unit);
+            pinned.put(unit, (k == null ? 0 : k) + (gf[3].equals("ok") || gf[3].startsWith("FAIL") ? 1 : 0));
             if (why != null && ++n <= 20) {
                 fails.add(f[0] + " " + c[1] + " " + show(c) + ": " + why);
             }
         }
         if (n > 20) fails.add("... and " + (n - 20) + " more");
+        for (Map.Entry<String, Integer> e : pinned.entrySet()) {
+            if (e.getValue() == 0) fails.add(e.getKey() + ": the oracle decides none of its cases (all open or outside it)");
+        }
+        if (pinned.isEmpty()) fails.add(g.name + ": no cases");
         return fails;
     }
 
     /** Null if the outcome passes, else why not. */
     static String verdict(String mode, String[] want, String[] got) {
         if (got[3].startsWith("FAIL")) return got[3].substring(5);
+        if (got[1].startsWith("?")) return "an outcome that cannot be observed: " + got[1];
         if (!mode.equals("compare")) return null;
         if (want[3].equals("free") && got[3].equals("free")) return null;
         if (!want[0].equals(got[0]) || !want[1].equals(got[1]) || !want[2].equals(got[2])) {

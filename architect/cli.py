@@ -453,7 +453,7 @@ def cmd_report(run, args):
 def cmd_tests(run, args):
     """§17.16: the run's cases written into a tree as its own tests (src/test-contracts)."""
     from architect import contracttests
-    r = contracttests.tests(run, os.path.abspath(args.dir), check=args.check)
+    r = contracttests.tests(run, os.path.abspath(args.dir), check=args.check, target_file=args.target)
     absent = sum(1 for g in r["groups"] if g["entries_absent"])
     return _out(args, r, (f"{contracttests.DIR} is what the run generates; " if args.check else f"wrote {contracttests.DIR}: ")
                 + f"{len(r['groups'])} groups, {r['cases']} cases ({r['left_out']} left out: {absent} group(s) name entries "
@@ -645,6 +645,7 @@ def main(argv=None):
                                      "JUnit tests (src/test-contracts); --check fails if they are not current")
     s.add_argument("dir")
     s.add_argument("--check", action="store_true")
+    s.add_argument("--target", help="take test_libs (JUnit 4, to run the JUnit class) from this target file")
     s = sub.add_parser("scaffold", help="§17.10: write the mechanical part of a wave (entries, types, exceptions, "
                                         "Javadoc evidence, root skeletons, hints) for some classes of the original")
     s.add_argument("out")
