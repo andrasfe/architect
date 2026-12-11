@@ -264,9 +264,9 @@ def write_scripts(path, scripts):
     return path
 
 
-def from_suite(run, ins, t, work):
-    """The calls the original's own tests make at the boundary, as cases (module doc). None
-    when the run has no tests or the target names no test_libs."""
+def from_suite(run, ins, t, work, entries=None):
+    """The calls the original's own tests make at the boundary (or at `entries`), as cases
+    (module doc). None when the run has no tests or the target names no test_libs."""
     from architect import concerns, treecheck
     if not ins.get("tests") or not t.get("test_libs"):
         return None
@@ -277,7 +277,7 @@ def from_suite(run, ins, t, work):
     lst = os.path.join(work, "rec-classes.txt")
     with open(lst, "w") as f:
         f.write("\n".join(names) + "\n")
-    entries = list(run.boundary()["entries"])
+    entries = list(run.boundary()["entries"] if entries is None else entries)
     ix = concerns.index(run.cache, ins["classes"])
     # every method of the original's classes a test calls is recorded (a script step may be
     # any of them, e.g. OptionBuilder.withLongOpt); cases are made for boundary entries only

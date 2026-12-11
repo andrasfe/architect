@@ -731,8 +731,9 @@ def tree_coverage(run, ins, odir, tree_classes, groups, t, work, obs, rec_rows=(
         cf = os.path.join(work, f"cov-cases-{i}.tsv")
         with open(cf, "w", encoding="utf-8", newline="\n") as f:
             f.write("".join("\t".join(c) + "\n" for c in cs))
+        sf = hotspot.scripts_file(run.cache, cs)       # recorded calls a root case group may name (§17.17)
         add(coverage.run(run.cache, pr, [odir, tree_classes], "architect.harness.Main",
-                         [cf, recorder.OUT, ocls], props))
+                         [cf, recorder.OUT, ocls], props + ([("architect.scripts", sf)] if sf else [])))
     by = {}
     for i, r in enumerate(rec_rows):
         by.setdefault((rec_ocls or [None] * len(rec_rows))[i], []).append([f"c{i}"] + r)

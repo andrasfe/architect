@@ -129,3 +129,95 @@ class Evidence(unittest.TestCase):
         # a machine without the model cannot continue a run that uses it
         with mock.patch.object(jvm2lean, "wired_status", return_value=(False, ["jvmrun"])):
             self.assertEqual(machine.decide(run)["action"], "error")
+
+
+@unittest.skipUnless(_runs_here(), "jvm2lean's model gate does not run here (scripts/setup-jvm2lean.sh)")
+class RecordedSequences(unittest.TestCase):
+    """§17.17: a case that names recorded calls runs in the model as one of jvm2lean's
+    sequences, where that runs exactly what architect's harness runs; otherwise it is skipped
+    with the reason."""
+
+    COUNTER = """package demo;
+public class Counter {
+    private int n;
+    public Counter() {}
+    public Counter(int start) { n = start; }
+    public void add(int k) { if (k < 0) throw new IllegalArgumentException(); n += k; }
+    public Counter plus(Counter o) { n += o.n; return this; }
+    public int get() { return n; }
+    public static Counter of(int k) { return new Counter(k); }
+}
+"""
+    ORACLE = """package demo;
+public final class AnyOracle implements architect.harness.Oracle {
+    public String check(String entry, Object[] args, Object result, Throwable thrown) { return null; }
+}
+"""
+
+    IDS = """package demo;
+public class C {
+    static int next;
+    public final int id;
+    public C() { id = ++next; }
+    public static int ids(C a, Object x, C b) { return a.id * 10 + b.id; }
+}
+"""
+    HOLDER = """package demo;
+public class D {
+    public static Object X = new C();
+    public static int id(C c) { return c.id; }
+}
+"""
+
+    def test_sequences(self):
+        import subprocess
+        from architect import hotspot
+        tmp = tempfile.mkdtemp(prefix="architect-seq-")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        cache = os.environ.get("ARCHITECT_CACHE") or os.path.join(tmp, "cache")
+        for d, name, text in (("src", "Counter", self.COUNTER), ("src", "C", self.IDS), ("src", "D", self.HOLDER),
+                              ("osrc", "AnyOracle", self.ORACLE)):
+            os.makedirs(os.path.join(tmp, d, "demo"), exist_ok=True)
+            with open(os.path.join(tmp, d, "demo", name + ".java"), "w") as f:
+                f.write(text)
+        subprocess.run(["javac", "-nowarn", "--release", "8", "-Xlint:-options", "-d", os.path.join(tmp, "cls"),
+                        os.path.join(tmp, "src", "demo", "Counter.java"), os.path.join(tmp, "src", "demo", "C.java"),
+                        os.path.join(tmp, "src", "demo", "D.java")], check=True, capture_output=True)
+        jar = os.path.join(tmp, "demo.jar")
+        subprocess.run(["jar", "cf", jar, "-C", os.path.join(tmp, "cls"), "."], check=True, capture_output=True)
+        odir = hotspot.compile_oracles(cache, [os.path.join(tmp, "osrc", "demo", "AnyOracle.java")],
+                                       [hotspot.compile_harness(cache)])
+        empty = os.path.join(tmp, "empty")
+        os.makedirs(empty)
+        c = "demo.Counter."
+        spec = {"domain": {"ints": [0], "alphabet": "a", "max_len": 0}, "entries": [], "samples_per_entry": 0,
+                "scripts": {
+                    "ok": [[c + "<init>()V"], [c + "add(I)V", "R0", "I3"], [c + "of(I)Ldemo/Counter;", "I4"],
+                           [c + "add(I)V", "R2", "I1"]],
+                    "used": [[c + "<init>()V"], [c + "plus(Ldemo/Counter;)Ldemo/Counter;", "R0", "R0"]],
+                    "order": [[c + "<init>(I)V", "I1"], [c + "<init>(I)V", "I2"], [c + "add(I)V", "R0", "I5"]],
+                    "throws": [[c + "<init>()V"], [c + "add(I)V", "R0", "I-1"]],
+                    "two": [["demo.C.<init>()V"], ["demo.C.<init>()V"]],
+                    "one": [["demo.C.<init>()V"]]},
+                "literal": [{"sig": c + "get()I", "args": ["Yok.0"]},
+                            {"sig": c + "plus(Ldemo/Counter;)Ldemo/Counter;", "args": ["Yok.0", "Yok.2"]},
+                            {"sig": c + "plus(Ldemo/Counter;)Ldemo/Counter;", "args": ["Yused.1", "Yused.0"]},
+                            {"sig": c + "plus(Ldemo/Counter;)Ldemo/Counter;", "args": ["Yorder.1", "Yorder.0"]},
+                            {"sig": c + "get()I", "args": ["Ythrows.0"]},
+                            # the static field's object would be made between the two recorded ones
+                            {"sig": "demo.C.ids(Ldemo/C;Ljava/lang/Object;Ldemo/C;)I", "args": ["Ytwo.0", "Fdemo.D#X", "Ytwo.1"]},
+                            # D would be initialised after the script, not before it
+                            {"sig": "demo.D.id(Ldemo/C;)I", "args": ["Yone.0"]}]}
+        cases = hotspot.generate(spec, 1)
+        hs = hotspot.run_cases(cache, [odir, jar], cases, "demo.AnyOracle")
+        self.assertEqual(hs["c0"][:2], ("R", "I3"))
+        self.assertEqual(hs["c4"][:2], ("R", "I0"))            # the harness goes on after a step that throws
+        v = model.run(cache, jar, empty, odir, "demo.AnyOracle", cases)["verdicts"]
+        self.assertEqual(v["c0"], "agree")
+        self.assertEqual(v["c1"], "agree")
+        self.assertEqual(v["c2"], "skipped:the result of a recorded instance call is used later")
+        self.assertEqual(v["c3"], "skipped:the sequence would run the recorded steps in another order")
+        self.assertTrue(v["c4"].startswith("skipped:a recorded call throws java.lang.IllegalArgumentException"), v["c4"])
+        self.assertEqual(v["c5"], "skipped:an object argument of the case would be built between recorded steps")
+        self.assertTrue(v["c6"].startswith("skipped:the entry's class would be initialised later"), v["c6"])
+

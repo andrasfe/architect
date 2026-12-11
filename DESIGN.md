@@ -2729,11 +2729,7 @@ The four items that stood here (root cases recorded from the original's tests, c
 the calls the glue makes, object reuse in perturbations, coverage and mutation of the tree) are
 built: §17.15. What remains:
 
-* **Recorded cases as root statements' cases.** Recorded cases need the harness's scripts
-  (Y arguments, §17.15). HotSpot runs them; jvm2lean's model (ArchitectCases) does not decode
-  them yet, so they feed check-tree and the child-cases gate, not root statements, whose cases
-  the model gate (G2) runs. Teaching the model's case decoder the same scripts is the one
-  jvm2lean-dependent step, done once that side settles.
+* ~~Recorded cases as root statements' cases~~: built, §17.17.
 * ~~Generated per-leaf tests~~: built, §17.16.
 
 ### 17.8 The clean tree (`architect assemble OUT`, `architect check-tree OUT`)
@@ -3190,4 +3186,59 @@ On the worked example, the tree gets 3,615 cases: 6 roots and the leaves N1-N3. 
 outcome of the runner agrees with the harness. The 20 JUnit tests pass, and generating them takes
 under a minute. The data is about 5.7 MB, mostly hex-encoded strings and the recipes of
 oracle-built objects.
+
+### 17.17 Recorded cases as root cases (`architect scaffold --recorded`)
+
+Until now, the calls the original's tests make (§17.15) fed check-tree and the child-cases
+gate, but never a root statement, so they were never checked at every step or in jvm2lean's
+model. Three pieces change that:
+
+* **Scripts in case files.** A case spec may carry `scripts`: `{name: [[entry or "=", arg...],
+  ...]}`, the recorded calls that rebuild a test's objects. Its literal cases name the objects as
+  `Y<name>.<step>`. `generate` renames each script by a digest of its steps, so a case names one
+  script content wherever it runs. Every run of cases (`run_cases`, the tracer, coverage, the
+  model, `architect tests`) writes the scripts its cases name into the harness's scripts file. A
+  root case group may therefore hold recorded cases, and every gate runs them.
+* **In jvm2lean's model, as sequences.** jvm2lean's case format already has sequences of calls
+  with aliased arguments (`Harness.runCalls`, `Run/Text.lean` `caseScript`, issue #11), so this
+  needs nothing new in jvm2lean. ArchitectCases turns a scripted case into one sequence:
+  * Each instance call of the script, and each static call whose result nothing uses, is a call.
+  * Constructor steps, "=" steps and static calls whose result is used are arguments: built by
+    their recipe where they are first used, and passed again as the same object later.
+  * The case's own call comes last.
+
+  A case runs only where the sequence builds and calls in the order architect's harness does.
+  If not, it is skipped, with the reason. The model's limits make some cases unexpressible: the
+  result of an instance call used later, an element of a step's array, an object first built
+  inside another argument and then used again, and more than one script per case. Others would
+  run in a different order or with different effects: a build order that differs from the
+  script's, a step whose result nothing uses, and an object argument of the case built before
+  the script or between its steps (the harness runs the whole script at the case's first recorded
+  argument). Also skipped: a script that does not start by making an object of the entry's class
+  on plain values (the harness initialises that class before the script, a sequence where it is
+  first used), and a recorded call that throws on HotSpot (the harness goes on after it, a
+  sequence stops). A case that names a script the process has not registered is refused, never
+  run, so it cannot fail to build on both versions alike and pass unnoticed. A skipped
+  case is not covered, so its root stays below G2 until another case covers its entry.
+* **A wave that writes itself.** `architect scaffold DIR --classes C,... --recorded --name W<n>`
+  writes a whole wave with nothing left to write by hand. Its entries are the entries `scaffold`
+  finds in the classes that the original's tests call. Its one root statement's cases are those
+  calls, each pinned to the original's outcome by an oracle that accepts every outcome. The gates
+  compare each outcome with the original's. A call is kept only where the original runs it to an
+  outcome the observers can show, and gives the same outcome in two runs (forwards and reversed);
+  the rest are counted by reason. The evidence is each kept entry's Javadoc and the declaration
+  line of each test class the recorder ran (it does not record which test made which call). An extension may constrain only new entries (§14), so entries the run
+  already has cannot get recorded roots this way. check-tree replays those (§17.15). The same
+  rule makes such a wave fit the start of a run, or a run whose root is split, never a run whose
+  root is one leaf.
+
+On a copy of the Commons CLI run as it stood before its root became one leaf (PR 56),
+`scaffold --recorded` over CommandLine, Parser, PosixParser and DefaultParser found 13 new
+entries. The tests call one of them, CommandLine.addOption, three times, from scripts that build a
+CommandLine and Options through the public API. `grow` accepted the wave. Root R21 passed on
+HotSpot, and all three cases agreed in jvm2lean's model as sequences, so R21 is G2. The model
+tests have a scripted case for each of these skip reasons: one that uses an instance call's
+result, one whose build order differs from the script's, one whose recorded call throws, one
+with a static field's object between two recorded objects, and one whose entry class the script
+does not make first. Each is skipped with its reason.
 

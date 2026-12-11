@@ -46,6 +46,18 @@ import java.util.List;
  *
  * The run of a case is the harness's: a fresh class loader per run, first with budget ticks
  * (the harness's bound on a run), then plain; the two must agree.
+ *
+ * A case that names recorded calls (Y&lt;sid&gt;.&lt;j&gt;, architect's Scripts, from
+ * -Darchitect.scripts) becomes one of jvm2lean's sequences (Harness.runCalls, Run/Text.lean
+ * caseScript): each instance call, and each static call whose result nothing uses, of the
+ * script is a call; constructor steps, "=" steps and static calls whose result is used are
+ * arguments (built by their recipe where first used, the same object again where used later);
+ * the case's own call is the last call. Only where this runs exactly what architect's harness
+ * runs, in its order, is the case run; otherwise it is skipped with the reason: a step whose
+ * result nothing uses but an instance call's, the result of an instance call used later, an
+ * element of a step's array, an object first built inside another argument and used again, a
+ * build order that differs from the script's, more than one script, or a step that throws on
+ * HotSpot (the harness goes on after it; a sequence stops). (DESIGN.md §17.17)
  */
 public final class ArchitectCases {
     private ArchitectCases() { }
@@ -67,6 +79,9 @@ public final class ArchitectCases {
         Method inThread = Harness.class.getDeclaredMethod("runInThread", Method.class, Object[].class,
             Harness.Recipe[].class, ClassLoader.class, String[].class);
         inThread.setAccessible(true);
+        Method inCalls = Harness.class.getDeclaredMethod("runCallsInThread", Method[].class, Harness.Recipe[][].class,
+            ClassLoader.class, String[].class);
+        inCalls.setAccessible(true);
         java.lang.reflect.Field ticksField = Harness.class.getDeclaredField("TICKS");
         ticksField.setAccessible(true);
         long ticks = ticksField.getLong(null);
@@ -122,17 +137,31 @@ public final class ArchitectCases {
                         ps = w;
                     }
                     if (f.length - 2 != ps.length) throw new Skip("the case has " + (f.length - 2) + " arguments, the entry takes " + ps.length);
-                    Harness.Recipe[] rs = new Harness.Recipe[ps.length];
-                    for (int i = 0; i < ps.length; i++) rs[i] = recipe(f[2 + i], ps[i]);
+                    Seq seq = sequence(f, maker, scan);
+                    Harness.Recipe[] rs;
                     List<String> argLines = new ArrayList<>();
-                    for (int i = 0; i < ps.length; i++) rs[i].lines(ps[i], an, scan, argLines);
+                    if (seq == null) {
+                        rs = new Harness.Recipe[ps.length];
+                        for (int i = 0; i < ps.length; i++) rs[i] = recipe(f[2 + i], ps[i]);
+                        for (int i = 0; i < ps.length; i++) rs[i].lines(ps[i], an, scan, argLines);
+                    } else {
+                        rs = null;
+                        seq.lines(an, scan, argLines);
+                        Method first = seq.method(0, scan);
+                        probe = first;
+                        isStatic = Modifier.isStatic(first.getModifiers());
+                        key = internal(first.getDeclaringClass()) + "." + first.getName() + ":" + descriptor(first);
+                        m = an.methods.get(key);
+                        if (m == null || m.id < 0) throw new Skip("the converted program has no method " + key);
+                    }
                     String[] why = new String[1];
                     if (!maker.equals("-")) {
                         // the contract, on this JVM and this program: in a fresh loader of its
                         // own, as architect's harness runs a case (decode the arguments, admits,
                         // the call, check), with the maker's one oracle for the objects and the check
                         ClassLoader oracleL = (ClassLoader) newLoader.newInstance(classes, parent, false);
-                        String v = contract(f[1], maker, rs, oracleL);
+                        String v = seq == null ? contract(f[1], maker, rs, oracleL) : contractSeq(f[1], maker, seq, oracleL);
+                        if (v != null && v.startsWith("skip:")) throw new Skip(v.substring(5));
                         if (v == null) {
                             stopped = "not run: an earlier case did not terminate under the contract's check";
                             ow.println(id + "\tfail:did not terminate within " + ORACLE_MILLIS + " ms");
@@ -146,13 +175,15 @@ public final class ArchitectCases {
                     }
                     ClassLoader instrL = (ClassLoader) newLoader.newInstance(classes, parent, true);
                     Budget.reset(ticks);
-                    String preflight = (String) inThread.invoke(null, resolve(f[1], instrL), null, rs, instrL, why);
+                    String preflight = seq == null ? (String) inThread.invoke(null, resolve(f[1], instrL), null, rs, instrL, why)
+                        : (String) inCalls.invoke(null, seq.methods(instrL), seq.recipes(), instrL, why);
                     if (preflight == null) {
                         if ("time".equals(why[0])) stopped = "not run: an earlier case did not end in time on HotSpot";
                         throw new Skip("HotSpot: " + why[0]);
                     }
                     ClassLoader plainL = (ClassLoader) newLoader.newInstance(classes, parent, false);
-                    String outcome = (String) inThread.invoke(null, resolve(f[1], plainL), null, rs, plainL, why);
+                    String outcome = seq == null ? (String) inThread.invoke(null, resolve(f[1], plainL), null, rs, plainL, why)
+                        : (String) inCalls.invoke(null, seq.methods(plainL), seq.recipes(), plainL, why);
                     if (outcome == null) {
                         if ("time".equals(why[0])) stopped = "not run: an earlier case did not end in time on HotSpot";
                         throw new Skip("HotSpot: " + why[0]);
@@ -246,6 +277,354 @@ public final class ArchitectCases {
             } catch (Throwable e) {
                 Throwable c = e instanceof java.lang.reflect.InvocationTargetException ite ? ite.getCause() : e;
                 r = "oracle threw " + c;
+            }
+            box[0] = r == null || r.equals(free) ? "ok" : r.equals(pre) ? "pre" : "fail:" + oneLine(r);
+        }, "case", 64L << 20);
+        t.setDaemon(true);
+        t.start();
+        t.join(ORACLE_MILLIS);
+        if (t.isAlive()) return null;
+        return box[0] == null ? "fail:the contract's check gave no verdict" : box[0];
+    }
+
+    // ------------------------------------------------------------ recorded calls as sequences (§17.17)
+
+    static java.util.Map<String, List<String[]>> SCRIPTS;
+
+    /** architect's scripts file (-Darchitect.scripts): sid -> steps (entry, arguments). */
+    static synchronized java.util.Map<String, List<String[]>> scripts() throws java.io.IOException {
+        if (SCRIPTS == null) {
+            java.util.Map<String, List<String[]>> m = new java.util.HashMap<>();
+            String f = System.getProperty("architect.scripts");
+            if (f != null) {
+                for (String line : Files.readAllLines(Path.of(f), StandardCharsets.UTF_8)) {
+                    if (line.isEmpty()) continue;
+                    String[] p = line.split("\t", -1);
+                    List<String[]> steps = m.computeIfAbsent(p[0], k -> new ArrayList<>());
+                    if (Integer.parseInt(p[1]) != steps.size()) throw new IllegalStateException("script " + p[0] + " out of order");
+                    steps.add(java.util.Arrays.copyOfRange(p, 2, p.length));
+                }
+            }
+            SCRIPTS = m;
+        }
+        return SCRIPTS;
+    }
+
+    static final java.util.regex.Pattern YTOK = java.util.regex.Pattern.compile("(^|[{,])Y([A-Za-z0-9_-]+)\\.([0-9]+)(\\[)?");
+
+    /** The calls of a sequence: entries, their recipes and parameter types (receiver first). */
+    static final class Seq {
+        final List<String> entries = new ArrayList<>();
+        final List<Harness.Recipe[]> rs = new ArrayList<>();
+        final List<Class<?>[]> types = new ArrayList<>();
+
+        Method method(int c, ClassLoader cl) throws ReflectiveOperationException { return resolve(entries.get(c), cl); }
+
+        Method[] methods(ClassLoader cl) throws ReflectiveOperationException {
+            Method[] ms = new Method[entries.size()];
+            for (int c = 0; c < ms.length; c++) ms[c] = method(c, cl);
+            return ms;
+        }
+
+        Harness.Recipe[][] recipes() { return rs.toArray(new Harness.Recipe[0][]); }
+
+        void lines(Analysis an, ClassLoader scan, List<String> out) throws ReflectiveOperationException, Skip {
+            for (int c = 0; c < entries.size(); c++) {
+                if (c > 0) {
+                    Method x = method(c, scan);
+                    String key = internal(x.getDeclaringClass()) + "." + x.getName() + ":" + descriptor(x);
+                    Ir.MethodIr mi = an.methods.get(key);
+                    if (mi == null || mi.id < 0) throw new Skip("the converted program has no method " + key);
+                    String kind = Modifier.isStatic(x.getModifiers()) ? "" : Modifier.isPrivate(x.getModifiers()) ? " special" : " virtual";
+                    out.add("then " + an.cls(mi.owner) + " " + mi.id + kind);
+                }
+                for (int i = 0; i < rs.get(c).length; i++) rs.get(c)[i].lines(types.get(c)[i], an, scan, out);
+            }
+        }
+    }
+
+    /** Builds a sequence from a case that names a script, or returns null if it names none. */
+    static final class Builder {
+        final List<String[]> steps;
+        final String maker;
+        final ClassLoader scan;
+        final String sid;
+        final boolean[] used;
+        final int[] top;                      // a step's argument number among the tops, or -1
+        final boolean[] nested;               // first built inside another argument
+        final Harness.Recipe[] made;
+        final List<Integer> order = new ArrayList<>();   // steps in the order the sequence runs them
+        int tops = 0;
+        boolean finalCall = false, impure = false;    // the case's own call: an object argument seen in it
+
+        Builder(List<String[]> steps, String maker, ClassLoader scan, String sid) {
+            this.steps = steps;
+            this.maker = maker;
+            this.scan = scan;
+            this.sid = sid;
+            used = new boolean[steps.size()];
+            top = new int[steps.size()];
+            java.util.Arrays.fill(top, -1);
+            nested = new boolean[steps.size()];
+            made = new Harness.Recipe[steps.size()];
+        }
+
+        boolean isCall(int j) {
+            String e = steps.get(j)[0];
+            if (e.equals("=") || e.contains(".<init>(")) return false;
+            return !used[j] || !isStaticEntry(e);
+        }
+
+        boolean isStaticEntry(String e) {
+            try {
+                return Modifier.isStatic(resolve(e, scan).getModifiers());
+            } catch (ReflectiveOperationException x) {
+                return false;
+            }
+        }
+
+        /** The step a token names (R&lt;j&gt; in a step, Y&lt;sid&gt;.&lt;j&gt; in the case), or -1. */
+        int ref(String tok, boolean inStep) throws Skip {
+            if (inStep && tok.startsWith("R") && tok.length() > 1 && Character.isDigit(tok.charAt(1))) {
+                if (tok.indexOf('[') >= 0) throw new Skip("a recorded step uses an element of an earlier step's array");
+                return Integer.parseInt(tok.substring(1));
+            }
+            if (!inStep && tok.startsWith("Y")) {
+                java.util.regex.Matcher mt = YTOK.matcher(tok);
+                if (!mt.lookingAt() || mt.group(4) != null || mt.end() != tok.length())
+                    throw new Skip("a case uses an element of a recorded step's array");
+                return Integer.parseInt(mt.group(3));
+            }
+            return -1;
+        }
+
+        String named(String tok) {
+            if (tok.startsWith("X") && tok.indexOf('#') < 0 && !maker.equals("-")) return "X" + maker + "#" + tok.substring(1);
+            if (tok.startsWith("V") && !maker.equals("-")) return tok.replaceAll("(?<=[{,])X(?![^{},]*#)", "X" + maker + "#");
+            return tok;
+        }
+
+        /** A top-level argument of a call (counts as one of the tops). */
+        Harness.Recipe topArg(String tok, Class<?> t, boolean inStep) throws Skip, ReflectiveOperationException {
+            int j = ref(tok, inStep);
+            Harness.Recipe r;
+            if (j >= steps.size()) throw new Skip("a reference to recorded step " + j + ", which the script does not have");
+            if (j < 0) {
+                if (tok.startsWith("V") && YTOK.matcher(tok).find()) throw new Skip("a recorded object inside an array argument");
+                if (finalCall && "XKFVG".indexOf(tok.charAt(0)) >= 0) impure = true;
+                r = recipe(named(tok), t);
+            } else if (top[j] >= 0) {
+                r = Harness.Recipe.same(top[j], made[j]);
+            } else if (nested[j]) {
+                throw new Skip("a recorded object is first built inside another argument and used again");
+            } else {
+                // architect's harness runs the whole script at the case's first recorded argument,
+                // before the case's other arguments; here a step first used by the case's call is
+                // built in its place, after any object argument before it
+                if (finalCall && impure) throw new Skip("an object argument of the case would be built between recorded steps");
+                r = built(j, t);
+                top[j] = tops;
+            }
+            tops++;
+            return r;
+        }
+
+        /** An argument inside another one's recipe (a constructor's or static call's). */
+        Harness.Recipe innerArg(String tok, Class<?> t, int at) throws Skip, ReflectiveOperationException {
+            int j = ref(tok, true);
+            if (j < 0) return recipe(named(tok), t);
+            if (j >= at) throw new Skip("a recorded step uses the result of itself or of a later step");
+            if (top[j] >= 0 || nested[j]) throw new Skip("a recorded object is used inside another argument after it was built");
+            Harness.Recipe r = built(j, t);
+            nested[j] = true;
+            return r;
+        }
+
+        /** The recipe of a step that makes an object: a constructor, "=", or a static call. */
+        Harness.Recipe built(int j, Class<?> t) throws Skip, ReflectiveOperationException {
+            String[] st = steps.get(j);
+            if (isCall(j)) throw new Skip("the result of a recorded instance call is used later");
+            Harness.Recipe r;
+            if (st[0].equals("=")) {
+                if (st.length != 2) throw new Skip("an = step with " + (st.length - 1) + " arguments");
+                r = innerArg(st[1], t, j);
+            } else {
+                int paren = st[0].indexOf('(');
+                String owner = st[0].substring(0, st[0].lastIndexOf('.', paren));
+                String name = st[0].substring(st[0].lastIndexOf('.', paren) + 1, paren);
+                String desc = st[0].substring(paren);
+                List<Class<?>> ps = params(desc, scan);
+                if (ps.size() != st.length - 1) throw new Skip("a recorded step has the wrong number of arguments");
+                Harness.Recipe[] as = new Harness.Recipe[ps.size()];
+                for (int i = 0; i < as.length; i++) as[i] = innerArg(st[1 + i], ps.get(i), j);
+                String io = owner.replace('.', '/');
+                if (name.equals("<init>")) r = Harness.Recipe.make(io, desc, as);
+                else {
+                    Method mm = resolve(st[0], scan);
+                    r = Harness.Recipe.call(internal(mm.getDeclaringClass()), name, descriptor(mm), as);
+                }
+            }
+            made[j] = r;
+            order.add(j);
+            return r;
+        }
+
+        Seq build(String[] f) throws Skip, ReflectiveOperationException {
+            // what is used: R<j> in later steps, Y<sid>.<j> in the case
+            for (String[] st : steps) for (int i = 1; i < st.length; i++) {
+                int j = ref(st[i], true);
+                if (j >= 0) used[j] = true;
+            }
+            for (int i = 2; i < f.length; i++) {
+                java.util.regex.Matcher mt = YTOK.matcher(f[i]);
+                while (mt.find()) used[Integer.parseInt(mt.group(3))] = true;
+            }
+            Seq seq = new Seq();
+            for (int j = 0; j < steps.size(); j++) {
+                if (!isCall(j)) continue;
+                String[] st = steps.get(j);
+                if (used[j]) throw new Skip("the result of a recorded instance call is used later");
+                for (int i = 1; i < st.length; i++) {
+                    if (ref(st[i], true) >= j) throw new Skip("a recorded step uses the result of itself or of a later step");
+                }
+                call(seq, st[0], java.util.Arrays.copyOfRange(st, 1, st.length), true);
+                order.add(j);
+            }
+            // the case's own call: an object or array argument before the first recorded object
+            // would be built before the script in architect's harness, after it here
+            boolean seenY = false;
+            for (int i = 2; i < f.length; i++) {
+                char k0 = f[i].charAt(0);
+                if (k0 == 'Y') seenY = true;
+                else if (!seenY && "XKFVG".indexOf(k0) >= 0) throw new Skip("an argument built before the recorded calls");
+            }
+            // architect's harness initialises the entry's class (Class.forName) before the script;
+            // here it would be initialised where the sequence first uses it. They agree when the
+            // script's first step is a constructor or static method of that class on plain values
+            String owner = f[1].substring(0, f[1].lastIndexOf('.', f[1].indexOf('(')));
+            String[] s0 = steps.get(0);
+            boolean first = !s0[0].equals("=")
+                && s0[0].substring(0, s0[0].lastIndexOf('.', s0[0].indexOf('('))).equals(owner) && plainValues(s0)
+                && (s0[0].contains(".<init>(") || isStaticEntry(s0[0]));
+            if (!first) throw new Skip("the entry's class would be initialised later than in architect's harness "
+                + "(the script does not start by making one)");
+            finalCall = true;
+            call(seq, f[1], java.util.Arrays.copyOfRange(f, 2, f.length), false);
+            if (order.size() < steps.size()) throw new Skip("a recorded step whose result nothing uses");
+            for (int j = 0; j < order.size(); j++) {
+                if (order.get(j) != j) throw new Skip("the sequence would run the recorded steps in another order");
+            }
+            return seq;
+        }
+
+        static boolean plainValues(String[] st) {
+            for (int i = 1; i < st.length; i++) if ("NIJSDZCWBH".indexOf(st[i].charAt(0)) < 0) return false;
+            return true;
+        }
+
+        void call(Seq seq, String entry, String[] args, boolean inStep) throws Skip, ReflectiveOperationException {
+            Method mm = resolve(entry, scan);
+            Class<?>[] ps = mm.getParameterTypes();
+            if (!Modifier.isStatic(mm.getModifiers())) {
+                Class<?>[] w = new Class<?>[ps.length + 1];
+                w[0] = mm.getDeclaringClass();
+                System.arraycopy(ps, 0, w, 1, ps.length);
+                ps = w;
+            }
+            if (args.length != ps.length) throw new Skip("a recorded call has " + args.length + " arguments, the entry takes " + ps.length);
+            Harness.Recipe[] rs = new Harness.Recipe[ps.length];
+            for (int i = 0; i < ps.length; i++) rs[i] = topArg(args[i], ps[i], inStep);
+            seq.entries.add(entry);
+            seq.rs.add(rs);
+            seq.types.add(ps);
+        }
+    }
+
+    /** The sequence a case that names recorded calls stands for, or null if it names none. */
+    static Seq sequence(String[] f, String maker, ClassLoader scan) throws Skip, ReflectiveOperationException, java.io.IOException {
+        java.util.Set<String> sids = new java.util.TreeSet<>();
+        for (int i = 2; i < f.length; i++) {
+            java.util.regex.Matcher mt = YTOK.matcher(f[i]);
+            while (mt.find()) sids.add(mt.group(2));
+        }
+        if (sids.isEmpty()) return null;
+        if (sids.size() > 1) throw new Skip("a case that names more than one recorded script");
+        if (maker.equals("-")) throw new Skip("recorded calls are checked to run through only with the contract's oracle");
+        String sid = sids.iterator().next();
+        List<String[]> steps = scripts().get(sid);
+        if (steps == null) throw new Skip("no recorded script " + sid + " (architect.scripts)");
+        return new Builder(steps, maker, scan, sid).build(f);
+    }
+
+    /**
+     * The contract's verdict on a sequence, as architect's harness gives it for the case: the
+     * recorded calls run first (here, as the sequence runs them), then admits, the case's call
+     * and check. "skip:reason" if a recorded call throws (architect's harness goes on after it,
+     * a sequence stops), else as contract().
+     */
+    static String contractSeq(String entry, String maker, Seq seq, ClassLoader cl) throws Exception {
+        Class<?> mk = Class.forName(maker, true, cl);
+        Object oracle = mk.getMethod("oracle").invoke(null);
+        Class<?> oi = Class.forName("architect.harness.Oracle", false, cl);
+        Method admits = oi.getMethod("admits", String.class, Object[].class);
+        Method check = oi.getMethod("check", String.class, Object[].class, Object.class, Throwable.class);
+        String pre = (String) oi.getField("PRE").get(null);
+        String free = (String) oi.getField("FREE").get(null);
+        Method[] ms = seq.methods(cl);
+        Harness.Recipe[][] rs = seq.recipes();
+        String[] box = new String[1];
+        Thread t = new Thread(null, () -> {
+            List<Object> tops = new ArrayList<>();
+            Object[] args = null;
+            for (int c = 0; c < ms.length; c++) {
+                Object[] built = new Object[rs[c].length];
+                try {
+                    for (int i = 0; i < built.length; i++) {
+                        built[i] = rs[c][i].build(cl, tops);
+                        tops.add(built[i]);
+                    }
+                } catch (Throwable e) {
+                    Throwable x = e instanceof java.lang.reflect.InvocationTargetException ite ? ite.getCause() : e;
+                    box[0] = c == ms.length - 1 ? "fail:making the arguments threw " + oneLine(String.valueOf(x))
+                        : "skip:a recorded object could not be made: " + oneLine(String.valueOf(x));
+                    return;
+                }
+                if (c == ms.length - 1) { args = built; break; }
+                try {
+                    boolean st = Modifier.isStatic(ms[c].getModifiers());
+                    ms[c].invoke(st ? null : built[0], st ? built : java.util.Arrays.copyOfRange(built, 1, built.length));
+                } catch (java.lang.reflect.InvocationTargetException e) {
+                    box[0] = "skip:a recorded call throws " + e.getCause().getClass().getName() + " (a sequence would stop there)";
+                    return;
+                } catch (Throwable e) {
+                    box[0] = "skip:a recorded call cannot be made: " + oneLine(String.valueOf(e));
+                    return;
+                }
+            }
+            try {
+                if (!(Boolean) admits.invoke(oracle, entry, args)) { box[0] = "pre"; return; }
+            } catch (Throwable e) {
+                Throwable x = e instanceof java.lang.reflect.InvocationTargetException ite ? ite.getCause() : e;
+                box[0] = "fail:oracle admits threw " + oneLine(String.valueOf(x));
+                return;
+            }
+            Object result = null;
+            Throwable thrown = null;
+            try {
+                Method m = ms[ms.length - 1];
+                result = Modifier.isStatic(m.getModifiers()) ? m.invoke(null, args)
+                    : m.invoke(args[0], java.util.Arrays.copyOfRange(args, 1, args.length));
+            } catch (java.lang.reflect.InvocationTargetException e) {
+                thrown = e.getCause();
+            } catch (Throwable e) {
+                thrown = e;
+            }
+            String r;
+            try {
+                r = (String) check.invoke(oracle, entry, args, result, thrown);
+            } catch (Throwable e) {
+                Throwable x = e instanceof java.lang.reflect.InvocationTargetException ite ? ite.getCause() : e;
+                r = "oracle threw " + x;
             }
             box[0] = r == null || r.equals(free) ? "ok" : r.equals(pre) ? "pre" : "fail:" + oneLine(r);
         }, "case", 64L << 20);

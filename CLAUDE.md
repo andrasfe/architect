@@ -53,7 +53,8 @@ the original's tests make, measures the tree's coverage and, with `tree_mutants`
 tree as its own JUnit tests (§17.16).
 `architect adequacy` runs seeded mutants of the original against the root cases and reports
 which ones the roots miss (read-only): add cases or tighten oracles where they survive.
-`architect scaffold DIR --classes ...` writes the mechanical part of a new wave.
+`architect scaffold DIR --classes ...` writes the mechanical part of a new wave; with `--recorded`
+it writes a whole wave whose root's cases are the calls the original's tests make (§17.17).
 `architect status` shows the tree and grades; `architect capabilities` shows which jvm2lean
 features this machine and pin have. `architect metrics` reports the architecture rules and the
 CK metrics of the current hybrid against the original (CI attaches it to every pull request);
