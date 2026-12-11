@@ -217,6 +217,10 @@ goal now. A later target may only be stricter.
   children while the root cases run and checks each against the child's contract. A target with
   `child_cases: true` makes it a gate at every split and leaf. A rejection names the calls: fix
   the glue, or write a child contract that covers how it is used.
+* **Give the tree its tests.** `architect tests OUT` writes the run's root cases and every
+  leaf's contract cases into `OUT/src/test-contracts` as plain JUnit 4 tests with a Java 8 runner
+  (DESIGN.md §17.16). It refuses a tree that fails a case. `tests OUT --check` fails when they are
+  stale, so regenerate them; never edit them.
 * **Then `architect report OUT`.** It writes `REPORT.md` and `report.json` into the tree. Cite them
   for every number and every claim about tests, mutants and metrics; never type a number by hand.
   `report OUT --check` fails when they are stale. Never call a surviving mutant equivalent without

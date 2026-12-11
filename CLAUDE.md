@@ -49,7 +49,8 @@ checks it against the original (the original's suite, perturbed cases, root adeq
 `architect report OUT` writes the numbers a tree's docs may cite. check-tree also replays the calls
 the original's tests make, measures the tree's coverage and, with `tree_mutants`, mutates it;
 `architect children <node>` checks the calls a split's glue really makes at its children
-(DESIGN.md §17.15).
+(DESIGN.md §17.15). `architect tests OUT` writes the run's root and leaf-contract cases into the
+tree as its own JUnit tests (§17.16).
 `architect adequacy` runs seeded mutants of the original against the root cases and reports
 which ones the roots miss (read-only): add cases or tighten oracles where they survive.
 `architect scaffold DIR --classes ...` writes the mechanical part of a new wave.

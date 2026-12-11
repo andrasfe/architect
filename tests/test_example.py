@@ -654,6 +654,56 @@ class ChildCases(unittest.TestCase):
         self.assertEqual(cli.main(["--run", run.dir, "--json", "children", "N0"]), 0)
 
 
+class ContractTests(unittest.TestCase):
+    """§17.16: the run's root and leaf-contract cases written into the tree as its own tests."""
+
+    def test_tests(self):
+        from architect import assemble, contracttests
+        tmp = tempfile.mkdtemp(prefix="architect-tests-")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        code, out = demo(tmp)
+        run = Run(out["final"]["dir"])
+        tree = os.path.join(tmp, "tree")
+        assemble.assemble(run, tree)
+        tf = os.path.join(tmp, "junit.json")              # the demo's target names no JUnit: lend it one
+        cli_target = json.loads(read(os.path.join(HERE, "refactored", "commons-cli", "architect-target.json")))
+        write(tf, json.dumps({"test_libs": cli_target["test_libs"]}))
+        r = contracttests.tests(run, tree, target_file=tf)
+        self.assertEqual(r["junit"], f"{len(r['groups'])} tests pass")
+        names = [g["name"] for g in r["groups"]]
+        self.assertEqual(names[:6], ["R1", "R2", "R3", "R4", "R5", "R6"])
+        self.assertIn("N2", names)                           # a leaf below the root, by its contract
+        self.assertEqual({g["mode"] for g in r["groups"] if g["name"].startswith("N")}, {"contract"})
+        self.assertEqual(r["left_out"], 0)
+        self.assertGreater(r["cases"], 1000)
+        self.assertEqual(r["runner"], "agrees with the harness on every case")
+        gen = os.path.join(tree, contracttests.DIR)
+        self.assertTrue(os.path.exists(os.path.join(gen, "java", "architect", "contracts", "ContractTest.java")))
+        self.assertEqual(contracttests.tests(run, tree, check=True, target_file=tf)["check"], "same")
+        self.assertEqual(cli.main(["--run", run.dir, "--json", "tests", tree, "--check", "--target", tf]), 0)
+        # a hand edit is caught
+        f = os.path.join(gen, "resources", "architect", "contracts", "index.tsv")
+        write(f, read(f).replace("\tcompare", "\tcontract", 1))
+        with self.assertRaises(machine.Rejected):
+            contracttests.tests(run, tree, check=True, target_file=tf)
+        before = read(f)
+        # a tree that breaks a leaf's contract gets no tests, and the old ones stay
+        src = os.path.join(tree, assemble.SRC, "org", "apache", "commons", "lang3", "CiMatcher.java")
+        good = read(src)
+        write(src, good.replace("i <= last", "i < last"))
+        with self.assertRaises(machine.Rejected) as e:
+            contracttests.tests(run, tree)
+        self.assertIn("fail on the tree", str(e.exception))
+        self.assertEqual(read(f), before)
+        write(src, good)
+        # a tree without a published root entry is rejected, not given fewer cases
+        su = os.path.join(tree, assemble.SRC, "org", "apache", "commons", "lang3", "StringUtils.java")
+        write(su, read(su).replace("public static String replaceOnceIgnoreCase(", "public static String replaceOnceIgnoringCase(", 1))
+        with self.assertRaises(machine.Rejected) as e:
+            contracttests.tests(run, tree)
+        self.assertIn("lacks root entries", str(e.exception))
+
+
 class AutomaticApproval(unittest.TestCase):
     """The automatic policy re-decides drifted roots before split work, and only then."""
 
