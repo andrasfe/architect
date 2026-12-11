@@ -8,7 +8,8 @@ writes them, deterministically, to DIR/src/test-contracts:
                                                 through observers), the harness's rules
   java/architect/contracts/ContractTest.java    JUnit 4: one test per group
   java/architect/harness/Oracle.java            the oracle interface, and the oracles' sources
-  resources/architect/contracts/                index.tsv, one .tsv per group, observers.txt
+  resources/architect/contracts/                index.tsv, one .tsv per group, observers.txt,
+                                                scripts.tsv (recorded calls cases replay)
   contracts.json                                what was written, with counts and digests
 
 Groups: every root statement (its cases on the entries it names, judged by its oracle and
@@ -176,6 +177,9 @@ def build(run, d, out, target_file=None):
             raise machine.Rejected("tests", problems)
         files[f"{RES}/index.tsv"] = "\n".join(index) + "\n"
         files[f"{RES}/observers.txt"] = "".join(o + "\n" for o in obs if "()" in o)
+        sf = hotspot.scripts_file(run.cache, [c for g in gs for c in g["cases"]])
+        if sf:
+            files[f"{RES}/scripts.tsv"] = canon.read_text(sf)      # recorded calls the cases replay (§17.17)
         srcs = _sources(run, gs)
         new = os.path.join(work, "new")
         for rel, text in sorted(files.items()):

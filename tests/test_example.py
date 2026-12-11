@@ -702,6 +702,11 @@ class ContractTests(unittest.TestCase):
         with self.assertRaises(machine.Rejected) as e:
             contracttests.tests(run, tree)
         self.assertIn("lacks root entries", str(e.exception))
+        # §17.17: a recorded wave needs the original's tests, which the demo does not have
+        from architect import scaffold
+        with self.assertRaises(machine.Rejected) as e:
+            scaffold.recorded(run, ["org.apache.commons.lang3.CharUtils"], os.path.join(tmp, "W9"), "W9")
+        self.assertIn("original's tests", str(e.exception))
 
 
 class AutomaticApproval(unittest.TestCase):

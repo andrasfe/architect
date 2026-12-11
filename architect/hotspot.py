@@ -605,14 +605,79 @@ def _arg(kind, dom, rnd):
     raise GateError(f"unknown argument kind {kind}")
 
 
+# Recorded call scripts that cases name (Y<id>.<j>, Scripts.java, §17.15/§17.17), by content:
+# generate() registers the scripts of a spec under ids derived from their steps, and run_cases
+# writes the ones its cases name into the harness's scripts file. An id is a digest of the
+# steps, so a case names exactly one script content wherever it is run, and cached results stay
+# keyed by what ran.
+SCRIPTS = {}
+_YTOK = re.compile(r"(^|[{,])Y([A-Za-z0-9_-]+)\.")
+
+
+def script_id(steps):
+    return "s" + canon.digest_obj(steps)[:16]
+
+
+def script_ids(cases):
+    """The script ids the cases' arguments name, sorted."""
+    return sorted({m.group(2) for c in cases for a in c[2:] if a[:1] in "YV" for m in _YTOK.finditer(a)})
+
+
+def scripts_file(cache, cases, extra=None):
+    """The harness's scripts file for these cases: the registered scripts they name, then the
+    lines of `extra` (a scripts file of recorded calls, §17.15); None if neither."""
+    ids = [i for i in script_ids(cases) if i in SCRIPTS]
+    if not ids:
+        return extra
+    lines = [("\t".join([i, str(j)] + list(step))) for i in ids for j, step in enumerate(SCRIPTS[i])]
+    if extra:
+        lines += [x for x in canon.read_text(extra).splitlines() if x]
+    text = "".join(x + "\n" for x in lines)
+    path = os.path.join(cache, "scripts", canon.digest_obj(text)[:20] + ".tsv")
+    if not os.path.exists(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path + ".part", "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+        os.replace(path + ".part", path)
+    return path
+
+
+def _spec_scripts(spec):
+    """{name in the spec: id}: the spec's scripts, registered (module comment above SCRIPTS)."""
+    out = {}
+    for name, steps in sorted(spec.get("scripts", {}).items()):
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", name) or not isinstance(steps, list) or not steps:
+            raise GateError(f"script {name!r}: a name of letters, digits, '_' or '-', and a list of steps")
+        for st in steps:
+            if not isinstance(st, list) or not st or not all(isinstance(x, str) for x in st):
+                raise GateError(f"script {name!r}: a step is [entry or '=', argument...]")
+        steps = [list(st) for st in steps]
+        out[name] = script_id(steps)
+        SCRIPTS[out[name]] = steps
+    return out
+
+
 def generate(spec, seed):
-    """Cases from a spec (see examples/*/harvest/cases.json). A pure function of (spec, seed)."""
+    """Cases from a spec (see examples/*/harvest/cases.json). A pure function of (spec, seed).
+    A spec's `scripts` ({name: [[entry or "=", arg...], ...]}) are recorded call scripts its
+    literal cases name as Y<name>.<j>; the cases name them by content (script_id)."""
     rnd = random.Random(f"{seed}:{canon.digest_obj(spec)}")
     dom = spec["domain"]
     cases = []
+    ids = _spec_scripts(spec)
+
+    def lit_arg(x):
+        if x[:1] == "d":           # a literal double may be written d<decimal> (d0.1, dNaN, d-0.0, dInfinity)
+            return enc_double(x[1:])
+        if x[:1] in "YV":         # a script reference, also as an array element
+            def sub(m):
+                if m.group(2) not in ids:
+                    raise GateError(f"a case names script {m.group(2)!r}, which the spec does not have")
+                return m.group(1) + "Y" + ids[m.group(2)] + "."
+            return _YTOK.sub(sub, x)
+        return x
     for lit in spec.get("literal", []):
-        # a literal double may be written d<decimal> (d0.1, dNaN, d-0.0, dInfinity)
-        cases.append([lit["sig"]] + [enc_double(x[1:]) if x[:1] == "d" else x for x in lit["args"]])
+        cases.append([lit["sig"]] + [lit_arg(x) for x in lit["args"]])
     for e in spec["entries"]:
         recvs = e.get("receivers", [None])
         for i in range(spec["samples_per_entry"]):
@@ -634,6 +699,7 @@ def run_cases(cache, classpath, cases, oracle_class=None, tag="run", observers=(
     harness = compile_harness(cache)
     stamp = canon.load(os.path.join(harness, ".stamp.json"))["digest"]
     observers = [o for o in observers if "()" in o]      # in the boundary's order
+    scripts = scripts_file(cache, cases, scripts)
     key = canon.digest_obj([stamp, classpath, cases, oracle_class] + ([observers] if observers else [])
                            + ([canon.sha256_file(scripts)] if scripts else []))[:20]
     d = os.path.join(cache, "runs", f"{tag}-{key}")
@@ -743,7 +809,8 @@ def trace(cache, classpath, case, targets, oracle_class=None):
                 f.write("\t".join(t) + "\n")
         cp = os.pathsep.join([harness] + list(classpath))
         try:
-            rc, log = _run(["java", "-cp", harness, "architect.harness.Trace", cf, tf, of + ".part", cp]
+            sf = scripts_file(cache, [case])
+            rc, log = _run(["java"] + ([f"-Darchitect.scripts={sf}"] if sf else []) + ["-cp", harness, "architect.harness.Trace", cf, tf, of + ".part", cp]
                            + ([oracle_class] if oracle_class else []), timeout=TRACE_TIMEOUT_S + 60)
         except subprocess.TimeoutExpired:
             raise GateError(f"the traced call did not finish within {TRACE_TIMEOUT_S} s")

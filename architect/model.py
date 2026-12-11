@@ -405,12 +405,15 @@ def _run_in(cache, root, jar, driver, overlays, batch, makers, observers, d, fin
                 args = [_with_maker(a, makers.get(key)) for a in c[2:]]
                 f.write("\t".join([f"{key}-{c[0]}", makers.get(key, "-"), c[1]] + args) + "\n")
     obs = []
+    sf = hotspot.scripts_file(cache, [c for _, _, _, cases in batch for c in cases])
+    if sf:
+        obs.append(f"-Darchitect.scripts={sf}")     # recorded call scripts the cases name (§17.17)
     observers = [o for o in observers if "()" in o]
     if observers:
         obf = os.path.join(d, "observers.txt")
         with open(obf, "w", encoding="utf-8") as fh:
             fh.write("\n".join(observers) + "\n")
-        obs = [f"-Darchitect.observers={obf}"]
+        obs.append(f"-Darchitect.observers={obf}")
     out = os.path.join(d, "out")
     sandbox = os.path.join(d, "cwd")
     os.makedirs(sandbox)

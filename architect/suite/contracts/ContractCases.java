@@ -34,8 +34,10 @@ import architect.harness.Oracle;
  *
  * The data is in resources: architect/contracts/index.tsv (name, oracle class, file, mode),
  * one file per group (id, outcome, value, identity, verdict, entry, arguments) and
- * observers.txt. Arguments use architect's case encoding (N null, S hex UTF-16, I int, X an
- * object the oracle makes, ...; see decode). Java 8, no dependency beyond the JDK.
+ * observers.txt, and scripts.tsv where cases replay recorded calls (Y arguments: the objects
+ * the original's tests built, rebuilt by the calls that built them). Arguments use architect's
+ * case encoding (N null, S hex UTF-16, I int, X an object the oracle makes, ...; see decode).
+ * Java 8, no dependency beyond the JDK.
  */
 public final class ContractCases {
     static final long TIMEOUT_MS = Long.getLong("architect.timeout", 10000);
@@ -156,6 +158,7 @@ public final class ContractCases {
             @Override public void run() {
                 try {
                     NAMED.get().clear();
+                    BUILT.get().clear();
                     for (int i = 2; i < f.length; i++) args[i - 2] = decode(f[i], o);
                 } catch (Throwable e) {
                     box[2] = "-\t-\t-\tFAIL:building the arguments threw " + e.getClass().getName();
@@ -223,11 +226,7 @@ public final class ContractCases {
         return "R\t" + encode(result, 0) + "\t" + identity + "\t" + verdict;
     }
 
-    static Method resolve(String entry) throws Exception {
-        int paren = entry.indexOf('(');
-        int dot = entry.lastIndexOf('.', paren);
-        String owner = entry.substring(0, dot), name = entry.substring(dot + 1, paren), desc = entry.substring(paren);
-        Class<?> c = Class.forName(owner);
+    static Class<?>[] params(String desc) throws ClassNotFoundException {
         List<Class<?>> params = new ArrayList<Class<?>>();
         int i = 1;
         while (desc.charAt(i) != ')') {
@@ -237,11 +236,19 @@ public final class ContractCases {
             i++;
             params.add(type(desc.substring(start, i)));
         }
+        return params.toArray(new Class<?>[0]);
+    }
+
+    static Method resolve(String entry) throws Exception {
+        int paren = entry.indexOf('(');
+        int dot = entry.lastIndexOf('.', paren);
+        String owner = entry.substring(0, dot), name = entry.substring(dot + 1, paren), desc = entry.substring(paren);
+        Class<?> c = Class.forName(owner);
         Method m;
         try {
-            m = c.getDeclaredMethod(name, params.toArray(new Class<?>[0]));
+            m = c.getDeclaredMethod(name, params(desc));
         } catch (NoSuchMethodException e) {
-            m = c.getMethod(name, params.toArray(new Class<?>[0]));
+            m = c.getMethod(name, params(desc));
         }
         m.setAccessible(true);
         return m;
@@ -319,8 +326,105 @@ public final class ContractCases {
                 NAMED.get().put(s, o);
                 return o;
             }
+            case 'Y': return script(s, oracle);
             default: throw new IllegalArgumentException("argument " + s);
         }
+    }
+
+    // ------------------------------------------------------------ recorded calls (architect's Scripts)
+
+    static final Object NOTHING = new Object();
+    static Map<String, List<String[]>> SCRIPTS;
+    static final ThreadLocal<Map<String, Object[]>> BUILT = new ThreadLocal<Map<String, Object[]>>() {
+        @Override protected Map<String, Object[]> initialValue() { return new HashMap<String, Object[]>(); }
+    };
+
+    static synchronized Map<String, List<String[]>> scripts() throws IOException {
+        if (SCRIPTS == null) {
+            Map<String, List<String[]>> m = new HashMap<String, List<String[]>>();
+            if (ContractCases.class.getResource(BASE + "scripts.tsv") != null) {
+                for (String line : lines("scripts.tsv")) {
+                    String[] p = line.split("\t", -1);
+                    List<String[]> steps = m.get(p[0]);
+                    if (steps == null) m.put(p[0], steps = new ArrayList<String[]>());
+                    if (Integer.parseInt(p[1]) != steps.size()) throw new IllegalStateException("script " + p[0] + " out of order");
+                    steps.add(p);
+                }
+            }
+            SCRIPTS = m;
+        }
+        return SCRIPTS;
+    }
+
+    /** Y<sid>.<j> or Y<sid>.<j>[k]: what step j of the script built, once per case. */
+    static Object script(String ref, Oracle oracle) throws Exception {
+        int dot = ref.lastIndexOf('.');
+        String sid = ref.substring(1, dot);
+        Object[] made = BUILT.get().get(sid);
+        if (made == null) {
+            made = runScript(sid, oracle);
+            BUILT.get().put(sid, made);
+        }
+        return pick(made, ref.substring(dot + 1));
+    }
+
+    static Object pick(Object[] made, String ref) {
+        int b = ref.indexOf('[');
+        int j = Integer.parseInt(b < 0 ? ref : ref.substring(0, b));
+        if (j >= made.length || made[j] == NOTHING) throw new IllegalStateException("script step " + j + " produced nothing");
+        Object o = made[j];
+        if (b < 0) return o;
+        int k = Integer.parseInt(ref.substring(b + 1, ref.length() - 1));
+        if (o == null || !o.getClass().isArray() || k >= java.lang.reflect.Array.getLength(o)) {
+            throw new IllegalStateException("script step " + j + " has no element " + k);
+        }
+        return java.lang.reflect.Array.get(o, k);
+    }
+
+    static Object[] runScript(String sid, Oracle oracle) throws Exception {
+        List<String[]> steps = scripts().get(sid);
+        if (steps == null) throw new IllegalArgumentException("no script " + sid);
+        Object[] made = new Object[steps.size()];
+        java.util.Arrays.fill(made, NOTHING);
+        for (int j = 0; j < steps.size(); j++) {
+            String[] p = steps.get(j);
+            String entry = p[2];
+            Object[] args = new Object[p.length - 3];
+            try {
+                for (int i = 3; i < p.length; i++) {
+                    String v = p[i];
+                    args[i - 3] = v.startsWith("R") && v.length() > 1 && Character.isDigit(v.charAt(1))
+                            ? pick(made, v.substring(1)) : decode(v, oracle);
+                }
+            } catch (RuntimeException e) {
+                continue;
+            }
+            try {
+                if (entry.equals("=")) {
+                    made[j] = args[0];
+                } else if (entry.contains(".<init>(")) {
+                    int paren = entry.indexOf('(');
+                    Class<?> c = Class.forName(entry.substring(0, entry.lastIndexOf('.', paren)));
+                    java.lang.reflect.Constructor<?> k = c.getDeclaredConstructor(params(entry.substring(paren)));
+                    k.setAccessible(true);
+                    made[j] = k.newInstance(args);
+                } else {
+                    Method m = resolve(entry);
+                    if (Modifier.isStatic(m.getModifiers())) {
+                        made[j] = m.invoke(null, args);
+                    } else {
+                        Object[] rest = new Object[args.length - 1];
+                        System.arraycopy(args, 1, rest, 0, rest.length);
+                        made[j] = m.invoke(args[0], rest);
+                    }
+                }
+            } catch (InvocationTargetException e) {
+                // the step threw (as it may have when it was recorded): it produces nothing
+            } catch (IllegalArgumentException e) {
+                // the step's arguments do not fit it
+            }
+        }
+        return made;
     }
 
     static final int MAX_DEPTH = 8;

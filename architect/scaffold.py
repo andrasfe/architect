@@ -210,3 +210,146 @@ def scaffold(run, classes, out, name, first_root=None, first_evidence=None, forc
             "exceptions": len(excs), "roots": sorted(roots), "evidence": len(evidence),
             "evidence_check": check["status"], "violations": check["violations"][:5],
             "without_javadoc": sorted(m for m, h in hints.items() if not h["evidence"])}
+
+
+# ---------------------------------------------------------------- a wave of recorded cases (§17.17)
+
+RECORDED_ORACLE = """package {pkg};
+
+/**
+ * The oracle of the recorded root {rid} (wave {name}, written by `architect scaffold --recorded`):
+ * every recorded call is admitted and its outcome is pinned, so the gates compare it with the
+ * original's (outcome, value through the observers, identity, exception class).
+ */
+public final class RecordedOracle implements architect.harness.Oracle {{
+    @Override
+    public String check(String entry, Object[] args, Object result, Throwable thrown) {{
+        return null;
+    }}
+}}
+"""
+
+
+def recorded(run, classes, out, name, first_root=None, first_evidence=None, force=False, target_file=None):
+    """A whole wave, with nothing left to write: the entries `scaffold` finds in `classes`
+    that the original's own tests call, and one root statement whose cases are those calls
+    (recorder.from_suite), each pinned to the original's outcome. A call is kept only where
+    the original runs it through to an outcome the observers can show, the same in two runs;
+    the rest are counted by reason. An extension constrains only new entries, so entries the
+    run has are not recorded here (check-tree replays those, §17.15). Evidence: each kept
+    entry's Javadoc (as `scaffold` quotes it) and the declaration line of each test class."""
+    from architect import hotspot, machine, recorder, treecheck
+    if os.path.exists(os.path.join(out, "wave.json")) and not force:
+        raise machine.Rejected("state", f"{out}/wave.json exists: scaffold writes a new wave (--force overwrites it)")
+    if not re.fullmatch(r"W[0-9]+[a-z]?", name):
+        raise machine.Rejected("syntax", f"wave name {name!r}: W<number>")
+    nr, ne = _next_ids(run)
+    rid, eno = f"R{first_root or nr}", first_evidence or ne
+    ins = machine.inputs(run)
+    t = canon.load(target_file) if target_file else (target.adopted(run)[0] or {})
+    import tempfile
+    import shutil
+    work = tempfile.mkdtemp(prefix="architect-recorded-")
+    try:
+        sc = scaffold(run, classes, os.path.join(work, "scaffold"), name, first_root, first_evidence)
+        base = canon.load(os.path.join(work, "scaffold", "wave.json"))
+        hints = canon.load(os.path.join(work, "scaffold", "scaffold.json"))["entries"]
+        if not base["boundary"]["entries"]:
+            raise machine.Rejected("syntax", f"{', '.join(classes)}: no entry the boundary does not have yet")
+        rec = recorder.from_suite(run, ins, t, work, base["boundary"]["entries"])
+        if rec is None:
+            raise machine.Rejected("syntax", "recorded cases need the original's tests (test_sources) and the "
+                                             "target's test_libs (or --target FILE)")
+        pkg = "recorded." + name.lower()
+        osrc = os.path.join(work, "oracle", *pkg.split("."), "RecordedOracle.java")
+        os.makedirs(os.path.dirname(osrc))
+        with open(osrc, "w", encoding="utf-8", newline="\n") as f:
+            f.write(RECORDED_ORACLE.format(pkg=pkg, rid=rid, name=name))
+        odir = machine.oracle_dir(run, ins, [osrc], ins["classes"], [ins["jar"]])
+        ocls = pkg + ".RecordedOracle"
+        rows = rec["rows"]
+
+        def named(rs):
+            return sorted({m.group(2) for r in rs for a in r[1:] if a[:1] in "YV" for m in hotspot._YTOK.finditer(a)})
+        used = named(rows)
+        spec_scripts = {sid: rec["scripts"][sid] for sid in used}
+        cases = [[f"c{i}"] + r for i, r in enumerate(rows)]
+        sf = recorder.write_scripts(os.path.join(work, "scripts.tsv"), spec_scripts)
+        a = treecheck._run_all(run.cache, [odir, ins["jar"]], cases, ocls, "recw-a", machine.observers(run), scripts=sf)
+        b = treecheck._run_all(run.cache, [odir, ins["jar"]], list(reversed(cases)), ocls, "recw-b",
+                               machine.observers(run), scripts=sf)
+        keep, why = [], {}
+        for c in cases:
+            x, y = a[c[0]], b[c[0]]
+            reason = ("does not run through on the original" if x[3] != "ok" else
+                      "an outcome the observers cannot show" if "?" in x[1] else
+                      "differs between two runs" if x[:3] != y[:3] else None)
+            if reason:
+                why[reason] = why.get(reason, 0) + 1
+            else:
+                keep.append(c[1:])
+        if not keep:
+            raise machine.Rejected("syntax", f"no recorded call is kept: {why}")
+        used = named(keep)
+        spec = {"_doc": f"Root cases of {rid} (wave {name}): the calls the original's tests make at the boundary, "
+                        f"recorded by `architect scaffold --recorded` ({VERSION}); Y<script>.<step> is the object "
+                        "step <step> of that script built (DESIGN.md §17.15, §17.17).",
+                "domain": {"ints": [0], "alphabet": "a", "max_len": 0}, "entries": [], "samples_per_entry": 0,
+                "scripts": {sid: rec["scripts"][sid] for sid in used},
+                "literal": [{"sig": r[0], "args": r[1:]} for r in keep]}
+        hotspot.generate(spec, 0)          # the spec is well formed
+        entries = sorted({r[0] for r in keep})
+        jd = {hints[e]["evidence"] for e in entries if hints[e].get("evidence")}
+        evidence = [e for e in base["evidence"] if e["id"] in jd]
+        eno = max([int(e["id"][1:]) for e in base["evidence"]] + [eno - 1]) + 1
+        ran = set(treecheck._test_classes(os.path.join(work, "rec-tests"), ins["tests"]))
+        for f in sorted(os.path.join(dp, x) for dp, _, fs in os.walk(ins["tests"]) for x in fs if x.endswith(".java")):
+            rel = os.path.relpath(f, ins["tests"]).replace(os.sep, "/")
+            cls = rel[:-5].replace("/", ".")
+            if cls not in ran:
+                continue
+            lines = canon.read_text(f).split("\n")
+            simple = cls.rsplit(".", 1)[-1]
+            at = next((i for i, ln in enumerate(lines) if re.search(r"\bclass\s+" + re.escape(simple) + r"\b", ln)), None)
+            if at is None:
+                continue
+            m = re.search(r"\bclass\s+" + re.escape(simple) + r"\b", lines[at])
+            evidence.append({"id": f"E{eno}", "kind": "test", "source": "test", "file": rel, "lines": [at + 1, at + 1],
+                             "quote": m.group(0)})
+            eno += 1
+        if os.path.isdir(out) and force:
+            shutil.rmtree(out)
+        os.makedirs(os.path.join(out, "statements"))
+        os.makedirs(os.path.join(out, "oracle", *pkg.split(".")))
+        shutil.copy(osrc, os.path.join(out, "oracle", *pkg.split("."), "RecordedOracle.java"))
+        canon.dump(os.path.join(out, "cases.json"), spec)
+        ev_ids = [e["id"] for e in evidence]
+        with open(os.path.join(out, "statements", f"{rid}.lean"), "w", encoding="utf-8", newline="\n") as f:
+            f.write(f"/-\nRoot statement {rid} (wave {name}, written by `architect scaffold --recorded`). On every call\n"
+                    "the original's own tests make at the boundary, replayed with the objects the test built (the\n"
+                    "scripts in cases.json), the outcome is the original's. Evidence: the tests that make the calls\n"
+                    f"({', '.join(ev_ids[:3])}{', ...' if len(ev_ids) > 3 else ''}). SKETCH.\n-/\n"
+                    "import JVM\n\nnamespace Architect.Roots\nopen JVM\n\n"
+                    f"def {rid} : (Env → Program) → Prop := fun Q =>\n"
+                    "  ∀ c ∈ RecordedCases, Root c.entry (fun P h args o => args = c.args → OriginalOutcome h args o) Q\n\n"
+                    "end Architect.Roots\n")
+        wave = {"_doc": f"Wave {name}: the calls the original's tests make at the boundary as root cases, written by "
+                        f"`architect scaffold --recorded` ({VERSION}). Nothing in it is to be edited by hand.",
+                "name": name,
+                "boundary": {"entries": entries, "types": base["boundary"]["types"], "observers": [],
+                             "exceptions": base["boundary"]["exceptions"]},
+                "group": {"oracle_class": ocls, "cases": "cases.json"},
+                "roots": {rid: {"lean": f"statements/{rid}.lean", "depends": [], "entries": entries, "evidence": ev_ids,
+                                "oracle_sources": [f"oracle/{'/'.join(pkg.split('.'))}/RecordedOracle.java"]}},
+                "evidence": evidence,
+                "observations": {f"what {name} pins and leaves free": {
+                    "value": "every recorded call's outcome is the original's; nothing is left free"}}}
+        canon.dump(os.path.join(out, "wave.json"), wave)
+        check = gates.evidence(evidence, machine._source_roots(run, ins))
+        return {"result": "scaffolded", "dir": out, "root": rid, "entries": len(entries),
+                "not_called": sorted(set(base["boundary"]["entries"]) - set(entries)), "cases": len(keep),
+                "scripts": len(used), "calls": rec["calls"], "recorded": len(rows), "left_out": why,
+                "dropped_by_recorder": rec["dropped"], "evidence": len(evidence), "evidence_check": check["status"],
+                "violations": check["violations"][:5]}
+    finally:
+        shutil.rmtree(work, ignore_errors=True)

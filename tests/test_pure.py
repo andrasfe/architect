@@ -1640,6 +1640,69 @@ class ExportInPlace(unittest.TestCase):
                 assemble.export(None, None, {"rewrites": {}, "sources": [c, c]}, orig, os.path.join(d, "o2"))
 
 
+class ScriptedCases(unittest.TestCase):
+    """§17.17: a case spec may carry recorded call scripts; its cases name them by content and
+    every run of them gets the scripts."""
+
+    SB = "java.lang.StringBuilder."
+    SPEC = {"domain": {"ints": [0], "alphabet": "a", "max_len": 0}, "entries": [], "samples_per_entry": 0,
+            "scripts": {"a": [[SB + "<init>()V"], [SB + "append(Ljava/lang/String;)Ljava/lang/StringBuilder;", "R0", "S0078"]]},
+            "literal": [{"sig": SB + "toString()Ljava/lang/String;", "args": ["Ya.0"]},
+                        {"sig": "java.util.Objects.toString(Ljava/lang/Object;)Ljava/lang/String;", "args": ["Xp:1,Ya.0"]}]}
+
+    def test_generate_names_scripts_by_content(self):
+        cs = hotspot.generate(self.SPEC, 1)
+        sid = hotspot.script_id(self.SPEC["scripts"]["a"])
+        self.assertEqual(cs[0][2], f"Y{sid}.0")
+        self.assertEqual(cs[1][2], "Xp:1,Ya.0")                # an oracle object's name is not a reference
+        self.assertEqual(hotspot.script_ids(cs), [sid])
+        self.assertEqual(hotspot.generate(self.SPEC, 1), cs)
+        bad = dict(self.SPEC, literal=[{"sig": self.SB + "toString()Ljava/lang/String;", "args": ["Yb.0"]}])
+        with self.assertRaises(hotspot.GateError):
+            hotspot.generate(bad, 1)
+        with self.assertRaises(hotspot.GateError):
+            hotspot.generate(dict(self.SPEC, scripts={"a b": [["="]]}), 1)
+
+    def test_tree_runner_replays_scripts(self):
+        """§17.16/§17.17: the tree's own runner (architect tests) rebuilds recorded objects as the
+        harness does, and agrees with it."""
+        from architect import contracttests
+        tmp = tempfile.mkdtemp(prefix="architect-scripted-runner-")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        cs = hotspot.generate(self.SPEC, 1)[:1]
+        oracle = os.path.join(tmp, "src", "t", "AnyOracle.java")
+        os.makedirs(os.path.dirname(oracle))
+        with open(oracle, "w") as f:
+            f.write("package t; public final class AnyOracle implements architect.harness.Oracle {\n"
+                    "  public String check(String e, Object[] a, Object r, Throwable x) { return null; } }\n")
+        h = hotspot.run_cases(tmp, [hotspot.compile_oracles(tmp, [oracle], [hotspot.compile_harness(tmp)])], cs, "t.AnyOracle")
+        res = os.path.join(tmp, "res", "architect", "contracts")
+        os.makedirs(res)
+        want = h["c0"]
+        for name, text in (("index.tsv", "R1\tt.AnyOracle\t000-R1.tsv\tcompare\n"),
+                           ("000-R1.tsv", "\t".join([cs[0][0]] + list(want) + cs[0][1:]) + "\n"),
+                           ("observers.txt", ""),
+                           ("scripts.tsv", canon.read_text(hotspot.scripts_file(tmp, cs)))):
+            with open(os.path.join(res, name), "w") as f:
+                f.write(text)
+        srcs = contracttests.RUNTIME[:1] + [contracttests.ORACLE, oracle]
+        r = subprocess.run(["javac", "-nowarn", "--release", "8", "-Xlint:-options", "-d", os.path.join(tmp, "cls")] + srcs,
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        got = os.path.join(tmp, "got.tsv")
+        r = subprocess.run(["java", "-cp", os.pathsep.join([os.path.join(tmp, "cls"), os.path.join(tmp, "res")]),
+                            "architect.contracts.ContractCases", got], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(canon.read_text(got).split("\n")[0].split("\t")[2:], list(want))
+        self.assertEqual(want[:2], ("R", "S0078"))
+
+    def test_runs_get_the_scripts(self):
+        tmp = tempfile.mkdtemp(prefix="architect-scripted-")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        cs = hotspot.generate(self.SPEC, 1)[:1]
+        self.assertEqual(hotspot.run_cases(tmp, [], cs)["c0"][:2], ("R", "S0078"))
+
+
 class Recorded(unittest.TestCase):
     """§17.15: recorded calls sliced into replayable cases."""
     O = "p.Opts"

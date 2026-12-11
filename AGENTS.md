@@ -217,6 +217,10 @@ goal now. A later target may only be stricter.
   children while the root cases run and checks each against the child's contract. A target with
   `child_cases: true` makes it a gate at every split and leaf. A rejection names the calls: fix
   the glue, or write a child contract that covers how it is used.
+* **Recorded roots.** For classes whose behaviour the original's tests describe best, write the
+  wave with `architect scaffold DIR --classes C,... --recorded --name W<n>` (DESIGN.md §17.17):
+  the new entries the tests call, with those calls as the root's cases, pinned to the original.
+  It needs nothing written by hand. `grow` it like any wave; it extends only new entries.
 * **Give the tree its tests.** `architect tests OUT` writes the run's root cases and every
   leaf's contract cases into `OUT/src/test-contracts` as plain JUnit 4 tests with a Java 8 runner
   (DESIGN.md §17.16). It refuses a tree that fails a case. `tests OUT --check` fails when they are

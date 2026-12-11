@@ -428,6 +428,15 @@ def cmd_adequacy(run, args):
 def cmd_scaffold(run, args):
     """§17.10: the mechanical part of a wave from the original's bytecode and Javadoc."""
     from architect import scaffold
+    if not args.classes:
+        raise machine.Rejected("syntax", "scaffold needs --classes")
+    if args.recorded:
+        r = scaffold.recorded(run, args.classes.split(","), os.path.abspath(args.out), args.name, args.root, args.evidence,
+                              args.force, args.target)
+        return _out(args, r, f"scaffolded {r['dir']}: root {r['root']} on {r['entries']} entries, {r['cases']} recorded "
+                             f"cases ({r['scripts']} scripts) from {r['calls']} calls the original's tests make; left out "
+                             f"{r['left_out'] or 'none'}; {len(r['not_called'])} new entries no test calls left out; {r['evidence']} evidence (gate: {r['evidence_check']}). "
+                             "Nothing to write: `grow` it.", 0 if r["evidence_check"] == "pass" else 20)
     r = scaffold.scaffold(run, args.classes.split(","), os.path.abspath(args.out), args.name, args.root, args.evidence,
                           args.force)
     return _out(args, r, f"scaffolded {r['dir']}: {r['entries']} entries, {r['types']} types, {r['exceptions']} "
@@ -649,7 +658,10 @@ def main(argv=None):
     s = sub.add_parser("scaffold", help="§17.10: write the mechanical part of a wave (entries, types, exceptions, "
                                         "Javadoc evidence, root skeletons, hints) for some classes of the original")
     s.add_argument("out")
-    s.add_argument("--classes", required=True, help="comma-separated binary class names")
+    s.add_argument("--classes", help="comma-separated binary class names")
+    s.add_argument("--recorded", action="store_true", help="§17.17: a whole wave: the classes' new entries the original's "
+                                                          "tests call, with those calls as its root's cases")
+    s.add_argument("--target", help="with --recorded: take test_libs from this target file")
     s.add_argument("--name", required=True, help="wave name, e.g. W3")
     s.add_argument("--root", type=int, help="number of the first new root (default: after the run's highest)")
     s.add_argument("--evidence", type=int, help="number of the first new evidence id (default: after the run's highest)")
