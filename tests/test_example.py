@@ -592,6 +592,22 @@ class Assemble(unittest.TestCase):
         self.assertGreater(nc["planted"], 0, nc)
         self.assertEqual(nc["status"], "pass", nc)
         self.assertEqual(c["suite"]["status"], "not-run")         # no test_libs in the demo's target
+        # §17.15: no tests to record and no oracle-built objects to reuse here; the checks'
+        # coverage of the tree
+        self.assertEqual(c["recorded"]["recorded"]["status"], "skipped")
+        self.assertEqual(c["recorded"]["status"], "pass")
+        cv = c["coverage"]["changed"]
+        self.assertGreater(cv["lines"][0], 0, cv)
+        self.assertLessEqual(cv["lines"][0], cv["lines"][1])
+        self.assertLessEqual(cv["lines"][1], c["coverage"]["all"]["lines"][1])
+        self.assertEqual(c["tree_mutation"]["status"], "skipped")   # tree_mutants defaults to 0
+        tf = os.path.join(tmp, "stricter.json")
+        write(tf, json.dumps({"tree_mutants": 4, "min_tree_kill": 0.5, "min_line_coverage": 0.5}))
+        m = assemble.check_tree(run, tree, tf)
+        tm = m["tree_mutation"]
+        self.assertEqual(tm["mutants"], 4, tm)
+        self.assertEqual(tm["killed"] + len(tm["survivors"]), 4)
+        self.assertEqual(assemble.check_tree(run, tree, tf)["tree_mutation"], tm)          # deterministic
         self.assertEqual(assemble.report(run, tree, check=True)["result"], "same")
         # §17.10: a wave scaffold whose evidence the gate accepts as written
         from architect import scaffold
@@ -604,6 +620,38 @@ class Assemble(unittest.TestCase):
             scaffold.scaffold(run, ["org.apache.commons.lang3.CharUtils"], sc, "W9", 90, 900)
         self.assertEqual(scaffold.scaffold(run, ["org.apache.commons.lang3.CharUtils"], sc, "W9", 90, 900, force=True), r)
         self.assertEqual(read(os.path.join(sc, "wave.json")), w)
+
+
+class ChildCases(unittest.TestCase):
+    """§17.15: the calls the glue really makes at its children, checked by their contracts."""
+
+    def test_children(self):
+        from architect import children, hotspot as hs
+        tmp = tempfile.mkdtemp(prefix="architect-children-")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        code, out = demo(tmp)
+        run = Run(out["final"]["dir"])
+        ins = machine.inputs(run)
+        tree = run.tree()
+        classes, _ = machine.build(run, ins, tree)
+        r = children.check(run, ins, tree, "N0", classes)
+        self.assertEqual(r["status"], "pass", r)
+        self.assertGreater(r["children"]["N2"]["ok"], 100)
+        self.assertEqual(children.check(run, ins, tree, "N0", classes), r)          # deterministic, cached
+        # a leaf that breaks its contract on calls the glue makes is caught on them
+        bad = os.path.join(tmp, "bad")
+        shutil.copytree(classes, bad)
+        src = read(run.p("nodes/N2/leaf/CiMatcher.java")).replace("i <= last", "i < last")
+        os.makedirs(os.path.join(tmp, "src"))
+        write(os.path.join(tmp, "src", "CiMatcher.java"), src)
+        rc = subprocess.run(["javac", "-g", "-cp", classes, "-d", bad, os.path.join(tmp, "src", "CiMatcher.java")],
+                            capture_output=True, text=True)
+        self.assertEqual(rc.returncode, 0, rc.stderr)
+        b = children.check(run, ins, tree, "N0", bad, only=["N2"])
+        self.assertEqual(b["status"], "fail")
+        self.assertGreater(b["children"]["N2"]["refuted_count"], 0)
+        # the CLI reports it
+        self.assertEqual(cli.main(["--run", run.dir, "--json", "children", "N0"]), 0)
 
 
 class AutomaticApproval(unittest.TestCase):

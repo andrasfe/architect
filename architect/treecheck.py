@@ -14,6 +14,7 @@
 
 Both are deterministic: the same run, tree and target give the same variants and verdicts.
 """
+import collections
 import os
 import random
 import re
@@ -281,15 +282,15 @@ NOT_RUN = "FAIL:not run (an earlier case did not terminate)"
 HANG = "FAIL:did not terminate"
 
 
-def _run_all(cache, cp, cases, ocls, tag, obs, restarts=50):
+def _run_all(cache, cp, cases, ocls, tag, obs, restarts=50, scripts=None):
     """run_cases, run again from the case after one that did not terminate (the harness stops
     there), up to `restarts` times; what is still not run keeps its "not run" verdict."""
-    res = dict(hotspot.run_cases(cache, cp, cases, ocls, tag, obs))
+    res = dict(hotspot.run_cases(cache, cp, cases, ocls, tag, obs, scripts))
     for _ in range(restarts):
         rest = [c for c in cases if res[c[0]][3:4] == (NOT_RUN,)]
         if not rest:
             break
-        res.update(hotspot.run_cases(cache, cp, rest, ocls, tag, obs))
+        res.update(hotspot.run_cases(cache, cp, rest, ocls, tag, obs, scripts))
     return res
 
 
@@ -381,6 +382,29 @@ def _tree_digest(d):
                                    for dp, _, fs in os.walk(d) for f in fs))
 
 
+def _mutant(run, rel, text, off, a, b, tdig, tree_classes):
+    """The tree with token a at offset off of file rel swapped for b, compiled against the
+    tree's classes: the mutant's class directory, or None when it does not compile. Cached."""
+    mtext = text[:off] + b + text[off + len(a):]
+    key = canon.digest_obj([VERSION, "neg", rel, mtext, hotspot.java_version(), tdig])[:20]
+    mdir = os.path.join(run.cache, "negative-control", key)
+    if not os.path.isdir(mdir):
+        tmp = f"{mdir}.part{os.getpid()}"
+        shutil.rmtree(tmp, ignore_errors=True)
+        s = os.path.join(tmp, "src", rel)
+        os.makedirs(os.path.dirname(s))
+        with open(s, "w", encoding="utf-8", newline="\n") as f:
+            f.write(mtext)
+        r = _javac([tree_classes], os.path.join(tmp, "classes"), [s])
+        if r.returncode:
+            os.makedirs(os.path.join(tmp, "stillborn"))
+        try:
+            os.replace(tmp, mdir)
+        except OSError:
+            shutil.rmtree(tmp, ignore_errors=True)
+    return None if os.path.isdir(os.path.join(mdir, "stillborn")) else os.path.join(mdir, "classes")
+
+
 def negative_control(run, ins, odir, tree_dir, tree_classes, groups, tree_now, tree_failing, seeds, obs, n=3):
     """Plant bugs in the tree's own new or changed code and check that the tree's checks catch
     them (§17.13): a self-test of check-tree, since a check that cannot fail proves nothing.
@@ -433,27 +457,9 @@ def negative_control(run, ins, odir, tree_dir, tree_classes, groups, tree_now, t
             break
         tried += 1
         text = texts[rel]
-        mtext = text[:off] + b + text[off + len(a):]
-        key = canon.digest_obj([VERSION, "neg", rel, mtext, hotspot.java_version(),
-                                tdig])[:20]
-        mdir = os.path.join(run.cache, "negative-control", key)
-        if not os.path.isdir(mdir):
-            tmp = f"{mdir}.part{os.getpid()}"
-            shutil.rmtree(tmp, ignore_errors=True)
-            s = os.path.join(tmp, "src", rel)
-            os.makedirs(os.path.dirname(s))
-            with open(s, "w", encoding="utf-8", newline="\n") as f:
-                f.write(mtext)
-            r = _javac([tree_classes], os.path.join(tmp, "classes"), [s])
-            if r.returncode:
-                os.makedirs(os.path.join(tmp, "stillborn"))
-            try:
-                os.replace(tmp, mdir)
-            except OSError:
-                shutil.rmtree(tmp, ignore_errors=True)
-        if os.path.isdir(os.path.join(mdir, "stillborn")):
+        mcls = _mutant(run, rel, text, off, a, b, tdig, tree_classes)
+        if mcls is None:
             continue
-        mcls = os.path.join(mdir, "classes")
         ln = text.count("\n", 0, off) + 1
         reach = set().union(*(by_method[m] for m in lines[rel][ln]))
         rec = {"file": rel, "line": ln, "from": a, "to": b, "code": text.splitlines()[ln - 1].strip()[:160]}
@@ -487,3 +493,376 @@ def negative_control(run, ins, odir, tree_dir, tree_classes, groups, tree_now, t
     return {"status": status, "planted": len(out), "caught": len(caught), "sites": len(sites),
             "changed": len(changed), "unreached": len(changed) - len(by_method),
             "uncaught": [r for r in out if not r["caught_by"]], "mutants": out}
+
+
+# ---------------------------------------------------------------- recorded cases (§17.15)
+
+REUSE_PER_ENTRY = 20      # root cases per entry made twice on the same objects
+
+
+def _params(entry):
+    """The parameter descriptors of an entry (without the receiver)."""
+    desc = entry[entry.index("(") + 1:entry.index(")")]
+    out, i = [], 0
+    while i < len(desc):
+        j = i
+        while desc[j] == "[":
+            j += 1
+        j = desc.index(";", j) + 1 if desc[j] == "L" else j + 1
+        out.append(desc[i:j])
+        i = j
+    return out
+
+def _oracles_of(run):
+    """{entry: [oracle class...]}: every root statement's oracle that names the entry."""
+    roots, out = run.roots(), {}
+    for rid, st in sorted(roots["statements"].items(), key=lambda kv: (len(kv[0]), kv[0])):
+        for e in st["entries"]:
+            oc = st.get("oracle_class", roots["oracle_class"])
+            if oc not in out.setdefault(e, []):
+                out[e].append(oc)
+    return out
+
+
+def _cannot_judge(v):
+    """A verdict on the original that says the oracle could not judge the case (it threw on
+    objects it did not build), or that the case could not be built at all."""
+    return v.startswith("FAIL") and not v.startswith(HANG) and v != NOT_RUN
+
+
+def judge(run, ins, odir, version_cp, rows, scripts_file, obs, tag, oracles=None):
+    """Cases (rows [entry, arg...]) on the original and on a version, with every root oracle
+    that names the entry (`oracles`: one given oracle class per row instead, where its X
+    objects need that one). Where oracles judge the original's outcome, a case is left open
+    (free) only if all of them leave it open, outside the domain only if all of them say so,
+    and any other difference, or a refutation on the version alone, counts. Where none can
+    judge it, both versions run with the oracle only providing objects, and must agree
+    exactly. A case the original cannot even build is counted not replayable, never as
+    agreeing. Returns totals and examples."""
+    by = _oracles_of(run)
+    ocs = [[oracles[i]] if oracles else by.get(r[0], []) for i, r in enumerate(rows)]
+    groups = {}
+    for i, r in enumerate(rows):
+        for oc in ocs[i]:
+            groups.setdefault(oc, []).append([f"c{i}"] + r)
+    res = collections.defaultdict(list)
+    for ocls, cs in sorted(groups.items()):
+        a = _run_all(run.cache, [odir, ins["jar"]], cs, ocls, "rec", obs, scripts=scripts_file)
+        b = _run_all(run.cache, [odir] + version_cp, cs, ocls, tag, obs, scripts=scripts_file)
+        for c in cs:
+            res[int(c[0][1:])].append((a[c[0]], b[c[0]]))
+    tot = {"cases": len(rows), "ok": 0, "exact_ok": 0, "free": 0, "outside": 0, "unjudged": 0, "not_replayable": 0,
+           "differences": 0, "hangs": 0, "not_run": 0}
+    examples, exact = [], {}
+    for i, r in enumerate(rows):
+        c = [f"c{i}"] + r
+        pairs = res.get(i, [])
+        if any(NOT_RUN in (x[3], y[3]) for x, y in pairs):
+            tot["not_run"] += 1
+            continue
+        judged = [(x, y) for x, y in pairs if not _cannot_judge(x[3])]
+        if not judged:
+            exact.setdefault(ocs[i][0] if ocs[i] else None, []).append(c)
+            continue
+        if any(x[3].startswith(HANG) or y[3].startswith(HANG) for x, y in judged):
+            _count(c, judged[0], "hangs" if all(x[3].startswith(HANG) and y[3].startswith(HANG) for x, y in judged)
+                   else "differences", tot, examples)
+            continue
+        ran = [(x, y) for x, y in judged if x[3] != "pre"]
+        if not ran:
+            tot["outside"] += 1
+        elif all(hotspot.free(x, y) for x, y in ran):
+            tot["free"] += 1
+        elif any(not hotspot.free(x, y) and (x[:3] != y[:3] or y[3].startswith("FAIL") and not x[3].startswith("FAIL"))
+                 for x, y in ran):
+            _count(c, next((x, y) for x, y in ran if not hotspot.free(x, y) and (x[:3] != y[:3] or y[3] != x[3])),
+                   "differences", tot, examples)
+        else:
+            tot["ok"] += 1
+    for ocls, cs in sorted(exact.items(), key=lambda kv: kv[0] or ""):
+        prov = "~" + ocls if ocls else None
+        a = _run_all(run.cache, [odir, ins["jar"]] if ocls else [ins["jar"]], cs, prov, "rec", obs, scripts=scripts_file)
+        b = _run_all(run.cache, ([odir] if ocls else []) + version_cp, cs, prov, tag, obs, scripts=scripts_file)
+        tot["unjudged"] += len(cs)
+        for c in cs:
+            x, y = a[c[0]], b[c[0]]
+            if NOT_RUN in (x[3], y[3]):
+                tot["not_run"] += 1
+            elif x[3].startswith("FAIL") and not x[3].startswith(HANG):
+                tot["not_replayable"] += 1          # the original cannot build it: not a case
+            elif x[3].startswith(HANG) or y[3].startswith(HANG):
+                _count(c, (x, y), "hangs" if x[3].startswith(HANG) and y[3].startswith(HANG) else "differences",
+                       tot, examples)
+            elif x[:3] == y[:3] and not y[3].startswith("FAIL"):
+                tot["ok"] += 1
+                tot["exact_ok"] += 1
+            else:
+                _count(c, (x, y), "differences", tot, examples)
+    return tot, examples
+
+
+def _count(c, xy, what, tot, examples):
+    tot[what] += 1
+    x, y = xy
+    if what == "differences" and len(examples) < 10:
+        examples.append({"entry": c[1], "args": [show(v) for v in c[2:]],
+                         "original": [str(hotspot.dec_value(x[1])), x[0], x[2], x[3]],
+                         "tree": [str(hotspot.dec_value(y[1])), y[0], y[2], y[3]]})
+
+
+def outcomes(run, cp, rows, oracles, scripts_file, obs, tag):
+    """The outcomes of cases on one version, each run with its oracle only providing objects:
+    {row index: (outcome, value, identity)} (to compare a mutant with the tree)."""
+    groups = {}
+    for i, r in enumerate(rows):
+        groups.setdefault(oracles[i], []).append([f"c{i}"] + r)
+    out = {}
+    for ocls, cs in sorted(groups.items(), key=lambda kv: kv[0] or ""):
+        res = _run_all(run.cache, cp, cs, "~" + ocls if ocls else None, tag, obs, scripts=scripts_file)
+        out.update({int(k[1:]): v[:3] if NOT_RUN != v[3] else ("not run",) for k, v in res.items()})
+    return out
+
+
+def recorded(run, ins, odir, tree_classes, t, work, obs, groups=(), reach=None):
+    """More cases from real use, replayed on the original and on the tree (§17.15):
+
+    * recorded: the calls the original's own tests make at the boundary;
+    * reuse: each of them made a second time on the same objects, and each root case built
+      from an oracle's objects (X) made twice on the same objects (one Options parsed twice);
+    * perturbed: `differential_seeds` rounds of the recorded cases with one value argument
+      perturbed as in the differential (objects stay as recorded).
+
+    Perturbed cases and root reuse are limited to entries that reach code the tree changed
+    (`reach`) where given. Recorded cases are skipped without test sources or test_libs.
+    Fails on any difference that the roots do not leave open, or a case not run."""
+    from architect import recorder
+    rec = recorder.from_suite(run, ins, t, work)
+    out = {"status": "pass"}
+    scripts = {}
+    rows = []
+    if rec is None:
+        out["recorded"] = {"status": "skipped", "why": "the run has no test sources or the target names no test_libs"}
+    else:
+        scripts.update(rec["scripts"])
+        rows = rec["rows"]
+    again = recorder.reuse(rows, scripts)
+    xrows, xocls = [], []
+    for ocls, cs, _ in groups:
+        per = {}
+        for c in cs:
+            if (reach is None or c[1] in reach) and per.get(c[1], 0) < REUSE_PER_ENTRY:
+                r = recorder.reuse_x([c[1:]], scripts)
+                if r:
+                    per[c[1]] = per.get(c[1], 0) + 1
+                    xrows += r
+                    xocls.append(ocls)
+    pert = []
+    seeds = t.get("differential_seeds", 0)
+    if rows and seeds:
+        pool = _string_pool([["", ""] + r[1:] for r in rows], ins["sources"])
+        seen = {tuple(r) for r in rows}
+        for k in range(1, seeds + 1):
+            rnd = random.Random(f"{run.config['seed']}:{VERSION}:{k}:recorded")
+            for r in rows:
+                if reach is not None and r[0] not in reach:
+                    continue
+                ps = _params(r[0])
+                ps = ["L"] * (len(r) - 1 - len(ps)) + ps          # an instance entry's receiver first
+                idx = [i for i, v in enumerate(r[1:]) if not v.startswith("Y") and _perturb(v, pool, random.Random(0)) is not None
+                       and (v != "N" or ps[i] == "Ljava/lang/String;")]
+                if not idx:
+                    continue
+                i = rnd.choice(idx)
+                v = list(r)
+                v[1 + i] = _perturb(v[1 + i], pool, rnd)
+                if tuple(v) not in seen:
+                    seen.add(tuple(v))
+                    pert.append(v)
+    sf = recorder.write_scripts(os.path.join(work, "scripts.tsv"), scripts)
+    bad = 0
+    for name, rs, oc in (("recorded", rows, None), ("reuse", again, None), ("reuse_roots", xrows, xocls),
+                         ("perturbed", pert, None)):
+        if name == "recorded" and rec is None:
+            continue
+        tot, ex = judge(run, ins, odir, [tree_classes], rs, sf, obs, "rec-tree", oc)
+        out[name] = {**tot, "examples": ex}
+        bad += tot["differences"] + tot["not_run"]
+    if rec is not None:
+        out["recorded"].update({"calls": rec["calls"], "entries": len({r[0] for r in rows}), "dropped": rec["dropped"],
+                                "scripts": len(rec["scripts"])})
+    out["status"] = "fail" if bad else "pass"
+    # every case above, for coverage and for mutants of the tree (each with the oracle class
+    # that provides its X objects, if any)
+    out["_rows"] = rows + again + pert + xrows
+    out["_ocls"] = [None] * (len(rows) + len(again) + len(pert)) + xocls
+    out["_scripts"] = sf
+    return out
+
+
+# ---------------------------------------------------------------- coverage of the tree (§17.15)
+
+def tree_coverage(run, ins, odir, tree_classes, groups, t, work, obs, rec_rows=(), scripts=None, rec_ocls=None):
+    """Lines and branch outcomes of the tree's classes that the checks run: the original's
+    suite on the tree, the root cases (each group with its oracle, as end-to-end runs them),
+    and the recorded cases. Over all of the tree's methods and over the changed ones (the
+    code the tree vouches for). Returns the summaries."""
+    from architect import coverage, recorder
+    ix = concerns.index(run.cache, tree_classes)
+    pr = coverage.all_probes(run.cache, tree_classes, ix)
+    lines, taken = set(), set()
+    props = [("architect.observers", _obs_file(work, obs))] if obs else []
+
+    def add(res):
+        lines.update(res[0])
+        taken.update(res[1])
+    if ins.get("tests") and t.get("test_libs"):
+        libs = [hotspot.fetch(run.cache, x) for x in t["test_libs"]]
+        runner = _runner(run.cache, libs)
+        n_cls, _ = _compile_tests(ins["tests"], [tree_classes] + libs, os.path.join(work, "cov-tests"))
+        o_cls, _ = _compile_tests(ins["tests"], [ins["jar"]] + libs, os.path.join(work, "cov-tests-orig"))
+        names = [c for c in _test_classes(o_cls, ins["tests"])
+                 if os.path.exists(os.path.join(n_cls, c.replace(".", os.sep) + ".class"))]
+        lst = os.path.join(work, "cov-classes.txt")
+        with open(lst, "w") as f:
+            f.write("\n".join(names) + "\n")
+        add(coverage.run(run.cache, pr, [runner, n_cls, ins["tests"], tree_classes] + libs, "SuiteRunner",
+                         [lst, recorder.OUT]))
+    for i, (ocls, cs, _) in enumerate(groups):
+        cf = os.path.join(work, f"cov-cases-{i}.tsv")
+        with open(cf, "w", encoding="utf-8", newline="\n") as f:
+            f.write("".join("\t".join(c) + "\n" for c in cs))
+        add(coverage.run(run.cache, pr, [odir, tree_classes], "architect.harness.Main",
+                         [cf, recorder.OUT, ocls], props))
+    by = {}
+    for i, r in enumerate(rec_rows):
+        by.setdefault((rec_ocls or [None] * len(rec_rows))[i], []).append([f"c{i}"] + r)
+    for k, (ocls, cs) in enumerate(sorted(by.items(), key=lambda kv: kv[0] or "")):
+        cf = os.path.join(work, f"cov-recorded-{k}.tsv")
+        with open(cf, "w", encoding="utf-8", newline="\n") as f:
+            f.write("".join("\t".join(c) + "\n" for c in cs))
+        add(coverage.run(run.cache, pr, ([odir] if ocls else []) + [tree_classes], "architect.harness.Main",
+                         [cf, recorder.OUT, "~" + ocls if ocls else "-"],
+                         props + ([("architect.scripts", scripts)] if scripts else [])))
+    changed = changed_methods(run, ins, tree_classes)
+    return {"all": coverage.summary(pr, lines, taken), "changed": coverage.summary(pr, lines, taken, changed),
+            "lines_hit": lines, "probes": pr}
+
+
+def _obs_file(work, obs):
+    p = os.path.join(work, "observers.txt")
+    with open(p, "w", encoding="utf-8") as f:
+        f.write("\n".join(o for o in obs if "()" in o) + "\n")
+    return p
+
+
+# ---------------------------------------------------------------- mutation of the tree (§17.15)
+
+def tree_mutation(run, ins, odir, tree_dir, tree_classes, groups, tree_now, tree_failing, t, work, obs, cov, rec, n):
+    """Mutation testing of the tree itself: `n` mutants drawn with the run's seed from every
+    operator (adequacy.sites) on the lines of the tree's new or changed methods, each the tree
+    with that one token swapped. A mutant on a line no check runs (coverage) survives as "not
+    covered" without being run. Otherwise it is killed, cheapest check first, by: a root that
+    passes on the tree failing; a root case's outcome differing from the tree's; a recorded,
+    reused, perturbed recorded or reused root case's outcome differing from the tree's; a test
+    of the original's suite that passes on the tree failing. Returns the score (killed / viable) and the
+    survivors with their source lines. Deterministic."""
+    from architect import adequacy, assemble, machine, recorder
+    if n <= 0:
+        return {"status": "skipped", "mutants": 0}
+    src = os.path.join(tree_dir, assemble.SRC)
+    changed = changed_methods(run, ins, tree_classes)
+    lines, texts = {}, {}
+    for mid in sorted(changed):
+        c, sig = concerns.split_mid(mid)
+        rng = assemble.line_ranges(tree_classes, c).get(sig)
+        if rng:
+            rel = architecture.top(c).replace(".", "/") + ".java"
+            lines.setdefault(rel, set()).update(range(rng[0], rng[1] + 1))
+    sites = []
+    for rel in sorted(lines):
+        p = os.path.join(src, rel)
+        if os.path.exists(p):
+            texts[rel] = canon.read_text(p)
+            sites += [(rel, off, a, b) for off, a, b in adequacy.sites(texts[rel], lines[rel])]
+    rnd = random.Random(f"{run.config['seed']}:{VERSION}:tree-mutation")
+    rnd.shuffle(sites)
+    roots = run.roots()
+    tdig = _tree_digest(tree_classes)
+    hit = {(architecture.top(c).replace(".", "/") + ".java", ln) for c, ln in cov["lines_hit"]} if cov else None
+    suite_base = rec_base = None
+    out, tried = [], 0
+    for rel, off, a, b in sites:
+        if len(out) >= n or tried >= 4 * n:
+            break
+        tried += 1
+        text = texts[rel]
+        ln = text.count("\n", 0, off) + 1
+        rec_ = {"file": rel, "line": ln, "from": a, "to": b, "code": text.splitlines()[ln - 1].strip()[:160]}
+        if hit is not None and (rel, ln) not in hit:
+            mcls = _mutant(run, rel, text, off, a, b, tdig, tree_classes)
+            if mcls is None:
+                continue
+            rec_["killed_by"] = None
+            rec_["not_covered"] = True
+            out.append(rec_)
+            continue
+        mcls = _mutant(run, rel, text, off, a, b, tdig, tree_classes)
+        if mcls is None:
+            continue
+        cp = [mcls, tree_classes]
+        now, cases = {}, []
+        for ocls, cs, name in groups:
+            cases += cs
+            now.update(hotspot.run_cases(run.cache, [odir] + cp, cs, ocls, "mut", obs))
+        failing = []
+        gen = {(ocls, name.split("@")[0]): cs for ocls, cs, name in groups}
+        for rid, st in sorted(roots["statements"].items(), key=lambda kv: (len(kv[0]), kv[0])):
+            cs = [c for c in gen.get((st.get("oracle_class", roots["oracle_class"]), machine.stmt_cases(st)), [])
+                  if c[1] in st["entries"]]
+            if rid not in tree_failing and cs and \
+                    hotspot.summarize(cs, {c[0]: now[c[0]] for c in cs}, run.config["seed"], rid)["status"] != "pass":
+                failing.append(rid)
+        if failing:
+            rec_["killed_by"], rec_["roots"] = "roots", failing[:5]
+        elif hotspot.compare(cases, {c[0]: tree_now[c[0]] for c in cases}, now)["status"] != "same":
+            rec_["killed_by"] = "comparison"
+        else:
+            rec_["killed_by"] = None
+            if rec and rec.get("_rows"):
+                # against the tree's own outcomes, as the roots and the comparison are
+                if rec_base is None:
+                    rec_base = outcomes(run, [odir, tree_classes], rec["_rows"], rec["_ocls"], rec["_scripts"], obs, "mut-rec")
+                now_r = outcomes(run, [odir] + cp, rec["_rows"], rec["_ocls"], rec["_scripts"], obs, "mut-rec")
+                if any(now_r[i] != v for i, v in rec_base.items()):
+                    rec_["killed_by"] = "recorded"
+            if not rec_["killed_by"] and ins.get("tests") and t.get("test_libs"):
+                libs = [hotspot.fetch(run.cache, x) for x in t["test_libs"]]
+                runner = _runner(run.cache, libs)
+                if suite_base is None:
+                    n_cls, _ = _compile_tests(ins["tests"], [tree_classes] + libs, os.path.join(work, "mut-tests"))
+                    o_cls, _ = _compile_tests(ins["tests"], [ins["jar"]] + libs, os.path.join(work, "mut-tests-orig"))
+                    names = [c for c in _test_classes(o_cls, ins["tests"])
+                             if os.path.exists(os.path.join(n_cls, c.replace(".", os.sep) + ".class"))]
+                    base, _, _, _ = _run_suite(run.cache, [runner, n_cls, ins["tests"], tree_classes] + libs, names,
+                                               _fresh(work, "mut-suite-tree"))
+                    suite_base = (n_cls, names, {k for k, v in base.items() if v == "PASS"})
+                n_cls, names, passing = suite_base
+                res, _, _, _ = _run_suite(run.cache, [runner, n_cls, ins["tests"]] + cp + libs, names,
+                                          _fresh(work, "mut-suite"))
+                broke = sorted(k for k in passing if res.get(k) != "PASS")
+                if broke:
+                    rec_["killed_by"], rec_["tests"] = "suite", broke[:3]
+        out.append(rec_)
+    killed = [r for r in out if r["killed_by"]]
+    return {"status": "done", "mutants": len(out), "killed": len(killed), "sites": len(sites),
+            "not_covered": sum(1 for r in out if r.get("not_covered")),
+            "score": round(len(killed) / len(out), 4) if out else None,
+            "by": {k: sum(1 for r in killed if r["killed_by"] == k) for k in ("roots", "comparison", "recorded", "suite")},
+            "survivors": [r for r in out if not r["killed_by"]]}
+
+
+def _fresh(work, name):
+    d = os.path.join(work, name)
+    shutil.rmtree(d, ignore_errors=True)
+    os.makedirs(d)
+    return d

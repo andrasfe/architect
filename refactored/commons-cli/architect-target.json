@@ -1,5 +1,5 @@
 {
-  "_doc": "Adopted after PR 65 added the class-graph measures: the design of refactored/commons-cli met every measure except class dependencies and the largest response set (rfc_max). One improvement round (design round 23: token rules folded into DefaultParser) is allowed; Andras accepted the remaining trade-off on 2026-12-10, so the run is expected to end at plateau with those goals unmet rather than be held to them.",
+  "_doc": "Adopted after PR 65 added the class-graph measures: the design of refactored/commons-cli met every measure except class dependencies and the largest response set (rfc_max). One improvement round (design round 23: token rules folded into DefaultParser) is allowed; Andras accepted the remaining trade-off on 2026-12-10, so the run is expected to end at plateau with those goals unmet rather than be held to them. Since method round \u00a717.15 (2026-12-11): 40 mutants of the tree's changed code are tried against every check, and the checks' coverage of that code is held to a floor.",
   "adequacy_sample": 150,
   "min_kill": 0.85,
   "min_oracle_kill": 0.6,
@@ -14,6 +14,7 @@
       "url": "https://repo1.maven.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar"
     }
   ],
+  "tree_mutants": 40,
   "unsupported": {
     "HelpFormatter width below 2": "1.4 loops forever on some texts",
     "NullPointerException message text": "the JVM's helpful NPE text names different variables",

@@ -346,6 +346,97 @@
     "status": "same",
     "unencodable": []
   },
+  "coverage": {
+    "all": {
+      "branch_rate": 0.9871,
+      "branches": [
+        610,
+        618
+      ],
+      "line_rate": 0.9794,
+      "lines": [
+        1096,
+        1119
+      ],
+      "missed_lines": {
+        "org.apache.commons.cli.DefaultParser": [
+          358
+        ],
+        "org.apache.commons.cli.Defaults": [
+          28,
+          29
+        ],
+        "org.apache.commons.cli.HelpFormatter": [
+          423,
+          424,
+          438,
+          439,
+          455,
+          456,
+          471,
+          472,
+          959,
+          1016
+        ],
+        "org.apache.commons.cli.Option": [
+          445,
+          665,
+          667
+        ],
+        "org.apache.commons.cli.OptionValidator": [
+          26
+        ],
+        "org.apache.commons.cli.Parser": [
+          237
+        ],
+        "org.apache.commons.cli.PatternOptionBuilder": [
+          53
+        ],
+        "org.apache.commons.cli.Required": [
+          28,
+          29
+        ],
+        "org.apache.commons.cli.TypeHandler": [
+          35
+        ],
+        "org.apache.commons.cli.Util": [
+          25
+        ]
+      }
+    },
+    "changed": {
+      "branch_rate": 0.9883,
+      "branches": [
+        423,
+        428
+      ],
+      "line_rate": 0.9849,
+      "lines": [
+        521,
+        529
+      ],
+      "missed_lines": {
+        "org.apache.commons.cli.DefaultParser": [
+          358
+        ],
+        "org.apache.commons.cli.Defaults": [
+          28,
+          29
+        ],
+        "org.apache.commons.cli.HelpFormatter": [
+          959,
+          1016
+        ],
+        "org.apache.commons.cli.Parser": [
+          237
+        ],
+        "org.apache.commons.cli.Required": [
+          28,
+          29
+        ]
+      }
+    }
+  },
   "dead": [],
   "differential": {
     "differences": 0,
@@ -424,6 +515,76 @@
     "unreached": 2
   },
   "problems": [],
+  "recorded": {
+    "perturbed": {
+      "cases": 1042,
+      "differences": 0,
+      "exact_ok": 354,
+      "examples": [],
+      "free": 0,
+      "hangs": 0,
+      "not_replayable": 0,
+      "not_run": 0,
+      "ok": 1007,
+      "outside": 35,
+      "unjudged": 354
+    },
+    "recorded": {
+      "calls": 5296,
+      "cases": 1848,
+      "differences": 0,
+      "dropped": {
+        "a step outside the published API": 3,
+        "object of unknown origin: java.io.PrintWriter": 20,
+        "object of unknown origin: java.lang.Class": 44,
+        "object of unknown origin: java.lang.StringBuffer": 15,
+        "object of unknown origin: org.apache.commons.cli.AlreadySelectedException": 4,
+        "object of unknown origin: org.apache.commons.cli.HelpFormatterTest$1": 2,
+        "object of unknown origin: org.apache.commons.cli.MissingArgumentException": 8,
+        "object of unknown origin: org.apache.commons.cli.Option": 7,
+        "object of unknown origin: org.apache.commons.cli.OptionTest$DefaultOption": 2,
+        "object of unknown origin: org.apache.commons.cli.OptionTest$TestOption": 11
+      },
+      "entries": 95,
+      "exact_ok": 1472,
+      "examples": [],
+      "free": 0,
+      "hangs": 0,
+      "not_replayable": 0,
+      "not_run": 0,
+      "ok": 1848,
+      "outside": 0,
+      "scripts": 1741,
+      "unjudged": 1472
+    },
+    "reuse": {
+      "cases": 1776,
+      "differences": 0,
+      "exact_ok": 1456,
+      "examples": [],
+      "free": 0,
+      "hangs": 0,
+      "not_replayable": 0,
+      "not_run": 0,
+      "ok": 1776,
+      "outside": 0,
+      "unjudged": 1456
+    },
+    "reuse_roots": {
+      "cases": 841,
+      "differences": 0,
+      "exact_ok": 134,
+      "examples": [],
+      "free": 27,
+      "hangs": 0,
+      "not_replayable": 0,
+      "not_run": 0,
+      "ok": 814,
+      "outside": 0,
+      "unjudged": 134
+    },
+    "status": "pass"
+  },
   "result": "pass",
   "roots": {
     "R1": {
@@ -541,6 +702,21 @@
     "uncompiled_on_original": []
   },
   "target": "architect-target.json",
+  "tree_mutation": {
+    "by": {
+      "comparison": 9,
+      "recorded": 3,
+      "roots": 28,
+      "suite": 0
+    },
+    "killed": 40,
+    "mutants": 40,
+    "not_covered": 0,
+    "score": 1.0,
+    "sites": 221,
+    "status": "done",
+    "survivors": []
+  },
   "unsupported": {
     "HelpFormatter width below 2": "1.4 loops forever on some texts",
     "NullPointerException message text": "the JVM's helpful NPE text names different variables",

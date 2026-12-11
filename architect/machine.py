@@ -2095,7 +2095,28 @@ def _check_split(run, ins, node, p, rel, res):
     bad = _e2e_rejects(e2e)
     if bad:
         raise Rejected("end-to-end", bad)
+    _child_cases(run, ins, tree, node, classes, g, sorted(p["children"], key=_idkey))
     res["hybrid_classes"] = hashes
+
+
+def _child_cases(run, ins, tree, split, classes, g, kids, leaf=False):
+    """Gate child-cases (§17.15), in a run whose target sets `child_cases`: the calls split's
+    glue makes at `kids` while the root cases run on the candidate hybrid, each checked by the
+    child's contract oracle. A call its code fails is rejected; so is a call outside a child's
+    precondition at a split (at a leaf, which cannot change the glue, it is listed); calls the
+    oracle cannot judge are counted."""
+    from architect import children
+    t, _ = target.adopted(run)
+    if not t or not t.get("child_cases"):
+        return
+    try:
+        r = children.check(run, ins, tree, split, classes, only=kids, refuted_only=leaf)
+    except hotspot.GateError as e:
+        raise Rejected("child-cases", str(e))
+    g["child_cases"] = r
+    if r["status"] != "pass":
+        raise Rejected("child-cases", {k: {"outside the contract": v["pre"], "refuted": v["refuted"]}
+                                       for k, v in r["children"].items() if v["status"] != "pass"})
 
 
 def _architecture(run, ins, tree, classes, g, split=None, node=None):
@@ -2222,6 +2243,10 @@ def _check_leaf(run, ins, node, p, rel, res):
     bad = _e2e_rejects(e2e)
     if bad:
         raise Rejected("end-to-end", bad)
+    par = tree["nodes"][node]["parent"]
+    if par and tree["nodes"][par]["status"] == "frozen":
+        # the calls the parent's glue really makes at this leaf, on this leaf (§17.15)
+        _child_cases(run, ins, tree, par, classes, g, [node], leaf=True)
     res["hybrid_classes"] = hashes
 
 

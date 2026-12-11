@@ -2725,16 +2725,16 @@ rule, and the analysis behind a split.
 
 ### 17.7 Next (planned, not yet built)
 
-* **Recorded root cases.** `architect scaffold` (§17.10) writes the mechanical part of a wave.
-  Recording root cases from the original's tests needs each call at a boundary entry captured
-  with its receiver as a case recipe (the `X` objects the oracles build). Arbitrary receivers
-  cannot be written back as recipes without knowing how they were built, and rewriting the
-  original's bytecode to log calls needs a class-file library under MIT or Apache-2.0 (ASM is
-  BSD-3). Until then the suite runs whole (§17.11) and the perturbation differential widens the
-  root cases.
-* **Child cases from the calls the glue makes,** recorded while the root cases run.
-* **Object reuse in perturbations** (one `Options` parsed twice) and generated per-leaf tests.
-* **Coverage and mutation of the tree itself** with OpenClover and PIT (both Apache-2.0).
+The four items that stood here (root cases recorded from the original's tests, child cases from
+the calls the glue makes, object reuse in perturbations, coverage and mutation of the tree) are
+built: §17.15. What remains:
+
+* **Recorded cases as root statements' cases.** Recorded cases need the harness's scripts
+  (Y arguments, §17.15). HotSpot runs them; jvm2lean's model (ArchitectCases) does not decode
+  them yet, so they feed check-tree and the child-cases gate, not root statements, whose cases
+  the model gate (G2) runs. Teaching the model's case decoder the same scripts is the one
+  jvm2lean-dependent step, done once that side settles.
+* **Generated per-leaf tests** (JUnit sources from a leaf's contract cases, for the tree).
 
 ### 17.8 The clean tree (`architect assemble OUT`, `architect check-tree OUT`)
 
@@ -3045,4 +3045,108 @@ On the committed Commons CLI run, `audit` shows the trade the rounds could not s
 * Propagation cost improved from 33.5% to 25.5%.
 * Total cognitive complexity got worse, from 481 to 500.
 * Class dependencies got worse, from 56 to 86.
+
+### 17.15 Real use: recorded cases, reuse, the tree's coverage and mutants, child cases
+
+Generated cases test what someone wrote down. The four checks of this section use what really
+happens instead: the calls the original's own tests make, the calls a split's glue makes at its
+children, objects used more than once, and the tree's own code under mutation. All four use the
+JDK's debugger interface (JDI) and nothing else: no class file is rewritten, so no class-file
+library is needed (ASM is BSD-3, JaCoCo EPL; the licence rule stands).
+
+**Recording (`Record.java`, recorder.py).** A program runs in a second JVM under the debugger,
+which records every call at given methods from given callers, with each argument in the case
+format, and each object by identity (where it came from: a constructor, a call's result, an
+element of a returned array, a static field, an oracle's named object). For a recorded call at
+an entry, recorder.py slices the log: the earlier calls that built or changed the objects the call
+uses, to a fixed point. Where the call or one of those calls is static, the static calls on its
+class since the last test start are added (a class's static state, e.g. OptionBuilder's pending
+option). That slice becomes a **script**
+(Scripts.java): steps replayed in order before the call, on the case's thread and under its
+timeout, and the case passes Y<script>.<step> where the call passed an object. A step that
+throws produces nothing, as it may have when recorded. A case whose objects came from
+somewhere the log does not show (the test's own subclass, a JDK object other than Properties,
+an exception caught), or whose script would call something the tree need not keep (a
+non-public method, a dropped entry), is dropped and counted by reason. A script replays only
+recorded calls: a change the test made another way (a field written directly, a JDK call on a
+library object) is not replayed. So a case is the recorded call as far as recorded calls rebuild
+it, and it runs identically on both versions. Constructors are steps, never cases. The first
+20,000 cases are kept, and the rest are counted. Calls are logged in the order the debugger
+sees them. A suite that runs code on several threads at once can order them differently from
+run to run.
+
+**Recorded root cases (check-tree).** The original's suite runs on the original under the
+recorder (callers outside the library). Every distinct call at a boundary entry becomes a case,
+replayed on the original and on the tree with every root oracle that names the entry. Where
+oracles judge the original's outcome, a case is left open only if all of them leave it open, and
+outside the domain only if all of them say so. Most recorded calls use objects no oracle built,
+which an oracle cannot judge. Those cases run on both versions with the oracle only providing
+objects, and must agree exactly. A case the original cannot even build is counted as not
+replayable, never as agreeing. A recording whose program crashed or stopped on a call that did
+not terminate is an error, not a shorter log.
+
+**Object reuse.** Each recorded call is also made a second time on the same objects (its script
+plus the call as a last step). Each root case built from an oracle's objects is made twice on
+the same objects too: X objects become "=" steps. Up to 20 cases per entry are used, on entries
+that reach changed code. This is how state left behind by a call is found: one Options parsed
+twice, one parser reused.
+
+**Perturbed recorded calls.** `differential_seeds` rounds perturb one value argument of the
+recorded calls (strings, ints, booleans, string arrays, as in §17.11). The recorded objects stay
+as they are. A null is only tried for String parameters.
+
+**Coverage (`Cover.java`, coverage.py).** Probes come from the tree's class files (javap): every
+line of each method's LineNumberTable, and every conditional branch and switch with its
+destinations. The debugger sets a breakpoint on each line, removed at its first hit. At each
+branch, the debugger steps one instruction and notes the destination, until every destination
+has been taken (or 2,000 hits). Coverage is measured while the original's suite, the root cases
+and the recorded cases run on the tree. check-tree reports it over all of the tree and over its
+new or changed methods, the code the tree vouches for. `min_line_coverage` and
+`min_branch_coverage` hold the latter to a share.
+
+**Mutation of the tree.** `tree_mutants` mutants are drawn with the run's seed from every operator
+(§17.9's operators) on the lines of the tree's new or changed methods. A mutant on a line no check
+runs survives as "not covered" without running. Every other mutant is tried, cheapest check
+first:
+
+1. the roots;
+2. the comparison of root cases with the tree's own outcomes;
+3. the outcomes of the recorded, reused and perturbed cases compared with the tree's own;
+4. the original's suite (a test that passes on the tree fails on the mutant).
+
+`min_tree_kill` is the share that must be caught. Survivors are listed in REPORT.md with their
+source line. A survivor means a missing case or an equivalent mutant, never redundant code.
+
+**Child cases (children.py, `architect children NODE`).** While every root case runs on the
+hybrid, the recorder records the calls the node's glue makes at each child's interface (callers
+in the glue's classes). It also records the constructors of the program types those interfaces
+name, so objects the glue builds can be rebuilt. Root cases' own X objects become K<oracle>#<name>
+(the same recipe through that oracle). Each child's contract oracle then runs on the recorded
+calls inside the same hybrid:
+
+* `pre`: a call outside the child's precondition, a fault of the glue or a contract too narrow
+  for its use;
+* refuted: the child's code fails its contract on a call it really gets;
+* not judged: counted;
+* unfaithful: the recorded call returned a value and the replay returns another. The script
+  did not rebuild its objects (they were changed outside recorded calls), so it is counted
+  and not judged.
+
+Every call the glue makes into the program is recorded, so objects it builds and changes are
+rebuilt. A target with `child_cases: true` makes this gate **child-cases**. At every split, every
+new child is held to it: no call outside its contract and no refutation. At every leaf, the
+leaf is held to its parent's glue calls: only a refutation rejects it. A call outside its
+contract is listed, because the leaf cannot change the glue (a climb can). The gate is
+recomputed on replay. Callers are matched by class, so where glue is rewritten methods of an
+original class, calls from that class's other (old) methods count too.
+
+On the worked example (§16), N0's glue makes 1,079 calls at N2 and 155 at N3. Every one meets its
+contract. A leaf of N2 changed from `<=` to `<` is refuted on the recorded calls.
+
+On Commons CLI 1.4, the recorder sees 5,296 calls from its tests and gives distinct replayable
+cases on 96 entries. Every one agrees with the original on the refactored tree, as do their reuses,
+the reused root cases and the perturbed recorded calls (REPORT.md of refactored/commons-cli has
+the counts). A bug planted in the tree (Options.hasOption missing long names of three or fewer
+characters) is caught by 13 recorded calls. The checks cover about 98% of the tree's changed
+lines and branch outcomes, and all 40 mutants of its changed code are caught.
 

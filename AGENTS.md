@@ -207,6 +207,16 @@ goal now. A later target may only be stricter.
   add to it. `check-tree OUT --target FILE` tries a stricter target without adopting it.
 * **check-tree also plants bugs** in the tree's own changed code (`negative_control`, default 3)
   and fails if none is caught: a check that cannot fail proves nothing.
+* **check-tree replays real use** (DESIGN.md §17.15): the calls the original's tests make at the
+  boundary, recorded under the debugger and replayed on both versions; each again on the same
+  objects; and perturbed. It reports which lines and branch outcomes of the tree the checks run.
+  Set `tree_mutants` (and `min_tree_kill`, `min_line_coverage`, `min_branch_coverage`) to mutate
+  the tree's own changed code and hold it to a score. A survivor or an uncovered line is a case to
+  add in a wave, never evidence of dead code.
+* **Child cases.** `architect children <node>` records the calls a split's glue makes at its
+  children while the root cases run and checks each against the child's contract. A target with
+  `child_cases: true` makes it a gate at every split and leaf. A rejection names the calls: fix
+  the glue, or write a child contract that covers how it is used.
 * **Then `architect report OUT`.** It writes `REPORT.md` and `report.json` into the tree. Cite them
   for every number and every claim about tests, mutants and metrics; never type a number by hand.
   `report OUT --check` fails when they are stale. Never call a surviving mutant equivalent without
