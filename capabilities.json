@@ -63,9 +63,9 @@
       "probe": {"kind": "glob", "pattern": "Specs/CommonsLang*"}
     },
     "client_predicate": {
-      "what": "bootHeap and a Client predicate in Lean (pre-states a caller can reach)",
+      "what": "a Client predicate in Lean (the heaps a caller can reach: the start-up's, then any request's outcome) with MathReady derived from it",
       "issue": 8,
-      "probe": {"kind": "lean_symbol", "dirs": ["JVM"], "regex": "inductive\\s+Client\\b"}
+      "probe": {"kind": "lean_symbol", "dirs": ["Specs", "JVM"], "regex": "theorem\\s+client_mathReady\\b"}
     },
     "string_observers": {
       "what": "lemma: the String field decoder equals the length/charAt observer form",
