@@ -29,30 +29,84 @@ _HASH = re.compile(r"(?<![\w'])#[A-Za-z_]+!?")
 _FORBID = re.compile(r"(?<![\w'])(" + "|".join(FORBIDDEN) + r")(?![\w'])")
 
 
+class LexError(ValueError):
+    """A Lean file architect cannot read safely (fail closed: such a file is rejected)."""
+
+
+def _ident_char(c):
+    return c.isalnum() or c in "_'!?" or c in "ₐₑₒₓₔₕₖₗₘₙₚₛₜᵢᵣᵤᵥᵦᵧᵨᵩᵪ"
+
+
 def strip_lean(text):
-    """Remove comments (nested block comments, line comments) and string literals."""
-    out, i, n, depth = [], 0, len(text), 0
+    """The code of a Lean file without comments and literals, so that the trust rule's words
+    are found only where Lean reads them as code. Fails closed (LexError) on what it cannot
+    read the way Lean does: unterminated comments or literals, raw strings (r"..."),
+    interpolated strings (s!"..."), braces inside a string (an interpolating macro reads them
+    as code), and a quote that starts no character literal. Comments and string literals
+    become blanks that keep the line count; a character literal becomes ' '; «…» becomes «x»."""
+    out, i, n = [], 0, len(text)
+
+    def line():
+        return text.count("\n", 0, i) + 1
+
     while i < n:
+        c = text[i]
+        prev = text[i - 1] if i else " "
         if text.startswith("/-", i):
-            depth += 1
-            i += 2
-        elif depth and text.startswith("-/", i):
-            depth -= 1
-            i += 2
-        elif depth:
-            out.append("\n" if text[i] == "\n" else "")
-            i += 1
+            depth, j = 1, i + 2
+            while depth:
+                if j >= n:
+                    raise LexError(f"line {line()}: unterminated comment")
+                if text.startswith("/-", j):
+                    depth, j = depth + 1, j + 2
+                elif text.startswith("-/", j):
+                    depth, j = depth - 1, j + 2
+                else:
+                    j += 1
+            out.append(" " + "\n" * text.count("\n", i, j))
+            i = j
         elif text.startswith("--", i):
             while i < n and text[i] != "\n":
                 i += 1
-        elif text[i] == '"':
-            i += 1
-            while i < n and text[i] != '"':
-                i += 2 if text[i] == "\\" else 1
-            i += 1
-            out.append('""')
+        elif c == '"':
+            if prev == "!":
+                raise LexError(f"line {line()}: interpolated string")
+            j = i + 1
+            while True:
+                if j >= n:
+                    raise LexError(f"line {line()}: unterminated string")
+                if text[j] == "\\":
+                    j += 2
+                    continue
+                if text[j] == '"':
+                    break
+                if text[j] in "{}":
+                    raise LexError(f"line {line()}: a brace inside a string (write it as \\x7b or \\x7d)")
+                j += 1
+            out.append('""' + "\n" * text.count("\n", i, j))
+            i = j + 1
+        elif c == "r" and not _ident_char(prev) and i + 1 < n and text[i + 1] in '"#':
+            raise LexError(f"line {line()}: raw string literal")
+        elif c == "'" and not _ident_char(prev):
+            # a character literal: 'c', '\n', '\'', '\x41', 'A'
+            j = i + 1
+            if j < n and text[j] == "\\":
+                k = text[j + 1:j + 2]
+                j += {"x": 4, "u": 6}.get(k, 2)
+            else:
+                j += 1
+            if j >= n or text[j] != "'" or "\n" in text[i:j]:
+                raise LexError(f"line {line()}: a quote that starts no character literal")
+            out.append("' '")
+            i = j + 1
+        elif c == "«":
+            j = text.find("»", i)
+            if j < 0 or "\n" in text[i:j]:
+                raise LexError(f"line {line()}: unterminated «identifier»")
+            out.append("«x»")
+            i = j + 1
         else:
-            out.append(text[i])
+            out.append(c)
             i += 1
     return "".join(out)
 
@@ -60,7 +114,11 @@ def strip_lean(text):
 def forbid(paths, base):
     bad = []
     for p in sorted(paths):
-        code = strip_lean(canon.read_text(p))
+        try:
+            code = strip_lean(canon.read_text(p))
+        except LexError as e:
+            bad.append(f"{os.path.relpath(p, base)}: cannot be read safely: {e}")
+            continue
         for ln, line in enumerate(code.split("\n"), 1):
             for m in _FORBID.finditer(line):
                 before = line[:m.start()]
@@ -177,7 +235,11 @@ def mentions(base, files, allowed, subject_names):
     """Names of subject classes a Lean statement mentions that it may not (DESIGN.md §3.8)."""
     bad = []
     for f in files:
-        code = strip_lean(canon.read_text(os.path.join(base, f)))
+        try:
+            code = strip_lean(canon.read_text(os.path.join(base, f)))
+        except LexError as e:
+            bad.append(f"{f}: cannot be read safely: {e}")
+            continue
         idents = set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", code))
         for name in sorted(idents & subject_names - allowed):
             bad.append(f"{f}: mentions internal class {name}")

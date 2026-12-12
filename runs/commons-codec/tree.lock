@@ -475,7 +475,7 @@
         "cases": "harvest/waves/W4/cases.json",
         "check_digest": "651e1162ef6942bacb91e4c0e85b6d2ab79db6fa752f833eec154cec8cadf95f",
         "depends": [],
-        "digest": "a47b8da33b8e465ba42c27314aa014b7f53d4c57744b8d93224fa9ffa226c900",
+        "digest": "9a6ed9b8f9dc555e4860f140e1042676a673c95bbdb7672b21d6c81fbf5efccf",
         "kind": "child",
         "lean": "harvest/waves/W4/statements/R5.lean",
         "oracle_class": "recorded.w4.RecordedOracle",

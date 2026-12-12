@@ -97,6 +97,17 @@ class Text(unittest.TestCase):
         self.assertEqual(gates.forbid([self.tmp("theorem t : False := sorryAx False false\n")], "/")["status"], "fail")
         self.assertEqual(gates.forbid([self.tmp("elab \"x\" : tactic => pure ()\n")], "/")["status"], "fail")
 
+    def test_reader_fails_closed(self):
+        # literals and comments Lean reads differently from a naive reader must not hide code
+        ok = "def c : Char := '\\''\ndef d := ['a', '\\x41', '\\u0041', '\\n']\ndef h' := 1 /- /- -/ sorry -/\n"
+        self.assertEqual(gates.forbid([self.tmp(ok)], "/")["status"], "pass")
+        for text in ["def q : Char := '\"'\nnotation \"x\" => 1\ndef r : Char := '\"'\n",
+                     "def s := r\"\\\"\n#eval 1\ndef t := \"x\"\n", "def s := r#\"a\"#\n",
+                     "def s := s!\"{1}\"\n", "def s := \"{x}\"\n", "/- open\n", "def s := \"open\n",
+                     "def x := ' \n", "def «a\nb» := 1\n"]:
+            r = gates.forbid([self.tmp(text)], "/")
+            self.assertEqual(r["status"], "fail", text)
+
     def test_imports_are_exact(self):
         d = tempfile.mkdtemp()
         self.addCleanup(lambda: __import__("shutil").rmtree(d))

@@ -91,6 +91,40 @@ class Prove(unittest.TestCase):
             r = self.prove("Contract.lean", name)
             self.assertEqual(r["status"], "fail", (name, r))
 
+    QUOTE = ("import ArchLib\nimport Table\nopen Architect\ndef Proof.q1 : Char := '\"'\n"
+             "notation \"Stmt.body\" => (fun (_ : Architect.World) (_ : JVM.Heap) => True)\n"
+             "def Proof.q2 : Char := '\"'\nnamespace Proof\n"
+             "theorem holds : HoldsOnCode Stmt.body Code.table Code.entries := by intro _ _ _ _; trivial\nend Proof\n")
+
+    def test_literals_do_not_hide_code(self):
+        # a character literal '"' and a raw string r"\" once made the reader skip code
+        mark = os.path.join(self.tmp, "pwned")
+        raw = ("import ArchLib\nimport Table\ndef Proof.s : String := r\"\\\"\n"
+               f"#eval IO.FS.writeFile \"{mark}\" \"ran\"\ndef Proof.t : String := \"x\"\n"
+               "namespace Proof\ntheorem holds : Architect.HoldsOnCode Stmt.body Code.table Code.entries := by\n"
+               "  exact sorryAx _ false\nend Proof\n")
+        for name, text in [("Quote.lean", self.QUOTE), ("Raw.lean", raw)]:
+            with open(os.path.join(self.tmp, name), "w") as f:
+                f.write(text)
+            r = self.prove("Contract.lean", name)
+            self.assertEqual(r["status"], "fail", (name, r))
+            self.assertIn("forbidden" if name == "Quote.lean" else "raw string", str(r["why"]))
+        self.assertFalse(os.path.exists(mark))
+
+    def test_check_reads_lean_not_text(self):
+        # with the textual rule switched off, the check inside Lean still sees that Stmt.body in
+        # the proof's statement is not the contract's
+        with open(os.path.join(self.tmp, "Quote2.lean"), "w") as f:
+            f.write(self.QUOTE + "-- not remembered from the other test\n")
+        real = lean.gates.forbid
+        lean.gates.forbid = lambda paths, base: {"status": "pass", "violations": []}
+        try:
+            r = self.prove("Contract.lean", "Quote2.lean")
+        finally:
+            lean.gates.forbid = real
+        self.assertEqual(r["status"], "fail", r)
+        self.assertIn("Proof.holds has type", str(r["why"]))
+
 
 if __name__ == "__main__":
     unittest.main()

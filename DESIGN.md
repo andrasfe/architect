@@ -3287,7 +3287,7 @@ method is then the same in every program that contains the class file, so a proo
 leaf's conversion is a proof about the hybrid's. The converter is trusted, as everywhere in
 jvm2lean, and so are these Python checks: Lean does not see the hypotheses of `holds_of_code`
 that they stand for (that each entry resolves to the table's method in the program, that the
-class's initialisation does nothing, that the method cannot fail to be found). The check file
+class's initialisation does nothing, that the method cannot fail to be found). The check
 imports ArchLib, the contract, the table and the proof side by side, so a proof that redefined
 `Stmt.body` or `Code.table` would clash at import; a proof file may also not declare anything in
 the `Stmt`, `Code`, `Architect`, `ArchH` or `JVM` namespaces, and its depends may not take the
@@ -3308,10 +3308,22 @@ architect converts the leaf's classes, as the hybrid compiles them, with the pin
 converted `JVM.Method`. It then compiles the contract (as module `Contract`), the proof, and a
 check:
 
-```lean
-theorem architect_check : Architect.HoldsOnCode Stmt.body Code.table Code.entries := Proof.holds
-#print axioms architect_check      -- only propext, Classical.choice, Quot.sound
-```
+The check does not parse anything the checked files wrote. It is written only after they have
+compiled, in a directory of its own, and runs inside Lean on the compiled environment: it looks
+up `Proof.holds`, compares its type with `Architect.HoldsOnCode Stmt.body Code.table
+Code.entries` built from constant names (so a `notation` that spells `Stmt.body` differently
+cannot stand in), checks that `Stmt.body` comes from the contract, `Code.*` from the table and
+`HoldsOnCode` from ArchLib, and collects the axioms `Proof.holds` depends on (only `propext`,
+`Classical.choice`, `Quot.sound`). Every line it reports carries a fresh nonce. What the proof is
+checked against (converted code, table, contract, ArchLib) compiles first, and those compiled
+files must be byte-identical after the proof's files have compiled. Gate elaborate checks a
+statement's `Stmt.body` the same way.
+
+The textual trust rule in front of it (gates.forbid) reads a file as Lean does or not at all: it
+skips comments, strings and character literals, and it rejects what it cannot read safely
+(unterminated comments or literals, raw strings, interpolated strings, a brace inside a string,
+a quote that starts no character literal). Three reviews found a character literal `'"'` and a
+raw string `r"\"` that made a naive reader skip a `notation` or an `#eval`.
 
 A split's `direct` witness is new code that is a leaf at once, so it may carry the same
 `"proof"` (in `witness`); the split is then rejected at **prove** if the proof fails, and the
