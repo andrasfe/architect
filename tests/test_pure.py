@@ -109,7 +109,9 @@ class Text(unittest.TestCase):
                      # fifth review: a #-command glued to a word, compiled code in a tactic
                      "def z : Nat := 1#eval act\n", "theorem t : 1 = 1 := by decide +native\n",
                      "def u := unsafeBaseIO (pure 1)\n", "def v := dbgTrace \"x\" fun _ => 1\n",
-                     "open «Lean» in def w := 1\n"]:
+                     "open «Lean» in def w := 1\n",
+                     # seventh review: Lean reads `×'` as one token, so '"' was no character
+                     "example : True := by first | exact (Nat ×'\"'\") | trivial\n#eval 1\n-- \"\n"]:
             r = gates.forbid([self.tmp(text)], "/")
             self.assertEqual(r["status"], "fail", text)
 

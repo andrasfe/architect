@@ -30,10 +30,10 @@ FORBIDDEN = ["sorry", "sorryAx", "admit", "axiom", "native_decide", "bv_decide",
              "attribute", "Lean", "IO", "unsafe", "partial", "implemented_by", "extern",
              # compiled code run by a tactic (`decide +native`), and its axiom (fifth review)
              "native", "reduceBool"]
-# Lean syntax words (tokens, and first words of commands, terms, tactics...: lean.syntax_words)
-# that a statement or proof may use. A word list of what is forbidden was never complete (six
-# reviews found `simproc`, `type_of%`, `1#eval`, ...); this is the list of what is allowed, and
-# every other syntax word Lean knows is rejected.
+# Lean keywords a statement or proof may use, as Lean's own parser reads the file
+# (lean.syntax_check). A list of forbidden words was never complete (reviews found `simproc`,
+# `type_of%`, `1#eval`, ...), and reading the text apart from Lean was not either (a quote read
+# differently hid code); every other keyword Lean reads is rejected.
 SYNTAX_ALLOWED = frozenset("""
     import open namespace end section variable universe def theorem abbrev structure inductive
     where noncomputable private protected example termination_by decreasing_by in
@@ -42,29 +42,8 @@ SYNTAX_ALLOWED = frozenset("""
     obtain induction constructor unfold rw rewrite calc exists left right contradiction exfalso
     assumption trivial split next case all_goals any_goals first repeat try focus skip subst
     specialize generalize revert clear injection funext congr change arun
-    none null str spec true false
+    none null str spec true false only
 """.split())
-_SYNTAX_WORD_END = re.compile(r"[\w'!?]")
-
-
-def unlisted_syntax(paths, base, words):
-    """Violations: Lean syntax words (`words`, from lean.syntax_words) outside SYNTAX_ALLOWED."""
-    bad = []
-    banned = sorted(w for w in words if w not in SYNTAX_ALLOWED and re.search("[A-Za-z]", w))
-    pat = re.compile("|".join(r"(?<![A-Za-z0-9_'])" + re.escape(w) + (r"(?![A-Za-z0-9_'!?])" if _SYNTAX_WORD_END.match(w[-1]) else "")
-                              for w in sorted(banned, key=len, reverse=True))) if banned else None
-    for p in sorted(paths):
-        try:
-            code = strip_lean(canon.read_text(p))
-        except LexError as e:
-            bad.append(f"{os.path.relpath(p, base)}: cannot be read safely: {e}")
-            continue
-        for ln, line in enumerate(code.split("\n"), 1):
-            for m in (pat.finditer(line) if pat else ()):
-                bad.append(f"{os.path.relpath(p, base)}:{ln}: Lean syntax `{m.group(0)}` is not on the allowed list")
-    return bad
-
-
 # words that start names of escape hatches: unsafeBaseIO, unsafeIO, dbgTrace, dbg_trace ...
 _PREFIX = re.compile(r"(?<![A-Za-z0-9'])(unsafe|dbg)[A-Za-z0-9_']*")
 # any #-command (#eval runs code while the file compiles; it rewrote the check file)
@@ -80,7 +59,12 @@ class LexError(ValueError):
 
 
 def _ident_char(c):
-    return c.isalnum() or c in "_'!?" or c in "ₐₑₒₓₔₕₖₗₘₙₚₛₜᵢᵣᵤᵥᵦᵧᵨᵩᵪ"
+    """Lean's identifier characters (isLetterLike, subscripts, ASCII letters and digits, _ ' ! ?)."""
+    o = ord(c)
+    return ((c.isascii() and (c.isalnum() or c in "_'!?"))
+            or (0x3b1 <= o <= 0x3c9 and o != 0x3bb) or (0x391 <= o <= 0x3a9 and o not in (0x3a0, 0x3a3))
+            or 0x3ca <= o <= 0x3fb or 0x1f00 <= o <= 0x1ffe or 0x2100 <= o <= 0x214f or 0x1d49c <= o <= 0x1d59f
+            or 0x2080 <= o <= 0x2089 or 0x2090 <= o <= 0x209c or 0x1d62 <= o <= 0x1d6a)
 
 
 def strip_lean(text):
@@ -134,6 +118,10 @@ def strip_lean(text):
             i = j + 1
         elif c == "r" and not _ident_char(prev) and i + 1 < n and text[i + 1] in '"#':
             raise LexError(f"line {line()}: raw string literal")
+        elif c == "'" and not _ident_char(prev) and not (prev.isspace() or prev in "([{⟨,;"):
+            # `×'`, `Σ'`, `]'` are tokens of their own in Lean: a quote after anything but a name,
+            # a space or an opening bracket is not read here (seventh review)
+            raise LexError(f"line {line()}: a quote after `{prev}`")
         elif c == "'" and not _ident_char(prev):
             # a character literal: 'c', '\n', '\'', '\x41', 'A'
             j = i + 1

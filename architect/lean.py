@@ -37,7 +37,7 @@ BODY_TYPE = "Architect.World → JVM.Heap → Prop"
 TIMEOUT = int(os.environ.get("ARCHITECT_LEAN_SECONDS", "1800"))
 # memos follow the checker's own code and the trust rule it applies (gates.forbid)
 CODE = canon.digest_obj([canon.sha256_file(os.path.abspath(__file__)), canon.sha256_file(gates.__file__),
-                         canon.sha256_file(os.path.join(os.path.dirname(os.path.abspath(__file__)), "Syntax.lean")),
+                         canon.sha256_file(os.path.join(os.path.dirname(os.path.abspath(__file__)), "Parse.lean")),
                          canon.sha256_file(os.path.join(os.path.dirname(os.path.abspath(__file__)), "Kcheck.lean"))])[:12]
 # instructions whose operands are numbers the converter gives classes, methods or fields: a
 # method using one means something else in another program (DESIGN.md §3.2)
@@ -159,7 +159,7 @@ def _compile(src_root, modules, out, path):
     for m in modules:
         os.makedirs(os.path.dirname(os.path.join(out, m)) or out, exist_ok=True)
         code, msg = _run_lean(["-o", os.path.join(out, m + ".olean"), os.path.join(src_root, m + ".lean")],
-                              path + [out], src_root, [out])
+                              [lean_libdir()] + path + [out], src_root, [out])
         if code:
             return False, f"{m.replace('/', '.')}: " + _errors(msg)
     return True, ""
@@ -193,26 +193,69 @@ def library(cache):
     return out
 
 
-SYNTAX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Syntax.lean")
+PARSE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Parse.lean")
 
 
-def syntax_words(cache, lib):
-    """Every syntax word Lean knows with the trusted modules loaded (architect/Syntax.lean):
-    tokens, and the first word of every parser of every category. Cached per library."""
-    memo = os.path.join(cache, "lean", "syntax", canon.digest_obj([lib, CODE, _version()])[:20] + ".json")
-    if os.path.exists(memo):
-        return set(canon.load(memo))
-    tmp = tempfile.mkdtemp(prefix="architect-syntax-")
+def lean_libdir():
+    return subprocess.run([lean_bin(), "--print-libdir"], capture_output=True, text=True).stdout.strip()
+
+
+def syntax_check(files, base, lib):
+    """Violations of the syntax rule (DESIGN.md §17.18), on what Lean's own parser read
+    (architect/Parse.lean): a parse error; a keyword not on gates.SYNTAX_ALLOWED; a quotation,
+    antiquotation, attribute or term elaborator symbol (` $ @, % but the operator); an identifier with a forbidden
+    word; an `open` or `namespace` that could switch on scoped syntax."""
+    if not files:
+        return []
+    nonce = os.urandom(8).hex()
+    tmp = tempfile.mkdtemp(prefix="architect-parse-")
     try:
-        code, msg = _run_lean(["--run", SYNTAX, "ArchLib"], [_lean_root(), lib], tmp)
+        code, msg = _run_lean(["--run", PARSE, nonce] + list(files), [lean_libdir(), _lean_root(), lib], tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-    words = sorted({l.split(" ")[-1] for l in msg.splitlines() if l.startswith(("token ", "lead ", "trail "))})
-    if code or len(words) < 300:
-        raise LeanError("cannot list Lean's syntax words:\n" + _errors(msg))
-    os.makedirs(os.path.dirname(memo), exist_ok=True)
-    canon.dump(memo, words)
-    return set(words)
+    if code or f"architect-{nonce}-ok" not in msg:
+        return ["Lean's parser could not read the files:\n" + _errors(msg)]
+    tag = f"architect-{nonce}-"
+    bad, scoped, opened = [], [], []
+    rel = {f: os.path.relpath(f, base) for f in files}
+    for line in msg.splitlines():
+        if not line.startswith(tag):
+            continue
+        rest = line[len(tag):]
+        if rest.startswith("scoped "):
+            scoped.append(rest[7:].split("."))
+        elif rest.startswith("error "):
+            bad.append("does not parse: " + rest[6:][:300])
+        elif rest == "ok":
+            pass
+        else:
+            f, _, item = rest.rpartition("|")
+            kind, _, val = item.partition(" ")
+            where = rel.get(f, f)
+            if kind == "atom" and (val[:1] in ('"', "'") or val[:1].isdigit()):
+                pass  # a string, character or number literal
+            elif kind == "atom":
+                if re.search(r"[A-Za-z]", val) and val not in gates.SYNTAX_ALLOWED:
+                    bad.append(f"{where}: Lean syntax `{val}` is not on the allowed list")
+                elif re.search(r"[`$@]", val) or ("%" in val and val != "%"):
+                    bad.append(f"{where}: Lean syntax `{val}` is not allowed")
+            elif kind == "ident":
+                words = set(re.split(r"[._]", val.replace("«", "").replace("»", "")))
+                hit = sorted(words & set(gates.FORBIDDEN)) or [w for w in words if re.match(r"(unsafe|dbg)", w)]
+                if hit:
+                    bad.append(f"{where}: name `{val}` has forbidden word {hit}")
+                opened.append((where, val))
+            elif kind == "opens":
+                opened.append((where, "\0" + val))
+    # names under open/namespace (Parse.lean marks them `opens`)
+    for where, val in opened:
+        if not val.startswith("\0"):
+            continue
+        comps = [c for c in val[1:].replace("«", "").replace("»", "").split(".") if c]
+        for s_ in scoped:
+            if comps and s_[-len(comps):] == comps:
+                bad.append(f"{where}: `open`/`namespace {val[1:]}` would switch on the scoped syntax of {'.'.join(s_)}")
+    return sorted(set(bad))
 
 
 def _version():
@@ -290,7 +333,7 @@ def elaborate(cache, base, lean_rel, depends):
     if os.path.exists(memo):
         return canon.load(memo)
     files = [os.path.join(base, lean_rel)] + [os.path.join(base, d) for d in depends]
-    viol = gates.forbid(files, base)["violations"] + gates.unlisted_syntax(files, base, syntax_words(cache, lib))
+    viol = gates.forbid(files, base)["violations"] or syntax_check(files, base, lib)
     if viol:
         res = {"status": "fail", "why": viol}
         os.makedirs(os.path.dirname(memo), exist_ok=True)
@@ -307,7 +350,7 @@ def elaborate(cache, base, lean_rel, depends):
         if ok:
             # every constant the statement's modules declare goes through the kernel again
             mods = ["Main"] + ["Architect." + os.path.splitext(os.path.basename(d))[0] for d in depends]
-            origins, ax = _kcheck("Stmt.body", "body", ["ArchLib"], mods, [_lean_root(), lib, out], chk)
+            origins, ax = _kcheck("Stmt.body", "body", ["ArchLib"], mods, lib, out, chk)
             if origins is None:
                 res = {"status": "fail", "why": "Stmt.body is not a " + BODY_TYPE + ":\n" + ax}
             elif (origins.get("Stmt.body") != "(checked)" or not origins.get("Architect.World", "").startswith("ArchLib")
@@ -346,11 +389,26 @@ def _in_model(mod):
 KCHECK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Kcheck.lean")
 
 
-def _kcheck(name, kind, trusted, checked, path, cwd):
+def _kcheck(name, kind, trusted, checked, lib, out, cwd):
     """The kernel check (architect/Kcheck.lean) of `name` in the modules `checked`, on top of the
     modules `trusted`. Returns (origins, axioms) or (None, why). Every line it reports carries a
     fresh nonce."""
     nonce = os.urandom(8).hex()
+    # the compiled modules it checks, and nothing else of the directory they compiled in: a
+    # file planted there (a module named Lean, say) must not be what the check imports; Lean's
+    # own library comes first
+    mods = os.path.join(cwd, "mods")
+    for m in trusted + checked:
+        rel = m.replace(".", "/")
+        d, stem = os.path.split(os.path.join(out, rel))
+        if not os.path.isdir(d):
+            continue
+        for f in os.listdir(d):
+            if f.split(".", 1)[0] == stem and f != stem and os.path.isfile(os.path.join(d, f)) \
+                    and not os.path.islink(os.path.join(d, f)):
+                os.makedirs(os.path.join(mods, os.path.dirname(rel)), exist_ok=True)
+                shutil.copyfile(os.path.join(d, f), os.path.join(mods, os.path.dirname(rel), f))
+    path = [lean_libdir(), _lean_root(), lib, mods]
     code, msg = _run_lean(["--run", KCHECK, nonce, name, kind] + trusted + ["--"] + checked, path, cwd)
     if code or f"architect-{nonce}-ok" not in msg:
         fail = re.findall(r"architect-" + nonce + r"-fail (.*)", msg)
@@ -416,7 +474,7 @@ def prove_leaf(cache, run_dir, contract, proof, classes_dir, leaf_classes, entri
         return canon.load(memo)
     work = tempfile.mkdtemp(prefix="architect-prove-")
     try:
-        res = _prove(work, root, lib, run_dir, contract, proof, classes_dir, leaf_classes, entries, syntax_words(cache, lib))
+        res = _prove(work, root, lib, run_dir, contract, proof, classes_dir, leaf_classes, entries)
     finally:
         shutil.rmtree(work, ignore_errors=True)
     os.makedirs(os.path.dirname(memo), exist_ok=True)
@@ -424,7 +482,7 @@ def prove_leaf(cache, run_dir, contract, proof, classes_dir, leaf_classes, entri
     return res
 
 
-def _prove(work, root, lib, run_dir, contract, proof, classes_dir, leaf_classes, entries, words):
+def _prove(work, root, lib, run_dir, contract, proof, classes_dir, leaf_classes, entries):
     # 1. the leaf's classes, as compiled in the hybrid, converted by the pinned converter
     cls_in = os.path.join(work, "classes")
     for c in leaf_classes:
@@ -503,7 +561,7 @@ def _prove(work, root, lib, run_dir, contract, proof, classes_dir, leaf_classes,
     texts["Proof"] = canon.read_text(os.path.join(run_dir, proof["lean"]))
     files = [os.path.join(run_dir, f) for f in [proof["lean"]] + proof.get("depends", [])
              + [contract["lean"]] + contract.get("depends", [])]
-    viol = gates.forbid(files, run_dir)["violations"] + gates.unlisted_syntax(files, run_dir, words)
+    viol = gates.forbid(files, run_dir)["violations"] or syntax_check(files, run_dir, lib)
     if viol:
         return {"status": "fail", "why": viol}
     # the proof may not (re)define what it is checked against: Stmt (the contract), Code (the
@@ -540,7 +598,7 @@ def _prove(work, root, lib, run_dir, contract, proof, classes_dir, leaf_classes,
     if not ok:
         return {"status": "fail", "why": msg}
     guarded = [out, lib, _lean_root()]
-    before = _oleans(guarded) | {KCHECK: canon.sha256_file(KCHECK)}
+    before = _oleans(guarded) | {f: canon.sha256_file(f) for f in (KCHECK, PARSE)}
     ok, msg = _compile(src, proofs, out, [_lean_root(), lib])
     if not ok:
         return {"status": "fail", "why": msg}
@@ -551,8 +609,14 @@ def _prove(work, root, lib, run_dir, contract, proof, classes_dir, leaf_classes,
     chk = os.path.join(work, "check")
     os.makedirs(chk)
     origins, ax = _kcheck("Proof.holds", "holds", [m.replace("/", ".") for m in trusted],
-                          [m.replace("/", ".") for m in proofs], [_lean_root(), lib, out], chk)
-    after = _oleans(guarded) | {KCHECK: canon.sha256_file(KCHECK)}
+                          [m.replace("/", ".") for m in proofs], lib, out, chk)
+    stray = sorted(os.path.relpath(os.path.join(r, f), out) for r, _, fs in os.walk(out) for f in fs
+                   if os.path.relpath(os.path.join(r, f), out).split(".", 1)[0] not in set(trusted + proofs))
+    stray += sorted(os.path.relpath(os.path.join(r, d), out) for r, ds, _ in os.walk(out) for d in ds
+                    if os.path.islink(os.path.join(r, d)))
+    if stray:
+        return {"status": "fail", "why": f"compiling the proof left files that are no module of it: {stray[:10]}"}
+    after = _oleans(guarded) | {f: canon.sha256_file(f) for f in (KCHECK, PARSE)}
     changed = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k)
                      and (k in before or not k.startswith(out + os.sep)))
     if changed:

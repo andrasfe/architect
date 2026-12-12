@@ -3333,22 +3333,31 @@ code while the proof compiles. Four reviews found the holes these close: a proof
 code, and a registered elaborator that added `Proof.holds` without the kernel (the kernel check
 rejects that one even with the textual rule switched off). A fifth review ran code at compile
 time with `1#eval` (a #-command glued to a word) and `decide +native`, and a sixth with a
-`simproc` and `type_of%`. A list of forbidden words is never complete, so the rule is now a list
-of allowed ones: architect asks Lean, with the trusted modules loaded, for every syntax word it
-knows (every token, and the first word of every command, term and tactic parser:
-`architect/Syntax.lean`), and a statement or proof may use only those on `gates.SYNTAX_ALLOWED`
-(declarations, `open`/`namespace`, terms such as `fun`/`let`/`if`/`match`, and about forty
-ordinary tactics such as `simp`, `omega`, `decide`, `cases`, `arun`). The forbidden-word rule
-stays in front of it (`native`, names starting `unsafe` or `dbg`, any `#word`, attributes,
-`Lean`, `IO`). Lean itself runs in a sandbox where the machine allows it (root with mount and
-pid namespaces): every mount is remounted read-only and checked to be so, except the directory
-Lean writes, there is no network, and Lean runs with no capabilities, so it cannot remount. The
-compiled model, ArchLib, the trusted modules and the kernel check must be unchanged after the
-proof compiles, and no module may appear beside them. What is left: where the machine has no
-mount namespaces (a CI runner without root), Lean runs without the sandbox and the allowed-word
-list is the only guard against code running at compile time; inside the sandbox, a Unix socket
-on a read-only file system can still be connected to. Neither can fake a proof: the kernel check
-runs none of the proof's code.
+`simproc` and `type_of%`, and a seventh with a quote that architect's text reader and Lean read
+differently (Lean reads `×'` as one token, so `'"'` was no character literal): the reader took
+code for a string, the hidden `#eval` compiled a module named `Lean` into the output directory,
+and the kernel check, which searched that directory, imported it and printed a fake verdict.
+
+So the syntax rule is decided on what Lean's own parser reads (`architect/Parse.lean`, with only
+the trusted modules' syntax, elaborating nothing): any parse error fails, every keyword it read
+must be on `gates.SYNTAX_ALLOWED` (declarations, `open`/`namespace`, terms such as
+`fun`/`let`/`if`/`match`, about forty ordinary tactics such as `simp`, `omega`, `decide`,
+`cases`, `arun`), quotation, antiquotation and attribute symbols fail, every identifier is held to
+the forbidden words (`Lean`, `IO`, `native`, names starting `unsafe` or `dbg`, ...), and an
+`open` or `namespace` that could switch on scoped syntax fails. The textual reader stays in front
+of it and fails closed on anything it cannot read as Lean does. The kernel check imports only
+copies of the expected compiled modules, with Lean's own library first in the search path, and a
+proof whose compile leaves any other file fails.
+
+Lean itself runs in a sandbox where the machine allows it (root with mount and pid namespaces):
+every mount is remounted read-only and checked to be so, except the directory Lean writes, there
+is no network, and Lean runs with no capabilities, so it cannot remount. The compiled model,
+ArchLib, the trusted modules and architect's two Lean programs must be unchanged after the proof
+compiles. What is left: where the machine has no mount namespaces (a CI runner without root),
+Lean runs without the sandbox and the syntax rule is the only guard against code running at
+compile time; inside the sandbox, a Unix socket on a read-only file system can still be
+connected to. Neither can fake a proof by itself: the kernel check runs none of the proof's code
+and reads nothing the proof's compile could have written.
 
 A split's `direct` witness is new code that is a leaf at once, so it may carry the same
 `"proof"` (in `witness`); the split is then rejected at **prove** if the proof fails, and the

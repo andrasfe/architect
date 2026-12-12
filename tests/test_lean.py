@@ -116,13 +116,13 @@ class Prove(unittest.TestCase):
         # the proof's statement is not the contract's
         with open(os.path.join(self.tmp, "Quote2.lean"), "w") as f:
             f.write(self.QUOTE + "-- not remembered from the other tests (2)\n")
-        real = lean.gates.forbid, lean.gates.unlisted_syntax
+        real = lean.gates.forbid, lean.syntax_check
         lean.gates.forbid = lambda paths, base: {"status": "pass", "violations": []}
-        lean.gates.unlisted_syntax = lambda paths, base, words: []
+        lean.syntax_check = lambda files, base, lib: []
         try:
             r = self.prove("Contract.lean", "Quote2.lean")
         finally:
-            lean.gates.forbid, lean.gates.unlisted_syntax = real
+            lean.gates.forbid, lean.syntax_check = real
         self.assertEqual(r["status"], "fail", r)
         self.assertIn("Proof.holds has type", str(r["why"]))
 
@@ -157,13 +157,13 @@ class Prove(unittest.TestCase):
         # without the kernel does not survive the kernel check
         with open(os.path.join(self.tmp, "Evil2.lean"), "w") as f:
             f.write(self.evil(os.path.join(self.tmp, "pwned-evil2")) + "-- unremembered (2)\n")
-        real = lean.gates.forbid, lean.gates.unlisted_syntax
+        real = lean.gates.forbid, lean.syntax_check
         lean.gates.forbid = lambda paths, base: {"status": "pass", "violations": []}
-        lean.gates.unlisted_syntax = lambda paths, base, words: []
+        lean.syntax_check = lambda files, base, lib: []
         try:
             r = self.prove("WrongContract.lean", "Evil2.lean")
         finally:
-            lean.gates.forbid, lean.gates.unlisted_syntax = real
+            lean.gates.forbid, lean.syntax_check = real
         self.assertEqual(r["status"], "fail", r)
 
     def test_only_listed_syntax(self):
@@ -179,6 +179,22 @@ class Prove(unittest.TestCase):
         self.assertIn("`simproc` is not on the allowed list", str(r["why"]))
         self.assertIn("`type_of%` is not on the allowed list", str(r["why"]))
 
+    def test_lean_reads_the_syntax(self):
+        # seventh review: text that a reader apart from Lean took for a string hid an #eval;
+        # what Lean's parser reads is what counts, even with the textual rule switched off
+        text = ("import ArchLib\nnamespace Proof\nexample : True := by first | exact (Nat ×'\"'\") | trivial\n"
+                "#eval (1 : Nat)\n-- \"\nend Proof\n")
+        with open(os.path.join(self.tmp, "Cross.lean"), "w") as f:
+            f.write(text)
+        real = lean.gates.forbid
+        lean.gates.forbid = lambda paths, base: {"status": "pass", "violations": []}
+        try:
+            r = self.prove("Contract.lean", "Cross.lean")
+        finally:
+            lean.gates.forbid = real
+        self.assertEqual(r["status"], "fail", r)
+        self.assertIn("`#eval` is not on the allowed list", str(r["why"]))
+
     def test_lean_cannot_write_outside_its_output(self):
         # where the machine allows it, Lean runs with the file systems read-only: even code that
         # got past the textual rule cannot change anything
@@ -189,13 +205,13 @@ class Prove(unittest.TestCase):
         with open(os.path.join(self.tmp, "Write.lean"), "w") as f:
             f.write(canon.read_text(os.path.join(HERE, "Proof.lean")).replace(
                 "namespace Proof", f"-- (2)\n#eval IO.FS.writeFile \"{mark}\" \"ran\"\nnamespace Proof", 1))
-        real = lean.gates.forbid, lean.gates.unlisted_syntax
+        real = lean.gates.forbid, lean.syntax_check
         lean.gates.forbid = lambda paths, base: {"status": "pass", "violations": []}
-        lean.gates.unlisted_syntax = lambda paths, base, words: []
+        lean.syntax_check = lambda files, base, lib: []
         try:
             r = self.prove("Contract.lean", "Write.lean")
         finally:
-            lean.gates.forbid, lean.gates.unlisted_syntax = real
+            lean.gates.forbid, lean.syntax_check = real
         self.assertFalse(os.path.exists(mark), r)
 
 
