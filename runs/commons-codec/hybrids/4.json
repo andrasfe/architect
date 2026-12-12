@@ -28,7 +28,7 @@
   },
   "gates": {
     "compare_with_original": {
-      "cases": 2845,
+      "cases": 2846,
       "differences": 0,
       "examples": [],
       "free": 0,
@@ -72,11 +72,11 @@
         },
         "R2": {
           "admitted": 324,
-          "cases": 1853,
+          "cases": 1854,
           "counts": {
             "agree": 248,
             "skipped": 56,
-            "unsampled": 1529,
+            "unsampled": 1530,
             "unsupported": 20
           },
           "examples": {
@@ -165,11 +165,11 @@
         "counterexamples": [],
         "failures": 0,
         "free": 0,
-        "ok": 1853,
+        "ok": 1854,
         "sample": {
-          "cases": 1853,
-          "generator": "harvest/waves/W1/cases.json@c4ebde6f2527",
-          "satisfied_pre": 1853,
+          "cases": 1854,
+          "generator": "harvest/waves/W1/cases.json@53dfbf06a331",
+          "satisfied_pre": 1854,
           "seed": 20261212
         },
         "status": "pass",

@@ -3,7 +3,8 @@ Root statement R5 (wave W4, written by `architect scaffold --recorded`): of the 
 the original's own tests make at this wave's entries (cases.json), each one that Lean's observers
 can state (23 of 25: primitives, strings, byte and char arrays, null, exceptions
 by class) has the original's outcome in every heap a client can be in, on any arguments with
-its arguments' contents. The other 2 (objects the tests built, other values) are checked by
+its arguments' contents. The other 2 (objects the tests built, other values, classes with static
+state a client may change) are checked by
 the oracle alone, which compares every case with the original. Evidence: the entries' Javadoc and
 the test classes the recorder ran (E210, E212, E213, ...).
 -/
