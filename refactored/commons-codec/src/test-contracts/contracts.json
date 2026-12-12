@@ -1,0 +1,143 @@
+{
+  "cases": 9890,
+  "files": {
+    "java/architect/contracts/ContractCases.java": "353b453c5953f666ab67028199793a51a63a4e1bd4f353ea20f939e684a84072",
+    "java/architect/contracts/ContractTest.java": "86785407b647be4bc49c69fa7ec3bc8ae1e2b2c63ffd334a2957a12dbe46a82e",
+    "java/architect/harness/Oracle.java": "fd24f8a012e447d0dca50643af6ae05815b45fde6042795bbb6d842d99b64d6a",
+    "java/examples/codec/RootOracle.java": "b228206ccf727392b3a365ce31ee4e3a6411bc84e4c236bf2e0eda04cca8780a",
+    "java/org/apache/commons/codec/binary/BinaryChildOracle.java": "bc0b39da16aa0f2582002e186d2b64f91c609494b489bc6cace57655922213b4",
+    "java/org/apache/commons/codec/binary/HexChildOracle.java": "b28c7fc3dd26ca9377890d506ff87f9668ed8effe5a2004c25072d20b8d910e2",
+    "java/recorded/w1/RecordedOracle.java": "c3c18432eed972f6a9e2446ac2b47209610e8388cc3d1ddb2dbe7a2e8647c23d",
+    "java/recorded/w2/RecordedOracle.java": "628decbc8ecb1ba3ec86c5779e80e964d63f574f45bb694b1e6583e1b24b8fc4",
+    "java/recorded/w3/RecordedOracle.java": "a4b833fc612b10dd070ebd44b878d0d48406b68accd9e7041c3ce84ddfed1584",
+    "java/recorded/w4/RecordedOracle.java": "ba95b1f7a7891555e26bb0b07eba3c05d8ee063b40c08ee96a0e6a40a5313e19",
+    "java/recorded/w5/RecordedOracle.java": "a7e3c4d4a940afa635c707215bde6fdc8e4d833533738a5328c4e6927791581a",
+    "resources/architect/contracts/000-R1.tsv": "64ce59548723d1fa9f2c297fa8008ebf9253b58a2c9972f6c863a003dab3ee2f",
+    "resources/architect/contracts/001-R2.tsv": "cec8a38f30e8cac2a9b18f331e76dc93311d5000e22c1dc6172f1a922adf3a67",
+    "resources/architect/contracts/002-R3.tsv": "5f92f9adcd28d99d470fa49d6508aeb66366084a8f3c819ebdbd4eb9af20dc51",
+    "resources/architect/contracts/003-R4.tsv": "9c5386f96e5c92f8d45d50f925406be1bad31923ac4c10d0417a7615eb461259",
+    "resources/architect/contracts/004-R5.tsv": "0ccb6d7a8a1a559f44792207720ed04042835987e6a72339e0ef5bea39f25c09",
+    "resources/architect/contracts/005-R6.tsv": "ae50f2160dc9ed7fb7373dd503a2a156f8c7aadb5163606f687bbe751e8cd46c",
+    "resources/architect/contracts/006-N1.tsv": "74a24790886611df6d53359338e731882d4c3ce5545b3976588ddc50b75b2408",
+    "resources/architect/contracts/007-N3.tsv": "03946490a48bd2cba27ff235f440b45ba162dfdf8aa8f2c357e3f7284bfaa261",
+    "resources/architect/contracts/008-N4.tsv": "b918f36bef0d4588ef034b81f1c53d5035c3c8d16e5e2866bf7933ba1c8b9cd5",
+    "resources/architect/contracts/009-N5.tsv": "3eaef2df9b37956d7b931d51fe820d62dd2524a851110bac599c1545f0f24df4",
+    "resources/architect/contracts/010-N21.tsv": "f97c2ea72e812cb316888eab879de89d2e81a4323725476ae0cbf9ebc4d7bba5",
+    "resources/architect/contracts/011-N22.tsv": "f4e6bbc7cbe701302a466bd4670b62b54606f742fb288bbf1b1493587c47810c",
+    "resources/architect/contracts/012-N23.tsv": "22903d7627624b9d65e0b45c5720febdea27325cbda12a22e2bbd2a7d9689fef",
+    "resources/architect/contracts/index.tsv": "835bd58819ec155f992849089bb848ae166e3f2466ba4c212986de067552dbaa",
+    "resources/architect/contracts/observers.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "resources/architect/contracts/scripts.tsv": "e2a09c60972271b3a710d866a1f24e0ec48d5985d638ec217fdbc1c8aca94cef"
+  },
+  "groups": [
+    {
+      "cases": 254,
+      "entries_absent": [],
+      "left_out": 0,
+      "mode": "compare",
+      "name": "R1",
+      "oracle_class": "examples.codec.RootOracle"
+    },
+    {
+      "cases": 1854,
+      "entries_absent": [],
+      "left_out": 0,
+      "mode": "compare",
+      "name": "R2",
+      "oracle_class": "recorded.w1.RecordedOracle"
+    },
+    {
+      "cases": 738,
+      "entries_absent": [],
+      "left_out": 0,
+      "mode": "compare",
+      "name": "R3",
+      "oracle_class": "recorded.w2.RecordedOracle"
+    },
+    {
+      "cases": 158,
+      "entries_absent": [],
+      "left_out": 0,
+      "mode": "compare",
+      "name": "R4",
+      "oracle_class": "recorded.w3.RecordedOracle"
+    },
+    {
+      "cases": 25,
+      "entries_absent": [],
+      "left_out": 0,
+      "mode": "compare",
+      "name": "R5",
+      "oracle_class": "recorded.w4.RecordedOracle"
+    },
+    {
+      "cases": 570,
+      "entries_absent": [],
+      "left_out": 0,
+      "mode": "compare",
+      "name": "R6",
+      "oracle_class": "recorded.w5.RecordedOracle"
+    },
+    {
+      "cases": 600,
+      "entries_absent": [],
+      "left_out": 0,
+      "mode": "contract",
+      "name": "N1",
+      "oracle_class": "org.apache.commons.codec.binary.HexChildOracle"
+    },
+    {
+      "cases": 738,
+      "entries_absent": [],
+      "left_out": 0,
+      "mode": "contract",
+      "name": "N3",
+      "oracle_class": "recorded.w2.RecordedOracle"
+    },
+    {
+      "cases": 158,
+      "entries_absent": [],
+      "left_out": 0,
+      "mode": "contract",
+      "name": "N4",
+      "oracle_class": "recorded.w3.RecordedOracle"
+    },
+    {
+      "cases": 25,
+      "entries_absent": [],
+      "left_out": 0,
+      "mode": "contract",
+      "name": "N5",
+      "oracle_class": "recorded.w4.RecordedOracle"
+    },
+    {
+      "cases": 3000,
+      "entries_absent": [],
+      "left_out": 0,
+      "mode": "contract",
+      "name": "N21",
+      "oracle_class": "org.apache.commons.codec.binary.BinaryChildOracle"
+    },
+    {
+      "cases": 1200,
+      "entries_absent": [],
+      "left_out": 0,
+      "mode": "contract",
+      "name": "N22",
+      "oracle_class": "org.apache.commons.codec.binary.BinaryChildOracle"
+    },
+    {
+      "cases": 570,
+      "entries_absent": [],
+      "left_out": 0,
+      "mode": "contract",
+      "name": "N23",
+      "oracle_class": "recorded.w5.RecordedOracle"
+    }
+  ],
+  "junit": "13 tests pass",
+  "left_out": 0,
+  "run": "commons-codec",
+  "runner": "agrees with the harness on every case",
+  "version": "contract-tests-1"
+}

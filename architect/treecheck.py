@@ -153,6 +153,12 @@ def _test_classes(classes_dir, tests_dir):
         if "$" in c or not fl & 0x0001 or fl & 0x0600:      # public, not abstract or an interface
             continue
         if re.search(r"(Test|Tests|TestCase)$", c.rsplit(".", 1)[-1]):
+            from architect import classfile
+            info = classfile.read(os.path.join(classes_dir, *c.split(".")) + ".class")
+            if info["super"] == "java.lang.Object" and \
+                    any(n == "suite" and d.startswith("()") and f & 0x0008 for n, d, f in info["methods"]) and \
+                    not any(n.startswith("test") for n, _, _ in info["methods"]):
+                continue        # a JUnit 3 suite that only gathers other test classes (AllTests)
             out.append(c)
     return out
 
