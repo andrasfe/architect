@@ -3438,3 +3438,30 @@ is fixed in code, not worked around:
 * **ArchLib is part of every statement's digest.** Editing it is an edit to every statement of a
   lean-checked run; before the first split that means harvesting again, after it a new run.
   Keep ArchLib additive and stable once a run has split.
+
+### 17.20 In-place glue: a split that rewrites whole classes and keeps proved children
+
+Commons Codec's binary package showed a gap between the two ways new code enters a class. A
+split's glue could only rewrite the node's interface entries method by method: it could not
+change a constructor or a package-private core outside the interface, nor delete a method that
+became dead, so the old Base64 core stayed live and `old_live_cc` could not reach 0. An in-place
+leaf (§17.12) can rewrite whole classes, but a leaf cannot call a sibling, and a leaf with
+instance entries cannot be proved; so a proved `Base64Digits` and a new Base64 core could not
+coexist. The language package hit the same wall from the other side: its leaf could not use a
+proved Soundex-code child.
+
+A split's glue sources may now replace whole classes of the original. Such a class is held to
+exactly the in-place rules of §17.12 (supertypes, public and protected members, published
+fields and inlined constants, serialised form, what other code uses and overrides, other nodes'
+boundary entries keep their bytecode, and nobody else owns or rewrites it); the glue gate runs
+them on every original class its sources produce, and a class is either replaced whole or
+rewritten by method, never both. The glue may call its children, so the new core can use a
+proved digit function while the class keeps its place in the program. Before this, glue sources
+that produced an original class were not checked by those rules at all (a review of the Codec
+run found it); now they are.
+
+Two more observations from the same nodes, not yet changed: the concern scan treats every
+subtype of every boundary type as reachable from every child, so a child of two `int → int`
+methods reached 155 methods and 17 static concerns of other packages; and `entry_growth` (10%)
+rejects any growth of entries whose cost is 3 (a rule table plus one loop instead of a straight
+list of 57 calls), which pushes designs toward long straight-line code.

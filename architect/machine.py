@@ -1532,7 +1532,17 @@ def _glue_gate(run, ins, tree, nid, classes):
                                       entry=entry)
             v += r["violations"]
             uses |= set(r["uses"])
-    return {"status": "fail" if v else "pass", "violations": v, "uses": {e: cand[e]["node"] for e in sorted(uses)}}
+    # in-place glue (DESIGN.md §17.20): glue sources that replace whole classes of the original
+    # are held to the in-place rules of §17.12, as an in-place leaf's are; before, nothing
+    # checked them (a review of the Codec run found it)
+    owned = sorted(c for c in produced if os.path.exists(os.path.join(ins["classes"], c.replace(".", os.sep) + ".class")))
+    for c in owned:
+        if c in n["glue"].get("rewrites", {}):
+            v.append(f"{c}: both replaced whole by the glue's sources and rewritten by method; do one")
+    if owned:
+        v += _in_place(run, ins, tree, nid, classes, owned, produced)
+    return {"status": "fail" if v else "pass", "violations": v, "uses": {e: cand[e]["node"] for e in sorted(uses)},
+            **({"owns": owned} if owned else {})}
 
 
 def _leaf_gate(run, ins, tree, nid, classes):
