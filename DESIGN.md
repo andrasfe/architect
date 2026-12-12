@@ -3537,3 +3537,17 @@ tests rely on still leaves the whole file out. The in-place rules still allow th
 of an internal helper should not freeze the helper, but the tree then fails that test, and only
 the first target may excuse it (`tests`). A later run should state such tests in its first
 target or keep the member.
+
+### 17.22 What the Codec tree's check showed (open)
+
+check-tree on `refactored/commons-codec` (REPORT.md there): 282 of 1.4's 284 tests pass (the two
+others call package-private helpers the refactoring removed, §17.21), and no difference on 3,599
+root cases, 4,140 perturbed ones and about 57,000 recorded, repeated and perturbed calls; the
+checks run 99% of the changed lines. But the roots kill only 65% of seeded mutants of 1.4
+(target 85%), and 33 of the 46 survivors are in DoubleMetaphone; two of the three bugs planted
+in the tree's DoubleMetaphone went unnoticed. Recorded roots inherit the original tests' blind
+spots, and adequacy is measured only at the end, when the roots are frozen and a wave can add
+entries but not cases for existing ones. So the report's advice ("add cases in a wave") cannot
+be followed in this run. The fix belongs at the start: hold each wave to `min_kill` on its own
+entries when it is grown (adequacy restricted to the wave's classes, with written calls,
+§17.21, to close the gap), before any split work freezes it.
