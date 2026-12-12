@@ -35,6 +35,7 @@ LIB_MODULES = ["ArchLib/Basic", "ArchLib/Obs", "ArchLib/Tactics", "ArchLib/Recor
 STD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 BODY_TYPE = "Architect.World → JVM.Heap → Prop"
 TIMEOUT = int(os.environ.get("ARCHITECT_LEAN_SECONDS", "1800"))
+CODE = canon.sha256_file(os.path.abspath(__file__))[:12]     # memos follow the checker's own code
 # instructions whose operands are numbers the converter gives classes, methods or fields: a
 # method using one means something else in another program (DESIGN.md §3.2)
 ID_INSTRS = ("getstatic", "putstatic", "getfield", "putfield", "invokestatic", "invokespecial",
@@ -59,6 +60,10 @@ def available():
     root = jvm2lean.checkout_dir()
     if not root or not os.path.isdir(root):
         return False, "no jvm2lean checkout at the pin (scripts/setup-jvm2lean.sh)"
+    head = jvm2lean._head(root)
+    if head != jvm2lean.pin()["commit"]:
+        return False, (f"the jvm2lean checkout {root} is at {str(head)[:12]}, not at the run's pin "
+                       f"{jvm2lean.pin()['commit'][:12]} (JVM2LEAN_COMMIT=... scripts/setup-jvm2lean.sh)")
     if not lean_bin():
         return False, "lean is not on PATH (SETUP_LEAN=1 scripts/setup-jvm2lean.sh, then its env file)"
     want = canon.read_text(os.path.join(root, "lean-toolchain")).strip().rsplit(":", 1)[-1].lstrip("v")
@@ -192,7 +197,7 @@ def elaborate(cache, base, lean_rel, depends):
     this machine cannot run Lean."""
     lib = library(cache)
     try:
-        key = canon.digest_obj(["elaborate-v1", jvm2lean.pin()["commit"], lib,
+        key = canon.digest_obj(["elaborate-v1", CODE, jvm2lean.pin()["commit"], lib, lean_rel, list(depends),
                                 canon.sha256_file(os.path.join(base, lean_rel)),
                                 [canon.sha256_file(os.path.join(base, d)) for d in depends]])[:24]
     except FileNotFoundError as e:
@@ -206,7 +211,7 @@ def elaborate(cache, base, lean_rel, depends):
         return {"status": "fail", "why": str(e)}
     try:
         with open(os.path.join(root, "Check.lean"), "w", encoding="utf-8") as f:
-            f.write(f"import Main\n#check (Stmt.body : {BODY_TYPE})\n#print axioms Stmt.body\n")
+            f.write(f"import ArchLib\nimport Main\n#check (Stmt.body : {BODY_TYPE})\n#print axioms Stmt.body\n")
         out = os.path.join(root, ".out")
         ok, msg = _compile(root, order + ["Check"], out, [_lean_root(), lib])
         if ok:
@@ -274,7 +279,7 @@ def prove_leaf(cache, run_dir, contract, proof, classes_dir, leaf_classes, entri
         return {"status": "unavailable", "why": why}
     lib = library(cache)
     root = jvm2lean.checkout_dir()
-    key = canon.digest_obj(["prove-v1", jvm2lean.pin()["commit"], lib, contract, proof,
+    key = canon.digest_obj(["prove-v1", CODE, jvm2lean.pin()["commit"], lib, contract, proof,
                             {c: canon.sha256_file(os.path.join(classes_dir, *c.split(".")) + ".class") for c in leaf_classes},
                             [canon.sha256_file(os.path.join(run_dir, f)) for f in
                              [contract["lean"]] + contract.get("depends", []) + [proof["lean"]] + proof.get("depends", [])],
@@ -328,6 +333,9 @@ def _prove(work, root, lib, run_dir, contract, proof, classes_dir, leaf_classes,
             return {"status": "fail", "why": f"{e}: not among the converted methods of {owner}"}
         ns, code, meth = ms[jn]
         used = sorted({i for i in ID_INSTRS if re.search(r"\." + i + r"\b", code)})
+        if re.search(r"\.unsupported\b", code) or "code_p" in meth:
+            bad.append(f"{e}: its code has instructions the model cannot run (or is split into parts); "
+                       "a proof about it could hold vacuously (§17.18)")
         if used or "handlers" in meth:
             bad.append(f"{e}: its code uses {used or 'exception handlers'}, which name classes, methods or fields by "
                        "the converter's numbers; a proof about it would not carry over to the hybrid (§17.18)")
@@ -355,6 +363,11 @@ def _prove(work, root, lib, run_dir, contract, proof, classes_dir, leaf_classes,
             "end Code", ""]
     with open(os.path.join(src, "Table.lean"), "w", encoding="utf-8") as f:
         f.write("\n".join(tbl))
+    cstems = {os.path.splitext(os.path.basename(d))[0] for d in contract.get("depends", [])}
+    pstems = [os.path.splitext(os.path.basename(d))[0] for d in proof.get("depends", [])]
+    clash = sorted((cstems & set(pstems)) | {x for x in pstems if pstems.count(x) > 1})
+    if clash:
+        return {"status": "fail", "why": f"the proof's depends {clash} have the names of other depends; rename them"}
     texts = {}
     for d in contract.get("depends", []) + proof.get("depends", []):
         stem = os.path.splitext(os.path.basename(d))[0]
@@ -364,6 +377,16 @@ def _prove(work, root, lib, run_dir, contract, proof, classes_dir, leaf_classes,
     viol = gates.forbid([os.path.join(run_dir, proof["lean"])] + [os.path.join(run_dir, d) for d in proof.get("depends", [])], run_dir)
     if viol["violations"]:
         return {"status": "fail", "why": viol["violations"]}
+    # the proof may not (re)define what it is checked against: Stmt (the contract), Code (the
+    # table), Architect (ArchLib), ArchH (the converted code), JVM (the model)
+    for d in [proof["lean"]] + proof.get("depends", []):
+        t = canon.read_text(os.path.join(run_dir, d))
+        hit = re.search(r"^\s*namespace\s+(_root_\.)?(Stmt|Code|Architect|ArchH|JVM)\b|"
+                        r"\b(def|theorem|lemma|abbrev|instance|structure|inductive|class|opaque|axiom|example|noncomputable\s+def)"
+                        r"\s+(_root_\.)?(Stmt|Code|Architect|ArchH|JVM)\.", t, re.M)
+        if hit:
+            return {"status": "fail", "why": f"{d}: declares into a namespace it is checked against ({hit.group(0).strip()}); "
+                                              "a proof's own declarations go in its own namespace (e.g. Proof)"}
     for m, t in texts.items():
         with open(os.path.join(src, m + ".lean"), "w", encoding="utf-8") as f:
             f.write(t)
@@ -380,7 +403,7 @@ def _prove(work, root, lib, run_dir, contract, proof, classes_dir, leaf_classes,
         return {"status": "fail", "why": str(e)}
     rest = [m for m in rest if m not in order]
     with open(os.path.join(src, "Check.lean"), "w", encoding="utf-8") as f:
-        f.write("import Proof\n"
+        f.write("import ArchLib\nimport Contract\nimport Table\nimport Proof\n"
                 "theorem architect_check : Architect.HoldsOnCode Stmt.body Code.table Code.entries := Proof.holds\n"
                 "#print axioms architect_check\n")
     out = os.path.join(work, "out")

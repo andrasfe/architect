@@ -163,7 +163,9 @@ public final class Record {
         }
         // a test that makes more calls than this is cut off (a T line): its later calls would
         // only make scripts too long to replay, and recording them costs a debugger round trip each
-        int maxCalls = Integer.getInteger("architect.record.max_calls", 10000);
+        // only a program with marks (a test suite) is cut off; without them (root cases replayed
+        // for gate child-cases) every call is recorded
+        int maxCalls = marks.isEmpty() ? 0 : Integer.getInteger("architect.record.max_calls", 10000);
         int inTest = 0;
         boolean paused = false;
         Map<ThreadReference, Deque<Frame>> stacks = new HashMap<>();
@@ -210,7 +212,7 @@ public final class Record {
                         }
                         // every entry is pushed, recorded or not, so an exit is never matched to
                         // a stale frame that a throw left behind
-                        if (entry != null && ++inTest > maxCalls && st.stream().noneMatch(f -> f.n() >= 0) && !pausable.isEmpty()) {
+                        if (entry != null && maxCalls > 0 && ++inTest > maxCalls && st.stream().noneMatch(f -> f.n() >= 0) && !pausable.isEmpty()) {
                             out.println("T");
                             for (EventRequest q : pausable) q.disable();
                             paused = true;

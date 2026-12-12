@@ -330,13 +330,31 @@ def _lean_out(ret, outcome, value):
     return None
 
 
-def lean_cases(rows, outcomes):
+IMMUTABLE = {"Z", "B", "C", "S", "I", "J", "F", "D", "Ljava/lang/String;", "java.lang.String"}
+
+
+def fixed_statics(ix, cls):
+    """True when every static field of `cls` is a final primitive or String: nothing a client
+    does can change what its static methods read of their own class. Only such classes' calls
+    are stated for every client heap (a recorded outcome was observed from a fresh start)."""
+    for _, (flags, desc) in ix.get(cls, {}).get("fields", {}).items():
+        if "static" in flags and ("final" not in flags or desc not in IMMUTABLE):
+            return False
+    return cls in ix
+
+
+def lean_cases(rows, outcomes, stateful=lambda e: False):
     """The recorded cases Lean can state (DESIGN.md §17.18): [(Lean term, case index)] and the
-    number left to the oracle alone. rows: [entry, arg, ...]; outcomes: [(outcome, value)]."""
+    number left to the oracle alone. rows: [entry, arg, ...]; outcomes: [(outcome, value)];
+    `stateful(entry)`: the entry's class keeps static state a client may change (its calls are
+    left to the oracle: an outcome seen from a fresh start need not hold in every client heap)."""
     from architect import lean
     terms, rest = [], 0
     for i, (r, (oc, val)) in enumerate(zip(rows, outcomes)):
         e, args = r[0], r[1:]
+        if stateful(e):
+            rest += 1
+            continue
         ret = e.rsplit(")", 1)[1]
         la = [_lean_arg(a) for a in args]
         lo = _lean_out(ret, oc, val)
@@ -461,13 +479,15 @@ def recorded(run, classes, out, name, first_root=None, first_evidence=None, forc
         from architect import lean as lean_
         if lean_.enabled(run):
             outs = [(a[cid][0], a[cid][1]) for cid in keep_ids]
-            terms, rest = lean_cases(keep, outs)
+            ix = concerns.index(run.cache, ins["classes"])
+            terms, rest = lean_cases(keep, outs, lambda e: not fixed_statics(ix, concerns.split_mid(e)[0]))
             with open(os.path.join(out, "statements", f"{rid}.lean"), "w", encoding="utf-8", newline="\n") as f:
                 f.write(f"/-\nRoot statement {rid} (wave {name}, written by `architect scaffold --recorded`): of the calls\n"
                         "the original's own tests make at this wave's entries (cases.json), each one that Lean's observers\n"
                         f"can state ({len(terms)} of {len(keep)}: primitives, strings, byte and char arrays, null, exceptions\n"
                         "by class) has the original's outcome in every heap a client can be in, on any arguments with\n"
-                        f"its arguments' contents. The other {rest} (objects the tests built, other values) are checked by\n"
+                        f"its arguments' contents. The other {rest} (objects the tests built, other values, classes with static\n"
+                        "state a client may change) are checked by\n"
                         "the oracle alone, which compares every case with the original. Evidence: the entries' Javadoc and\n"
                         f"the test classes the recorder ran ({', '.join(ev_ids[:3])}{', ...' if len(ev_ids) > 3 else ''}).\n-/\n"
                         "import ArchLib\n\nopen JVM Architect\n\nnamespace Stmt\n\n"

@@ -3285,7 +3285,15 @@ interfaces. It checks the second on the converted code: no instruction that name
 method or field by the converter's numbers, and no exception handlers. The Lean term of such a
 method is then the same in every program that contains the class file, so a proof about the
 leaf's conversion is a proof about the hybrid's. The converter is trusted, as everywhere in
-jvm2lean.
+jvm2lean, and so are these Python checks: Lean does not see the hypotheses of `holds_of_code`
+that they stand for (that each entry resolves to the table's method in the program, that the
+class's initialisation does nothing, that the method cannot fail to be found). The check file
+imports ArchLib, the contract, the table and the proof side by side, so a proof that redefined
+`Stmt.body` or `Code.table` would clash at import; a proof file may also not declare anything in
+the `Stmt`, `Code`, `Architect`, `ArchH` or `JVM` namespaces, and its depends may not take the
+name of a contract depend. Code with instructions the model cannot run (`unsupported`) is not
+proved, since a proof about it could hold vacuously. The jvm2lean checkout must be at the run's
+pin, and the gates' memos are keyed by lean.py's own code.
 
 **Gate elaborate.** In a lean-checked run, every root statement (harvest, `grow`) and every
 child contract (at each split) is compiled by Lean against the pinned model and ArchLib. It must

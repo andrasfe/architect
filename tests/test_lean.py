@@ -67,5 +67,16 @@ class Prove(unittest.TestCase):
         self.assertEqual(r["status"], "fail")
 
 
+    def test_proof_may_not_redefine_its_contract(self):
+        # a proof that brings its own trivial Stmt.body and empty table must not pass
+        with open(os.path.join(self.tmp, "Own.lean"), "w") as f:
+            f.write("import ArchLib\nopen JVM Architect\nnamespace Stmt\ndef body (w : World) (h : Heap) : Prop := True\n"
+                    "end Stmt\nnamespace Code\ndef table : String → Option JVM.Method := fun _ => none\n"
+                    "def entries : List String := []\nend Code\nnamespace Proof\n"
+                    "theorem holds : HoldsOnCode Stmt.body Code.table Code.entries := by intro _ _ _ _; trivial\nend Proof\n")
+        r = self.prove("Contract.lean", "Own.lean")
+        self.assertEqual(r["status"], "fail", r)
+
+
 if __name__ == "__main__":
     unittest.main()
