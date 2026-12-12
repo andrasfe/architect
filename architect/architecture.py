@@ -628,8 +628,15 @@ def _shape(tree):
     """What the gate reads of a tree: who owns which classes, who rewrites which, interfaces."""
     return sorted([nid, n["status"], n["parent"], n.get("glue", {}).get("classes", []) if n["status"] == "frozen" else [],
                    sorted(n.get("glue", {}).get("rewrites", {})) if n["status"] == "frozen" else [],
-                   n["impl"]["kind"], n["impl"].get("classes", []), n["interface"]]
+                   n["impl"]["kind"], n["impl"].get("classes", []), n["interface"],
+                   sorted(n["impl"].get("uses", {}) or {}),
+                   sorted(n.get("glue", {}).get("uses", {}) or {}) if n["status"] == "frozen" else []]
                   for nid, n in tree["nodes"].items())
+
+
+# the gate's results follow its own code: a long-lived cache must not serve a verdict an older
+# rule gave (the settled-entry exemption of layering was missed that way)
+_GATE_CODE = canon.sha256_file(os.path.abspath(__file__))[:12]
 
 
 def gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entries, exempt=(), recompile=None):
@@ -645,7 +652,7 @@ def gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entrie
             return os.path.relpath(d, cache)
         return canon.digest_obj(sorted([os.path.relpath(os.path.join(dp, f), d), canon.sha256_file(os.path.join(dp, f))]
                                        for dp, _, fs in os.walk(d) for f in fs))
-    key = canon.digest_obj({"v": VERSION, "javap": _javap_version(), "orig": dkey(orig_dir),
+    key = canon.digest_obj({"v": VERSION, "code": _GATE_CODE, "javap": _javap_version(), "orig": dkey(orig_dir),
                             "before": dkey(before_dir), "after": dkey(after_dir),
                             "bt": _shape(before_tree), "at": _shape(after_tree),
                             "entries": sorted(entries), "exempt": sorted(exempt)})[:24]
