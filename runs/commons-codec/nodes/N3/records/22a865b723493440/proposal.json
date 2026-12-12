@@ -1,0 +1,21 @@
+{
+ "kind": "leaf",
+ "rationale": "In-place leaf (DESIGN.md 17.12) of the phonetic encoders, edited inside the original classes so every public and protected member, supertype and overridable hook (getMaxCodeLen, charAt, encode, the DoubleMetaphoneResult appenders) stays where it was. Metaphone's 158-statement metaphone() becomes the loop, the initial-letter rules (initials) and one flat per-letter dispatch (encodeLetter) with a method per context-dependent letter (codeC, codeD, codeG, codeH, codeT); the dead 'hard' flag and the GNED test that GN already covers are gone. DoubleMetaphone's loop calls one flat dispatch (handleLetter); the six private contains overloads (a clone group) become the published contains(String,int,int,String...) itself, declared varargs with the same descriptor; doubled-letter skips, the Germanic-name test and Parker's rule are named once (skipDouble, skipNext, isGermanic, isSilentGH); conditions that a containing branch already decides are dropped (GN's 'not Y', J's 'not JOSE', Parker's index guards that contains already makes, SIAN under SIA); DoubleMetaphoneResult's two copies of the cut-to-length append share appendCut (the second clone group). Soundex and RefinedSoundex code their letters in one loop each; SoundexUtils keeps clean and differenceEncoded (difference calls encode on the encoder itself, so subclasses that override encode are still asked). Caverphone keeps its straight sequence of Caverphone 2.0 rules (a rule table with a loop made its four tiny entries 'costlier' by one branch), without the commented-out 1.0 lines. Behaviour checked against the 1.4 jar on 7.0 million calls (test words of the original suite plus random words over phonetic alphabets, every maxCodeLen from 0 to 20, custom and short mappings, null, empty and non-String arguments): no difference in result or exception.",
+ "sources": [
+  "Caverphone.java",
+  "DoubleMetaphone.java",
+  "Metaphone.java",
+  "RefinedSoundex.java",
+  "Soundex.java",
+  "SoundexUtils.java"
+ ],
+ "classes": [
+  "org.apache.commons.codec.language.Caverphone",
+  "org.apache.commons.codec.language.DoubleMetaphone",
+  "org.apache.commons.codec.language.DoubleMetaphone$DoubleMetaphoneResult",
+  "org.apache.commons.codec.language.Metaphone",
+  "org.apache.commons.codec.language.RefinedSoundex",
+  "org.apache.commons.codec.language.Soundex",
+  "org.apache.commons.codec.language.SoundexUtils"
+ ]
+}

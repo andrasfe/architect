@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "hybrid": 6,
+  "hybrid": 7,
   "nodes": {
     "N0": {
       "contract": {
@@ -352,9 +352,33 @@
         "version": "concern-scan-4"
       },
       "impl": {
-        "classes": [],
-        "kind": "old",
-        "sources": []
+        "classes": [
+          "org.apache.commons.codec.language.Caverphone",
+          "org.apache.commons.codec.language.DoubleMetaphone",
+          "org.apache.commons.codec.language.DoubleMetaphone$DoubleMetaphoneResult",
+          "org.apache.commons.codec.language.Metaphone",
+          "org.apache.commons.codec.language.RefinedSoundex",
+          "org.apache.commons.codec.language.Soundex",
+          "org.apache.commons.codec.language.SoundexUtils"
+        ],
+        "kind": "leaf",
+        "proposal": "nodes/N3/records/22a865b723493440",
+        "source_digests": {
+          "nodes/N3/leaf/Caverphone.java": "ea05a96e709915abbe69d4ad7338961872c61e51bd4aa64c6959cf77d8164ab2",
+          "nodes/N3/leaf/DoubleMetaphone.java": "9675272c646510f5bd008baf0951637c75ad48f0f8381647b6ea34fbc4f82734",
+          "nodes/N3/leaf/Metaphone.java": "95427cfa81900536e12e2cee57974a3f784d3d5208163e6698f7a38fb5913731",
+          "nodes/N3/leaf/RefinedSoundex.java": "490857ca85d7545980861dc733e2ad914671659d9b05856706f73acf339d9b7e",
+          "nodes/N3/leaf/Soundex.java": "b5bb6123cf5435dd8893ee3692adb3e1362bec74b8cdcf07d5120abd10bf058c",
+          "nodes/N3/leaf/SoundexUtils.java": "7f6ca0d7d7074cdbedbcc897461674253fd31f88b76cedf14d909d04f9b45828"
+        },
+        "sources": [
+          "nodes/N3/leaf/Caverphone.java",
+          "nodes/N3/leaf/DoubleMetaphone.java",
+          "nodes/N3/leaf/Metaphone.java",
+          "nodes/N3/leaf/RefinedSoundex.java",
+          "nodes/N3/leaf/Soundex.java",
+          "nodes/N3/leaf/SoundexUtils.java"
+        ]
       },
       "interface": [
         "org.apache.commons.codec.language.Caverphone.caverphone(Ljava/lang/String;)Ljava/lang/String;",
@@ -386,7 +410,7 @@
         "org.apache.commons.codec.language.Soundex.soundex(Ljava/lang/String;)Ljava/lang/String;"
       ],
       "parent": "N0",
-      "status": "open"
+      "status": "leaf"
     },
     "N4": {
       "contract": {
