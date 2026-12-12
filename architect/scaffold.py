@@ -231,6 +231,8 @@ public final class RecordedOracle implements architect.harness.Oracle {{
 
 
 LEAN_CASE_LIMIT = 4096          # elements of a string or array argument a Lean case states in full
+CASE_BYTES = 16384              # a recorded case with its scripts, as JSON
+CASES_PER_ENTRY = 400
 
 
 def _hexunits(s):
@@ -372,10 +374,21 @@ def recorded(run, classes, out, name, first_root=None, first_evidence=None, forc
             f.write(RECORDED_ORACLE.format(pkg=pkg, rid=rid, name=name))
         odir = machine.oracle_dir(run, ins, [osrc], ins["classes"], [ins["jar"]])
         ocls = pkg + ".RecordedOracle"
-        rows = rec["rows"]
 
         def named(rs):
             return sorted({m.group(2) for r in rs for a in r[1:] if a[:1] in "YV" for m in hotspot._YTOK.finditer(a)})
+        # a case and its scripts must stay small enough to keep in the repository and to read
+        # and an entry the tests call thousands of times (a stream's read) keeps its first cases
+        rows, big, many, per = [], 0, 0, {}
+        for r in rec["rows"]:
+            size = len(canon.json.dumps(r)) + sum(len(canon.json.dumps(rec["scripts"][sid])) for sid in named([r]))
+            if size > CASE_BYTES:
+                big += 1
+            elif per.get(r[0], 0) >= CASES_PER_ENTRY:
+                many += 1
+            else:
+                per[r[0]] = per.get(r[0], 0) + 1
+                rows.append(r)
         used = named(rows)
         spec_scripts = {sid: rec["scripts"][sid] for sid in used}
         cases = [[f"c{i}"] + r for i, r in enumerate(rows)]
@@ -384,6 +397,10 @@ def recorded(run, classes, out, name, first_root=None, first_evidence=None, forc
         b = treecheck._run_all(run.cache, [odir, ins["jar"]], list(reversed(cases)), ocls, "recw-b",
                                machine.observers(run), scripts=sf)
         keep, keep_ids, why = [], [], {}
+        if big:
+            why[f"larger than {CASE_BYTES} bytes with its scripts"] = big
+        if many:
+            why[f"beyond the first {CASES_PER_ENTRY} recorded cases of an entry"] = many
         for c in cases:
             x, y = a[c[0]], b[c[0]]
             reason = ("does not run through on the original" if x[3] != "ok" else

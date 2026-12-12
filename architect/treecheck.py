@@ -39,13 +39,25 @@ def _javac(cp, out, srcs):
 def _compile_tests(tests_dir, cp, out):
     """Compile every test source; files javac rejects are left out and named. Returns
     (classes dir, [files that do not compile])."""
-    srcs = sorted(os.path.join(dp, f) for dp, _, fs in os.walk(tests_dir) for f in fs if f.endswith(".java"))
+    orig = sorted(os.path.join(dp, f) for dp, _, fs in os.walk(tests_dir) for f in fs if f.endswith(".java"))
+    # as UTF-8: a source in another encoding (Commons Codec's tests are ISO-8859-1) reads as
+    # canon.read_text reads it, rather than failing to compile and silently dropping its tests
+    utf = out.rstrip("/\\") + "-src"
+    shutil.rmtree(utf, ignore_errors=True)
+    srcs, back = [], {}
+    for f in orig:
+        g = os.path.join(utf, os.path.relpath(f, tests_dir))
+        os.makedirs(os.path.dirname(g), exist_ok=True)
+        with open(g, "w", encoding="utf-8", newline="\n") as h:
+            h.write(canon.read_text(f))
+        srcs.append(g)
+        back[g] = f
     bad = set()
     for _ in range(20):
         shutil.rmtree(out, ignore_errors=True)
         r = _javac(cp, out, [s for s in srcs if s not in bad])
         if r.returncode == 0:
-            return out, sorted(os.path.relpath(b, tests_dir).replace(os.sep, "/") for b in bad)
+            return out, sorted(os.path.relpath(back[b], tests_dir).replace(os.sep, "/") for b in bad)
         hit = {m for m in re.findall(r"^(/[^:\n]+\.java):\d+: error", r.stdout + r.stderr, re.M) if m in srcs}
         if not hit - bad:
             raise hotspot.GateError("the original's tests do not compile:\n" + (r.stdout + r.stderr)[-3000:])

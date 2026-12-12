@@ -19,14 +19,15 @@ import subprocess
 
 from architect import canon, hotspot
 
-VERSION = "recorder-2"
+VERSION = "recorder-2"   # (the recording; cases() is recomputed from it)
 MAX_STEPS = 300           # a longer script is dropped ("long")
 MAX_CASES = 20000
 JDK = ("java.", "javax.", "jdk.", "sun.", "com.sun.")
 # JDK objects a test may build and pass (their calls from the test are recorded too)
 JDK_CALLS = (("java.util.Properties", "<init>*"),
              ("java.util.Properties", "setProperty(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;"),
-             ("java.util.Properties", "put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"))
+             ("java.util.Properties", "put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"),
+             ("java.io.ByteArrayInputStream", "<init>*"), ("java.io.ByteArrayOutputStream", "<init>*"))
 
 
 def _dir_digest(d):
@@ -141,7 +142,17 @@ def cases(lines, entries, statics=None, max_steps=MAX_STEPS, steps=None, expect=
         if len(rows) >= MAX_CASES:
             dropped["beyond the first %d cases" % MAX_CASES] += 1
             continue
+        long_before = dropped["long"]
         row = _case(log, ti, statics, by_obj, by_owner, max_steps, scripts, dropped, steps)
+        if row is None and dropped["long"] > long_before and t["entry"] in statics:
+            # too long only through the class's earlier static calls: the call alone, on the
+            # objects it uses. Still a sound case (its outcome is the original's on the same
+            # script); it only no longer replays the test's static history
+            alone = _case(log, ti, (), by_obj, {}, max_steps, scripts, dropped, steps)
+            if alone is not None:
+                dropped["long"] -= 1
+                dropped["static history left out (long)"] += 1
+                row = alone
         if row and tuple(row) not in seen:
             seen.add(tuple(row))
             rows.append(row)
