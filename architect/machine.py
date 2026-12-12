@@ -1891,7 +1891,11 @@ def _entry_check(run, ins, tree, classes, cand):
         mine = hotspot.methods_code(classes, owner) if os.path.exists(f) else {}
         if member not in mine:
             return "its class is not rewritten in the hybrid: the entry still runs the old code"
-        if mine[member] == original(owner).get(member):
+        whole = any(v["status"] == "frozen" and owner in v["glue"].get("classes", []) or
+                    v["status"] == "leaf" and owner in v["impl"].get("classes", []) for v in tree["nodes"].values())
+        if mine[member] == original(owner).get(member) and not whole:
+            # (a class replaced whole may keep a method's bytecode: `new Base64().decode(x)` is
+            # the same instructions in the new class, and code_ok below checks what it calls)
             return "its code is the original's: no new code replaced it"
         name = member.split("(")[0]
         who = _rewriters(tree, owner, name)

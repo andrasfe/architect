@@ -292,9 +292,16 @@ class Model:
             self.cc.update(cc_index(cache, hybrid_dir))
         self.tree = tree
         self.owner, self.rewriters, self.iface_types = {}, {}, {}
+        # classes whose settled entries (§5.2a) a node's new code calls: the leaf and glue
+        # gates admitted those calls member by member, so layering lets them through
+        self.settled_owners = {}
         for nid, n in sorted(tree["nodes"].items()):
             if n["status"] == "withdrawn":
                 continue
+            us = dict(n["impl"].get("uses", {}) or {})
+            if n["status"] == "frozen":
+                us.update(n["glue"].get("uses", {}) or {})
+            self.settled_owners[nid] = {e.split("(")[0].rsplit(".", 1)[0] for e in us}
             if n["status"] == "frozen":
                 for c in n["glue"].get("classes", []):
                     self.owner[c] = nid
@@ -348,8 +355,8 @@ class Model:
 # ---------------------------------------------------------------- rules
 
 def layering(m):
-    """A node's new classes are used only by itself, its parent's glue and nodes whose
-    interface names them."""
+    """A node's new classes are used only by itself, its parent's glue, nodes whose
+    interface names them, and new code that calls settled entries of theirs (§5.2a)."""
     bad = []
     for u in sorted(set(m.new) | set(m.changed)):
         un = m.node_of(u)
@@ -361,7 +368,8 @@ def layering(m):
                 if x is None or x == un:
                     continue
                 users = {un} if un else (m.rewriters.get(top(u), set()) if sig else set())
-                ok = any(y is not None and (y == x or y == m.parent(x) or top(o) in m.iface_types.get(y, set()))
+                ok = any(y is not None and (y == x or y == m.parent(x) or top(o) in m.iface_types.get(y, set())
+                                            or top(o) in m.settled_owners.get(y, set()))
                          for y in users)
                 if not ok:
                     who = f"{un}'s {u}" if un else f"{u}.{sig or '<class>'} (old code)"
