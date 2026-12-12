@@ -1,0 +1,30 @@
+{
+  "_doc": "The Commons Codec 1.4 system run (Apache-2.0, 24 classes, 7.3k lines), from scratch with Lean on from the first step (DESIGN.md §17.18): every root and contract must elaborate against jvm2lean's model, recorded test calls are frozen root checks, and a leaf with a kernel-checked proof is G4. Its own jvm2lean pin (main, with the Client predicate of #8). Base64 and DoubleMetaphone are 1,100-line classes; three phonetic encoders repeat each other's letter tables.",
+  "budget_per_node": 3,
+  "concern_scan": 4,
+  "human_gate": "automatic",
+  "inputs": {
+    "jar": {
+      "sha256": "6aa4234c74f3a1035751a25822545867c8c3727125a642b6e049665d1863631b",
+      "url": "https://repo1.maven.org/maven2/commons-codec/commons-codec/1.4/commons-codec-1.4.jar"
+    },
+    "sources": {
+      "sha256": "78e3cee598647e409ea8860c15c040d172fd5bc8e070cbad9ca1684c36e71753",
+      "url": "https://repo1.maven.org/maven2/commons-codec/commons-codec/1.4/commons-codec-1.4-sources.jar"
+    },
+    "test_sources": {
+      "sha256": "6deb892bdca68c79ed1a9fe7fb0ac95d1e89ee1e1eb4f40a07144983f1d867e6",
+      "url": "https://archive.apache.org/dist/commons/codec/source/commons-codec-1.4-src.tar.gz",
+      "subdir": "commons-codec-1.4-src/src/test"
+    }
+  },
+  "jdk_version": "25.0.2",
+  "jvm2lean": {
+    "commit": "fe49f18c7e37c09f536a68216b183e94f9c637ae",
+    "branch": "main",
+    "repo": "https://github.com/andrasfe/jvm2lean"
+  },
+  "lean": "checked",
+  "measures": 2,
+  "seed": 20261212
+}

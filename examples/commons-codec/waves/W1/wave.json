@@ -1,0 +1,1117 @@
+{
+  "_doc": "Wave W1: the calls the original's tests make at the boundary as root cases, written by `architect scaffold --recorded` (scaffold-1). Nothing in it is to be edited by hand.",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.codec.binary.Base64.decode(Ljava/lang/Object;)Ljava/lang/Object;",
+      "org.apache.commons.codec.binary.Base64.decode(Ljava/lang/String;)[B",
+      "org.apache.commons.codec.binary.Base64.decode([B)[B",
+      "org.apache.commons.codec.binary.Base64.decodeBase64(Ljava/lang/String;)[B",
+      "org.apache.commons.codec.binary.Base64.decodeBase64([B)[B",
+      "org.apache.commons.codec.binary.Base64.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+      "org.apache.commons.codec.binary.Base64.encode([B)[B",
+      "org.apache.commons.codec.binary.Base64.encodeBase64([B)[B",
+      "org.apache.commons.codec.binary.Base64.encodeBase64([BZ)[B",
+      "org.apache.commons.codec.binary.Base64.encodeBase64([BZZI)[B",
+      "org.apache.commons.codec.binary.Base64.encodeBase64Chunked([B)[B",
+      "org.apache.commons.codec.binary.Base64.encodeBase64String([B)Ljava/lang/String;",
+      "org.apache.commons.codec.binary.Base64.encodeBase64URLSafe([B)[B",
+      "org.apache.commons.codec.binary.Base64.encodeBase64URLSafeString([B)Ljava/lang/String;",
+      "org.apache.commons.codec.binary.Base64.encodeInteger(Ljava/math/BigInteger;)[B",
+      "org.apache.commons.codec.binary.Base64.encodeToString([B)Ljava/lang/String;",
+      "org.apache.commons.codec.binary.Base64.isArrayByteBase64([B)Z",
+      "org.apache.commons.codec.binary.Base64.isUrlSafe()Z",
+      "org.apache.commons.codec.binary.Base64InputStream.markSupported()Z",
+      "org.apache.commons.codec.binary.Base64InputStream.read()I",
+      "org.apache.commons.codec.binary.Base64InputStream.read([BII)I",
+      "org.apache.commons.codec.binary.Base64OutputStream.close()V",
+      "org.apache.commons.codec.binary.Base64OutputStream.flush()V",
+      "org.apache.commons.codec.binary.Base64OutputStream.write(I)V",
+      "org.apache.commons.codec.binary.Base64OutputStream.write([BII)V",
+      "org.apache.commons.codec.binary.BinaryCodec.decode(Ljava/lang/Object;)Ljava/lang/Object;",
+      "org.apache.commons.codec.binary.BinaryCodec.decode([B)[B",
+      "org.apache.commons.codec.binary.BinaryCodec.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+      "org.apache.commons.codec.binary.BinaryCodec.encode([B)[B",
+      "org.apache.commons.codec.binary.BinaryCodec.fromAscii([B)[B",
+      "org.apache.commons.codec.binary.BinaryCodec.fromAscii([C)[B",
+      "org.apache.commons.codec.binary.BinaryCodec.toAsciiBytes([B)[B",
+      "org.apache.commons.codec.binary.BinaryCodec.toAsciiChars([B)[C",
+      "org.apache.commons.codec.binary.BinaryCodec.toAsciiString([B)Ljava/lang/String;",
+      "org.apache.commons.codec.binary.BinaryCodec.toByteArray(Ljava/lang/String;)[B",
+      "org.apache.commons.codec.binary.Hex.decode(Ljava/lang/Object;)Ljava/lang/Object;",
+      "org.apache.commons.codec.binary.Hex.decode([B)[B",
+      "org.apache.commons.codec.binary.Hex.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+      "org.apache.commons.codec.binary.Hex.encode([B)[B",
+      "org.apache.commons.codec.binary.Hex.encodeHex([BZ)[C",
+      "org.apache.commons.codec.binary.Hex.encodeHexString([B)Ljava/lang/String;",
+      "org.apache.commons.codec.binary.Hex.getCharsetName()Ljava/lang/String;",
+      "org.apache.commons.codec.binary.StringUtils.getBytesIso8859_1(Ljava/lang/String;)[B",
+      "org.apache.commons.codec.binary.StringUtils.getBytesUnchecked(Ljava/lang/String;Ljava/lang/String;)[B",
+      "org.apache.commons.codec.binary.StringUtils.getBytesUsAscii(Ljava/lang/String;)[B",
+      "org.apache.commons.codec.binary.StringUtils.getBytesUtf16(Ljava/lang/String;)[B",
+      "org.apache.commons.codec.binary.StringUtils.getBytesUtf16Be(Ljava/lang/String;)[B",
+      "org.apache.commons.codec.binary.StringUtils.getBytesUtf16Le(Ljava/lang/String;)[B",
+      "org.apache.commons.codec.binary.StringUtils.getBytesUtf8(Ljava/lang/String;)[B",
+      "org.apache.commons.codec.binary.StringUtils.newString([BLjava/lang/String;)Ljava/lang/String;",
+      "org.apache.commons.codec.binary.StringUtils.newStringIso8859_1([B)Ljava/lang/String;",
+      "org.apache.commons.codec.binary.StringUtils.newStringUsAscii([B)Ljava/lang/String;",
+      "org.apache.commons.codec.binary.StringUtils.newStringUtf16([B)Ljava/lang/String;",
+      "org.apache.commons.codec.binary.StringUtils.newStringUtf16Be([B)Ljava/lang/String;",
+      "org.apache.commons.codec.binary.StringUtils.newStringUtf16Le([B)Ljava/lang/String;",
+      "org.apache.commons.codec.binary.StringUtils.newStringUtf8([B)Ljava/lang/String;"
+    ],
+    "exceptions": [
+      "org.apache.commons.codec.EncoderException"
+    ],
+    "observers": [],
+    "types": [
+      "org.apache.commons.codec.binary.StringUtils",
+      "org.apache.commons.codec.binary.Hex",
+      "org.apache.commons.codec.binary.BinaryCodec",
+      "org.apache.commons.codec.binary.Base64OutputStream",
+      "org.apache.commons.codec.binary.Base64InputStream",
+      "org.apache.commons.codec.binary.Base64",
+      "org.apache.commons.codec.EncoderException"
+    ]
+  },
+  "evidence": [
+    {
+      "file": "org/apache/commons/codec/binary/Base64.java",
+      "id": "E5",
+      "kind": "javadoc",
+      "lines": [
+        694,
+        703
+      ],
+      "quote": "Decodes an Object using the base64 algorithm. … @param pObject Object to decode … @return An object (of type byte[]) containing the binary data which corresponds to the byte[] or String supplied. … @throws DecoderException if the parameter supplied is not of type byte[]",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64.java",
+      "id": "E6",
+      "kind": "javadoc",
+      "lines": [
+        714,
+        721
+      ],
+      "quote": "Decodes a String containing containing characters in the Base64 alphabet. … @param pArray A String containing Base64 character data … @return a byte array containing binary data … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64.java",
+      "id": "E7",
+      "kind": "javadoc",
+      "lines": [
+        726,
+        732
+      ],
+      "quote": "Decodes a byte[] containing containing characters in the Base64 alphabet. … @param pArray A byte array containing Base64 character data … @return a byte array containing binary data",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64.java",
+      "id": "E8",
+      "kind": "javadoc",
+      "lines": [
+        821,
+        828
+      ],
+      "quote": "Decodes a Base64 String into octets … @param base64String String containing Base64 data … @return Array containing decoded data. … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64.java",
+      "id": "E9",
+      "kind": "javadoc",
+      "lines": [
+        833,
+        839
+      ],
+      "quote": "Decodes Base64 data into octets … @param base64Data Byte array containing Base64 data … @return Array containing decoded data.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64.java",
+      "id": "E11",
+      "kind": "javadoc",
+      "lines": [
+        892,
+        901
+      ],
+      "quote": "Encodes an Object using the base64 algorithm. … @param pObject Object to encode … @return An object (of type byte[]) containing the base64 encoded data which corresponds to the byte[] supplied. … @throws EncoderException if the parameter supplied is not of type byte[]",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64.java",
+      "id": "E12",
+      "kind": "javadoc",
+      "lines": [
+        921,
+        927
+      ],
+      "quote": "Encodes a byte[] containing binary data, into a byte[] containing characters in the Base64 alphabet. … @param pArray a byte array containing binary data … @return A byte array containing only Base64 character data",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64.java",
+      "id": "E13",
+      "kind": "javadoc",
+      "lines": [
+        634,
+        640
+      ],
+      "quote": "Encodes binary data using the base64 algorithm but does not chunk the output. … @param binaryData binary data to encode … @return byte[] containing Base64 characters in their UTF-8 representation.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64.java",
+      "id": "E14",
+      "kind": "javadoc",
+      "lines": [
+        755,
+        765
+      ],
+      "quote": "Encodes binary data using the base64 algorithm, optionally chunking the output into 76 character blocks. … @param binaryData Array containing binary data to encode. … @param isChunked if <code>true</code> this encoder will chunk the base64 output into 76 character blocks … @return Base64-encoded data. … @throws IllegalArgumentException Thrown when the input array needs an output array bigger than {@link Integer#MAX_VALUE}",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64.java",
+      "id": "E16",
+      "kind": "javadoc",
+      "lines": [
+        788,
+        803
+      ],
+      "quote": "Encodes binary data using the base64 algorithm, optionally chunking the output into 76 character blocks. … @param binaryData Array containing binary data to encode. … @param isChunked if <code>true</code> this encoder will chunk the base64 output into 76 character blocks … @param urlSafe if <code>true</code> this encoder will emit - and _ instead of the usual + and / characters. … @param maxResultSize The maximum result size to accept. … @return Base64-encoded data. … @throws IllegalArgumentException Thrown when the input array needs an output array bigger than maxResultSize … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64.java",
+      "id": "E17",
+      "kind": "javadoc",
+      "lines": [
+        683,
+        689
+      ],
+      "quote": "Encodes binary data using the base64 algorithm and chunks the encoded output into 76 character blocks … @param binaryData binary data to encode … @return Base64 characters chunked in 76 character blocks",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64.java",
+      "id": "E18",
+      "kind": "javadoc",
+      "lines": [
+        645,
+        652
+      ],
+      "quote": "Encodes binary data using the base64 algorithm into 76 character blocks separated by CRLF. … @param binaryData binary data to encode … @return String containing Base64 characters. … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64.java",
+      "id": "E19",
+      "kind": "javadoc",
+      "lines": [
+        657,
+        665
+      ],
+      "quote": "Encodes binary data using a URL-safe variation of the base64 algorithm but does not chunk the output. … @param binaryData binary data to encode … @return byte[] containing Base64 characters in their UTF-8 representation. … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64.java",
+      "id": "E20",
+      "kind": "javadoc",
+      "lines": [
+        670,
+        678
+      ],
+      "quote": "Encodes binary data using a URL-safe variation of the base64 algorithm but does not chunk the output. … @param binaryData binary data to encode … @return String containing Base64 characters … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64.java",
+      "id": "E21",
+      "kind": "javadoc",
+      "lines": [
+        995,
+        1004
+      ],
+      "quote": "Encodes to a byte64-encoded integer according to crypto standards such as W3C's XML-Signature … @param bigInt a BigInteger … @return A byte array containing base64 character data … @throws NullPointerException if null is passed in … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64.java",
+      "id": "E22",
+      "kind": "javadoc",
+      "lines": [
+        909,
+        916
+      ],
+      "quote": "Encodes a byte[] containing binary data, into a String containing characters in the Base64 alphabet. … @param pArray a byte array containing binary data … @return A String containing only Base64 character data … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64.java",
+      "id": "E23",
+      "kind": "javadoc",
+      "lines": [
+        600,
+        608
+      ],
+      "quote": "Tests a given byte array to see if it contains only valid characters within the Base64 alphabet. … @param arrayOctet byte array to test … @return <code>true</code> if all bytes are valid characters in the Base64 alphabet or if the byte array is empty; false, otherwise",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64.java",
+      "id": "E25",
+      "kind": "javadoc",
+      "lines": [
+        341,
+        346
+      ],
+      "quote": "Returns our current encode mode. … @return true if we're in URL-SAFE mode, false otherwise. … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64InputStream.java",
+      "id": "E26",
+      "kind": "javadoc",
+      "lines": [
+        166,
+        170
+      ],
+      "quote": "{@inheritDoc} … @return false",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64InputStream.java",
+      "id": "E27",
+      "kind": "javadoc",
+      "lines": [
+        101,
+        107
+      ],
+      "quote": "Reads one <code>byte</code> from this input stream. … @return the byte as an integer in the range 0 to 255. Returns -1 if EOF has been reached. … @throws IOException if an I/O error occurs.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64InputStream.java",
+      "id": "E28",
+      "kind": "javadoc",
+      "lines": [
+        119,
+        137
+      ],
+      "quote": "Attempts to read <code>len</code> bytes into the specified <code>b</code> array starting at <code>offset</code> from this InputStream. … @param b destination byte array … @param offset where to start writing the bytes … @param len maximum number of bytes to read … @return number of bytes read … @throws IOException if an I/O error occurs. … @throws NullPointerException if the byte array parameter is null … @throws IndexOutOfBoundsException if offset, len or buffer size are invalid",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64OutputStream.java",
+      "id": "E29",
+      "kind": "javadoc",
+      "lines": [
+        181,
+        186
+      ],
+      "quote": "Closes this output stream and releases any system resources associated with the stream. … @throws IOException if an I/O error occurs.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64OutputStream.java",
+      "id": "E30",
+      "kind": "javadoc",
+      "lines": [
+        171,
+        176
+      ],
+      "quote": "Flushes this output stream and forces any buffered output bytes to be written out to the stream. … @throws IOException if an I/O error occurs.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64OutputStream.java",
+      "id": "E31",
+      "kind": "javadoc",
+      "lines": [
+        100,
+        107
+      ],
+      "quote": "Writes the specified <code>byte</code> to this output stream. … @param i source byte … @throws IOException if an I/O error occurs.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64OutputStream.java",
+      "id": "E32",
+      "kind": "javadoc",
+      "lines": [
+        113,
+        130
+      ],
+      "quote": "Writes <code>len</code> bytes from the specified <code>b</code> array starting at <code>offset</code> to this output stream. … @param b source byte array … @param offset where to start reading the bytes … @param len maximum number of bytes to write … @throws IOException if an I/O error occurs. … @throws NullPointerException if the byte array parameter is null … @throws IndexOutOfBoundsException if offset, len or buffer size are invalid",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/BinaryCodec.java",
+      "id": "E33",
+      "kind": "javadoc",
+      "lines": [
+        101,
+        110
+      ],
+      "quote": "Decodes a byte array where each byte represents an ASCII '0' or '1'. … @param ascii each byte represents an ASCII '0' or '1' … @return the raw encoded binary where each bit corresponds to a byte in the byte array argument … @throws DecoderException if argument is not a byte[], char[] or String @see org.apache.commons.codec.Decoder#decode(Object)",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/BinaryCodec.java",
+      "id": "E34",
+      "kind": "javadoc",
+      "lines": [
+        127,
+        134
+      ],
+      "quote": "Decodes a byte array where each byte represents an ASCII '0' or '1'. … @param ascii each byte represents an ASCII '0' or '1' … @return the raw encoded binary where each bit corresponds to a byte in the byte array argument @see org.apache.commons.codec.Decoder#decode(Object)",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/BinaryCodec.java",
+      "id": "E35",
+      "kind": "javadoc",
+      "lines": [
+        84,
+        93
+      ],
+      "quote": "Converts an array of raw binary data into an array of ASCII 0 and 1 chars. … @param raw the raw binary data to convert … @return 0 and 1 ASCII character chars one for each bit of the argument … @throws EncoderException if the argument is not a byte[] @see org.apache.commons.codec.Encoder#encode(Object)",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/BinaryCodec.java",
+      "id": "E36",
+      "kind": "javadoc",
+      "lines": [
+        72,
+        79
+      ],
+      "quote": "Converts an array of raw binary data into an array of ASCII 0 and 1 characters. … @param raw the raw binary data to convert … @return 0 and 1 ASCII character bytes one for each bit of the argument @see org.apache.commons.codec.BinaryEncoder#encode(byte[])",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/BinaryCodec.java",
+      "id": "E37",
+      "kind": "javadoc",
+      "lines": [
+        186,
+        192
+      ],
+      "quote": "Decodes a byte array where each byte represents an ASCII '0' or '1'. … @param ascii each byte represents an ASCII '0' or '1' … @return the raw encoded binary where each bit corresponds to a byte in the byte array argument",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/BinaryCodec.java",
+      "id": "E38",
+      "kind": "javadoc",
+      "lines": [
+        159,
+        165
+      ],
+      "quote": "Decodes a char array where each char represents an ASCII '0' or '1'. … @param ascii each char represents an ASCII '0' or '1' … @return the raw encoded binary where each bit corresponds to a char in the char array argument",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/BinaryCodec.java",
+      "id": "E39",
+      "kind": "javadoc",
+      "lines": [
+        224,
+        232
+      ],
+      "quote": "Converts an array of raw binary data into an array of ASCII 0 and 1 character bytes - each byte is a truncated char. … @param raw the raw binary data to convert … @return an array of 0 and 1 character bytes for each bit of the argument @see org.apache.commons.codec.BinaryEncoder#encode(byte[])",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/BinaryCodec.java",
+      "id": "E40",
+      "kind": "javadoc",
+      "lines": [
+        255,
+        262
+      ],
+      "quote": "Converts an array of raw binary data into an array of ASCII 0 and 1 characters. … @param raw the raw binary data to convert … @return an array of 0 and 1 characters for each bit of the argument @see org.apache.commons.codec.BinaryEncoder#encode(byte[])",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/BinaryCodec.java",
+      "id": "E41",
+      "kind": "javadoc",
+      "lines": [
+        285,
+        292
+      ],
+      "quote": "Converts an array of raw binary data into a String of ASCII 0 and 1 characters. … @param raw the raw binary data to convert … @return a String of 0 and 1 characters representing the binary data @see org.apache.commons.codec.BinaryEncoder#encode(byte[])",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/BinaryCodec.java",
+      "id": "E42",
+      "kind": "javadoc",
+      "lines": [
+        139,
+        146
+      ],
+      "quote": "Decodes a String where each char of the String represents an ASCII '0' or '1'. … @param ascii String of '0' and '1' characters … @return the raw encoded binary where each bit corresponds to a byte in the byte array argument @see org.apache.commons.codec.Decoder#decode(Object)",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Hex.java",
+      "id": "E43",
+      "kind": "javadoc",
+      "lines": [
+        211,
+        223
+      ],
+      "quote": "Converts a String or an array of character bytes representing hexadecimal values into an array of bytes of those same values. … @param object A String or, an array of character bytes containing hexadecimal digits … @return A byte array containing binary data decoded from the supplied byte array (representing characters). … @throws DecoderException Thrown if an odd number of characters is supplied to this function or the object is not a String or char[] @see #decodeHex(ch",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Hex.java",
+      "id": "E44",
+      "kind": "javadoc",
+      "lines": [
+        191,
+        202
+      ],
+      "quote": "Converts an array of character bytes representing hexadecimal values into an array of bytes of those same values. … @param array An array of character bytes containing hexadecimal digits … @return A byte array containing binary data decoded from the supplied byte array (representing characters). … @throws DecoderException Thrown if an odd number of characters is supplied to this function @see #decodeHex(char[])",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Hex.java",
+      "id": "E45",
+      "kind": "javadoc",
+      "lines": [
+        254,
+        269
+      ],
+      "quote": "Converts a String or an array of bytes into an array of characters representing the hexadecimal values of each byte in order. … @param object a String, or byte[] to convert to Hex characters … @return A char[] containing hexadecimal characters … @throws EncoderException Thrown if the given object is not a String or byte[] @see #encodeHex(byte[])",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Hex.java",
+      "id": "E46",
+      "kind": "javadoc",
+      "lines": [
+        233,
+        249
+      ],
+      "quote": "Converts an array of bytes into an array of bytes for the characters representing the hexadecimal values of each byte in order. … @param array a byte[] to convert to Hex characters … @return A byte[] containing the bytes of the hexadecimal characters … @throws IllegalStateException if the charsetName is invalid. This API throws {@link IllegalStateException} instead of {@link UnsupportedEncodingExcept",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Hex.java",
+      "id": "E47",
+      "kind": "javadoc",
+      "lines": [
+        99,
+        110
+      ],
+      "quote": "Converts an array of bytes into an array of characters representing the hexadecimal values of each byte in order. … @param data a byte[] to convert to Hex characters … @param toLowerCase <code>true</code> converts to lowercase, <code>false</code> to uppercase … @return A char[] containing hexadecimal characters … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Hex.java",
+      "id": "E49",
+      "kind": "javadoc",
+      "lines": [
+        138,
+        146
+      ],
+      "quote": "Converts an array of bytes into a String representing the hexadecimal values of each byte in order. … @param data a byte[] to convert to Hex characters … @return A String containing hexadecimal characters … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Hex.java",
+      "id": "E50",
+      "kind": "javadoc",
+      "lines": [
+        281,
+        286
+      ],
+      "quote": "Gets the charset name. … @return the charset name. … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/StringUtils.java",
+      "id": "E53",
+      "kind": "javadoc",
+      "lines": [
+        36,
+        47
+      ],
+      "quote": "Encodes the given string into a sequence of bytes using the ISO-8859-1 charset, storing the result into a new byte array. … @param string the String to encode … @return encoded bytes … @throws IllegalStateException Thrown when the charset is missing, which should be never according the the Java specification. @see <a href=\"http://jav",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/StringUtils.java",
+      "id": "E54",
+      "kind": "javadoc",
+      "lines": [
+        132,
+        150
+      ],
+      "quote": "Encodes the given string into a sequence of bytes using the named charset, storing the result into a new byte array. … @param string the String to encode … @param charsetName The name of a required {@link java.nio.charset.Charset} … @return encoded bytes … @throws IllegalStateException Thrown when a {@link UnsupportedEncodingException} is caught, which should never happen for a required charset name. @se",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/StringUtils.java",
+      "id": "E55",
+      "kind": "javadoc",
+      "lines": [
+        52,
+        63
+      ],
+      "quote": "Encodes the given string into a sequence of bytes using the US-ASCII charset, storing the result into a new byte array. … @param string the String to encode … @return encoded bytes … @throws IllegalStateException Thrown when the charset is missing, which should be never according the the Java specification. @see <a href=\"http://jav",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/StringUtils.java",
+      "id": "E56",
+      "kind": "javadoc",
+      "lines": [
+        68,
+        79
+      ],
+      "quote": "Encodes the given string into a sequence of bytes using the UTF-16 charset, storing the result into a new byte array. … @param string the String to encode … @return encoded bytes … @throws IllegalStateException Thrown when the charset is missing, which should be never according the the Java specification. @see <a href=\"http://jav",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/StringUtils.java",
+      "id": "E57",
+      "kind": "javadoc",
+      "lines": [
+        84,
+        95
+      ],
+      "quote": "Encodes the given string into a sequence of bytes using the UTF-16BE charset, storing the result into a new byte array. … @param string the String to encode … @return encoded bytes … @throws IllegalStateException Thrown when the charset is missing, which should be never according the the Java specification. @see <a href=\"http://jav",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/StringUtils.java",
+      "id": "E58",
+      "kind": "javadoc",
+      "lines": [
+        100,
+        111
+      ],
+      "quote": "Encodes the given string into a sequence of bytes using the UTF-16LE charset, storing the result into a new byte array. … @param string the String to encode … @return encoded bytes … @throws IllegalStateException Thrown when the charset is missing, which should be never according the the Java specification. @see <a href=\"http://jav",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/StringUtils.java",
+      "id": "E59",
+      "kind": "javadoc",
+      "lines": [
+        116,
+        127
+      ],
+      "quote": "Encodes the given string into a sequence of bytes using the UTF-8 charset, storing the result into a new byte array. … @param string the String to encode … @return encoded bytes … @throws IllegalStateException Thrown when the charset is missing, which should be never according the the Java specification. @see <a href=\"http://jav",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/StringUtils.java",
+      "id": "E60",
+      "kind": "javadoc",
+      "lines": [
+        166,
+        183
+      ],
+      "quote": "Constructs a new <code>String</code> by decoding the specified array of bytes using the given charset. … @param bytes The bytes to be decoded into characters … @param charsetName The name of a required {@link java.nio.charset.Charset} … @return A new <code>String</code> decoded from the specified array of bytes using the given charset. … @throws IllegalStateException Thrown when a {@link UnsupportedEncodingException} is caught, which should never happen for a required charset name. @se",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/StringUtils.java",
+      "id": "E61",
+      "kind": "javadoc",
+      "lines": [
+        195,
+        204
+      ],
+      "quote": "Constructs a new <code>String</code> by decoding the specified array of bytes using the ISO-8859-1 charset. … @param bytes The bytes to be decoded into characters … @return A new <code>String</code> decoded from the specified array of bytes using the given charset. … @throws IllegalStateException Thrown when a {@link UnsupportedEncodingException} is caught, which should never happen since the charset is required.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/StringUtils.java",
+      "id": "E62",
+      "kind": "javadoc",
+      "lines": [
+        209,
+        218
+      ],
+      "quote": "Constructs a new <code>String</code> by decoding the specified array of bytes using the US-ASCII charset. … @param bytes The bytes to be decoded into characters … @return A new <code>String</code> decoded from the specified array of bytes using the given charset. … @throws IllegalStateException Thrown when a {@link UnsupportedEncodingException} is caught, which should never happen since the charset is required.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/StringUtils.java",
+      "id": "E63",
+      "kind": "javadoc",
+      "lines": [
+        223,
+        232
+      ],
+      "quote": "Constructs a new <code>String</code> by decoding the specified array of bytes using the UTF-16 charset. … @param bytes The bytes to be decoded into characters … @return A new <code>String</code> decoded from the specified array of bytes using the given charset. … @throws IllegalStateException Thrown when a {@link UnsupportedEncodingException} is caught, which should never happen since the charset is required.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/StringUtils.java",
+      "id": "E64",
+      "kind": "javadoc",
+      "lines": [
+        237,
+        246
+      ],
+      "quote": "Constructs a new <code>String</code> by decoding the specified array of bytes using the UTF-16BE charset. … @param bytes The bytes to be decoded into characters … @return A new <code>String</code> decoded from the specified array of bytes using the given charset. … @throws IllegalStateException Thrown when a {@link UnsupportedEncodingException} is caught, which should never happen since the charset is required.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/StringUtils.java",
+      "id": "E65",
+      "kind": "javadoc",
+      "lines": [
+        251,
+        260
+      ],
+      "quote": "Constructs a new <code>String</code> by decoding the specified array of bytes using the UTF-16LE charset. … @param bytes The bytes to be decoded into characters … @return A new <code>String</code> decoded from the specified array of bytes using the given charset. … @throws IllegalStateException Thrown when a {@link UnsupportedEncodingException} is caught, which should never happen since the charset is required.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/StringUtils.java",
+      "id": "E66",
+      "kind": "javadoc",
+      "lines": [
+        265,
+        274
+      ],
+      "quote": "Constructs a new <code>String</code> by decoding the specified array of bytes using the UTF-8 charset. … @param bytes The bytes to be decoded into characters … @return A new <code>String</code> decoded from the specified array of bytes using the given charset. … @throws IllegalStateException Thrown when a {@link UnsupportedEncodingException} is caught, which should never happen since the charset is required.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/CharEncodingTest.java",
+      "id": "E67",
+      "kind": "test",
+      "lines": [
+        29,
+        29
+      ],
+      "quote": "class CharEncodingTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/DecoderExceptionTest.java",
+      "id": "E68",
+      "kind": "test",
+      "lines": [
+        28,
+        28
+      ],
+      "quote": "class DecoderExceptionTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/EncoderExceptionTest.java",
+      "id": "E69",
+      "kind": "test",
+      "lines": [
+        28,
+        28
+      ],
+      "quote": "class EncoderExceptionTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/StringEncoderComparatorTest.java",
+      "id": "E70",
+      "kind": "test",
+      "lines": [
+        35,
+        35
+      ],
+      "quote": "class StringEncoderComparatorTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64InputStreamTest.java",
+      "id": "E71",
+      "kind": "test",
+      "lines": [
+        31,
+        31
+      ],
+      "quote": "class Base64InputStreamTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64OutputStreamTest.java",
+      "id": "E72",
+      "kind": "test",
+      "lines": [
+        31,
+        31
+      ],
+      "quote": "class Base64OutputStreamTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64Test.java",
+      "id": "E73",
+      "kind": "test",
+      "lines": [
+        36,
+        36
+      ],
+      "quote": "class Base64Test",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/BinaryCodecTest.java",
+      "id": "E74",
+      "kind": "test",
+      "lines": [
+        31,
+        31
+      ],
+      "quote": "class BinaryCodecTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/HexTest.java",
+      "id": "E75",
+      "kind": "test",
+      "lines": [
+        40,
+        40
+      ],
+      "quote": "class HexTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/StringUtilsTest.java",
+      "id": "E76",
+      "kind": "test",
+      "lines": [
+        32,
+        32
+      ],
+      "quote": "class StringUtilsTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtilsTest.java",
+      "id": "E77",
+      "kind": "test",
+      "lines": [
+        34,
+        34
+      ],
+      "quote": "class DigestUtilsTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/language/AllTests.java",
+      "id": "E78",
+      "kind": "test",
+      "lines": [
+        29,
+        29
+      ],
+      "quote": "class AllTests",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/language/CaverphoneTest.java",
+      "id": "E79",
+      "kind": "test",
+      "lines": [
+        30,
+        30
+      ],
+      "quote": "class CaverphoneTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/language/DoubleMetaphone2Test.java",
+      "id": "E80",
+      "kind": "test",
+      "lines": [
+        32,
+        32
+      ],
+      "quote": "class DoubleMetaphone2Test",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/language/DoubleMetaphoneTest.java",
+      "id": "E81",
+      "kind": "test",
+      "lines": [
+        34,
+        34
+      ],
+      "quote": "class DoubleMetaphoneTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/language/MetaphoneTest.java",
+      "id": "E82",
+      "kind": "test",
+      "lines": [
+        30,
+        30
+      ],
+      "quote": "class MetaphoneTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/language/RefinedSoundexTest.java",
+      "id": "E83",
+      "kind": "test",
+      "lines": [
+        33,
+        33
+      ],
+      "quote": "class RefinedSoundexTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/language/SoundexTest.java",
+      "id": "E84",
+      "kind": "test",
+      "lines": [
+        34,
+        34
+      ],
+      "quote": "class SoundexTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/net/BCodecTest.java",
+      "id": "E85",
+      "kind": "test",
+      "lines": [
+        32,
+        32
+      ],
+      "quote": "class BCodecTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/net/QCodecTest.java",
+      "id": "E86",
+      "kind": "test",
+      "lines": [
+        33,
+        33
+      ],
+      "quote": "class QCodecTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/net/QuotedPrintableCodecTest.java",
+      "id": "E87",
+      "kind": "test",
+      "lines": [
+        32,
+        32
+      ],
+      "quote": "class QuotedPrintableCodecTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/net/RFC1522CodecTest.java",
+      "id": "E88",
+      "kind": "test",
+      "lines": [
+        31,
+        31
+      ],
+      "quote": "class RFC1522CodecTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/net/URLCodecTest.java",
+      "id": "E89",
+      "kind": "test",
+      "lines": [
+        34,
+        34
+      ],
+      "quote": "class URLCodecTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/net/UtilsTest.java",
+      "id": "E90",
+      "kind": "test",
+      "lines": [
+        32,
+        32
+      ],
+      "quote": "class UtilsTest",
+      "source": "test"
+    }
+  ],
+  "group": {
+    "cases": "cases.json",
+    "oracle_class": "recorded.w1.RecordedOracle"
+  },
+  "name": "W1",
+  "observations": {
+    "what W1 pins and leaves free": {
+      "value": "every recorded call's outcome is the original's; nothing is left free"
+    }
+  },
+  "roots": {
+    "R2": {
+      "depends": [],
+      "entries": [
+        "org.apache.commons.codec.binary.Base64.decode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.binary.Base64.decode(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.Base64.decode([B)[B",
+        "org.apache.commons.codec.binary.Base64.decodeBase64(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.Base64.decodeBase64([B)[B",
+        "org.apache.commons.codec.binary.Base64.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.binary.Base64.encode([B)[B",
+        "org.apache.commons.codec.binary.Base64.encodeBase64([B)[B",
+        "org.apache.commons.codec.binary.Base64.encodeBase64([BZ)[B",
+        "org.apache.commons.codec.binary.Base64.encodeBase64([BZZI)[B",
+        "org.apache.commons.codec.binary.Base64.encodeBase64Chunked([B)[B",
+        "org.apache.commons.codec.binary.Base64.encodeBase64String([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.Base64.encodeBase64URLSafe([B)[B",
+        "org.apache.commons.codec.binary.Base64.encodeBase64URLSafeString([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.Base64.encodeInteger(Ljava/math/BigInteger;)[B",
+        "org.apache.commons.codec.binary.Base64.encodeToString([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.Base64.isArrayByteBase64([B)Z",
+        "org.apache.commons.codec.binary.Base64.isUrlSafe()Z",
+        "org.apache.commons.codec.binary.Base64InputStream.markSupported()Z",
+        "org.apache.commons.codec.binary.Base64InputStream.read()I",
+        "org.apache.commons.codec.binary.Base64InputStream.read([BII)I",
+        "org.apache.commons.codec.binary.Base64OutputStream.close()V",
+        "org.apache.commons.codec.binary.Base64OutputStream.flush()V",
+        "org.apache.commons.codec.binary.Base64OutputStream.write(I)V",
+        "org.apache.commons.codec.binary.Base64OutputStream.write([BII)V",
+        "org.apache.commons.codec.binary.BinaryCodec.decode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.binary.BinaryCodec.decode([B)[B",
+        "org.apache.commons.codec.binary.BinaryCodec.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.binary.BinaryCodec.encode([B)[B",
+        "org.apache.commons.codec.binary.BinaryCodec.fromAscii([B)[B",
+        "org.apache.commons.codec.binary.BinaryCodec.fromAscii([C)[B",
+        "org.apache.commons.codec.binary.BinaryCodec.toAsciiBytes([B)[B",
+        "org.apache.commons.codec.binary.BinaryCodec.toAsciiChars([B)[C",
+        "org.apache.commons.codec.binary.BinaryCodec.toAsciiString([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.BinaryCodec.toByteArray(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.Hex.decode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.binary.Hex.decode([B)[B",
+        "org.apache.commons.codec.binary.Hex.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.binary.Hex.encode([B)[B",
+        "org.apache.commons.codec.binary.Hex.encodeHex([BZ)[C",
+        "org.apache.commons.codec.binary.Hex.encodeHexString([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.Hex.getCharsetName()Ljava/lang/String;",
+        "org.apache.commons.codec.binary.StringUtils.getBytesIso8859_1(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.StringUtils.getBytesUnchecked(Ljava/lang/String;Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.StringUtils.getBytesUsAscii(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.StringUtils.getBytesUtf16(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.StringUtils.getBytesUtf16Be(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.StringUtils.getBytesUtf16Le(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.StringUtils.getBytesUtf8(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.StringUtils.newString([BLjava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.StringUtils.newStringIso8859_1([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.StringUtils.newStringUsAscii([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.StringUtils.newStringUtf16([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.StringUtils.newStringUtf16Be([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.StringUtils.newStringUtf16Le([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.StringUtils.newStringUtf8([B)Ljava/lang/String;"
+      ],
+      "evidence": [
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E16",
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E25",
+        "E26",
+        "E27",
+        "E28",
+        "E29",
+        "E30",
+        "E31",
+        "E32",
+        "E33",
+        "E34",
+        "E35",
+        "E36",
+        "E37",
+        "E38",
+        "E39",
+        "E40",
+        "E41",
+        "E42",
+        "E43",
+        "E44",
+        "E45",
+        "E46",
+        "E47",
+        "E49",
+        "E50",
+        "E53",
+        "E54",
+        "E55",
+        "E56",
+        "E57",
+        "E58",
+        "E59",
+        "E60",
+        "E61",
+        "E62",
+        "E63",
+        "E64",
+        "E65",
+        "E66",
+        "E67",
+        "E68",
+        "E69",
+        "E70",
+        "E71",
+        "E72",
+        "E73",
+        "E74",
+        "E75",
+        "E76",
+        "E77",
+        "E78",
+        "E79",
+        "E80",
+        "E81",
+        "E82",
+        "E83",
+        "E84",
+        "E85",
+        "E86",
+        "E87",
+        "E88",
+        "E89",
+        "E90"
+      ],
+      "lean": "statements/R2.lean",
+      "oracle_sources": [
+        "oracle/recorded/w1/RecordedOracle.java"
+      ]
+    }
+  }
+}

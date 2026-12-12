@@ -232,8 +232,8 @@ public final class RecordedOracle implements architect.harness.Oracle {{
 
 
 LEAN_CASE_LIMIT = 4096          # elements of a string or array argument a Lean case states in full
-CASE_BYTES = 16384              # a recorded case with its scripts, as JSON
-CASES_PER_ENTRY = 400
+CASE_BYTES = 8192               # a recorded case with its scripts, as JSON
+CASES_PER_ENTRY = 150
 
 
 def _hexunits(s):

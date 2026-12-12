@@ -1,0 +1,67 @@
+{
+  "_doc": "Commons Codec 1.4's design as packages already intend it: core interfaces and exceptions, binary codecs (Base64 and its streams, Hex, BinaryCodec), digests on top of binary, phonetic encoders, and the RFC 1522 / URL / quoted-printable codecs on top of binary. Budgets default to no worse than 1.4 on every measure; pure digit and table functions are proved in Lean (G4).",
+  "adequacy_sample": 150,
+  "min_kill": 0.85,
+  "min_oracle_kill": 0.6,
+  "modules": {
+    "binary": {
+      "classes": [
+        "org.apache.commons.codec.binary.*"
+      ],
+      "may_use": [
+        "core"
+      ]
+    },
+    "core": {
+      "classes": [
+        "org.apache.commons.codec.*Encoder",
+        "org.apache.commons.codec.*Decoder",
+        "org.apache.commons.codec.*Exception",
+        "org.apache.commons.codec.CharEncoding",
+        "org.apache.commons.codec.StringEncoderComparator",
+        "org.apache.commons.codec.Encoder",
+        "org.apache.commons.codec.Decoder"
+      ]
+    },
+    "digest": {
+      "classes": [
+        "org.apache.commons.codec.digest.*"
+      ],
+      "may_use": [
+        "core",
+        "binary"
+      ]
+    },
+    "language": {
+      "classes": [
+        "org.apache.commons.codec.language.*"
+      ],
+      "may_use": [
+        "core"
+      ]
+    },
+    "net": {
+      "classes": [
+        "org.apache.commons.codec.net.*"
+      ],
+      "may_use": [
+        "core",
+        "binary"
+      ]
+    }
+  },
+  "rounds": 4,
+  "test_libs": [
+    {
+      "sha256": "59721f0805e223d84b90677887d9ff567dc534d7c502ca903c0c2b17f05c116a",
+      "url": "https://repo1.maven.org/maven2/junit/junit/4.12/junit-4.12.jar"
+    },
+    {
+      "sha256": "66fdef91e9739348df7a096aa384a5685f4e875584cce89386a7a47251c4d8e9",
+      "url": "https://repo1.maven.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar"
+    }
+  ],
+  "unsupported": {
+    "NullPointerException message text": "the JVM's helpful NPE text names different variables"
+  }
+}

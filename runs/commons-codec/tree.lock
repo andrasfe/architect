@@ -1,0 +1,536 @@
+{
+  "format": 2,
+  "hybrid": 6,
+  "nodes": {
+    "N0": {
+      "contract": {
+        "kind": "root",
+        "statements": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ]
+      },
+      "glue": {
+        "classes": [],
+        "rewrites": {
+          "org.apache.commons.codec.binary.Hex": {
+            "public static byte[] decodeHex(char[] data) throws DecoderException": "int len = data.length;\n        if ((len & 0x01) != 0) {\n            throw new DecoderException(\"Odd number of characters.\");\n        }\n        byte[] out = new byte[len >> 1];\n        for (int j = 0; j < len; j++) {\n            char ch = data[j];\n            int d = HexDigits.value(ch);\n            if (d == -2) {\n                d = Character.digit(ch, 16);\n            }\n            if (d == -1) {\n                throw new DecoderException(\"Illegal hexadecimal charcter \" + ch + \" at index \" + j);\n            }\n            out[j >> 1] = (byte) ((j & 1) == 0 ? d << 4 : out[j >> 1] | d);\n        }\n        return out;",
+            "public static char[] encodeHex(byte[] data)": "char[] out = new char[data.length << 1];\n        for (int i = 0; i < data.length; i++) {\n            out[2 * i] = (char) HexDigits.lower((data[i] >> 4) & 0x0F);\n            out[2 * i + 1] = (char) HexDigits.lower(data[i] & 0x0F);\n        }\n        return out;"
+          }
+        },
+        "source_digests": {},
+        "sources": []
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.codec.StringEncoderComparator.compare(Ljava/lang/Object;Ljava/lang/Object;)I",
+        "org.apache.commons.codec.binary.Base64.decode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.binary.Base64.decode(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.Base64.decode([B)[B",
+        "org.apache.commons.codec.binary.Base64.decodeBase64(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.Base64.decodeBase64([B)[B",
+        "org.apache.commons.codec.binary.Base64.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.binary.Base64.encode([B)[B",
+        "org.apache.commons.codec.binary.Base64.encodeBase64([B)[B",
+        "org.apache.commons.codec.binary.Base64.encodeBase64([BZ)[B",
+        "org.apache.commons.codec.binary.Base64.encodeBase64([BZZI)[B",
+        "org.apache.commons.codec.binary.Base64.encodeBase64Chunked([B)[B",
+        "org.apache.commons.codec.binary.Base64.encodeBase64String([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.Base64.encodeBase64URLSafe([B)[B",
+        "org.apache.commons.codec.binary.Base64.encodeBase64URLSafeString([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.Base64.encodeInteger(Ljava/math/BigInteger;)[B",
+        "org.apache.commons.codec.binary.Base64.encodeToString([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.Base64.isArrayByteBase64([B)Z",
+        "org.apache.commons.codec.binary.Base64.isUrlSafe()Z",
+        "org.apache.commons.codec.binary.Base64InputStream.markSupported()Z",
+        "org.apache.commons.codec.binary.Base64InputStream.read()I",
+        "org.apache.commons.codec.binary.Base64InputStream.read([BII)I",
+        "org.apache.commons.codec.binary.Base64OutputStream.close()V",
+        "org.apache.commons.codec.binary.Base64OutputStream.flush()V",
+        "org.apache.commons.codec.binary.Base64OutputStream.write(I)V",
+        "org.apache.commons.codec.binary.Base64OutputStream.write([BII)V",
+        "org.apache.commons.codec.binary.BinaryCodec.decode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.binary.BinaryCodec.decode([B)[B",
+        "org.apache.commons.codec.binary.BinaryCodec.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.binary.BinaryCodec.encode([B)[B",
+        "org.apache.commons.codec.binary.BinaryCodec.fromAscii([B)[B",
+        "org.apache.commons.codec.binary.BinaryCodec.fromAscii([C)[B",
+        "org.apache.commons.codec.binary.BinaryCodec.toAsciiBytes([B)[B",
+        "org.apache.commons.codec.binary.BinaryCodec.toAsciiChars([B)[C",
+        "org.apache.commons.codec.binary.BinaryCodec.toAsciiString([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.BinaryCodec.toByteArray(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.Hex.decode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.binary.Hex.decode([B)[B",
+        "org.apache.commons.codec.binary.Hex.decodeHex([C)[B",
+        "org.apache.commons.codec.binary.Hex.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.binary.Hex.encode([B)[B",
+        "org.apache.commons.codec.binary.Hex.encodeHex([B)[C",
+        "org.apache.commons.codec.binary.Hex.encodeHex([BZ)[C",
+        "org.apache.commons.codec.binary.Hex.encodeHexString([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.Hex.getCharsetName()Ljava/lang/String;",
+        "org.apache.commons.codec.binary.StringUtils.getBytesIso8859_1(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.StringUtils.getBytesUnchecked(Ljava/lang/String;Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.StringUtils.getBytesUsAscii(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.StringUtils.getBytesUtf16(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.StringUtils.getBytesUtf16Be(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.StringUtils.getBytesUtf16Le(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.StringUtils.getBytesUtf8(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.StringUtils.newString([BLjava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.StringUtils.newStringIso8859_1([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.StringUtils.newStringUsAscii([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.StringUtils.newStringUtf16([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.StringUtils.newStringUtf16Be([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.StringUtils.newStringUtf16Le([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.StringUtils.newStringUtf8([B)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.md5([B)[B",
+        "org.apache.commons.codec.digest.DigestUtils.md5Hex(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.md5Hex([B)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.sha256Hex(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.sha256Hex([B)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.sha384Hex(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.sha384Hex([B)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.sha512Hex(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.sha512Hex([B)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.shaHex(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.shaHex([B)Ljava/lang/String;",
+        "org.apache.commons.codec.language.Caverphone.caverphone(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.language.Caverphone.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.language.Caverphone.encode(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.language.Caverphone.isCaverphoneEqual(Ljava/lang/String;Ljava/lang/String;)Z",
+        "org.apache.commons.codec.language.DoubleMetaphone.doubleMetaphone(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.language.DoubleMetaphone.doubleMetaphone(Ljava/lang/String;Z)Ljava/lang/String;",
+        "org.apache.commons.codec.language.DoubleMetaphone.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.language.DoubleMetaphone.encode(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.language.DoubleMetaphone.getMaxCodeLen()I",
+        "org.apache.commons.codec.language.DoubleMetaphone.isDoubleMetaphoneEqual(Ljava/lang/String;Ljava/lang/String;)Z",
+        "org.apache.commons.codec.language.DoubleMetaphone.isDoubleMetaphoneEqual(Ljava/lang/String;Ljava/lang/String;Z)Z",
+        "org.apache.commons.codec.language.DoubleMetaphone.setMaxCodeLen(I)V",
+        "org.apache.commons.codec.language.Metaphone.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.language.Metaphone.encode(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.language.Metaphone.isMetaphoneEqual(Ljava/lang/String;Ljava/lang/String;)Z",
+        "org.apache.commons.codec.language.Metaphone.metaphone(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.language.Metaphone.setMaxCodeLen(I)V",
+        "org.apache.commons.codec.language.RefinedSoundex.difference(Ljava/lang/String;Ljava/lang/String;)I",
+        "org.apache.commons.codec.language.RefinedSoundex.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.language.RefinedSoundex.encode(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.language.RefinedSoundex.soundex(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.language.Soundex.difference(Ljava/lang/String;Ljava/lang/String;)I",
+        "org.apache.commons.codec.language.Soundex.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.language.Soundex.encode(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.language.Soundex.getMaxLength()I",
+        "org.apache.commons.codec.language.Soundex.setMaxLength(I)V",
+        "org.apache.commons.codec.language.Soundex.soundex(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.BCodec.decode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.net.BCodec.decode(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.BCodec.doDecoding([B)[B",
+        "org.apache.commons.codec.net.BCodec.doEncoding([B)[B",
+        "org.apache.commons.codec.net.BCodec.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.net.BCodec.encode(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.BCodec.encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.QCodec.decode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.net.QCodec.decode(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.QCodec.doDecoding([B)[B",
+        "org.apache.commons.codec.net.QCodec.doEncoding([B)[B",
+        "org.apache.commons.codec.net.QCodec.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.net.QCodec.encode(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.QCodec.encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.QCodec.isEncodeBlanks()Z",
+        "org.apache.commons.codec.net.QCodec.setEncodeBlanks(Z)V",
+        "org.apache.commons.codec.net.QuotedPrintableCodec.decode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.net.QuotedPrintableCodec.decode(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.QuotedPrintableCodec.decode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.QuotedPrintableCodec.decodeQuotedPrintable([B)[B",
+        "org.apache.commons.codec.net.QuotedPrintableCodec.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.net.QuotedPrintableCodec.encode(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.QuotedPrintableCodec.encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.QuotedPrintableCodec.encode([B)[B",
+        "org.apache.commons.codec.net.QuotedPrintableCodec.encodeQuotedPrintable(Ljava/util/BitSet;[B)[B",
+        "org.apache.commons.codec.net.URLCodec.decode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.net.URLCodec.decode(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.URLCodec.decode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.URLCodec.decode([B)[B",
+        "org.apache.commons.codec.net.URLCodec.decodeUrl([B)[B",
+        "org.apache.commons.codec.net.URLCodec.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.net.URLCodec.encode(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.URLCodec.encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.URLCodec.encode([B)[B",
+        "org.apache.commons.codec.net.URLCodec.encodeUrl(Ljava/util/BitSet;[B)[B",
+        "org.apache.commons.codec.net.URLCodec.getDefaultCharset()Ljava/lang/String;",
+        "org.apache.commons.codec.net.URLCodec.getEncoding()Ljava/lang/String;"
+      ],
+      "parent": null,
+      "split": {
+        "children": [
+          "N1",
+          "N2",
+          "N3",
+          "N4",
+          "N5"
+        ],
+        "digest": "0c3e6b422eae2a697c60093e1513b1f9603571909b0646ec0452016b6f19e0bc",
+        "proposal": "nodes/N0/records/4c2b36125423fb24"
+      },
+      "status": "frozen"
+    },
+    "N1": {
+      "contract": {
+        "cases": "nodes/N1/contract/contracts/hex_digits.cases.json",
+        "check_digest": "ddfaa960e6bf99c107e11068e1becd9deeba1f7f28d5f540fd0300457a7c4340",
+        "depends": [],
+        "digest": "54ed31885c190629fae702a1fa55a2d8bd4ea847eb9c26026db8548dac7e2e21",
+        "kind": "child",
+        "lean": "nodes/N1/contract/contracts/HexDigits.lean",
+        "oracle_class": "org.apache.commons.codec.binary.HexChildOracle",
+        "oracle_sources": [
+          "nodes/N1/contract/contracts/HexChildOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.codec.binary.HexDigits"
+        ],
+        "kind": "direct",
+        "proof": [
+          "nodes/N1/proof/witness/HexDigitsProof.lean"
+        ],
+        "source_digests": {
+          "nodes/N1/impl/witness/HexDigits.java": "0651114ac4f9b90a1d369a1a9b4207cbffc80008ec77403fd37dc3bbb419bb14"
+        },
+        "sources": [
+          "nodes/N1/impl/witness/HexDigits.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.codec.binary.HexDigits.value(I)I",
+        "org.apache.commons.codec.binary.HexDigits.lower(I)I"
+      ],
+      "parent": "N0",
+      "status": "leaf"
+    },
+    "N2": {
+      "contract": {
+        "cases": "harvest/waves/W1/cases.json",
+        "check_digest": "7724dc711dde1372b95640e2a77f8f3da0fbf6fbb395a16f08571638c0443abd",
+        "depends": [],
+        "digest": "82c0b2d3bd477c9c37a24af943e7097be6e60da21a792a63cca4cf8f9319fa14",
+        "kind": "child",
+        "lean": "harvest/waves/W1/statements/R2.lean",
+        "oracle_class": "recorded.w1.RecordedOracle",
+        "oracle_sources": [
+          "harvest/waves/W1/oracle/recorded/w1/RecordedOracle.java"
+        ],
+        "statements": [
+          "R2"
+        ]
+      },
+      "extension": [
+        "R2"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "static:org.apache.commons.codec.binary.Base64.CHUNK_SEPARATOR",
+          "static:org.apache.commons.codec.binary.Base64.DECODE_TABLE",
+          "static:org.apache.commons.codec.binary.Base64.STANDARD_ENCODE_TABLE",
+          "static:org.apache.commons.codec.binary.Base64.URL_SAFE_ENCODE_TABLE",
+          "static:org.apache.commons.codec.binary.BinaryCodec.BITS",
+          "static:org.apache.commons.codec.binary.Hex.DIGITS_LOWER",
+          "static:org.apache.commons.codec.binary.Hex.DIGITS_UPPER"
+        ],
+        "network": [],
+        "version": "concern-scan-4"
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.codec.binary.Base64.decode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.binary.Base64.decode(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.Base64.decode([B)[B",
+        "org.apache.commons.codec.binary.Base64.decodeBase64(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.Base64.decodeBase64([B)[B",
+        "org.apache.commons.codec.binary.Base64.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.binary.Base64.encode([B)[B",
+        "org.apache.commons.codec.binary.Base64.encodeBase64([B)[B",
+        "org.apache.commons.codec.binary.Base64.encodeBase64([BZ)[B",
+        "org.apache.commons.codec.binary.Base64.encodeBase64([BZZI)[B",
+        "org.apache.commons.codec.binary.Base64.encodeBase64Chunked([B)[B",
+        "org.apache.commons.codec.binary.Base64.encodeBase64String([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.Base64.encodeBase64URLSafe([B)[B",
+        "org.apache.commons.codec.binary.Base64.encodeBase64URLSafeString([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.Base64.encodeInteger(Ljava/math/BigInteger;)[B",
+        "org.apache.commons.codec.binary.Base64.encodeToString([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.Base64.isArrayByteBase64([B)Z",
+        "org.apache.commons.codec.binary.Base64.isUrlSafe()Z",
+        "org.apache.commons.codec.binary.Base64InputStream.markSupported()Z",
+        "org.apache.commons.codec.binary.Base64InputStream.read()I",
+        "org.apache.commons.codec.binary.Base64InputStream.read([BII)I",
+        "org.apache.commons.codec.binary.Base64OutputStream.close()V",
+        "org.apache.commons.codec.binary.Base64OutputStream.flush()V",
+        "org.apache.commons.codec.binary.Base64OutputStream.write(I)V",
+        "org.apache.commons.codec.binary.Base64OutputStream.write([BII)V",
+        "org.apache.commons.codec.binary.BinaryCodec.decode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.binary.BinaryCodec.decode([B)[B",
+        "org.apache.commons.codec.binary.BinaryCodec.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.binary.BinaryCodec.encode([B)[B",
+        "org.apache.commons.codec.binary.BinaryCodec.fromAscii([B)[B",
+        "org.apache.commons.codec.binary.BinaryCodec.fromAscii([C)[B",
+        "org.apache.commons.codec.binary.BinaryCodec.toAsciiBytes([B)[B",
+        "org.apache.commons.codec.binary.BinaryCodec.toAsciiChars([B)[C",
+        "org.apache.commons.codec.binary.BinaryCodec.toAsciiString([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.BinaryCodec.toByteArray(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.Hex.decode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.binary.Hex.decode([B)[B",
+        "org.apache.commons.codec.binary.Hex.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.binary.Hex.encode([B)[B",
+        "org.apache.commons.codec.binary.Hex.encodeHex([BZ)[C",
+        "org.apache.commons.codec.binary.Hex.encodeHexString([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.Hex.getCharsetName()Ljava/lang/String;",
+        "org.apache.commons.codec.binary.StringUtils.getBytesIso8859_1(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.StringUtils.getBytesUnchecked(Ljava/lang/String;Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.StringUtils.getBytesUsAscii(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.StringUtils.getBytesUtf16(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.StringUtils.getBytesUtf16Be(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.StringUtils.getBytesUtf16Le(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.StringUtils.getBytesUtf8(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.binary.StringUtils.newString([BLjava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.StringUtils.newStringIso8859_1([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.StringUtils.newStringUsAscii([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.StringUtils.newStringUtf16([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.StringUtils.newStringUtf16Be([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.StringUtils.newStringUtf16Le([B)Ljava/lang/String;",
+        "org.apache.commons.codec.binary.StringUtils.newStringUtf8([B)Ljava/lang/String;"
+      ],
+      "parent": "N0",
+      "status": "open"
+    },
+    "N3": {
+      "contract": {
+        "cases": "harvest/waves/W2/cases.json",
+        "check_digest": "07f19749d89d4f623c8d7e493ea753b390a77025a2a69c666ec39cb0afd541be",
+        "depends": [],
+        "digest": "596256c30842799f0758ffaa5acf8a4f49d4f5d69ace2b53cf8b0580fab8ad78",
+        "kind": "child",
+        "lean": "harvest/waves/W2/statements/R3.lean",
+        "oracle_class": "recorded.w2.RecordedOracle",
+        "oracle_sources": [
+          "harvest/waves/W2/oracle/recorded/w2/RecordedOracle.java"
+        ],
+        "statements": [
+          "R3"
+        ]
+      },
+      "extension": [
+        "R3"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "static:org.apache.commons.codec.binary.Base64.CHUNK_SEPARATOR",
+          "static:org.apache.commons.codec.binary.Base64.DECODE_TABLE",
+          "static:org.apache.commons.codec.binary.Base64.STANDARD_ENCODE_TABLE",
+          "static:org.apache.commons.codec.binary.Base64.URL_SAFE_ENCODE_TABLE",
+          "static:org.apache.commons.codec.language.DoubleMetaphone.ES_EP_EB_EL_EY_IB_IL_IN_IE_EI_ER",
+          "static:org.apache.commons.codec.language.DoubleMetaphone.L_R_N_M_B_H_F_V_W_SPACE",
+          "static:org.apache.commons.codec.language.DoubleMetaphone.L_T_K_S_N_M_B_Z",
+          "static:org.apache.commons.codec.language.DoubleMetaphone.SILENT_START",
+          "static:org.apache.commons.codec.language.RefinedSoundex.US_ENGLISH_MAPPING",
+          "static:org.apache.commons.codec.language.Soundex.US_ENGLISH_MAPPING",
+          "static:org.apache.commons.codec.net.QCodec.PRINTABLE_CHARS",
+          "static:org.apache.commons.codec.net.QuotedPrintableCodec.PRINTABLE_CHARS",
+          "static:org.apache.commons.codec.net.URLCodec.ESCAPE_CHAR",
+          "static:org.apache.commons.codec.net.URLCodec.WWW_FORM_URL"
+        ],
+        "network": [],
+        "version": "concern-scan-4"
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.codec.language.Caverphone.caverphone(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.language.Caverphone.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.language.Caverphone.encode(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.language.Caverphone.isCaverphoneEqual(Ljava/lang/String;Ljava/lang/String;)Z",
+        "org.apache.commons.codec.language.DoubleMetaphone.doubleMetaphone(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.language.DoubleMetaphone.doubleMetaphone(Ljava/lang/String;Z)Ljava/lang/String;",
+        "org.apache.commons.codec.language.DoubleMetaphone.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.language.DoubleMetaphone.encode(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.language.DoubleMetaphone.getMaxCodeLen()I",
+        "org.apache.commons.codec.language.DoubleMetaphone.isDoubleMetaphoneEqual(Ljava/lang/String;Ljava/lang/String;)Z",
+        "org.apache.commons.codec.language.DoubleMetaphone.isDoubleMetaphoneEqual(Ljava/lang/String;Ljava/lang/String;Z)Z",
+        "org.apache.commons.codec.language.DoubleMetaphone.setMaxCodeLen(I)V",
+        "org.apache.commons.codec.language.Metaphone.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.language.Metaphone.encode(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.language.Metaphone.isMetaphoneEqual(Ljava/lang/String;Ljava/lang/String;)Z",
+        "org.apache.commons.codec.language.Metaphone.metaphone(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.language.Metaphone.setMaxCodeLen(I)V",
+        "org.apache.commons.codec.language.RefinedSoundex.difference(Ljava/lang/String;Ljava/lang/String;)I",
+        "org.apache.commons.codec.language.RefinedSoundex.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.language.RefinedSoundex.encode(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.language.RefinedSoundex.soundex(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.language.Soundex.difference(Ljava/lang/String;Ljava/lang/String;)I",
+        "org.apache.commons.codec.language.Soundex.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.language.Soundex.encode(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.language.Soundex.getMaxLength()I",
+        "org.apache.commons.codec.language.Soundex.setMaxLength(I)V",
+        "org.apache.commons.codec.language.Soundex.soundex(Ljava/lang/String;)Ljava/lang/String;"
+      ],
+      "parent": "N0",
+      "status": "open"
+    },
+    "N4": {
+      "contract": {
+        "cases": "harvest/waves/W3/cases.json",
+        "check_digest": "b5e0ec532cf7bfa374a3c4e87d5bac47b5d543019ecbfd3e00cce93ea69839b8",
+        "depends": [],
+        "digest": "c2b889f01e0115ca08a59da1eea0c78457f40e923b392e672acf7d3072f4a5e3",
+        "kind": "child",
+        "lean": "harvest/waves/W3/statements/R4.lean",
+        "oracle_class": "recorded.w3.RecordedOracle",
+        "oracle_sources": [
+          "harvest/waves/W3/oracle/recorded/w3/RecordedOracle.java"
+        ],
+        "statements": [
+          "R4"
+        ]
+      },
+      "extension": [
+        "R4"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "static:org.apache.commons.codec.binary.Base64.CHUNK_SEPARATOR",
+          "static:org.apache.commons.codec.binary.Base64.DECODE_TABLE",
+          "static:org.apache.commons.codec.binary.Base64.STANDARD_ENCODE_TABLE",
+          "static:org.apache.commons.codec.binary.Base64.URL_SAFE_ENCODE_TABLE",
+          "static:org.apache.commons.codec.language.RefinedSoundex.US_ENGLISH_MAPPING",
+          "static:org.apache.commons.codec.language.Soundex.US_ENGLISH_MAPPING",
+          "static:org.apache.commons.codec.net.QCodec.PRINTABLE_CHARS",
+          "static:org.apache.commons.codec.net.QuotedPrintableCodec.PRINTABLE_CHARS",
+          "static:org.apache.commons.codec.net.URLCodec.ESCAPE_CHAR",
+          "static:org.apache.commons.codec.net.URLCodec.WWW_FORM_URL"
+        ],
+        "network": [],
+        "version": "concern-scan-4"
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.codec.net.BCodec.decode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.net.BCodec.decode(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.BCodec.doDecoding([B)[B",
+        "org.apache.commons.codec.net.BCodec.doEncoding([B)[B",
+        "org.apache.commons.codec.net.BCodec.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.net.BCodec.encode(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.BCodec.encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.QCodec.decode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.net.QCodec.decode(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.QCodec.doDecoding([B)[B",
+        "org.apache.commons.codec.net.QCodec.doEncoding([B)[B",
+        "org.apache.commons.codec.net.QCodec.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.net.QCodec.encode(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.QCodec.encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.QCodec.isEncodeBlanks()Z",
+        "org.apache.commons.codec.net.QCodec.setEncodeBlanks(Z)V",
+        "org.apache.commons.codec.net.QuotedPrintableCodec.decode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.net.QuotedPrintableCodec.decode(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.QuotedPrintableCodec.decode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.QuotedPrintableCodec.decodeQuotedPrintable([B)[B",
+        "org.apache.commons.codec.net.QuotedPrintableCodec.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.net.QuotedPrintableCodec.encode(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.QuotedPrintableCodec.encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.QuotedPrintableCodec.encode([B)[B",
+        "org.apache.commons.codec.net.QuotedPrintableCodec.encodeQuotedPrintable(Ljava/util/BitSet;[B)[B",
+        "org.apache.commons.codec.net.URLCodec.decode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.net.URLCodec.decode(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.URLCodec.decode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.URLCodec.decode([B)[B",
+        "org.apache.commons.codec.net.URLCodec.decodeUrl([B)[B",
+        "org.apache.commons.codec.net.URLCodec.encode(Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.codec.net.URLCodec.encode(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.URLCodec.encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.net.URLCodec.encode([B)[B",
+        "org.apache.commons.codec.net.URLCodec.encodeUrl(Ljava/util/BitSet;[B)[B",
+        "org.apache.commons.codec.net.URLCodec.getDefaultCharset()Ljava/lang/String;",
+        "org.apache.commons.codec.net.URLCodec.getEncoding()Ljava/lang/String;"
+      ],
+      "parent": "N0",
+      "status": "open"
+    },
+    "N5": {
+      "contract": {
+        "cases": "harvest/waves/W4/cases.json",
+        "check_digest": "651e1162ef6942bacb91e4c0e85b6d2ab79db6fa752f833eec154cec8cadf95f",
+        "depends": [],
+        "digest": "934a33035ca1d845af159c0dbec118d44f7ee5927bbd7e9bd77df96b5536320c",
+        "kind": "child",
+        "lean": "harvest/waves/W4/statements/R5.lean",
+        "oracle_class": "recorded.w4.RecordedOracle",
+        "oracle_sources": [
+          "harvest/waves/W4/oracle/recorded/w4/RecordedOracle.java"
+        ],
+        "statements": [
+          "R5"
+        ]
+      },
+      "extension": [
+        "R5"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "static:org.apache.commons.codec.binary.Base64.CHUNK_SEPARATOR",
+          "static:org.apache.commons.codec.binary.Base64.DECODE_TABLE",
+          "static:org.apache.commons.codec.binary.Base64.STANDARD_ENCODE_TABLE",
+          "static:org.apache.commons.codec.binary.Base64.URL_SAFE_ENCODE_TABLE",
+          "static:org.apache.commons.codec.language.DoubleMetaphone.ES_EP_EB_EL_EY_IB_IL_IN_IE_EI_ER",
+          "static:org.apache.commons.codec.language.DoubleMetaphone.L_R_N_M_B_H_F_V_W_SPACE",
+          "static:org.apache.commons.codec.language.DoubleMetaphone.L_T_K_S_N_M_B_Z",
+          "static:org.apache.commons.codec.language.DoubleMetaphone.SILENT_START",
+          "static:org.apache.commons.codec.language.RefinedSoundex.US_ENGLISH_MAPPING",
+          "static:org.apache.commons.codec.language.Soundex.US_ENGLISH_MAPPING",
+          "static:org.apache.commons.codec.net.QCodec.PRINTABLE_CHARS",
+          "static:org.apache.commons.codec.net.QuotedPrintableCodec.PRINTABLE_CHARS",
+          "static:org.apache.commons.codec.net.URLCodec.ESCAPE_CHAR",
+          "static:org.apache.commons.codec.net.URLCodec.WWW_FORM_URL"
+        ],
+        "network": [],
+        "version": "concern-scan-4"
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.codec.StringEncoderComparator.compare(Ljava/lang/Object;Ljava/lang/Object;)I",
+        "org.apache.commons.codec.digest.DigestUtils.md5([B)[B",
+        "org.apache.commons.codec.digest.DigestUtils.md5Hex(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.md5Hex([B)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.sha256Hex(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.sha256Hex([B)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.sha384Hex(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.sha384Hex([B)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.sha512Hex(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.sha512Hex([B)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.shaHex(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.shaHex([B)Ljava/lang/String;"
+      ],
+      "parent": "N0",
+      "status": "open"
+    }
+  },
+  "seed": 20261212
+}
