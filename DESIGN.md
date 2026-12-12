@@ -3309,7 +3309,7 @@ converted `JVM.Method`. It then compiles the contract (as module `Contract`), th
 check:
 
 The check does not trust the compiled proof, and does not parse anything it wrote. It is a
-separate Lean program of architect's (`lean/Kcheck.lean`, run with `lean --run`). It imports the
+separate Lean program of architect's (`architect/Kcheck.lean`, run with `lean --run`). It imports the
 compiled modules without running any of their code (no environment extensions, no
 initialisers), and sends every constant the proof's modules declare to the kernel again, on top
 of what the proof is checked against (converted code, table, contract, ArchLib). Only then does
@@ -3331,9 +3331,24 @@ code while the proof compiles. Four reviews found the holes these close: a proof
 `Stmt`/`Code`, depends shadowing, `#eval` rewriting the check, `notation` standing in for
 `Stmt.body`, a character literal `'"'` and a raw string `r"\"` that made a naive reader skip
 code, and a registered elaborator that added `Proof.holds` without the kernel (the kernel check
-rejects that one even with the textual rule switched off). What is left: the textual rule is the
-only thing that stops code from running while a proof compiles; this machine has no sandbox
-(bwrap) to run Lean in.
+rejects that one even with the textual rule switched off). A fifth review ran code at compile
+time with `1#eval` (a #-command glued to a word) and `decide +native`, and a sixth with a
+`simproc` and `type_of%`. A list of forbidden words is never complete, so the rule is now a list
+of allowed ones: architect asks Lean, with the trusted modules loaded, for every syntax word it
+knows (every token, and the first word of every command, term and tactic parser:
+`architect/Syntax.lean`), and a statement or proof may use only those on `gates.SYNTAX_ALLOWED`
+(declarations, `open`/`namespace`, terms such as `fun`/`let`/`if`/`match`, and about forty
+ordinary tactics such as `simp`, `omega`, `decide`, `cases`, `arun`). The forbidden-word rule
+stays in front of it (`native`, names starting `unsafe` or `dbg`, any `#word`, attributes,
+`Lean`, `IO`). Lean itself runs in a sandbox where the machine allows it (root with mount and
+pid namespaces): every mount is remounted read-only and checked to be so, except the directory
+Lean writes, there is no network, and Lean runs with no capabilities, so it cannot remount. The
+compiled model, ArchLib, the trusted modules and the kernel check must be unchanged after the
+proof compiles, and no module may appear beside them. What is left: where the machine has no
+mount namespaces (a CI runner without root), Lean runs without the sandbox and the allowed-word
+list is the only guard against code running at compile time; inside the sandbox, a Unix socket
+on a read-only file system can still be connected to. Neither can fake a proof: the kernel check
+runs none of the proof's code.
 
 A split's `direct` witness is new code that is a leaf at once, so it may carry the same
 `"proof"` (in `witness`); the split is then rejected at **prove** if the proof fails, and the

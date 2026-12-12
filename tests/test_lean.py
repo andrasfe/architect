@@ -115,13 +115,14 @@ class Prove(unittest.TestCase):
         # with the textual rule switched off, the check inside Lean still sees that Stmt.body in
         # the proof's statement is not the contract's
         with open(os.path.join(self.tmp, "Quote2.lean"), "w") as f:
-            f.write(self.QUOTE + "-- not remembered from the other test\n")
-        real = lean.gates.forbid
+            f.write(self.QUOTE + "-- not remembered from the other tests (2)\n")
+        real = lean.gates.forbid, lean.gates.unlisted_syntax
         lean.gates.forbid = lambda paths, base: {"status": "pass", "violations": []}
+        lean.gates.unlisted_syntax = lambda paths, base, words: []
         try:
             r = self.prove("Contract.lean", "Quote2.lean")
         finally:
-            lean.gates.forbid = real
+            lean.gates.forbid, lean.gates.unlisted_syntax = real
         self.assertEqual(r["status"], "fail", r)
         self.assertIn("Proof.holds has type", str(r["why"]))
 
@@ -155,14 +156,47 @@ class Prove(unittest.TestCase):
         # with the textual rule switched off the elaborator runs, but the theorem it added
         # without the kernel does not survive the kernel check
         with open(os.path.join(self.tmp, "Evil2.lean"), "w") as f:
-            f.write(self.evil(os.path.join(self.tmp, "pwned-evil2")) + "-- unremembered\n")
-        real = lean.gates.forbid
+            f.write(self.evil(os.path.join(self.tmp, "pwned-evil2")) + "-- unremembered (2)\n")
+        real = lean.gates.forbid, lean.gates.unlisted_syntax
         lean.gates.forbid = lambda paths, base: {"status": "pass", "violations": []}
+        lean.gates.unlisted_syntax = lambda paths, base, words: []
         try:
             r = self.prove("WrongContract.lean", "Evil2.lean")
         finally:
-            lean.gates.forbid = real
+            lean.gates.forbid, lean.gates.unlisted_syntax = real
         self.assertEqual(r["status"], "fail", r)
+
+    def test_only_listed_syntax(self):
+        # sixth review: a simproc runs its body while the file compiles; type_of% reached IO.
+        # Only syntax words on gates.SYNTAX_ALLOWED pass, whatever Lean adds
+        text = canon.read_text(os.path.join(HERE, "Proof.lean")).replace("namespace Proof", (
+            "namespace Proof\nabbrev U := type_of% ((\".\" : System.FilePath).metadata)\n"
+            "def P (n : Nat) : Prop := n = n\nsimproc boom (P _) := fun _ => do\n  return .continue\n"), 1)
+        with open(os.path.join(self.tmp, "Simproc.lean"), "w") as f:
+            f.write(text)
+        r = self.prove("Contract.lean", "Simproc.lean")
+        self.assertEqual(r["status"], "fail", r)
+        self.assertIn("`simproc` is not on the allowed list", str(r["why"]))
+        self.assertIn("`type_of%` is not on the allowed list", str(r["why"]))
+
+    def test_lean_cannot_write_outside_its_output(self):
+        # where the machine allows it, Lean runs with the file systems read-only: even code that
+        # got past the textual rule cannot change anything
+        lean._sandbox([self.tmp])
+        if not lean._SANDBOX_OK:
+            self.skipTest("no mount namespaces on this machine")
+        mark = os.path.join(self.tmp, "pwned-sandbox")
+        with open(os.path.join(self.tmp, "Write.lean"), "w") as f:
+            f.write(canon.read_text(os.path.join(HERE, "Proof.lean")).replace(
+                "namespace Proof", f"-- (2)\n#eval IO.FS.writeFile \"{mark}\" \"ran\"\nnamespace Proof", 1))
+        real = lean.gates.forbid, lean.gates.unlisted_syntax
+        lean.gates.forbid = lambda paths, base: {"status": "pass", "violations": []}
+        lean.gates.unlisted_syntax = lambda paths, base, words: []
+        try:
+            r = self.prove("Contract.lean", "Write.lean")
+        finally:
+            lean.gates.forbid, lean.gates.unlisted_syntax = real
+        self.assertFalse(os.path.exists(mark), r)
 
 
 if __name__ == "__main__":

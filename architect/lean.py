@@ -37,7 +37,8 @@ BODY_TYPE = "Architect.World → JVM.Heap → Prop"
 TIMEOUT = int(os.environ.get("ARCHITECT_LEAN_SECONDS", "1800"))
 # memos follow the checker's own code and the trust rule it applies (gates.forbid)
 CODE = canon.digest_obj([canon.sha256_file(os.path.abspath(__file__)), canon.sha256_file(gates.__file__),
-                         canon.sha256_file(os.path.join(LIB_DIR, "Kcheck.lean"))])[:12]
+                         canon.sha256_file(os.path.join(os.path.dirname(os.path.abspath(__file__)), "Syntax.lean")),
+                         canon.sha256_file(os.path.join(os.path.dirname(os.path.abspath(__file__)), "Kcheck.lean"))])[:12]
 # instructions whose operands are numbers the converter gives classes, methods or fields: a
 # method using one means something else in another program (DESIGN.md §3.2)
 ID_INSTRS = ("getstatic", "putstatic", "getfield", "putfield", "invokestatic", "invokespecial",
@@ -88,12 +89,67 @@ def _need():
     return jvm2lean.checkout_dir()
 
 
-def _run_lean(args, path, cwd):
-    env = {**os.environ, "LEAN_PATH": os.pathsep.join(path)}
+# Lean runs with every file system read-only except the directories it writes, and without
+# network, where this machine allows it (root with mount namespaces; not on every CI runner):
+# a statement or proof that found a way past the textual rule still cannot change anything
+_SANDBOX = r"""
+mount --make-rprivate / || exit 97
+awk '{print $5}' /proc/self/mountinfo | sort -u | while IFS= read -r m; do
+  p=$(printf '%b' "$m")
+  mount -o remount,bind,ro "$p" 2>/dev/null || mount -o remount,ro "$p" 2>/dev/null
+done
+while [ "$1" != "--" ]; do mount --bind "$1" "$1" && mount -o remount,bind,rw "$1" || exit 97; shift; done
+shift
+# every mount must now be read-only but the ones just made writable (the top mount at each
+# point: one shadowed by a later mount at the same point cannot be reached)
+awk '{o[$5] = $6} END {for (m in o) print m, o[m]}' /proc/self/mountinfo | while read -r m o; do
+  case ",$o," in *,ro,*) ;; *) grep -qxF "$m" "$W" || { echo "architect sandbox: $m stays writable" >&2; exit 97; } ;; esac
+done || exit 97
+exec setpriv --bounding-set=-all --inh-caps=-all --ambient-caps=-all --no-new-privs -- "$@"
+"""
+_SANDBOX_OK = None
+
+
+def _sandbox(writable):
+    global _SANDBOX_OK
+    pre = ["unshare", "--mount", "--net", "--pid", "--fork", "--mount-proc", "sh", "-c", _SANDBOX, "sandbox"]
+    if _SANDBOX_OK is None:
+        probe = tempfile.mkdtemp(prefix="architect-sandbox-")
+        try:
+            # inside: the writable dir is writable, its parent is not, and nothing can be remounted
+            r = subprocess.run(pre + [probe, "--", "sh", "-c",
+                                      f"touch {probe}/w && ! touch {os.path.dirname(probe)}/architect-ro-probe 2>/dev/null"
+                                      f" && ! mount -o remount,bind,rw / 2>/dev/null"],
+                               capture_output=True, timeout=60, env=(penv := _sandbox_env([probe]))) \
+                if shutil.which("unshare") and shutil.which("setpriv") else None
+            _SANDBOX_OK = bool(r and r.returncode == 0 and os.path.exists(os.path.join(probe, "w")))
+        except (OSError, subprocess.SubprocessError):
+            _SANDBOX_OK = False
+        finally:
+            shutil.rmtree(probe, ignore_errors=True)
+            if "penv" in locals():
+                os.unlink(penv["W"])
+    return pre + list(writable) + ["--"] if _SANDBOX_OK else []
+
+
+def _sandbox_env(writable):
+    """The sandbox script reads the writable mount points from a file named by $W."""
+    f = tempfile.NamedTemporaryFile("w", prefix="architect-sandbox-", suffix=".txt", delete=False)
+    f.write("".join(os.path.realpath(d) + "\n" for d in writable))
+    f.close()
+    return {**os.environ, "W": f.name}
+
+
+def _run_lean(args, path, cwd, writable=None):
+    writable = writable or [cwd]
+    env = {**_sandbox_env(writable), "LEAN_PATH": os.pathsep.join(path)}
     try:
-        r = subprocess.run([lean_bin()] + args, capture_output=True, text=True, cwd=cwd, env=env, timeout=TIMEOUT)
+        r = subprocess.run(_sandbox(writable) + [lean_bin()] + args, capture_output=True, text=True,
+                           cwd=cwd, env=env, timeout=TIMEOUT)
     except subprocess.TimeoutExpired:
         return 1, f"lean did not finish in {TIMEOUT} s"
+    finally:
+        os.unlink(env["W"])
     return r.returncode, (r.stdout + r.stderr)
 
 
@@ -103,7 +159,7 @@ def _compile(src_root, modules, out, path):
     for m in modules:
         os.makedirs(os.path.dirname(os.path.join(out, m)) or out, exist_ok=True)
         code, msg = _run_lean(["-o", os.path.join(out, m + ".olean"), os.path.join(src_root, m + ".lean")],
-                              path + [out], src_root)
+                              path + [out], src_root, [out])
         if code:
             return False, f"{m.replace('/', '.')}: " + _errors(msg)
     return True, ""
@@ -135,6 +191,28 @@ def library(cache):
         shutil.rmtree(out, ignore_errors=True)
         os.replace(work, out)
     return out
+
+
+SYNTAX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Syntax.lean")
+
+
+def syntax_words(cache, lib):
+    """Every syntax word Lean knows with the trusted modules loaded (architect/Syntax.lean):
+    tokens, and the first word of every parser of every category. Cached per library."""
+    memo = os.path.join(cache, "lean", "syntax", canon.digest_obj([lib, CODE, _version()])[:20] + ".json")
+    if os.path.exists(memo):
+        return set(canon.load(memo))
+    tmp = tempfile.mkdtemp(prefix="architect-syntax-")
+    try:
+        code, msg = _run_lean(["--run", SYNTAX, "ArchLib"], [_lean_root(), lib], tmp)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    words = sorted({l.split(" ")[-1] for l in msg.splitlines() if l.startswith(("token ", "lead ", "trail "))})
+    if code or len(words) < 300:
+        raise LeanError("cannot list Lean's syntax words:\n" + _errors(msg))
+    os.makedirs(os.path.dirname(memo), exist_ok=True)
+    canon.dump(memo, words)
+    return set(words)
 
 
 def _version():
@@ -211,9 +289,13 @@ def elaborate(cache, base, lean_rel, depends):
     memo = os.path.join(cache, "lean", "elaborate", key + ".json")
     if os.path.exists(memo):
         return canon.load(memo)
-    viol = gates.forbid([os.path.join(base, lean_rel)] + [os.path.join(base, d) for d in depends], base)
-    if viol["violations"]:
-        return {"status": "fail", "why": viol["violations"]}
+    files = [os.path.join(base, lean_rel)] + [os.path.join(base, d) for d in depends]
+    viol = gates.forbid(files, base)["violations"] + gates.unlisted_syntax(files, base, syntax_words(cache, lib))
+    if viol:
+        res = {"status": "fail", "why": viol}
+        os.makedirs(os.path.dirname(memo), exist_ok=True)
+        canon.dump(memo, res)
+        return res
     try:
         root, order = _stage(base, lean_rel, depends)
     except ValueError as e:
@@ -261,11 +343,11 @@ def _in_model(mod):
     return bool(mod) and (mod == "JVM" or mod.startswith("JVM."))
 
 
-KCHECK = os.path.join(LIB_DIR, "Kcheck.lean")
+KCHECK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Kcheck.lean")
 
 
 def _kcheck(name, kind, trusted, checked, path, cwd):
-    """The kernel check (lean/Kcheck.lean) of `name` in the modules `checked`, on top of the
+    """The kernel check (architect/Kcheck.lean) of `name` in the modules `checked`, on top of the
     modules `trusted`. Returns (origins, axioms) or (None, why). Every line it reports carries a
     fresh nonce."""
     nonce = os.urandom(8).hex()
@@ -334,7 +416,7 @@ def prove_leaf(cache, run_dir, contract, proof, classes_dir, leaf_classes, entri
         return canon.load(memo)
     work = tempfile.mkdtemp(prefix="architect-prove-")
     try:
-        res = _prove(work, root, lib, run_dir, contract, proof, classes_dir, leaf_classes, entries)
+        res = _prove(work, root, lib, run_dir, contract, proof, classes_dir, leaf_classes, entries, syntax_words(cache, lib))
     finally:
         shutil.rmtree(work, ignore_errors=True)
     os.makedirs(os.path.dirname(memo), exist_ok=True)
@@ -342,7 +424,7 @@ def prove_leaf(cache, run_dir, contract, proof, classes_dir, leaf_classes, entri
     return res
 
 
-def _prove(work, root, lib, run_dir, contract, proof, classes_dir, leaf_classes, entries):
+def _prove(work, root, lib, run_dir, contract, proof, classes_dir, leaf_classes, entries, words):
     # 1. the leaf's classes, as compiled in the hybrid, converted by the pinned converter
     cls_in = os.path.join(work, "classes")
     for c in leaf_classes:
@@ -419,10 +501,11 @@ def _prove(work, root, lib, run_dir, contract, proof, classes_dir, leaf_classes,
         texts[f"Architect/{stem}"] = canon.read_text(os.path.join(run_dir, d))
     texts["Contract"] = canon.read_text(os.path.join(run_dir, contract["lean"]))
     texts["Proof"] = canon.read_text(os.path.join(run_dir, proof["lean"]))
-    viol = gates.forbid([os.path.join(run_dir, f) for f in [proof["lean"]] + proof.get("depends", [])
-                         + [contract["lean"]] + contract.get("depends", [])], run_dir)
-    if viol["violations"]:
-        return {"status": "fail", "why": viol["violations"]}
+    files = [os.path.join(run_dir, f) for f in [proof["lean"]] + proof.get("depends", [])
+             + [contract["lean"]] + contract.get("depends", [])]
+    viol = gates.forbid(files, run_dir)["violations"] + gates.unlisted_syntax(files, run_dir, words)
+    if viol:
+        return {"status": "fail", "why": viol}
     # the proof may not (re)define what it is checked against: Stmt (the contract), Code (the
     # table), Architect (ArchLib), ArchH (the converted code), JVM (the model)
     for d in [proof["lean"]] + proof.get("depends", []):
@@ -456,7 +539,8 @@ def _prove(work, root, lib, run_dir, contract, proof, classes_dir, leaf_classes,
     ok, msg = _compile(src, trusted, out, [_lean_root(), lib])
     if not ok:
         return {"status": "fail", "why": msg}
-    before = _oleans([out, lib])
+    guarded = [out, lib, _lean_root()]
+    before = _oleans(guarded) | {KCHECK: canon.sha256_file(KCHECK)}
     ok, msg = _compile(src, proofs, out, [_lean_root(), lib])
     if not ok:
         return {"status": "fail", "why": msg}
@@ -468,7 +552,9 @@ def _prove(work, root, lib, run_dir, contract, proof, classes_dir, leaf_classes,
     os.makedirs(chk)
     origins, ax = _kcheck("Proof.holds", "holds", [m.replace("/", ".") for m in trusted],
                           [m.replace("/", ".") for m in proofs], [_lean_root(), lib, out], chk)
-    changed = sorted(k for k, v in _oleans([out, lib]).items() if before.get(k, v) != v)
+    after = _oleans(guarded) | {KCHECK: canon.sha256_file(KCHECK)}
+    changed = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k)
+                     and (k in before or not k.startswith(out + os.sep)))
     if changed:
         return {"status": "fail", "why": f"compiling the proof changed what it is checked against: {changed}"}
     if origins is None:

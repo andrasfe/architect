@@ -27,9 +27,49 @@ FORBIDDEN = ["sorry", "sorryAx", "admit", "axiom", "native_decide", "bv_decide",
              # code that registers itself with Lean (an @[command_elab] def added Proof.holds
              # unchecked by the kernel and wrote files: fourth review, §17.18); Lean's own API is
              # reachable through JVM, so no statement or proof may name it at all
-             "attribute", "Lean", "IO", "unsafe", "partial", "implemented_by", "extern"]
+             "attribute", "Lean", "IO", "unsafe", "partial", "implemented_by", "extern",
+             # compiled code run by a tactic (`decide +native`), and its axiom (fifth review)
+             "native", "reduceBool"]
+# Lean syntax words (tokens, and first words of commands, terms, tactics...: lean.syntax_words)
+# that a statement or proof may use. A word list of what is forbidden was never complete (six
+# reviews found `simproc`, `type_of%`, `1#eval`, ...); this is the list of what is allowed, and
+# every other syntax word Lean knows is rejected.
+SYNTAX_ALLOWED = frozenset("""
+    import open namespace end section variable universe def theorem abbrev structure inductive
+    where noncomputable private protected example termination_by decreasing_by in
+    Prop Type Sort fun let have show from if then else match with at by
+    intro intros exact apply refine rfl simp simp_all dsimp omega decide by_cases cases rcases
+    obtain induction constructor unfold rw rewrite calc exists left right contradiction exfalso
+    assumption trivial split next case all_goals any_goals first repeat try focus skip subst
+    specialize generalize revert clear injection funext congr change arun
+    none null str spec true false
+""".split())
+_SYNTAX_WORD_END = re.compile(r"[\w'!?]")
+
+
+def unlisted_syntax(paths, base, words):
+    """Violations: Lean syntax words (`words`, from lean.syntax_words) outside SYNTAX_ALLOWED."""
+    bad = []
+    banned = sorted(w for w in words if w not in SYNTAX_ALLOWED and re.search("[A-Za-z]", w))
+    pat = re.compile("|".join(r"(?<![A-Za-z0-9_'])" + re.escape(w) + (r"(?![A-Za-z0-9_'!?])" if _SYNTAX_WORD_END.match(w[-1]) else "")
+                              for w in sorted(banned, key=len, reverse=True))) if banned else None
+    for p in sorted(paths):
+        try:
+            code = strip_lean(canon.read_text(p))
+        except LexError as e:
+            bad.append(f"{os.path.relpath(p, base)}: cannot be read safely: {e}")
+            continue
+        for ln, line in enumerate(code.split("\n"), 1):
+            for m in (pat.finditer(line) if pat else ()):
+                bad.append(f"{os.path.relpath(p, base)}:{ln}: Lean syntax `{m.group(0)}` is not on the allowed list")
+    return bad
+
+
+# words that start names of escape hatches: unsafeBaseIO, unsafeIO, dbgTrace, dbg_trace ...
+_PREFIX = re.compile(r"(?<![A-Za-z0-9'])(unsafe|dbg)[A-Za-z0-9_']*")
 # any #-command (#eval runs code while the file compiles; it rewrote the check file)
-_HASH = re.compile(r"(?<![\w'])#[A-Za-z_]+!?")
+# (whatever comes before it: Lean reads `1#eval` as `1` and a new #eval command; 65#32 stays)
+_HASH = re.compile(r"#[A-Za-z_]+!?")
 # `_` separates words here: `command_elab` holds `elab`
 _FORBID = re.compile(r"(?<![A-Za-z0-9'])(" + "|".join(FORBIDDEN) + r")(?![A-Za-z0-9'])")
 _ATTR = re.compile(r"@\[")
@@ -133,6 +173,8 @@ def forbid(paths, base):
                 if m.group(1) == "opaque" and (before.rstrip().endswith("|") or before.endswith("«")):
                     continue
                 bad.append(f"{os.path.relpath(p, base)}:{ln}: forbidden `{m.group(1)}`")
+            for m in _PREFIX.finditer(line):
+                bad.append(f"{os.path.relpath(p, base)}:{ln}: forbidden `{m.group(0)}`")
             if _ATTR.search(line):
                 bad.append(f"{os.path.relpath(p, base)}:{ln}: forbidden attribute `@[`")
             for m in _HASH.finditer(line):

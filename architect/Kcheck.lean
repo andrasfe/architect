@@ -32,8 +32,9 @@ def main (args : List String) : IO UInt32 := do
   let mut new : Std.HashMap Name ConstantInfo := {}
   for (n, ci) in full.constants.toList do
     if !trusted.contains n then
-      if ci.isUnsafe || ci.isPartial then
-        IO.println s!"architect-{nonce}-fail unsafe or partial {n}"; return 1
+      -- unsafe and partial constants (also the `_unsafe_rec` copies Lean makes of every
+      -- recursive def) are left out, as the kernel's replay leaves them out: a safe theorem
+      -- cannot use one, and a partial def is an opaque constant to the kernel
       new := new.insert n ci
   let env ← try (Environment.ofKernelEnv <$> trusted.toKernelEnv.replay new) catch e => do
     IO.println s!"architect-{nonce}-fail kernel {e}"; return 1

@@ -99,12 +99,17 @@ class Text(unittest.TestCase):
 
     def test_reader_fails_closed(self):
         # literals and comments Lean reads differently from a naive reader must not hide code
+        self.assertEqual(gates.forbid([self.tmp("def n : BitVec 32 := 65#32\n")], "/")["status"], "pass")
         ok = "def c : Char := '\\''\ndef d := ['a', '\\x41', '\\u0041', '\\n']\ndef h' := 1 /- /- -/ sorry -/\n"
         self.assertEqual(gates.forbid([self.tmp(ok)], "/")["status"], "pass")
         for text in ["def q : Char := '\"'\nnotation \"x\" => 1\ndef r : Char := '\"'\n",
                      "def s := r\"\\\"\n#eval 1\ndef t := \"x\"\n", "def s := r#\"a\"#\n",
                      "def s := s!\"{1}\"\n", "def s := \"{x}\"\n", "/- open\n", "def s := \"open\n",
-                     "def x := ' \n", "def «a\nb» := 1\n"]:
+                     "def x := ' \n", "def «a\nb» := 1\n",
+                     # fifth review: a #-command glued to a word, compiled code in a tactic
+                     "def z : Nat := 1#eval act\n", "theorem t : 1 = 1 := by decide +native\n",
+                     "def u := unsafeBaseIO (pure 1)\n", "def v := dbgTrace \"x\" fun _ => 1\n",
+                     "open «Lean» in def w := 1\n"]:
             r = gates.forbid([self.tmp(text)], "/")
             self.assertEqual(r["status"], "fail", text)
 
