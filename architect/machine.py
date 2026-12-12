@@ -2045,17 +2045,17 @@ def _check_split(run, ins, node, p, rel, res):
         except Rejected as e:
             raise Rejected("lessons", f"{why}, but: {e.detail}")
     # Lean shape of the child contracts: forbidden constructs, allowed mentions
-    lean = []
+    lean_files = []
     for cid in p["children"]:
         k = tree["nodes"][cid]["contract"]
         _, imp = gates.statement_files(run.dir, {"lean": k["lean"], "depends": k["depends"]})
         if imp:
             raise Rejected("syntax", imp)
-        lean += [run.p(f) for f in _contract_files(k)]
+        lean_files += [run.p(f) for f in _contract_files(k)]
         m = _contract_mentions(run, ins, tree, cid)
         if m["status"] != "pass":
             raise Rejected("syntax", m["violations"])
-    g["forbid"] = gates.forbid(lean, run.dir)
+    g["forbid"] = gates.forbid(lean_files, run.dir)
     if g["forbid"]["status"] != "pass":
         raise Rejected("forbid", g["forbid"]["violations"])
     if lean.enabled(run):           # §17.18: each child contract compiles in Lean
@@ -2106,6 +2106,14 @@ def _check_split(run, ins, node, p, rel, res):
         if r["status"] != "pass":
             raise Rejected("realizability", {cid: r["vacuous"] if r["status"] == "fail" else
                                              {e: s["counterexamples"] for e, s in r["per_entry"].items() if s["status"] != "pass"}})
+        w = p["children"][cid]["witness"]
+        if w.get("proof"):          # §17.18: a direct witness is a leaf at once, so it may be proved here
+            if w["kind"] != "direct":
+                raise Rejected("syntax", f"{cid}: only a direct witness (new code, a leaf at once) may carry a proof")
+            pg = _prove_gate(run, tree, cid, w, rel, classes)
+            g["realizability"][cid]["lean"] = pg
+            if pg["status"] == "fail":
+                raise Rejected("prove", {cid: pg["why"]})
     # the end-to-end re-check on the candidate hybrid (§5.6)
     e2e = end_to_end(run, ins, tree, classes)
     g["end_to_end"] = e2e
@@ -2366,6 +2374,10 @@ def freeze(run, node, d, c):
         ch["impl"]["source_digests"] = _digests(run, ch["impl"]["sources"])
         if ch["impl"]["kind"] == "direct":
             ch["status"] = "leaf"       # new code that passed the leaf shape check: nothing old below it
+            w = p["children"][cid]["witness"]
+            if w.get("proof") and c["gates"]["realizability"][cid]["lean"]["status"] == "proved":
+                pf = [w["proof"]["lean"]] + w["proof"].get("depends", [])
+                ch["impl"]["proof"] = _copy(run, [f"{rel}/{_inside(x)}" for x in pf], f"nodes/{cid}/proof", rel, fresh)
     _set_uses(cand, node, c.get("uses", {}))
     for d, u in sorted(c.get("revived_uses", {}).items()):      # what revived work calls, re-checked (§5.2a)
         v = cand["nodes"][d]

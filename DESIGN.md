@@ -3305,6 +3305,12 @@ theorem architect_check : Architect.HoldsOnCode Stmt.body Code.table Code.entrie
 #print axioms architect_check      -- only propext, Classical.choice, Quot.sound
 ```
 
+A split's `direct` witness is new code that is a leaf at once, so it may carry the same
+`"proof"` (in `witness`); the split is then rejected at **prove** if the proof fails, and the
+child's obligation is G4 from the start. On Commons Codec, Hex's digit values and digits
+(`HexDigits.value`, `HexDigits.lower`) were proved this way at the first split: every 32-bit
+input, any heap, any program.
+
 The proof text passes the trust rule (no `sorry`, `axiom`, `native_decide`, `macro`, ...). The
 tactics a proof needs (`arun`: run the lifted blocks forward, deciding each branch by `omega`)
 live in ArchLib, reviewed once. A wrong proof rejects the leaf (gate **prove**). A leaf whose
@@ -3326,6 +3332,14 @@ ArchLib's observers can state: primitives, strings, byte and char arrays, null, 
 by class. For each such call the statement says that, in every client heap and on any arguments
 with those contents, the call has the original's outcome. The other calls (objects that a test's
 script built) are checked by the oracle alone, and the file says how many there are.
+
+**The ratchet compares like with like.** A node's grade is the minimum over its obligations. A
+first split adds an obligation the node never had (composition, at G1 until composition proofs
+exist), and under the old rule that read as the node dropping from G2 to G1, so the model gate
+had to be enabled only after the first split. Rule 3 of the ratchet now takes that minimum per
+obligation family (a leaf's `contract` and an adapter's `realizability` are one family, so a
+leaf replacing an adapter still may not lower the node). A family the node had may not drop; a
+new family is a new obligation with its own grade.
 
 **Measures that fought each other, and an over-cautious scan.** Two fixes are versioned per run,
 so older runs replay as they were recorded. `"measures": 2` counts CK's RFC as Chidamber and

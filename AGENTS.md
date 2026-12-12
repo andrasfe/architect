@@ -232,10 +232,29 @@ goal now. A later target may only be stricter.
 
 ## prove, formalise
 
-Both need Lean and jvm2lean features that are not there yet (`architect capabilities`).
-`submit` reports them as unavailable with the jvm2lean issues that would supply them. The
-root statements of the example were formalised by hand (`harvest/`), with evidence that the
-harvest gate checks quote by quote.
+In a run with `"lean": "checked"` (DESIGN.md §17.18) Lean reads every statement: roots at the
+harvest and `grow`, child contracts at each split (gate **elaborate**). A statement `import ArchLib`
+and defines `Stmt.body : Architect.World → JVM.Heap → Prop` with ArchLib's observers
+(`ReturnsInt`, `ReturnsBytes`, `Throws`, ...); `scaffold --recorded` writes recorded roots in that
+form. To prove a leaf (G4), add `"proof": {"lean": "Proof.lean"}` to the leaf proposal; the file
+proves
+
+```lean
+theorem Proof.holds : Architect.HoldsOnCode Stmt.body Code.table Code.entries
+```
+
+importing `Contract`, `Table` and `ArchH.Lift.<owner with / as _>` (the converted leaf). A split's
+`direct` witness may carry the same `"proof"` inside `witness`: it is proved at the split. Run the
+blocks forward with ArchLib's `arun [step, step_b0, ...]` and close arithmetic with `omega` and the
+`toInt_*_small` lemmas; `tests/lean/Proof.lean` is a worked proof. Only static methods of stateless
+classes without calls between methods qualify today; for others the gate says `unavailable` and the
+leaf stays at its sampled grade. A wrong proof rejects the leaf (gate **prove**, the Lean error is in
+the reasons). Never `sorry`, `axiom`, `native_decide` or a macro in a proof.
+
+Without `"lean": "checked"` both need Lean and jvm2lean features that are not wired in
+(`architect capabilities`), and `submit` reports them as unavailable. The root statements of the
+example were formalised by hand (`harvest/`), with evidence that the harvest gate checks quote by
+quote.
 
 ## Writing contracts and oracles
 
