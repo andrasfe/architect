@@ -395,7 +395,8 @@ def of_hybrid(cache, orig_dir, hybrid_dir, tree, recompile=None, excluded=()):
     if hybrid_dir:
         acc.update(class_access(cache, hybrid_dir))
     # the original is measured as it is, whole API included: the baseline budgets compare with
-    key = canon.digest_obj({"v": VERSION, "code": CODE, "orig": architecture._javap_version()})[:8]
+    key = canon.digest_obj({"v": VERSION, "code": CODE, "orig": architecture._javap_version(),
+                            **({"rfc": "union"} if architecture.MEASURES["rfc"] == "union" else {})})[:8]
     orig = _cached(cache, "orig", orig_dir, key,
                    lambda: measure(m.orig, m.cc_orig, lambda c: architecture._code(cache, orig_dir, c), acc_o))
     now = measure(m.ix, m.cc, m.code, acc, excluded)

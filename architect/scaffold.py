@@ -230,6 +230,110 @@ public final class RecordedOracle implements architect.harness.Oracle {{
 """
 
 
+LEAN_CASE_LIMIT = 4096          # elements of a string or array argument a Lean case states in full
+
+
+def _hexunits(s):
+    return [int(s[i:i + 4], 16) for i in range(0, len(s), 4)]
+
+
+def _split_top(s):
+    """`a,b{c,d},e` -> [a, b{c,d}, e] (braces and brackets nest)."""
+    out, depth, cur = [], 0, ""
+    for ch in s:
+        if ch in "{[":
+            depth += 1
+        elif ch in "}]":
+            depth -= 1
+        if ch == "," and depth == 0:
+            out.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    if cur:
+        out.append(cur)
+    return out
+
+
+def _lean_list(xs):
+    return "[" + ", ".join(str(x) if not isinstance(x, int) or x >= 0 else f"({x})" for x in xs) + "]"
+
+
+def _lean_arg(tok):
+    """A case argument (harness encoding) as an Architect.Arg, or None if Lean observers cannot
+    state it (objects, scripts, other arrays)."""
+    k = tok[:1]
+    if k == "N":
+        return "Architect.Arg.null"
+    if k in "IBH":
+        return f"Architect.Arg.int ({int(tok[1:])})"
+    if k == "Z":
+        return f"Architect.Arg.int {1 if tok[1:] == '1' else 0}"
+    if k == "C":
+        return f"Architect.Arg.int {int(tok[1:], 16)}"
+    if k == "J":
+        return f"Architect.Arg.long ({int(tok[1:])})"
+    if k == "S":
+        us = _hexunits(tok[1:])
+        return None if len(us) > LEAN_CASE_LIMIT else f"Architect.Arg.str {_lean_list(us)}"
+    if tok.startswith("VB{") or tok.startswith("VC{"):
+        parts = _split_top(tok[3:-1])
+        if len(parts) > LEAN_CASE_LIMIT:
+            return None
+        if tok[1] == "B":
+            return f"Architect.Arg.bytes {_lean_list([int(x[1:]) for x in parts])}"
+        return f"Architect.Arg.chars {_lean_list([int(x[1:], 16) for x in parts])}"
+    return None
+
+
+def _lean_out(ret, outcome, value):
+    """A recorded outcome as an Architect.Out, or None if Lean observers cannot state it."""
+    if outcome == "T":
+        return f"Architect.Out.throws {canon.json.dumps(value.replace('.', '/'))}"
+    if ret == "V":
+        return "Architect.Out.void"
+    k = value[:1]
+    if k == "N":
+        return "Architect.Out.null"
+    if ret in ("I", "B", "S") and k in "IBH":
+        return f"Architect.Out.int ({int(value[1:])})"
+    if ret == "Z" and k == "Z":
+        return f"Architect.Out.int {1 if value[1:] == '1' else 0}"
+    if ret == "C" and k == "C":
+        return f"Architect.Out.int {int(value[1:], 16)}"
+    if ret == "J" and k == "J":
+        return f"Architect.Out.long ({int(value[1:])})"
+    if ret == "Ljava/lang/String;" and k == "S":
+        us = _hexunits(value[1:])
+        return None if len(us) > LEAN_CASE_LIMIT else f"Architect.Out.str {_lean_list(us)}"
+    if ret in ("[B", "[C") and k == "A":
+        inner = value[value.index("[") + 1:-1]
+        parts = _split_top(inner) if inner else []
+        if len(parts) > LEAN_CASE_LIMIT:
+            return None
+        if ret == "[B":
+            return f"Architect.Out.bytes {_lean_list([int(x[1:]) for x in parts])}"
+        return f"Architect.Out.chars {_lean_list([int(x[1:], 16) for x in parts])}"
+    return None
+
+
+def lean_cases(rows, outcomes):
+    """The recorded cases Lean can state (DESIGN.md §17.18): [(Lean term, case index)] and the
+    number left to the oracle alone. rows: [entry, arg, ...]; outcomes: [(outcome, value)]."""
+    from architect import lean
+    terms, rest = [], 0
+    for i, (r, (oc, val)) in enumerate(zip(rows, outcomes)):
+        e, args = r[0], r[1:]
+        ret = e.rsplit(")", 1)[1]
+        la = [_lean_arg(a) for a in args]
+        lo = _lean_out(ret, oc, val)
+        if lo is None or any(a is None for a in la):
+            rest += 1
+            continue
+        terms.append((f"⟨{canon.json.dumps(lean.jvm_name(e))}, [{', '.join(la)}], {lo}⟩", i))
+    return terms, rest
+
+
 def recorded(run, classes, out, name, first_root=None, first_evidence=None, force=False, target_file=None):
     """A whole wave, with nothing left to write: the entries `scaffold` finds in `classes`
     that the original's own tests call, and one root statement whose cases are those calls
@@ -279,7 +383,7 @@ def recorded(run, classes, out, name, first_root=None, first_evidence=None, forc
         a = treecheck._run_all(run.cache, [odir, ins["jar"]], cases, ocls, "recw-a", machine.observers(run), scripts=sf)
         b = treecheck._run_all(run.cache, [odir, ins["jar"]], list(reversed(cases)), ocls, "recw-b",
                                machine.observers(run), scripts=sf)
-        keep, why = [], {}
+        keep, keep_ids, why = [], [], {}
         for c in cases:
             x, y = a[c[0]], b[c[0]]
             reason = ("does not run through on the original" if x[3] != "ok" else
@@ -289,6 +393,7 @@ def recorded(run, classes, out, name, first_root=None, first_evidence=None, forc
                 why[reason] = why.get(reason, 0) + 1
             else:
                 keep.append(c[1:])
+                keep_ids.append(c[0])
         if not keep:
             raise machine.Rejected("syntax", f"no recorded call is kept: {why}")
         used = named(keep)
@@ -325,7 +430,24 @@ def recorded(run, classes, out, name, first_root=None, first_evidence=None, forc
         shutil.copy(osrc, os.path.join(out, "oracle", *pkg.split("."), "RecordedOracle.java"))
         canon.dump(os.path.join(out, "cases.json"), spec)
         ev_ids = [e["id"] for e in evidence]
-        with open(os.path.join(out, "statements", f"{rid}.lean"), "w", encoding="utf-8", newline="\n") as f:
+        from architect import lean as lean_
+        if lean_.enabled(run):
+            outs = [(a[cid][0], a[cid][1]) for cid in keep_ids]
+            terms, rest = lean_cases(keep, outs)
+            with open(os.path.join(out, "statements", f"{rid}.lean"), "w", encoding="utf-8", newline="\n") as f:
+                f.write(f"/-\nRoot statement {rid} (wave {name}, written by `architect scaffold --recorded`): of the calls\n"
+                        "the original's own tests make at this wave's entries (cases.json), each one that Lean's observers\n"
+                        f"can state ({len(terms)} of {len(keep)}: primitives, strings, byte and char arrays, null, exceptions\n"
+                        "by class) has the original's outcome in every heap a client can be in, on any arguments with\n"
+                        f"its arguments' contents. The other {rest} (objects the tests built, other values) are checked by\n"
+                        "the oracle alone, which compares every case with the original. Evidence: the entries' Javadoc and\n"
+                        f"the test classes the recorder ran ({', '.join(ev_ids[:3])}{', ...' if len(ev_ids) > 3 else ''}).\n-/\n"
+                        "import ArchLib\n\nopen JVM Architect\n\nnamespace Stmt\n\n"
+                        "/-- The recorded calls Lean's observers can state, with the original's outcomes. -/\n"
+                        "def cases : List Architect.Case := [\n  " + ",\n  ".join(t for t, _ in terms) + "]\n\n"
+                        "def body (w : World) (h : Heap) : Prop := Recorded cases w h\n\nend Stmt\n")
+        else:
+          with open(os.path.join(out, "statements", f"{rid}.lean"), "w", encoding="utf-8", newline="\n") as f:
             f.write(f"/-\nRoot statement {rid} (wave {name}, written by `architect scaffold --recorded`). On each call\n"
                     "in cases.json, the calls the original's own tests make at this wave's entries that the original\n"
                     "runs through to an outcome the observers show, replayed with the objects the test built (its\n"

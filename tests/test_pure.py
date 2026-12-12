@@ -48,6 +48,16 @@ class Ratchet(unittest.TestCase):
         new = {"obligations": {"leaf": ob("N1", "G2")}, "retired": {"real": ob("N1", "G3", "realizability")}}
         self.assertEqual(len(grades.ratchet(old, new)), 1)
 
+    def test_new_obligation_family_is_not_a_drop(self):
+        # a first split adds a composition obligation at the model grade; the node's
+        # contract obligation keeps its grade, so the node has not dropped
+        old = {"obligations": {"c": ob("N0", "G2", "contract")}}
+        new = {"obligations": {"c": ob("N0", "G2", "contract"), "k": ob("N0", "G1", "composition")}}
+        self.assertEqual(grades.ratchet(old, new), [])
+        # but a family that was there may not drop
+        new2 = {"obligations": {"c": ob("N0", "G2", "contract"), "k": ob("N0", "G1", "composition")}}
+        self.assertTrue(grades.ratchet({"obligations": {"k": ob("N0", "G2", "composition"), **old["obligations"]}}, new2))
+
     def test_smaller_sample_is_a_drop(self):
         s = lambda n: {"sample": {"generator": "g", "cases": n}}
         old = {"obligations": {"a": ob("N1", "G2", basis=s(100))}}

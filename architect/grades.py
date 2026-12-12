@@ -90,6 +90,19 @@ def node_grades(lock):
     return {n: min_grade(gs) for n, gs in per.items()}
 
 
+# The families of obligations a node's grade is compared within (rule 3 of `ratchet`): an
+# implementation is an adapter's realizability or a leaf's contract, so a leaf that replaces
+# an adapter is compared with it.
+FAMILY = {"realizability": "impl", "contract": "impl"}
+
+
+def _family_grades(lock):
+    per = {}
+    for ob in lock.get("obligations", {}).values():
+        per.setdefault((ob["node"], FAMILY.get(ob.get("kind"), ob.get("kind"))), []).append(ob["grade"])
+    return {k: min_grade(gs) for k, gs in per.items()}
+
+
 def ratchet(old_lock, new_lock, downgrades=()):
     """Violations of 'a grade never drops silently'. Empty list = the ratchet passes.
 
@@ -100,9 +113,14 @@ def ratchet(old_lock, new_lock, downgrades=()):
     1. An obligation present in both may not drop in grade, nor keep its grade on a weaker
        basis, unless a downgrade entry matches.
     2. An obligation may not disappear: it must be listed under `retired`.
-    3. A node's grade (minimum of its live obligations) may not drop, unless a downgrade
-       entry names `node:<id>`. A node whose obligations are all retired has been withdrawn
-       (a climb); what it supported is still guarded by rule 1 on the root obligations.
+    3. A node's grade may not drop, unless a downgrade entry names `node:<id>`: within each
+       family of its obligations (its roots, its composition, its implementation: an adapter's
+       realizability or a leaf's contract) that it had before and still has, the minimum may not
+       drop. A family the node did not have yet (the composition obligation of its first split)
+       is not a drop: it is a new claim with its own grade, guarded by rule 1 from then on
+       (DESIGN.md §17.18; before, a run had to split its root before enabling the model gate).
+       A node whose obligations are all retired has been withdrawn (a climb); what it supported
+       is still guarded by rule 1 on the root obligations.
     4. A retired obligation stays retired, with the grade it had.
     """
     bad = []
@@ -125,9 +143,9 @@ def ratchet(old_lock, new_lock, downgrades=()):
     for key, o in sorted(old_lock.get("retired", {}).items()):
         if retired.get(key) != o:
             bad.append(f"{key}: a retired obligation was removed or changed")
-    old_nodes, new_nodes = node_grades(old_lock), node_grades(new_lock)
-    for node, g in sorted(old_nodes.items()):
-        if node in new_nodes and not ge(new_nodes[node], g):
-            if not _downgraded(downgrades, f"node:{node}", g, new_nodes[node]):
-                bad.append(f"node {node}: grade dropped {g} -> {new_nodes[node]} without a signed downgrade")
+    old_f, new_f = _family_grades(old_lock), _family_grades(new_lock)
+    for (node, fam), g in sorted(old_f.items()):
+        if (node, fam) in new_f and not ge(new_f[(node, fam)], g):
+            if not _downgraded(downgrades, f"node:{node}", g, new_f[(node, fam)]):
+                bad.append(f"node {node}: grade dropped {g} -> {new_f[(node, fam)]} ({fam}) without a signed downgrade")
     return bad

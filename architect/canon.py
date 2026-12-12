@@ -65,5 +65,12 @@ def normalized_text(path) -> str:
 
 
 def read_text(path) -> str:
-    with open(path, encoding="utf-8") as f:
-        return f.read()
+    """A text file as UTF-8; a file that is not UTF-8 (older Java sources are ISO-8859-1, as
+    javac's -encoding of their build said) is read as ISO-8859-1, which maps every byte."""
+    with open(path, "rb") as f:
+        data = f.read()
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        text = data.decode("iso-8859-1")
+    return text.replace("\r\n", "\n").replace("\r", "\n")      # as text mode reads it

@@ -76,7 +76,9 @@ def module_of(path):
 
 def statement_files(base, stmt):
     """The statement's Lean file and the architect Lean files it depends on. Every import must
-    be jvm2lean's trusted model (JVM.*) or exactly the module of a listed dependency, so the
+    be jvm2lean's trusted model (JVM.*), architect's own library (ArchLib.*, lean/; a run with
+    "lean": "checked" compiles statements against it, DESIGN.md §17.18) or exactly the module of
+    a listed dependency, so the
     digest covers everything the statement means. Generated code (Gen.*) is refused: a frozen
     statement may not mention a particular program. Lean's own libraries are refused too: a
     statement needs no metaprogramming."""
@@ -92,11 +94,22 @@ def statement_files(base, stmt):
             top = mod.split(".")[0]
             if top == "Gen":
                 problems.append(f"{f}: imports generated code {mod}: a frozen statement may not mention a particular program")
-            elif top == "JVM" or mod == "Init":
+            elif top == "JVM" or mod == "Init" or top == "ArchLib":
                 continue
             elif mod not in modules:
                 problems.append(f"{f}: imports {mod}, which is not exactly the module of a listed dependency")
     return files, problems
+
+
+def archlib_digest(base, files):
+    """The digest of architect's Lean library (lean/ArchLib*) when one of the files imports it,
+    else None: what a statement means depends on the definitions it uses, so they are pinned with
+    it (DESIGN.md §17.18)."""
+    if not any(m.split(".")[0] == "ArchLib" for f in files for m in _IMPORT.findall(canon.read_text(os.path.join(base, f)))):
+        return None
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lean")
+    fs = sorted(os.path.relpath(os.path.join(dp, f), root) for dp, _, names in os.walk(root) for f in names if f.endswith(".lean"))
+    return canon.digest_obj({f: canon.sha256_text(canon.normalized_text(os.path.join(root, f))) for f in fs})
 
 
 def statement_digest(base, files, pin):
@@ -105,10 +118,12 @@ def statement_digest(base, files, pin):
     conservative: any textual change, even to a comment, changes it, so no change can slip
     through. It will be replaced by the digest of the elaborated term (DESIGN.md §6.1) when a
     Lean backend is available; the kind is recorded so that switch is explicit."""
+    lib = archlib_digest(base, files)
     return canon.digest_obj({
         "kind": "source-closure-v1",
         "jvm2lean": pin["commit"],
         "files": {f: canon.sha256_text(canon.normalized_text(os.path.join(base, f))) for f in sorted(files)},
+        **({"archlib": lib} if lib else {}),
     })
 
 
@@ -130,8 +145,9 @@ def content_digest(base, lean, depends, pin, ids=()):
     blanked. Lessons, nogoods and budgets are keyed by it (DESIGN.md §14.5)."""
     def h(f):
         return canon.sha256_text(id_free(canon.normalized_text(os.path.join(base, f)), ids))
+    lib = archlib_digest(base, [lean] + list(depends))
     return canon.digest_obj({"kind": "content-v2", "jvm2lean": pin["commit"], "lean": h(lean),
-                             "depends": sorted(h(f) for f in depends)})
+                             "depends": sorted(h(f) for f in depends), **({"archlib": lib} if lib else {})})
 
 
 def check_digest(base, files):

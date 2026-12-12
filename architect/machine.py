@@ -11,7 +11,7 @@ import re
 import shutil
 import subprocess
 
-from architect import architecture, canon, concerns, gates, grades, hotspot, jvm2lean, model, target
+from architect import architecture, canon, classfile, concerns, gates, grades, hotspot, jvm2lean, lean, model, target
 from architect.state import ROOT_NODE, Run
 
 EXIT = {"ok": 0, "done": 0, "await-proposal": 10, "improve": 10, "await-human": 11, "budget": 12, "plateau": 12,
@@ -30,7 +30,8 @@ def inputs(run):
     cfg = run.config["inputs"]
     base = hotspot.fetch(run.cache, cfg["jar"])
     srcs = hotspot.unpack(run.cache, hotspot.fetch(run.cache, cfg["sources"]))
-    tests = hotspot.unpack(run.cache, hotspot.fetch(run.cache, cfg["test_sources"])) if "test_sources" in cfg else None
+    tests = (hotspot.unpack(run.cache, hotspot.fetch(run.cache, cfg["test_sources"]), cfg["test_sources"].get("subdir"))
+             if "test_sources" in cfg else None)
     classes = hotspot.unpack(run.cache, base)
     return {"jar": base, "sources": srcs, "tests": tests, "classes": classes}
 
@@ -407,7 +408,8 @@ def node_scan(run, ins, tree, nid, classes=None):
             ix.update(concerns.index(run.cache, classes))
         live, starts, stop = [], set(n["interface"]), set()
     try:
-        return concerns.scan(ix, starts, live, outside=run.boundary().get("types", []), stop=stop)
+        return concerns.scan(ix, starts, live, outside=run.boundary().get("types", []), stop=stop,
+                             version=concerns.version_of(run.config))
     except concerns.ScanError as e:
         raise Rejected("concerns", str(e))
 
@@ -827,7 +829,8 @@ def harvest(run):
              "observation_completeness": canon.load(run.p("harvest", "observations.json"), {}),
              "channels": boundary.get("channels", {}),
              "harvest_gates": {"evidence": results["evidence"]["entries"], "forbid": results["forbid"]["status"],
-                               "elaborate_statement": gates.lean_gate("elaborate_statement")}}
+                               "elaborate_statement": ({"status": "elaborated", "statements": sorted(statements)}
+                                                       if lean.enabled(run) else gates.lean_gate("elaborate_statement"))}}
     run.write("roots.lock", roots)
     # decide each statement against the original program Q0 (§5.1 step 3)
     tree = {"format": STATE_FORMAT, "seed": run.config["seed"], "hybrid": 0, "nodes": {ROOT_NODE: {
@@ -868,6 +871,11 @@ def harvest(run):
     return step
 
 
+def _elaborate(run, st):
+    """Gate elaborate (DESIGN.md §17.18) for one statement or contract ({"lean", "depends"})."""
+    return lean.elaborate(run.cache, run.dir, st["lean"], st.get("depends", []))
+
+
 def _statements(run, h, rids, boundary, ev_ids, allowed, subject, pin):
     """roots.lock entries for the root statements `rids` of harvest/statements.json, with the
     harvest's gates on each (files, entries, evidence ids, mentions). A root of a group
@@ -887,6 +895,10 @@ def _statements(run, h, rids, boundary, ev_ids, allowed, subject, pin):
                 problems.append(f"{rid}: cites unknown evidence {e}")
         m = gates.mentions(run.dir, files, allowed, subject)
         problems += m["violations"]
+        if lean.enabled(run) and not imp:
+            el = _elaborate(run, st)
+            if el["status"] != "elaborated":
+                problems.append(f"{rid}: does not elaborate in Lean (§17.18): {el['why']}")
         g = groups.get(st["group"]) if st.get("group") else None
         if st.get("group") and g is None:
             problems.append(f"{rid}: unknown group {st['group']}")
@@ -1049,7 +1061,7 @@ def _extend(run):
                                                                      if x["status"] != "pass"}})
         sc = node_scan(run, ins, tree, cid, classes)
         net = concerns.network(sc["concerns"])
-        tree["nodes"][cid]["extension_scan"] = {"version": concerns.VERSION, "concerns": sorted(sc["concerns"]), "network": net}
+        tree["nodes"][cid]["extension_scan"] = {"version": concerns.VERSIONS[concerns.version_of(run.config)], "concerns": sorted(sc["concerns"]), "network": net}
         m = _model_node(run, ins, tree, cid, classes)
         g = grades.grade_of({"hotspot": r, "model": m, "lean_universal": gates.lean_gate("prove_contract")})
         if net:
@@ -2046,6 +2058,11 @@ def _check_split(run, ins, node, p, rel, res):
     g["forbid"] = gates.forbid(lean, run.dir)
     if g["forbid"]["status"] != "pass":
         raise Rejected("forbid", g["forbid"]["violations"])
+    if lean.enabled(run):           # §17.18: each child contract compiles in Lean
+        g["elaborate"] = {cid: _elaborate(run, tree["nodes"][cid]["contract"]) for cid in sorted(p["children"])}
+        bad = {cid: r["why"] for cid, r in g["elaborate"].items() if r["status"] != "elaborated"}
+        if bad:
+            raise Rejected("elaborate", bad)
     # build the hybrid this split would produce (glue + witnesses), §14.6 "run the next hybrid before freezing"
     try:
         classes, hashes = build(run, ins, tree)
@@ -2192,7 +2209,7 @@ def _concern_gate(run, ins, tree, p, classes):
         if silent:
             v.append(f"{c} is reachable from {cids} (e.g. {per[cids[0]]['concerns'][c][0]}); "
                      f"{silent} do not state it: state it in every child that reaches it, or split differently")
-    return {"status": "fail" if v else "pass", "violations": v, "version": concerns.VERSION,
+    return {"status": "fail" if v else "pass", "violations": v, "version": concerns.VERSIONS[concerns.version_of(run and run.config)],
             "children": {cid: {"methods": sc["methods"], "concerns": sorted(sc["concerns"]),
                                "network": concerns.network(sc["concerns"])} for cid, sc in per.items()}}
 
@@ -2204,6 +2221,26 @@ def _leaf_tree(run, node, p, rel):
     n["impl"] = {"kind": "leaf", "sources": [f"{rel}/{_inside(s)}" for s in p["sources"]], "classes": p["classes"]}
     n["status"] = "leaf"
     return tree
+
+
+def _prove_gate(run, tree, node, p, rel, classes):
+    """Gate prove (DESIGN.md §17.18): a leaf's proof of its contract, checked by Lean's kernel
+    about the leaf's own bytecode. Only in a run with "lean": "checked" and a proposal with
+    "proof"; otherwise the obligation has no Lean evidence, as before."""
+    if not lean.enabled(run) or not p.get("proof"):
+        return gates.lean_gate("prove_contract")
+    pr = p["proof"]
+    proof = {"lean": f"{rel}/{_inside(pr['lean'])}", "depends": [f"{rel}/{_inside(d)}" for d in pr.get("depends", [])]}
+    n = tree["nodes"][node]
+    c = n["contract"]
+    info = {}
+    for cls in p["classes"]:
+        f = os.path.join(classes, *cls.split(".")) + ".class"
+        if os.path.exists(f):
+            info[cls] = classfile.stateless_info(f, [e for e in n["interface"] if e.split("(", 1)[0].rsplit(".", 1)[0] == cls])
+    # (lean.LeanError: Lean or the converter missing on this machine is an error, exit 1, not a verdict)
+    return lean.prove_leaf(run.cache, run.dir, {"lean": c["lean"], "depends": c.get("depends", [])}, proof,
+                           classes, p["classes"], n["interface"], info)
 
 
 def _check_leaf(run, ins, node, p, rel, res):
@@ -2224,7 +2261,7 @@ def _check_leaf(run, ins, node, p, rel, res):
                                   "(`reopen --veto`); write a different implementation (§17.13)")
     _architecture(run, ins, tree, classes, g, node=node)
     sc = node_scan(run, ins, tree, node, classes)
-    g["concerns"] = {"version": concerns.VERSION, "concerns": sorted(sc["concerns"]),
+    g["concerns"] = {"version": concerns.VERSIONS[concerns.version_of(run.config)], "concerns": sorted(sc["concerns"]),
                      "network": concerns.network(sc["concerns"])}
     if tree["nodes"][node]["contract"].get("kind") == "root":
         # a leaf at the root (§17.12: one in-place leaf for the whole system): its contract is
@@ -2233,7 +2270,9 @@ def _check_leaf(run, ins, node, p, rel, res):
         g["contract"] = {"hotspot": r, "lean": gates.lean_gate("prove_contract")}
     else:
         r = _check_contract_on_hotspot(run, ins, tree, node, classes)
-        g["contract"] = {"hotspot": r, "lean": gates.lean_gate("prove_contract")}
+        g["contract"] = {"hotspot": r, "lean": _prove_gate(run, tree, node, p, rel, classes)}
+        if g["contract"]["lean"]["status"] == "fail":
+            raise Rejected("prove", g["contract"]["lean"]["why"])
     if r["status"] == "pass" and not r.get("root"):
         g["contract"]["model"] = _model_node(run, ins, tree, node, classes)
     if r["status"] != "pass":
@@ -2422,6 +2461,9 @@ def leaf(run, node, d, c):
     n["impl"] = {"kind": "leaf", "sources": [f"{rel}/{s}" for s in p["sources"]], "classes": p["classes"]}
     n["impl"]["sources"] = _copy(run, n["impl"]["sources"], f"nodes/{node}/leaf", rel, set())
     n["impl"]["source_digests"] = _digests(run, n["impl"]["sources"])
+    if p.get("proof") and c["gates"]["contract"]["lean"]["status"] == "proved":
+        pf = [p["proof"]["lean"]] + p["proof"].get("depends", [])
+        n["impl"]["proof"] = _copy(run, [f"{rel}/{_inside(x)}" for x in pf], f"nodes/{node}/proof", rel, set())
     n["impl"]["proposal"] = name
     if c["gates"]["leaf_shape"].get("uses"):
         n["impl"]["uses"] = c["gates"]["leaf_shape"]["uses"]

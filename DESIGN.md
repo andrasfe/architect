@@ -3242,3 +3242,95 @@ result, one whose build order differs from the script's, one whose recorded call
 with a static field's object between two recorded objects, and one whose entry class the script
 does not make first. Each is skipped with its reason.
 
+
+### 17.18 Lean from the first step: elaborated statements and leaf proofs (G4)
+
+Every run before this one stopped at G2. Its Lean files were sketches that no Lean ever read, so
+"frozen statement" meant a frozen text and no obligation could rise above sampled agreement. A run
+now opts into Lean from the start with `"lean": "checked"` in run.json, and with it four things
+change.
+
+**A run pins its own jvm2lean.** run.json `"jvm2lean": {"commit", "branch", "repo"}` overrides
+architect.lock for that run (`jvm2lean.use_run`). A fresh run can use a newer jvm2lean (here
+main with the `Client` predicate of jvm2lean#8 and `JVM/Done.lean`), and older runs keep
+replaying at the commit their roots.lock records. `JVM2LEAN_COMMIT=<sha> SETUP_LEAN=1
+scripts/setup-jvm2lean.sh` sets that commit up next to the default one; architect finds it by
+its first twelve digits.
+
+**What a statement is.** A root statement or a node contract defines
+
+```lean
+Stmt.body : Architect.World → JVM.Heap → Prop
+```
+
+over architect's own library (`lean/ArchLib`, namespace `Architect`, compiled against the pinned
+model). A `World` gives how entries run (`runs e args h o`, entries named
+`owner.name:descriptor` as `JVM.RunsEntry` names them) and which class an object is an instance
+of (`isA`). Observers (`Str`, `Bytes`, `Chars`, `ReturnsInt`, `Throws`, ...) read values through
+the model's own decoders, never through a program's fields or numeric ids (§3.2, §4.1). The body
+means two things:
+
+* *on a program* (`HoldsOn refl P client body`): for every heap a client can be in
+  (`Architect.Client`, jvm2lean's `Specs.Client` made generic in the program and its start-up),
+  with `runs` the program's own `RunsEntry`. The sampled gates (HotSpot, the model) check this.
+* *on a leaf's bytecode* (`HoldsOnCode body table entries`): in every heap, for every world that
+  runs the node's entries as the leaf's converted methods do, in any program (`codeRuns`). A
+  leaf proof proves this.
+
+`holds_of_code`, proved once in ArchLib, turns the second into the first for a program in which
+each entry is a static method with the table's bytecode, in a class whose initialisation does
+nothing. The gate checks both side conditions before it grants anything. It checks the first on
+the class files: static, not native, no `<clinit>`, no static fields, superclass `Object`, no
+interfaces. It checks the second on the converted code: no instruction that names a class,
+method or field by the converter's numbers, and no exception handlers. The Lean term of such a
+method is then the same in every program that contains the class file, so a proof about the
+leaf's conversion is a proof about the hybrid's. The converter is trusted, as everywhere in
+jvm2lean.
+
+**Gate elaborate.** In a lean-checked run, every root statement (harvest, `grow`) and every
+child contract (at each split) is compiled by Lean against the pinned model and ArchLib. It must
+define `Stmt.body` of exactly that type and depend on no axiom beyond Lean's three standard ones.
+A statement imports `JVM.*`, `ArchLib.*` and the files it lists under `depends` (as
+`Architect.<stem>`, the existing convention), so it means the same wherever it sits. Its digest
+includes ArchLib's, so an edit to the library is an edit to every statement that uses it.
+
+**Gate prove (G4).** A leaf proposal may carry `"proof": {"lean": "Proof.lean", "depends": [...]}`.
+architect converts the leaf's classes, as the hybrid compiles them, with the pinned converter
+(`--package ArchH`, lifted). It writes `Table.lean`, which maps each entry of the node to its
+converted `JVM.Method`. It then compiles the contract (as module `Contract`), the proof, and a
+check:
+
+```lean
+theorem architect_check : Architect.HoldsOnCode Stmt.body Code.table Code.entries := Proof.holds
+#print axioms architect_check      -- only propext, Classical.choice, Quot.sound
+```
+
+The proof text passes the trust rule (no `sorry`, `axiom`, `native_decide`, `macro`, ...). The
+tactics a proof needs (`arun`: run the lifted blocks forward, deciding each branch by `omega`)
+live in ArchLib, reviewed once. A wrong proof rejects the leaf (gate **prove**). A leaf whose
+entries fail the side conditions keeps the obligation as before (lean `unavailable`, with the
+reason), so the leaf is not rejected. A proved leaf contract is G4: kernel-checked, every input,
+every environment, every heap. It still runs the contract's oracle on HotSpot and the model, and
+the end-to-end check.
+
+What this covers today: static methods of stateless classes whose code stays inside the method
+(arithmetic, branches, switches, local arrays, loops with invariants). Instance methods, calls
+between methods and static tables need program-generic facts about ids (jvm2lean's
+`calls_iff_of` takes them as `HasGlue` hypotheses). They are the next step, not an
+approximation. Roots stay at G2 until composition proofs exist
+(`composition_instance_methods`, capabilities.json).
+
+**Recorded roots in Lean.** `scaffold --recorded` in a lean-checked run writes the root as
+`Architect.Recorded cases`. `cases` lists every recorded call whose arguments and outcome
+ArchLib's observers can state: primitives, strings, byte and char arrays, null, and exceptions
+by class. For each such call the statement says that, in every client heap and on any arguments
+with those contents, the call has the original's outcome. The other calls (objects that a test's
+script built) are checked by the oracle alone, and the file says how many there are.
+
+**Measures that fought each other, and an over-cautious scan.** Two fixes are versioned per run,
+so older runs replay as they were recorded. `"measures": 2` counts CK's RFC as Chidamber and
+Kemerer define it: own methods *united* with the methods they call. Version 1 added the two, so
+an extracted helper counted twice and RFC punished exactly the extraction that `max_cc` rewards.
+`"concern_scan": 4` stops treating a JDK *marker* interface (Serializable, Cloneable,
+RandomAccess, EventListener) as a source of callbacks. Under version 3 a Serializable class made
+every one of its instance methods reachable, and that capped seven Commons CLI parts at G1.

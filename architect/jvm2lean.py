@@ -20,16 +20,52 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ISSUES = "https://github.com/andrasfe/jvm2lean/issues/"
 
 
+# A run may pin its own jvm2lean (run.json "jvm2lean": {"commit": ..., "branch": ...}, DESIGN.md
+# §17.18): a fresh run can use a newer jvm2lean while older runs keep replaying at theirs.
+_RUN_PIN = None
+
+
+def use_run(config):
+    """Make the pin of the run whose run.json is `config` the one every gate uses."""
+    global _RUN_PIN
+    want = (config or {}).get("jvm2lean")
+    if want != _RUN_PIN:
+        _RUN_PIN = want
+        capabilities.cache_clear()
+
+
 def pin():
-    return canon.load(os.path.join(REPO_ROOT, "architect.lock"))["jvm2lean"]
+    base = canon.load(os.path.join(REPO_ROOT, "architect.lock"))["jvm2lean"]
+    return {**base, **_RUN_PIN, "from": "run.json"} if _RUN_PIN else base
 
 
 def manifest():
     return canon.load(os.path.join(REPO_ROOT, "capabilities.json"))
 
 
+def _head(d):
+    try:
+        return subprocess.run(["git", "-C", d, "rev-parse", "HEAD"], capture_output=True, text=True,
+                              timeout=60).stdout.strip()
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+
+
 def checkout_dir():
-    return os.environ.get("ARCHITECT_JVM2LEAN")
+    """The jvm2lean checkout for the current pin: ARCHITECT_JVM2LEAN if it is at the pin, else the
+    one scripts/setup-jvm2lean.sh made for that commit (ARCHITECT_JVM2LEAN_HOME, default
+    ~/.cache/architect-jvm2lean, folder jvm2lean-<first 12 digits>), else ARCHITECT_JVM2LEAN as it
+    is (the checkout probe then reports the mismatch)."""
+    d = os.environ.get("ARCHITECT_JVM2LEAN")
+    if _RUN_PIN:
+        commit = pin()["commit"]
+        if d and _head(d) == commit:
+            return d
+        home = os.environ.get("ARCHITECT_JVM2LEAN_HOME") or os.path.expanduser("~/.cache/architect-jvm2lean")
+        alt = os.path.join(home, f"jvm2lean-{commit[:12]}")
+        if os.path.isdir(alt):
+            return alt
+    return d
 
 
 def _subject_lock(root):

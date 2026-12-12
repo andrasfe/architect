@@ -41,6 +41,21 @@ import subprocess
 from architect import canon
 
 VERSION = "concern-scan-3"
+# Scan versions a run can choose (run.json "concern_scan"; default 3, what every earlier run
+# recorded). 4: a JDK marker interface (Serializable, Cloneable, RandomAccess, EventListener:
+# no methods) gives the JDK nothing to call back, so it no longer makes every instance method of
+# a class reachable (DESIGN.md §17.18; the Commons CLI run's CommandLine is Serializable and
+# capped seven parts at G1).
+VERSIONS = {3: "concern-scan-3", 4: "concern-scan-4"}
+MARKERS = {"java.io.Serializable", "java.lang.Cloneable", "java.util.RandomAccess", "java.util.EventListener"}
+
+
+def version_of(config):
+    """The scan version a run uses (run.json "concern_scan")."""
+    v = (config or {}).get("concern_scan", 3)
+    if v not in VERSIONS:
+        raise ScanError(f"run.json concern_scan {v}: one of {sorted(VERSIONS)}")
+    return v
 CODE = __import__("hashlib").sha256(open(__file__, "rb").read()).hexdigest()[:12]   # caches follow the parser
 
 # Network I/O does not run on jvm2lean's proof machine (JVM.run): every socket read and write
@@ -375,7 +390,7 @@ def _initialisers(ix, c):
     return out
 
 
-def _callbacks(ix, c):
+def _callbacks(ix, c, version=3):
     """Instance methods JDK code may call on an object of class c (toString in a string
     concatenation, compareTo in a sort, run on an executor, ...): when c has a JDK supertype
     other than Object, or declares one of Object's callbacks, every instance method that c
@@ -386,7 +401,8 @@ def _callbacks(ix, c):
         for sig, m in ix[x]["methods"].items():
             if "static" not in m["flags"] and not sig.startswith("<"):
                 sigs.add(sig)
-    jdk_super = any(s not in ix and s != "java.lang.Object" for s in sups)
+    ignore = {"java.lang.Object"} | (MARKERS if version >= 4 else set())
+    jdk_super = any(s not in ix and s not in ignore for s in sups)
     if not jdk_super and not any(sig.split("(")[0] in ("toString", "equals", "hashCode", "compareTo", "finalize", "close")
                                  for sig in sigs):
         return []
@@ -499,7 +515,7 @@ def _field(ix, owner, name):
 
 # ---------------------------------------------------------------- reachability
 
-def reach(ix, starts, live=(), outside=(), stop=(), stopped=None):
+def reach(ix, starts, live=(), outside=(), stop=(), stopped=None, version=3):
     """Methods of the scanned code reachable from `starts` (method ids).
 
     A call whose owner is a scanned type reaches the target in every scanned subtype (class
@@ -530,7 +546,7 @@ def reach(ix, starts, live=(), outside=(), stop=(), stopped=None):
         for owner, sig in sorted(jdk_calls):
             if _is_subtype(ix, c, owner):
                 add(_lookup(ix, c, sig))
-        for cb in _callbacks(ix, c):
+        for cb in _callbacks(ix, c, version):
             add(cb)
 
     def virtual(owner, sig):
@@ -586,19 +602,19 @@ def reach(ix, starts, live=(), outside=(), stop=(), stopped=None):
     return seen
 
 
-def scan(ix, starts, live=(), outside=(), stop=()):
+def scan(ix, starts, live=(), outside=(), stop=(), version=3):
     """{"methods": n, "concerns": {concern: [first methods that have it]}} for the code
     reachable from starts; with "uses", the settled entries in `stop` it reaches (not
     followed)."""
     stopped = set()
-    ms = reach(ix, starts, live, outside, set(stop), stopped)
+    ms = reach(ix, starts, live, outside, set(stop), stopped, version)
     out = {}
     for mid in sorted(ms):
         for c in concerns_of(ix, mid):
             out.setdefault(c, [])
             if len(out[c]) < 3:
                 out[c].append(mid)
-    res = {"version": VERSION, "methods": len(ms), "concerns": dict(sorted(out.items()))}
+    res = {"version": VERSIONS[version], "methods": len(ms), "concerns": dict(sorted(out.items()))}
     if stopped:
         res["uses"] = sorted(stopped)
     return res

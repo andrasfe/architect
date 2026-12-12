@@ -61,6 +61,19 @@ import subprocess
 from architect import canon, concerns, hotspot
 
 VERSION = "architecture-1"
+
+# How a run counts CK's RFC (run.json "measures"; DESIGN.md §17.18). 1 (every earlier run):
+# own methods plus distinct calls, so a helper a class extracts and calls counts twice and the
+# measure fights max_cc. 2: the response set as Chidamber and Kemerer define it, own methods
+# united with the methods they call.
+MEASURES = {"rfc": "sum"}
+
+
+def use_measures(config):
+    v = (config or {}).get("measures", 1)
+    if v not in (1, 2):
+        raise ValueError(f"run.json measures {v}: 1 or 2")
+    MEASURES["rfc"] = "union" if v == 2 else "sum"
 METRICS = ("wmc", "cbo", "rfc", "lcom", "dit", "noc")
 
 
@@ -567,12 +580,13 @@ def ck(ix, cc, classes):
         members = [c for c in ix if top(c) == t]
         if not members:
             continue
-        wmc, used, calls, fields_of, nom = 0, set(), set(), [], 0
+        wmc, used, calls, fields_of, nom, own = 0, set(), set(), [], 0, set()
         for c in members:
             for sig, refs in class_refs(ix, c).items():
                 used |= {top(o) for o in refs}
             for sig, meth in ix[c]["methods"].items():
                 nom += 1
+                own.add((c, sig))
                 wmc += cc.get(c, {}).get(sig, [1, 0])[0]
                 touched = set()
                 for op, owner, name, desc in meth["insns"]:
@@ -595,7 +609,7 @@ def ck(ix, cc, classes):
             x = ix[x]["super"]
             if x not in ix:
                 break
-        out[t] = {"wmc": wmc, "cbo": len(used - {t}), "rfc": nom + len(calls), "lcom": max(p - q, 0),
+        out[t] = {"wmc": wmc, "cbo": len(used - {t}), "rfc": len(own | calls) if MEASURES["rfc"] == "union" else nom + len(calls), "lcom": max(p - q, 0),
                   "dit": dit, "noc": len(subs_direct.get(t, ()))}
     return out
 
