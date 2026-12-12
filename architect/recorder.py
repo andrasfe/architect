@@ -19,7 +19,7 @@ import subprocess
 
 from architect import canon, hotspot
 
-VERSION = "recorder-1"
+VERSION = "recorder-2"
 MAX_STEPS = 300           # a longer script is dropped ("long")
 MAX_CASES = 20000
 JDK = ("java.", "javax.", "jdk.", "sun.", "com.sun.")
@@ -44,7 +44,7 @@ def arg_key(args):
     return [x if x == OUT else _dir_digest(x) if os.path.exists(x) else x for x in args]
 
 
-def record(cache, spec, classpath, main, args, timeout=3600):
+def record(cache, spec, classpath, main, args, timeout=int(os.environ.get("ARCHITECT_RECORD_TIMEOUT", 3600))):
     """Run `main args` on `classpath` under Record.java with `spec` (lines of tab-separated
     directives); returns the log lines. An argument OUT is a file the program writes (given a
     fresh path in the cache entry). Cached by the harness, spec, classpath contents and the
@@ -109,10 +109,12 @@ def cases(lines, entries, statics=None, max_steps=MAX_STEPS, steps=None, expect=
     recorded result where it is a value (not an object), so a replay can be checked against it.
     Objects keep their identity across marks: a test class's fields may be built before its
     test starts. An object an oracle provided (a K line) becomes a step "=" of its K name."""
-    log, seg = [], 0
+    log, seg, cut = [], 0, 0
     for line in lines:
         f = line.split("\t")
-        if f[0] == "M":
+        if f[0] == "T":
+            cut += 1
+        elif f[0] == "M":
             seg += 1
         elif f[0] == "K":
             log.append({"n": -1, "entry": "=", "toks": [f[2]], "result": f[1], "seg": seg})
@@ -131,6 +133,8 @@ def cases(lines, entries, statics=None, max_steps=MAX_STEPS, steps=None, expect=
         if s["entry"] in statics:
             by_owner[s["seg"], _owner(s["entry"])].append(i)
     rows, scripts, dropped, seen = [], {}, collections.Counter(), set()
+    if cut:
+        dropped["tests cut off after their first calls (Record.java max_calls)"] = cut
     for ti, t in enumerate(log):
         if t["entry"] not in entries or "<init>" in t["entry"]:
             continue
