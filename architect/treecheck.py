@@ -56,17 +56,36 @@ def _members_tool(cache):
 
 
 def _prune(cache, path, lines):
-    """Blank out the methods of the file at `path` that hold any of `lines` (line breaks kept,
-    so javac's line numbers stay right). Returns their names, or [] when an error is outside
-    every method (then the whole file is left out)."""
+    """Blank out the test methods of the file at `path` that hold any of `lines` (line breaks
+    kept, so javac's line numbers stay right). Returns their names, or [] when an error is
+    outside every method or inside one that is not a test (a setUp, a helper, an override the
+    tests rely on): then the whole file is left out, as before."""
     r = subprocess.run(["java", "-cp", _members_tool(cache), "Members", path] + [str(x) for x in sorted(lines)],
                        capture_output=True, text=True)
-    spans = [(ln.split("\t")[0], int(ln.split("\t")[1]), int(ln.split("\t")[2]))
-             for ln in r.stdout.splitlines() if ln.count("\t") == 2]
-    if r.returncode or not spans:
+    rows = [ln.split("\t") for ln in r.stdout.splitlines() if ln.count("\t") == 3]
+    if r.returncode or not rows or any(x[3] != "test" for x in rows):
         return []
     with open(path, encoding="utf-8") as f:
         text = f.read()
+    # javac's offsets count UTF-16 units; Python's count code points
+    at, u = [], 0
+    for i, ch in enumerate(text):
+        at.append(u)
+        u += 2 if ord(ch) > 0xFFFF else 1
+    index = {v: i for i, v in enumerate(at)}
+    index[u] = len(text)
+    spans = []
+    for name, a, b, _ in rows:
+        if int(a) not in index or int(b) not in index:
+            return []
+        spans.append((name, index[int(a)], index[int(b)]))
+    covered = set()
+    for _, a, b in spans:
+        covered |= set(range(a, b))
+    for ln in lines:            # every error line must lie inside a blanked test
+        start = sum(len(x) + 1 for x in text.split("\n")[:ln - 1])
+        if not any(a <= start + k < b for _, a, b in spans for k in range(len(text.split("\n")[ln - 1]) + 1)):
+            return []
     for _, a, b in sorted(spans, key=lambda x: -x[1]):
         text = text[:a] + re.sub(r"[^\n]", " ", text[a:b]) + text[b:]
     with open(path, "w", encoding="utf-8", newline="\n") as f:
@@ -93,7 +112,7 @@ def _compile_tests(tests_dir, cp, out, pruned=None, cache=None):
         srcs.append(g)
         back[g] = f
     bad = set()
-    for _ in range(20):
+    for _ in range(40):
         shutil.rmtree(out, ignore_errors=True)
         if not [s for s in srcs if s not in bad]:
             os.makedirs(out)
@@ -112,7 +131,7 @@ def _compile_tests(tests_dir, cp, out, pruned=None, cache=None):
                 pruned[rel] = sorted(set(pruned.get(rel, [])) | set(names))
             else:
                 bad.add(m)
-    raise hotspot.GateError("the original's tests do not compile after leaving out 20 rounds of files")
+    raise hotspot.GateError("the original's tests do not compile after leaving out 40 rounds of files")
 
 
 def _runner(cache, libs):

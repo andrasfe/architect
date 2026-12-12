@@ -9,8 +9,10 @@ import java.util.*;
 /**
  * The methods of a Java file that contain given lines (architect's treecheck.py, DESIGN.md
  * §17.21): parses the file with the JDK's own compiler API (no attribution) and prints, for
- * every method of a top-level class whose span holds one of the lines, its name and the
- * character offsets of its declaration (Javadoc and annotations included): name TAB start TAB end.
+ * every method of a top-level class whose span holds one of the lines, its name, the offsets of
+ * its declaration in UTF-16 units (from its modifiers, annotations included, to its closing
+ * brace) and whether it is a test (public, void, no parameters, and named test... or annotated
+ * Test): name TAB start TAB end TAB test|other.
  *
  * args: the file, then the line numbers.
  */
@@ -33,7 +35,14 @@ public final class Members {
                     long a = lm.getLineNumber(s), b = lm.getLineNumber(e);
                     for (long l : lines) {
                         if (l >= a && l <= b) {
-                            System.out.println(((MethodTree) m).getName() + "\t" + s + "\t" + e);
+                            MethodTree mt = (MethodTree) m;
+                            boolean test = mt.getModifiers().getFlags().contains(javax.lang.model.element.Modifier.PUBLIC)
+                                    && mt.getParameters().isEmpty() && mt.getReturnType() != null
+                                    && mt.getReturnType().toString().equals("void")
+                                    && (mt.getName().toString().startsWith("test")
+                                        || mt.getModifiers().getAnnotations().stream().anyMatch(an ->
+                                               an.getAnnotationType().toString().matches("(org\\.junit\\.)?Test")));
+                            System.out.println(mt.getName() + "\t" + s + "\t" + e + "\t" + (test ? "test" : "other"));
                             break;
                         }
                     }

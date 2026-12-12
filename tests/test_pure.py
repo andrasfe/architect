@@ -1843,7 +1843,7 @@ class ClassFileConstants(unittest.TestCase):
                         " public static byte B = 3; public static final Object O = new Object(); }\n")
             subprocess.run(["javac", "-d", d, os.path.join(d, "K.java")], check=True, capture_output=True)
             c = classfile.read(os.path.join(d, "K.class"))["constants"]
-            self.assertEqual(c["S"], "Sxé")
+            self.assertEqual(c["S"], "S" + "x\u00e9".encode("utf-8").hex())
             self.assertEqual(c["I"], "0300000007")
             self.assertEqual(c["L"], "050000010000000000")
             self.assertIn("D", c)
@@ -1877,5 +1877,12 @@ class PruneUncompiledTests(unittest.TestCase):
             # without pruning, the whole file is left out as before
             cls, bad = treecheck._compile_tests(tests, [lib], out)
             self.assertEqual(bad, ["p/ApiTest.java"])
+            # an error in a method that is not a test (setUp, a helper) leaves the whole file out
+            with open(os.path.join(tests, "p", "ApiTest.java"), "w") as f:
+                f.write("package p;\npublic class ApiTest {\n  protected void setUp() { Api.gone(); }\n"
+                        "  public void testF() { Api.f(); }\n}\n")
+            pruned = {}
+            cls, bad = treecheck._compile_tests(tests, [lib], out, pruned, os.path.join(d, "cache"))
+            self.assertEqual((bad, pruned), (["p/ApiTest.java"], {}))
         finally:
             shutil.rmtree(d)

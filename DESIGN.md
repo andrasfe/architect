@@ -3479,15 +3479,21 @@ Two changes close it without loosening anything.
 
 * **Bound otherwise** (`target.bound_otherwise`). A member needs no entry of its own when it is
   checked another way, decided from the bytecode and the frozen roots: (1) a root case's script
-  calls it as a step (§17.15, §17.17), so every case built through it depends on what it did;
-  (2) it is abstract, so its overrides are what run; (3) it is the original's code, and so is
-  every method it may run (the closure of class hierarchy analysis, §17.14) in the hybrid;
-  (4) for a field, its `ConstantValue` is the original's, or its class is unchanged and so is
-  the code that sets it (`<clinit>`, constructors). `audit` lists each bound member with its
-  reason (`api_bound_otherwise`) and the full list behind every unmet goal (`unmet_detail`;
-  the step records keep the first 20). Abstract methods also leave `old_live_cc`: they have no
-  code to refactor. On Codec this binds 131 members: 101 script steps, 15 unchanged, 9
-  constants, 6 abstract.
+  calls it as a step whose effect the case observes: a constructor or call whose object or
+  result a later step or the case uses, or a void call on such an object (a getter the test
+  only asserted on checks nothing and does not count); (2) it is abstract, so its overrides are
+  what run; (3) it is the original's code, every method it may run is too, no class those
+  methods belong to has a changed or new method (a changed constructor could set the state it
+  reads), and no JDK call it makes (`toString`, `compare`...) is overridden by new code; (4) for
+  a field that no new or changed code writes, its `ConstantValue` (strings by their modified
+  UTF-8 bytes) is the original's, or its class is untouched and so is the code that sets it.
+  `audit` lists each bound member with its reason (`api_bound_otherwise`) and the full list
+  behind every unmet goal (`unmet_detail`; the step records keep the first 20). Abstract
+  methods also leave `old_live_cc`: they have no code to refactor. On Codec this binds 64
+  members: 39 script steps, 10 unchanged, 9 constants, 6 abstract. (A first version counted
+  every script step and any method whose own call closure was unchanged, 131 members; an
+  independent review showed both let a wrong hybrid through, by a getter nothing compares or
+  by a changed constructor feeding an unchanged getter.)
 * **Written calls** (`scaffold --recorded --calls DIR`). For members nothing checks yet, the
   agent writes JUnit tests that call them, in the original's packages (so protected members are
   reachable). The recorder runs those instead of the original's tests, keeps a call only where
@@ -3500,15 +3506,18 @@ Two changes close it without loosening anything.
 * **A leaf without sources.** The members a wave binds this way are often in classes that
   finished nodes already rewrote (Codec: Base64, DigestUtils, DoubleMetaphone, the net codecs).
   The wave's node then has nothing to write, and a leaf could not own those classes (another
-  node does). A leaf proposal with no sources and no classes is accepted when every entry of
-  the node is in a class another finished node owns and everything the entry may run is new
-  code there, apart from the boundary's exceptions and a static initialiser that only sets
+  node does). A leaf proposal with no sources and no classes is accepted when the node has
+  entries, every one is in a class another finished node owns, and everything the entry may run
+  is new code there, apart from the boundary's exceptions and a static initialiser that only sets
   constants (the same allowances as settled entries, §5.2a). Every other gate runs as for any
-  leaf: the node's contract on HotSpot and the model, the roots end to end, architecture and
-  target. Reopening one of the owners later is still held to this node's contract, because the
-  roots run end to end at every step.
+  leaf. Because its code is other nodes' code, a later leaf at an owner re-runs the covering
+  leaf's shape check and its contract on HotSpot (gate result `covered`), and an owner's split
+  cannot be revisited while such a leaf stands. The covering leaf's model obligation is not
+  re-run then; the roots still run end to end at every step.
 
-What remains unbound on Codec is stated in its report: two utility-class constructors and the
+What remains unbound on Codec (25) is stated in its report: three old Hex methods (`toDigit`,
+`encodeHex(byte[], char[])`, `toString`, in a class N0's glue rewrote by method), two
+utility-class constructors and the
 protected or mutable fields a subclass could read (`URLCodec.charset`, `WWW_FORM_URL`,
 `ESCAPE_CHAR`, `DoubleMetaphone.maxCodeLen`, `Soundex.US_ENGLISH_MAPPING`...), which no
 case can observe through an entry; and `DoubleMetaphoneResult`, whose constructor's arguments
@@ -3522,7 +3531,9 @@ original's tests sit in the same package and may call them: Codec's `Base64Test`
 `Base64.discardWhitespace`, which N2's glue removed. check-tree used to leave a test file out
 whole when it no longer compiled, so one such call cost the whole class (about 40 tests). Now
 only the test methods javac rejects are left out (`suite.uncompiled_methods`; they still count as
-broken), and the rest of their class runs. The in-place rules still allow the removal: a test
+broken), and the rest of their class runs. Only test methods (public, void, no parameters,
+`test...` or `@Test`) are left out this way; an error in `setUp`, a helper or an override the
+tests rely on still leaves the whole file out. The in-place rules still allow the removal: a test
 of an internal helper should not freeze the helper, but the tree then fails that test, and only
 the first target may excuse it (`tests`). A later run should state such tests in its first
 target or keep the member.

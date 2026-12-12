@@ -358,12 +358,35 @@ def bound_otherwise(m, orig_dir, hybrid_dir, methods, fields, scripted):
     or a stated exception of the target."""
     subs, memo = architecture._subtypes(m.ix), {}
 
+    def touched(c):
+        t = architecture.top(c)
+        return any(architecture.top(x) == t for x in m.new) or bool(m.changed.get(t))
+    # what the hybrid's new code may be called back through: a JDK method (toString, compare,
+    # run...) that a new or changed program method overrides
+    callbacks = {sig for c, ms in m.ix.items() for sig in ms["methods"]
+                 if (c in m.new or sig in m.changed.get(c, ())) and not sig.startswith("<")}
+
     def same(mids):
+        """Unchanged: every method it may run, and every class those methods belong to (so no
+        changed constructor or method set state they read), and no JDK call it makes can come
+        back into new code."""
         for x in architecture.closure(m.ix, subs, sorted(mids), memo):
             c, sig = concerns.split_mid(x)
-            if c in m.new or sig in m.changed.get(c, ()):
+            if touched(c):
                 return False
+            for op, owner, name, desc in m.ix[c]["methods"].get(sig, {}).get("insns", []):
+                if op in ("invokevirtual", "invokeinterface") and owner not in m.ix and f"{name}{desc}" in callbacks:
+                    return False
         return True
+
+    def written_by_new(c, name):
+        for k, ms in m.ix.items():
+            for sig, meth in ms["methods"].items():
+                if k in m.new or sig in m.changed.get(k, ()):
+                    if any(op in ("putfield", "putstatic") and owner == c and n == name
+                           for op, owner, n, _ in meth.get("insns", [])):
+                        return True
+        return False
     out = {}
     for x in methods:
         c, sig = concerns.split_mid(x)
@@ -390,11 +413,13 @@ def bound_otherwise(m, orig_dir, hybrid_dir, methods, fields, scripted):
             continue
         was = constant(orig_dir, c, name)
         now = constant(hybrid_dir, c, name) if c in m.hyb else was
-        if was is not None and now == was:
+        if was is not None and now == was and not written_by_new(c, name):
             out[x] = "a constant with the original's value"
             continue
+        if written_by_new(c, name):
+            continue           # new code writes it: its value is not the original's by construction
         setters = [f"{c}.{s}" for s in m.ix[c]["methods"] if s.startswith(("<clinit>", "<init>"))]
-        if c not in m.new and not m.changed.get(c) and same(setters):
+        if not touched(c) and same(setters):
             out[x] = "the original's class, and so is the code that sets it"
     return out
 

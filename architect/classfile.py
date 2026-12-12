@@ -18,7 +18,8 @@ def _cp(data, pos, count):
         tag = data[pos]
         if tag == 1:                                      # Utf8
             n = struct.unpack_from(">H", data, pos + 1)[0]
-            pool[i] = ("utf8", data[pos + 3:pos + 3 + n].decode("utf-8", errors="replace"))
+            raw = data[pos + 3:pos + 3 + n]
+            pool[i] = ("utf8", raw.decode("utf-8", errors="replace"), raw.hex())
             pos += 3 + n
         elif tag in (3, 4):                               # Integer, Float
             pool[i] = ("value", data[pos:pos + 5].hex())
@@ -48,7 +49,8 @@ def _cp(data, pos, count):
 def read(path):
     """{"name", "super", "interfaces", "flags", "fields": [(name, desc, flags)],
     "methods": [(name, desc, flags)], "constants": {field name: its ConstantValue}} of the
-    class file at `path` (names dotted; a constant as its tag and bytes, a string as its text)."""
+    class file at `path` (names dotted; a constant as its tag and bytes, a string as "S" and the
+    hex of its modified UTF-8 bytes)."""
     with open(path, "rb") as f:
         data = f.read()
     if data[:4] != b"\xca\xfe\xba\xbe":
@@ -79,7 +81,8 @@ def read(path):
                 an, ln = struct.unpack_from(">HI", data, pos)
                 if utf(an) == "ConstantValue" and ln == 2:
                     v = pool[struct.unpack_from(">H", data, pos + 6)[0]]
-                    constants[utf(ni)] = "S" + utf(v[1]) if v[0] == "string" else v[1]
+                    # a string by its bytes (modified UTF-8): decoding would merge strings
+                    constants[utf(ni)] = "S" + pool[v[1]][2] if v[0] == "string" else v[1]
                 pos += 6 + ln
             out.append((utf(ni), utf(di), fl))
         return out, pos

@@ -124,19 +124,51 @@ def _root_cases(run):
     return out
 
 
+_SCRIPTED = {}
+
+
 def scripted(run):
-    """The members the frozen root cases' scripts call as steps (§17.15, §17.17): a case that
-    builds its objects through them checks them too (target.bound_otherwise, §17.21)."""
+    """The members the frozen root cases' scripts call as steps (§17.15, §17.17) in a way the
+    cases observe (§17.21): a constructor or call whose object or result a later step or the
+    case itself uses, or a void call on such an object. A step whose result nothing uses (a
+    getter the test only asserted on) checks nothing and does not count. Cached by the roots."""
+    key = (run.dir, canon.digest_obj(run.roots()), run.config["seed"])
+    if key in _SCRIPTED:
+        return _SCRIPTED[key]
     out = set()
     for _, path, _ in case_groups(run.roots()):
         spec = canon.load(run.p(path))
         if not spec.get("scripts"):
             continue
         ids = hotspot._spec_scripts(spec)                   # registers them: {name: id}
-        used = {m.group(2) for c in hotspot.generate(spec, run.config["seed"]) for a in c[1:]
-                if isinstance(a, str) for m in hotspot._YTOK.finditer(a)}
-        out |= {st[0] for i in sorted(used & set(ids.values())) for st in hotspot.SCRIPTS[i] if st[0] != "="}
-    return sorted(out)
+        targets = {}
+        for c in hotspot.generate(spec, run.config["seed"]):
+            for a in c[1:]:
+                if isinstance(a, str):
+                    for m in re.finditer(r"(?:^|[{,])Y([A-Za-z0-9_-]+)\.(\d+)", a):
+                        targets.setdefault(m.group(1), set()).add(int(m.group(2)))
+        for sid in sorted(set(targets) & set(ids.values())):
+            out |= _observed_steps(hotspot.SCRIPTS[sid], targets[sid])
+    _SCRIPTED[key] = sorted(out)
+    return _SCRIPTED[key]
+
+
+def _observed_steps(steps, used):
+    """The entries of the steps of one script whose effect reaches the objects in `used`."""
+    live = set(used)
+    out = set()
+    for j in range(len(steps) - 1, -1, -1):
+        st = steps[j]
+        if st[0] == "=":
+            continue
+        refs = [int(x) for a in st[1:] for x in re.findall(r"(?:^|[^A-Za-z0-9])R(\d+)", a)]
+        ctor = "<init>" in st[0]
+        void = st[0].endswith(")V")
+        receiver = refs[0] if (not ctor and st[1:] and re.fullmatch(r"R\d+", st[1])) else None
+        if j in live or (void and receiver is not None and receiver in live):
+            out.add(st[0])
+            live |= set(refs)
+    return out
 
 
 def oracle_dir(run, ins, srcs, classes, compile_cp):
@@ -1587,6 +1619,23 @@ def _leaf_gate(run, ins, tree, nid, classes):
             **({"owns": owned} if owned else {})}
 
 
+def _covers(tree, node):
+    """Leaves without sources (§17.21) whose entries are in classes `node` or its subtree owns:
+    their code is that subtree's, so reopening or withdrawing it is refused while they stand."""
+    owned = set()
+    for d in subtree(tree, node):
+        x = tree["nodes"][d]
+        if x["status"] == "withdrawn":
+            continue
+        owned |= set(x["impl"].get("classes", [])) | set(x.get("glue", {}).get("classes", [])) | \
+            set(x.get("glue", {}).get("rewrites", {}))
+    owned = {architecture.top(c) for c in owned}
+    return sorted(k for k, x in tree["nodes"].items()
+                  if x["status"] == "leaf" and x["impl"].get("kind") == "leaf" and not x["impl"].get("sources")
+                  and not x["impl"].get("classes")
+                  and any(architecture.top(concerns.split_mid(e)[0]) in owned for e in x["interface"]))
+
+
 def _covered_leaf(run, ins, tree, nid, classes):
     """A leaf without sources (DESIGN.md §17.21): a node a wave added for published members whose
     classes other nodes already rewrote. It writes nothing; it passes only if every entry of its
@@ -1595,6 +1644,8 @@ def _covered_leaf(run, ins, tree, nid, classes):
     m = architecture.Model(run.cache, ins["classes"], classes, tree, recompiled(run, ins))
     subs, memo, v, by = architecture._subtypes(m.ix), {}, [], {}
     exc = set(run.boundary().get("exceptions", []))
+    if not tree["nodes"][nid]["interface"]:
+        v.append("a leaf without sources needs entries to cover")
     for e in sorted(tree["nodes"][nid]["interface"]):
         c = concerns.split_mid(e)[0]
         owner = m.node_of(c)
@@ -2362,6 +2413,17 @@ def _check_leaf(run, ins, node, p, rel, res):
     if par and tree["nodes"][par]["status"] == "frozen":
         # the calls the parent's glue really makes at this leaf, on this leaf (§17.15)
         _child_cases(run, ins, tree, par, classes, g, [node], leaf=True)
+    # leaves without sources whose entries now run this leaf's code (§17.21): their shape and
+    # their contracts again, on this code
+    for k in [x for x in _covers(tree, node) if x != node]:
+        cov = _covered_leaf(run, ins, tree, k, classes)
+        rk = _check_contract_on_hotspot(run, ins, tree, k, classes)
+        g.setdefault("covered", {})[k] = {"shape": cov["status"], "contract": rk["status"]}
+        if cov["status"] != "pass":
+            raise Rejected("leaf-shape", [f"{k}: {x}" for x in cov["violations"]])
+        if rk["status"] != "pass":
+            raise Rejected("contract", {f"{k}: {e}": x["counterexamples"] for e, x in rk["per_entry"].items()
+                                        if x["status"] != "pass"} or rk["vacuous"])
     res["hybrid_classes"] = hashes
 
 
@@ -2975,6 +3037,9 @@ def revisit(run, node, why, goal=None):
     n = tree["nodes"].get(node)
     if n is None or n["status"] != "frozen":
         raise Rejected("state", f"{node} is not a frozen node: only a split can be revisited")
+    if _covers(tree, node):
+        raise Rejected("state", f"leaves without sources ({', '.join(_covers(tree, node))}) run code of {node}'s "
+                                "subtree (§17.21); withdrawing it would leave them on old code")
     ok, w = roots_approved(run)
     if not ok:
         raise Rejected("state", w)
