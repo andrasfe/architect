@@ -28,7 +28,7 @@ from architect import architecture, canon, concerns
 VERSION = "quality-1"
 # caches follow the code: this module and the ones whose index, closures and complexity it reads
 CODE = __import__("hashlib").sha256(b"".join(open(__import__("os").path.join(__import__("os").path.dirname(__file__), f), "rb").read()
-                                             for f in ("quality.py", "architecture.py", "concerns.py", "hotspot.py", "structure.py", "suite/Structure.java"))).hexdigest()[:12]
+                                             for f in ("quality.py", "architecture.py", "concerns.py", "classfile.py", "hotspot.py", "structure.py", "suite/Structure.java"))).hexdigest()[:12]
 
 # Methods the JDK calls on a program's objects: reachable whenever their class is, whatever
 # the API says (toString through string concatenation, compareTo through sorting, ...).

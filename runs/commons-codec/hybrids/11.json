@@ -1,0 +1,378 @@
+{
+  "base_jar": "6aa4234c74f3a1035751a25822545867c8c3727125a642b6e049665d1863631b",
+  "capabilities": {
+    "aliased_and_sequence_cases": false,
+    "blocksim_any_program": false,
+    "checkout": true,
+    "client_predicate": false,
+    "composition_instance_methods": false,
+    "converter_built": true,
+    "entry_by_name": false,
+    "entry_instance": false,
+    "harness_internals": true,
+    "jdk_loop_lemmas": false,
+    "jvmrun": true,
+    "lean": false,
+    "model_jdk": true,
+    "pinned_jdk": false,
+    "recorded_network": false,
+    "spec_coverage": false,
+    "string_observers": false,
+    "subject_commons_lang3": false,
+    "traced_run": false,
+    "version_compare": false
+  },
+  "classes": {
+    "org.apache.commons.codec.binary.AsciiBits": "2cbcd3ad862c55e6364b51cd83c868d465f58b35e7052196b179d513089dbed7",
+    "org.apache.commons.codec.binary.Base64": "217cede3c9053e1b6bc2f6e805ec4b37d3935fb8c5df85ab12847c0db8d099b0",
+    "org.apache.commons.codec.binary.Base64Digits": "0e889129867e0ed84f594c51044649caf494e985f9cc90921f272beafaf4db84",
+    "org.apache.commons.codec.binary.Base64InputStream": "2f3f91df16e620e6b496df19f64e6db9f570e3f721c355e20ab412ebe2f5a7ef",
+    "org.apache.commons.codec.binary.Base64OutputStream": "51eaebfe458d61431047d1d7db6d966e462290d4081f90e80942afe41634a092",
+    "org.apache.commons.codec.binary.BinaryCodec": "dfda53c2eaa390112a30251706a56dcfae01a1199b59e0fb232a58a81d5e2076",
+    "org.apache.commons.codec.binary.Hex": "1a863dc0a2bf7642a676a621c61fca24eddcdc088530532c0cfab4b925dfd727",
+    "org.apache.commons.codec.binary.HexDigits": "af52742747dbb3cdda54e6f4019bdbeb49efd18ad6d66deded8f8c95ded2cef8",
+    "org.apache.commons.codec.binary.StringUtils": "5bddc735bb07c0260b7180ac68b2bbe890cc916d667cf75e0f27de677be9463c",
+    "org.apache.commons.codec.digest.DigestUtils": "2f69dcb9a80e9850ab248aea47b08bb3cbb2006b530c58796fd0afdec4c72198",
+    "org.apache.commons.codec.language.Caverphone": "3c08e8f91d52b4de3ea2fd3ed7574ff2b70a5376b8d29d8486b206433911929e",
+    "org.apache.commons.codec.language.DoubleMetaphone": "d4931f6dda4ecc81f7a0e66bb20e187ddf2abd2c506ce3edbc5172020571da8b",
+    "org.apache.commons.codec.language.DoubleMetaphone$DoubleMetaphoneResult": "1b271fe28792125340c80509a4a25a12f9678758d18b53fa0a77ceb720e95f85",
+    "org.apache.commons.codec.language.Metaphone": "6dfc722b6ac4a94a9a2086063e382650f48377b9edde56d38beaf000bca9023b",
+    "org.apache.commons.codec.language.RefinedSoundex": "a57b1290352dbdc78daf4c40e03332b255ccabba3c4d0db1fa0ba1ddb6b34250",
+    "org.apache.commons.codec.language.Soundex": "71aad8e5ffaed669bcc381d92c19e1e0fe4dd5333241d5056956cc604048d696",
+    "org.apache.commons.codec.language.SoundexUtils": "29ee73be845d12640c1993b4acb7ad0fc86aeeec277ccb199b9156f933a6cd56",
+    "org.apache.commons.codec.net.BCodec": "6d7ee360b8e1dd43002b08e808b8d348e70bb6977b62af1f23d02c1debfdbe50",
+    "org.apache.commons.codec.net.QCodec": "263f823ddb0a7d9bdc74cb3753811d61e51465c1c6b8c1a613a1ea6b1d58bda3",
+    "org.apache.commons.codec.net.QuotedPrintableCodec": "4dd47f7a378b2d34ddfc2f2eead1143f9849ff65feeb693db75e5a97edb1125a",
+    "org.apache.commons.codec.net.RFC1522Codec": "3ade0c880055753abb972bced72219d0556dd5a23e1400e1fdffa89541929276",
+    "org.apache.commons.codec.net.URLCodec": "5c61fd1e8979209576828f61043eec637e5429d650b384157a4648b41768fa94",
+    "org.apache.commons.codec.net.Utils": "695d4a4cab6b8c9676f57aee9b822c6500d048b4425093b5444e3b56194f6cc7"
+  },
+  "gates": {
+    "compare_with_original": {
+      "cases": 3599,
+      "differences": 0,
+      "examples": [],
+      "free": 0,
+      "status": "same",
+      "unencodable": []
+    },
+    "end_to_end_proof": {
+      "issues": [
+        1,
+        2,
+        6,
+        8
+      ],
+      "missing": [
+        "lean",
+        "checkout",
+        "pinned_jdk",
+        "subject_commons_lang3",
+        "entry_by_name",
+        "entry_instance",
+        "client_predicate"
+      ],
+      "status": "unavailable"
+    },
+    "model_differential": {
+      "per_root": {
+        "R1": {
+          "admitted": 20,
+          "cases": 254,
+          "counts": {
+            "agree": 20,
+            "unsampled": 234
+          },
+          "examples": {},
+          "jdk": "25.0.2",
+          "jvm2lean": "fe49f18c7e37c09f536a68216b183e94f9c637ae",
+          "slice": 10,
+          "status": "agree",
+          "system": "Linux x86_64",
+          "version": "model-v1"
+        },
+        "R2": {
+          "admitted": 324,
+          "cases": 1854,
+          "counts": {
+            "agree": 248,
+            "skipped": 56,
+            "unsampled": 1530,
+            "unsupported": 20
+          },
+          "examples": {
+            "skipped": [
+              {
+                "case": "c1000007",
+                "why": "the entry's class would be initialised later than in architect's harness (the script does not start by making one)"
+              },
+              {
+                "case": "c1000021",
+                "why": "the entry's class would be initialised later than in architect's harness (the script does not start by making one)"
+              },
+              {
+                "case": "c1000033",
+                "why": "the entry's class would be initialised later than in architect's harness (the script does not start by making one)"
+              }
+            ],
+            "unsupported": [
+              {
+                "case": "c1001509",
+                "why": "Class.forName(\"sun.nio.cs.Big5\"): the class is not part of the translated program"
+              },
+              {
+                "case": "c1001514",
+                "why": "Class.forName(\"sun.nio.cs.EUC_JP\"): the class is not part of the translated program"
+              },
+              {
+                "case": "c1001518",
+                "why": "reflective call of a method that is not part of the translated program: sun.nio.cs.GB18030.<init>"
+              }
+            ]
+          },
+          "jdk": "25.0.2",
+          "jvm2lean": "fe49f18c7e37c09f536a68216b183e94f9c637ae",
+          "slice": 10,
+          "status": "partial",
+          "system": "Linux x86_64",
+          "version": "model-v1"
+        },
+        "R3": {
+          "admitted": 174,
+          "cases": 738,
+          "counts": {
+            "agree": 172,
+            "skipped": 2,
+            "unsampled": 564
+          },
+          "examples": {
+            "skipped": [
+              {
+                "case": "c2000342",
+                "why": "the entry's class would be initialised later than in architect's harness (the script does not start by making one)"
+              },
+              {
+                "case": "c2000400",
+                "why": "the entry's class would be initialised later than in architect's harness (the script does not start by making one)"
+              }
+            ]
+          },
+          "jdk": "25.0.2",
+          "jvm2lean": "fe49f18c7e37c09f536a68216b183e94f9c637ae",
+          "slice": 10,
+          "status": "partial",
+          "system": "Linux x86_64",
+          "version": "model-v1"
+        },
+        "R4": {
+          "admitted": 150,
+          "cases": 158,
+          "counts": {
+            "agree": 134,
+            "skipped": 16,
+            "unsampled": 8
+          },
+          "examples": {
+            "skipped": [
+              {
+                "case": "c3000015",
+                "why": "a recorded call throws org.apache.commons.codec.EncoderException (a sequence would stop there)"
+              },
+              {
+                "case": "c3000047",
+                "why": "a recorded call throws org.apache.commons.codec.EncoderException (a sequence would stop there)"
+              },
+              {
+                "case": "c3000073",
+                "why": "a recorded call throws org.apache.commons.codec.DecoderException (a sequence would stop there)"
+              }
+            ]
+          },
+          "jdk": "25.0.2",
+          "jvm2lean": "fe49f18c7e37c09f536a68216b183e94f9c637ae",
+          "slice": 10,
+          "status": "partial",
+          "system": "Linux x86_64",
+          "version": "model-v1"
+        },
+        "R5": {
+          "admitted": 25,
+          "cases": 25,
+          "counts": {
+            "skipped": 2,
+            "unsupported": 23
+          },
+          "examples": {
+            "skipped": [
+              {
+                "case": "c4000000",
+                "why": "the entry's class would be initialised later than in architect's harness (the script does not start by making one)"
+              },
+              {
+                "case": "c4000001",
+                "why": "the entry's class would be initialised later than in architect's harness (the script does not start by making one)"
+              }
+            ],
+            "unsupported": [
+              {
+                "case": "c4000002",
+                "why": "native method sun/nio/ch/FileDispatcherImpl.init0:()V"
+              },
+              {
+                "case": "c4000003",
+                "why": "native method sun/nio/ch/FileDispatcherImpl.init0:()V"
+              },
+              {
+                "case": "c4000004",
+                "why": "native method sun/nio/ch/FileDispatcherImpl.init0:()V"
+              }
+            ]
+          },
+          "jdk": "25.0.2",
+          "jvm2lean": "fe49f18c7e37c09f536a68216b183e94f9c637ae",
+          "slice": 10,
+          "status": "partial",
+          "system": "Linux x86_64",
+          "version": "model-v1"
+        },
+        "R6": {
+          "admitted": 291,
+          "cases": 570,
+          "counts": {
+            "agree": 100,
+            "skipped": 101,
+            "unsampled": 279,
+            "unsupported": 90
+          },
+          "examples": {
+            "skipped": [
+              {
+                "case": "c5000259",
+                "why": "the entry's class would be initialised later than in architect's harness (the script does not start by making one)"
+              },
+              {
+                "case": "c5000260",
+                "why": "the entry's class would be initialised later than in architect's harness (the script does not start by making one)"
+              },
+              {
+                "case": "c5000261",
+                "why": "the entry's class would be initialised later than in architect's harness (the script does not start by making one)"
+              }
+            ],
+            "unsupported": [
+              {
+                "case": "c5000211",
+                "why": "native method sun/nio/ch/FileDispatcherImpl.init0:()V"
+              },
+              {
+                "case": "c5000212",
+                "why": "native method sun/nio/ch/FileDispatcherImpl.init0:()V"
+              },
+              {
+                "case": "c5000213",
+                "why": "native method sun/nio/ch/FileDispatcherImpl.init0:()V"
+              }
+            ]
+          },
+          "jdk": "25.0.2",
+          "jvm2lean": "fe49f18c7e37c09f536a68216b183e94f9c637ae",
+          "slice": 10,
+          "status": "partial",
+          "system": "Linux x86_64",
+          "version": "model-v1"
+        }
+      },
+      "status": "per-root"
+    },
+    "roots_on_hotspot": {
+      "R1": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 254,
+        "sample": {
+          "cases": 254,
+          "generator": "harvest/cases.json@2b78c0c14a7d",
+          "satisfied_pre": 254,
+          "seed": 20261212
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R2": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 1854,
+        "sample": {
+          "cases": 1854,
+          "generator": "harvest/waves/W1/cases.json@53dfbf06a331",
+          "satisfied_pre": 1854,
+          "seed": 20261212
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R3": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 738,
+        "sample": {
+          "cases": 738,
+          "generator": "harvest/waves/W2/cases.json@cbb7066ca113",
+          "satisfied_pre": 738,
+          "seed": 20261212
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R4": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 158,
+        "sample": {
+          "cases": 158,
+          "generator": "harvest/waves/W3/cases.json@cb8c69311a21",
+          "satisfied_pre": 158,
+          "seed": 20261212
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R5": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 25,
+        "sample": {
+          "cases": 25,
+          "generator": "harvest/waves/W4/cases.json@482877e2fce1",
+          "satisfied_pre": 25,
+          "seed": 20261212
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R6": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 570,
+        "sample": {
+          "cases": 570,
+          "generator": "harvest/waves/W5/cases.json@ee5c3d792730",
+          "satisfied_pre": 570,
+          "seed": 20261212
+        },
+        "status": "pass",
+        "vacuous": 0
+      }
+    }
+  },
+  "javac": "javac 21.0.13.1",
+  "jvm2lean": "fe49f18c7e37c09f536a68216b183e94f9c637ae",
+  "k": 11,
+  "why": "extension by R6"
+}

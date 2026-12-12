@@ -1827,3 +1827,27 @@ class CoverageProbes(unittest.TestCase):
         s = coverage.summary({"C": pr}, {("C", 3), ("C", 6)}, set())
         self.assertEqual(s["lines"], [2, 4])                   # the constructor's line counts too
         self.assertEqual(s["missed_lines"], {"C": [1, 4]})
+
+
+class ClassFileConstants(unittest.TestCase):
+    """§17.21: a field's ConstantValue is read from the class file, so a constant whose value
+    is the original's counts as checked."""
+
+    def test_constants(self):
+        from architect import classfile
+        d = tempfile.mkdtemp()
+        try:
+            with open(os.path.join(d, "K.java"), "w") as f:
+                f.write("public class K { public static final String S = \"x\\u00e9\"; public static final int I = 7;"
+                        " public static final long L = 1L << 40; public static final double D = 0.5;"
+                        " public static byte B = 3; public static final Object O = new Object(); }\n")
+            subprocess.run(["javac", "-d", d, os.path.join(d, "K.java")], check=True, capture_output=True)
+            c = classfile.read(os.path.join(d, "K.class"))["constants"]
+            self.assertEqual(c["S"], "Sxé")
+            self.assertEqual(c["I"], "0300000007")
+            self.assertEqual(c["L"], "050000010000000000")
+            self.assertIn("D", c)
+            self.assertNotIn("B", c)       # not final: no ConstantValue
+            self.assertNotIn("O", c)
+        finally:
+            shutil.rmtree(d)

@@ -55,6 +55,17 @@
       "kind": "contract",
       "node": "N22"
     },
+    "contract:N23:9937518626b8": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "partial"
+      },
+      "grade": "G1",
+      "kind": "contract",
+      "node": "N23"
+    },
     "contract:N3:44a22791b89d": {
       "basis": {},
       "gates": {
@@ -204,9 +215,31 @@
       "grade": "G1",
       "kind": "root",
       "node": "N0"
+    },
+    "root:R6": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "partial"
+      },
+      "grade": "G1",
+      "kind": "root",
+      "node": "N0"
     }
   },
   "retired": {
+    "realizability:N23:b8a336b0054c": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "unavailable",
+        "model": "partial"
+      },
+      "grade": "G1",
+      "kind": "realizability",
+      "node": "N23"
+    },
     "realizability:N3:b8a336b0054c": {
       "basis": {},
       "gates": {

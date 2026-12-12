@@ -16,6 +16,10 @@
     "W4": {
       "cases": "harvest/waves/W4/cases.json",
       "oracle_class": "recorded.w4.RecordedOracle"
+    },
+    "W5": {
+      "cases": "harvest/waves/W5/cases.json",
+      "oracle_class": "recorded.w5.RecordedOracle"
     }
   },
   "oracle_class": "examples.codec.RootOracle",
@@ -439,6 +443,82 @@
       "lean": "harvest/waves/W4/statements/R5.lean",
       "oracle_sources": [
         "harvest/waves/W4/oracle/recorded/w4/RecordedOracle.java"
+      ]
+    },
+    "R6": {
+      "depends": [],
+      "entries": [
+        "org.apache.commons.codec.binary.Base64.decodeInteger([B)Ljava/math/BigInteger;",
+        "org.apache.commons.codec.binary.Base64.encodeBase64([BZZ)[B",
+        "org.apache.commons.codec.binary.Base64.isBase64(B)Z",
+        "org.apache.commons.codec.digest.DigestUtils.md5(Ljava/io/InputStream;)[B",
+        "org.apache.commons.codec.digest.DigestUtils.md5(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.digest.DigestUtils.md5Hex(Ljava/io/InputStream;)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.sha(Ljava/io/InputStream;)[B",
+        "org.apache.commons.codec.digest.DigestUtils.sha(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.digest.DigestUtils.sha([B)[B",
+        "org.apache.commons.codec.digest.DigestUtils.sha256(Ljava/io/InputStream;)[B",
+        "org.apache.commons.codec.digest.DigestUtils.sha256(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.digest.DigestUtils.sha256([B)[B",
+        "org.apache.commons.codec.digest.DigestUtils.sha256Hex(Ljava/io/InputStream;)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.sha384(Ljava/io/InputStream;)[B",
+        "org.apache.commons.codec.digest.DigestUtils.sha384(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.digest.DigestUtils.sha384([B)[B",
+        "org.apache.commons.codec.digest.DigestUtils.sha384Hex(Ljava/io/InputStream;)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.sha512(Ljava/io/InputStream;)[B",
+        "org.apache.commons.codec.digest.DigestUtils.sha512(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.digest.DigestUtils.sha512([B)[B",
+        "org.apache.commons.codec.digest.DigestUtils.sha512Hex(Ljava/io/InputStream;)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.shaHex(Ljava/io/InputStream;)Ljava/lang/String;",
+        "org.apache.commons.codec.language.DoubleMetaphone.charAt(Ljava/lang/String;I)C",
+        "org.apache.commons.codec.language.DoubleMetaphone.contains(Ljava/lang/String;II[Ljava/lang/String;)Z",
+        "org.apache.commons.codec.language.Metaphone.getMaxCodeLen()I",
+        "org.apache.commons.codec.net.BCodec.getDefaultCharset()Ljava/lang/String;",
+        "org.apache.commons.codec.net.BCodec.getEncoding()Ljava/lang/String;",
+        "org.apache.commons.codec.net.QCodec.getDefaultCharset()Ljava/lang/String;",
+        "org.apache.commons.codec.net.QCodec.getEncoding()Ljava/lang/String;",
+        "org.apache.commons.codec.net.QuotedPrintableCodec.decode([B)[B",
+        "org.apache.commons.codec.net.QuotedPrintableCodec.getDefaultCharset()Ljava/lang/String;"
+      ],
+      "evidence": [
+        "E263",
+        "E264",
+        "E265",
+        "E266",
+        "E267",
+        "E268",
+        "E269",
+        "E270",
+        "E271",
+        "E272",
+        "E273",
+        "E274",
+        "E275",
+        "E276",
+        "E277",
+        "E278",
+        "E279",
+        "E280",
+        "E281",
+        "E282",
+        "E283",
+        "E284",
+        "E285",
+        "E286",
+        "E287",
+        "E288",
+        "E289",
+        "E290",
+        "E291",
+        "E292",
+        "E293",
+        "E294",
+        "E295"
+      ],
+      "group": "W5",
+      "lean": "harvest/waves/W5/statements/R6.lean",
+      "oracle_sources": [
+        "harvest/waves/W5/oracle/recorded/w5/RecordedOracle.java"
       ]
     }
   }

@@ -224,7 +224,18 @@ public final class Record {
                         StackFrame fr = th.frame(0);
                         StringBuilder b = new StringBuilder();
                         if (!m.isStatic()) b.append('\t').append(encode(vm, owners, fr.thisObject(), 0));
-                        for (Value v : fr.getArgumentValues()) b.append('\t').append(encode(vm, owners, v, 0));
+                        List<Value> argv;
+                        try {
+                            argv = fr.getArgumentValues();
+                        } catch (com.sun.jdi.InternalException ex) {
+                            // JDWP cannot read this frame's arguments (seen with an inner class's
+                            // constructor): the call is kept with arguments the recorder drops
+                            // as unencodable, never with made-up values
+                            System.err.println("recorder: arguments of " + entry + " unreadable: " + ex.getMessage());
+                            argv = null;
+                        }
+                        if (argv == null) for (int k = 0; k < m.argumentTypeNames().size(); k++) b.append("\t?");
+                        else for (Value v : argv) b.append('\t').append(encode(vm, owners, v, 0));
                         out.println("C\t" + n + "\t" + entry + b);
                         n++;
                     } else if (e instanceof MethodExitEvent mx) {

@@ -432,7 +432,7 @@ def cmd_scaffold(run, args):
         raise machine.Rejected("syntax", "scaffold needs --classes")
     if args.recorded:
         r = scaffold.recorded(run, args.classes.split(","), os.path.abspath(args.out), args.name, args.root, args.evidence,
-                              args.force, args.target)
+                              args.force, args.target, os.path.abspath(args.calls) if args.calls else None)
         return _out(args, r, f"scaffolded {r['dir']}: root {r['root']} on {r['entries']} entries, {r['cases']} recorded "
                              f"cases ({r['scripts']} scripts) from {r['calls']} calls the original's tests make; left out "
                              f"{r['left_out'] or 'none'}; {len(r['not_called'])} new entries no test calls left out; {r['evidence']} evidence (gate: {r['evidence_check']}). "
@@ -662,6 +662,8 @@ def main(argv=None):
     s.add_argument("--recorded", action="store_true", help="§17.17: a whole wave: the classes' new entries the original's "
                                                           "tests call, with those calls as its root's cases")
     s.add_argument("--target", help="with --recorded: take test_libs from this target file")
+    s.add_argument("--calls", help="with --recorded: JUnit tests written for this wave's untested members, run on the "
+                                   "original instead of its own tests (§17.21)")
     s.add_argument("--name", required=True, help="wave name, e.g. W3")
     s.add_argument("--root", type=int, help="number of the first new root (default: after the run's highest)")
     s.add_argument("--evidence", type=int, help="number of the first new evidence id (default: after the run's highest)")

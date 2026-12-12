@@ -142,7 +142,38 @@
     "org.apache.commons.codec.digest.DigestUtils.sha512Hex(Ljava/lang/String;)Ljava/lang/String;",
     "org.apache.commons.codec.digest.DigestUtils.sha512Hex([B)Ljava/lang/String;",
     "org.apache.commons.codec.digest.DigestUtils.shaHex(Ljava/lang/String;)Ljava/lang/String;",
-    "org.apache.commons.codec.digest.DigestUtils.shaHex([B)Ljava/lang/String;"
+    "org.apache.commons.codec.digest.DigestUtils.shaHex([B)Ljava/lang/String;",
+    "org.apache.commons.codec.binary.Base64.decodeInteger([B)Ljava/math/BigInteger;",
+    "org.apache.commons.codec.binary.Base64.encodeBase64([BZZ)[B",
+    "org.apache.commons.codec.binary.Base64.isBase64(B)Z",
+    "org.apache.commons.codec.digest.DigestUtils.md5(Ljava/io/InputStream;)[B",
+    "org.apache.commons.codec.digest.DigestUtils.md5(Ljava/lang/String;)[B",
+    "org.apache.commons.codec.digest.DigestUtils.md5Hex(Ljava/io/InputStream;)Ljava/lang/String;",
+    "org.apache.commons.codec.digest.DigestUtils.sha(Ljava/io/InputStream;)[B",
+    "org.apache.commons.codec.digest.DigestUtils.sha(Ljava/lang/String;)[B",
+    "org.apache.commons.codec.digest.DigestUtils.sha([B)[B",
+    "org.apache.commons.codec.digest.DigestUtils.sha256(Ljava/io/InputStream;)[B",
+    "org.apache.commons.codec.digest.DigestUtils.sha256(Ljava/lang/String;)[B",
+    "org.apache.commons.codec.digest.DigestUtils.sha256([B)[B",
+    "org.apache.commons.codec.digest.DigestUtils.sha256Hex(Ljava/io/InputStream;)Ljava/lang/String;",
+    "org.apache.commons.codec.digest.DigestUtils.sha384(Ljava/io/InputStream;)[B",
+    "org.apache.commons.codec.digest.DigestUtils.sha384(Ljava/lang/String;)[B",
+    "org.apache.commons.codec.digest.DigestUtils.sha384([B)[B",
+    "org.apache.commons.codec.digest.DigestUtils.sha384Hex(Ljava/io/InputStream;)Ljava/lang/String;",
+    "org.apache.commons.codec.digest.DigestUtils.sha512(Ljava/io/InputStream;)[B",
+    "org.apache.commons.codec.digest.DigestUtils.sha512(Ljava/lang/String;)[B",
+    "org.apache.commons.codec.digest.DigestUtils.sha512([B)[B",
+    "org.apache.commons.codec.digest.DigestUtils.sha512Hex(Ljava/io/InputStream;)Ljava/lang/String;",
+    "org.apache.commons.codec.digest.DigestUtils.shaHex(Ljava/io/InputStream;)Ljava/lang/String;",
+    "org.apache.commons.codec.language.DoubleMetaphone.charAt(Ljava/lang/String;I)C",
+    "org.apache.commons.codec.language.DoubleMetaphone.contains(Ljava/lang/String;II[Ljava/lang/String;)Z",
+    "org.apache.commons.codec.language.Metaphone.getMaxCodeLen()I",
+    "org.apache.commons.codec.net.BCodec.getDefaultCharset()Ljava/lang/String;",
+    "org.apache.commons.codec.net.BCodec.getEncoding()Ljava/lang/String;",
+    "org.apache.commons.codec.net.QCodec.getDefaultCharset()Ljava/lang/String;",
+    "org.apache.commons.codec.net.QCodec.getEncoding()Ljava/lang/String;",
+    "org.apache.commons.codec.net.QuotedPrintableCodec.decode([B)[B",
+    "org.apache.commons.codec.net.QuotedPrintableCodec.getDefaultCharset()Ljava/lang/String;"
   ],
   "exceptions": [
     "org.apache.commons.codec.DecoderException",
@@ -169,6 +200,7 @@
     "org.apache.commons.codec.net.RFC1522Codec",
     "org.apache.commons.codec.net.URLCodec",
     "org.apache.commons.codec.StringEncoderComparator",
-    "org.apache.commons.codec.digest.DigestUtils"
+    "org.apache.commons.codec.digest.DigestUtils",
+    "org.apache.commons.codec.language.DoubleMetaphone$DoubleMetaphoneResult"
   ]
 }

@@ -1,0 +1,495 @@
+{
+  "_doc": "Wave W5: the calls the original's tests make at the boundary as root cases, written by `architect scaffold --recorded` (scaffold-1). Nothing in it is to be edited by hand.",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.codec.binary.Base64.decodeInteger([B)Ljava/math/BigInteger;",
+      "org.apache.commons.codec.binary.Base64.encodeBase64([BZZ)[B",
+      "org.apache.commons.codec.binary.Base64.isBase64(B)Z",
+      "org.apache.commons.codec.digest.DigestUtils.md5(Ljava/io/InputStream;)[B",
+      "org.apache.commons.codec.digest.DigestUtils.md5(Ljava/lang/String;)[B",
+      "org.apache.commons.codec.digest.DigestUtils.md5Hex(Ljava/io/InputStream;)Ljava/lang/String;",
+      "org.apache.commons.codec.digest.DigestUtils.sha(Ljava/io/InputStream;)[B",
+      "org.apache.commons.codec.digest.DigestUtils.sha(Ljava/lang/String;)[B",
+      "org.apache.commons.codec.digest.DigestUtils.sha([B)[B",
+      "org.apache.commons.codec.digest.DigestUtils.sha256(Ljava/io/InputStream;)[B",
+      "org.apache.commons.codec.digest.DigestUtils.sha256(Ljava/lang/String;)[B",
+      "org.apache.commons.codec.digest.DigestUtils.sha256([B)[B",
+      "org.apache.commons.codec.digest.DigestUtils.sha256Hex(Ljava/io/InputStream;)Ljava/lang/String;",
+      "org.apache.commons.codec.digest.DigestUtils.sha384(Ljava/io/InputStream;)[B",
+      "org.apache.commons.codec.digest.DigestUtils.sha384(Ljava/lang/String;)[B",
+      "org.apache.commons.codec.digest.DigestUtils.sha384([B)[B",
+      "org.apache.commons.codec.digest.DigestUtils.sha384Hex(Ljava/io/InputStream;)Ljava/lang/String;",
+      "org.apache.commons.codec.digest.DigestUtils.sha512(Ljava/io/InputStream;)[B",
+      "org.apache.commons.codec.digest.DigestUtils.sha512(Ljava/lang/String;)[B",
+      "org.apache.commons.codec.digest.DigestUtils.sha512([B)[B",
+      "org.apache.commons.codec.digest.DigestUtils.sha512Hex(Ljava/io/InputStream;)Ljava/lang/String;",
+      "org.apache.commons.codec.digest.DigestUtils.shaHex(Ljava/io/InputStream;)Ljava/lang/String;",
+      "org.apache.commons.codec.language.DoubleMetaphone.charAt(Ljava/lang/String;I)C",
+      "org.apache.commons.codec.language.DoubleMetaphone.contains(Ljava/lang/String;II[Ljava/lang/String;)Z",
+      "org.apache.commons.codec.language.Metaphone.getMaxCodeLen()I",
+      "org.apache.commons.codec.net.BCodec.getDefaultCharset()Ljava/lang/String;",
+      "org.apache.commons.codec.net.BCodec.getEncoding()Ljava/lang/String;",
+      "org.apache.commons.codec.net.QCodec.getDefaultCharset()Ljava/lang/String;",
+      "org.apache.commons.codec.net.QCodec.getEncoding()Ljava/lang/String;",
+      "org.apache.commons.codec.net.QuotedPrintableCodec.decode([B)[B",
+      "org.apache.commons.codec.net.QuotedPrintableCodec.getDefaultCharset()Ljava/lang/String;"
+    ],
+    "exceptions": [],
+    "observers": [],
+    "types": [
+      "org.apache.commons.codec.language.DoubleMetaphone$DoubleMetaphoneResult"
+    ]
+  },
+  "evidence": [
+    {
+      "file": "org/apache/commons/codec/binary/Base64.java",
+      "id": "E263",
+      "kind": "javadoc",
+      "lines": [
+        983,
+        990
+      ],
+      "quote": "Decodes a byte64-encoded integer according to crypto standards such as W3C's XML-Signature … @param pArray a byte array containing base64 character data … @return A BigInteger … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64.java",
+      "id": "E264",
+      "kind": "javadoc",
+      "lines": [
+        770,
+        783
+      ],
+      "quote": "Encodes binary data using the base64 algorithm, optionally chunking the output into 76 character blocks. … @param binaryData Array containing binary data to encode. … @param isChunked if <code>true</code> this encoder will chunk the base64 output into 76 character blocks … @param urlSafe if <code>true</code> this encoder will emit - and _ instead of the usual + and / characters. … @return Base64-encoded data. … @throws IllegalArgumentException Thrown when the input array needs an output array bigger than {@link Integer#MAX_VALUE} … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64.java",
+      "id": "E265",
+      "kind": "javadoc",
+      "lines": [
+        588,
+        595
+      ],
+      "quote": "Returns whether or not the <code>octet</code> is in the base 64 alphabet. … @param octet The value to test … @return <code>true</code> if the value is defined in the the base 64 alphabet, <code>false</code> otherwise. … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E266",
+      "kind": "javadoc",
+      "lines": [
+        168,
+        177
+      ],
+      "quote": "Calculates the MD5 digest and returns the value as a 16 element <code>byte[]</code>. … @param data Data to digest … @return MD5 digest … @throws IOException On error reading from the stream … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E267",
+      "kind": "javadoc",
+      "lines": [
+        182,
+        188
+      ],
+      "quote": "Calculates the MD5 digest and returns the value as a 16 element <code>byte[]</code>. … @param data Data to digest … @return MD5 digest",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E268",
+      "kind": "javadoc",
+      "lines": [
+        204,
+        213
+      ],
+      "quote": "Calculates the MD5 digest and returns the value as a 32 character hex string. … @param data Data to digest … @return MD5 digest as a hex string … @throws IOException On error reading from the stream … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E269",
+      "kind": "javadoc",
+      "lines": [
+        240,
+        249
+      ],
+      "quote": "Calculates the SHA-1 digest and returns the value as a <code>byte[]</code>. … @param data Data to digest … @return SHA-1 digest … @throws IOException On error reading from the stream … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E270",
+      "kind": "javadoc",
+      "lines": [
+        254,
+        260
+      ],
+      "quote": "Calculates the SHA-1 digest and returns the value as a <code>byte[]</code>. … @param data Data to digest … @return SHA-1 digest",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E271",
+      "kind": "javadoc",
+      "lines": [
+        229,
+        235
+      ],
+      "quote": "Calculates the SHA-1 digest and returns the value as a <code>byte[]</code>. … @param data Data to digest … @return SHA-1 digest",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E272",
+      "kind": "javadoc",
+      "lines": [
+        280,
+        292
+      ],
+      "quote": "Calculates the SHA-256 digest and returns the value as a <code>byte[]</code>. … @param data Data to digest … @return SHA-256 digest … @throws IOException On error reading from the stream … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E273",
+      "kind": "javadoc",
+      "lines": [
+        297,
+        307
+      ],
+      "quote": "Calculates the SHA-256 digest and returns the value as a <code>byte[]</code>. … @param data Data to digest … @return SHA-256 digest … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E274",
+      "kind": "javadoc",
+      "lines": [
+        265,
+        275
+      ],
+      "quote": "Calculates the SHA-256 digest and returns the value as a <code>byte[]</code>. … @param data Data to digest … @return SHA-256 digest … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E275",
+      "kind": "javadoc",
+      "lines": [
+        327,
+        339
+      ],
+      "quote": "Calculates the SHA-256 digest and returns the value as a hex string. … @param data Data to digest … @return SHA-256 digest as a hex string … @throws IOException On error reading from the stream … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E276",
+      "kind": "javadoc",
+      "lines": [
+        374,
+        386
+      ],
+      "quote": "Calculates the SHA-384 digest and returns the value as a <code>byte[]</code>. … @param data Data to digest … @return SHA-384 digest … @throws IOException On error reading from the stream … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E277",
+      "kind": "javadoc",
+      "lines": [
+        391,
+        401
+      ],
+      "quote": "Calculates the SHA-384 digest and returns the value as a <code>byte[]</code>. … @param data Data to digest … @return SHA-384 digest … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E278",
+      "kind": "javadoc",
+      "lines": [
+        359,
+        369
+      ],
+      "quote": "Calculates the SHA-384 digest and returns the value as a <code>byte[]</code>. … @param data Data to digest … @return SHA-384 digest … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E279",
+      "kind": "javadoc",
+      "lines": [
+        421,
+        433
+      ],
+      "quote": "Calculates the SHA-384 digest and returns the value as a hex string. … @param data Data to digest … @return SHA-384 digest as a hex string … @throws IOException On error reading from the stream … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E280",
+      "kind": "javadoc",
+      "lines": [
+        468,
+        480
+      ],
+      "quote": "Calculates the SHA-512 digest and returns the value as a <code>byte[]</code>. … @param data Data to digest … @return SHA-512 digest … @throws IOException On error reading from the stream … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E281",
+      "kind": "javadoc",
+      "lines": [
+        485,
+        495
+      ],
+      "quote": "Calculates the SHA-512 digest and returns the value as a <code>byte[]</code>. … @param data Data to digest … @return SHA-512 digest … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E282",
+      "kind": "javadoc",
+      "lines": [
+        453,
+        463
+      ],
+      "quote": "Calculates the SHA-512 digest and returns the value as a <code>byte[]</code>. … @param data Data to digest … @return SHA-512 digest … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E283",
+      "kind": "javadoc",
+      "lines": [
+        515,
+        527
+      ],
+      "quote": "Calculates the SHA-512 digest and returns the value as a hex string. … @param data Data to digest … @return SHA-512 digest as a hex string … @throws IOException On error reading from the stream … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E284",
+      "kind": "javadoc",
+      "lines": [
+        558,
+        567
+      ],
+      "quote": "Calculates the SHA-1 digest and returns the value as a hex string. … @param data Data to digest … @return SHA-1 digest as a hex string … @throws IOException On error reading from the stream … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+      "id": "E285",
+      "kind": "javadoc",
+      "lines": [
+        931,
+        935
+      ],
+      "quote": "Gets the character at index <code>index</code> if available, otherwise it returns <code>Character.MIN_VALUE</code> so that there is some sort of a def",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+      "id": "E286",
+      "kind": "javadoc",
+      "lines": [
+        1006,
+        1009
+      ],
+      "quote": "Determines whether <code>value</code> contains any of the criteria starting at index <code>start</code> and matching up to length <code>length</code>",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/language/Metaphone.java",
+      "id": "E287",
+      "kind": "javadoc",
+      "lines": [
+        395,
+        398
+      ],
+      "quote": "Returns the maxCodeLen. … @return int",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/net/BCodec.java",
+      "id": "E288",
+      "kind": "javadoc",
+      "lines": [
+        200,
+        204
+      ],
+      "quote": "The default charset used for string decoding and encoding. … @return the default string charset.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/net/QCodec.java",
+      "id": "E289",
+      "kind": "javadoc",
+      "lines": [
+        284,
+        288
+      ],
+      "quote": "The default charset used for string decoding and encoding. … @return the default string charset.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/net/QuotedPrintableCodec.java",
+      "id": "E290",
+      "kind": "javadoc",
+      "lines": [
+        215,
+        229
+      ],
+      "quote": "Decodes an array of quoted-printable characters into an array of original bytes. … @param bytes array of quoted-printable characters … @return array of original bytes … @throws DecoderException Thrown if quoted-printable decoding is unsuccessful",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/net/QuotedPrintableCodec.java",
+      "id": "E291",
+      "kind": "javadoc",
+      "lines": [
+        355,
+        359
+      ],
+      "quote": "Returns the default charset used for string decoding and encoding. … @return the default string charset.",
+      "source": "main"
+    },
+    {
+      "file": "waves/W5/calls/org/apache/commons/codec/binary/Base64WrittenTest.java",
+      "id": "E292",
+      "kind": "written",
+      "lines": [
+        7,
+        7
+      ],
+      "quote": "class Base64WrittenTest",
+      "source": "harvest"
+    },
+    {
+      "file": "waves/W5/calls/org/apache/commons/codec/digest/DigestUtilsWrittenTest.java",
+      "id": "E293",
+      "kind": "written",
+      "lines": [
+        8,
+        8
+      ],
+      "quote": "class DigestUtilsWrittenTest",
+      "source": "harvest"
+    },
+    {
+      "file": "waves/W5/calls/org/apache/commons/codec/language/DoubleMetaphoneWrittenTest.java",
+      "id": "E294",
+      "kind": "written",
+      "lines": [
+        6,
+        6
+      ],
+      "quote": "class DoubleMetaphoneWrittenTest",
+      "source": "harvest"
+    },
+    {
+      "file": "waves/W5/calls/org/apache/commons/codec/net/NetWrittenTest.java",
+      "id": "E295",
+      "kind": "written",
+      "lines": [
+        7,
+        7
+      ],
+      "quote": "class NetWrittenTest",
+      "source": "harvest"
+    }
+  ],
+  "group": {
+    "cases": "cases.json",
+    "oracle_class": "recorded.w5.RecordedOracle"
+  },
+  "name": "W5",
+  "observations": {
+    "what W5 pins and leaves free": {
+      "value": "every recorded call's outcome is the original's; nothing is left free"
+    }
+  },
+  "roots": {
+    "R6": {
+      "depends": [],
+      "entries": [
+        "org.apache.commons.codec.binary.Base64.decodeInteger([B)Ljava/math/BigInteger;",
+        "org.apache.commons.codec.binary.Base64.encodeBase64([BZZ)[B",
+        "org.apache.commons.codec.binary.Base64.isBase64(B)Z",
+        "org.apache.commons.codec.digest.DigestUtils.md5(Ljava/io/InputStream;)[B",
+        "org.apache.commons.codec.digest.DigestUtils.md5(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.digest.DigestUtils.md5Hex(Ljava/io/InputStream;)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.sha(Ljava/io/InputStream;)[B",
+        "org.apache.commons.codec.digest.DigestUtils.sha(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.digest.DigestUtils.sha([B)[B",
+        "org.apache.commons.codec.digest.DigestUtils.sha256(Ljava/io/InputStream;)[B",
+        "org.apache.commons.codec.digest.DigestUtils.sha256(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.digest.DigestUtils.sha256([B)[B",
+        "org.apache.commons.codec.digest.DigestUtils.sha256Hex(Ljava/io/InputStream;)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.sha384(Ljava/io/InputStream;)[B",
+        "org.apache.commons.codec.digest.DigestUtils.sha384(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.digest.DigestUtils.sha384([B)[B",
+        "org.apache.commons.codec.digest.DigestUtils.sha384Hex(Ljava/io/InputStream;)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.sha512(Ljava/io/InputStream;)[B",
+        "org.apache.commons.codec.digest.DigestUtils.sha512(Ljava/lang/String;)[B",
+        "org.apache.commons.codec.digest.DigestUtils.sha512([B)[B",
+        "org.apache.commons.codec.digest.DigestUtils.sha512Hex(Ljava/io/InputStream;)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.shaHex(Ljava/io/InputStream;)Ljava/lang/String;",
+        "org.apache.commons.codec.language.DoubleMetaphone.charAt(Ljava/lang/String;I)C",
+        "org.apache.commons.codec.language.DoubleMetaphone.contains(Ljava/lang/String;II[Ljava/lang/String;)Z",
+        "org.apache.commons.codec.language.Metaphone.getMaxCodeLen()I",
+        "org.apache.commons.codec.net.BCodec.getDefaultCharset()Ljava/lang/String;",
+        "org.apache.commons.codec.net.BCodec.getEncoding()Ljava/lang/String;",
+        "org.apache.commons.codec.net.QCodec.getDefaultCharset()Ljava/lang/String;",
+        "org.apache.commons.codec.net.QCodec.getEncoding()Ljava/lang/String;",
+        "org.apache.commons.codec.net.QuotedPrintableCodec.decode([B)[B",
+        "org.apache.commons.codec.net.QuotedPrintableCodec.getDefaultCharset()Ljava/lang/String;"
+      ],
+      "evidence": [
+        "E263",
+        "E264",
+        "E265",
+        "E266",
+        "E267",
+        "E268",
+        "E269",
+        "E270",
+        "E271",
+        "E272",
+        "E273",
+        "E274",
+        "E275",
+        "E276",
+        "E277",
+        "E278",
+        "E279",
+        "E280",
+        "E281",
+        "E282",
+        "E283",
+        "E284",
+        "E285",
+        "E286",
+        "E287",
+        "E288",
+        "E289",
+        "E290",
+        "E291",
+        "E292",
+        "E293",
+        "E294",
+        "E295"
+      ],
+      "lean": "statements/R6.lean",
+      "oracle_sources": [
+        "oracle/recorded/w5/RecordedOracle.java"
+      ]
+    }
+  }
+}

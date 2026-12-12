@@ -21,14 +21,19 @@ def _cp(data, pos, count):
             pool[i] = ("utf8", data[pos + 3:pos + 3 + n].decode("utf-8", errors="replace"))
             pos += 3 + n
         elif tag in (3, 4):                               # Integer, Float
+            pool[i] = ("value", data[pos:pos + 5].hex())
             pos += 5
         elif tag in (5, 6):                               # Long, Double: two entries
+            pool[i] = ("value", data[pos:pos + 9].hex())
             pos += 9
             i += 1
         elif tag == 7:                                    # Class
             pool[i] = ("class", struct.unpack_from(">H", data, pos + 1)[0])
             pos += 3
-        elif tag in (8, 16, 19, 20):                      # String, MethodType, Module, Package
+        elif tag == 8:                                    # String
+            pool[i] = ("string", struct.unpack_from(">H", data, pos + 1)[0])
+            pos += 3
+        elif tag in (16, 19, 20):                         # MethodType, Module, Package
             pos += 3
         elif tag in (9, 10, 11, 12, 17, 18):              # refs, NameAndType, (Invoke)Dynamic
             pos += 5
@@ -42,7 +47,8 @@ def _cp(data, pos, count):
 
 def read(path):
     """{"name", "super", "interfaces", "flags", "fields": [(name, desc, flags)],
-    "methods": [(name, desc, flags)]} of the class file at `path` (names dotted)."""
+    "methods": [(name, desc, flags)], "constants": {field name: its ConstantValue}} of the
+    class file at `path` (names dotted; a constant as its tag and bytes, a string as its text)."""
     with open(path, "rb") as f:
         data = f.read()
     if data[:4] != b"\xca\xfe\xba\xbe":
@@ -60,6 +66,8 @@ def read(path):
     ifs = [cls(struct.unpack_from(">H", data, pos + 2 * k)[0]) for k in range(nif)]
     pos += 2 * nif
 
+    constants = {}
+
     def members(pos):
         n = struct.unpack_from(">H", data, pos)[0]
         pos += 2
@@ -68,14 +76,17 @@ def read(path):
             fl, ni, di, na = struct.unpack_from(">HHHH", data, pos)
             pos += 8
             for _ in range(na):
-                ln = struct.unpack_from(">I", data, pos + 2)[0]
+                an, ln = struct.unpack_from(">HI", data, pos)
+                if utf(an) == "ConstantValue" and ln == 2:
+                    v = pool[struct.unpack_from(">H", data, pos + 6)[0]]
+                    constants[utf(ni)] = "S" + utf(v[1]) if v[0] == "string" else v[1]
                 pos += 6 + ln
             out.append((utf(ni), utf(di), fl))
         return out, pos
     fields, pos = members(pos)
     methods, pos = members(pos)
     return {"name": cls(this), "super": cls(sup), "interfaces": ifs, "flags": flags,
-            "fields": fields, "methods": methods}
+            "fields": fields, "methods": methods, "constants": constants}
 
 
 def stateless_info(path, entries):

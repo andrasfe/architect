@@ -365,7 +365,8 @@ def lean_cases(rows, outcomes, stateful=lambda e: False):
     return terms, rest
 
 
-def recorded(run, classes, out, name, first_root=None, first_evidence=None, force=False, target_file=None):
+def recorded(run, classes, out, name, first_root=None, first_evidence=None, force=False, target_file=None,
+             calls=None):
     """A whole wave, with nothing left to write: the entries `scaffold` finds in `classes`
     that the original's own tests call, and one root statement whose cases are those calls
     (recorder.from_suite), each pinned to the original's outcome. A call is kept only where
@@ -373,7 +374,12 @@ def recorded(run, classes, out, name, first_root=None, first_evidence=None, forc
     the rest are counted by reason. An extension constrains only new entries, so entries the
     run has are not recorded here (check-tree replays those, §17.15). Evidence: each kept
     entry's Javadoc (as `scaffold` quotes it) and the declaration line of each test class the
-    recorder ran (the recorder does not say which test made which call)."""
+    recorder ran (the recorder does not say which test made which call).
+
+    With `calls` (DESIGN.md §17.21): a directory of JUnit tests written for this wave, for
+    published members the original's tests never call. They are run on the original instead of
+    its own tests, copied into the wave (calls/), and cited as evidence of kind "written": the
+    root then pins the original's outcome on calls a person or agent chose, and says so."""
     from architect import hotspot, machine, recorder, treecheck
     if os.path.exists(os.path.join(out, "wave.json")) and not force:
         raise machine.Rejected("state", f"{out}/wave.json exists: scaffold writes a new wave (--force overwrites it)")
@@ -392,7 +398,7 @@ def recorded(run, classes, out, name, first_root=None, first_evidence=None, forc
         hints = canon.load(os.path.join(work, "scaffold", "scaffold.json"))["entries"]
         if not base["boundary"]["entries"]:
             raise machine.Rejected("syntax", f"{', '.join(classes)}: no entry the boundary does not have yet")
-        rec = recorder.from_suite(run, ins, t, work, base["boundary"]["entries"])
+        rec = recorder.from_suite(run, ins, t, work, base["boundary"]["entries"], calls=calls)
         if rec is None:
             raise machine.Rejected("syntax", "recorded cases need the original's tests (test_sources) and the "
                                              "target's test_libs (or --target FILE)")
@@ -454,9 +460,10 @@ def recorded(run, classes, out, name, first_root=None, first_evidence=None, forc
         jd = {hints[e]["evidence"] for e in entries if hints[e].get("evidence")}
         evidence = [e for e in base["evidence"] if e["id"] in jd]
         eno = max([int(e["id"][1:]) for e in base["evidence"]] + [eno - 1]) + 1
-        ran = set(treecheck._test_classes(os.path.join(work, "rec-tests"), ins["tests"]))
-        for f in sorted(os.path.join(dp, x) for dp, _, fs in os.walk(ins["tests"]) for x in fs if x.endswith(".java")):
-            rel = os.path.relpath(f, ins["tests"]).replace(os.sep, "/")
+        tsrc = calls or ins["tests"]
+        ran = set(treecheck._test_classes(os.path.join(work, "rec-tests"), tsrc))
+        for f in sorted(os.path.join(dp, x) for dp, _, fs in os.walk(tsrc) for x in fs if x.endswith(".java")):
+            rel = os.path.relpath(f, tsrc).replace(os.sep, "/")
             cls = rel[:-5].replace("/", ".")
             if cls not in ran:
                 continue
@@ -466,14 +473,20 @@ def recorded(run, classes, out, name, first_root=None, first_evidence=None, forc
             if at is None:
                 continue
             m = re.search(r"\bclass\s+" + re.escape(simple) + r"\b", lines[at])
-            evidence.append({"id": f"E{eno}", "kind": "test", "source": "test", "file": rel, "lines": [at + 1, at + 1],
-                             "quote": m.group(0)})
+            if calls:
+                evidence.append({"id": f"E{eno}", "kind": "written", "source": "harvest",
+                                 "file": f"waves/{name}/calls/{rel}", "lines": [at + 1, at + 1], "quote": m.group(0)})
+            else:
+                evidence.append({"id": f"E{eno}", "kind": "test", "source": "test", "file": rel, "lines": [at + 1, at + 1],
+                                 "quote": m.group(0)})
             eno += 1
         if os.path.isdir(out) and force:
             shutil.rmtree(out)
         os.makedirs(os.path.join(out, "statements"))
         os.makedirs(os.path.join(out, "oracle", *pkg.split(".")))
         shutil.copy(osrc, os.path.join(out, "oracle", *pkg.split("."), "RecordedOracle.java"))
+        if calls:
+            shutil.copytree(calls, os.path.join(out, "calls"))
         canon.dump(os.path.join(out, "cases.json"), spec)
         ev_ids = [e["id"] for e in evidence]
         from architect import lean as lean_
@@ -527,7 +540,14 @@ def recorded(run, classes, out, name, first_root=None, first_evidence=None, forc
                 "observations": {f"what {name} pins and leaves free": {
                     "value": "every recorded call's outcome is the original's; nothing is left free"}}}
         canon.dump(os.path.join(out, "wave.json"), wave)
-        check = gates.evidence(evidence, machine._source_roots(run, ins))
+        roots = machine._source_roots(run, ins)
+        if calls:
+            hv = os.path.join(work, "hv")
+            os.makedirs(os.path.join(hv, "waves"))
+            os.symlink(os.path.abspath(out), os.path.join(hv, "waves", name))
+            check = gates.evidence(evidence, lambda s_: hv if s_ == "harvest" else roots(s_))
+        else:
+            check = gates.evidence(evidence, roots)
         return {"result": "scaffolded", "dir": out, "root": rid, "entries": len(entries),
                 "not_called": sorted(set(base["boundary"]["entries"]) - set(entries)), "cases": len(keep),
                 "scripts": len(used), "calls": rec["calls"], "recorded": len(rows), "left_out": why,

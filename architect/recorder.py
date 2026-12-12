@@ -279,16 +279,21 @@ def write_scripts(path, scripts):
     return path
 
 
-def from_suite(run, ins, t, work, entries=None):
+def from_suite(run, ins, t, work, entries=None, calls=None):
     """The calls the original's own tests make at the boundary (or at `entries`), as cases
-    (module doc). None when the run has no tests or the target names no test_libs."""
+    (module doc). None when the run has no tests or the target names no test_libs. With
+    `calls` (a directory of JUnit test sources written for the wave, DESIGN.md §17.21), those
+    tests are run on the original instead of the original's own."""
     from architect import concerns, treecheck
-    if not ins.get("tests") or not t.get("test_libs"):
+    src = calls or ins.get("tests")
+    if not src or not t.get("test_libs"):
         return None
     libs = [hotspot.fetch(run.cache, x) for x in t["test_libs"]]
     runner = treecheck._runner(run.cache, libs)
-    tdir, _ = treecheck._compile_tests(ins["tests"], [ins["jar"]] + libs, os.path.join(work, "rec-tests"))
-    names = treecheck._test_classes(tdir, ins["tests"])
+    tdir, _ = treecheck._compile_tests(src, [ins["jar"]] + libs, os.path.join(work, "rec-tests"))
+    names = treecheck._test_classes(tdir, src)
+    if calls and not names:
+        raise hotspot.GateError(f"{calls}: no JUnit test class compiled (each must compile against the original)")
     lst = os.path.join(work, "rec-classes.txt")
     with open(lst, "w") as f:
         f.write("\n".join(names) + "\n")
@@ -303,7 +308,7 @@ def from_suite(run, ins, t, work, entries=None):
     # serves every wave of a run
     spec += [["owner", c] for c in sorted(c for c in ix if "$" not in c)]
     spec += [["mark", "SuiteRunner", "started"]]
-    lines = record(run.cache, spec, [runner, tdir, ins["tests"], ins["jar"]] + libs, "SuiteRunner", [lst, OUT])
+    lines = record(run.cache, spec, [runner, tdir, src, ins["jar"]] + libs, "SuiteRunner", [lst, OUT])
     statics = {f"{c}.{m}" for c, v in ix.items() for m, x in v["methods"].items() if "static" in x["flags"]}
     # a step may call what the tree keeps: the original's public and protected members (gate
     # api), not a dropped entry; a case calls a kept boundary entry

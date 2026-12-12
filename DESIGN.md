@@ -3465,3 +3465,53 @@ subtype of every boundary type as reachable from every child, so a child of two 
 methods reached 155 methods and 17 static concerns of other packages; and `entry_growth` (10%)
 rejects any growth of entries whose cost is 3 (a rule table plus one loop instead of a straight
 list of 57 calls), which pushes designs toward long straight-line code.
+
+### 17.21 Published members no test calls: bound otherwise, or written calls
+
+`api_unbound` asks that every published member be checked by a root. On Commons Codec 113 of
+247 were not boundary entries, and most of them could never be: constructors (an entry is a
+call whose outcome the oracle compares, and the recorder makes objects through constructors
+rather than recording them as cases), abstract interface methods, constants, and members the
+original's tests never call. A target may state exceptions (`unbound`), but only the first
+target, since a later one may not loosen; so a run had no way to meet the goal.
+
+Two changes close it without loosening anything.
+
+* **Bound otherwise** (`target.bound_otherwise`). A member needs no entry of its own when it is
+  checked another way, decided from the bytecode and the frozen roots: (1) a root case's script
+  calls it as a step (§17.15, §17.17), so every case built through it depends on what it did;
+  (2) it is abstract, so its overrides are what run; (3) it is the original's code, and so is
+  every method it may run (the closure of class hierarchy analysis, §17.14) in the hybrid;
+  (4) for a field, its `ConstantValue` is the original's, or its class is unchanged and so is
+  the code that sets it (`<clinit>`, constructors). `audit` lists each bound member with its
+  reason (`api_bound_otherwise`) and the full list behind every unmet goal (`unmet_detail`;
+  the step records keep the first 20). Abstract methods also leave `old_live_cc`: they have no
+  code to refactor. On Codec this binds 131 members: 101 script steps, 15 unchanged, 9
+  constants, 6 abstract.
+* **Written calls** (`scaffold --recorded --calls DIR`). For members nothing checks yet, the
+  agent writes JUnit tests that call them, in the original's packages (so protected members are
+  reachable). The recorder runs those instead of the original's tests, keeps a call only where
+  the original runs it to an outcome the observers show, the same twice, and pins that outcome;
+  the tests are copied into the wave (`calls/`) and cited as evidence of kind `written`, not as
+  the original's tests. So the root says plainly that it pins the original's behaviour on
+  calls an agent chose. This is still characterisation, not specification: it fixes what 1.4
+  does on those inputs, right or wrong.
+
+* **A leaf without sources.** The members a wave binds this way are often in classes that
+  finished nodes already rewrote (Codec: Base64, DigestUtils, DoubleMetaphone, the net codecs).
+  The wave's node then has nothing to write, and a leaf could not own those classes (another
+  node does). A leaf proposal with no sources and no classes is accepted when every entry of
+  the node is in a class another finished node owns and everything the entry may run is new
+  code there, apart from the boundary's exceptions and a static initialiser that only sets
+  constants (the same allowances as settled entries, §5.2a). Every other gate runs as for any
+  leaf: the node's contract on HotSpot and the model, the roots end to end, architecture and
+  target. Reopening one of the owners later is still held to this node's contract, because the
+  roots run end to end at every step.
+
+What remains unbound on Codec is stated in its report: two utility-class constructors and the
+protected or mutable fields a subclass could read (`URLCodec.charset`, `WWW_FORM_URL`,
+`ESCAPE_CHAR`, `DoubleMetaphone.maxCodeLen`, `Soundex.US_ENGLISH_MAPPING`...), which no
+case can observe through an entry; and `DoubleMetaphoneResult`, whose constructor's arguments
+JDWP cannot read (`INVALID_SLOT` on `getArgumentValues`), so every call made on it has an object
+of unknown origin. The recorder now keeps such a call with unreadable arguments (dropped as
+unencodable) instead of failing the whole recording.

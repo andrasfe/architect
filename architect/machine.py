@@ -44,6 +44,9 @@ def _source_roots(run, ins):
             return ins["sources"]
         if source == "test":
             return ins["tests"]
+        if source == "harvest":
+            # what a wave brought with it (written calls, §17.21), as grow copied it
+            return run.p("harvest")
         if source == "jdk":
             # JDK quotes are checked only against the JDK the model is of (§13: one JDK).
             have = (hotspot.java_version() or "").replace("javac ", "")
@@ -119,6 +122,21 @@ def _root_cases(run):
         cases = [[f"c{i * GROUP_STRIDE + int(c[0][1:])}"] + c[1:] for c in cases]
         out.append((ocls, cases, f"{path}@" + canon.digest_obj(spec)[:12]))
     return out
+
+
+def scripted(run):
+    """The members the frozen root cases' scripts call as steps (§17.15, §17.17): a case that
+    builds its objects through them checks them too (target.bound_otherwise, §17.21)."""
+    out = set()
+    for _, path, _ in case_groups(run.roots()):
+        spec = canon.load(run.p(path))
+        if not spec.get("scripts"):
+            continue
+        ids = hotspot._spec_scripts(spec)                   # registers them: {name: id}
+        used = {m.group(2) for c in hotspot.generate(spec, run.config["seed"]) for a in c[1:]
+                if isinstance(a, str) for m in hotspot._YTOK.finditer(a)}
+        out |= {st[0] for i in sorted(used & set(ids.values())) for st in hotspot.SCRIPTS[i] if st[0] != "="}
+    return sorted(out)
 
 
 def oracle_dir(run, ins, srcs, classes, compile_cp):
@@ -1551,6 +1569,8 @@ def _leaf_gate(run, ins, tree, nid, classes):
     also call settled boundary entries (§5.2a): static entries the roots pin whose code is all
     new and frozen, such as FastMath.exp once FastMath's split is done."""
     n = tree["nodes"][nid]
+    if not n["impl"]["sources"] and not n["impl"]["classes"]:
+        return _covered_leaf(run, ins, tree, nid, classes)
     produced = hotspot.compile_alone(run.cache, ins["jar"], [classes], [run.p(x) for x in n["impl"]["sources"]])
     v = gates.classes_match(produced, n["impl"]["classes"])["violations"]
     allowed = set(produced) | _thrown(run, ins)
@@ -1565,6 +1585,35 @@ def _leaf_gate(run, ins, tree, nid, classes):
         v += _in_place(run, ins, tree, nid, classes, owned, produced)
     return {"status": "fail" if v else "pass", "violations": v, "uses": {e: cand[e]["node"] for e in r["uses"]},
             **({"owns": owned} if owned else {})}
+
+
+def _covered_leaf(run, ins, tree, nid, classes):
+    """A leaf without sources (DESIGN.md §17.21): a node a wave added for published members whose
+    classes other nodes already rewrote. It writes nothing; it passes only if every entry of its
+    interface is in a class another finished node owns, and everything the entry may run is
+    new code there. Its contract and the roots are then checked on that code like any leaf's."""
+    m = architecture.Model(run.cache, ins["classes"], classes, tree, recompiled(run, ins))
+    subs, memo, v, by = architecture._subtypes(m.ix), {}, [], {}
+    exc = set(run.boundary().get("exceptions", []))
+    for e in sorted(tree["nodes"][nid]["interface"]):
+        c = concerns.split_mid(e)[0]
+        owner = m.node_of(c)
+        if owner is None or owner == nid or tree["nodes"][owner]["status"] not in ("leaf", "frozen"):
+            v.append(f"{e}: no other finished node owns {architecture.top(c)}; a leaf without sources "
+                     "covers only entries whose classes other nodes rewrote")
+            continue
+        # as for settled entries (§5.2a): the boundary's exceptions and a static initialiser
+        # that only sets its class's constants are not old code that matters
+        old = sorted(x for x in architecture.closure(m.ix, subs, [e], memo)
+                     if not architecture.refactored(m, [x])
+                     and concerns.split_mid(x)[0] not in exc
+                     and not (concerns.split_mid(x)[1].startswith("<clinit>")
+                              and target.free_clinit(m.ix, m.cc, concerns.split_mid(x)[0])))
+        if old:
+            v.append(f"{e}: runs old code ({', '.join(old[:3])}{' ...' if len(old) > 3 else ''})")
+            continue
+        by[e] = owner
+    return {"status": "fail" if v else "pass", "violations": v, "uses": {}, "covered_by": by}
 
 
 _VIS = {"public": 3, "protected": 2, "private": 0}
@@ -2962,13 +3011,14 @@ def _goals(run, ins, tree, classes, t):
     where = os.path.relpath(classes, run.cache) if classes.startswith(run.cache + os.sep) else \
         canon.digest_obj(sorted([os.path.relpath(os.path.join(dp, f), classes), canon.sha256_file(os.path.join(dp, f))]
                                 for dp, _, fs in os.walk(classes) for f in fs))
+    sc = scripted(run)
     key = canon.digest_obj({"v": target.VERSION, "code": [target.CODE, target.quality.CODE], "t": t, "classes": where, "tree": architecture._shape(tree),
-                            "boundary": run.boundary()})[:24]
+                            "boundary": run.boundary(), "scripted": sc})[:24]
     p = os.path.join(run.cache, "target", key + ".json")
     if os.path.exists(p):
         return canon.load(p)
     ms = target.measures(run.cache, ins["classes"], classes, tree, run.boundary()["entries"], recompiled(run, ins), t,
-                         sources_of(run, ins, tree, classes))
+                         sources_of(run, ins, tree, classes), sc)
     out = target.goals(target.design_values(t, ms, run.boundary()))
     canon.dump(p, out)
     return out
@@ -3244,7 +3294,7 @@ def audit(run):
     covered = _target_entries(run) if rel else run.boundary()["entries"]
     spec, counts = spec_goals(run, ins, t, covered)
     ms = target.measures(run.cache, ins["classes"], classes, tree, run.boundary()["entries"], recompiled(run, ins), t,
-                         sources_of(run, ins, tree, classes)) if classes else None
+                         sources_of(run, ins, tree, classes), scripted(run)) if classes else None
     gs = design + spec
     # the trade-offs of the improvement rounds: every goal that moved since the first round
     # under this target began (a goal can pay for another inside its budget; this shows it)
@@ -3256,7 +3306,11 @@ def audit(run):
             first = e
     moved = {g["goal"]: [first["goals"][g["goal"]], g["value"]] for g in gs
              if first and g["goal"] in first["goals"] and first["goals"][g["goal"]] != g["value"]}
+    # the whole list behind each unmet goal (goals() cuts its detail at 20 for the step records)
+    full = {k: v[2] for k, v in target.design_values(t, ms, run.boundary()).items()
+            if k in {g["goal"] for g in gs if not g["met"]}} if ms else {}
     return {"target": rel or "default (none adopted)", "goals": gs, "gap": target.gap(gs),
+            "unmet_detail": full, "api_bound_otherwise": ms["api_bound"] if ms else {},
             "rounds": [{"step": s_, "goal": g_, "gap": p_} for s_, g_, p_ in _rounds(run)],
             "since_first_round": moved,
             "unmet": [g["goal"] for g in gs if not g["met"]], "entries": counts,
