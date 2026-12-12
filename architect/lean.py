@@ -36,7 +36,8 @@ STD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 BODY_TYPE = "Architect.World → JVM.Heap → Prop"
 TIMEOUT = int(os.environ.get("ARCHITECT_LEAN_SECONDS", "1800"))
 # memos follow the checker's own code and the trust rule it applies (gates.forbid)
-CODE = canon.digest_obj([canon.sha256_file(os.path.abspath(__file__)), canon.sha256_file(gates.__file__)])[:12]
+CODE = canon.digest_obj([canon.sha256_file(os.path.abspath(__file__)), canon.sha256_file(gates.__file__),
+                         canon.sha256_file(os.path.join(LIB_DIR, "Kcheck.lean"))])[:12]
 # instructions whose operands are numbers the converter gives classes, methods or fields: a
 # method using one means something else in another program (DESIGN.md §3.2)
 ID_INSTRS = ("getstatic", "putstatic", "getfield", "putfield", "invokestatic", "invokespecial",
@@ -222,22 +223,16 @@ def elaborate(cache, base, lean_rel, depends):
         out = os.path.join(root, ".out")
         ok, msg = _compile(root, order, out, [_lean_root(), lib])
         if ok:
-            # the check is written only now, apart from the files it checks, and reads the
-            # compiled environment, not the files' text
-            text, nonce = _check_file(["ArchLib", "Main"], "Stmt.body", _WANT["body"],
-                                      ["Stmt.body", "Architect.World", "JVM.Heap"])
-            with open(os.path.join(chk, "Check.lean"), "w", encoding="utf-8") as f:
-                f.write(text)
-            code, cmsg = _run_lean([os.path.join(chk, "Check.lean")], [_lean_root(), lib, out], chk)
-            got = None if code else _read_check(cmsg, nonce)
-            mods = {"Main"} | {"Architect." + os.path.splitext(os.path.basename(d))[0] for d in depends}
-            if got is None:
-                res = {"status": "fail", "why": "Stmt.body is not a " + BODY_TYPE + ":\n" + _errors(cmsg)}
-            elif (got[0].get("Stmt.body") not in mods or not got[0].get("Architect.World", "").startswith("ArchLib")
-                  or not _in_model(got[0].get("JVM.Heap"))):
-                res = {"status": "fail", "why": f"Stmt.body or its type comes from elsewhere: {got[0]}"}
-            elif got[1] - STD_AXIOMS:
-                res = {"status": "fail", "why": f"Stmt.body depends on axioms {sorted(got[1] - STD_AXIOMS)}"}
+            # every constant the statement's modules declare goes through the kernel again
+            mods = ["Main"] + ["Architect." + os.path.splitext(os.path.basename(d))[0] for d in depends]
+            origins, ax = _kcheck("Stmt.body", "body", ["ArchLib"], mods, [_lean_root(), lib, out], chk)
+            if origins is None:
+                res = {"status": "fail", "why": "Stmt.body is not a " + BODY_TYPE + ":\n" + ax}
+            elif (origins.get("Stmt.body") != "(checked)" or not origins.get("Architect.World", "").startswith("ArchLib")
+                  or not _in_model(origins.get("JVM.Heap"))):
+                res = {"status": "fail", "why": f"Stmt.body or its type comes from elsewhere: {origins}"}
+            elif ax - STD_AXIOMS:
+                res = {"status": "fail", "why": f"Stmt.body depends on axioms {sorted(ax - STD_AXIOMS)}"}
             else:
                 res = {"status": "elaborated"}
         else:
@@ -266,48 +261,22 @@ def _in_model(mod):
     return bool(mod) and (mod == "JVM" or mod.startswith("JVM."))
 
 
-_WANT = {
-    "body": "Expr.forallE `w (mkConst ``Architect.World) "
-            "(Expr.forallE `h (mkConst ``JVM.Heap) (mkSort Level.zero) .default) .default",
-    "holds": "mkApp3 (mkConst ``Architect.HoldsOnCode) (mkConst `Stmt.body) (mkConst `Code.table) "
-             "(mkConst `Code.entries)",
-}
+KCHECK = os.path.join(LIB_DIR, "Kcheck.lean")
 
 
-def _check_file(imports_, name, want, names):
-    """A check, run inside Lean on the compiled modules, that does not parse anything the
-    checked files wrote: it looks `name` up in the environment, compares its type with the
-    expression `want` built from constant names, and reports the module each of `names` comes
-    from and the axioms `name` depends on. Every line it reports carries a fresh nonce, which
-    the checked files, compiled before it existed, cannot print."""
+def _kcheck(name, kind, trusted, checked, path, cwd):
+    """The kernel check (lean/Kcheck.lean) of `name` in the modules `checked`, on top of the
+    modules `trusted`. Returns (origins, axioms) or (None, why). Every line it reports carries a
+    fresh nonce."""
     nonce = os.urandom(8).hex()
-    body = "\n".join([
-        "import Lean", *[f"import {m}" for m in imports_],
-        "open Lean Elab Command Meta in",
-        "run_cmd liftTermElabM do",
-        "  let env ← getEnv",
-        "  let origin (n : Name) : String := match env.getModuleIdxFor? n with",
-        "    | some i => (env.header.moduleNames[i.toNat]!).toString",
-        "    | none => \"-\"",
-        f"  let some ci := env.find? `{name} | throwError \"architect: no {name}\"",
-        f"  let want := {want}",
-        f"  unless ← isDefEq ci.type want do throwError m!\"architect: {name} has type {{ci.type}}\"",
-        f"  for n in [{', '.join('`' + n for n in names)}] do",
-        f"    logInfo m!\"architect-{nonce}-origin {{n}} {{origin n}}\"",
-        f"  let ax ← collectAxioms `{name}",
-        f"  logInfo m!\"architect-{nonce}-axioms {{ax.toList}}\"",
-        f"  logInfo \"architect-{nonce}-ok\"", ""])
-    return body, nonce
-
-
-def _read_check(msg, nonce):
-    """(origins, axioms) from a check's messages, or None when it did not finish."""
-    if f"architect-{nonce}-ok" not in msg:
-        return None
-    origins = dict(re.findall(r"architect-" + nonce + r"-origin (\S+) (\S+)", msg))
+    code, msg = _run_lean(["--run", KCHECK, nonce, name, kind] + trusted + ["--"] + checked, path, cwd)
+    if code or f"architect-{nonce}-ok" not in msg:
+        fail = re.findall(r"architect-" + nonce + r"-fail (.*)", msg)
+        return None, "\n".join(fail) or _errors(msg)
+    origins = dict(re.findall(r"architect-" + nonce + r"-origin (\S+) (.+)", msg))
     m = re.search(r"architect-" + nonce + r"-axioms \[([^\]]*)\]", msg)
     if not m:
-        return None
+        return None, "the kernel check reported no axioms"
     return origins, {a.strip() for a in m.group(1).split(",") if a.strip()}
 
 
@@ -491,27 +460,22 @@ def _prove(work, root, lib, run_dir, contract, proof, classes_dir, leaf_classes,
     ok, msg = _compile(src, proofs, out, [_lean_root(), lib])
     if not ok:
         return {"status": "fail", "why": msg}
-    # the check is written only now, in a directory of its own, after every file it checks has
-    # compiled; it reads the compiled environment (not the files' text): Proof.holds must have
-    # the contract's type, built from the names Stmt.body (from the contract), Code.table and
-    # Code.entries (from the table) and Architect.HoldsOnCode (from ArchLib)
+    # the kernel check: the proof's modules are imported without running any of their code,
+    # and every constant they declare goes through the kernel again on top of what the proof is
+    # checked against; Proof.holds must then have the contract's type, built from the names
+    # Stmt.body (contract), Code.table and Code.entries (table), Architect.HoldsOnCode (ArchLib)
     chk = os.path.join(work, "check")
     os.makedirs(chk)
-    text, nonce = _check_file(["ArchLib", "Contract", "Table", "Proof"], "Proof.holds", _WANT["holds"],
-                              ["Proof.holds", "Stmt.body", "Code.table", "Code.entries", "Architect.HoldsOnCode"])
-    with open(os.path.join(chk, "Check.lean"), "w", encoding="utf-8") as f:
-        f.write(text)
-    code, msg = _run_lean([os.path.join(chk, "Check.lean")], [_lean_root(), lib, out], chk)
-    got = None if code else _read_check(msg, nonce)
+    origins, ax = _kcheck("Proof.holds", "holds", [m.replace("/", ".") for m in trusted],
+                          [m.replace("/", ".") for m in proofs], [_lean_root(), lib, out], chk)
     changed = sorted(k for k, v in _oleans([out, lib]).items() if before.get(k, v) != v)
     if changed:
         return {"status": "fail", "why": f"compiling the proof changed what it is checked against: {changed}"}
-    if got is None:
+    if origins is None:
         return {"status": "fail", "why": "the proof does not prove the leaf's contract "
-                                          "(Proof.holds : Architect.HoldsOnCode Stmt.body Code.table Code.entries):\n" + _errors(msg)}
-    origins, ax = got
-    want = {"Stmt.body": {"Contract"} | {"Architect." + c for c in cstems}, "Code.table": {"Table"},
-            "Code.entries": {"Table"}, "Architect.HoldsOnCode": {"ArchLib.Basic"}}
+                                          "(Proof.holds : Architect.HoldsOnCode Stmt.body Code.table Code.entries):\n" + ax}
+    want = {"Proof.holds": {"(checked)"}, "Stmt.body": {"Contract"} | {"Architect." + c for c in cstems},
+            "Code.table": {"Table"}, "Code.entries": {"Table"}, "Architect.HoldsOnCode": {"ArchLib.Basic"}}
     off = {n: origins.get(n) for n, ok_ in want.items() if origins.get(n) not in ok_}
     if off:
         return {"status": "fail", "why": f"the names the proof is checked against come from elsewhere: {off}"}

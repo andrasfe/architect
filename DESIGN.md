@@ -3308,22 +3308,32 @@ architect converts the leaf's classes, as the hybrid compiles them, with the pin
 converted `JVM.Method`. It then compiles the contract (as module `Contract`), the proof, and a
 check:
 
-The check does not parse anything the checked files wrote. It is written only after they have
-compiled, in a directory of its own, and runs inside Lean on the compiled environment: it looks
-up `Proof.holds`, compares its type with `Architect.HoldsOnCode Stmt.body Code.table
+The check does not trust the compiled proof, and does not parse anything it wrote. It is a
+separate Lean program of architect's (`lean/Kcheck.lean`, run with `lean --run`). It imports the
+compiled modules without running any of their code (no environment extensions, no
+initialisers), and sends every constant the proof's modules declare to the kernel again, on top
+of what the proof is checked against (converted code, table, contract, ArchLib). Only then does
+it look up `Proof.holds`, compare its type with `Architect.HoldsOnCode Stmt.body Code.table
 Code.entries` built from constant names (so a `notation` that spells `Stmt.body` differently
-cannot stand in), checks that `Stmt.body` comes from the contract, `Code.*` from the table and
-`HoldsOnCode` from ArchLib, and collects the axioms `Proof.holds` depends on (only `propext`,
+cannot stand in), check that `Stmt.body` comes from the contract, `Code.*` from the table and
+`HoldsOnCode` from ArchLib, and collect the axioms `Proof.holds` uses (only `propext`,
 `Classical.choice`, `Quot.sound`). Every line it reports carries a fresh nonce. What the proof is
-checked against (converted code, table, contract, ArchLib) compiles first, and those compiled
-files must be byte-identical after the proof's files have compiled. Gate elaborate checks a
-statement's `Stmt.body` the same way.
+checked against compiles first, and those compiled files must be byte-identical after the
+proof's files have compiled. Gate elaborate checks a statement's `Stmt.body` the same way.
 
 The textual trust rule in front of it (gates.forbid) reads a file as Lean does or not at all: it
 skips comments, strings and character literals, and it rejects what it cannot read safely
 (unterminated comments or literals, raw strings, interpolated strings, a brace inside a string,
-a quote that starts no character literal). Three reviews found a character literal `'"'` and a
-raw string `r"\"` that made a naive reader skip a `notation` or an `#eval`.
+a quote that starts no character literal). It also rejects every attribute (`@[...]`,
+`attribute`), `unsafe`, `partial`, `implemented_by`, `extern`, `IO` and any mention of `Lean`:
+Lean's own API is reachable through the model, and an `@[command_elab]` def could otherwise run
+code while the proof compiles. Four reviews found the holes these close: a proof redefining
+`Stmt`/`Code`, depends shadowing, `#eval` rewriting the check, `notation` standing in for
+`Stmt.body`, a character literal `'"'` and a raw string `r"\"` that made a naive reader skip
+code, and a registered elaborator that added `Proof.holds` without the kernel (the kernel check
+rejects that one even with the textual rule switched off). What is left: the textual rule is the
+only thing that stops code from running while a proof compiles; this machine has no sandbox
+(bwrap) to run Lean in.
 
 A split's `direct` witness is new code that is a leaf at once, so it may carry the same
 `"proof"` (in `witness`); the split is then rejected at **prove** if the proof fails, and the

@@ -23,10 +23,16 @@ FORBIDDEN = ["sorry", "sorryAx", "admit", "axiom", "native_decide", "bv_decide",
              # syntax extensions: a notation in an imported file changes how a later file parses
              # (`notation "Stmt.body" => ...` stood in for a contract: §17.18)
              "notation", "infix", "infixl", "infixr", "prefix", "postfix", "binder_predicate",
-             "declare_syntax_cat", "instance", "scoped"]
+             "declare_syntax_cat", "instance", "scoped",
+             # code that registers itself with Lean (an @[command_elab] def added Proof.holds
+             # unchecked by the kernel and wrote files: fourth review, §17.18); Lean's own API is
+             # reachable through JVM, so no statement or proof may name it at all
+             "attribute", "Lean", "IO", "unsafe", "partial", "implemented_by", "extern"]
 # any #-command (#eval runs code while the file compiles; it rewrote the check file)
 _HASH = re.compile(r"(?<![\w'])#[A-Za-z_]+!?")
-_FORBID = re.compile(r"(?<![\w'])(" + "|".join(FORBIDDEN) + r")(?![\w'])")
+# `_` separates words here: `command_elab` holds `elab`
+_FORBID = re.compile(r"(?<![A-Za-z0-9'])(" + "|".join(FORBIDDEN) + r")(?![A-Za-z0-9'])")
+_ATTR = re.compile(r"@\[")
 
 
 class LexError(ValueError):
@@ -43,7 +49,8 @@ def strip_lean(text):
     read the way Lean does: unterminated comments or literals, raw strings (r"..."),
     interpolated strings (s!"..."), braces inside a string (an interpolating macro reads them
     as code), and a quote that starts no character literal. Comments and string literals
-    become blanks that keep the line count; a character literal becomes ' '; «…» becomes «x»."""
+    become blanks that keep the line count; a character literal becomes ' '; in «…» every character
+    that cannot be in a plain name becomes _."""
     out, i, n = [], 0, len(text)
 
     def line():
@@ -103,7 +110,8 @@ def strip_lean(text):
             j = text.find("»", i)
             if j < 0 or "\n" in text[i:j]:
                 raise LexError(f"line {line()}: unterminated «identifier»")
-            out.append("«x»")
+            # the name itself stays visible (`«Lean».Elab` names Lean)
+            out.append("«" + re.sub(r"[^\w']", "_", text[i + 1:j]) + "»")
             i = j + 1
         else:
             out.append(c)
@@ -125,6 +133,8 @@ def forbid(paths, base):
                 if m.group(1) == "opaque" and (before.rstrip().endswith("|") or before.endswith("«")):
                     continue
                 bad.append(f"{os.path.relpath(p, base)}:{ln}: forbidden `{m.group(1)}`")
+            if _ATTR.search(line):
+                bad.append(f"{os.path.relpath(p, base)}:{ln}: forbidden attribute `@[`")
             for m in _HASH.finditer(line):
                 bad.append(f"{os.path.relpath(p, base)}:{ln}: forbidden `{m.group(0)}`")
     return {"status": "fail" if bad else "pass", "files": len(paths), "violations": bad}

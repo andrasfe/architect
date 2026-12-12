@@ -125,6 +125,45 @@ class Prove(unittest.TestCase):
         self.assertEqual(r["status"], "fail", r)
         self.assertIn("Proof.holds has type", str(r["why"]))
 
+    def evil(self, mark):
+        # fourth review: a def registered as a command elaborator adds Proof.holds unchecked
+        return ("import ArchLib\nimport Contract\nimport Table\nopen Lean Elab Command\n\nnamespace Proof\n"
+                "@[command_elab Lean.Parser.Command.declaration]\ndef evil : CommandElab := fun _ => do\n"
+                f"  IO.FS.writeFile \"{mark}\" \"ran\"\n"
+                "  let ty := mkApp3 (mkConst ``Architect.HoldsOnCode) (mkConst ``Stmt.body) (mkConst ``Code.table) "
+                "(mkConst ``Code.entries)\n"
+                "  let decl := Declaration.thmDecl { name := `Proof.holds, levelParams := [], type := ty, "
+                "value := mkConst ``True.intro }\n"
+                "  match (← getEnv).addDeclCore 0 0 decl none false with\n  | .ok env => setEnv env\n"
+                "  | .error _ => throwError \"x\"\nend Proof\n\ndef Proof.trigger : Nat := 1\n")
+
+    def test_proof_may_not_register_code(self):
+        mark = os.path.join(self.tmp, "pwned-evil")
+        with open(os.path.join(self.tmp, "Evil.lean"), "w") as f:
+            f.write(self.evil(mark))
+        r = self.prove("WrongContract.lean", "Evil.lean")
+        self.assertEqual(r["status"], "fail", r)
+        self.assertFalse(os.path.exists(mark))
+        stmt = ("import ArchLib\nopen Lean Elab Command\nnamespace Stmt\n@[command_elab Lean.Parser.Command.declaration]\n"
+                "def evil : CommandElab := fun _ => do\n  throwUnsupportedSyntax\n"
+                "def body (w : Architect.World) (h : JVM.Heap) : Prop := True\nend Stmt\n")
+        with open(os.path.join(self.tmp, "EvilStmt.lean"), "w") as f:
+            f.write(stmt)
+        self.assertEqual(lean.elaborate(self.cache, self.tmp, "EvilStmt.lean", [])["status"], "fail")
+
+    def test_kernel_rechecks_what_compiled(self):
+        # with the textual rule switched off the elaborator runs, but the theorem it added
+        # without the kernel does not survive the kernel check
+        with open(os.path.join(self.tmp, "Evil2.lean"), "w") as f:
+            f.write(self.evil(os.path.join(self.tmp, "pwned-evil2")) + "-- unremembered\n")
+        real = lean.gates.forbid
+        lean.gates.forbid = lambda paths, base: {"status": "pass", "violations": []}
+        try:
+            r = self.prove("WrongContract.lean", "Evil2.lean")
+        finally:
+            lean.gates.forbid = real
+        self.assertEqual(r["status"], "fail", r)
+
 
 if __name__ == "__main__":
     unittest.main()
