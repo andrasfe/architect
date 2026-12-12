@@ -195,6 +195,14 @@ class Prove(unittest.TestCase):
         self.assertEqual(r["status"], "fail", r)
         self.assertIn("`#eval` is not on the allowed list", str(r["why"]))
 
+    def test_parser_reads_what_lean_compiles(self):
+        # eighth review: after a lone carriage return the parser saw a comment, Lean a line
+        f = os.path.join(self.tmp, "Cr.lean")
+        with open(f, "w", newline="") as h:
+            h.write("import ArchLib\n-- note\r#eval (1 : Nat)\n")
+        bad = lean.syntax_check([f], self.tmp, lean.library(self.cache))
+        self.assertIn("Cr.lean: Lean syntax `#eval` is not on the allowed list", bad)
+
     def test_lean_cannot_write_outside_its_output(self):
         # where the machine allows it, Lean runs with the file systems read-only: even code that
         # got past the textual rule cannot change anything

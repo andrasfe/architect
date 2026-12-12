@@ -3347,10 +3347,12 @@ the forbidden words (`Lean`, `IO`, `native`, names starting `unsafe` or `dbg`, .
 `open` or `namespace` that could switch on scoped syntax fails. The textual reader stays in front
 of it and fails closed on anything it cannot read as Lean does. The kernel check imports only
 copies of the expected compiled modules, with Lean's own library first in the search path, and a
-proof whose compile leaves any other file fails.
+proof whose compile leaves any other file fails. The parser reads exactly the text Lean compiles
+(an eighth review hid code after a lone carriage return, a line break to one and not the other).
 
 Lean itself runs in a sandbox where the machine allows it (root with mount and pid namespaces):
-every mount is remounted read-only and checked to be so, except the directory Lean writes, there
+every mount is remounted read-only and without devices and checked to be so, except the
+directory Lean writes; `/dev` is a fresh one with only null, zero and the random devices; there
 is no network, and Lean runs with no capabilities, so it cannot remount. The compiled model,
 ArchLib, the trusted modules and architect's two Lean programs must be unchanged after the proof
 compiles. What is left: where the machine has no mount namespaces (a CI runner without root),

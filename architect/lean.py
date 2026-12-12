@@ -94,15 +94,22 @@ def _need():
 # a statement or proof that found a way past the textual rule still cannot change anything
 _SANDBOX = r"""
 mount --make-rprivate / || exit 97
+# a /dev of its own with only null, zero and the random devices (no disks, no consoles)
+mount -t tmpfs -o size=64k,mode=755 none /dev || exit 97
+mknod -m 666 /dev/null c 1 3 && mknod -m 666 /dev/zero c 1 5 && mknod -m 444 /dev/random c 1 8 \
+  && mknod -m 444 /dev/urandom c 1 9 || exit 97
 awk '{print $5}' /proc/self/mountinfo | sort -u | while IFS= read -r m; do
   p=$(printf '%b' "$m")
-  mount -o remount,bind,ro "$p" 2>/dev/null || mount -o remount,ro "$p" 2>/dev/null
+  case "$p" in /dev) mount -o remount,ro,nosuid /dev 2>/dev/null; continue ;; /dev/*) continue ;; esac
+  mount -o remount,bind,ro,nodev,nosuid "$p" 2>/dev/null || mount -o remount,ro,nodev,nosuid "$p" 2>/dev/null
 done
-while [ "$1" != "--" ]; do mount --bind "$1" "$1" && mount -o remount,bind,rw "$1" || exit 97; shift; done
+while [ "$1" != "--" ]; do mount --bind "$1" "$1" && mount -o remount,bind,rw,nodev,nosuid "$1" || exit 97; shift; done
 shift
 # every mount must now be read-only but the ones just made writable (the top mount at each
 # point: one shadowed by a later mount at the same point cannot be reached)
 awk '{o[$5] = $6} END {for (m in o) print m, o[m]}' /proc/self/mountinfo | while read -r m o; do
+  case "$m" in /dev/*) continue ;; esac
+  [ "$m" = /dev ] || case ",$o," in *,nodev,*) ;; *) echo "architect sandbox: $m keeps devices" >&2; exit 97 ;; esac
   case ",$o," in *,ro,*) ;; *) grep -qxF "$m" "$W" || { echo "architect sandbox: $m stays writable" >&2; exit 97; } ;; esac
 done || exit 97
 exec setpriv --bounding-set=-all --inh-caps=-all --ambient-caps=-all --no-new-privs -- "$@"
@@ -210,14 +217,23 @@ def syntax_check(files, base, lib):
     nonce = os.urandom(8).hex()
     tmp = tempfile.mkdtemp(prefix="architect-parse-")
     try:
-        code, msg = _run_lean(["--run", PARSE, nonce] + list(files), [lean_libdir(), _lean_root(), lib], tmp)
+        # the parser reads exactly the text Lean will compile (canon.read_text, as _stage and
+        # _prove write it), not the file as it lies: a lone carriage return was a line break to
+        # one and not to the other (eighth review)
+        copies = {}
+        for i, f in enumerate(files):
+            c = os.path.join(tmp, f"f{i}.lean")
+            with open(c, "w", encoding="utf-8") as h:
+                h.write(canon.read_text(f))
+            copies[c] = f
+        code, msg = _run_lean(["--run", PARSE, nonce] + list(copies), [lean_libdir(), _lean_root(), lib], tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     if code or f"architect-{nonce}-ok" not in msg:
         return ["Lean's parser could not read the files:\n" + _errors(msg)]
     tag = f"architect-{nonce}-"
     bad, scoped, opened = [], [], []
-    rel = {f: os.path.relpath(f, base) for f in files}
+    rel = {c: os.path.relpath(f, base) for c, f in copies.items()}
     for line in msg.splitlines():
         if not line.startswith(tag):
             continue
@@ -404,8 +420,7 @@ def _kcheck(name, kind, trusted, checked, lib, out, cwd):
         if not os.path.isdir(d):
             continue
         for f in os.listdir(d):
-            if f.split(".", 1)[0] == stem and f != stem and os.path.isfile(os.path.join(d, f)) \
-                    and not os.path.islink(os.path.join(d, f)):
+            if f == stem + ".olean" and os.path.isfile(os.path.join(d, f)) and not os.path.islink(os.path.join(d, f)):
                 os.makedirs(os.path.join(mods, os.path.dirname(rel)), exist_ok=True)
                 shutil.copyfile(os.path.join(d, f), os.path.join(mods, os.path.dirname(rel), f))
     path = [lean_libdir(), _lean_root(), lib, mods]
@@ -611,7 +626,8 @@ def _prove(work, root, lib, run_dir, contract, proof, classes_dir, leaf_classes,
     origins, ax = _kcheck("Proof.holds", "holds", [m.replace("/", ".") for m in trusted],
                           [m.replace("/", ".") for m in proofs], lib, out, chk)
     stray = sorted(os.path.relpath(os.path.join(r, f), out) for r, _, fs in os.walk(out) for f in fs
-                   if os.path.relpath(os.path.join(r, f), out).split(".", 1)[0] not in set(trusted + proofs))
+                   if os.path.relpath(os.path.join(r, f), out) not in
+                   {m + e for m in trusted + proofs for e in (".olean", ".ilean")})
     stray += sorted(os.path.relpath(os.path.join(r, d), out) for r, ds, _ in os.walk(out) for d in ds
                     if os.path.islink(os.path.join(r, d)))
     if stray:
