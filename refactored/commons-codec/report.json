@@ -1,0 +1,1181 @@
+{
+  "adequacy": {
+    "counts": {
+      "excluded": 0,
+      "killed-by-comparison": 89,
+      "killed-by-oracle": 9,
+      "killed-by-probe": 6,
+      "stillborn": 0,
+      "survived": 46
+    },
+    "kill_rate": 0.6533,
+    "oracle_kill_rate": 0.06,
+    "probe_killed": [
+      {
+        "cases": 763,
+        "code": "index = charAt(value, index + 1) == 'K' ? index + 2 : index + 1;",
+        "column": 50,
+        "example": [
+          {
+            "args": [
+              "Ys8a0e4a3b54dce037.0",
+              "\"KL\"",
+              "Z1"
+            ],
+            "entry": "org.apache.commons.codec.language.DoubleMetaphone.doubleMetaphone(Ljava/lang/String;Z)Ljava/lang/String;",
+            "original": [
+              "KL",
+              "R",
+              "fresh"
+            ],
+            "tree": [
+              "K",
+              "R",
+              "fresh"
+            ]
+          }
+        ],
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "==",
+        "line": 137,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.doubleMetaphone(Ljava/lang/String;Z)Ljava/lang/String;"
+        ],
+        "status": "killed-by-probe",
+        "to": "!="
+      },
+      {
+        "cases": 763,
+        "code": "if (index > 0 && !isVowel(charAt(value, index - 1))) {",
+        "column": 23,
+        "example": [
+          {
+            "args": [
+              "Ys65a6586313a5f63a.0",
+              "\"rough\"",
+              "Z1"
+            ],
+            "entry": "org.apache.commons.codec.language.DoubleMetaphone.doubleMetaphone(Ljava/lang/String;Z)Ljava/lang/String;",
+            "original": [
+              "RF",
+              "R",
+              "fresh"
+            ],
+            "tree": [
+              "RK",
+              "R",
+              "fresh"
+            ]
+          }
+        ],
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "&&",
+        "line": 477,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.handleGH(Ljava/lang/String;Lorg/apache/commons/codec/language/DoubleMetaphone$DoubleMetaphoneResult;I)I"
+        ],
+        "status": "killed-by-probe",
+        "to": "||"
+      },
+      {
+        "cases": 763,
+        "code": "(index > 2 && contains(value, index - 3, 1, \"B\", \"H\", \"D\")) ||",
+        "column": 31,
+        "example": [
+          {
+            "args": [
+              "Ys008cf5f625ec043d.0",
+              "\"Kavanagh\""
+            ],
+            "entry": "org.apache.commons.codec.language.DoubleMetaphone.doubleMetaphone(Ljava/lang/String;)Ljava/lang/String;",
+            "original": [
+              "KFNK",
+              "R",
+              "fresh"
+            ],
+            "tree": [
+              "KFN",
+              "R",
+              "fresh"
+            ]
+          }
+        ],
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "&&",
+        "line": 488,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.handleGH(Ljava/lang/String;Lorg/apache/commons/codec/language/DoubleMetaphone$DoubleMetaphoneResult;I)I"
+        ],
+        "status": "killed-by-probe",
+        "to": "||"
+      },
+      {
+        "cases": 763,
+        "code": "} else if (!contains(value, index - 1, 3, \"ACH\")) {",
+        "column": 43,
+        "example": [
+          {
+            "args": [
+              "Ysb7457d6590bbb82f.0",
+              "\"MACHER\""
+            ],
+            "entry": "org.apache.commons.codec.language.DoubleMetaphone.encode(Ljava/lang/String;)Ljava/lang/String;",
+            "original": [
+              "MKR",
+              "R",
+              "fresh"
+            ],
+            "tree": [
+              "MXR",
+              "R",
+              "fresh"
+            ]
+          }
+        ],
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "-",
+        "line": 818,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.conditionC0(Ljava/lang/String;I)Z"
+        ],
+        "status": "killed-by-probe",
+        "to": "+"
+      },
+      {
+        "cases": 763,
+        "code": "return (c != 'I' && c != 'E') ||",
+        "column": 43,
+        "example": [
+          {
+            "args": [
+              "Ysb7457d6590bbb82f.0",
+              "\"MACHER\""
+            ],
+            "entry": "org.apache.commons.codec.language.DoubleMetaphone.encode(Ljava/lang/String;)Ljava/lang/String;",
+            "original": [
+              "MKR",
+              "R",
+              "fresh"
+            ],
+            "tree": [
+              "MXR",
+              "R",
+              "fresh"
+            ]
+          }
+        ],
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "||",
+        "line": 822,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.conditionC0(Ljava/lang/String;I)Z"
+        ],
+        "status": "killed-by-probe",
+        "to": "&&"
+      },
+      {
+        "cases": 763,
+        "code": "hard = false ;",
+        "column": 32,
+        "example": [
+          {
+            "args": [
+              "Ys4e6b5453e90215b8.0",
+              "\"Angier\""
+            ],
+            "entry": "org.apache.commons.codec.language.Metaphone.encode(Ljava/lang/String;)Ljava/lang/String;",
+            "original": [
+              "ANJR",
+              "R",
+              "fresh"
+            ],
+            "tree": [
+              "ANKR",
+              "R",
+              "fresh"
+            ]
+          }
+        ],
+        "file": "org/apache/commons/codec/language/Metaphone.java",
+        "from": "false",
+        "line": 218,
+        "methods": [
+          "org.apache.commons.codec.language.Metaphone.metaphone(Ljava/lang/String;)Ljava/lang/String;"
+        ],
+        "status": "killed-by-probe",
+        "to": "true"
+      }
+    ],
+    "sampled": 150,
+    "survivors": [
+      {
+        "cases": 3345,
+        "code": "if (out != null && out.length == outAvail) {",
+        "column": 25,
+        "file": "org/apache/commons/codec/binary/Base64.java",
+        "from": "&&",
+        "line": 427,
+        "methods": [
+          "org.apache.commons.codec.binary.Base64.setInitialBuffer([BII)V"
+        ],
+        "probed": 803,
+        "status": "survived",
+        "to": "||"
+      },
+      {
+        "cases": 2582,
+        "code": "if (b >= 0 && b < DECODE_TABLE.length) {",
+        "column": 23,
+        "file": "org/apache/commons/codec/binary/Base64.java",
+        "from": ">=",
+        "line": 555,
+        "methods": [
+          "org.apache.commons.codec.binary.Base64.decode([BII)V"
+        ],
+        "probed": 1003,
+        "status": "survived",
+        "to": ">"
+      },
+      {
+        "cases": 1854,
+        "code": "return singleByte[0] < 0 ? 256 + singleByte[0] : singleByte[0];",
+        "column": 44,
+        "file": "org/apache/commons/codec/binary/Base64InputStream.java",
+        "from": "+",
+        "line": 114,
+        "methods": [
+          "org.apache.commons.codec.binary.Base64InputStream.read()I"
+        ],
+        "probed": 0,
+        "status": "survived",
+        "to": "-"
+      },
+      {
+        "cases": 1854,
+        "code": "} else if (offset > b.length || offset + len > b.length) {",
+        "column": 27,
+        "file": "org/apache/commons/codec/binary/Base64InputStream.java",
+        "from": ">",
+        "line": 143,
+        "methods": [
+          "org.apache.commons.codec.binary.Base64InputStream.read([BII)I"
+        ],
+        "probed": 450,
+        "status": "survived",
+        "to": ">="
+      },
+      {
+        "cases": 1854,
+        "code": "if (c > 0 && b.length == len) {",
+        "column": 39,
+        "file": "org/apache/commons/codec/binary/Base64InputStream.java",
+        "from": "==",
+        "line": 153,
+        "methods": [
+          "org.apache.commons.codec.binary.Base64InputStream.read([BII)I"
+        ],
+        "probed": 450,
+        "status": "survived",
+        "to": "!="
+      },
+      {
+        "cases": 1854,
+        "code": "if (avail > 0) {",
+        "column": 19,
+        "file": "org/apache/commons/codec/binary/Base64OutputStream.java",
+        "from": ">",
+        "line": 159,
+        "methods": [
+          "org.apache.commons.codec.binary.Base64OutputStream.flush(Z)V"
+        ],
+        "probed": 458,
+        "status": "survived",
+        "to": ">="
+      },
+      {
+        "cases": 1854,
+        "code": "if (c > 0) {",
+        "column": 19,
+        "file": "org/apache/commons/codec/binary/Base64OutputStream.java",
+        "from": ">",
+        "line": 162,
+        "methods": [
+          "org.apache.commons.codec.binary.Base64OutputStream.flush(Z)V"
+        ],
+        "probed": 458,
+        "status": "survived",
+        "to": ">="
+      },
+      {
+        "cases": 1854,
+        "code": "base64.decode(singleByte, 0, -1);",
+        "column": 42,
+        "file": "org/apache/commons/codec/binary/Base64OutputStream.java",
+        "from": "-",
+        "line": 192,
+        "methods": [
+          "org.apache.commons.codec.binary.Base64OutputStream.close()V"
+        ],
+        "probed": 0,
+        "status": "survived",
+        "to": "+"
+      },
+      {
+        "cases": 763,
+        "code": "index = charAt(value, index + 1) == 'K' ? index + 2 : index + 1;",
+        "column": 65,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "+",
+        "line": 137,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.doubleMetaphone(Ljava/lang/String;Z)Ljava/lang/String;"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "-"
+      },
+      {
+        "cases": 763,
+        "code": "if (contains(value, index + 1, 2, \" C\", \" Q\", \" G\")) {",
+        "column": 39,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "+",
+        "line": 318,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.handleC(Ljava/lang/String;Lorg/apache/commons/codec/language/DoubleMetaphone$DoubleMetaphoneResult;I)I"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "-"
+      },
+      {
+        "cases": 763,
+        "code": "return index + 2;",
+        "column": 26,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "+",
+        "line": 374,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.handleCH(Ljava/lang/String;Lorg/apache/commons/codec/language/DoubleMetaphone$DoubleMetaphoneResult;I)I"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "-"
+      },
+      {
+        "cases": 763,
+        "code": "if (index > 0) {",
+        "column": 23,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": ">",
+        "line": 376,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.handleCH(Ljava/lang/String;Lorg/apache/commons/codec/language/DoubleMetaphone$DoubleMetaphoneResult;I)I"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": ">="
+      },
+      {
+        "cases": 763,
+        "code": "if (index == 1 && isVowel(charAt(value, 0)) && !slavoGermanic) {",
+        "column": 23,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "==",
+        "line": 425,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.handleG(Ljava/lang/String;Lorg/apache/commons/codec/language/DoubleMetaphone$DoubleMetaphoneResult;IZ)I"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "!="
+      },
+      {
+        "cases": 763,
+        "code": "if (index == 1 && isVowel(charAt(value, 0)) && !slavoGermanic) {",
+        "column": 57,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "&&",
+        "line": 425,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.handleG(Ljava/lang/String;Lorg/apache/commons/codec/language/DoubleMetaphone$DoubleMetaphoneResult;IZ)I"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "||"
+      },
+      {
+        "cases": 763,
+        "code": "index = index + 2;",
+        "column": 27,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "+",
+        "line": 433,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.handleG(Ljava/lang/String;Lorg/apache/commons/codec/language/DoubleMetaphone$DoubleMetaphoneResult;IZ)I"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "-"
+      },
+      {
+        "cases": 763,
+        "code": "} else if ((contains(value, index + 1, 2, \"ER\") ||",
+        "column": 57,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "||",
+        "line": 441,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.handleG(Ljava/lang/String;Lorg/apache/commons/codec/language/DoubleMetaphone$DoubleMetaphoneResult;IZ)I"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "&&"
+      },
+      {
+        "cases": 763,
+        "code": "if (charAt(value, index + 2) == 'I') {",
+        "column": 37,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "+",
+        "line": 481,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.handleGH(Ljava/lang/String;Lorg/apache/commons/codec/language/DoubleMetaphone$DoubleMetaphoneResult;I)I"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "-"
+      },
+      {
+        "cases": 763,
+        "code": "(index > 3 && contains(value, index - 4, 1, \"B\", \"H\"))) {",
+        "column": 27,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": ">",
+        "line": 489,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.handleGH(Ljava/lang/String;Lorg/apache/commons/codec/language/DoubleMetaphone$DoubleMetaphoneResult;I)I"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": ">="
+      },
+      {
+        "cases": 763,
+        "code": "if (index > 2 && charAt(value, index - 1) == 'U' &&",
+        "column": 62,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "&&",
+        "line": 493,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.handleGH(Ljava/lang/String;Lorg/apache/commons/codec/language/DoubleMetaphone$DoubleMetaphoneResult;I)I"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "||"
+      },
+      {
+        "cases": 763,
+        "code": "if ((index == 0 && (charAt(value, index + 4) == ' ') ||",
+        "column": 70,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "||",
+        "line": 530,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.handleJ(Ljava/lang/String;Lorg/apache/commons/codec/language/DoubleMetaphone$DoubleMetaphoneResult;IZ)I"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "&&"
+      },
+      {
+        "cases": 763,
+        "code": "value.length() == 4) || contains(value, 0, 4, \"SAN \")) {",
+        "column": 37,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "==",
+        "line": 531,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.handleJ(Ljava/lang/String;Lorg/apache/commons/codec/language/DoubleMetaphone$DoubleMetaphoneResult;IZ)I"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "!="
+      },
+      {
+        "cases": 763,
+        "code": "} else if (isVowel(charAt(value, index - 1)) && !slavoGermanic &&",
+        "column": 56,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "-",
+        "line": 540,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.handleJ(Ljava/lang/String;Lorg/apache/commons/codec/language/DoubleMetaphone$DoubleMetaphoneResult;IZ)I"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "+"
+      },
+      {
+        "cases": 763,
+        "code": "if (charAt(value, index + 1) == 'J') {",
+        "column": 46,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "==",
+        "line": 549,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.handleJ(Ljava/lang/String;Lorg/apache/commons/codec/language/DoubleMetaphone$DoubleMetaphoneResult;IZ)I"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "!="
+      },
+      {
+        "cases": 763,
+        "code": "if (index == value.length() - 1 && contains(value, index - 2,",
+        "column": 23,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "==",
+        "line": 652,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.handleS(Ljava/lang/String;Lorg/apache/commons/codec/language/DoubleMetaphone$DoubleMetaphoneResult;IZ)I"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "!="
+      },
+      {
+        "cases": 763,
+        "code": "if (index == 0 && !isVowel(charAt(value, 3)) && charAt(value, 3) != 'W') {",
+        "column": 82,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "!=",
+        "line": 682,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.handleSC(Ljava/lang/String;Lorg/apache/commons/codec/language/DoubleMetaphone$DoubleMetaphoneResult;I)I"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "=="
+      },
+      {
+        "cases": 763,
+        "code": "if (index == 0 && (isVowel(charAt(value, index + 1)) ||",
+        "column": 60,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "+",
+        "line": 737,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.handleW(Ljava/lang/String;Lorg/apache/commons/codec/language/DoubleMetaphone$DoubleMetaphoneResult;I)I"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "-"
+      },
+      {
+        "cases": 763,
+        "code": "if (index == 0 && (isVowel(charAt(value, index + 1)) ||",
+        "column": 66,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "||",
+        "line": 737,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.handleW(Ljava/lang/String;Lorg/apache/commons/codec/language/DoubleMetaphone$DoubleMetaphoneResult;I)I"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "&&"
+      },
+      {
+        "cases": 763,
+        "code": "contains(value, index - 1,",
+        "column": 46,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "-",
+        "line": 748,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.handleW(Ljava/lang/String;Lorg/apache/commons/codec/language/DoubleMetaphone$DoubleMetaphoneResult;I)I"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "+"
+      },
+      {
+        "cases": 763,
+        "code": "if (contains(value, index + 1, 2, \"ZO\", \"ZI\", \"ZA\") || (slavoGermanic && (index > 0 && charAt(value, index - 1) != 'T'))) {",
+        "column": 125,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "!=",
+        "line": 796,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.handleZ(Ljava/lang/String;Lorg/apache/commons/codec/language/DoubleMetaphone$DoubleMetaphoneResult;IZ)I"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "=="
+      },
+      {
+        "cases": 763,
+        "code": "index = charAt(value, index + 1) == 'Z' ? index + 2 : index + 1;",
+        "column": 41,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "+",
+        "line": 801,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.handleZ(Ljava/lang/String;Lorg/apache/commons/codec/language/DoubleMetaphone$DoubleMetaphoneResult;IZ)I"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "-"
+      },
+      {
+        "cases": 763,
+        "code": "return true;",
+        "column": 20,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "true",
+        "line": 813,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.conditionC0(Ljava/lang/String;I)Z"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "false"
+      },
+      {
+        "cases": 763,
+        "code": "return ((contains(value, 0, 4, \"VAN \", \"VON \") || contains(value, 0,",
+        "column": 56,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "||",
+        "line": 847,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.conditionCH1(Ljava/lang/String;I)Z"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "&&"
+      },
+      {
+        "cases": 763,
+        "code": "} else if ((contains(value, value.length() - 2, 2, \"AS\", \"OS\") ||",
+        "column": 72,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "||",
+        "line": 862,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.conditionL0(Ljava/lang/String;I)Z"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "&&"
+      },
+      {
+        "cases": 763,
+        "code": "contains(value, value.length() - 1, 1, \"A\", \"O\")) &&",
+        "column": 52,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "-",
+        "line": 863,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.conditionL0(Ljava/lang/String;I)Z"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "+"
+      },
+      {
+        "cases": 763,
+        "code": "contains(value, index - 1, 4, \"ALLE\")) {",
+        "column": 42,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "-",
+        "line": 864,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.conditionL0(Ljava/lang/String;I)Z"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "+"
+      },
+      {
+        "cases": 763,
+        "code": "return true;",
+        "column": 20,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "true",
+        "line": 865,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.conditionL0(Ljava/lang/String;I)Z"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "false"
+      },
+      {
+        "cases": 763,
+        "code": "return value.indexOf('W') > -1 || value.indexOf('K') > -1 ||",
+        "column": 37,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "-",
+        "line": 890,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.isSlavoGermanic(Ljava/lang/String;)Z"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "+"
+      },
+      {
+        "cases": 763,
+        "code": "return value.indexOf('W') > -1 || value.indexOf('K') > -1 ||",
+        "column": 40,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "||",
+        "line": 890,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.isSlavoGermanic(Ljava/lang/String;)Z"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "&&"
+      },
+      {
+        "cases": 763,
+        "code": "return value.indexOf('W') > -1 || value.indexOf('K') > -1 ||",
+        "column": 64,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "-",
+        "line": 890,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone.isSlavoGermanic(Ljava/lang/String;)Z"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "+"
+      },
+      {
+        "cases": 763,
+        "code": "int addChars = this.maxLength - this.primary.length();",
+        "column": 43,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "-",
+        "line": 1075,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone$DoubleMetaphoneResult.appendPrimary(Ljava/lang/String;)V"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "+"
+      },
+      {
+        "cases": 763,
+        "code": "int addChars = this.maxLength - this.alternate.length();",
+        "column": 43,
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "-",
+        "line": 1084,
+        "methods": [
+          "org.apache.commons.codec.language.DoubleMetaphone$DoubleMetaphoneResult.appendAlternate(Ljava/lang/String;)V"
+        ],
+        "probed": 981,
+        "status": "survived",
+        "to": "+"
+      },
+      {
+        "cases": 763,
+        "code": "while ((code.length() < this.getMaxCodeLen()) &&",
+        "column": 31,
+        "file": "org/apache/commons/codec/language/Metaphone.java",
+        "from": "<",
+        "line": 137,
+        "methods": [
+          "org.apache.commons.codec.language.Metaphone.metaphone(Ljava/lang/String;)Ljava/lang/String;"
+        ],
+        "probed": 670,
+        "status": "survived",
+        "to": "<="
+      },
+      {
+        "cases": 763,
+        "code": "hard = true ;",
+        "column": 32,
+        "file": "org/apache/commons/codec/language/Metaphone.java",
+        "from": "true",
+        "line": 216,
+        "methods": [
+          "org.apache.commons.codec.language.Metaphone.metaphone(Ljava/lang/String;)Ljava/lang/String;"
+        ],
+        "probed": 670,
+        "status": "survived",
+        "to": "false"
+      },
+      {
+        "cases": 763,
+        "code": "if (index < 0 || index >= this.getSoundexMapping().length) {",
+        "column": 32,
+        "file": "org/apache/commons/codec/language/Soundex.java",
+        "from": ">=",
+        "line": 226,
+        "methods": [
+          "org.apache.commons.codec.language.Soundex.map(C)C"
+        ],
+        "probed": 537,
+        "status": "survived",
+        "to": ">"
+      },
+      {
+        "cases": 1491,
+        "code": "for (int i = 33; i <= 60; i++) {",
+        "column": 28,
+        "file": "org/apache/commons/codec/net/QuotedPrintableCodec.java",
+        "from": "<=",
+        "line": 82,
+        "methods": [
+          "org.apache.commons.codec.net.QuotedPrintableCodec.<clinit>()V"
+        ],
+        "probed": 305,
+        "status": "survived",
+        "to": "<"
+      },
+      {
+        "cases": 921,
+        "code": "for (int i = 'A'; i <= 'Z'; i++) {",
+        "column": 29,
+        "file": "org/apache/commons/codec/net/URLCodec.java",
+        "from": "<=",
+        "line": 81,
+        "methods": [
+          "org.apache.commons.codec.net.URLCodec.<clinit>()V"
+        ],
+        "probed": 177,
+        "status": "survived",
+        "to": "<"
+      }
+    ],
+    "viable": 150
+  },
+  "api_removed": [],
+  "compare_with_original": {
+    "cases": 3599,
+    "differences": 0,
+    "examples": [],
+    "free": 0,
+    "status": "same",
+    "unencodable": []
+  },
+  "coverage": {
+    "all": {
+      "branch_rate": 0.9373,
+      "branches": [
+        927,
+        989
+      ],
+      "line_rate": 0.9886,
+      "lines": [
+        1302,
+        1317
+      ],
+      "missed_lines": {
+        "org.apache.commons.codec.binary.AsciiBits": [
+          5,
+          6
+        ],
+        "org.apache.commons.codec.binary.Base64Digits": [
+          8,
+          9
+        ],
+        "org.apache.commons.codec.binary.Hex": [
+          170,
+          171,
+          172,
+          174
+        ],
+        "org.apache.commons.codec.binary.HexDigits": [
+          5,
+          6
+        ],
+        "org.apache.commons.codec.binary.StringUtils": [
+          92
+        ],
+        "org.apache.commons.codec.language.DoubleMetaphone": [
+          399,
+          490
+        ],
+        "org.apache.commons.codec.language.SoundexUtils": [
+          31,
+          32
+        ]
+      }
+    },
+    "changed": {
+      "branch_rate": 0.9391,
+      "branches": [
+        833,
+        887
+      ],
+      "line_rate": 0.9908,
+      "lines": [
+        967,
+        976
+      ],
+      "missed_lines": {
+        "org.apache.commons.codec.binary.AsciiBits": [
+          5,
+          6
+        ],
+        "org.apache.commons.codec.binary.Base64Digits": [
+          8,
+          9
+        ],
+        "org.apache.commons.codec.binary.HexDigits": [
+          5,
+          6
+        ],
+        "org.apache.commons.codec.binary.StringUtils": [
+          92
+        ],
+        "org.apache.commons.codec.language.DoubleMetaphone": [
+          399,
+          490
+        ]
+      }
+    }
+  },
+  "dead": [],
+  "differential": {
+    "differences": 0,
+    "entries_reaching_changes": 155,
+    "examples": [],
+    "free": 0,
+    "hangs": 0,
+    "not_run": 0,
+    "outside": 0,
+    "outside_examples": [],
+    "seeds": 3,
+    "status": "pass",
+    "variants": 4140
+  },
+  "failing": [],
+  "hooks_bypassed": [],
+  "measures": {
+    "original": {
+      "api": 247,
+      "class_deps": 67,
+      "classes": 29,
+      "clone_groups": 4,
+      "cloned_methods": 14,
+      "cognitive": 819,
+      "cognitive_max": 152,
+      "dead_classes": 0,
+      "dead_methods": 6,
+      "forwarders": 1,
+      "lcom4_max": 5,
+      "lcom4_over_1": 6,
+      "live_cc": 930,
+      "live_methods": 312,
+      "longest_method": 158,
+      "max_cc": 91,
+      "measured_methods": 306,
+      "nccd": 1.22,
+      "npath_max": 116208,
+      "npath_over_200": 3,
+      "propagation_cost": 17.1,
+      "rfc_max": 73,
+      "wmc_max": 298
+    },
+    "tree": {
+      "api": 247,
+      "class_deps": 64,
+      "classes": 32,
+      "clone_groups": 0,
+      "cloned_methods": 0,
+      "cognitive": 519,
+      "cognitive_max": 17,
+      "dead_classes": 0,
+      "dead_methods": 8,
+      "forwarders": 0,
+      "lcom4_max": 5,
+      "lcom4_over_1": 6,
+      "live_cc": 884,
+      "live_methods": 337,
+      "longest_method": 67,
+      "max_cc": 38,
+      "measured_methods": 331,
+      "nccd": 1.07,
+      "npath_max": 243,
+      "npath_over_200": 1,
+      "propagation_cost": 14.1,
+      "rfc_max": 73,
+      "wmc_max": 278
+    }
+  },
+  "negative_control": {
+    "caught": 1,
+    "changed": 200,
+    "planted": 3,
+    "sites": 665,
+    "status": "pass",
+    "uncaught": [
+      {
+        "caught_by": null,
+        "code": "if (contains(value, index + 1, 2, \"ZO\", \"ZI\", \"ZA\") || (slavoGermanic && (index > 0 && charAt(value, index - 1) != 'T'))) {",
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "!=",
+        "line": 697,
+        "to": "=="
+      },
+      {
+        "caught_by": null,
+        "code": "((index + 1) == value.length() - 1 || contains(value,",
+        "file": "org/apache/commons/codec/language/DoubleMetaphone.java",
+        "from": "-",
+        "line": 762,
+        "to": "+"
+      }
+    ],
+    "unreached": 4
+  },
+  "problems": [
+    "2 test(s) of the original's suite pass on the original but not on the tree: ['org.apache.commons.codec.binary.Base64Test#testDiscardWhitespace', 'org.apache.commons.codec.language.SoundexTest#testSoundexUtilsConstructable']",
+    "kill_rate 0.6533 of the roots is below the target's min_kill 0.85 (46 surviving mutants: add cases in a wave)",
+    "oracle_kill_rate 0.06 of the roots is below the target's min_oracle_kill 0.6 (46 surviving mutants: add cases in a wave)"
+  ],
+  "recorded": {
+    "perturbed": {
+      "cases": 24869,
+      "differences": 0,
+      "exact_ok": 0,
+      "examples": [],
+      "free": 0,
+      "hangs": 0,
+      "not_replayable": 0,
+      "not_run": 0,
+      "ok": 24869,
+      "outside": 0,
+      "unjudged": 0
+    },
+    "recorded": {
+      "calls": 49544,
+      "cases": 17583,
+      "differences": 0,
+      "dropped": {
+        "a step outside the published API": 2,
+        "long": 21066,
+        "object of unknown origin: java.lang.Object": 1,
+        "object of unknown origin: java.math.BigInteger": 8,
+        "static history left out (long)": 529,
+        "tests cut off after their first calls (Record.java max_calls)": 2
+      },
+      "entries": 139,
+      "exact_ok": 0,
+      "examples": [],
+      "free": 0,
+      "hangs": 0,
+      "not_replayable": 0,
+      "not_run": 0,
+      "ok": 17583,
+      "outside": 0,
+      "scripts": 17084,
+      "unjudged": 0
+    },
+    "reuse": {
+      "cases": 15312,
+      "differences": 0,
+      "exact_ok": 0,
+      "examples": [],
+      "free": 0,
+      "hangs": 0,
+      "not_replayable": 0,
+      "not_run": 0,
+      "ok": 15312,
+      "outside": 0,
+      "unjudged": 0
+    },
+    "reuse_roots": {
+      "cases": 0,
+      "differences": 0,
+      "exact_ok": 0,
+      "examples": [],
+      "free": 0,
+      "hangs": 0,
+      "not_replayable": 0,
+      "not_run": 0,
+      "ok": 0,
+      "outside": 0,
+      "unjudged": 0
+    },
+    "status": "pass"
+  },
+  "result": "fail",
+  "roots": {
+    "R1": {
+      "cases": 254,
+      "pinned": 254,
+      "status": "pass"
+    },
+    "R2": {
+      "cases": 1854,
+      "pinned": 1854,
+      "status": "pass"
+    },
+    "R3": {
+      "cases": 738,
+      "pinned": 738,
+      "status": "pass"
+    },
+    "R4": {
+      "cases": 158,
+      "pinned": 158,
+      "status": "pass"
+    },
+    "R5": {
+      "cases": 25,
+      "pinned": 25,
+      "status": "pass"
+    },
+    "R6": {
+      "cases": 570,
+      "pinned": 570,
+      "status": "pass"
+    }
+  },
+  "suite": {
+    "broken": [
+      {
+        "now": "not run",
+        "test": "org.apache.commons.codec.binary.Base64Test#testDiscardWhitespace"
+      },
+      {
+        "now": "not run",
+        "test": "org.apache.commons.codec.language.SoundexTest#testSoundexUtilsConstructable"
+      }
+    ],
+    "classes": 23,
+    "excused": [],
+    "failing_on_original": [],
+    "passing_on_original": 284,
+    "passing_on_tree": 282,
+    "problems": [],
+    "status": "fail",
+    "tests": 284,
+    "uncompiled": [],
+    "uncompiled_methods": {
+      "org/apache/commons/codec/binary/Base64Test.java": [
+        "testDiscardWhitespace"
+      ],
+      "org/apache/commons/codec/language/SoundexTest.java": [
+        "testSoundexUtilsConstructable"
+      ]
+    },
+    "uncompiled_on_original": []
+  },
+  "target": "targets/T1.json",
+  "tree_mutation": {
+    "mutants": 0,
+    "status": "skipped"
+  },
+  "unsupported": {
+    "NullPointerException message text": "the JVM's helpful NPE text names different variables"
+  }
+}
