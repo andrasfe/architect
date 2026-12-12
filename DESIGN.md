@@ -3348,3 +3348,37 @@ an extracted helper counted twice and RFC punished exactly the extraction that `
 `"concern_scan": 4` stops treating a JDK *marker* interface (Serializable, Cloneable,
 RandomAccess, EventListener) as a source of callbacks. Under version 3 a Serializable class made
 every one of its instance methods reachable, and that capped seven Commons CLI parts at G1.
+
+### 17.19 What the second library broke (Commons Codec 1.4)
+
+Running the method from scratch on a second library found gaps that Commons CLI never hit. Each
+is fixed in code, not worked around:
+
+* **Tests in another encoding were silently dropped.** The test compiler read sources as UTF-8 and
+  left out files javac rejected, so four of Codec's ISO-8859-1 test classes (all 43 Base64 tests
+  among them) never ran, and nothing said so loudly. Sources are now read as `canon.read_text`
+  reads them (UTF-8, else ISO-8859-1) and compiled from a UTF-8 copy.
+* **The recorder was too slow to record a real suite.** It made one JDWP class filter per
+  recorded class, and the agent checks every filter on every method event; a 1 MB digest test
+  took ten minutes. One filter per package group (three segments) and a debugger-side check cut
+  the suite from over two hours to about 25 minutes. A test that makes more than
+  `architect.record.max_calls` (10,000) recorded calls is cut off (a `T` line): its later calls
+  would only give scripts too long to replay. The spec now names every class as an owner, so one
+  recording serves every wave of a run.
+* **Static history made most static calls unreplayable.** A static call's script replays the
+  class's earlier static calls in the same test, so a test of 40 Base64 calls exceeded 300 steps.
+  When that is the only reason, the call is kept alone: still a sound case, because its outcome
+  is the original's on the same script; it only no longer replays the test's history.
+* **Tests that build JDK streams.** `ByteArrayInputStream`/`ByteArrayOutputStream` constructors
+  are script steps, so stream codecs get recorded cases.
+* **Waves must stay readable.** A recorded case with its scripts is at most 16 KB and an entry
+  keeps its first 400 cases (a stream's `read` is called thousands of times); recorded Lean
+  statements write long strings and arrays as hex (`Architect.U`, `Architect.B`) in chunks of 100
+  cases, which Lean elaborates in seconds instead of timing out.
+* **A wave's new root is not a drop.** The ratchet's node rule compared a node's minimum over all
+  root obligations, so a wave's fresh G1 root looked like the node falling from G2.
+* **Exception types of a wave are types.** `scaffold` now lists them under `types` as the
+  boundary requires.
+* **ArchLib is part of every statement's digest.** Editing it is an edit to every statement of a
+  lean-checked run; before the first split that means harvesting again, after it a new run.
+  Keep ArchLib additive and stable once a run has split.

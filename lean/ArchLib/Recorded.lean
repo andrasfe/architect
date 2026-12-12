@@ -11,6 +11,26 @@ open JVM
 
 namespace Architect
 
+/-- The value of one lower-case hex digit. -/
+def hexVal (c : Char) : Nat := if c.toNat < 58 then c.toNat - 48 else c.toNat - 87
+
+/-- Groups of four hex digits as UTF-16 code units (a compact literal for long strings). -/
+def hexUnits : List Char → List Nat
+  | a :: b :: c :: d :: rest => (((hexVal a * 16 + hexVal b) * 16 + hexVal c) * 16 + hexVal d) :: hexUnits rest
+  | _ => []
+
+/-- Pairs of hex digits as bytes, two's complement (a compact literal for long byte arrays). -/
+def hexBytes : List Char → List Int
+  | a :: b :: rest =>
+    (let v := hexVal a * 16 + hexVal b; if v < 128 then (v : Int) else (v : Int) - 256) :: hexBytes rest
+  | _ => []
+
+/-- `U "0041"` = [65]: code units written as hex. -/
+def U (s : String) : List Nat := hexUnits s.toList
+
+/-- `B "ff01"` = [-1, 1]: bytes written as hex. -/
+def B (s : String) : List Int := hexBytes s.toList
+
 /-- An argument of a recorded call, by what a caller can see of it. -/
 inductive Arg where
   | int (i : Int)              -- int, boolean (0/1), char, byte, short

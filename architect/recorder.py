@@ -299,7 +299,9 @@ def from_suite(run, ins, t, work, entries=None):
     spec = [["call", c, "*"] for c in sorted(ix)]
     spec += [["call", c, m] for c, m in JDK_CALLS]
     spec += [["lib", c] for c in sorted({c.split("$")[0] for c in ix})] + [["lib", p] for p in JDK]
-    spec += [["owner", c] for c in sorted({concerns.split_mid(e)[0] for e in entries})]
+    # every class's static fields may hold an object passed: the same spec, and so one recording,
+    # serves every wave of a run
+    spec += [["owner", c] for c in sorted(c for c in ix if "$" not in c)]
     spec += [["mark", "SuiteRunner", "started"]]
     lines = record(run.cache, spec, [runner, tdir, ins["tests"], ins["jar"]] + libs, "SuiteRunner", [lst, OUT])
     statics = {f"{c}.{m}" for c, v in ix.items() for m, x in v["methods"].items() if "static" in x["flags"]}

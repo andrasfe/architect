@@ -96,9 +96,11 @@ def node_grades(lock):
 FAMILY = {"realizability": "impl", "contract": "impl"}
 
 
-def _family_grades(lock):
+def _family_grades(lock, skip=()):
     per = {}
-    for ob in lock.get("obligations", {}).values():
+    for key, ob in lock.get("obligations", {}).items():
+        if key in skip:
+            continue
         per.setdefault((ob["node"], FAMILY.get(ob.get("kind"), ob.get("kind"))), []).append(ob["grade"])
     return {k: min_grade(gs) for k, gs in per.items()}
 
@@ -119,6 +121,7 @@ def ratchet(old_lock, new_lock, downgrades=()):
        drop. A family the node did not have yet (the composition obligation of its first split)
        is not a drop: it is a new claim with its own grade, guarded by rule 1 from then on
        (DESIGN.md §17.18; before, a run had to split its root before enabling the model gate).
+       Likewise a root obligation a wave adds (`grow`) does not lower its node: it is new.
        A node whose obligations are all retired has been withdrawn (a climb); what it supported
        is still guarded by rule 1 on the root obligations.
     4. A retired obligation stays retired, with the grade it had.
@@ -143,7 +146,9 @@ def ratchet(old_lock, new_lock, downgrades=()):
     for key, o in sorted(old_lock.get("retired", {}).items()):
         if retired.get(key) != o:
             bad.append(f"{key}: a retired obligation was removed or changed")
-    old_f, new_f = _family_grades(old_lock), _family_grades(new_lock)
+    # a root obligation that is new (a wave's root, added by `grow`) is new work, not a drop
+    fresh_roots = {k for k, o in new_ob.items() if k not in old_ob and o.get("kind") == "root"}
+    old_f, new_f = _family_grades(old_lock), _family_grades(new_lock, fresh_roots)
     for (node, fam), g in sorted(old_f.items()):
         if (node, fam) in new_f and not ge(new_f[(node, fam)], g):
             if not _downgraded(downgrades, f"node:{node}", g, new_f[(node, fam)]):

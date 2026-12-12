@@ -185,6 +185,7 @@ def scaffold(run, classes, out, name, first_root=None, first_evidence=None, forc
                       "oracle_sources": []}
         entries += mine
     excs = sorted(excs - have_x)
+    types += [e for e in excs if e not in have_t and e not in types]      # an exception type is a type too
     wave = {"_doc": f"Wave {name}, scaffolded by `architect scaffold` ({VERSION}) from {', '.join(classes)}. TODO: "
                     "the statements, the oracle and the cases; trim entries that are out of scope.",
             "name": name,
@@ -261,6 +262,16 @@ def _lean_list(xs):
     return "[" + ", ".join(str(x) if not isinstance(x, int) or x >= 0 else f"({x})" for x in xs) + "]"
 
 
+def _lean_units(us):
+    """Code units as Lean: a short list as is, a longer one as hex (Architect.U), which Lean
+    elaborates in a fraction of the time."""
+    return _lean_list(us) if len(us) <= 8 else "(Architect.U \"" + "".join(f"{u:04x}" for u in us) + "\")"
+
+
+def _lean_bytes(bs):
+    return _lean_list(bs) if len(bs) <= 8 else "(Architect.B \"" + "".join(f"{b & 0xff:02x}" for b in bs) + "\")"
+
+
 def _lean_arg(tok):
     """A case argument (harness encoding) as an Architect.Arg, or None if Lean observers cannot
     state it (objects, scripts, other arrays)."""
@@ -277,14 +288,14 @@ def _lean_arg(tok):
         return f"Architect.Arg.long ({int(tok[1:])})"
     if k == "S":
         us = _hexunits(tok[1:])
-        return None if len(us) > LEAN_CASE_LIMIT else f"Architect.Arg.str {_lean_list(us)}"
+        return None if len(us) > LEAN_CASE_LIMIT else f"Architect.Arg.str {_lean_units(us)}"
     if tok.startswith("VB{") or tok.startswith("VC{"):
         parts = _split_top(tok[3:-1])
         if len(parts) > LEAN_CASE_LIMIT:
             return None
         if tok[1] == "B":
-            return f"Architect.Arg.bytes {_lean_list([int(x[1:]) for x in parts])}"
-        return f"Architect.Arg.chars {_lean_list([int(x[1:], 16) for x in parts])}"
+            return f"Architect.Arg.bytes {_lean_bytes([int(x[1:]) for x in parts])}"
+        return f"Architect.Arg.chars {_lean_units([int(x[1:], 16) for x in parts])}"
     return None
 
 
@@ -307,15 +318,15 @@ def _lean_out(ret, outcome, value):
         return f"Architect.Out.long ({int(value[1:])})"
     if ret == "Ljava/lang/String;" and k == "S":
         us = _hexunits(value[1:])
-        return None if len(us) > LEAN_CASE_LIMIT else f"Architect.Out.str {_lean_list(us)}"
+        return None if len(us) > LEAN_CASE_LIMIT else f"Architect.Out.str {_lean_units(us)}"
     if ret in ("[B", "[C") and k == "A":
         inner = value[value.index("[") + 1:-1]
         parts = _split_top(inner) if inner else []
         if len(parts) > LEAN_CASE_LIMIT:
             return None
         if ret == "[B":
-            return f"Architect.Out.bytes {_lean_list([int(x[1:]) for x in parts])}"
-        return f"Architect.Out.chars {_lean_list([int(x[1:], 16) for x in parts])}"
+            return f"Architect.Out.bytes {_lean_bytes([int(x[1:]) for x in parts])}"
+        return f"Architect.Out.chars {_lean_units([int(x[1:], 16) for x in parts])}"
     return None
 
 
@@ -461,7 +472,9 @@ def recorded(run, classes, out, name, first_root=None, first_evidence=None, forc
                         f"the test classes the recorder ran ({', '.join(ev_ids[:3])}{', ...' if len(ev_ids) > 3 else ''}).\n-/\n"
                         "import ArchLib\n\nopen JVM Architect\n\nnamespace Stmt\n\n"
                         "/-- The recorded calls Lean's observers can state, with the original's outcomes. -/\n"
-                        "def cases : List Architect.Case := [\n  " + ",\n  ".join(t for t, _ in terms) + "]\n\n"
+                        + "".join(f"def cases{k} : List Architect.Case := [\n  " + ",\n  ".join(t for t, _ in terms[k * 100:(k + 1) * 100]) + "]\n\n"
+                                  for k in range((len(terms) + 99) // 100))
+                        + "def cases : List Architect.Case :=\n  " + (" ++ ".join(f"cases{k}" for k in range((len(terms) + 99) // 100)) or "[]") + "\n\n"
                         "def body (w : World) (h : Heap) : Prop := Recorded cases w h\n\nend Stmt\n")
         else:
           with open(os.path.join(out, "statements", f"{rid}.lean"), "w", encoding="utf-8", newline="\n") as f:

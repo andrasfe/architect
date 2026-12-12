@@ -58,6 +58,11 @@ class Ratchet(unittest.TestCase):
         new2 = {"obligations": {"c": ob("N0", "G2", "contract"), "k": ob("N0", "G1", "composition")}}
         self.assertTrue(grades.ratchet({"obligations": {"k": ob("N0", "G2", "composition"), **old["obligations"]}}, new2))
 
+    def test_new_root_is_not_a_drop(self):
+        old = {"obligations": {"root:R1": ob("N0", "G2", "root")}}
+        new = {"obligations": {"root:R1": ob("N0", "G2", "root"), "root:R2": ob("N0", "G1", "root")}}
+        self.assertEqual(grades.ratchet(old, new), [])
+
     def test_smaller_sample_is_a_drop(self):
         s = lambda n: {"sample": {"generator": "g", "cases": n}}
         old = {"obligations": {"a": ob("N1", "G2", basis=s(100))}}
