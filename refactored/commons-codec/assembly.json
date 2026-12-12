@@ -1,0 +1,51 @@
+{
+  "files": {
+    "new": 3,
+    "original": 10,
+    "replaced": 18,
+    "rewritten": 1
+  },
+  "hybrid": 12,
+  "removed": {
+    "classes": [],
+    "kept_dead": [],
+    "methods": []
+  },
+  "run": "commons-codec",
+  "sources": {
+    "org/apache/commons/codec/BinaryDecoder.java": "92f06bb5d13ae88c35cad617ed2ba92cb1a21dc9c1c8e43ca66bcbb82dc23d65",
+    "org/apache/commons/codec/BinaryEncoder.java": "7dd8bd17ac504e7a234f58e87a973bde425eaa617b15238f3a9966658a351107",
+    "org/apache/commons/codec/CharEncoding.java": "bc18fe43a10c6a98235ccb8d1bd5e53475228d2f080e84bff654755d00d2e8b6",
+    "org/apache/commons/codec/Decoder.java": "56907e3a33d6633024d42fe42beef10ae6463683b9d0881fad942c457f00f9d5",
+    "org/apache/commons/codec/DecoderException.java": "9416b722f33604ae792dad8a727078d55f9d66e238605b7cb363b8a1fe15e3a8",
+    "org/apache/commons/codec/Encoder.java": "7e5db50d2dee2606c194abf6c3f60cd8fd5a34a05f907f8b0fcaed33dbdbd4ff",
+    "org/apache/commons/codec/EncoderException.java": "88808d2be8ae86e697edd178a539b3b068ea96d45952ed028c06fe277e901d65",
+    "org/apache/commons/codec/StringDecoder.java": "61cd149de1c16364e627a6f719ad3ed056fea8ab4ce24fab669757a5d1286baa",
+    "org/apache/commons/codec/StringEncoder.java": "8cc3fd4223a38670b3db9dd843962229e248035d943bf6d359485247accbc7c3",
+    "org/apache/commons/codec/StringEncoderComparator.java": "baef2de461938da0f6030f93645b421790dac90d6f9607f1b2f8d3aa94275889",
+    "org/apache/commons/codec/binary/AsciiBits.java": "db39cc72360590adb9b7c8e27e95fcdf65df8a8d562e5c2a0b6a9aabb8341e18",
+    "org/apache/commons/codec/binary/Base64.java": "230c94f0138c8081bbd1c90be510ff38a60b51fb668aa43f05c476309952296a",
+    "org/apache/commons/codec/binary/Base64Digits.java": "35e5f6881294317ff896a995b8fe411a61b82599d8c8526d1d1d153eb2c4dd44",
+    "org/apache/commons/codec/binary/Base64InputStream.java": "72e05e8060e19896f2a0efecffba2129b16e92d6fb1759c5c16cf1fa9a837c9d",
+    "org/apache/commons/codec/binary/Base64OutputStream.java": "6b55f42a51282f84b2588d41982190b71d94f4db2000ef5b2e2ee7aa552343e0",
+    "org/apache/commons/codec/binary/BinaryCodec.java": "55496bb610dbd8d7b50360afaa55ed255b64f35cdad6df0492008b3a258c4be0",
+    "org/apache/commons/codec/binary/Hex.java": "88d516db9096289a2ff7047db86f9e7933fb540840378c62ab5df5ec135e1819",
+    "org/apache/commons/codec/binary/HexDigits.java": "0651114ac4f9b90a1d369a1a9b4207cbffc80008ec77403fd37dc3bbb419bb14",
+    "org/apache/commons/codec/binary/StringUtils.java": "e940b0dc0affe5dbd9cf7e3658783f9e4159dedd9b5e78d0ad16092b26dbdb9f",
+    "org/apache/commons/codec/digest/DigestUtils.java": "c3a077f7192d66951a888367cb31f52d50897f4f686932e7fcb25355c53a52a3",
+    "org/apache/commons/codec/language/Caverphone.java": "98a226a95293cd569475334a0fbad672b0c5c0fffe0eb28a7ab947e9f8f97dd7",
+    "org/apache/commons/codec/language/DoubleMetaphone.java": "e52041c4282456cb97fdaa89817b54f0d1de642e37edb558ece7dcb6f4097be7",
+    "org/apache/commons/codec/language/Metaphone.java": "7eb5abb1551b01ce8f252e753b3064d94c19364279fdc63de8198a951ecbf0a5",
+    "org/apache/commons/codec/language/RefinedSoundex.java": "023ec7a22dc3e88c548ac8e5faa82c1dc712668e5e65684f8e07020e6630b47f",
+    "org/apache/commons/codec/language/Soundex.java": "f797a7495b4c75009120af790adafb452da5cc623be1e6b4edc0642eff4e27f7",
+    "org/apache/commons/codec/language/SoundexUtils.java": "afbec29ec15592774e66725050a92223416e3ee6a8ed63b9e33131cf89374d09",
+    "org/apache/commons/codec/net/BCodec.java": "9617882f94d1a68684a07bdc9ad1210c1d09215d2e38a053496343bc1cac5695",
+    "org/apache/commons/codec/net/QCodec.java": "7461dd59f4bcfcdc419c8aadbecbdbf6298658b2236b35484313f6d73d0a6ca7",
+    "org/apache/commons/codec/net/QuotedPrintableCodec.java": "8a74be3f07215ed8d6d91ea967412615366f1bf966e84a34c4fc3ad04d072ff1",
+    "org/apache/commons/codec/net/RFC1522Codec.java": "0c8008119b2fa7264c545de1ef2fe7641bd708671c05f9ea6b969985e931251e",
+    "org/apache/commons/codec/net/URLCodec.java": "9e7b900a41862188c90c1ea7637027508ad4d0111a48a4f960e61bf55afdb1eb",
+    "org/apache/commons/codec/net/Utils.java": "a26fd24573597bae2974addfadef98c4dee590dd18d9acaf0474db7f3e736ca7"
+  },
+  "target": "targets/T1.json",
+  "version": "assemble-1"
+}

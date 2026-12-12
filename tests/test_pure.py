@@ -1851,3 +1851,31 @@ class ClassFileConstants(unittest.TestCase):
             self.assertNotIn("O", c)
         finally:
             shutil.rmtree(d)
+
+
+class PruneUncompiledTests(unittest.TestCase):
+    """§17.21: a test method that no longer compiles against the tree is left out alone; the
+    rest of its class still compiles (and runs)."""
+
+    def test_prune(self):
+        from architect import treecheck
+        d = tempfile.mkdtemp()
+        try:
+            lib, tests, out = (os.path.join(d, x) for x in ("lib", "tests", "out"))
+            os.makedirs(os.path.join(tests, "p"))
+            with open(os.path.join(d, "Api.java"), "w") as f:
+                f.write("package p; public class Api { public static int f() { return 1; } }\n")
+            subprocess.run(["javac", "-d", lib, os.path.join(d, "Api.java")], check=True, capture_output=True)
+            with open(os.path.join(tests, "p", "ApiTest.java"), "w") as f:
+                f.write("package p;\npublic class ApiTest {\n  /** doc */\n  public void testF() { Api.f(); }\n"
+                        "  public void testGone() {\n    Api.gone();\n  }\n  public void testG() { Api.f(); }\n}\n")
+            pruned = {}
+            cls, bad = treecheck._compile_tests(tests, [lib], out, pruned, os.path.join(d, "cache"))
+            self.assertEqual(bad, [])
+            self.assertEqual(pruned, {"p/ApiTest.java": ["testGone"]})
+            self.assertTrue(os.path.exists(os.path.join(cls, "p", "ApiTest.class")))
+            # without pruning, the whole file is left out as before
+            cls, bad = treecheck._compile_tests(tests, [lib], out)
+            self.assertEqual(bad, ["p/ApiTest.java"])
+        finally:
+            shutil.rmtree(d)

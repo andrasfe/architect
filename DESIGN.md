@@ -3515,3 +3515,14 @@ case can observe through an entry; and `DoubleMetaphoneResult`, whose constructo
 JDWP cannot read (`INVALID_SLOT` on `getArgumentValues`), so every call made on it has an object
 of unknown origin. The recorder now keeps such a call with unreadable arguments (dropped as
 unencodable) instead of failing the whole recording.
+
+**The original's tests that use removed internals.** An in-place class may drop package-private
+members (§17.12 keeps only public and protected ones and what other program code uses), but the
+original's tests sit in the same package and may call them: Codec's `Base64Test` calls
+`Base64.discardWhitespace`, which N2's glue removed. check-tree used to leave a test file out
+whole when it no longer compiled, so one such call cost the whole class (about 40 tests). Now
+only the test methods javac rejects are left out (`suite.uncompiled_methods`; they still count as
+broken), and the rest of their class runs. The in-place rules still allow the removal: a test
+of an internal helper should not freeze the helper, but the tree then fails that test, and only
+the first target may excuse it (`tests`). A later run should state such tests in its first
+target or keep the member.
