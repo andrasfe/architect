@@ -1818,9 +1818,14 @@ def _header_name(header):
 
 
 def _rewriters(tree, owner, name):
-    """Live frozen nodes whose glue rewrites a method of `owner` named `name`."""
-    return {nid for nid, v in tree["nodes"].items() if v["status"] == "frozen"
-            and any(_header_name(h) == name for h in v["glue"].get("rewrites", {}).get(owner, {}))}
+    """Live nodes whose new code holds the method of `owner` named `name`: frozen nodes whose
+    glue rewrites it, or replaces `owner` whole (in-place glue, §17.20), and leaves that
+    replace `owner` whole (in-place leaves, §17.12)."""
+    return {nid for nid, v in tree["nodes"].items()
+            if (v["status"] == "frozen"
+                and (any(_header_name(h) == name for h in v["glue"].get("rewrites", {}).get(owner, {}))
+                     or owner in v["glue"].get("classes", [])))
+            or (v["status"] == "leaf" and owner in v["impl"].get("classes", []))}
 
 
 def _supers(dirs, cls):
@@ -1887,7 +1892,7 @@ def _entry_check(run, ins, tree, classes, cand):
         if member not in mine:
             return "its class is not rewritten in the hybrid: the entry still runs the old code"
         if mine[member] == original(owner).get(member):
-            return "its code is the original's: no glue rewrote it"
+            return "its code is the original's: no new code replaced it"
         name = member.split("(")[0]
         who = _rewriters(tree, owner, name)
         sub = set(subtree(tree, m))
