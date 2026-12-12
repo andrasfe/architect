@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "hybrid": 8,
+  "hybrid": 10,
   "nodes": {
     "N0": {
       "contract": {
@@ -555,9 +555,36 @@
         "version": "concern-scan-4"
       },
       "impl": {
-        "classes": [],
-        "kind": "old",
-        "sources": []
+        "classes": [
+          "org.apache.commons.codec.net.BCodec",
+          "org.apache.commons.codec.net.QCodec",
+          "org.apache.commons.codec.net.QuotedPrintableCodec",
+          "org.apache.commons.codec.net.RFC1522Codec",
+          "org.apache.commons.codec.net.URLCodec",
+          "org.apache.commons.codec.net.Utils"
+        ],
+        "kind": "leaf",
+        "proposal": "nodes/N4/records/4710bd559a2ee0e6",
+        "source_digests": {
+          "nodes/N4/leaf/BCodec.java": "9617882f94d1a68684a07bdc9ad1210c1d09215d2e38a053496343bc1cac5695",
+          "nodes/N4/leaf/QCodec.java": "7461dd59f4bcfcdc419c8aadbecbdbf6298658b2236b35484313f6d73d0a6ca7",
+          "nodes/N4/leaf/QuotedPrintableCodec.java": "8a74be3f07215ed8d6d91ea967412615366f1bf966e84a34c4fc3ad04d072ff1",
+          "nodes/N4/leaf/RFC1522Codec.java": "0c8008119b2fa7264c545de1ef2fe7641bd708671c05f9ea6b969985e931251e",
+          "nodes/N4/leaf/URLCodec.java": "9e7b900a41862188c90c1ea7637027508ad4d0111a48a4f960e61bf55afdb1eb",
+          "nodes/N4/leaf/Utils.java": "a26fd24573597bae2974addfadef98c4dee590dd18d9acaf0474db7f3e736ca7"
+        },
+        "sources": [
+          "nodes/N4/leaf/BCodec.java",
+          "nodes/N4/leaf/QCodec.java",
+          "nodes/N4/leaf/QuotedPrintableCodec.java",
+          "nodes/N4/leaf/RFC1522Codec.java",
+          "nodes/N4/leaf/URLCodec.java",
+          "nodes/N4/leaf/Utils.java"
+        ],
+        "uses": {
+          "org.apache.commons.codec.binary.Base64.decodeBase64([B)[B": "N2",
+          "org.apache.commons.codec.binary.Base64.encodeBase64([B)[B": "N2"
+        }
       },
       "interface": [
         "org.apache.commons.codec.net.BCodec.decode(Ljava/lang/Object;)Ljava/lang/Object;",
@@ -599,7 +626,7 @@
         "org.apache.commons.codec.net.URLCodec.getEncoding()Ljava/lang/String;"
       ],
       "parent": "N0",
-      "status": "open"
+      "status": "leaf"
     },
     "N5": {
       "contract": {
@@ -641,9 +668,21 @@
         "version": "concern-scan-4"
       },
       "impl": {
-        "classes": [],
-        "kind": "old",
-        "sources": []
+        "classes": [
+          "org.apache.commons.codec.digest.DigestUtils"
+        ],
+        "kind": "leaf",
+        "proposal": "nodes/N5/records/f13819ccd540f6b4",
+        "source_digests": {
+          "nodes/N5/leaf/DigestUtils.java": "c3a077f7192d66951a888367cb31f52d50897f4f686932e7fcb25355c53a52a3"
+        },
+        "sources": [
+          "nodes/N5/leaf/DigestUtils.java"
+        ],
+        "uses": {
+          "org.apache.commons.codec.binary.Hex.encodeHexString([B)Ljava/lang/String;": "N2",
+          "org.apache.commons.codec.binary.StringUtils.getBytesUtf8(Ljava/lang/String;)[B": "N2"
+        }
       },
       "interface": [
         "org.apache.commons.codec.StringEncoderComparator.compare(Ljava/lang/Object;Ljava/lang/Object;)I",
@@ -660,7 +699,7 @@
         "org.apache.commons.codec.digest.DigestUtils.shaHex([B)Ljava/lang/String;"
       ],
       "parent": "N0",
-      "status": "open"
+      "status": "leaf"
     }
   },
   "seed": 20261212
