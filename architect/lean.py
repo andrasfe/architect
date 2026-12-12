@@ -35,7 +35,8 @@ LIB_MODULES = ["ArchLib/Basic", "ArchLib/Obs", "ArchLib/Tactics", "ArchLib/Recor
 STD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 BODY_TYPE = "Architect.World → JVM.Heap → Prop"
 TIMEOUT = int(os.environ.get("ARCHITECT_LEAN_SECONDS", "1800"))
-CODE = canon.sha256_file(os.path.abspath(__file__))[:12]     # memos follow the checker's own code
+# memos follow the checker's own code and the trust rule it applies (gates.forbid)
+CODE = canon.digest_obj([canon.sha256_file(os.path.abspath(__file__)), canon.sha256_file(gates.__file__)])[:12]
 # instructions whose operands are numbers the converter gives classes, methods or fields: a
 # method using one means something else in another program (DESIGN.md §3.2)
 ID_INSTRS = ("getstatic", "putstatic", "getfield", "putfield", "invokestatic", "invokespecial",
@@ -64,6 +65,10 @@ def available():
     if head != jvm2lean.pin()["commit"]:
         return False, (f"the jvm2lean checkout {root} is at {str(head)[:12]}, not at the run's pin "
                        f"{jvm2lean.pin()['commit'][:12]} (JVM2LEAN_COMMIT=... scripts/setup-jvm2lean.sh)")
+    dirty = subprocess.run(["git", "-C", root, "status", "--porcelain", "--untracked-files=no"],
+                           capture_output=True, text=True).stdout.strip()
+    if dirty:
+        return False, f"the jvm2lean checkout {root} has local changes: the model must be the pin's"
     if not lean_bin():
         return False, "lean is not on PATH (SETUP_LEAN=1 scripts/setup-jvm2lean.sh, then its env file)"
     want = canon.read_text(os.path.join(root, "lean-toolchain")).strip().rsplit(":", 1)[-1].lstrip("v")
@@ -205,34 +210,49 @@ def elaborate(cache, base, lean_rel, depends):
     memo = os.path.join(cache, "lean", "elaborate", key + ".json")
     if os.path.exists(memo):
         return canon.load(memo)
+    viol = gates.forbid([os.path.join(base, lean_rel)] + [os.path.join(base, d) for d in depends], base)
+    if viol["violations"]:
+        return {"status": "fail", "why": viol["violations"]}
     try:
         root, order = _stage(base, lean_rel, depends)
     except ValueError as e:
         return {"status": "fail", "why": str(e)}
+    chk = tempfile.mkdtemp(prefix="architect-elab-check-")
     try:
-        with open(os.path.join(root, "Check.lean"), "w", encoding="utf-8") as f:
-            f.write(f"import ArchLib\nimport Main\n#check (Stmt.body : {BODY_TYPE})\n#print axioms Stmt.body\n")
         out = os.path.join(root, ".out")
-        ok, msg = _compile(root, order + ["Check"], out, [_lean_root(), lib])
+        ok, msg = _compile(root, order, out, [_lean_root(), lib])
         if ok:
-            ax = axioms_of(_run_lean([os.path.join(root, "Check.lean")], [_lean_root(), lib, out], root)[1])
-            bad = sorted(ax - STD_AXIOMS)
-            res = ({"status": "elaborated"} if not bad else
-                   {"status": "fail", "why": f"Stmt.body depends on axioms {bad}"})
+            # the check is written only now, apart from the files it checks
+            with open(os.path.join(chk, "Check.lean"), "w", encoding="utf-8") as f:
+                f.write(f"import ArchLib\nimport Main\n#check (Stmt.body : {BODY_TYPE})\n#print axioms Stmt.body\n")
+            code, cmsg = _run_lean([os.path.join(chk, "Check.lean")], [_lean_root(), lib, out], chk)
+            ax = axioms_of(cmsg, "Stmt.body")
+            if code or ax is None:
+                res = {"status": "fail", "why": "Stmt.body is not a " + BODY_TYPE + ":\n" + _errors(cmsg)}
+            elif ax - STD_AXIOMS:
+                res = {"status": "fail", "why": f"Stmt.body depends on axioms {sorted(ax - STD_AXIOMS)}"}
+            else:
+                res = {"status": "elaborated"}
         else:
             res = {"status": "fail", "why": msg}
     finally:
         shutil.rmtree(root, ignore_errors=True)
+        shutil.rmtree(chk, ignore_errors=True)
     os.makedirs(os.path.dirname(memo), exist_ok=True)
     canon.dump(memo, res)
     return res
 
 
-def axioms_of(msg):
-    m = re.search(r"depends on axioms: \[([^\]]*)\]", msg)
+def axioms_of(msg, name=None):
+    """The axioms `#print axioms name` reported, or None when it reported nothing for `name`
+    (a check that printed nothing has not been checked)."""
+    q = re.escape(name) if name else r"[^']+"
+    m = re.search(r"'" + q + r"' depends on axioms: \[([^\]]*)\]", msg)
     if m:
         return {a.strip() for a in m.group(1).split(",") if a.strip()}
-    return set()
+    if re.search(r"'" + q + r"' does not depend on any axioms", msg):
+        return set()
+    return None
 
 
 # ---------------------------------------------------------------------------------- leaf proofs
@@ -374,7 +394,8 @@ def _prove(work, root, lib, run_dir, contract, proof, classes_dir, leaf_classes,
         texts[f"Architect/{stem}"] = canon.read_text(os.path.join(run_dir, d))
     texts["Contract"] = canon.read_text(os.path.join(run_dir, contract["lean"]))
     texts["Proof"] = canon.read_text(os.path.join(run_dir, proof["lean"]))
-    viol = gates.forbid([os.path.join(run_dir, proof["lean"])] + [os.path.join(run_dir, d) for d in proof.get("depends", [])], run_dir)
+    viol = gates.forbid([os.path.join(run_dir, f) for f in [proof["lean"]] + proof.get("depends", [])
+                         + [contract["lean"]] + contract.get("depends", [])], run_dir)
     if viol["violations"]:
         return {"status": "fail", "why": viol["violations"]}
     # the proof may not (re)define what it is checked against: Stmt (the contract), Code (the
@@ -402,19 +423,24 @@ def _prove(work, root, lib, run_dir, contract, proof, classes_dir, leaf_classes,
     except ValueError as e:
         return {"status": "fail", "why": str(e)}
     rest = [m for m in rest if m not in order]
-    with open(os.path.join(src, "Check.lean"), "w", encoding="utf-8") as f:
-        f.write("import ArchLib\nimport Contract\nimport Table\nimport Proof\n"
-                "theorem architect_check : Architect.HoldsOnCode Stmt.body Code.table Code.entries := Proof.holds\n"
-                "#print axioms architect_check\n")
     out = os.path.join(work, "out")
     ok, msg = _compile(src, order + rest, out, [_lean_root(), lib])
     if not ok:
         return {"status": "fail", "why": msg}
-    code, msg = _run_lean([os.path.join(src, "Check.lean")], [_lean_root(), lib, out], src)
-    if code:
+    # the check is written only now, in a directory of its own, after every file it checks has
+    # compiled; it imports the contract and the table beside the proof, so a proof that brought
+    # its own Stmt.body or Code.table clashes at import
+    chk = os.path.join(work, "check")
+    os.makedirs(chk)
+    with open(os.path.join(chk, "Check.lean"), "w", encoding="utf-8") as f:
+        f.write("import ArchLib\nimport Contract\nimport Table\nimport Proof\n"
+                "theorem architect_check : Architect.HoldsOnCode Stmt.body Code.table Code.entries := Proof.holds\n"
+                "#print axioms architect_check\n")
+    code, msg = _run_lean([os.path.join(chk, "Check.lean")], [_lean_root(), lib, out], chk)
+    ax = axioms_of(msg, "architect_check")
+    if code or ax is None:
         return {"status": "fail", "why": "the proof does not prove the leaf's contract "
                                           "(Proof.holds : Architect.HoldsOnCode Stmt.body Code.table Code.entries):\n" + _errors(msg)}
-    ax = axioms_of(msg)
     if ax - STD_AXIOMS:
         return {"status": "fail", "why": f"the proof depends on axioms {sorted(ax - STD_AXIOMS)}"}
     return {"status": "proved", "theorem": "Proof.holds : Architect.HoldsOnCode Stmt.body Code.table Code.entries",

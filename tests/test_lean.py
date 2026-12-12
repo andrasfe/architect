@@ -78,5 +78,19 @@ class Prove(unittest.TestCase):
         self.assertEqual(r["status"], "fail", r)
 
 
+    def test_proof_may_not_run_code_or_add_notation(self):
+        # #eval rewrote the check file while the proof compiled; a notation stood in for Stmt.body
+        for name, text in [
+                ("Eval.lean", "import ArchLib\nimport Table\n#eval IO.FS.writeFile \"Check.lean\" \"theorem architect_check : True := trivial\"\n"
+                              "namespace Proof\ntheorem holds : True := trivial\nend Proof\n"),
+                ("Nota.lean", "import ArchLib\nimport Table\nopen Architect\n"
+                              "notation \"Stmt.body\" => (fun (_ : Architect.World) (_ : JVM.Heap) => True)\nnamespace Proof\n"
+                              "theorem holds : HoldsOnCode Stmt.body Code.table Code.entries := by intro _ _ _ _; trivial\nend Proof\n")]:
+            with open(os.path.join(self.tmp, name), "w") as f:
+                f.write(text)
+            r = self.prove("Contract.lean", name)
+            self.assertEqual(r["status"], "fail", (name, r))
+
+
 if __name__ == "__main__":
     unittest.main()

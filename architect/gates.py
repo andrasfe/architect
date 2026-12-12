@@ -19,7 +19,13 @@ FORBIDDEN = ["sorry", "sorryAx", "admit", "axiom", "native_decide", "bv_decide",
              "implemented_by", "extern", "csimp", "unsafe", "opaque",
              # metaprogramming: a statement or proof file has no use for it, and it can hide the above
              "elab", "elab_rules", "macro", "macro_rules", "syntax", "run_cmd", "run_elab", "run_meta",
-             "initialize", "builtin_initialize", "skipKernelTC"]
+             "initialize", "builtin_initialize", "skipKernelTC", "run_tac", "set_option",
+             # syntax extensions: a notation in an imported file changes how a later file parses
+             # (`notation "Stmt.body" => ...` stood in for a contract: §17.18)
+             "notation", "infix", "infixl", "infixr", "prefix", "postfix", "binder_predicate",
+             "declare_syntax_cat", "instance", "scoped"]
+# any #-command (#eval runs code while the file compiles; it rewrote the check file)
+_HASH = re.compile(r"(?<![\w'])#[A-Za-z_]+!?")
 _FORBID = re.compile(r"(?<![\w'])(" + "|".join(FORBIDDEN) + r")(?![\w'])")
 
 
@@ -61,6 +67,8 @@ def forbid(paths, base):
                 if m.group(1) == "opaque" and (before.rstrip().endswith("|") or before.endswith("«")):
                     continue
                 bad.append(f"{os.path.relpath(p, base)}:{ln}: forbidden `{m.group(1)}`")
+            for m in _HASH.finditer(line):
+                bad.append(f"{os.path.relpath(p, base)}:{ln}: forbidden `{m.group(0)}`")
     return {"status": "fail" if bad else "pass", "files": len(paths), "violations": bad}
 
 

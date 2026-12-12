@@ -278,7 +278,7 @@ def _lean_arg(tok):
     k = tok[:1]
     if k == "N":
         return "Architect.Arg.null"
-    if k in "IBH":
+    if k and k in "IBH":
         return f"Architect.Arg.int ({int(tok[1:])})"
     if k == "Z":
         return f"Architect.Arg.int {1 if tok[1:] == '1' else 0}"
@@ -308,7 +308,7 @@ def _lean_out(ret, outcome, value):
     k = value[:1]
     if k == "N":
         return "Architect.Out.null"
-    if ret in ("I", "B", "S") and k in "IBH":
+    if ret in ("I", "B", "S") and k and k in "IBH":
         return f"Architect.Out.int ({int(value[1:])})"
     if ret == "Z" and k == "Z":
         return f"Architect.Out.int {1 if value[1:] == '1' else 0}"
@@ -480,7 +480,15 @@ def recorded(run, classes, out, name, first_root=None, first_evidence=None, forc
         if lean_.enabled(run):
             outs = [(a[cid][0], a[cid][1]) for cid in keep_ids]
             ix = concerns.index(run.cache, ins["classes"])
-            terms, rest = lean_cases(keep, outs, lambda e: not fixed_statics(ix, concerns.split_mid(e)[0]))
+            ver = concerns.version_of(run.config)
+
+            def stateful(e):
+                # anything the call reaches that a client could change or observe outside the
+                # call (static state, environment, I/O, ...): the outcome is left to the oracle
+                if not fixed_statics(ix, concerns.split_mid(e)[0]):
+                    return True
+                return any(c.startswith(concerns.SHARED) for c in concerns.scan(ix, [e], version=ver)["concerns"])
+            terms, rest = lean_cases(keep, outs, stateful)
             with open(os.path.join(out, "statements", f"{rid}.lean"), "w", encoding="utf-8", newline="\n") as f:
                 f.write(f"/-\nRoot statement {rid} (wave {name}, written by `architect scaffold --recorded`): of the calls\n"
                         "the original's own tests make at this wave's entries (cases.json), each one that Lean's observers\n"
