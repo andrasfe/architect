@@ -13,6 +13,15 @@
       "kind": "composition",
       "node": "N0"
     },
+    "composition:N2:017499b59f1e": {
+      "basis": {},
+      "gates": {
+        "lean": "unavailable"
+      },
+      "grade": "G1",
+      "kind": "composition",
+      "node": "N2"
+    },
     "contract:N1:617b8ce1f341": {
       "basis": {},
       "gates": {
@@ -23,6 +32,28 @@
       "grade": "G4",
       "kind": "contract",
       "node": "N1"
+    },
+    "contract:N21:f3b4bd1d5006": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "proved",
+        "model": "agree"
+      },
+      "grade": "G4",
+      "kind": "contract",
+      "node": "N21"
+    },
+    "contract:N22:3646a1c4c16a": {
+      "basis": {},
+      "gates": {
+        "hotspot": "pass",
+        "lean": "proved",
+        "model": "agree"
+      },
+      "grade": "G4",
+      "kind": "contract",
+      "node": "N22"
     },
     "contract:N3:44a22791b89d": {
       "basis": {},

@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "hybrid": 7,
+  "hybrid": 8,
   "nodes": {
     "N0": {
       "contract": {
@@ -246,6 +246,35 @@
         "network": [],
         "version": "concern-scan-4"
       },
+      "glue": {
+        "classes": [
+          "org.apache.commons.codec.binary.Base64",
+          "org.apache.commons.codec.binary.Base64InputStream",
+          "org.apache.commons.codec.binary.Base64OutputStream",
+          "org.apache.commons.codec.binary.BinaryCodec",
+          "org.apache.commons.codec.binary.StringUtils"
+        ],
+        "rewrites": {
+          "org.apache.commons.codec.binary.Hex": {
+            "public byte[] encode(byte[] array)": "String hex = encodeHexString(array);\n        String charsetName = getCharsetName();\n        try {\n            return hex.getBytes(charsetName);\n        } catch (UnsupportedEncodingException e) {\n            throw new IllegalStateException(charsetName + \": \" + e);\n        }",
+            "public static String encodeHexString(byte[] data)": "StringBuilder hex = new StringBuilder(data.length << 1);\n        for (int i = 0; i < data.length; i++) {\n            hex.append(Character.forDigit(data[i] >> 4 & 0x0F, 16)).append(Character.forDigit(data[i] & 0x0F, 16));\n        }\n        return hex.toString();"
+          }
+        },
+        "source_digests": {
+          "nodes/N2/glue/glue/Base64.java": "230c94f0138c8081bbd1c90be510ff38a60b51fb668aa43f05c476309952296a",
+          "nodes/N2/glue/glue/Base64InputStream.java": "72e05e8060e19896f2a0efecffba2129b16e92d6fb1759c5c16cf1fa9a837c9d",
+          "nodes/N2/glue/glue/Base64OutputStream.java": "6b55f42a51282f84b2588d41982190b71d94f4db2000ef5b2e2ee7aa552343e0",
+          "nodes/N2/glue/glue/BinaryCodec.java": "55496bb610dbd8d7b50360afaa55ed255b64f35cdad6df0492008b3a258c4be0",
+          "nodes/N2/glue/glue/StringUtils.java": "e940b0dc0affe5dbd9cf7e3658783f9e4159dedd9b5e78d0ad16092b26dbdb9f"
+        },
+        "sources": [
+          "nodes/N2/glue/glue/Base64.java",
+          "nodes/N2/glue/glue/Base64InputStream.java",
+          "nodes/N2/glue/glue/Base64OutputStream.java",
+          "nodes/N2/glue/glue/BinaryCodec.java",
+          "nodes/N2/glue/glue/StringUtils.java"
+        ]
+      },
       "impl": {
         "classes": [],
         "kind": "old",
@@ -310,7 +339,85 @@
         "org.apache.commons.codec.binary.StringUtils.newStringUtf8([B)Ljava/lang/String;"
       ],
       "parent": "N0",
-      "status": "open"
+      "split": {
+        "children": [
+          "N21",
+          "N22"
+        ],
+        "digest": "f26137a70cb629a1015cddbcb65706a88601e0b824b6fd6d830a9d81be82e00a",
+        "proposal": "nodes/N2/records/7557cce291264a3e"
+      },
+      "status": "frozen"
+    },
+    "N21": {
+      "contract": {
+        "cases": "nodes/N21/contract/contracts/base64_digits.cases.json",
+        "check_digest": "40e9848dec1ffde59a2844e557389a06e3916f904bef908dea546dbd72f70d9e",
+        "depends": [],
+        "digest": "0638ee951c59d6b8f4082becfea5697043e9de53465d1a326629c34c2ab747a3",
+        "kind": "child",
+        "lean": "nodes/N21/contract/contracts/Base64Digits.lean",
+        "oracle_class": "org.apache.commons.codec.binary.BinaryChildOracle",
+        "oracle_sources": [
+          "nodes/N21/contract/contracts/BinaryChildOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.codec.binary.Base64Digits"
+        ],
+        "kind": "direct",
+        "proof": [
+          "nodes/N21/proof/witness/Base64DigitsProof.lean"
+        ],
+        "source_digests": {
+          "nodes/N21/impl/witness/Base64Digits.java": "35e5f6881294317ff896a995b8fe411a61b82599d8c8526d1d1d153eb2c4dd44"
+        },
+        "sources": [
+          "nodes/N21/impl/witness/Base64Digits.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.codec.binary.Base64Digits.decode(I)I",
+        "org.apache.commons.codec.binary.Base64Digits.encode(IZ)I"
+      ],
+      "parent": "N2",
+      "status": "leaf"
+    },
+    "N22": {
+      "contract": {
+        "cases": "nodes/N22/contract/contracts/ascii_bits.cases.json",
+        "check_digest": "a7e41e6a4f34d0f1f6beb5946909b17e8925a55055f8f52dfd542d93ecac62b0",
+        "depends": [],
+        "digest": "458b0fd4c609c5ed4a613fba0bec513473413ca9c970bc79058010802d0cd851",
+        "kind": "child",
+        "lean": "nodes/N22/contract/contracts/AsciiBits.lean",
+        "oracle_class": "org.apache.commons.codec.binary.BinaryChildOracle",
+        "oracle_sources": [
+          "nodes/N22/contract/contracts/BinaryChildOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.codec.binary.AsciiBits"
+        ],
+        "kind": "direct",
+        "proof": [
+          "nodes/N22/proof/witness/AsciiBitsProof.lean"
+        ],
+        "source_digests": {
+          "nodes/N22/impl/witness/AsciiBits.java": "db39cc72360590adb9b7c8e27e95fcdf65df8a8d562e5c2a0b6a9aabb8341e18"
+        },
+        "sources": [
+          "nodes/N22/impl/witness/AsciiBits.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.codec.binary.AsciiBits.digit(II)I",
+        "org.apache.commons.codec.binary.AsciiBits.value(II)I"
+      ],
+      "parent": "N2",
+      "status": "leaf"
     },
     "N3": {
       "contract": {
