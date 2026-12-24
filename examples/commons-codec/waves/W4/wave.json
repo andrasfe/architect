@@ -1,0 +1,494 @@
+{
+  "_doc": "Wave W4: the calls the original's tests make at the boundary as root cases, written by `architect scaffold --recorded` (scaffold-1). Nothing in it is to be edited by hand.",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.codec.StringEncoderComparator.compare(Ljava/lang/Object;Ljava/lang/Object;)I",
+      "org.apache.commons.codec.digest.DigestUtils.md5([B)[B",
+      "org.apache.commons.codec.digest.DigestUtils.md5Hex(Ljava/lang/String;)Ljava/lang/String;",
+      "org.apache.commons.codec.digest.DigestUtils.md5Hex([B)Ljava/lang/String;",
+      "org.apache.commons.codec.digest.DigestUtils.sha256Hex(Ljava/lang/String;)Ljava/lang/String;",
+      "org.apache.commons.codec.digest.DigestUtils.sha256Hex([B)Ljava/lang/String;",
+      "org.apache.commons.codec.digest.DigestUtils.sha384Hex(Ljava/lang/String;)Ljava/lang/String;",
+      "org.apache.commons.codec.digest.DigestUtils.sha384Hex([B)Ljava/lang/String;",
+      "org.apache.commons.codec.digest.DigestUtils.sha512Hex(Ljava/lang/String;)Ljava/lang/String;",
+      "org.apache.commons.codec.digest.DigestUtils.sha512Hex([B)Ljava/lang/String;",
+      "org.apache.commons.codec.digest.DigestUtils.shaHex(Ljava/lang/String;)Ljava/lang/String;",
+      "org.apache.commons.codec.digest.DigestUtils.shaHex([B)Ljava/lang/String;"
+    ],
+    "exceptions": [],
+    "observers": [],
+    "types": [
+      "org.apache.commons.codec.StringEncoderComparator",
+      "org.apache.commons.codec.digest.DigestUtils"
+    ]
+  },
+  "evidence": [
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E210",
+      "kind": "javadoc",
+      "lines": [
+        157,
+        163
+      ],
+      "quote": "Calculates the MD5 digest and returns the value as a 16 element <code>byte[]</code>. … @param data Data to digest … @return MD5 digest",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E212",
+      "kind": "javadoc",
+      "lines": [
+        218,
+        224
+      ],
+      "quote": "Calculates the MD5 digest and returns the value as a 32 character hex string. … @param data Data to digest … @return MD5 digest as a hex string",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E213",
+      "kind": "javadoc",
+      "lines": [
+        193,
+        199
+      ],
+      "quote": "Calculates the MD5 digest and returns the value as a 32 character hex string. … @param data Data to digest … @return MD5 digest as a hex string",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E221",
+      "kind": "javadoc",
+      "lines": [
+        344,
+        354
+      ],
+      "quote": "Calculates the SHA-256 digest and returns the value as a hex string. … @param data Data to digest … @return SHA-256 digest as a hex string … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E222",
+      "kind": "javadoc",
+      "lines": [
+        312,
+        322
+      ],
+      "quote": "Calculates the SHA-256 digest and returns the value as a hex string. … @param data Data to digest … @return SHA-256 digest as a hex string … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E227",
+      "kind": "javadoc",
+      "lines": [
+        438,
+        448
+      ],
+      "quote": "Calculates the SHA-384 digest and returns the value as a hex string. … @param data Data to digest … @return SHA-384 digest as a hex string … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E228",
+      "kind": "javadoc",
+      "lines": [
+        406,
+        416
+      ],
+      "quote": "Calculates the SHA-384 digest and returns the value as a hex string. … @param data Data to digest … @return SHA-384 digest as a hex string … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E233",
+      "kind": "javadoc",
+      "lines": [
+        532,
+        542
+      ],
+      "quote": "Calculates the SHA-512 digest and returns the value as a hex string. … @param data Data to digest … @return SHA-512 digest as a hex string … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E234",
+      "kind": "javadoc",
+      "lines": [
+        500,
+        510
+      ],
+      "quote": "Calculates the SHA-512 digest and returns the value as a hex string. … @param data Data to digest … @return SHA-512 digest as a hex string … @since 1.4",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E236",
+      "kind": "javadoc",
+      "lines": [
+        572,
+        578
+      ],
+      "quote": "Calculates the SHA-1 digest and returns the value as a hex string. … @param data Data to digest … @return SHA-1 digest as a hex string",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtils.java",
+      "id": "E237",
+      "kind": "javadoc",
+      "lines": [
+        547,
+        553
+      ],
+      "quote": "Calculates the SHA-1 digest and returns the value as a hex string. … @param data Data to digest … @return SHA-1 digest as a hex string",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/StringEncoderComparator.java",
+      "id": "E238",
+      "kind": "javadoc",
+      "lines": [
+        58,
+        70
+      ],
+      "quote": "Compares two strings based not on the strings themselves, but on an encoding of the two strings using the StringEncoder this Comparator was created wi … @param o1 the object to compare … @param o2 the object to compare to … @return the Comparable.compareTo() return code or 0 if an encoding error was caught. @see Comparable",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/codec/CharEncodingTest.java",
+      "id": "E239",
+      "kind": "test",
+      "lines": [
+        29,
+        29
+      ],
+      "quote": "class CharEncodingTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/DecoderExceptionTest.java",
+      "id": "E240",
+      "kind": "test",
+      "lines": [
+        28,
+        28
+      ],
+      "quote": "class DecoderExceptionTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/EncoderExceptionTest.java",
+      "id": "E241",
+      "kind": "test",
+      "lines": [
+        28,
+        28
+      ],
+      "quote": "class EncoderExceptionTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/StringEncoderComparatorTest.java",
+      "id": "E242",
+      "kind": "test",
+      "lines": [
+        35,
+        35
+      ],
+      "quote": "class StringEncoderComparatorTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64InputStreamTest.java",
+      "id": "E243",
+      "kind": "test",
+      "lines": [
+        31,
+        31
+      ],
+      "quote": "class Base64InputStreamTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64OutputStreamTest.java",
+      "id": "E244",
+      "kind": "test",
+      "lines": [
+        31,
+        31
+      ],
+      "quote": "class Base64OutputStreamTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/Base64Test.java",
+      "id": "E245",
+      "kind": "test",
+      "lines": [
+        36,
+        36
+      ],
+      "quote": "class Base64Test",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/BinaryCodecTest.java",
+      "id": "E246",
+      "kind": "test",
+      "lines": [
+        31,
+        31
+      ],
+      "quote": "class BinaryCodecTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/HexTest.java",
+      "id": "E247",
+      "kind": "test",
+      "lines": [
+        40,
+        40
+      ],
+      "quote": "class HexTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/binary/StringUtilsTest.java",
+      "id": "E248",
+      "kind": "test",
+      "lines": [
+        32,
+        32
+      ],
+      "quote": "class StringUtilsTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/digest/DigestUtilsTest.java",
+      "id": "E249",
+      "kind": "test",
+      "lines": [
+        34,
+        34
+      ],
+      "quote": "class DigestUtilsTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/language/AllTests.java",
+      "id": "E250",
+      "kind": "test",
+      "lines": [
+        29,
+        29
+      ],
+      "quote": "class AllTests",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/language/CaverphoneTest.java",
+      "id": "E251",
+      "kind": "test",
+      "lines": [
+        30,
+        30
+      ],
+      "quote": "class CaverphoneTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/language/DoubleMetaphone2Test.java",
+      "id": "E252",
+      "kind": "test",
+      "lines": [
+        32,
+        32
+      ],
+      "quote": "class DoubleMetaphone2Test",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/language/DoubleMetaphoneTest.java",
+      "id": "E253",
+      "kind": "test",
+      "lines": [
+        34,
+        34
+      ],
+      "quote": "class DoubleMetaphoneTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/language/MetaphoneTest.java",
+      "id": "E254",
+      "kind": "test",
+      "lines": [
+        30,
+        30
+      ],
+      "quote": "class MetaphoneTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/language/RefinedSoundexTest.java",
+      "id": "E255",
+      "kind": "test",
+      "lines": [
+        33,
+        33
+      ],
+      "quote": "class RefinedSoundexTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/language/SoundexTest.java",
+      "id": "E256",
+      "kind": "test",
+      "lines": [
+        34,
+        34
+      ],
+      "quote": "class SoundexTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/net/BCodecTest.java",
+      "id": "E257",
+      "kind": "test",
+      "lines": [
+        32,
+        32
+      ],
+      "quote": "class BCodecTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/net/QCodecTest.java",
+      "id": "E258",
+      "kind": "test",
+      "lines": [
+        33,
+        33
+      ],
+      "quote": "class QCodecTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/net/QuotedPrintableCodecTest.java",
+      "id": "E259",
+      "kind": "test",
+      "lines": [
+        32,
+        32
+      ],
+      "quote": "class QuotedPrintableCodecTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/net/RFC1522CodecTest.java",
+      "id": "E260",
+      "kind": "test",
+      "lines": [
+        31,
+        31
+      ],
+      "quote": "class RFC1522CodecTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/net/URLCodecTest.java",
+      "id": "E261",
+      "kind": "test",
+      "lines": [
+        34,
+        34
+      ],
+      "quote": "class URLCodecTest",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/codec/net/UtilsTest.java",
+      "id": "E262",
+      "kind": "test",
+      "lines": [
+        32,
+        32
+      ],
+      "quote": "class UtilsTest",
+      "source": "test"
+    }
+  ],
+  "group": {
+    "cases": "cases.json",
+    "oracle_class": "recorded.w4.RecordedOracle"
+  },
+  "name": "W4",
+  "observations": {
+    "what W4 pins and leaves free": {
+      "value": "every recorded call's outcome is the original's; nothing is left free"
+    }
+  },
+  "roots": {
+    "R5": {
+      "depends": [],
+      "entries": [
+        "org.apache.commons.codec.StringEncoderComparator.compare(Ljava/lang/Object;Ljava/lang/Object;)I",
+        "org.apache.commons.codec.digest.DigestUtils.md5([B)[B",
+        "org.apache.commons.codec.digest.DigestUtils.md5Hex(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.md5Hex([B)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.sha256Hex(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.sha256Hex([B)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.sha384Hex(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.sha384Hex([B)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.sha512Hex(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.sha512Hex([B)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.shaHex(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.codec.digest.DigestUtils.shaHex([B)Ljava/lang/String;"
+      ],
+      "evidence": [
+        "E210",
+        "E212",
+        "E213",
+        "E221",
+        "E222",
+        "E227",
+        "E228",
+        "E233",
+        "E234",
+        "E236",
+        "E237",
+        "E238",
+        "E239",
+        "E240",
+        "E241",
+        "E242",
+        "E243",
+        "E244",
+        "E245",
+        "E246",
+        "E247",
+        "E248",
+        "E249",
+        "E250",
+        "E251",
+        "E252",
+        "E253",
+        "E254",
+        "E255",
+        "E256",
+        "E257",
+        "E258",
+        "E259",
+        "E260",
+        "E261",
+        "E262"
+      ],
+      "lean": "statements/R5.lean",
+      "oracle_sources": [
+        "oracle/recorded/w4/RecordedOracle.java"
+      ]
+    }
+  }
+}

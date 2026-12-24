@@ -11,7 +11,7 @@ import re
 import shutil
 import subprocess
 
-from architect import architecture, canon, concerns, gates, grades, hotspot, jvm2lean, model, target
+from architect import architecture, canon, classfile, concerns, gates, grades, hotspot, jvm2lean, lean, model, target
 from architect.state import ROOT_NODE, Run
 
 EXIT = {"ok": 0, "done": 0, "await-proposal": 10, "improve": 10, "await-human": 11, "budget": 12, "plateau": 12,
@@ -30,7 +30,8 @@ def inputs(run):
     cfg = run.config["inputs"]
     base = hotspot.fetch(run.cache, cfg["jar"])
     srcs = hotspot.unpack(run.cache, hotspot.fetch(run.cache, cfg["sources"]))
-    tests = hotspot.unpack(run.cache, hotspot.fetch(run.cache, cfg["test_sources"])) if "test_sources" in cfg else None
+    tests = (hotspot.unpack(run.cache, hotspot.fetch(run.cache, cfg["test_sources"]), cfg["test_sources"].get("subdir"))
+             if "test_sources" in cfg else None)
     classes = hotspot.unpack(run.cache, base)
     return {"jar": base, "sources": srcs, "tests": tests, "classes": classes}
 
@@ -43,6 +44,9 @@ def _source_roots(run, ins):
             return ins["sources"]
         if source == "test":
             return ins["tests"]
+        if source == "harvest":
+            # what a wave brought with it (written calls, §17.21), as grow copied it
+            return run.p("harvest")
         if source == "jdk":
             # JDK quotes are checked only against the JDK the model is of (§13: one JDK).
             have = (hotspot.java_version() or "").replace("javac ", "")
@@ -117,6 +121,53 @@ def _root_cases(run):
             raise Rejected("syntax", f"{path}: {len(cases)} cases; a group has fewer than {GROUP_STRIDE}")
         cases = [[f"c{i * GROUP_STRIDE + int(c[0][1:])}"] + c[1:] for c in cases]
         out.append((ocls, cases, f"{path}@" + canon.digest_obj(spec)[:12]))
+    return out
+
+
+_SCRIPTED = {}
+
+
+def scripted(run):
+    """The members the frozen root cases' scripts call as steps (§17.15, §17.17) in a way the
+    cases observe (§17.21): a constructor or call whose object or result a later step or the
+    case itself uses, or a void call on such an object. A step whose result nothing uses (a
+    getter the test only asserted on) checks nothing and does not count. Cached by the roots."""
+    key = (run.dir, canon.digest_obj(run.roots()), run.config["seed"])
+    if key in _SCRIPTED:
+        return _SCRIPTED[key]
+    out = set()
+    for _, path, _ in case_groups(run.roots()):
+        spec = canon.load(run.p(path))
+        if not spec.get("scripts"):
+            continue
+        ids = hotspot._spec_scripts(spec)                   # registers them: {name: id}
+        targets = {}
+        for c in hotspot.generate(spec, run.config["seed"]):
+            for a in c[1:]:
+                if isinstance(a, str):
+                    for m in re.finditer(r"(?:^|[{,])Y([A-Za-z0-9_-]+)\.(\d+)", a):
+                        targets.setdefault(m.group(1), set()).add(int(m.group(2)))
+        for sid in sorted(set(targets) & set(ids.values())):
+            out |= _observed_steps(hotspot.SCRIPTS[sid], targets[sid])
+    _SCRIPTED[key] = sorted(out)
+    return _SCRIPTED[key]
+
+
+def _observed_steps(steps, used):
+    """The entries of the steps of one script whose effect reaches the objects in `used`."""
+    live = set(used)
+    out = set()
+    for j in range(len(steps) - 1, -1, -1):
+        st = steps[j]
+        if st[0] == "=":
+            continue
+        refs = [int(x) for a in st[1:] for x in re.findall(r"(?:^|[^A-Za-z0-9])R(\d+)", a)]
+        ctor = "<init>" in st[0]
+        void = st[0].endswith(")V")
+        receiver = refs[0] if (not ctor and st[1:] and re.fullmatch(r"R\d+", st[1])) else None
+        if j in live or (void and receiver is not None and receiver in live):
+            out.add(st[0])
+            live |= set(refs)
     return out
 
 
@@ -407,7 +458,8 @@ def node_scan(run, ins, tree, nid, classes=None):
             ix.update(concerns.index(run.cache, classes))
         live, starts, stop = [], set(n["interface"]), set()
     try:
-        return concerns.scan(ix, starts, live, outside=run.boundary().get("types", []), stop=stop)
+        return concerns.scan(ix, starts, live, outside=run.boundary().get("types", []), stop=stop,
+                             version=concerns.version_of(run.config))
     except concerns.ScanError as e:
         raise Rejected("concerns", str(e))
 
@@ -827,7 +879,8 @@ def harvest(run):
              "observation_completeness": canon.load(run.p("harvest", "observations.json"), {}),
              "channels": boundary.get("channels", {}),
              "harvest_gates": {"evidence": results["evidence"]["entries"], "forbid": results["forbid"]["status"],
-                               "elaborate_statement": gates.lean_gate("elaborate_statement")}}
+                               "elaborate_statement": ({"status": "elaborated", "statements": sorted(statements)}
+                                                       if lean.enabled(run) else gates.lean_gate("elaborate_statement"))}}
     run.write("roots.lock", roots)
     # decide each statement against the original program Q0 (§5.1 step 3)
     tree = {"format": STATE_FORMAT, "seed": run.config["seed"], "hybrid": 0, "nodes": {ROOT_NODE: {
@@ -868,6 +921,11 @@ def harvest(run):
     return step
 
 
+def _elaborate(run, st):
+    """Gate elaborate (DESIGN.md §17.18) for one statement or contract ({"lean", "depends"})."""
+    return lean.elaborate(run.cache, run.dir, st["lean"], st.get("depends", []))
+
+
 def _statements(run, h, rids, boundary, ev_ids, allowed, subject, pin):
     """roots.lock entries for the root statements `rids` of harvest/statements.json, with the
     harvest's gates on each (files, entries, evidence ids, mentions). A root of a group
@@ -887,6 +945,10 @@ def _statements(run, h, rids, boundary, ev_ids, allowed, subject, pin):
                 problems.append(f"{rid}: cites unknown evidence {e}")
         m = gates.mentions(run.dir, files, allowed, subject)
         problems += m["violations"]
+        if lean.enabled(run) and not imp:
+            el = _elaborate(run, st)
+            if el["status"] != "elaborated":
+                problems.append(f"{rid}: does not elaborate in Lean (§17.18): {el['why']}")
         g = groups.get(st["group"]) if st.get("group") else None
         if st.get("group") and g is None:
             problems.append(f"{rid}: unknown group {st['group']}")
@@ -1049,7 +1111,7 @@ def _extend(run):
                                                                      if x["status"] != "pass"}})
         sc = node_scan(run, ins, tree, cid, classes)
         net = concerns.network(sc["concerns"])
-        tree["nodes"][cid]["extension_scan"] = {"version": concerns.VERSION, "concerns": sorted(sc["concerns"]), "network": net}
+        tree["nodes"][cid]["extension_scan"] = {"version": concerns.VERSIONS[concerns.version_of(run.config)], "concerns": sorted(sc["concerns"]), "network": net}
         m = _model_node(run, ins, tree, cid, classes)
         g = grades.grade_of({"hotspot": r, "model": m, "lean_universal": gates.lean_gate("prove_contract")})
         if net:
@@ -1520,7 +1582,17 @@ def _glue_gate(run, ins, tree, nid, classes):
                                       entry=entry)
             v += r["violations"]
             uses |= set(r["uses"])
-    return {"status": "fail" if v else "pass", "violations": v, "uses": {e: cand[e]["node"] for e in sorted(uses)}}
+    # in-place glue (DESIGN.md §17.20): glue sources that replace whole classes of the original
+    # are held to the in-place rules of §17.12, as an in-place leaf's are; before, nothing
+    # checked them (a review of the Codec run found it)
+    owned = sorted(c for c in produced if os.path.exists(os.path.join(ins["classes"], c.replace(".", os.sep) + ".class")))
+    for c in owned:
+        if c in n["glue"].get("rewrites", {}):
+            v.append(f"{c}: both replaced whole by the glue's sources and rewritten by method; do one")
+    if owned:
+        v += _in_place(run, ins, tree, nid, classes, owned, produced)
+    return {"status": "fail" if v else "pass", "violations": v, "uses": {e: cand[e]["node"] for e in sorted(uses)},
+            **({"owns": owned} if owned else {})}
 
 
 def _leaf_gate(run, ins, tree, nid, classes):
@@ -1529,6 +1601,8 @@ def _leaf_gate(run, ins, tree, nid, classes):
     also call settled boundary entries (§5.2a): static entries the roots pin whose code is all
     new and frozen, such as FastMath.exp once FastMath's split is done."""
     n = tree["nodes"][nid]
+    if not n["impl"]["sources"] and not n["impl"]["classes"]:
+        return _covered_leaf(run, ins, tree, nid, classes)
     produced = hotspot.compile_alone(run.cache, ins["jar"], [classes], [run.p(x) for x in n["impl"]["sources"]])
     v = gates.classes_match(produced, n["impl"]["classes"])["violations"]
     allowed = set(produced) | _thrown(run, ins)
@@ -1543,6 +1617,54 @@ def _leaf_gate(run, ins, tree, nid, classes):
         v += _in_place(run, ins, tree, nid, classes, owned, produced)
     return {"status": "fail" if v else "pass", "violations": v, "uses": {e: cand[e]["node"] for e in r["uses"]},
             **({"owns": owned} if owned else {})}
+
+
+def _covers(tree, node):
+    """Leaves without sources (§17.21) whose entries are in classes `node` or its subtree owns:
+    their code is that subtree's, so reopening or withdrawing it is refused while they stand."""
+    owned = set()
+    for d in subtree(tree, node):
+        x = tree["nodes"][d]
+        if x["status"] == "withdrawn":
+            continue
+        owned |= set(x["impl"].get("classes", [])) | set(x.get("glue", {}).get("classes", [])) | \
+            set(x.get("glue", {}).get("rewrites", {}))
+    owned = {architecture.top(c) for c in owned}
+    return sorted(k for k, x in tree["nodes"].items()
+                  if x["status"] == "leaf" and x["impl"].get("kind") == "leaf" and not x["impl"].get("sources")
+                  and not x["impl"].get("classes")
+                  and any(architecture.top(concerns.split_mid(e)[0]) in owned for e in x["interface"]))
+
+
+def _covered_leaf(run, ins, tree, nid, classes):
+    """A leaf without sources (DESIGN.md §17.21): a node a wave added for published members whose
+    classes other nodes already rewrote. It writes nothing; it passes only if every entry of its
+    interface is in a class another finished node owns, and everything the entry may run is
+    new code there. Its contract and the roots are then checked on that code like any leaf's."""
+    m = architecture.Model(run.cache, ins["classes"], classes, tree, recompiled(run, ins))
+    subs, memo, v, by = architecture._subtypes(m.ix), {}, [], {}
+    exc = set(run.boundary().get("exceptions", []))
+    if not tree["nodes"][nid]["interface"]:
+        v.append("a leaf without sources needs entries to cover")
+    for e in sorted(tree["nodes"][nid]["interface"]):
+        c = concerns.split_mid(e)[0]
+        owner = m.node_of(c)
+        if owner is None or owner == nid or tree["nodes"][owner]["status"] not in ("leaf", "frozen"):
+            v.append(f"{e}: no other finished node owns {architecture.top(c)}; a leaf without sources "
+                     "covers only entries whose classes other nodes rewrote")
+            continue
+        # as for settled entries (§5.2a): the boundary's exceptions and a static initialiser
+        # that only sets its class's constants are not old code that matters
+        old = sorted(x for x in architecture.closure(m.ix, subs, [e], memo)
+                     if not architecture.refactored(m, [x])
+                     and concerns.split_mid(x)[0] not in exc
+                     and not (concerns.split_mid(x)[1].startswith("<clinit>")
+                              and target.free_clinit(m.ix, m.cc, concerns.split_mid(x)[0])))
+        if old:
+            v.append(f"{e}: runs old code ({', '.join(old[:3])}{' ...' if len(old) > 3 else ''})")
+            continue
+        by[e] = owner
+    return {"status": "fail" if v else "pass", "violations": v, "uses": {}, "covered_by": by}
 
 
 _VIS = {"public": 3, "protected": 2, "private": 0}
@@ -1796,9 +1918,14 @@ def _header_name(header):
 
 
 def _rewriters(tree, owner, name):
-    """Live frozen nodes whose glue rewrites a method of `owner` named `name`."""
-    return {nid for nid, v in tree["nodes"].items() if v["status"] == "frozen"
-            and any(_header_name(h) == name for h in v["glue"].get("rewrites", {}).get(owner, {}))}
+    """Live nodes whose new code holds the method of `owner` named `name`: frozen nodes whose
+    glue rewrites it, or replaces `owner` whole (in-place glue, §17.20), and leaves that
+    replace `owner` whole (in-place leaves, §17.12)."""
+    return {nid for nid, v in tree["nodes"].items()
+            if (v["status"] == "frozen"
+                and (any(_header_name(h) == name for h in v["glue"].get("rewrites", {}).get(owner, {}))
+                     or owner in v["glue"].get("classes", [])))
+            or (v["status"] == "leaf" and owner in v["impl"].get("classes", []))}
 
 
 def _supers(dirs, cls):
@@ -1864,8 +1991,12 @@ def _entry_check(run, ins, tree, classes, cand):
         mine = hotspot.methods_code(classes, owner) if os.path.exists(f) else {}
         if member not in mine:
             return "its class is not rewritten in the hybrid: the entry still runs the old code"
-        if mine[member] == original(owner).get(member):
-            return "its code is the original's: no glue rewrote it"
+        whole = any(v["status"] == "frozen" and owner in v["glue"].get("classes", []) or
+                    v["status"] == "leaf" and owner in v["impl"].get("classes", []) for v in tree["nodes"].values())
+        if mine[member] == original(owner).get(member) and not whole:
+            # (a class replaced whole may keep a method's bytecode: `new Base64().decode(x)` is
+            # the same instructions in the new class, and code_ok below checks what it calls)
+            return "its code is the original's: no new code replaced it"
         name = member.split("(")[0]
         who = _rewriters(tree, owner, name)
         sub = set(subtree(tree, m))
@@ -2033,19 +2164,24 @@ def _check_split(run, ins, node, p, rel, res):
         except Rejected as e:
             raise Rejected("lessons", f"{why}, but: {e.detail}")
     # Lean shape of the child contracts: forbidden constructs, allowed mentions
-    lean = []
+    lean_files = []
     for cid in p["children"]:
         k = tree["nodes"][cid]["contract"]
         _, imp = gates.statement_files(run.dir, {"lean": k["lean"], "depends": k["depends"]})
         if imp:
             raise Rejected("syntax", imp)
-        lean += [run.p(f) for f in _contract_files(k)]
+        lean_files += [run.p(f) for f in _contract_files(k)]
         m = _contract_mentions(run, ins, tree, cid)
         if m["status"] != "pass":
             raise Rejected("syntax", m["violations"])
-    g["forbid"] = gates.forbid(lean, run.dir)
+    g["forbid"] = gates.forbid(lean_files, run.dir)
     if g["forbid"]["status"] != "pass":
         raise Rejected("forbid", g["forbid"]["violations"])
+    if lean.enabled(run):           # §17.18: each child contract compiles in Lean
+        g["elaborate"] = {cid: _elaborate(run, tree["nodes"][cid]["contract"]) for cid in sorted(p["children"])}
+        bad = {cid: r["why"] for cid, r in g["elaborate"].items() if r["status"] != "elaborated"}
+        if bad:
+            raise Rejected("elaborate", bad)
     # build the hybrid this split would produce (glue + witnesses), §14.6 "run the next hybrid before freezing"
     try:
         classes, hashes = build(run, ins, tree)
@@ -2089,6 +2225,14 @@ def _check_split(run, ins, node, p, rel, res):
         if r["status"] != "pass":
             raise Rejected("realizability", {cid: r["vacuous"] if r["status"] == "fail" else
                                              {e: s["counterexamples"] for e, s in r["per_entry"].items() if s["status"] != "pass"}})
+        w = p["children"][cid]["witness"]
+        if w.get("proof"):          # §17.18: a direct witness is a leaf at once, so it may be proved here
+            if w["kind"] != "direct":
+                raise Rejected("syntax", f"{cid}: only a direct witness (new code, a leaf at once) may carry a proof")
+            pg = _prove_gate(run, tree, cid, w, rel, classes)
+            g["realizability"][cid]["lean"] = pg
+            if pg["status"] == "fail":
+                raise Rejected("prove", {cid: pg["why"]})
     # the end-to-end re-check on the candidate hybrid (§5.6)
     e2e = end_to_end(run, ins, tree, classes)
     g["end_to_end"] = e2e
@@ -2192,7 +2336,7 @@ def _concern_gate(run, ins, tree, p, classes):
         if silent:
             v.append(f"{c} is reachable from {cids} (e.g. {per[cids[0]]['concerns'][c][0]}); "
                      f"{silent} do not state it: state it in every child that reaches it, or split differently")
-    return {"status": "fail" if v else "pass", "violations": v, "version": concerns.VERSION,
+    return {"status": "fail" if v else "pass", "violations": v, "version": concerns.VERSIONS[concerns.version_of(run and run.config)],
             "children": {cid: {"methods": sc["methods"], "concerns": sorted(sc["concerns"]),
                                "network": concerns.network(sc["concerns"])} for cid, sc in per.items()}}
 
@@ -2204,6 +2348,26 @@ def _leaf_tree(run, node, p, rel):
     n["impl"] = {"kind": "leaf", "sources": [f"{rel}/{_inside(s)}" for s in p["sources"]], "classes": p["classes"]}
     n["status"] = "leaf"
     return tree
+
+
+def _prove_gate(run, tree, node, p, rel, classes):
+    """Gate prove (DESIGN.md §17.18): a leaf's proof of its contract, checked by Lean's kernel
+    about the leaf's own bytecode. Only in a run with "lean": "checked" and a proposal with
+    "proof"; otherwise the obligation has no Lean evidence, as before."""
+    if not lean.enabled(run) or not p.get("proof"):
+        return gates.lean_gate("prove_contract")
+    pr = p["proof"]
+    proof = {"lean": f"{rel}/{_inside(pr['lean'])}", "depends": [f"{rel}/{_inside(d)}" for d in pr.get("depends", [])]}
+    n = tree["nodes"][node]
+    c = n["contract"]
+    info = {}
+    for cls in p["classes"]:
+        f = os.path.join(classes, *cls.split(".")) + ".class"
+        if os.path.exists(f):
+            info[cls] = classfile.stateless_info(f, [e for e in n["interface"] if e.split("(", 1)[0].rsplit(".", 1)[0] == cls])
+    # (lean.LeanError: Lean or the converter missing on this machine is an error, exit 1, not a verdict)
+    return lean.prove_leaf(run.cache, run.dir, {"lean": c["lean"], "depends": c.get("depends", [])}, proof,
+                           classes, p["classes"], n["interface"], info)
 
 
 def _check_leaf(run, ins, node, p, rel, res):
@@ -2224,7 +2388,7 @@ def _check_leaf(run, ins, node, p, rel, res):
                                   "(`reopen --veto`); write a different implementation (§17.13)")
     _architecture(run, ins, tree, classes, g, node=node)
     sc = node_scan(run, ins, tree, node, classes)
-    g["concerns"] = {"version": concerns.VERSION, "concerns": sorted(sc["concerns"]),
+    g["concerns"] = {"version": concerns.VERSIONS[concerns.version_of(run.config)], "concerns": sorted(sc["concerns"]),
                      "network": concerns.network(sc["concerns"])}
     if tree["nodes"][node]["contract"].get("kind") == "root":
         # a leaf at the root (§17.12: one in-place leaf for the whole system): its contract is
@@ -2233,7 +2397,9 @@ def _check_leaf(run, ins, node, p, rel, res):
         g["contract"] = {"hotspot": r, "lean": gates.lean_gate("prove_contract")}
     else:
         r = _check_contract_on_hotspot(run, ins, tree, node, classes)
-        g["contract"] = {"hotspot": r, "lean": gates.lean_gate("prove_contract")}
+        g["contract"] = {"hotspot": r, "lean": _prove_gate(run, tree, node, p, rel, classes)}
+        if g["contract"]["lean"]["status"] == "fail":
+            raise Rejected("prove", g["contract"]["lean"]["why"])
     if r["status"] == "pass" and not r.get("root"):
         g["contract"]["model"] = _model_node(run, ins, tree, node, classes)
     if r["status"] != "pass":
@@ -2247,6 +2413,17 @@ def _check_leaf(run, ins, node, p, rel, res):
     if par and tree["nodes"][par]["status"] == "frozen":
         # the calls the parent's glue really makes at this leaf, on this leaf (§17.15)
         _child_cases(run, ins, tree, par, classes, g, [node], leaf=True)
+    # leaves without sources whose entries now run this leaf's code (§17.21): their shape and
+    # their contracts again, on this code
+    for k in [x for x in _covers(tree, node) if x != node]:
+        cov = _covered_leaf(run, ins, tree, k, classes)
+        rk = _check_contract_on_hotspot(run, ins, tree, k, classes)
+        g.setdefault("covered", {})[k] = {"shape": cov["status"], "contract": rk["status"]}
+        if cov["status"] != "pass":
+            raise Rejected("leaf-shape", [f"{k}: {x}" for x in cov["violations"]])
+        if rk["status"] != "pass":
+            raise Rejected("contract", {f"{k}: {e}": x["counterexamples"] for e, x in rk["per_entry"].items()
+                                        if x["status"] != "pass"} or rk["vacuous"])
     res["hybrid_classes"] = hashes
 
 
@@ -2327,6 +2504,10 @@ def freeze(run, node, d, c):
         ch["impl"]["source_digests"] = _digests(run, ch["impl"]["sources"])
         if ch["impl"]["kind"] == "direct":
             ch["status"] = "leaf"       # new code that passed the leaf shape check: nothing old below it
+            w = p["children"][cid]["witness"]
+            if w.get("proof") and c["gates"]["realizability"][cid]["lean"]["status"] == "proved":
+                pf = [w["proof"]["lean"]] + w["proof"].get("depends", [])
+                ch["impl"]["proof"] = _copy(run, [f"{rel}/{_inside(x)}" for x in pf], f"nodes/{cid}/proof", rel, fresh)
     _set_uses(cand, node, c.get("uses", {}))
     for d, u in sorted(c.get("revived_uses", {}).items()):      # what revived work calls, re-checked (§5.2a)
         v = cand["nodes"][d]
@@ -2422,6 +2603,9 @@ def leaf(run, node, d, c):
     n["impl"] = {"kind": "leaf", "sources": [f"{rel}/{s}" for s in p["sources"]], "classes": p["classes"]}
     n["impl"]["sources"] = _copy(run, n["impl"]["sources"], f"nodes/{node}/leaf", rel, set())
     n["impl"]["source_digests"] = _digests(run, n["impl"]["sources"])
+    if p.get("proof") and c["gates"]["contract"]["lean"]["status"] == "proved":
+        pf = [p["proof"]["lean"]] + p["proof"].get("depends", [])
+        n["impl"]["proof"] = _copy(run, [f"{rel}/{_inside(x)}" for x in pf], f"nodes/{node}/proof", rel, set())
     n["impl"]["proposal"] = name
     if c["gates"]["leaf_shape"].get("uses"):
         n["impl"]["uses"] = c["gates"]["leaf_shape"]["uses"]
@@ -2853,6 +3037,9 @@ def revisit(run, node, why, goal=None):
     n = tree["nodes"].get(node)
     if n is None or n["status"] != "frozen":
         raise Rejected("state", f"{node} is not a frozen node: only a split can be revisited")
+    if _covers(tree, node):
+        raise Rejected("state", f"leaves without sources ({', '.join(_covers(tree, node))}) run code of {node}'s "
+                                "subtree (§17.21); withdrawing it would leave them on old code")
     ok, w = roots_approved(run)
     if not ok:
         raise Rejected("state", w)
@@ -2889,13 +3076,14 @@ def _goals(run, ins, tree, classes, t):
     where = os.path.relpath(classes, run.cache) if classes.startswith(run.cache + os.sep) else \
         canon.digest_obj(sorted([os.path.relpath(os.path.join(dp, f), classes), canon.sha256_file(os.path.join(dp, f))]
                                 for dp, _, fs in os.walk(classes) for f in fs))
+    sc = scripted(run)
     key = canon.digest_obj({"v": target.VERSION, "code": [target.CODE, target.quality.CODE], "t": t, "classes": where, "tree": architecture._shape(tree),
-                            "boundary": run.boundary()})[:24]
+                            "boundary": run.boundary(), "scripted": sc})[:24]
     p = os.path.join(run.cache, "target", key + ".json")
     if os.path.exists(p):
         return canon.load(p)
     ms = target.measures(run.cache, ins["classes"], classes, tree, run.boundary()["entries"], recompiled(run, ins), t,
-                         sources_of(run, ins, tree, classes))
+                         sources_of(run, ins, tree, classes), sc)
     out = target.goals(target.design_values(t, ms, run.boundary()))
     canon.dump(p, out)
     return out
@@ -3171,7 +3359,7 @@ def audit(run):
     covered = _target_entries(run) if rel else run.boundary()["entries"]
     spec, counts = spec_goals(run, ins, t, covered)
     ms = target.measures(run.cache, ins["classes"], classes, tree, run.boundary()["entries"], recompiled(run, ins), t,
-                         sources_of(run, ins, tree, classes)) if classes else None
+                         sources_of(run, ins, tree, classes), scripted(run)) if classes else None
     gs = design + spec
     # the trade-offs of the improvement rounds: every goal that moved since the first round
     # under this target began (a goal can pay for another inside its budget; this shows it)
@@ -3183,7 +3371,11 @@ def audit(run):
             first = e
     moved = {g["goal"]: [first["goals"][g["goal"]], g["value"]] for g in gs
              if first and g["goal"] in first["goals"] and first["goals"][g["goal"]] != g["value"]}
+    # the whole list behind each unmet goal (goals() cuts its detail at 20 for the step records)
+    full = {k: v[2] for k, v in target.design_values(t, ms, run.boundary()).items()
+            if k in {g["goal"] for g in gs if not g["met"]}} if ms else {}
     return {"target": rel or "default (none adopted)", "goals": gs, "gap": target.gap(gs),
+            "unmet_detail": full, "api_bound_otherwise": ms["api_bound"] if ms else {},
             "rounds": [{"step": s_, "goal": g_, "gap": p_} for s_, g_, p_ in _rounds(run)],
             "since_first_round": moved,
             "unmet": [g["goal"] for g in gs if not g["met"]], "entries": counts,

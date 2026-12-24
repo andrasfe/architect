@@ -79,14 +79,26 @@ def fetch(cache, item):
     return path
 
 
-def unpack(cache, jar):
+def unpack(cache, jar, subdir=None):
+    """A jar (zip) or a .tar.gz source release, unpacked once; `subdir` (an input's "subdir",
+    e.g. the test sources inside a release's tarball) picks a directory inside it."""
     d = os.path.join(cache, "unpacked", canon.sha256_file(jar)[:16])
     if not os.path.isdir(d):
         tmp = d + ".part"
         shutil.rmtree(tmp, ignore_errors=True)
-        with zipfile.ZipFile(jar) as z:
-            z.extractall(tmp)
+        if jar.endswith((".tar.gz", ".tgz")):
+            import tarfile
+            with tarfile.open(jar) as t:
+                t.extractall(tmp, filter="data")
+        else:
+            with zipfile.ZipFile(jar) as z:
+                z.extractall(tmp)
         os.replace(tmp, d)
+    if subdir:
+        sub = os.path.normpath(os.path.join(d, subdir))
+        if not sub.startswith(d + os.sep) or not os.path.isdir(sub):
+            raise GateError(f"{subdir}: no such directory in {os.path.basename(jar)}")
+        return sub
     return d
 
 
@@ -567,19 +579,19 @@ def _strings(alphabet, max_len, rnd):
     return "".join(rnd.choice(alphabet) for _ in range(n))
 
 
-_DESC = {"int": "I", "long": "J", "double": "D", "boolean": "Z"}
+_DESC = {"int": "I", "long": "J", "double": "D", "boolean": "Z", "byte": "B", "char": "C"}
 
 
 def _desc(kind):
     if isinstance(kind, dict) and "array" in kind:
         return "[" + _desc(kind["array"])
     if kind not in _DESC:
-        raise GateError(f"array of {kind}: arrays hold int, long, double, boolean or arrays of these")
+        raise GateError(f"array of {kind}: arrays hold int, long, double, boolean, byte, char or arrays of these")
     return _DESC[kind]
 
 
 def _arg(kind, dom, rnd):
-    """One argument of a case: kinds int, long, double, boolean, str, str!, {"one_of": [...]}
+    """One argument of a case: kinds int, long, double, boolean, byte, char, str, str!, {"one_of": [...]}
     bigint (a BigInteger drawn from domain bigints), (encoded values), and {"array": kind, "min_len": a, "max_len": b, "null_rate": r}."""
     if isinstance(kind, dict) and "one_of" in kind:
         return rnd.choice(kind["one_of"])
@@ -600,6 +612,10 @@ def _arg(kind, dom, rnd):
         return enc_double(rnd.choice(dom["doubles"]))
     if kind == "boolean":
         return "Z" + str(rnd.randint(0, 1))
+    if kind == "byte":            # domain "bytes" if given, else any byte
+        return "B" + str(rnd.choice(dom["bytes"]) if "bytes" in dom else rnd.randint(-128, 127))
+    if kind == "char":            # a character of the domain's alphabet
+        return "C%04x" % ord(rnd.choice(dom["alphabet"]))
     if kind == "bigint":
         return "G" + str(rnd.choice(dom["bigints"]))
     raise GateError(f"unknown argument kind {kind}")

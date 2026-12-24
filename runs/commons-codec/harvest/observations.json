@@ -1,0 +1,27 @@
+{
+  "Hex.decodeHex": {
+    "exception message": "free (boundary channel exception_messages)",
+    "exception type": "pinned: DecoderException for odd lengths and ASCII non-digits (R1); others by comparison with the original",
+    "value": "pinned: the bytes of an even number of ASCII hex digits (R1)"
+  },
+  "Hex.encodeHex": {
+    "exception": "pinned by comparison with the original (null)",
+    "value": "pinned: two lower-case hex digits per byte (R1)"
+  },
+  "_doc": "Observation completeness (DESIGN.md §7.2): per observation kind, whether a root statement pins it (pinned) or the refactoring may change it (free).",
+  "what W1 pins and leaves free": {
+    "value": "every recorded call's outcome is the original's; nothing is left free"
+  },
+  "what W2 pins and leaves free": {
+    "value": "every recorded call's outcome is the original's; nothing is left free"
+  },
+  "what W3 pins and leaves free": {
+    "value": "every recorded call's outcome is the original's; nothing is left free"
+  },
+  "what W4 pins and leaves free": {
+    "value": "every recorded call's outcome is the original's; nothing is left free"
+  },
+  "what W5 pins and leaves free": {
+    "value": "every recorded call's outcome is the original's; nothing is left free"
+  }
+}

@@ -1,0 +1,47 @@
+{
+ "kind": "split",
+ "rationale": "Hex digits are a pure function of one character; the array loops, the odd-length check and the exceptions stay in Hex. The digit part is small enough to prove for every input (G4); Character.digit stays the fallback outside ASCII, so non-ASCII digits decode exactly as before.",
+ "glue": {
+  "sources": [],
+  "classes": [],
+  "rewrites": {
+   "org.apache.commons.codec.binary.Hex": {
+    "public static byte[] decodeHex(char[] data) throws DecoderException": "int len = data.length;\n        if ((len & 0x01) != 0) {\n            throw new DecoderException(\"Odd number of characters.\");\n        }\n        byte[] out = new byte[len >> 1];\n        for (int j = 0; j < len; j++) {\n            char ch = data[j];\n            int d = HexDigits.value(ch);\n            if (d == -2) {\n                d = Character.digit(ch, 16);\n            }\n            if (d == -1) {\n                throw new DecoderException(\"Illegal hexadecimal charcter \" + ch + \" at index \" + j);\n            }\n            out[j >> 1] = (byte) ((j & 1) == 0 ? d << 4 : out[j >> 1] | d);\n        }\n        return out;",
+    "public static char[] encodeHex(byte[] data)": "char[] out = new char[data.length << 1];\n        for (int i = 0; i < data.length; i++) {\n            out[2 * i] = (char) HexDigits.lower((data[i] >> 4) & 0x0F);\n            out[2 * i + 1] = (char) HexDigits.lower(data[i] & 0x0F);\n        }\n        return out;"
+   }
+  }
+ },
+ "children": {
+  "N1": {
+   "interface": [
+    "org.apache.commons.codec.binary.HexDigits.value(I)I",
+    "org.apache.commons.codec.binary.HexDigits.lower(I)I"
+   ],
+   "owns": [
+    "hex digit values"
+   ],
+   "contract": {
+    "lean": "contracts/HexDigits.lean",
+    "cases": "contracts/hex_digits.cases.json"
+   },
+   "witness": {
+    "kind": "direct",
+    "sources": [
+     "witness/HexDigits.java"
+    ],
+    "classes": [
+     "org.apache.commons.codec.binary.HexDigits"
+    ],
+    "proof": {
+     "lean": "witness/HexDigitsProof.lean"
+    }
+   }
+  }
+ },
+ "oracle": {
+  "sources": [
+   "contracts/HexChildOracle.java"
+  ],
+  "class": "org.apache.commons.codec.binary.HexChildOracle"
+ }
+}

@@ -101,6 +101,12 @@ to other nodes. Prefer this to extraction when the design you want edits the ori
 it adds no indirection and keeps hooks where they were. List every class the files produce under
 `classes`; `check` shows the owned ones under `leaf_shape.owns`.
 
+**A leaf without sources (DESIGN.md §17.21).** When a wave adds entries whose classes other
+finished nodes already rewrote, propose `{"kind": "leaf", "rationale": "...", "sources": [],
+"classes": []}`. It passes only if every entry runs nothing but those nodes' new code
+(`leaf_shape.covered_by` names the owner of each); the contract and the roots are checked as for
+any leaf.
+
 **Calling refactored code: settled entries (DESIGN.md §5.2a).** A leaf, a `direct` witness and
 glue may call a static boundary entry that another part of the tree has finished, such as
 `FastMath.exp` once FastMath's split and its leaves are frozen, instead of copying its code.
@@ -221,6 +227,12 @@ goal now. A later target may only be stricter.
   wave with `architect scaffold DIR --classes C,... --recorded --name W<n>` (DESIGN.md §17.17):
   the new entries the tests call, with those calls as the root's cases, pinned to the original.
   It needs nothing written by hand. `grow` it like any wave; it extends only new entries.
+* **Members no test calls (`api_unbound`).** `architect audit --out F` lists them in full
+  (`unmet_detail`) and what already binds the rest (`api_bound_otherwise`: script steps,
+  abstract, unchanged, constants; DESIGN.md §17.21). For the others, write JUnit tests that
+  call them, in the original's packages, and run `scaffold --recorded --calls DIR`: they are
+  recorded on the original and cited as `written` evidence. Usually their node is then a leaf
+  without sources (above).
 * **Give the tree its tests.** `architect tests OUT` writes the run's root cases and every
   leaf's contract cases into `OUT/src/test-contracts` as plain JUnit 4 tests with a Java 8 runner
   (DESIGN.md §17.16). It refuses a tree that fails a case. `tests OUT --check` fails when they are
@@ -232,10 +244,29 @@ goal now. A later target may only be stricter.
 
 ## prove, formalise
 
-Both need Lean and jvm2lean features that are not there yet (`architect capabilities`).
-`submit` reports them as unavailable with the jvm2lean issues that would supply them. The
-root statements of the example were formalised by hand (`harvest/`), with evidence that the
-harvest gate checks quote by quote.
+In a run with `"lean": "checked"` (DESIGN.md §17.18) Lean reads every statement: roots at the
+harvest and `grow`, child contracts at each split (gate **elaborate**). A statement `import ArchLib`
+and defines `Stmt.body : Architect.World → JVM.Heap → Prop` with ArchLib's observers
+(`ReturnsInt`, `ReturnsBytes`, `Throws`, ...); `scaffold --recorded` writes recorded roots in that
+form. To prove a leaf (G4), add `"proof": {"lean": "Proof.lean"}` to the leaf proposal; the file
+proves
+
+```lean
+theorem Proof.holds : Architect.HoldsOnCode Stmt.body Code.table Code.entries
+```
+
+importing `Contract`, `Table` and `ArchH.Lift.<owner with / as _>` (the converted leaf). A split's
+`direct` witness may carry the same `"proof"` inside `witness`: it is proved at the split. Run the
+blocks forward with ArchLib's `arun [step, step_b0, ...]` and close arithmetic with `omega` and the
+`toInt_*_small` lemmas; `tests/lean/Proof.lean` is a worked proof. Only static methods of stateless
+classes without calls between methods qualify today; for others the gate says `unavailable` and the
+leaf stays at its sampled grade. A wrong proof rejects the leaf (gate **prove**, the Lean error is in
+the reasons). Never `sorry`, `axiom`, `native_decide` or a macro in a proof.
+
+Without `"lean": "checked"` both need Lean and jvm2lean features that are not wired in
+(`architect capabilities`), and `submit` reports them as unavailable. The root statements of the
+example were formalised by hand (`harvest/`), with evidence that the harvest gate checks quote by
+quote.
 
 ## Writing contracts and oracles
 

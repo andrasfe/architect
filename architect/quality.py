@@ -28,7 +28,7 @@ from architect import architecture, canon, concerns
 VERSION = "quality-1"
 # caches follow the code: this module and the ones whose index, closures and complexity it reads
 CODE = __import__("hashlib").sha256(b"".join(open(__import__("os").path.join(__import__("os").path.dirname(__file__), f), "rb").read()
-                                             for f in ("quality.py", "architecture.py", "concerns.py", "hotspot.py", "structure.py", "suite/Structure.java"))).hexdigest()[:12]
+                                             for f in ("quality.py", "architecture.py", "concerns.py", "classfile.py", "hotspot.py", "structure.py", "suite/Structure.java"))).hexdigest()[:12]
 
 # Methods the JDK calls on a program's objects: reachable whenever their class is, whatever
 # the API says (toString through string concatenation, compareTo through sorting, ...).
@@ -395,7 +395,8 @@ def of_hybrid(cache, orig_dir, hybrid_dir, tree, recompile=None, excluded=()):
     if hybrid_dir:
         acc.update(class_access(cache, hybrid_dir))
     # the original is measured as it is, whole API included: the baseline budgets compare with
-    key = canon.digest_obj({"v": VERSION, "code": CODE, "orig": architecture._javap_version()})[:8]
+    key = canon.digest_obj({"v": VERSION, "code": CODE, "orig": architecture._javap_version(),
+                            **({"rfc": "union"} if architecture.MEASURES["rfc"] == "union" else {})})[:8]
     orig = _cached(cache, "orig", orig_dir, key,
                    lambda: measure(m.orig, m.cc_orig, lambda c: architecture._code(cache, orig_dir, c), acc_o))
     now = measure(m.ix, m.cc, m.code, acc, excluded)

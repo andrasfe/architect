@@ -19,34 +19,130 @@ FORBIDDEN = ["sorry", "sorryAx", "admit", "axiom", "native_decide", "bv_decide",
              "implemented_by", "extern", "csimp", "unsafe", "opaque",
              # metaprogramming: a statement or proof file has no use for it, and it can hide the above
              "elab", "elab_rules", "macro", "macro_rules", "syntax", "run_cmd", "run_elab", "run_meta",
-             "initialize", "builtin_initialize", "skipKernelTC"]
-_FORBID = re.compile(r"(?<![\w'])(" + "|".join(FORBIDDEN) + r")(?![\w'])")
+             "initialize", "builtin_initialize", "skipKernelTC", "run_tac", "set_option",
+             # syntax extensions: a notation in an imported file changes how a later file parses
+             # (`notation "Stmt.body" => ...` stood in for a contract: §17.18)
+             "notation", "infix", "infixl", "infixr", "prefix", "postfix", "binder_predicate",
+             "declare_syntax_cat", "instance", "scoped",
+             # code that registers itself with Lean (an @[command_elab] def added Proof.holds
+             # unchecked by the kernel and wrote files: fourth review, §17.18); Lean's own API is
+             # reachable through JVM, so no statement or proof may name it at all
+             "attribute", "Lean", "IO", "unsafe", "partial", "implemented_by", "extern",
+             # compiled code run by a tactic (`decide +native`), and its axiom (fifth review)
+             "native", "reduceBool"]
+# Lean keywords a statement or proof may use, as Lean's own parser reads the file
+# (lean.syntax_check). A list of forbidden words was never complete (reviews found `simproc`,
+# `type_of%`, `1#eval`, ...), and reading the text apart from Lean was not either (a quote read
+# differently hid code); every other keyword Lean reads is rejected.
+SYNTAX_ALLOWED = frozenset("""
+    import open namespace end section variable universe def theorem abbrev structure inductive
+    where noncomputable private protected example termination_by decreasing_by in
+    Prop Type Sort fun let have show from if then else match with at by
+    intro intros exact apply refine rfl simp simp_all dsimp omega decide by_cases cases rcases
+    obtain induction constructor unfold rw rewrite calc exists left right contradiction exfalso
+    assumption trivial split next case all_goals any_goals first repeat try focus skip subst
+    specialize generalize revert clear injection funext congr change arun
+    none null str spec true false only
+""".split())
+# words that start names of escape hatches: unsafeBaseIO, unsafeIO, dbgTrace, dbg_trace ...
+_PREFIX = re.compile(r"(?<![A-Za-z0-9'])(unsafe|dbg)[A-Za-z0-9_']*")
+# any #-command (#eval runs code while the file compiles; it rewrote the check file)
+# (whatever comes before it: Lean reads `1#eval` as `1` and a new #eval command; 65#32 stays)
+_HASH = re.compile(r"#[A-Za-z_]+!?")
+# `_` separates words here: `command_elab` holds `elab`
+_FORBID = re.compile(r"(?<![A-Za-z0-9'])(" + "|".join(FORBIDDEN) + r")(?![A-Za-z0-9'])")
+_ATTR = re.compile(r"@\[")
+
+
+class LexError(ValueError):
+    """A Lean file architect cannot read safely (fail closed: such a file is rejected)."""
+
+
+def _ident_char(c):
+    """Lean's identifier characters (isLetterLike, subscripts, ASCII letters and digits, _ ' ! ?)."""
+    o = ord(c)
+    return ((c.isascii() and (c.isalnum() or c in "_'!?"))
+            or (0x3b1 <= o <= 0x3c9 and o != 0x3bb) or (0x391 <= o <= 0x3a9 and o not in (0x3a0, 0x3a3))
+            or 0x3ca <= o <= 0x3fb or 0x1f00 <= o <= 0x1ffe or 0x2100 <= o <= 0x214f or 0x1d49c <= o <= 0x1d59f
+            or 0x2080 <= o <= 0x2089 or 0x2090 <= o <= 0x209c or 0x1d62 <= o <= 0x1d6a)
 
 
 def strip_lean(text):
-    """Remove comments (nested block comments, line comments) and string literals."""
-    out, i, n, depth = [], 0, len(text), 0
+    """The code of a Lean file without comments and literals, so that the trust rule's words
+    are found only where Lean reads them as code. Fails closed (LexError) on what it cannot
+    read the way Lean does: unterminated comments or literals, raw strings (r"..."),
+    interpolated strings (s!"..."), braces inside a string (an interpolating macro reads them
+    as code), and a quote that starts no character literal. Comments and string literals
+    become blanks that keep the line count; a character literal becomes ' '; in «…» every character
+    that cannot be in a plain name becomes _."""
+    out, i, n = [], 0, len(text)
+
+    def line():
+        return text.count("\n", 0, i) + 1
+
     while i < n:
+        c = text[i]
+        prev = text[i - 1] if i else " "
         if text.startswith("/-", i):
-            depth += 1
-            i += 2
-        elif depth and text.startswith("-/", i):
-            depth -= 1
-            i += 2
-        elif depth:
-            out.append("\n" if text[i] == "\n" else "")
-            i += 1
+            depth, j = 1, i + 2
+            while depth:
+                if j >= n:
+                    raise LexError(f"line {line()}: unterminated comment")
+                if text.startswith("/-", j):
+                    depth, j = depth + 1, j + 2
+                elif text.startswith("-/", j):
+                    depth, j = depth - 1, j + 2
+                else:
+                    j += 1
+            out.append(" " + "\n" * text.count("\n", i, j))
+            i = j
         elif text.startswith("--", i):
             while i < n and text[i] != "\n":
                 i += 1
-        elif text[i] == '"':
-            i += 1
-            while i < n and text[i] != '"':
-                i += 2 if text[i] == "\\" else 1
-            i += 1
-            out.append('""')
+        elif c == '"':
+            if prev == "!":
+                raise LexError(f"line {line()}: interpolated string")
+            j = i + 1
+            while True:
+                if j >= n:
+                    raise LexError(f"line {line()}: unterminated string")
+                if text[j] == "\\":
+                    j += 2
+                    continue
+                if text[j] == '"':
+                    break
+                if text[j] in "{}":
+                    raise LexError(f"line {line()}: a brace inside a string (write it as \\x7b or \\x7d)")
+                j += 1
+            out.append('""' + "\n" * text.count("\n", i, j))
+            i = j + 1
+        elif c == "r" and not _ident_char(prev) and i + 1 < n and text[i + 1] in '"#':
+            raise LexError(f"line {line()}: raw string literal")
+        elif c == "'" and not _ident_char(prev) and not (prev.isspace() or prev in "([{⟨,;"):
+            # `×'`, `Σ'`, `]'` are tokens of their own in Lean: a quote after anything but a name,
+            # a space or an opening bracket is not read here (seventh review)
+            raise LexError(f"line {line()}: a quote after `{prev}`")
+        elif c == "'" and not _ident_char(prev):
+            # a character literal: 'c', '\n', '\'', '\x41', 'A'
+            j = i + 1
+            if j < n and text[j] == "\\":
+                k = text[j + 1:j + 2]
+                j += {"x": 4, "u": 6}.get(k, 2)
+            else:
+                j += 1
+            if j >= n or text[j] != "'" or "\n" in text[i:j]:
+                raise LexError(f"line {line()}: a quote that starts no character literal")
+            out.append("' '")
+            i = j + 1
+        elif c == "«":
+            j = text.find("»", i)
+            if j < 0 or "\n" in text[i:j]:
+                raise LexError(f"line {line()}: unterminated «identifier»")
+            # the name itself stays visible (`«Lean».Elab` names Lean)
+            out.append("«" + re.sub(r"[^\w']", "_", text[i + 1:j]) + "»")
+            i = j + 1
         else:
-            out.append(text[i])
+            out.append(c)
             i += 1
     return "".join(out)
 
@@ -54,13 +150,23 @@ def strip_lean(text):
 def forbid(paths, base):
     bad = []
     for p in sorted(paths):
-        code = strip_lean(canon.read_text(p))
+        try:
+            code = strip_lean(canon.read_text(p))
+        except LexError as e:
+            bad.append(f"{os.path.relpath(p, base)}: cannot be read safely: {e}")
+            continue
         for ln, line in enumerate(code.split("\n"), 1):
             for m in _FORBID.finditer(line):
                 before = line[:m.start()]
                 if m.group(1) == "opaque" and (before.rstrip().endswith("|") or before.endswith("«")):
                     continue
                 bad.append(f"{os.path.relpath(p, base)}:{ln}: forbidden `{m.group(1)}`")
+            for m in _PREFIX.finditer(line):
+                bad.append(f"{os.path.relpath(p, base)}:{ln}: forbidden `{m.group(0)}`")
+            if _ATTR.search(line):
+                bad.append(f"{os.path.relpath(p, base)}:{ln}: forbidden attribute `@[`")
+            for m in _HASH.finditer(line):
+                bad.append(f"{os.path.relpath(p, base)}:{ln}: forbidden `{m.group(0)}`")
     return {"status": "fail" if bad else "pass", "files": len(paths), "violations": bad}
 
 
@@ -76,7 +182,9 @@ def module_of(path):
 
 def statement_files(base, stmt):
     """The statement's Lean file and the architect Lean files it depends on. Every import must
-    be jvm2lean's trusted model (JVM.*) or exactly the module of a listed dependency, so the
+    be jvm2lean's trusted model (JVM.*), architect's own library (ArchLib.*, lean/; a run with
+    "lean": "checked" compiles statements against it, DESIGN.md §17.18) or exactly the module of
+    a listed dependency, so the
     digest covers everything the statement means. Generated code (Gen.*) is refused: a frozen
     statement may not mention a particular program. Lean's own libraries are refused too: a
     statement needs no metaprogramming."""
@@ -92,11 +200,22 @@ def statement_files(base, stmt):
             top = mod.split(".")[0]
             if top == "Gen":
                 problems.append(f"{f}: imports generated code {mod}: a frozen statement may not mention a particular program")
-            elif top == "JVM" or mod == "Init":
+            elif top == "JVM" or mod == "Init" or top == "ArchLib":
                 continue
             elif mod not in modules:
                 problems.append(f"{f}: imports {mod}, which is not exactly the module of a listed dependency")
     return files, problems
+
+
+def archlib_digest(base, files):
+    """The digest of architect's Lean library (lean/ArchLib*) when one of the files imports it,
+    else None: what a statement means depends on the definitions it uses, so they are pinned with
+    it (DESIGN.md §17.18)."""
+    if not any(m.split(".")[0] == "ArchLib" for f in files for m in _IMPORT.findall(canon.read_text(os.path.join(base, f)))):
+        return None
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lean")
+    fs = sorted(os.path.relpath(os.path.join(dp, f), root) for dp, _, names in os.walk(root) for f in names if f.endswith(".lean"))
+    return canon.digest_obj({f: canon.sha256_text(canon.normalized_text(os.path.join(root, f))) for f in fs})
 
 
 def statement_digest(base, files, pin):
@@ -105,10 +224,12 @@ def statement_digest(base, files, pin):
     conservative: any textual change, even to a comment, changes it, so no change can slip
     through. It will be replaced by the digest of the elaborated term (DESIGN.md §6.1) when a
     Lean backend is available; the kind is recorded so that switch is explicit."""
+    lib = archlib_digest(base, files)
     return canon.digest_obj({
         "kind": "source-closure-v1",
         "jvm2lean": pin["commit"],
         "files": {f: canon.sha256_text(canon.normalized_text(os.path.join(base, f))) for f in sorted(files)},
+        **({"archlib": lib} if lib else {}),
     })
 
 
@@ -130,8 +251,9 @@ def content_digest(base, lean, depends, pin, ids=()):
     blanked. Lessons, nogoods and budgets are keyed by it (DESIGN.md §14.5)."""
     def h(f):
         return canon.sha256_text(id_free(canon.normalized_text(os.path.join(base, f)), ids))
+    lib = archlib_digest(base, [lean] + list(depends))
     return canon.digest_obj({"kind": "content-v2", "jvm2lean": pin["commit"], "lean": h(lean),
-                             "depends": sorted(h(f) for f in depends)})
+                             "depends": sorted(h(f) for f in depends), **({"archlib": lib} if lib else {})})
 
 
 def check_digest(base, files):
@@ -153,7 +275,11 @@ def mentions(base, files, allowed, subject_names):
     """Names of subject classes a Lean statement mentions that it may not (DESIGN.md §3.8)."""
     bad = []
     for f in files:
-        code = strip_lean(canon.read_text(os.path.join(base, f)))
+        try:
+            code = strip_lean(canon.read_text(os.path.join(base, f)))
+        except LexError as e:
+            bad.append(f"{f}: cannot be read safely: {e}")
+            continue
         idents = set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", code))
         for name in sorted(idents & subject_names - allowed):
             bad.append(f"{f}: mentions internal class {name}")
