@@ -129,6 +129,17 @@ class Text(unittest.TestCase):
         with self.assertRaises(hotspot.GateError):
             hotspot.rewrite_methods(src, {"static int h()": "return 3;"})
 
+    def test_rewrite_methods_counts_only_code_braces(self):
+        """A brace in a char, a string or a comment does not end (or extend) a body."""
+        src = ("class A {\n    static int f(String s) {\n        // }\n        char c = '}'; /* } */\n"
+               "        String t = \"\\\"}{{\";\n        return s.indexOf('{');\n    }\n"
+               "    static int g() {\n        return 2;\n    }\n}\n")
+        out = hotspot.rewrite_methods(src, {"static int f(String s)": "return 1;"})
+        self.assertEqual(out, "class A {\n    static int f(String s) {\n        return 1;\n    }\n"
+                              "    static int g() {\n        return 2;\n    }\n}\n")
+        with self.assertRaises(hotspot.GateError):          # no end: rejected, not a crash
+            hotspot.rewrite_methods("class A { int f() { return 1; // }\n", {"int f()": "return 2;"})
+
     def test_generate_is_deterministic(self):
         spec = {"domain": {"alphabet": "ab", "max_len": 3, "null": True, "ints": [0, 1]}, "samples_per_entry": 20,
                 "entries": [{"sig": "A.f(Ljava/lang/String;I)I", "args": ["str", "int"]}]}
@@ -618,6 +629,41 @@ class PoolIndices(unittest.TestCase):
         e = list(b); e[0] = "0: ldc_w         #  // String x  y"
         f = list(b); f[0] = "0: ldc_w         #  // String x y"
         self.assertNotEqual(canon(e), canon(f))      # whitespace inside a constant counts
+
+
+class ListedMethods(unittest.TestCase):
+    """What the parsers of javap's output call a method, on classes compiled here."""
+
+    def build(self, src):
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, True)
+        os.makedirs(os.path.join(d, "p"))
+        _put(os.path.join(d, "p", "A.java"), src)
+        subprocess.run(["javac", "-g", "-d", d, os.path.join(d, "p", "A.java")], check=True, capture_output=True)
+        return d
+
+    def test_a_dollar_in_a_name_keeps_methods_apart(self):
+        src = "package p; public class A { static int a$x(int i) { return %s; } static int b$x(int i) { return %s; } }"
+        one, two = self.build(src % ("i", "Math.abs(i)")), self.build(src % ("i + 1", "Math.abs(i)"))
+        a, b = hotspot.methods_code(one, "p.A"), hotspot.methods_code(two, "p.A")
+        self.assertEqual(sorted(a), ["A()V", "a$x(I)I", "b$x(I)I"])
+        self.assertEqual([m for m in a if a[m] != b[m]], ["a$x(I)I"])      # the change is seen, and where it is
+        self.assertEqual({r[0] for r in hotspot.references(one, "p.A") if r[2] == "abs"}, {"b$x(I)I"})
+        self.assertFalse([r for r in hotspot.references(one, "p.A", {"a$x(I)I"}) if r[2] == "abs"])
+
+    def test_constructors_keep_their_simple_name(self):
+        d = self.build("package p; public class A { A(int i) { } static class B$C { B$C(long j) { } } }")
+        self.assertEqual(list(hotspot.methods_code(d, "p.A")), ["A(I)V"])
+        self.assertEqual(list(hotspot.methods_code(d, "p.A$B$C")), ["C(J)V"])
+
+    def test_line_ranges(self):
+        """Read on any JDK: javap 25 refuses -l without -c."""
+        from architect import assemble, concerns
+        d = self.build("package p;\npublic class A {\n  static int k = 1;\n  static int f(int x) {\n    if (x > 0)\n"
+                       "      return 1;\n    return 2;\n  }\n  native int n();\n}\n")
+        self.assertEqual(assemble.line_ranges(d, "p.A"), {"<init>()V": (2, 2), "f(I)I": (5, 7), "<clinit>()V": (3, 3)})
+        with self.assertRaises(concerns.ScanError):         # a failing javap is not an empty table
+            assemble.line_ranges(d, "p.Gone")
 
 
 class AnonymousClasses(unittest.TestCase):

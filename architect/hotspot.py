@@ -14,7 +14,7 @@ import time
 import urllib.request
 import zipfile
 
-from architect import canon
+from architect import canon, javatext
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HARNESS_SRC = os.path.join(os.path.dirname(HERE), "harness", "src")
@@ -125,19 +125,17 @@ def rewrite_methods(source, methods):
         n = source.count(header)
         if n != 1:
             raise GateError(f"method header occurs {n} times, need exactly 1: {header}")
-        start = source.index(header) + len(header)
-        brace = source.index("{", start)
-        depth, i = 1, brace + 1
-        while depth:
-            c = source[i]
-            depth += (c == "{") - (c == "}")
-            i += 1
+        found = javatext.block(source, source.index(header) + len(header))   # braces in literals and comments don't count
+        if found is None:
+            raise GateError(f"no method body after the header: {header}")
+        brace, end = found
         indent = " " * 8
-        source = source[:brace + 1] + "\n" + "".join(indent + l + "\n" for l in body.split("\n")) + "    " + source[i - 1:]
+        source = source[:brace + 1] + "\n" + "".join(indent + l + "\n" for l in body.split("\n")) + "    " + source[end:]
     return source
 
 
-REWRITER = __import__("hashlib").sha256(open(__file__, "rb").read()).hexdigest()[:12]   # rewrite_methods lives here
+# rewrite_methods lives here and finds a body's end with javatext
+REWRITER = canon.digest_obj([canon.sha256_file(f) for f in (__file__, javatext.__file__)])[:12]
 _SHA = {}
 
 
@@ -308,6 +306,19 @@ def _strip_pool(line):
     return re.sub(r"#\d+(,\s*\d+)?\s*", "# ", line).rstrip()
 
 
+def _listed_name(member, cls):
+    """The name a listing keys a member header of `cls` by ('public int a$b(int);' -> 'a$b'):
+    the whole name, since a$x and b$x are two methods. A constructor, which javap prints with
+    the class's full name, keeps the last part of that name."""
+    if "static {}" in member:
+        return "<clinit>"
+    m = re.search(r"([^\s(]+)\(", member)
+    if not m:
+        return member
+    name = m.group(1)
+    return re.split(r"[.$]", name)[-1] if name == cls or "." in name else name
+
+
 def methods_code(classes_dir, cls):
     """{method 'name(desc)ret': its bytecode listing with constant-pool indices removed}, to
     tell which methods of a rewritten class really changed."""
@@ -321,8 +332,7 @@ def methods_code(classes_dir, cls):
             sig_next = False
             continue
         if line.startswith("  ") and not line.startswith("    ") and s.endswith(";"):
-            m = re.search(r"(\w+|<\w+>)\(", s)
-            current = "<clinit>" if "static {}" in s else (m.group(1) if m else s)
+            current = _listed_name(s, cls)
             sig_next = True
             continue
         if current in code:
@@ -463,8 +473,7 @@ def references(classes_dir, cls, methods=None, typed=False):
             sig_next = False
             continue
         if line.startswith("  ") and not line.startswith("    ") and s.endswith(";"):
-            m = re.search(r"(\w+|<\w+>)\(", s)
-            current = "<clinit>" if "static {}" in s else (m.group(1) if m else s)
+            current = _listed_name(s, cls)
             sig_next = True
             continue
         m = _INVOKE.search(s)

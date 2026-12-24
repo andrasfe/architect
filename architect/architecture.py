@@ -201,7 +201,7 @@ def _listing_code():
     (which made methods look changed in one cache and not in another)."""
     if not _LISTING:
         import inspect
-        fs = [hotspot.methods_code, hotspot._strip_pool, hotspot._canonical_offsets, hotspot._anon_names,
+        fs = [hotspot.methods_code, hotspot._listed_name, hotspot._strip_pool, hotspot._canonical_offsets, hotspot._anon_names,
               hotspot._javap, hotspot._run, hotspot._quiet, _code, _parse_cc]
         _LISTING.append(canon.digest_obj([inspect.getsource(f) for f in fs] +
                                          [_SWITCHMAP.pattern, _BRANCH.pattern, _SWITCH.pattern, _CASE.pattern,

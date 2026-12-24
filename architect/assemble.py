@@ -31,41 +31,14 @@ import shutil
 import subprocess
 import tempfile
 
-from architect import architecture, canon, concerns, hotspot, quality
+from architect import architecture, canon, concerns, coverage, hotspot, quality
+from architect.javatext import code_mask
 
 VERSION = "assemble-1"
 SRC = os.path.join("src", "main", "java")
 
 
 # ---------------------------------------------------------------- Java text, minimally lexed
-
-def code_mask(text):
-    """For each character: True when it is code (not in a comment, string or char literal)."""
-    mask = [True] * len(text)
-    i, n = 0, len(text)
-    while i < n:
-        c = text[i]
-        if text.startswith("//", i):
-            j = text.find("\n", i)
-            j = n if j < 0 else j
-            mask[i:j] = [False] * (j - i)
-            i = j
-        elif text.startswith("/*", i):
-            j = text.find("*/", i + 2)
-            j = n if j < 0 else j + 2
-            mask[i:j] = [False] * (j - i)
-            i = j
-        elif c in "\"'":
-            j = i + 1
-            while j < n and text[j] != c:
-                j += 2 if text[j] == "\\" else 1
-            j = min(j + 1, n)
-            mask[i:j] = [False] * (j - i)
-            i = j
-        else:
-            i += 1
-    return mask
-
 
 def _line_starts(text):
     out = [0]
@@ -234,31 +207,9 @@ def compile_tree(out, classes):
 
 
 def line_ranges(classes_dir, cls):
-    """{method sig: (first line, last line)} from the LineNumberTable (javap -l). Every member
-    header resets the current method, so a static initializer (`static {};`, mapped to
-    <clinit>) or a field never lends its lines to the method listed before it."""
-    path = os.path.join(classes_dir, cls.replace(".", os.sep) + ".class")
-    r = subprocess.run(["javap", "-l", "-p", "-s", path], capture_output=True, text=True)
-    out, cur, name = {}, None, None
-    for line in r.stdout.splitlines():
-        s = line.strip()
-        if line.startswith("  ") and not line.startswith("   ") and s.endswith(";"):
-            cur = None
-            if s == "static {};":
-                name = "<clinit>"
-            elif "(" in s:
-                tok = concerns.strip_generics(s[:-1]).split("(")[0].split()[-1]
-                name = "<init>" if tok == cls or tok == cls.rsplit(".", 1)[-1] or "." in tok else tok
-            else:
-                name = None
-        elif s.startswith("descriptor:") and name:
-            cur = name + s.split(":", 1)[1].strip()
-            name = None
-        elif cur and s.startswith("line "):
-            n = int(s.split()[1].rstrip(":"))
-            lo, hi = out.get(cur, (n, n))
-            out[cur] = (min(lo, n), max(hi, n))
-    return out
+    """{method sig: (first line, last line)} from the LineNumberTable, for the methods that
+    have one."""
+    return {sig: (v["lines"][0], v["lines"][-1]) for sig, v in coverage.probes(classes_dir, cls).items() if v["lines"]}
 
 
 def first_lines(classes_dir, cls):
