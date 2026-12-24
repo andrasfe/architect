@@ -250,7 +250,8 @@ def judge(cache, refs, allowed, what="code", entry=None):
     bad, uses = [], set()
     for cls, method, owner, member, op in refs:
         if owner == "java.lang.invoke.<indy>":
-            bad.append(f"{cls}.{method}: invokedynamic is not allowed in {what} in this slice")
+            bad.append(f"{cls}.{method}: invokedynamic with bootstrap {member or '?'} is not admitted in {what}: "
+                       "only javac's lambda, method-reference and string-concatenation bootstraps are")
         elif (owner, member.split("(")[0]) in REFLECTIVE or owner.startswith(REFLECTIVE_OWNERS):
             bad.append(f"{cls}.{method}: uses {owner}.{member.split('(')[0]} (reflection or dynamic loading), "
                        f"which {what} may not use")
@@ -289,14 +290,12 @@ def types_in(sig):
 # ---------------------------------------------------------------- jvm2lean-backed gates
 
 def lean_gate(gate):
-    """A Lean or model gate. Runs only if the pinned jvm2lean provides what it needs; until the
-    gate is wired to those capabilities it reports 'unavailable' either way (never a guess)."""
-    ok, _ = jvm2lean.gate_status(gate)
-    r = jvm2lean.unavailable(gate)
-    if ok:
-        r["missing"] = []
-        r["note"] = "capabilities present; this gate is not wired in architect yet"
-    return r
+    """A jvm2lean gate that does not run in this step: "unavailable", with every capability it
+    needs listed as missing, as on a machine with nothing. It does not depend on the machine,
+    so a run's records replay the same anywhere. A gate architect has wired runs only once a
+    run enables it (`architect evidence`; machine.enabled): the model gate is machine._model_*.
+    The Lean gates are not wired yet; `architect capabilities` shows what this machine has."""
+    return jvm2lean.baseline(gate)
 
 
 # The files a human-gate commit may touch, per kind of gate (DESIGN.md §16.5), relative to the

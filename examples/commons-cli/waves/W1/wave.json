@@ -1,0 +1,571 @@
+{
+ "_doc": "Wave W1 of the Commons CLI 1.4 run: the four command-line parsers (DefaultParser and the legacy Parser with Basic, Gnu and Posix flattening), CommandLine and its Builder, and TypeHandler's conversions. Written by tools/gen_w1.py.",
+ "name": "W1",
+ "boundary": {
+  "entries": [
+   "org.apache.commons.cli.DefaultParser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;)Lorg/apache/commons/cli/CommandLine;",
+   "org.apache.commons.cli.DefaultParser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Ljava/util/Properties;)Lorg/apache/commons/cli/CommandLine;",
+   "org.apache.commons.cli.DefaultParser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Z)Lorg/apache/commons/cli/CommandLine;",
+   "org.apache.commons.cli.DefaultParser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Ljava/util/Properties;Z)Lorg/apache/commons/cli/CommandLine;",
+   "org.apache.commons.cli.Parser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;)Lorg/apache/commons/cli/CommandLine;",
+   "org.apache.commons.cli.Parser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Ljava/util/Properties;)Lorg/apache/commons/cli/CommandLine;",
+   "org.apache.commons.cli.Parser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Z)Lorg/apache/commons/cli/CommandLine;",
+   "org.apache.commons.cli.Parser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Ljava/util/Properties;Z)Lorg/apache/commons/cli/CommandLine;",
+   "org.apache.commons.cli.BasicParser.flatten(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Z)[Ljava/lang/String;",
+   "org.apache.commons.cli.GnuParser.flatten(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Z)[Ljava/lang/String;",
+   "org.apache.commons.cli.PosixParser.flatten(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Z)[Ljava/lang/String;",
+   "org.apache.commons.cli.CommandLine.hasOption(Ljava/lang/String;)Z",
+   "org.apache.commons.cli.CommandLine.hasOption(C)Z",
+   "org.apache.commons.cli.CommandLine.getOptionValue(Ljava/lang/String;)Ljava/lang/String;",
+   "org.apache.commons.cli.CommandLine.getOptionValue(C)Ljava/lang/String;",
+   "org.apache.commons.cli.CommandLine.getOptionValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "org.apache.commons.cli.CommandLine.getOptionValue(CLjava/lang/String;)Ljava/lang/String;",
+   "org.apache.commons.cli.CommandLine.getOptionValues(Ljava/lang/String;)[Ljava/lang/String;",
+   "org.apache.commons.cli.CommandLine.getOptionValues(C)[Ljava/lang/String;",
+   "org.apache.commons.cli.CommandLine.getOptionProperties(Ljava/lang/String;)Ljava/util/Properties;",
+   "org.apache.commons.cli.CommandLine.getArgs()[Ljava/lang/String;",
+   "org.apache.commons.cli.CommandLine.getArgList()Ljava/util/List;",
+   "org.apache.commons.cli.CommandLine.getOptions()[Lorg/apache/commons/cli/Option;",
+   "org.apache.commons.cli.CommandLine.getParsedOptionValue(Ljava/lang/String;)Ljava/lang/Object;",
+   "org.apache.commons.cli.CommandLine.getOptionObject(Ljava/lang/String;)Ljava/lang/Object;",
+   "org.apache.commons.cli.CommandLine.getOptionObject(C)Ljava/lang/Object;",
+   "org.apache.commons.cli.CommandLine$Builder.addOption(Lorg/apache/commons/cli/Option;)Lorg/apache/commons/cli/CommandLine$Builder;",
+   "org.apache.commons.cli.CommandLine$Builder.addArg(Ljava/lang/String;)Lorg/apache/commons/cli/CommandLine$Builder;",
+   "org.apache.commons.cli.CommandLine$Builder.build()Lorg/apache/commons/cli/CommandLine;",
+   "org.apache.commons.cli.TypeHandler.createValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;",
+   "org.apache.commons.cli.TypeHandler.createValue(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;",
+   "org.apache.commons.cli.TypeHandler.createNumber(Ljava/lang/String;)Ljava/lang/Number;",
+   "org.apache.commons.cli.TypeHandler.createDate(Ljava/lang/String;)Ljava/util/Date;",
+   "org.apache.commons.cli.TypeHandler.createURL(Ljava/lang/String;)Ljava/net/URL;",
+   "org.apache.commons.cli.TypeHandler.createFile(Ljava/lang/String;)Ljava/io/File;",
+   "org.apache.commons.cli.TypeHandler.createFiles(Ljava/lang/String;)[Ljava/io/File;",
+   "org.apache.commons.cli.TypeHandler.createObject(Ljava/lang/String;)Ljava/lang/Object;",
+   "org.apache.commons.cli.TypeHandler.createClass(Ljava/lang/String;)Ljava/lang/Class;"
+  ],
+  "types": [
+   "org.apache.commons.cli.CommandLine",
+   "org.apache.commons.cli.CommandLine$Builder",
+   "org.apache.commons.cli.DefaultParser",
+   "org.apache.commons.cli.Parser",
+   "org.apache.commons.cli.BasicParser",
+   "org.apache.commons.cli.GnuParser",
+   "org.apache.commons.cli.PosixParser",
+   "org.apache.commons.cli.TypeHandler",
+   "org.apache.commons.cli.MissingOptionException",
+   "org.apache.commons.cli.MissingArgumentException",
+   "org.apache.commons.cli.UnrecognizedOptionException",
+   "org.apache.commons.cli.AmbiguousOptionException",
+   "java.util.Properties",
+   "java.io.File",
+   "java.net.URL"
+  ],
+  "observers": [
+   "org.apache.commons.cli.CommandLine.getOptions()[Lorg/apache/commons/cli/Option;",
+   "org.apache.commons.cli.CommandLine.getArgList()Ljava/util/List;",
+   "org.apache.commons.cli.CommandLine$Builder.build()Lorg/apache/commons/cli/CommandLine;",
+   "java.util.Properties.toString()Ljava/lang/String;",
+   "java.io.File.getPath()Ljava/lang/String;",
+   "java.net.URL.toExternalForm()Ljava/lang/String;"
+  ],
+  "exceptions": [
+   "org.apache.commons.cli.MissingOptionException",
+   "org.apache.commons.cli.MissingArgumentException",
+   "org.apache.commons.cli.UnrecognizedOptionException",
+   "org.apache.commons.cli.AmbiguousOptionException"
+  ]
+ },
+ "group": {
+  "oracle_class": "examples.cli.w1.ParseOracle",
+  "cases": "cases.json"
+ },
+ "roots": {
+  "R10": {
+   "lean": "statements/R10.lean",
+   "depends": [
+    "harvest/lean/Cli.lean",
+    "lean/Parse.lean"
+   ],
+   "entries": [
+    "org.apache.commons.cli.DefaultParser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;)Lorg/apache/commons/cli/CommandLine;",
+    "org.apache.commons.cli.DefaultParser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Ljava/util/Properties;)Lorg/apache/commons/cli/CommandLine;",
+    "org.apache.commons.cli.DefaultParser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Z)Lorg/apache/commons/cli/CommandLine;",
+    "org.apache.commons.cli.DefaultParser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Ljava/util/Properties;Z)Lorg/apache/commons/cli/CommandLine;"
+   ],
+   "evidence": [
+    "E101",
+    "E102",
+    "E103",
+    "E104",
+    "E105",
+    "E106",
+    "E107",
+    "E108"
+   ],
+   "oracle_sources": [
+    "oracle/examples/cli/w1/ParseOracle.java",
+    "oracle/examples/cli/w1/Recipes.java",
+    "oracle/examples/cli/w1/Show.java"
+   ]
+  },
+  "R11": {
+   "lean": "statements/R11.lean",
+   "depends": [
+    "harvest/lean/Cli.lean",
+    "lean/Parse.lean"
+   ],
+   "entries": [
+    "org.apache.commons.cli.Parser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;)Lorg/apache/commons/cli/CommandLine;",
+    "org.apache.commons.cli.Parser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Ljava/util/Properties;)Lorg/apache/commons/cli/CommandLine;",
+    "org.apache.commons.cli.Parser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Z)Lorg/apache/commons/cli/CommandLine;",
+    "org.apache.commons.cli.Parser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Ljava/util/Properties;Z)Lorg/apache/commons/cli/CommandLine;"
+   ],
+   "evidence": [
+    "E101",
+    "E104",
+    "E105",
+    "E106",
+    "E107",
+    "E108",
+    "E109"
+   ],
+   "oracle_sources": [
+    "oracle/examples/cli/w1/ParseOracle.java",
+    "oracle/examples/cli/w1/Recipes.java",
+    "oracle/examples/cli/w1/Show.java"
+   ]
+  },
+  "R12": {
+   "lean": "statements/R12.lean",
+   "depends": [
+    "harvest/lean/Cli.lean",
+    "lean/Parse.lean"
+   ],
+   "entries": [
+    "org.apache.commons.cli.BasicParser.flatten(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Z)[Ljava/lang/String;",
+    "org.apache.commons.cli.GnuParser.flatten(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Z)[Ljava/lang/String;",
+    "org.apache.commons.cli.PosixParser.flatten(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Z)[Ljava/lang/String;"
+   ],
+   "evidence": [
+    "E110",
+    "E111",
+    "E112",
+    "E113"
+   ],
+   "oracle_sources": [
+    "oracle/examples/cli/w1/ParseOracle.java",
+    "oracle/examples/cli/w1/Recipes.java",
+    "oracle/examples/cli/w1/Show.java"
+   ]
+  },
+  "R13": {
+   "lean": "statements/R13.lean",
+   "depends": [
+    "harvest/lean/Cli.lean",
+    "lean/Parse.lean"
+   ],
+   "entries": [
+    "org.apache.commons.cli.CommandLine.hasOption(Ljava/lang/String;)Z",
+    "org.apache.commons.cli.CommandLine.hasOption(C)Z",
+    "org.apache.commons.cli.CommandLine.getOptionValue(Ljava/lang/String;)Ljava/lang/String;",
+    "org.apache.commons.cli.CommandLine.getOptionValue(C)Ljava/lang/String;",
+    "org.apache.commons.cli.CommandLine.getOptionValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "org.apache.commons.cli.CommandLine.getOptionValue(CLjava/lang/String;)Ljava/lang/String;",
+    "org.apache.commons.cli.CommandLine.getOptionValues(Ljava/lang/String;)[Ljava/lang/String;",
+    "org.apache.commons.cli.CommandLine.getOptionValues(C)[Ljava/lang/String;",
+    "org.apache.commons.cli.CommandLine.getOptionProperties(Ljava/lang/String;)Ljava/util/Properties;",
+    "org.apache.commons.cli.CommandLine.getArgs()[Ljava/lang/String;",
+    "org.apache.commons.cli.CommandLine.getArgList()Ljava/util/List;",
+    "org.apache.commons.cli.CommandLine.getOptions()[Lorg/apache/commons/cli/Option;",
+    "org.apache.commons.cli.CommandLine.getParsedOptionValue(Ljava/lang/String;)Ljava/lang/Object;",
+    "org.apache.commons.cli.CommandLine.getOptionObject(Ljava/lang/String;)Ljava/lang/Object;",
+    "org.apache.commons.cli.CommandLine.getOptionObject(C)Ljava/lang/Object;"
+   ],
+   "evidence": [
+    "E114",
+    "E115",
+    "E116",
+    "E117",
+    "E118",
+    "E119",
+    "E120"
+   ],
+   "oracle_sources": [
+    "oracle/examples/cli/w1/ParseOracle.java",
+    "oracle/examples/cli/w1/Recipes.java",
+    "oracle/examples/cli/w1/Show.java"
+   ]
+  },
+  "R14": {
+   "lean": "statements/R14.lean",
+   "depends": [
+    "harvest/lean/Cli.lean",
+    "lean/Parse.lean"
+   ],
+   "entries": [
+    "org.apache.commons.cli.CommandLine$Builder.addOption(Lorg/apache/commons/cli/Option;)Lorg/apache/commons/cli/CommandLine$Builder;",
+    "org.apache.commons.cli.CommandLine$Builder.addArg(Ljava/lang/String;)Lorg/apache/commons/cli/CommandLine$Builder;",
+    "org.apache.commons.cli.CommandLine$Builder.build()Lorg/apache/commons/cli/CommandLine;"
+   ],
+   "evidence": [
+    "E126"
+   ],
+   "oracle_sources": [
+    "oracle/examples/cli/w1/ParseOracle.java",
+    "oracle/examples/cli/w1/Recipes.java",
+    "oracle/examples/cli/w1/Show.java"
+   ]
+  },
+  "R15": {
+   "lean": "statements/R15.lean",
+   "depends": [
+    "harvest/lean/Cli.lean",
+    "lean/Parse.lean"
+   ],
+   "entries": [
+    "org.apache.commons.cli.TypeHandler.createValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;",
+    "org.apache.commons.cli.TypeHandler.createValue(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;",
+    "org.apache.commons.cli.TypeHandler.createNumber(Ljava/lang/String;)Ljava/lang/Number;",
+    "org.apache.commons.cli.TypeHandler.createDate(Ljava/lang/String;)Ljava/util/Date;",
+    "org.apache.commons.cli.TypeHandler.createURL(Ljava/lang/String;)Ljava/net/URL;",
+    "org.apache.commons.cli.TypeHandler.createFile(Ljava/lang/String;)Ljava/io/File;",
+    "org.apache.commons.cli.TypeHandler.createFiles(Ljava/lang/String;)[Ljava/io/File;"
+   ],
+   "evidence": [
+    "E121",
+    "E122",
+    "E123",
+    "E124"
+   ],
+   "oracle_sources": [
+    "oracle/examples/cli/w1/ParseOracle.java",
+    "oracle/examples/cli/w1/Recipes.java",
+    "oracle/examples/cli/w1/Show.java"
+   ]
+  },
+  "R16": {
+   "lean": "statements/R16.lean",
+   "depends": [
+    "harvest/lean/Cli.lean",
+    "lean/Parse.lean"
+   ],
+   "entries": [
+    "org.apache.commons.cli.TypeHandler.createObject(Ljava/lang/String;)Ljava/lang/Object;",
+    "org.apache.commons.cli.TypeHandler.createClass(Ljava/lang/String;)Ljava/lang/Class;"
+   ],
+   "evidence": [
+    "E125"
+   ],
+   "oracle_sources": [
+    "oracle/examples/cli/w1/ParseOracle.java",
+    "oracle/examples/cli/w1/Recipes.java",
+    "oracle/examples/cli/w1/Show.java"
+   ]
+  }
+ },
+ "evidence": [
+  {
+   "id": "E101",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/CommandLineParser.java",
+   "lines": [
+    21,
+    23
+   ],
+   "quote": "A class that implements the <code>CommandLineParser</code> interface … can parse a String array according to the {@link Options} specified … and return a {@link CommandLine}."
+  },
+  {
+   "id": "E102",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/DefaultParser.java",
+   "lines": [
+    85,
+    96
+   ],
+   "quote": "Parse the arguments according to the specified options and properties. … the parsing and the remaining arguments are added to the … {@link CommandLine}s args list. If <tt>false</tt> an unrecognized … argument triggers a ParseException. … @throws ParseException if there are any problems encountered"
+  },
+  {
+   "id": "E103",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/DefaultParser.java",
+   "lines": [
+    188,
+    189
+   ],
+   "quote": "Throws a {@link MissingOptionException} if all of the required options … are not present."
+  },
+  {
+   "id": "E104",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/cli/ParserTestCase.java",
+   "lines": [
+    125,
+    134
+   ],
+   "quote": "String[] args = new String[] { \"-a\", \"-d\", \"-b\", \"toast\", \"foo\", \"bar\" }; … fail(\"UnrecognizedOptionException wasn't thrown\"); … assertEquals(\"-d\", e.getOption());"
+  },
+  {
+   "id": "E105",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/cli/ParserTestCase.java",
+   "lines": [
+    161,
+    168
+   ],
+   "quote": "String[] args = new String[] { \"--copt\", … \"--\", … assertTrue(\"Confirm -c is set\", cl.hasOption(\"c\")); … assertTrue(\"Confirm -b is not set\", !cl.hasOption(\"b\"));"
+  },
+  {
+   "id": "E106",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/cli/ParserTestCase.java",
+   "lines": [
+    240,
+    241
+   ],
+   "quote": "CommandLine cl = parser.parse(options, args, true); … assertFalse(\"Confirm -a is not set\", cl.hasOption(\"a\"));"
+  },
+  {
+   "id": "E107",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/cli/ParserTestCase.java",
+   "lines": [
+    549,
+    566
+   ],
+   "quote": "String[] args = new String[] { \"--ver\" }; … assertEquals(\"Partial option\", \"--ver\", e.getOption()); … assertEquals(\"Matching options size\", 2, e.getMatchingOptions().size());"
+  },
+  {
+   "id": "E108",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/cli/ParserTestCase.java",
+   "lines": [
+    141,
+    152
+   ],
+   "quote": "String[] args = new String[] { \"-b\" }; … catch (MissingArgumentException e) … assertEquals(\"option missing an argument\", \"b\", e.getOption().getOpt());"
+  },
+  {
+   "id": "E109",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/Parser.java",
+   "lines": [
+    109,
+    117
+   ],
+   "quote": "Parses the specified <code>arguments</code> … based on the specified {@link Options}. … the parsing and the remaining arguments are added to the … argument triggers a ParseException."
+  },
+  {
+   "id": "E110",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/Parser.java",
+   "lines": [
+    62,
+    69
+   ],
+   "quote": "Subclasses must implement this method to reduce … the <code>arguments</code> that have been passed to the parse method. … @return a String array of the flattened arguments"
+  },
+  {
+   "id": "E111",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/GnuParser.java",
+   "lines": [
+    34,
+    41
+   ],
+   "quote": "This flatten method does so using the following rules: … <li>Otherwise just add the token to the processed tokens list.</li>"
+  },
+  {
+   "id": "E112",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/PosixParser.java",
+   "lines": [
+    62,
+    69
+   ],
+   "quote": "<p>The following are the rules used by this flatten method.</p> … if the current <code>arguments</code> entry is \"<b>--</b>\" … just add the entry to the list of processed tokens"
+  },
+  {
+   "id": "E113",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/BasicParser.java",
+   "lines": [
+    31,
+    32
+   ],
+   "quote": "A simple implementation of {@link Parser}'s abstract … {@link Parser#flatten(Options, String[], boolean) flatten} method."
+  },
+  {
+   "id": "E114",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/CommandLine.java",
+   "lines": [
+    60,
+    63
+   ],
+   "quote": "Query to see if an option has been set. … @return true if set, false if not"
+  },
+  {
+   "id": "E115",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/CommandLine.java",
+   "lines": [
+    136,
+    140
+   ],
+   "quote": "Retrieve the first argument, if any, of this option. … @return Value of the argument if option is set, and has an argument, … otherwise null."
+  },
+  {
+   "id": "E116",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/CommandLine.java",
+   "lines": [
+    162,
+    165
+   ],
+   "quote": "Retrieves the array of values, if any, of an option. … @return Values of the argument if option is set, and has an argument,"
+  },
+  {
+   "id": "E117",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/CommandLine.java",
+   "lines": [
+    251,
+    259
+   ],
+   "quote": "Retrieve the map of values associated to the option. … The first argument of the option is the key, and … the 2nd argument is the value. If the option has only one argument … <tt>\"true\"</tt>. … @return The Properties mapped by the option, never <tt>null</tt>"
+  },
+  {
+   "id": "E118",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/CommandLine.java",
+   "lines": [
+    289,
+    291
+   ],
+   "quote": "Retrieve any left-over non-recognized options and arguments … @return remaining items passed in but not parsed as an array"
+  },
+  {
+   "id": "E119",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/CommandLine.java",
+   "lines": [
+    103,
+    107
+   ],
+   "quote": "Return a version of this <code>Option</code> converted to a particular type. … @throws ParseException if there are problems turning the option value into the desired type"
+  },
+  {
+   "id": "E120",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/cli/CommandLineTest.java",
+   "lines": [
+    45,
+    47
+   ],
+   "quote": "assertEquals(\"property 1\", \"value1\", props.getProperty(\"param1\")); … assertEquals(\"property 3\", \"true\", props.getProperty(\"param3\"));"
+  },
+  {
+   "id": "E121",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/TypeHandler.java",
+   "lines": [
+    53,
+    60
+   ],
+   "quote": "Returns the <code>Object</code> of type <code>clazz</code> … with the value of <code>str</code>. … @throws ParseException if the value creation for the given class failed"
+  },
+  {
+   "id": "E122",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/TypeHandler.java",
+   "lines": [
+    137,
+    142
+   ],
+   "quote": "Create a number from a String. If a . is present, it creates a … Double, otherwise a Long. … @throws ParseException if <code>str</code> is not a number"
+  },
+  {
+   "id": "E123",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/TypeHandler.java",
+   "lines": [
+    228,
+    233
+   ],
+   "quote": "This method is not yet implemented and always throws an … {@link UnsupportedOperationException}. … @throws UnsupportedOperationException always"
+  },
+  {
+   "id": "E124",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/TypeHandler.java",
+   "lines": [
+    196,
+    215
+   ],
+   "quote": "Returns the URL represented by <code>str</code>. … @throws ParseException if the URL in <code>str</code> is not well-formed … Returns the File represented by <code>str</code>."
+  },
+  {
+   "id": "E125",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/TypeHandler.java",
+   "lines": [
+    107,
+    165
+   ],
+   "quote": "Create an Object from the classname and empty constructor. … @throws ParseException if the class could not be found or the object could not be created … Returns the class whose name is <code>classname</code>. … @throws ParseException if the class could not be found"
+  },
+  {
+   "id": "E126",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/CommandLine.java",
+   "lines": [
+    382,
+    399
+   ],
+   "quote": "A nested builder class to create <code>CommandLine</code> instance … Add an option to the command line. … @return this Builder instance for method chaining."
+  }
+ ],
+ "observations": {
+  "parsers (R10-R12)": {
+   "command line": "pinned: the options in order with their values and the left-over arguments in order, or the exact ParseException subclass",
+   "exception message": "free (unobservable channel)",
+   "flatten": "pinned: the tokens; BasicParser returns its argument array itself",
+   "arguments array": "pinned unchanged",
+   "Options after a parse": "free (the legacy parsers reset and fill the Options' own options' values; both kinds set group selections)"
+  },
+  "CommandLine (R13, R14)": {
+   "queries": "pinned: every answer, except a value getter called with a hyphenated name (free)",
+   "getOptionObject's message on standard error": "free (unobservable channel)",
+   "Builder": "pinned: returns itself, the item added last"
+  },
+  "TypeHandler (R15, R16)": {
+   "conversions": "pinned: value or exception type as the Javadoc states",
+   "createValue with a type outside PatternOptionBuilder's": "free"
+  }
+ }
+}

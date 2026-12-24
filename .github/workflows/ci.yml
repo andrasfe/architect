@@ -7,8 +7,18 @@ permissions:
   contents: read
   pull-requests: read
 
+# Three kinds of job run side by side: the unit tests, the model gate's tests, and one state
+# check per run directory. Nothing is skipped: every run directory is replayed in full on
+# every pull request and every push, each in its own job, so the slowest run sets the time
+# instead of the sum of all of them.
+#
+# Every cache below is content-keyed inside (pinned inputs by SHA-256, compiled hybrids by
+# their sources, HotSpot results by classpath and cases, model verdicts by the class files a
+# case loaded), so restoring an older or another job's cache can only save work, never change
+# a result. The fallback keys therefore accept any earlier cache.
+
 jobs:
-  test:
+  unit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,19 +34,174 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: .cache-architect
-          key: architect-inputs-${{ hashFiles('examples/*/run.json') }}
+          key: architect-unit-${{ hashFiles('examples/*/run.json') }}-${{ github.run_id }}
+          restore-keys: |
+            architect-unit-${{ hashFiles('examples/*/run.json') }}-
+            architect-unit-
+            architect-
       - name: unit tests and the worked example end to end on HotSpot
         env:
           ARCHITECT_CACHE: ${{ github.workspace }}/.cache-architect
-        run: python3 -m unittest discover -s tests -v
-      - name: state check of every run directory that has started
+        run: python3 -m unittest tests.test_pure tests.test_example -v
+
+  model:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/cache@v4
+        with:
+          path: .cache-architect
+          key: architect-model-${{ github.run_id }}
+          restore-keys: |
+            architect-model-
+            architect-
+      # jvm2lean at architect's pin: its converter, its harness and the model's interpreter, and
+      # the JDK the model is of. Lean itself is only needed to build jvmrun, and is not cached.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/architect-jvm2lean
+            !~/.cache/architect-jvm2lean/lean-*
+          key: jvm2lean-${{ hashFiles('architect.lock', 'scripts/setup-jvm2lean.sh') }}
+      - name: jvm2lean at the pin
+        run: scripts/setup-jvm2lean.sh
+      - name: the model gate (architect's cases in jvm2lean's model and on HotSpot)
+        env:
+          ARCHITECT_CACHE: ${{ github.workspace }}/.cache-architect
+        run: |
+          . ~/.cache/architect-jvm2lean/env.sh
+          python3 -m unittest tests.test_model -v
+
+  runs:
+    runs-on: ubuntu-latest
+    outputs:
+      dirs: ${{ steps.list.outputs.dirs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        name: every run directory that has started (has roots.lock)
+        run: |
+          dirs=$(for f in $(find . -name run.json -not -path './.cache*'); do
+                   d=$(dirname "$f"); [ -f "$d/roots.lock" ] && echo "${d#./}"; done | sort | jq -R . | jq -sc .)
+          echo "dirs=$dirs" >> "$GITHUB_OUTPUT"
+
+  state:
+    needs: runs
+    if: needs.runs.outputs.dirs != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        dir: ${{ fromJSON(needs.runs.outputs.dirs) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - id: name
+        run: echo "name=$(echo '${{ matrix.dir }}' | tr '/' '-')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: .cache-architect
+          key: architect-state-${{ steps.name.outputs.name }}-${{ github.run_id }}
+          restore-keys: |
+            architect-state-${{ steps.name.outputs.name }}-
+            architect-inputs-
+            architect-
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/architect-jvm2lean
+            !~/.cache/architect-jvm2lean/lean-*
+          key: jvm2lean-${{ hashFiles('architect.lock', 'scripts/setup-jvm2lean.sh') }}
+      - name: jvm2lean at the pin (a run that enabled jvm2lean's gates replays them)
+        run: scripts/setup-jvm2lean.sh
+      - name: state check (the whole run replayed from its log on HotSpot)
         env:
           GH_TOKEN: ${{ github.token }}      # a run with human_gate github-merge asks GitHub who made the approving commit
           # on the default branch a prepared but unmerged approval is a problem, elsewhere a note
           ARCHITECT_DEFAULT_BRANCH_PUSH: ${{ github.event_name == 'push' && github.ref_name == github.event.repository.default_branch }}
+          ARCHITECT_CACHE: ${{ github.workspace }}/.cache-architect
         run: |
-          for d in $(find . -name run.json -not -path './.cache*' -exec dirname {} \;); do
-            if [ -f "$d/roots.lock" ]; then
-              python3 -m architect --run "$d" status --check --full --base "origin/${{ github.base_ref || github.event.repository.default_branch }}"
+          if [ -f ~/.cache/architect-jvm2lean/env.sh ]; then . ~/.cache/architect-jvm2lean/env.sh; fi
+          python3 -m architect --run "${{ matrix.dir }}" status --check --full \
+            --base "origin/${{ github.base_ref || github.event.repository.default_branch }}"
+      - name: architecture report (rules and metrics against the original)
+        if: always()
+        env:
+          ARCHITECT_CACHE: ${{ github.workspace }}/.cache-architect
+        run: |       # the run's own cache, which the state check above has filled: seconds, not minutes
+          mkdir -p architecture-report
+          if [ -f "${{ matrix.dir }}/tree.lock" ]; then
+            python3 -m architect --run "${{ matrix.dir }}" metrics --title "${{ matrix.dir }}" \
+              --markdown "$GITHUB_STEP_SUMMARY" --out "architecture-report/${{ steps.name.outputs.name }}.json" > /dev/null
+          fi
+      - name: target audit (every goal of the run's target design, or the default one; a report, not a gate)
+        if: always()
+        env:
+          ARCHITECT_CACHE: ${{ github.workspace }}/.cache-architect
+        run: |      # unmet goals are normal while a run is under way: gate target holds every step to them
+          if [ -f "${{ matrix.dir }}/tree.lock" ]; then
+            python3 -m architect --run "${{ matrix.dir }}" audit --title "${{ matrix.dir }}" \
+              --markdown "$GITHUB_STEP_SUMMARY" --out "architecture-report/${{ steps.name.outputs.name }}-audit.json" > /dev/null || true
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: architecture-report-${{ steps.name.outputs.name }}
+          path: architecture-report/
+          if-no-files-found: ignore
+
+  refactored:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - uses: actions/cache@v4
+        with:
+          path: .cache-architect
+          key: architect-refactored-${{ github.run_id }}
+          restore-keys: |
+            architect-refactored-
+            architect-inputs-
+            architect-
+      - name: refactored source trees (Maven build, the original suite and the new tests, every root case against the original)
+        env:
+          ARCHITECT_CACHE: ${{ github.workspace }}/.cache-architect
+        run: |
+          for d in refactored/*/; do
+            (cd "$d" && mvn -q -B test)
+            python3 "$d/tools/check_roots.py"
+            if [ -f "$d/architect-target.json" ]; then   # REPORT.md is current and the tree passes
+              python3 -m architect --run "runs/$(basename "$d")" report "${d%/}" \
+                --target "$d/architect-target.json" --check
+            fi
+            if [ -f "$d/assembly.json" ]; then   # the tree is exactly what the run assembles
+              python3 -m architect --run "runs/$(basename "$d")" assemble "${d%/}" --check
+            fi
+            if [ -f "$d/tools/rounds.py" ]; then   # ROUNDS.md is generated from rounds.jsonl
+              python3 "$d/tools/rounds.py" log && git diff --exit-code -- "$d/ROUNDS.md"
             fi
           done

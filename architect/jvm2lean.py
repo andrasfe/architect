@@ -9,6 +9,7 @@ the issues land and the pin is moved, without touching the orchestrator's contro
 import functools
 import glob
 import os
+import platform
 import re
 import shutil
 import subprocess
@@ -52,6 +53,21 @@ def _java_version():
     return (v.group(1) if v else None), out
 
 
+def model_java_version():
+    """The version of the JDK architect runs the model gate with (ARCHITECT_JVM2LEAN_JDK, else
+    the java on PATH)."""
+    home = os.environ.get("ARCHITECT_JVM2LEAN_JDK")
+    java = os.path.join(home, "bin", "java") if home else "java"
+    env = {k: v for k, v in os.environ.items() if k not in ("_JAVA_OPTIONS", "JDK_JAVA_OPTIONS")}
+    try:
+        out = subprocess.run([java, "-XshowSettings:properties", "-version"], capture_output=True,
+                             text=True, timeout=60, env=env).stderr
+    except (OSError, subprocess.TimeoutExpired):
+        return None, None
+    v = re.search(r"java\.version = (\S+)", out)
+    return (v.group(1) if v else None), out
+
+
 def _probe(probe, root):
     kind = probe["kind"]
     if kind == "tool":
@@ -71,6 +87,12 @@ def _probe(probe, root):
         here = f"{os.uname().sysname} {os.uname().machine}"
         ok = have == want and (plat is None or plat == here)
         return ok, f"java {have} on {here}; model is of {want} on {plat}"
+    if kind == "model_jdk":
+        want = _subject_lock(root).get("JDK_VERSION")
+        have, _ = model_java_version()
+        system = f"{platform.system()} {platform.machine()}"
+        ok = have is not None and have == want and system in probe.get("systems", ["Linux x86_64"])
+        return ok, f"java {have} on {system} for the model (ARCHITECT_JVM2LEAN_JDK); the model is of {want}, compared on Linux x86_64"
     if kind == "file":
         ok = os.path.exists(os.path.join(root, probe["path"]))
         return ok, f"{probe['path']} {'present' if ok else 'absent'}"
@@ -116,6 +138,39 @@ def gate_status(gate, root=None):
     need = manifest()["gates"][gate]
     missing = [c for c in need if not caps[c]["ok"]]
     return not missing, missing
+
+
+def wired_status(gate, root=None):
+    """(available, missing) for architect's implementation of a gate (capabilities.json `wired`)."""
+    need = manifest().get("wired", {}).get(gate)
+    if need is None:
+        return False, ["not wired in architect"]
+    caps = capabilities(root)
+    missing = [c for c in need if not caps[c]["ok"]]
+    return not missing, missing
+
+
+def wired_gates():
+    return sorted(manifest().get("wired", {}))
+
+
+def baseline(gate):
+    """A gate a run has not enabled: unavailable, as on a machine with nothing (every
+    capability it needs missing). Machine-independent, so a run's records replay anywhere."""
+    caps = manifest()["capabilities"]
+    need = manifest()["gates"][gate]
+    return {"status": "unavailable", "missing": list(need),
+            "issues": sorted({caps[m]["issue"] for m in need if caps[m].get("issue")})}
+
+
+def baseline_capabilities(enabled=()):
+    """The capability record of a hybrid: those the run's enabled gates need, as present (a
+    step that runs them fails without them), every other one as absent."""
+    need = {c for g in enabled for c in manifest().get("wired", {}).get(g, [])}
+    caps = manifest()["capabilities"]
+    # a capability added later ("since") is recorded only where a gate needs it, so the records
+    # of runs that never used it stay as they were
+    return {n: n in need for n in sorted(caps) if "since" not in caps[n] or n in need}
 
 
 def unavailable(gate, root=None):

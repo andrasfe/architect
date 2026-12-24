@@ -550,7 +550,7 @@ class Capabilities(unittest.TestCase):
         m = jvm2lean.manifest()
         for name, cap in m["capabilities"].items():
             p = cap["probe"]
-            self.assertIn(p["kind"], ("tool", "checkout", "pinned_jdk", "file", "glob", "lean_symbol", "grep", "missing"), name)
+            self.assertIn(p["kind"], ("tool", "checkout", "pinned_jdk", "file", "glob", "lean_symbol", "grep", "missing", "model_jdk"), name)
             for rx in p.get("all", [p["regex"]] if "regex" in p else []):
                 re.compile(rx)
         for gate, need in m["gates"].items():
@@ -1046,3 +1046,764 @@ class GithubMergeGate(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Architecture(unittest.TestCase):
+    """architecture.py on small compiled classes: complexity from javap, the rules, the
+    closures and the ratchet."""
+
+    def _compile(self, d, sources, cp=None):
+        src = os.path.join(d, "src")
+        out = os.path.join(d, "classes")
+        os.makedirs(out, exist_ok=True)
+        files = []
+        for name, text in sources.items():
+            p = os.path.join(src, name.replace(".", os.sep) + ".java")
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, "w") as f:
+                f.write(text)
+            files.append(p)
+        subprocess.run(["javac", "-nowarn", "-d", out] + (["-cp", cp] if cp else []) + files, check=True, capture_output=True)
+        return out
+
+    def setUp(self):
+        self.d = tempfile.mkdtemp(prefix="architecture-test-")
+        self.cache = os.path.join(self.d, "cache")
+
+    def tearDown(self):
+        shutil.rmtree(self.d, ignore_errors=True)
+
+    def test_cyclomatic_complexity(self):
+        from architect import architecture
+        out = self._compile(self.d, {"p.A": """package p;
+public class A {
+  public static int f(int x) { if (x > 0 && x < 9) return 1; return 0; }
+  public static int g(int x) { switch (x) { case 1: return 1; case 2: return 2; case 7: return 3; default: return 0; } }
+  public static int h(int x) { try { return 10 / x; } catch (ArithmeticException e) { return 0; } }
+  public static int k(int x) { return x + 1; }
+}"""})
+        cc = architecture.cc_index(self.cache, out)["p.A"]
+        self.assertEqual(cc["f(I)I"][0], 3)       # two conditions
+        self.assertEqual(cc["g(I)I"][0], 4)       # three cases
+        self.assertEqual(cc["h(I)I"][0], 2)       # one handler
+        self.assertEqual(cc["k(I)I"][0], 1)
+        self.assertEqual(architecture.cc_index(self.cache, out)["p.A"], cc)    # from the cache
+
+    def test_sccs(self):
+        from architect import architecture
+        g = {"a": {"b"}, "b": {"c"}, "c": {"a", "d"}, "d": set(), "e": {"e"}}
+        self.assertEqual(architecture._sccs(g), [["a", "b", "c"]])
+
+    def _model(self, orig, hyb, tree):
+        from architect import architecture
+        o = self._compile(os.path.join(self.d, "o"), orig)
+        h = self._compile(os.path.join(self.d, "h"), hyb) if hyb else None
+        return architecture.Model(self.cache, o, h, tree), o, h
+
+    def _tree(self, **nodes):
+        t = {"nodes": {}}
+        for nid, (parent, glue, rewrites, impl, iface) in nodes.items():
+            t["nodes"][nid] = {"parent": parent, "status": "frozen" if glue is not None else "leaf",
+                               "glue": {"classes": glue or [], "rewrites": {c: {} for c in rewrites}},
+                               "impl": {"kind": "direct" if impl else "old", "classes": impl},
+                               "interface": iface}
+        return t
+
+    ORIG = {"p.Api": """package p;
+public class Api {
+  public static int f(int x) { if (x > 0) return Help.twice(x); return Help.neg(x); }
+  public static int g(int x) { return x; }
+}""", "p.Help": """package p;
+public class Help {
+  static int twice(int x) { if (x > 100) return 0; return 2 * x; }
+  static int neg(int x) { if (x < -100) return 0; return -x; }
+}"""}
+
+    def test_layering_and_cycles_and_costs(self):
+        from architect import architecture
+        good = {"p.Api": """package p;
+public class Api {
+  public static int f(int x) { return Leaf.f(x); }
+  public static int g(int x) { return x; }
+}""", "p.Leaf": """package p;
+public class Leaf { public static int f(int x) { return x > 0 ? 2 * x : -x; } }"""}
+        tree = self._tree(N0=(None, [], ["p.Api"], [], ["p.Api.f(I)I", "p.Api.g(I)I"]),
+                          N1=("N0", None, [], ["p.Leaf"], ["p.Leaf.f(I)I"]))
+        m, o, h = self._model(self.ORIG, good, tree)
+        self.assertEqual(architecture.layering(m), [])
+        self.assertEqual(architecture.node_cycles(m), [])
+        self.assertEqual(m.changed["p.Api"], {"f(I)I"})
+        per = architecture.measure_entries(m, ["p.Api.f(I)I", "p.Api.g(I)I"])
+        self.assertTrue(per["p.Api.f(I)I"]["refactored"])
+        self.assertFalse(per["p.Api.g(I)I"]["refactored"])
+        self.assertLess(per["p.Api.f(I)I"]["now"]["cost"], per["p.Api.f(I)I"]["original"]["cost"])
+        # a sibling's leaf using another sibling's class breaks layering, and both ways a cycle
+        bad = dict(good)
+        bad["p.Leaf"] = """package p;
+public class Leaf { public static int f(int x) { return Other.f(x); } }"""
+        bad["p.Other"] = """package p;
+public class Other { public static int f(int x) { return x == 0 ? Leaf.f(1) : x; } }"""
+        tree2 = self._tree(N0=(None, [], ["p.Api"], [], ["p.Api.f(I)I", "p.Api.g(I)I"]),
+                           N1=("N0", None, [], ["p.Leaf"], ["p.Leaf.f(I)I"]),
+                           N2=("N0", None, [], ["p.Other"], ["p.Other.f(I)I"]))
+        m2, _, _ = self._model(self.ORIG, bad, tree2)
+        self.assertTrue(any("N1's p.Leaf uses p.Other" in v for v in architecture.layering(m2)))
+        self.assertEqual(len(architecture.node_cycles(m2)), 1)
+
+    def test_ratchet_blocks_a_costlier_step_on_a_refactored_entry(self):
+        from architect import architecture
+        leaf = {"p.Api": """package p;
+public class Api {
+  public static int f(int x) { return Leaf.f(x); }
+  public static int g(int x) { return x; }
+}""", "p.Leaf": """package p;
+public class Leaf { public static int f(int x) { return x > 0 ? 2 * x : -x; } }"""}
+        worse = dict(leaf)
+        worse["p.Leaf"] = """package p;
+public class Leaf { public static int f(int x) { if (x == 5) return 10; if (x == 6) return 12; return x > 0 ? 2 * x : -x; } }"""
+        tree = self._tree(N0=(None, [], ["p.Api"], [], ["p.Api.f(I)I", "p.Api.g(I)I"]),
+                          N1=("N0", None, [], ["p.Leaf"], ["p.Leaf.f(I)I"]))
+        o = self._compile(os.path.join(self.d, "o"), self.ORIG)
+        a = self._compile(os.path.join(self.d, "a"), leaf)
+        b = self._compile(os.path.join(self.d, "b"), worse)
+        entries = ["p.Api.f(I)I", "p.Api.g(I)I"]
+        first = architecture.gate(self.cache, o, None, {"nodes": {}}, a, tree, entries)
+        self.assertEqual(first["status"], "pass")
+        self.assertEqual(first["refactored_first_here"], 1)
+        again = architecture.gate(self.cache, o, a, tree, b, tree, entries)
+        self.assertEqual(again["status"], "fail")
+        self.assertTrue(any("p.Api.f(I)I: cost rose" in v for v in again["violations"]))
+        back = architecture.gate(self.cache, o, b, tree, a, tree, entries)
+        self.assertEqual(back["status"], "pass")
+
+    def test_ratchet_lets_a_first_refactoring_of_a_shared_helper_through(self):
+        from architect import architecture
+        step1 = {"p.Api": """package p;
+public class Api {
+  public static int f(int x) { return Leaf.f(x) + Help.neg(x); }
+  public static int g(int x) { return x; }
+}""", "p.Leaf": """package p;
+public class Leaf { public static int f(int x) { return 2 * x; } }"""}
+        step2 = dict(step1)
+        step2["p.Help"] = """package p;
+public class Help {
+  static int twice(int x) { if (x > 100) return 0; return 2 * x; }
+  static int neg(int x) { return Neg.of(x); }
+}"""
+        step2["p.Neg"] = """package p;
+public class Neg { static int of(int x) { if (x < -100) return 0; if (x == 0) return 0; return -x; } }"""
+        t1 = self._tree(N0=(None, [], ["p.Api"], [], ["p.Api.f(I)I", "p.Api.g(I)I"]),
+                        N1=("N0", None, [], ["p.Leaf"], ["p.Leaf.f(I)I"]))
+        t2 = self._tree(N0=(None, [], ["p.Api"], [], ["p.Api.f(I)I", "p.Api.g(I)I"]),
+                        N1=("N0", None, [], ["p.Leaf"], ["p.Leaf.f(I)I"]),
+                        N2=(None, [], ["p.Help"], [], ["p.Help.neg(I)I"]),
+                        N3=("N2", None, [], ["p.Neg"], ["p.Neg.of(I)I"]))
+        o = self._compile(os.path.join(self.d, "o"), self.ORIG)
+        a = self._compile(os.path.join(self.d, "a"), step1, cp=o)
+        b = self._compile(os.path.join(self.d, "b"), step2, cp=o)
+        entries = ["p.Api.f(I)I", "p.Api.g(I)I"]
+        r = architecture.gate(self.cache, o, a, t1, b, t2, entries)
+        self.assertGreater(r["cost"][1], r["cost"][0])     # the entry got costlier ...
+        self.assertEqual(r["status"], "pass")               # ... but only old code was replaced
+
+    def test_renumbered_anonymous_classes_are_not_new_code(self):
+        from architect import architecture
+        orig = {"p.A": """package p;
+public class A {
+  public static int f() { Runnable r = new Runnable() { public void run() { System.out.println(1); } }; r.run(); return 1; }
+  public static int g() { Runnable r = new Runnable() { public void run() { System.out.println(2); } }; r.run(); return 2; }
+}"""}
+        hyb = {"p.A": """package p;
+public class A {
+  public static int f() { return 1; }
+  public static int g() { Runnable r = new Runnable() { public void run() { System.out.println(2); } }; r.run(); return 2; }
+}"""}
+        tree = self._tree(N0=(None, [], ["p.A"], [], ["p.A.f()I", "p.A.g()I"]))
+        m, _, _ = self._model(orig, hyb, tree)
+        self.assertEqual(m.changed["p.A"], {"f()I"})     # g's A$2 became A$1, same code
+        self.assertEqual(m.new, set())
+
+
+class Quality(unittest.TestCase):
+    """quality.py and target.py on small compiled classes: the published API, dead code,
+    forwarders, clones, LCOM4, and the target's rules (validation, only stricter, ratchet)."""
+    _compile, setUp, tearDown = Architecture._compile, Architecture.setUp, Architecture.tearDown
+
+    SRC = {
+        "p.Api": """package p;
+public class Api {
+    private int a, b;
+    public int sumA(int[] xs) { int s = 0; for (int x : xs) { if (x > 0) s += x; else s -= x; } a = s; return Help.twice(s); }
+    public int sumB(int[] ys) { int t = 0; for (int y : ys) { if (y > 0) t += y; else t -= y; } a = t; return Help.twice(t); }
+    public int getB() { return b; }
+    protected int fwd(int x) { return Help.twice(x); }
+    private int unused(int x) { return x > 3 ? x : -x; }
+    int pass(int x) { return Help.twice(x); }
+    public int usesPass(int x) { return pass(x) + 1; }
+}""",
+        "p.Help": """package p;
+final class Help {
+    static int twice(int x) { return x + x; }
+    static int never(int x) { if (x > 1) return 1; return 0; }
+}""",
+        "p.Gone": """package p;
+class Gone { int f() { return 1; } }""",
+    }
+
+    def test_measures(self):
+        from architect import architecture, quality
+        out = self._compile(self.d, self.SRC)
+        ix = concerns.index(self.cache, out)
+        cc = architecture.cc_index(self.cache, out)
+        acc = quality.class_access(self.cache, out)
+        m = quality.measure(ix, cc, lambda c: architecture._code(self.cache, out, c), acc)
+        self.assertIn("p.Api.fwd(I)I", m["api_methods"])               # protected in a non-final class
+        self.assertNotIn("p.Help.twice(I)I", m["api_methods"])         # Help is not public
+        self.assertIn("p.Api.unused(I)I", m["dead_methods"])
+        self.assertIn("p.Help.never(I)I", m["dead_methods"])
+        self.assertIn("p.Gone", m["dead_classes"])
+        self.assertEqual(m["forwarders"], ["p.Api.pass(I)I"])          # fwd is API, so not counted
+        self.assertEqual(m["clones"], [["p.Api.sumA([I)I", "p.Api.sumB([I)I"]])
+        self.assertEqual(m["lcom4"]["over_1"], ["p.Api"])               # getB shares nothing with the rest
+        removed = quality.compare_api(m, dict(m, api_methods=[x for x in m["api_methods"] if "getB" not in x]))
+        self.assertEqual(removed, ["p.Api.getB()I"])
+        # a lambda body belongs to its method; a static helper with arithmetic is no forwarder
+        d2 = os.path.join(self.d, "two")
+        out2 = self._compile(d2, {"q.L": """package q;
+public class L {
+    private int x;
+    public int f() { java.util.function.IntSupplier s = () -> helper("a", x); return s.getAsInt(); }
+    static int helper(String s, int k) { return s.length() + k; }
+    public Runnable g() { return () -> toString(); }
+}"""})
+        ix2 = concerns.index(self.cache, out2)
+        m2 = quality.measure(ix2, architecture.cc_index(self.cache, out2),
+                             lambda c: architecture._code(self.cache, out2, c), quality.class_access(self.cache, out2))
+        self.assertEqual(m2["forwarders"], [])
+        # an overridable hook the original's code called and the new code does not
+        ix3 = {c: dict(v, methods={s: dict(mm, insns=[i for i in mm["insns"] if i[2] != "getB"])
+                                   for s, mm in v["methods"].items()}) for c, v in ix.items()}
+        ix["p.Api"]["methods"]["usesPass(I)I"]["insns"].append(["invokevirtual", "p.Api", "getB", "()I"])
+        self.assertEqual(quality.bypassed_hooks(ix, ix3, m["api_methods"], acc), ["p.Api.getB()I"])
+
+    def test_target_rules(self):
+        from architect import target
+        self.assertEqual(target.validate({}), [])
+        self.assertTrue(target.validate({"budgets": {"nosuch": 1}}))
+        self.assertTrue(target.validate({"modules": {"a": {"classes": ["x.*"], "may_use": ["b"]},
+                                                     "b": {"classes": ["y.*"], "may_use": ["a"]}}}))   # a cycle
+        self.assertTrue(target.validate({"drop_api": {"x.Y.z()V": ""}}))                         # no reason
+        self.assertTrue(target.validate({"budgets": {"thin_entries": "original"}}))   # no original value
+        self.assertTrue(target.validate({"modules": {"a": {"classes": ["x.*"], "may_use": "b"}, "b": {"classes": ["y"]}}}))
+        orig = {"live_cc": 100, "max_cc": 10, "classes": 5, "forwarders": 1, "clone_groups": 0, "lcom4_over_1": 2}
+        a = target.normalized({"budgets": {"live_cc": 100}, "rounds": 3})
+        self.assertEqual(target.looser(a, target.normalized({"budgets": {"live_cc": 90}, "rounds": 3}), orig), [])
+        self.assertTrue(target.looser(a, target.normalized({"budgets": {"live_cc": 110}, "rounds": 3}), orig))
+        self.assertTrue(target.looser(a, target.normalized({"budgets": {"live_cc": 100}, "rounds": 3,
+                                                            "keep_old": ["p.X"]}), orig))
+        # "original" stands for the original's number: a large number is looser than it
+        d = target.normalized({})
+        self.assertTrue(target.looser(d, target.normalized({"budgets": {"live_cc": 100000}}), orig))
+        self.assertTrue(target.looser(d, target.normalized({"budgets": {"max_cc": None}}), orig, first=True))
+        self.assertEqual(target.looser(d, target.normalized({"budgets": {"live_cc": 80}, "keep_old": ["p.X"],
+                                                             "rounds": 9}), orig, first=True), [])
+        m1 = target.normalized({"modules": {"a": {"classes": ["x.A*"]}}})
+        self.assertTrue(target.looser(m1, target.normalized({"modules": {"a": {"classes": ["*"]}}}), orig))
+        self.assertTrue(target.unmatched({"unbound": {"*": "everything"}}, [f"x.Y.m{i}()V" for i in range(50)], []))
+        self.assertTrue(target.unmatched({"drop_api": {"x.Z.q()V": "gone"}}, ["x.Y.m()V"], []))
+        before = target.goals({"live_cc": (90, 100, []), "clone_groups": (2, 0, ["x"])})
+        self.assertEqual(target.ratchet(before, target.goals({"live_cc": (95, 100, []), "clone_groups": (1, 0, [])})), [])
+        self.assertEqual(len(target.ratchet(before, target.goals({"live_cc": (101, 100, []), "clone_groups": (3, 0, [])}))), 2)
+        self.assertEqual(target.gap(before), 2)
+        sv = target.spec_values(target.normalized({}), {"e1": {"ok": 2, "free": 0, "pre": 0, "fail": 0},
+                                                       "e2": {"ok": 9, "free": 30, "pre": 0, "fail": 0}}, ["e1", "e2"])
+        self.assertEqual((sv["thin_entries"][0], sv["free_heavy"][0]), (1, 1))
+
+    def test_tree_keys(self):
+        """§17.11: what the finished tree is held to may only tighten; unsupported usage is
+        declared up front."""
+        from architect import target
+        orig = {"live_cc": 100, "max_cc": 10, "classes": 5, "forwarders": 1, "clone_groups": 0, "lcom4_over_1": 2}
+        self.assertEqual(target.validate({"min_kill": 0.8, "unsupported": {"width < 2": "loops in 1.4"},
+                                          "test_libs": [{"url": "https://x/j.jar", "sha256": "0" * 64}],
+                                          "tests": {"p.ATest#m": "tests a removed internal"}}), [])
+        self.assertTrue(target.validate({"min_kill": 1.5}))
+        self.assertTrue(target.validate({"unsupported": {"x": ""}}))
+        self.assertTrue(target.validate({"test_libs": [{"url": "u"}]}))
+        d = target.normalized({})
+        first = target.normalized({"min_kill": 0.8, "unsupported": {"re-entrance": "state in fields"}})
+        self.assertEqual(target.looser(d, first, orig, first=True), [])
+        self.assertTrue(target.looser(d, target.normalized({"differential_seeds": 0}), orig, first=True))
+        for later in ({"min_kill": 0.7, "unsupported": {"re-entrance": "state in fields"}},
+                      {"unsupported": {"re-entrance": "state in fields"}},
+                      {"min_kill": 0.8, "unsupported": {"re-entrance": "state in fields", "width": "loops"}},
+                      {"min_kill": 0.8, "unsupported": {"re-entrance": "state in fields"}, "tests": {"p.T": "why"}}):
+            self.assertTrue(target.looser(first, target.normalized(later), orig), later)
+        self.assertEqual(target.looser(first, target.normalized({"min_kill": 0.9}), orig), [])
+        lib = {"test_libs": [{"url": "https://x/j.jar", "sha256": "0" * 64}]}
+        self.assertTrue(target.looser(target.normalized(lib), target.normalized({}), orig))
+        self.assertTrue(target.validate({"min_kill": -0.1}))
+
+
+    def test_improve_loop_lessons(self):
+        """§17.13: max_cc's distance counts every method over the budget; exemptions with a
+        reason leave methods out of the method-level goals; a round margin caps a trade-off;
+        a constant-only static initialiser costs nothing in entry cost."""
+        from architect import architecture, quality, target
+        # gap tie-break: the worst method stays at 20, the second drops from 18 to 11
+        a = target.goals({"max_cc": (20, 10, [], [20, 18, 4])})
+        b = target.goals({"max_cc": (20, 10, [], [20, 11, 4])})
+        self.assertLess(target.gap(b), target.gap(a))
+        self.assertEqual((a[0]["over"], b[0]["over"]), (18, 11))
+        self.assertEqual(target.ratchet(a, b), [])
+        worse = target.ratchet(b, target.goals({"max_cc": (20, 10, [], [20, 13, 12])}))
+        self.assertTrue(worse and "summed excess" in worse[0])
+        # round margin: a met goal may rise only so far above the round's start
+        g0 = target.goals({"live_cc": (2913, 2990, [])})
+        g1 = target.goals({"live_cc": (2988, 2990, [])})
+        self.assertEqual(target.ratchet(g0, g1), [])
+        self.assertTrue(target.ratchet(g0, g1, {"live_cc": 0.01}, {"live_cc": 2913}))
+        self.assertEqual(target.ratchet(g0, g1, {"live_cc": 0.03}, {"live_cc": 2913}), [])
+        # validation and "only stricter"
+        self.assertEqual(target.validate({"exempt": {"p.Api.sumA([I)I": "a flat dispatch reads best as one switch"},
+                                          "round_margin": {"live_cc": 0.02}, "negative_control": 5}), [])
+        self.assertTrue(target.validate({"exempt": {"p.*.sumA([I)I": "x"}}))
+        self.assertTrue(target.validate({"exempt": {"p.Api.sum*": "x"}}))
+        self.assertTrue(target.validate({"exempt": {"p.Api.sum(*": "every overload"}}))
+        self.assertTrue(target.validate({"exempt": {"p.Api.sum": "no descriptor"}}))
+        # value falls but the summed excess rises: one hot method split into several hot ones
+        self.assertTrue(target.ratchet(target.goals({"max_cc": (20, 10, [], [20, 11])}),
+                                       target.goals({"max_cc": (19, 10, [], [19, 19, 19])})))
+        self.assertTrue(target.validate({"exempt": {"p.Api.sumA([I)I": ""}}))
+        self.assertTrue(target.validate({"round_margin": {"thin_entries": 0.1}}))
+        orig = {"live_cc": 100, "max_cc": 10, "classes": 5, "forwarders": 1, "clone_groups": 0, "lcom4_over_1": 2}
+        t1 = target.normalized({"round_margin": {"live_cc": 0.02}})
+        self.assertEqual(target.looser(target.normalized({}), t1, orig, first=True), [])
+        self.assertTrue(target.looser(t1, target.normalized({"round_margin": {"live_cc": 0.05}}), orig))
+        self.assertTrue(target.looser(t1, target.normalized({}), orig))
+        self.assertTrue(target.looser(t1, target.normalized({"round_margin": {"live_cc": 0.02},
+                                                             "exempt": {"p.A.m()V": "why"}}), orig))
+        self.assertTrue(target.looser(t1, target.normalized({"round_margin": {"live_cc": 0.02},
+                                                             "negative_control": 0}), orig))
+        # exemptions on the measures of a compiled program
+        out = self._compile(self.d, self.SRC)
+        ix = concerns.index(self.cache, out)
+        cc = architecture.cc_index(self.cache, out)
+        m = quality.measure(ix, cc, lambda c: architecture._code(self.cache, out, c), quality.class_access(self.cache, out))
+        self.assertEqual(m["cc_live"][0][0], m["max_cc"][0])
+        ms = {"orig": m, "now": m, "entries": {}, "old_live_cc": 0, "old_live": [], "modules": []}
+        v = target.design_values(target.normalized({}), ms, {"entries": []})
+        self.assertEqual((v["forwarders"][0], v["clone_groups"][0]), (1, 1))
+        ex = target.normalized({"exempt": {"p.Api.pass(I)I": "kept as the named step of usesPass",
+                                           "p.Api.sumB([I)I": "the B half of a symmetric pair"}})
+        v = target.design_values(ex, ms, {"entries": []})
+        self.assertEqual((v["forwarders"][0], v["clone_groups"][0]), (0, 0))
+        top = m["cc_live"][0][1]
+        v = target.design_values(target.normalized({"exempt": {top: "why"}}), ms, {"entries": []})
+        self.assertLessEqual(v["max_cc"][0], m["max_cc"][0])
+        self.assertNotIn(top, " ".join(v["max_cc"][2]))
+        # a static constant table is free in entry cost; a computed initialiser is not
+        out2 = self._compile(os.path.join(self.d, "k"), {"k.K": """package k;
+public class K {
+    private static final java.util.List<String> NAMES = java.util.Arrays.asList("a", "b");
+    public static int n() { return NAMES.size(); }
+}""", "k.L": """package k;
+public class L {
+    private static final int SEED = System.getProperty("x") == null ? 1 : 2;
+    public static int s() { return SEED; }
+}"""})
+        ix2 = concerns.index(self.cache, out2)
+        cc2 = architecture.cc_index(self.cache, out2)
+        self.assertTrue(target.free_clinit(ix2, cc2, "k.K"))
+        self.assertFalse(target.free_clinit(ix2, cc2, "k.L"))      # it branches
+
+
+    def test_lambdas_and_method_references(self):
+        """A method reference's target is only in the bootstrap table: it counts as a reference,
+        so a leaf cannot call old code through Old::m unseen. javac's lambda and string
+        concatenation bootstraps are admitted; the lambda body is the class's own code."""
+        from architect import gates, hotspot
+        out = self._compile(self.d, {"q.Old": "package q;\npublic class Old { public static String m(String s) { return s; } }",
+                                     "q.New": """package q;
+public class New {
+    public java.util.function.Function<String, String> f() { return Old::m; }
+    public java.util.function.Supplier<String> g(int x) { return () -> "n" + x; }
+}"""})
+        refs = hotspot.references(out, "q.New", typed=True)
+        self.assertIn(("f()Ljava/util/function/Function;", "q.Old", "m(Ljava/lang/String;)Ljava/lang/String;",
+                       "invokestatic"), refs)
+        self.assertFalse([r for r in refs if r[1] == "java.lang.invoke.<indy>"])
+        v = gates.references_only(self.cache, out, ["q.New"], {"q.New"}, what="a leaf")
+        self.assertEqual(v["status"], "fail")
+        self.assertTrue(any("q.Old" in x for x in v["violations"]), v)
+        self.assertEqual(gates.references_only(self.cache, out, ["q.New"], {"q.New", "q.Old"}, what="a leaf")["status"],
+                         "pass")
+
+
+class Structure(unittest.TestCase):
+    """§17.14: NPath (as PMD counts it), cognitive complexity (SonarSource) and statements per
+    method from the source, with the JDK's compiler API; and the class graph's measures."""
+
+    def test_source_measures(self):
+        from architect import structure
+        d = tempfile.mkdtemp(prefix="architect-structure-")
+        self.addCleanup(shutil.rmtree, d, True)
+        src = os.path.join(d, "p", "S1.java")
+        os.makedirs(os.path.dirname(src))
+        with open(src, "w") as f:
+            f.write("""package p;
+public class S1 {
+    int a(int x) { if (x > 0 && x < 9 || x == 20) { return 1; } else if (x < -5) { for (int i = 0; i < x; i++) { if (i == 3) return 2; } } return x > 2 ? 1 : 0; }
+    class In { In(String s) { } java.util.List<String> g(java.util.List<? extends Number> l, int[][] q) { Runnable r = () -> { if (q == null) return; }; return null; } }
+    static { int k = 1; }
+    int fact(int n) { return n <= 1 ? 1 : n * fact(n - 1); }
+    int f = System.nanoTime() > 0 ? 1 : 2;
+}
+""")
+        m = structure.measure(os.path.join(d, "cache"), [src], "")
+        self.assertEqual(m["p.S1.a(I)I"], [14, 10, 8])         # the loop variable is no statement
+        self.assertEqual(m["p.S1.fact(I)I"][:2], [2, 2])                      # a ternary and recursion
+        self.assertEqual(m["p.S1$In.g(Ljava/util/List;[[I)Ljava/util/List;"][:2], [2, 2])   # if in a lambda: its paths and nesting
+        self.assertEqual(m["p.S1.<init>()V"][:2], [2, 1])              # the field initializer's ternary runs in the constructor
+        self.assertIn("p.S1.<clinit>()V", m)
+        # an inner class's constructor takes the outer instance first in bytecode
+        got = structure.match(m, {"p.S1$In.<init>(Lp/S1;Ljava/lang/String;)V", "p.S1.a(I)I"})
+        self.assertIn("p.S1$In.<init>(Lp/S1;Ljava/lang/String;)V", got)
+        self.assertEqual(structure.overlay(d), {"p/S1.java": src})
+        rows = structure.methods(m, set(m))
+        self.assertEqual(structure.summary(rows)["npath_max"], 14)
+        ex = structure.summary(rows, exempt={"p.S1.a(I)I"})
+        self.assertLess(ex["npath_max"], 14)
+        self.assertEqual(ex["cognitive"], structure.summary(rows)["cognitive"])    # an exemption is not free
+        # an exactly measured overload is never given another's numbers
+        self.assertEqual(structure.match({"p.A.f(IJ)V": [1, 0, 0], "p.A.f(J)V": [99, 9, 9]}, {"p.A.f(IJ)V"}),
+                         {"p.A.f(IJ)V": [1, 0, 0]})
+        # sources that do not resolve are refused, not measured in part
+        bad = os.path.join(d, "q", "B.java")
+        os.makedirs(os.path.dirname(bad))
+        with open(bad, "w") as f:
+            f.write("package q; class B { void m(Missing x) { } }")
+        with self.assertRaises(hotspot.GateError):
+            structure.measure(os.path.join(d, "cache"), [bad], "")
+
+    def test_graph(self):
+        from architect import structure
+        g = structure.graph({"a": {"b"}, "b": {"c"}, "c": set()})
+        self.assertEqual(g["class_deps"], 2)
+        self.assertEqual(g["propagation_cost"], round(100 * 6 / 9, 1))       # a reaches 3, b 2, c 1
+        self.assertEqual(structure.graph({})["class_deps"], 0)
+
+
+class Perturb(unittest.TestCase):
+    """treecheck: perturbed arguments and how they are shown."""
+
+    def test_perturb(self):
+        import random
+        from architect import treecheck, hotspot
+        pool = [hotspot.enc_str("-a"), hotspot.enc_str("--b")]
+        arr = "VLjava/lang/String;{" + hotspot.enc_str("-x") + "," + hotspot.enc_str("y") + "}"
+        for v in (hotspot.enc_str("abc"), "I5", "J-2", "Z1", "N", arr):
+            outs = {treecheck._perturb(v, pool, random.Random(i)) for i in range(30)}
+            self.assertNotIn(None, outs, v)
+            self.assertTrue(outs - {v}, v)
+        self.assertIsNone(treecheck._perturb("Xp:o=a", pool, random.Random(0)))
+        self.assertEqual(treecheck._perturb("I5", pool, random.Random(3)), treecheck._perturb("I5", pool, random.Random(3)))
+        self.assertEqual(treecheck.show(arr), '["-x", "y"]')
+        self.assertEqual(treecheck.show("N"), "null")
+
+
+class AssembleText(unittest.TestCase):
+    """The text surgery of assemble.py: removing one method with its Javadoc, leaving strings,
+    comments and overloads alone; unused imports."""
+
+    SRC = """package p;
+
+import java.util.List;
+import java.util.Map;
+
+class A {
+    /** keep */
+    int keep(int x) { return x; }
+
+    /**
+     * gone, with "braces { in a string" and // a comment {
+     */
+    @Deprecated
+    private int gone(int x) {
+        String s = "}";
+        return x + 1;
+    }
+
+    private int gone(String s) { return s.length(); }
+
+    List<String> l;
+}
+"""
+
+    def test_remove(self):
+        from architect import assemble
+        lines = self.SRC.split("\n")
+        first = next(i for i, l in enumerate(lines, 1) if 'String s = "}"' in l)
+        t = assemble.remove_method(self.SRC, "gone", first)
+        self.assertNotIn('String s = "}"', t)
+        self.assertNotIn("@Deprecated", t)
+        self.assertIn("gone(String s)", t)                 # the overload stays
+        self.assertIn("int keep(int x)", t)
+        self.assertIn("/** keep */", t)
+        u = assemble.unused_imports(t)
+        self.assertIn("import java.util.List;", u)
+        self.assertNotIn("import java.util.Map;", u)
+        self.assertIsNone(assemble.remove_method(self.SRC, "nosuch", 8))
+
+    def test_neighbours_kept(self):
+        """Code above the method is never taken for its comment (review: a field line ending in a
+        comment, or a continuation line starting with `*`)."""
+        from architect import assemble
+        src = ("package p;\nclass B {\n"
+               "    private static final long serialVersionUID = 42L; /* bump on format change */\n"
+               "    static final int K = 3\n        * 4;\n"
+               "    private int dead() {\n        return 1;\n    }\n}\n")
+        t = assemble.remove_method(src, "dead", 7)
+        self.assertIn("serialVersionUID = 42L; /* bump on format change */", t)
+        self.assertIn("* 4;", t)
+        self.assertNotIn("dead()", t)
+
+    def test_prune_keeps_what_source_names(self):
+        """Dead classes named by remaining source (inlined constants, kept dead members) stay;
+        a package-private method a subclass overrides stays; the result compiles."""
+        import tempfile
+        from architect import assemble, hotspot
+        out = tempfile.mkdtemp()
+        self.addCleanup(lambda: __import__("shutil").rmtree(out, ignore_errors=True))
+        files = {
+            "Api.java": "package p;\npublic class Api {\n    public int f() { new Helper(); return Consts.X + new T().m(); }\n}\n",
+            "Consts.java": "package p;\nclass Consts { static final int X = 5; }\n",
+            "Helper.java": "package p;\nclass Helper {\n    public void unused(Other o) { }\n}\n",
+            "Other.java": "package p;\nclass Other { }\n",
+            "S.java": "package p;\nclass S {\n    int m() { return 1; }\n}\n",
+            "T.java": "package p;\nclass T extends S {\n    @Override int m() { return 2; }\n}\n",
+        }
+        for f, t in files.items():
+            assemble._write(os.path.join(out, assemble.SRC, "p", f), t)
+        cache = tempfile.mkdtemp()
+        assemble.prune(cache, out)
+        left = set(os.listdir(os.path.join(out, assemble.SRC, "p")))
+        self.assertIn("Consts.java", left)
+        self.assertIn("Other.java", left)
+        self.assertIn("int m()", open(os.path.join(out, assemble.SRC, "p", "S.java")).read())
+
+
+class MutationSites(unittest.TestCase):
+    """adequacy.sites: operators in code only, on the given lines."""
+
+    def test_sites(self):
+        from architect import adequacy
+        src = 'class A {\n  int f(int a) { return a < 2 ? a + 1 : -a; } // a < b\n  String s = "x == y";\n  boolean b = true;\n}\n'
+        got = [(o, n) for _, o, n in adequacy.sites(src, {2, 3, 4})]
+        self.assertEqual(got, [("<", "<="), ("+", "-"), ("-", "+"), ("true", "false")])
+        self.assertEqual(adequacy.sites(src, {3}), [])
+
+    def test_not_sites(self):
+        """Type arguments, string concatenation and constant initializers are not mutated."""
+        from architect import adequacy
+        src = ('class A {\n  static final int K = 1 + 2;\n'
+               '  java.util.List<String> f(java.util.Map<String, Integer> m, int a) { return a < 2 ? null : g("x" + a); }\n}\n')
+        got = [(o, n) for _, o, n in adequacy.sites(src, {2, 3})]
+        self.assertEqual(got, [("<", "<=")])
+
+    def test_javadoc_not_borrowed(self):
+        """A method without Javadoc does not get the class's."""
+        from architect import scaffold
+        src = "/** Class doc. */\npublic class Foo {\n  public int a(int x) { return x + 1; }\n  /** B doc. */\n  public int b() { return 2; }\n}\n"
+        self.assertIsNone(scaffold.javadoc(src, 3, "a"))
+        self.assertEqual(scaffold.javadoc(src, 5, "b"), (4, 4))
+
+
+class ExportInPlace(unittest.TestCase):
+    """assemble.export: an in-place leaf's whole class replaces the original file (§17.12);
+    two new sources with one name, or glue and a leaf on one class, are refused."""
+
+    def _tree(self, d):
+        src = os.path.join(d, "orig", "p")
+        os.makedirs(src)
+        for n in ("A", "B"):
+            with open(os.path.join(src, n + ".java"), "w") as f:
+                f.write(f"package p;\npublic class {n} {{ int x() {{ return 1; }} }}\n")
+        return os.path.join(d, "orig")
+
+    def _new(self, d, name, body):
+        path = os.path.join(d, "new", name + ".java")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as f:
+            f.write(f"package p;\npublic class {name} {{ {body} }}\n")
+        return path
+
+    def test_replace_and_refuse(self):
+        from architect import assemble
+        with tempfile.TemporaryDirectory() as d:
+            orig = self._tree(d)
+            a, c = self._new(d, "A", "int x() { return 2; }"), self._new(d, "C", "")
+            r = assemble.export(None, None, {"rewrites": {}, "sources": [a, c]}, orig, os.path.join(d, "out"))
+            self.assertEqual(r["replaced"], [os.path.join("p", "A.java")])
+            self.assertEqual(r["new"], [os.path.join("p", "C.java")])
+            self.assertEqual(r["original"], [os.path.join("p", "B.java")])
+            with open(os.path.join(d, "out", assemble.SRC, "p", "A.java")) as f:
+                self.assertIn("return 2", f.read())
+            with self.assertRaises(concerns.ScanError):
+                assemble.export(None, None, {"rewrites": {}, "sources": [c, c]}, orig, os.path.join(d, "o2"))
+
+
+class ScriptedCases(unittest.TestCase):
+    """§17.17: a case spec may carry recorded call scripts; its cases name them by content and
+    every run of them gets the scripts."""
+
+    SB = "java.lang.StringBuilder."
+    SPEC = {"domain": {"ints": [0], "alphabet": "a", "max_len": 0}, "entries": [], "samples_per_entry": 0,
+            "scripts": {"a": [[SB + "<init>()V"], [SB + "append(Ljava/lang/String;)Ljava/lang/StringBuilder;", "R0", "S0078"]]},
+            "literal": [{"sig": SB + "toString()Ljava/lang/String;", "args": ["Ya.0"]},
+                        {"sig": "java.util.Objects.toString(Ljava/lang/Object;)Ljava/lang/String;", "args": ["Xp:1,Ya.0"]}]}
+
+    def test_generate_names_scripts_by_content(self):
+        cs = hotspot.generate(self.SPEC, 1)
+        sid = hotspot.script_id(self.SPEC["scripts"]["a"])
+        self.assertEqual(cs[0][2], f"Y{sid}.0")
+        self.assertEqual(cs[1][2], "Xp:1,Ya.0")                # an oracle object's name is not a reference
+        self.assertEqual(hotspot.script_ids(cs), [sid])
+        self.assertEqual(hotspot.generate(self.SPEC, 1), cs)
+        bad = dict(self.SPEC, literal=[{"sig": self.SB + "toString()Ljava/lang/String;", "args": ["Yb.0"]}])
+        with self.assertRaises(hotspot.GateError):
+            hotspot.generate(bad, 1)
+        with self.assertRaises(hotspot.GateError):
+            hotspot.generate(dict(self.SPEC, scripts={"a b": [["="]]}), 1)
+        with self.assertRaises(hotspot.GateError):          # a step may not name another script
+            hotspot.generate(dict(self.SPEC, scripts={"a": [["=", "Yb.0"]]}), 1)
+        with self.assertRaises(hotspot.GateError):          # a case naming a script nobody registered is never run
+            hotspot.scripts_file(tempfile.gettempdir(), [["c0", "x.Y.f()V", "Ysdeadbeefdeadbeef.0"]])
+
+    def test_tree_runner_replays_scripts(self):
+        """§17.16/§17.17: the tree's own runner (architect tests) rebuilds recorded objects as the
+        harness does, and agrees with it."""
+        from architect import contracttests
+        tmp = tempfile.mkdtemp(prefix="architect-scripted-runner-")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        cs = hotspot.generate(self.SPEC, 1)[:1]
+        oracle = os.path.join(tmp, "src", "t", "AnyOracle.java")
+        os.makedirs(os.path.dirname(oracle))
+        with open(oracle, "w") as f:
+            f.write("package t; public final class AnyOracle implements architect.harness.Oracle {\n"
+                    "  public String check(String e, Object[] a, Object r, Throwable x) { return null; } }\n")
+        h = hotspot.run_cases(tmp, [hotspot.compile_oracles(tmp, [oracle], [hotspot.compile_harness(tmp)])], cs, "t.AnyOracle")
+        res = os.path.join(tmp, "res", "architect", "contracts")
+        os.makedirs(res)
+        want = h["c0"]
+        for name, text in (("index.tsv", "R1\tt.AnyOracle\t000-R1.tsv\tcompare\n"),
+                           ("000-R1.tsv", "\t".join([cs[0][0]] + list(want) + cs[0][1:]) + "\n"),
+                           ("observers.txt", ""),
+                           ("scripts.tsv", canon.read_text(hotspot.scripts_file(tmp, cs)))):
+            with open(os.path.join(res, name), "w") as f:
+                f.write(text)
+        srcs = contracttests.RUNTIME[:1] + [contracttests.ORACLE, oracle]
+        r = subprocess.run(["javac", "-nowarn", "--release", "8", "-Xlint:-options", "-d", os.path.join(tmp, "cls")] + srcs,
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        got = os.path.join(tmp, "got.tsv")
+        r = subprocess.run(["java", "-cp", os.pathsep.join([os.path.join(tmp, "cls"), os.path.join(tmp, "res")]),
+                            "architect.contracts.ContractCases", got], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(canon.read_text(got).split("\n")[0].split("\t")[2:], list(want))
+        self.assertEqual(want[:2], ("R", "S0078"))
+
+    def test_runs_get_the_scripts(self):
+        tmp = tempfile.mkdtemp(prefix="architect-scripted-")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        cs = hotspot.generate(self.SPEC, 1)[:1]
+        self.assertEqual(hotspot.run_cases(tmp, [], cs)["c0"][:2], ("R", "S0078"))
+
+
+class Recorded(unittest.TestCase):
+    """§17.15: recorded calls sliced into replayable cases."""
+    O = "p.Opts"
+
+    def log(self):
+        o, b = self.O, "p.B"
+        return [
+            "M",
+            f"C\t0\t{o}.<init>()V\t@1:{o}",
+            f"C\t1\t{b}.with(Ljava/lang/String;)Lp/B;\tS0061",          # static state on B
+            f"R\t1\t@9:{b}",
+            f"C\t2\t{b}.make()Lp/Opt;",
+            f"R\t2\t@2:p.Opt",
+            f"C\t3\t{o}.add(Lp/Opt;)Lp/Opts;\t@1:{o}\t@2:p.Opt",
+            f"R\t3\t@1:{o}",
+            f"C\t4\t{o}.all()[Lp/Opt;\t@1:{o}",
+            f"R\t4\tLLp/Opt;{{@2:p.Opt,N}}",
+            "M",
+            f"C\t5\t{o}.get(Lp/Opt;)Z\t@1:{o}\t@2:p.Opt",                 # objects outlive the test mark
+            f"R\t5\tZ1",
+            f"C\t6\t{o}.add(Lp/Opt;)Lp/Opts;\t@1:{o}\t@7:p.Mine",       # the caller's own object
+            f"C\t7\t{o}.<init>()V\t@8:p.MyOpts",                        # the caller's subclass
+            f"C\t8\t{o}.size()I\t@8:p.MyOpts",
+            f"C\t9\tp.U.pure(I)I\tI3",
+        ]
+
+    def test_slices(self):
+        from architect import recorder
+        o = self.O
+        entries = {f"{o}.get(Lp/Opt;)Z", f"{o}.add(Lp/Opt;)Lp/Opts;", f"{o}.size()I", "p.U.pure(I)I"}
+        rows, scripts, dropped = recorder.cases(self.log(), entries, {"p.B.with(Ljava/lang/String;)Lp/B;",
+                                                                      "p.B.make()Lp/Opt;", "p.U.pure(I)I"})
+        byent = {r[0].split(".")[2].split("(")[0]: r for r in rows}
+        # add(Opt) on the first Options: its script builds the Options and, through B's static
+        # state, the option
+        add = byent["add"]
+        sid = add[1][1:].split(".")[0]
+        self.assertEqual([s[0].split(".")[-1].split("(")[0] for s in scripts[sid]], ["<init>", "with", "make"])
+        self.assertEqual(add[1:], [f"Y{sid}.0", f"Y{sid}.2"])
+        # get(): the add before it changed the Options, so it is in the script; the option came
+        # back from all() as an array element too, but its origin is make()
+        g = byent["get"]
+        gs = scripts[g[1][1:].split(".")[0]]
+        self.assertEqual(len(gs), 5)
+        self.assertEqual(gs[3], [f"{o}.add(Lp/Opt;)Lp/Opts;", "R0", "R2"])
+        self.assertEqual(byent["pure"], ["p.U.pure(I)I", "I3"])          # no objects, no script
+        self.assertNotIn("size", byent)                                  # a subclass is not rebuilt
+        self.assertEqual(dropped, {"object of unknown origin: p.Mine": 1, "object of unknown origin: p.MyOpts": 1})
+        # reuse: the same call again on the same objects
+        again = recorder.reuse(rows, scripts)
+        r = [x for x in again if x[0] == add[0]][0]
+        s2 = scripts[r[1][1:].split(".")[0]]
+        self.assertEqual(s2[:-1], scripts[sid])
+        self.assertEqual(s2[-1], [add[0], "R0", "R2"])
+        x = recorder.reuse_x([["p.E.f(Lp/X;I)I", "Xa:1", "I2"]], scripts)[0]
+        self.assertEqual(scripts[x[1][1:].split(".")[0]], [["=", "Xa:1"], ["p.E.f(Lp/X;I)I", "R0", "I2"]])
+        # deterministic
+        self.assertEqual(recorder.cases(self.log(), entries, set()), recorder.cases(self.log(), entries, set()))
+
+    def test_array_elements(self):
+        from architect import recorder
+        o = self.O
+        log = [f"C\t0\t{o}.<init>()V\t@1:{o}", f"C\t1\t{o}.all()[Lp/Opt;\t@1:{o}", f"R\t1\tLLp/Opt;{{N,@5:p.Opt}}",
+               f"C\t2\tp.Opt.name()Ljava/lang/String;\t@5:p.Opt"]
+        rows, scripts, _ = recorder.cases(log, {"p.Opt.name()Ljava/lang/String;"})
+        sid = rows[0][1][1:].split(".")[0]
+        self.assertEqual(rows[0][1], f"Y{sid}.1[1]")
+
+
+class CoverageProbes(unittest.TestCase):
+    def test_probes(self):
+        from architect import coverage
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, True)
+        src = os.path.join(tmp, "C.java")
+        with open(src, "w") as fh:
+            fh.write("class C {\n  static int f(int x) {\n    if (x > 0) {\n      return 1;\n    }\n"
+                     "    switch (x) { case -1: return 2; case -2: return 3; default: return 4; }\n  }\n}\n")
+        subprocess.run(["javac", "-g", "-d", tmp, src], check=True, capture_output=True)
+        pr = coverage.probes(tmp, "C")
+        f = pr["f(I)I"]
+        self.assertEqual(f["lines"], [3, 4, 6])
+        dests = sorted(len(d) for d in f["branches"].values())
+        self.assertEqual(dests, [2, 3])                       # the if's two ways, the switch's three
+        s = coverage.summary({"C": pr}, {("C", 3), ("C", 6)}, set())
+        self.assertEqual(s["lines"], [2, 4])                   # the constructor's line counts too
+        self.assertEqual(s["missed_lines"], {"C": [1, 4]})

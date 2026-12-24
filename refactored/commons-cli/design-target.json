@@ -1,0 +1,75 @@
+{
+ "budgets": {
+  "max_cc": 7,
+  "live_cc": "original",
+  "entry_cost": "original",
+  "entries_costlier": 0,
+  "median_wmc": "original",
+  "lcom4_over_1": "original",
+  "clone_groups": 0,
+  "cycles": "original",
+  "hooks_bypassed": 0,
+  "api_removed": 0,
+  "npath_max": "original",
+  "cognitive_max": "original",
+  "cognitive": "original",
+  "longest_method": "original",
+  "class_deps": "original",
+  "propagation_cost": "original",
+  "wmc_max": "original",
+  "rfc_max": "original"
+ },
+ "history": [
+  {
+   "after_round": 1,
+   "max_cc": 10,
+   "why": "stretch goal: no method of the clean tree above 10 (it had 14; 1.4 has 31)"
+  },
+  {
+   "after_round": 7,
+   "max_cc": 8,
+   "why": "every goal met with max_cc 10: tighten to 8 (11 methods at 8 or more)"
+  },
+  {
+   "after_round": 14,
+   "max_cc": 7,
+   "why": "every goal met with max_cc 8: tighten to 7 (6 methods at 8)"
+  },
+  {
+   "after_round": 22,
+   "max_cc": 7,
+   "why": "architect PR 65 added source and graph measures (NPath, cognitive complexity, method length, class dependencies, propagation cost, worst-class WMC and RFC); each must be at most 1.4's. Class dependencies (69 vs 56) and the largest response set (HelpFormatter 142 vs 131) are not."
+  }
+ ],
+ "exempt": {
+  "max_cc": {
+   "TypeHandler.createValue": "a flat dispatch over PatternOptionBuilder's nine types (CC 10). A lookup table was rejected (step 9: every TypeHandler entry pays for building it) and a split at an arbitrary point was accepted by the numbers (step 13) but vetoed by design review 1 (step 20); design reviews 2 and 3 agreed with the exemption."
+  }
+ },
+ "reviews": [
+  {
+   "review": 1,
+   "after_step": 19,
+   "must": 0,
+   "should": 3,
+   "nit": 8,
+   "result": "fixed in step 20"
+  },
+  {
+   "review": 2,
+   "after_step": 20,
+   "must": 0,
+   "should": 2,
+   "nit": 4,
+   "result": "fixed in step 21"
+  },
+  {
+   "review": 3,
+   "after_step": 21,
+   "must": 0,
+   "should": 0,
+   "nit": 5,
+   "result": "clean: with steps 18 and 19 rejected in a row, the rounds stop"
+  }
+ ]
+}

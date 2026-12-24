@@ -1,0 +1,966 @@
+{
+ "_doc": "Cases for N5 (Required), written out: start on every Options; update with every option of each (required, grouped, in required groups, in groups with another or the same selection) on the Options' own list and an empty list; check on full and empty lists; selected on groups with and without a selection and null.",
+ "domain": {
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.cli.Required.start(Lorg/apache/commons/cli/Options;)Ljava/util/List;",
+   "args": [
+    "Xp:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE",
+    "Xk:a",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE",
+    "Xk:a",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE",
+    "Xk:b",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE",
+    "Xk:b",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE",
+    "Xk:c",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE",
+    "Xk:c",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE",
+    "Xk:alps",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE",
+    "Xk:alps",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE",
+    "Xk:D",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE",
+    "Xk:D",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE",
+    "Xk:e",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE",
+    "Xk:e",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE",
+    "Xk:f",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE",
+    "Xk:f",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.check(Ljava/util/List;)V",
+   "args": [
+    "XE:o=a|l=alpha~o=b|l=beta|n=1~o=c|l=charlie|n=2~o=-|l=alps~o=D|n=-2|s=3d~o=e|n=1|oa~o=f|l=file|n=1|an=FILE"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.start(Lorg/apache/commons/cli/Options;)Ljava/util/List;",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose",
+    "Xk:a",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose",
+    "Xk:a",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose",
+    "Xk:b",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose",
+    "Xk:b",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose",
+    "Xk:x",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose",
+    "Xk:x",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.selected(Lorg/apache/commons/cli/OptionGroup;)Z",
+   "args": [
+    "Xg:p:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose#x"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose",
+    "Xk:y",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose",
+    "Xk:y",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.selected(Lorg/apache/commons/cli/OptionGroup;)Z",
+   "args": [
+    "Xg:p:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose#y"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose",
+    "Xk:v",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose",
+    "Xk:v",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.check(Ljava/util/List;)V",
+   "args": [
+    "XE:o=a|r~o=b|n=1|r~[r!o=x^o=y]~o=v|l=verbose"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.start(Lorg/apache/commons/cli/Options;)Ljava/util/List;",
+   "args": [
+    "Xp:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v",
+    "Xk:x",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v",
+    "Xk:x",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.selected(Lorg/apache/commons/cli/OptionGroup;)Z",
+   "args": [
+    "Xg:p:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v#x"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v",
+    "Xk:c",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v",
+    "Xk:c",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.selected(Lorg/apache/commons/cli/OptionGroup;)Z",
+   "args": [
+    "Xg:p:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v#c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v",
+    "Xk:f",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v",
+    "Xk:f",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v",
+    "Xk:v",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v",
+    "Xk:v",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.check(Ljava/util/List;)V",
+   "args": [
+    "XE:[o=x|l=extract^o=c|l=create]~o=f|l=file|n=1~o=v"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.start(Lorg/apache/commons/cli/Options;)Ljava/util/List;",
+   "args": [
+    "Xp:o=-|l=verbose~o=-|l=version~o=-|l=verb~o=v|n=1~o=n|l=num|n=-2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=-|l=verbose~o=-|l=version~o=-|l=verb~o=v|n=1~o=n|l=num|n=-2",
+    "Xk:verbose",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=-|l=verbose~o=-|l=version~o=-|l=verb~o=v|n=1~o=n|l=num|n=-2",
+    "Xk:verbose",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=-|l=verbose~o=-|l=version~o=-|l=verb~o=v|n=1~o=n|l=num|n=-2",
+    "Xk:version",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=-|l=verbose~o=-|l=version~o=-|l=verb~o=v|n=1~o=n|l=num|n=-2",
+    "Xk:version",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=-|l=verbose~o=-|l=version~o=-|l=verb~o=v|n=1~o=n|l=num|n=-2",
+    "Xk:verb",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=-|l=verbose~o=-|l=version~o=-|l=verb~o=v|n=1~o=n|l=num|n=-2",
+    "Xk:verb",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=-|l=verbose~o=-|l=version~o=-|l=verb~o=v|n=1~o=n|l=num|n=-2",
+    "Xk:v",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=-|l=verbose~o=-|l=version~o=-|l=verb~o=v|n=1~o=n|l=num|n=-2",
+    "Xk:v",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=-|l=verbose~o=-|l=version~o=-|l=verb~o=v|n=1~o=n|l=num|n=-2",
+    "Xk:n",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=-|l=verbose~o=-|l=version~o=-|l=verb~o=v|n=1~o=n|l=num|n=-2",
+    "Xk:n",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.check(Ljava/util/List;)V",
+   "args": [
+    "XE:o=-|l=verbose~o=-|l=version~o=-|l=verb~o=v|n=1~o=n|l=num|n=-2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.start(Lorg/apache/commons/cli/Options;)Ljava/util/List;",
+   "args": [
+    "Xp:o=D|n=2|s=3d~o=P|n=-2~o=x|n=1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=D|n=2|s=3d~o=P|n=-2~o=x|n=1",
+    "Xk:D",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=D|n=2|s=3d~o=P|n=-2~o=x|n=1",
+    "Xk:D",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=D|n=2|s=3d~o=P|n=-2~o=x|n=1",
+    "Xk:P",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=D|n=2|s=3d~o=P|n=-2~o=x|n=1",
+    "Xk:P",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=D|n=2|s=3d~o=P|n=-2~o=x|n=1",
+    "Xk:x",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=D|n=2|s=3d~o=P|n=-2~o=x|n=1",
+    "Xk:x",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.check(Ljava/util/List;)V",
+   "args": [
+    "XE:o=D|n=2|s=3d~o=P|n=-2~o=x|n=1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.start(Lorg/apache/commons/cli/Options;)Ljava/util/List;",
+   "args": [
+    "Xp:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.check(Ljava/util/List;)V",
+   "args": [
+    "XE:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.start(Lorg/apache/commons/cli/Options;)Ljava/util/List;",
+   "args": [
+    "Xp:o=a~o=b~o=c|n=1~o=1~o=t|l=t|n=1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a~o=b~o=c|n=1~o=1~o=t|l=t|n=1",
+    "Xk:a",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a~o=b~o=c|n=1~o=1~o=t|l=t|n=1",
+    "Xk:a",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a~o=b~o=c|n=1~o=1~o=t|l=t|n=1",
+    "Xk:b",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a~o=b~o=c|n=1~o=1~o=t|l=t|n=1",
+    "Xk:b",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a~o=b~o=c|n=1~o=1~o=t|l=t|n=1",
+    "Xk:c",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a~o=b~o=c|n=1~o=1~o=t|l=t|n=1",
+    "Xk:c",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a~o=b~o=c|n=1~o=1~o=t|l=t|n=1",
+    "Xk:1",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a~o=b~o=c|n=1~o=1~o=t|l=t|n=1",
+    "Xk:1",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a~o=b~o=c|n=1~o=1~o=t|l=t|n=1",
+    "Xk:t",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a~o=b~o=c|n=1~o=1~o=t|l=t|n=1",
+    "Xk:t",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.check(Ljava/util/List;)V",
+   "args": [
+    "XE:o=a~o=b~o=c|n=1~o=1~o=t|l=t|n=1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.start(Lorg/apache/commons/cli/Options;)Ljava/util/List;",
+   "args": [
+    "Xp:o=o|n=1|oa~o=m|l=multi|n=-2|oa~o=k|n=1|r"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=o|n=1|oa~o=m|l=multi|n=-2|oa~o=k|n=1|r",
+    "Xk:o",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=o|n=1|oa~o=m|l=multi|n=-2|oa~o=k|n=1|r",
+    "Xk:o",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=o|n=1|oa~o=m|l=multi|n=-2|oa~o=k|n=1|r",
+    "Xk:m",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=o|n=1|oa~o=m|l=multi|n=-2|oa~o=k|n=1|r",
+    "Xk:m",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=o|n=1|oa~o=m|l=multi|n=-2|oa~o=k|n=1|r",
+    "Xk:k",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=o|n=1|oa~o=m|l=multi|n=-2|oa~o=k|n=1|r",
+    "Xk:k",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.check(Ljava/util/List;)V",
+   "args": [
+    "XE:o=o|n=1|oa~o=m|l=multi|n=-2|oa~o=k|n=1|r"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.start(Lorg/apache/commons/cli/Options;)Ljava/util/List;",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y@x]~o=v|l=verbose"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y@x]~o=v|l=verbose",
+    "Xk:a",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y@x]~o=v|l=verbose",
+    "Xk:a",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y@x]~o=v|l=verbose",
+    "Xk:b",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y@x]~o=v|l=verbose",
+    "Xk:b",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y@x]~o=v|l=verbose",
+    "Xk:x",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y@x]~o=v|l=verbose",
+    "Xk:x",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.selected(Lorg/apache/commons/cli/OptionGroup;)Z",
+   "args": [
+    "Xg:p:o=a|r~o=b|n=1|r~[r!o=x^o=y@x]~o=v|l=verbose#x"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y@x]~o=v|l=verbose",
+    "Xk:y",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y@x]~o=v|l=verbose",
+    "Xk:y",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.selected(Lorg/apache/commons/cli/OptionGroup;)Z",
+   "args": [
+    "Xg:p:o=a|r~o=b|n=1|r~[r!o=x^o=y@x]~o=v|l=verbose#y"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y@x]~o=v|l=verbose",
+    "Xk:v",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:o=a|r~o=b|n=1|r~[r!o=x^o=y@x]~o=v|l=verbose",
+    "Xk:v",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.check(Ljava/util/List;)V",
+   "args": [
+    "XE:o=a|r~o=b|n=1|r~[r!o=x^o=y@x]~o=v|l=verbose"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.start(Lorg/apache/commons/cli/Options;)Ljava/util/List;",
+   "args": [
+    "Xp:[o=x|l=extract^o=c|l=create@c]~o=f|l=file|n=1~o=v"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:[o=x|l=extract^o=c|l=create@c]~o=f|l=file|n=1~o=v",
+    "Xk:x",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:[o=x|l=extract^o=c|l=create@c]~o=f|l=file|n=1~o=v",
+    "Xk:x",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.selected(Lorg/apache/commons/cli/OptionGroup;)Z",
+   "args": [
+    "Xg:p:[o=x|l=extract^o=c|l=create@c]~o=f|l=file|n=1~o=v#x"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:[o=x|l=extract^o=c|l=create@c]~o=f|l=file|n=1~o=v",
+    "Xk:c",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:[o=x|l=extract^o=c|l=create@c]~o=f|l=file|n=1~o=v",
+    "Xk:c",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.selected(Lorg/apache/commons/cli/OptionGroup;)Z",
+   "args": [
+    "Xg:p:[o=x|l=extract^o=c|l=create@c]~o=f|l=file|n=1~o=v#c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:[o=x|l=extract^o=c|l=create@c]~o=f|l=file|n=1~o=v",
+    "Xk:f",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:[o=x|l=extract^o=c|l=create@c]~o=f|l=file|n=1~o=v",
+    "Xk:f",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:[o=x|l=extract^o=c|l=create@c]~o=f|l=file|n=1~o=v",
+    "Xk:v",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:[o=x|l=extract^o=c|l=create@c]~o=f|l=file|n=1~o=v",
+    "Xk:v",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.check(Ljava/util/List;)V",
+   "args": [
+    "XE:[o=x|l=extract^o=c|l=create@c]~o=f|l=file|n=1~o=v"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.start(Lorg/apache/commons/cli/Options;)Ljava/util/List;",
+   "args": [
+    "Xp:[o=x^o=y]~[r!o=m^o=n@n]~o=k|r"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:[o=x^o=y]~[r!o=m^o=n@n]~o=k|r",
+    "Xk:x",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:[o=x^o=y]~[r!o=m^o=n@n]~o=k|r",
+    "Xk:x",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.selected(Lorg/apache/commons/cli/OptionGroup;)Z",
+   "args": [
+    "Xg:p:[o=x^o=y]~[r!o=m^o=n@n]~o=k|r#x"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:[o=x^o=y]~[r!o=m^o=n@n]~o=k|r",
+    "Xk:y",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:[o=x^o=y]~[r!o=m^o=n@n]~o=k|r",
+    "Xk:y",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.selected(Lorg/apache/commons/cli/OptionGroup;)Z",
+   "args": [
+    "Xg:p:[o=x^o=y]~[r!o=m^o=n@n]~o=k|r#y"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:[o=x^o=y]~[r!o=m^o=n@n]~o=k|r",
+    "Xk:m",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:[o=x^o=y]~[r!o=m^o=n@n]~o=k|r",
+    "Xk:m",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.selected(Lorg/apache/commons/cli/OptionGroup;)Z",
+   "args": [
+    "Xg:p:[o=x^o=y]~[r!o=m^o=n@n]~o=k|r#m"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:[o=x^o=y]~[r!o=m^o=n@n]~o=k|r",
+    "Xk:n",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:[o=x^o=y]~[r!o=m^o=n@n]~o=k|r",
+    "Xk:n",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.selected(Lorg/apache/commons/cli/OptionGroup;)Z",
+   "args": [
+    "Xg:p:[o=x^o=y]~[r!o=m^o=n@n]~o=k|r#n"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:[o=x^o=y]~[r!o=m^o=n@n]~o=k|r",
+    "Xk:k",
+    "Xe:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+   "args": [
+    "Xp:[o=x^o=y]~[r!o=m^o=n@n]~o=k|r",
+    "Xk:k",
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.check(Ljava/util/List;)V",
+   "args": [
+    "XE:[o=x^o=y]~[r!o=m^o=n@n]~o=k|r"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.check(Ljava/util/List;)V",
+   "args": [
+    "Xe:-"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Required.selected(Lorg/apache/commons/cli/OptionGroup;)Z",
+   "args": [
+    "N"
+   ]
+  }
+ ],
+ "samples_per_entry": 0,
+ "entries": []
+}

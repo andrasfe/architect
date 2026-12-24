@@ -1,0 +1,965 @@
+{
+  "digest": "8c581734392f8d2e67ed733a46f415ae0480417be825e0f2fbcfb11aa20bb5f4",
+  "gates": {
+    "composition": {
+      "issues": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "missing": [
+        "lean",
+        "checkout",
+        "pinned_jdk",
+        "subject_commons_lang3",
+        "entry_by_name",
+        "entry_instance",
+        "blocksim_any_program",
+        "composition_instance_methods"
+      ],
+      "status": "unavailable"
+    },
+    "concerns": {
+      "children": {
+        "N10": {
+          "concerns": [
+            "io:filesystem",
+            "io:stderr",
+            "network:java.net.URL.<init>",
+            "reflection:java.lang.Class.forName",
+            "reflection:java.lang.Class.newInstance"
+          ],
+          "methods": 121,
+          "network": [
+            "network:java.net.URL.<init>"
+          ]
+        },
+        "N8": {
+          "concerns": [
+            "io:filesystem",
+            "io:stderr",
+            "network:java.net.URL.<init>",
+            "reflection:java.lang.Class.forName",
+            "reflection:java.lang.Class.newInstance"
+          ],
+          "methods": 124,
+          "network": [
+            "network:java.net.URL.<init>"
+          ]
+        },
+        "N9": {
+          "concerns": [
+            "io:filesystem",
+            "io:stderr",
+            "network:java.net.URL.<init>",
+            "reflection:java.lang.Class.forName",
+            "reflection:java.lang.Class.newInstance"
+          ],
+          "methods": 124,
+          "network": [
+            "network:java.net.URL.<init>"
+          ]
+        }
+      },
+      "status": "pass",
+      "version": "concern-scan-3",
+      "violations": []
+    },
+    "end_to_end": {
+      "compare_with_original": {
+        "cases": 16904,
+        "differences": 0,
+        "examples": [],
+        "free": 500,
+        "status": "same",
+        "unencodable": []
+      },
+      "end_to_end_proof": {
+        "issues": [
+          1,
+          2,
+          6,
+          8
+        ],
+        "missing": [
+          "lean",
+          "checkout",
+          "pinned_jdk",
+          "subject_commons_lang3",
+          "entry_by_name",
+          "entry_instance",
+          "client_predicate"
+        ],
+        "status": "unavailable"
+      },
+      "model_differential": {
+        "per_root": {
+          "R1": {
+            "admitted": 131,
+            "cases": 276,
+            "counts": {
+              "agree": 131,
+              "unsampled": 145
+            },
+            "examples": {},
+            "jdk": "25.0.2",
+            "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+            "slice": 10,
+            "status": "agree",
+            "system": "Linux x86_64",
+            "version": "model-v1"
+          },
+          "R10": {
+            "admitted": 40,
+            "cases": 704,
+            "counts": {
+              "agree": 40,
+              "unsampled": 664
+            },
+            "examples": {},
+            "jdk": "25.0.2",
+            "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+            "slice": 10,
+            "status": "agree",
+            "system": "Linux x86_64",
+            "version": "model-v1"
+          },
+          "R11": {
+            "admitted": 40,
+            "cases": 2112,
+            "counts": {
+              "agree": 40,
+              "unsampled": 2072
+            },
+            "examples": {},
+            "jdk": "25.0.2",
+            "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+            "slice": 10,
+            "status": "agree",
+            "system": "Linux x86_64",
+            "version": "model-v1"
+          },
+          "R12": {
+            "admitted": 30,
+            "cases": 1440,
+            "counts": {
+              "agree": 30,
+              "unsampled": 1410
+            },
+            "examples": {},
+            "jdk": "25.0.2",
+            "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+            "slice": 10,
+            "status": "agree",
+            "system": "Linux x86_64",
+            "version": "model-v1"
+          },
+          "R13": {
+            "admitted": 150,
+            "cases": 2442,
+            "counts": {
+              "agree": 150,
+              "unsampled": 2292
+            },
+            "examples": {},
+            "jdk": "25.0.2",
+            "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+            "slice": 10,
+            "status": "agree",
+            "system": "Linux x86_64",
+            "version": "model-v1"
+          },
+          "R14": {
+            "admitted": 8,
+            "cases": 8,
+            "counts": {
+              "agree": 8
+            },
+            "examples": {},
+            "jdk": "25.0.2",
+            "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+            "slice": 10,
+            "status": "agree",
+            "system": "Linux x86_64",
+            "version": "model-v1"
+          },
+          "R15": {
+            "admitted": 52,
+            "cases": 66,
+            "counts": {
+              "agree": 50,
+              "unsampled": 14,
+              "unsupported": 2
+            },
+            "examples": {
+              "unsupported": [
+                {
+                  "case": "c1006725",
+                  "why": "Class.forName(\"sun.net.www.protocol.https.Handler\"): the class is not part of the translated program"
+                },
+                {
+                  "case": "c1006727",
+                  "why": "Class.forName(\"sun.net.www.protocol.mailto.Handler\"): the class is not part of the translated program"
+                }
+              ]
+            },
+            "jdk": "25.0.2",
+            "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+            "slice": 10,
+            "status": "partial",
+            "system": "Linux x86_64",
+            "version": "model-v1"
+          },
+          "R16": {
+            "admitted": 15,
+            "cases": 15,
+            "counts": {
+              "agree": 15
+            },
+            "examples": {},
+            "jdk": "25.0.2",
+            "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+            "slice": 10,
+            "status": "agree",
+            "system": "Linux x86_64",
+            "version": "model-v1"
+          },
+          "R17": {
+            "admitted": 172,
+            "cases": 528,
+            "counts": {
+              "agree": 172,
+              "unsampled": 356
+            },
+            "examples": {},
+            "jdk": "25.0.2",
+            "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+            "slice": 10,
+            "status": "agree",
+            "system": "Linux x86_64",
+            "version": "model-v1"
+          },
+          "R18": {
+            "admitted": 60,
+            "cases": 3920,
+            "counts": {
+              "agree": 60,
+              "unsampled": 3860
+            },
+            "examples": {},
+            "jdk": "25.0.2",
+            "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+            "slice": 10,
+            "status": "agree",
+            "system": "Linux x86_64",
+            "version": "model-v1"
+          },
+          "R19": {
+            "admitted": 20,
+            "cases": 864,
+            "counts": {
+              "agree": 20,
+              "unsampled": 844
+            },
+            "examples": {},
+            "jdk": "25.0.2",
+            "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+            "slice": 10,
+            "status": "agree",
+            "system": "Linux x86_64",
+            "version": "model-v1"
+          },
+          "R2": {
+            "admitted": 240,
+            "cases": 882,
+            "counts": {
+              "agree": 240,
+              "unsampled": 642
+            },
+            "examples": {},
+            "jdk": "25.0.2",
+            "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+            "slice": 10,
+            "status": "agree",
+            "system": "Linux x86_64",
+            "version": "model-v1"
+          },
+          "R20": {
+            "admitted": 40,
+            "cases": 928,
+            "counts": {
+              "agree": 40,
+              "unsampled": 888
+            },
+            "examples": {},
+            "jdk": "25.0.2",
+            "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+            "slice": 10,
+            "status": "agree",
+            "system": "Linux x86_64",
+            "version": "model-v1"
+          },
+          "R3": {
+            "admitted": 50,
+            "cases": 140,
+            "counts": {
+              "agree": 50,
+              "unsampled": 90
+            },
+            "examples": {},
+            "jdk": "25.0.2",
+            "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+            "slice": 10,
+            "status": "agree",
+            "system": "Linux x86_64",
+            "version": "model-v1"
+          },
+          "R4": {
+            "admitted": 50,
+            "cases": 210,
+            "counts": {
+              "agree": 50,
+              "unsampled": 160
+            },
+            "examples": {},
+            "jdk": "25.0.2",
+            "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+            "slice": 10,
+            "status": "agree",
+            "system": "Linux x86_64",
+            "version": "model-v1"
+          },
+          "R5": {
+            "admitted": 60,
+            "cases": 132,
+            "counts": {
+              "agree": 60,
+              "unsampled": 72
+            },
+            "examples": {},
+            "jdk": "25.0.2",
+            "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+            "slice": 10,
+            "status": "agree",
+            "system": "Linux x86_64",
+            "version": "model-v1"
+          },
+          "R6": {
+            "admitted": 81,
+            "cases": 763,
+            "counts": {
+              "agree": 81,
+              "unsampled": 682
+            },
+            "examples": {},
+            "jdk": "25.0.2",
+            "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+            "slice": 10,
+            "status": "agree",
+            "system": "Linux x86_64",
+            "version": "model-v1"
+          },
+          "R7": {
+            "admitted": 60,
+            "cases": 1092,
+            "counts": {
+              "agree": 60,
+              "unsampled": 1032
+            },
+            "examples": {},
+            "jdk": "25.0.2",
+            "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+            "slice": 10,
+            "status": "agree",
+            "system": "Linux x86_64",
+            "version": "model-v1"
+          },
+          "R8": {
+            "admitted": 19,
+            "cases": 169,
+            "counts": {
+              "agree": 19,
+              "unsampled": 150
+            },
+            "examples": {},
+            "jdk": "25.0.2",
+            "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+            "slice": 10,
+            "status": "agree",
+            "system": "Linux x86_64",
+            "version": "model-v1"
+          },
+          "R9": {
+            "admitted": 30,
+            "cases": 213,
+            "counts": {
+              "agree": 30,
+              "unsampled": 183
+            },
+            "examples": {},
+            "jdk": "25.0.2",
+            "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+            "slice": 10,
+            "status": "agree",
+            "system": "Linux x86_64",
+            "version": "model-v1"
+          }
+        },
+        "status": "per-root"
+      },
+      "roots_on_hotspot": {
+        "R1": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 276,
+          "sample": {
+            "cases": 276,
+            "generator": "harvest/cases.json@7f864b5ee80d",
+            "satisfied_pre": 276,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R10": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 704,
+          "sample": {
+            "cases": 704,
+            "generator": "harvest/waves/W1/cases.json@15444fad5f37",
+            "satisfied_pre": 704,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R11": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 2112,
+          "sample": {
+            "cases": 2112,
+            "generator": "harvest/waves/W1/cases.json@15444fad5f37",
+            "satisfied_pre": 2112,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R12": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 1440,
+          "sample": {
+            "cases": 1440,
+            "generator": "harvest/waves/W1/cases.json@15444fad5f37",
+            "satisfied_pre": 1440,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R13": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 396,
+          "ok": 2046,
+          "sample": {
+            "cases": 2442,
+            "generator": "harvest/waves/W1/cases.json@15444fad5f37",
+            "satisfied_pre": 2442,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R14": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 8,
+          "sample": {
+            "cases": 8,
+            "generator": "harvest/waves/W1/cases.json@15444fad5f37",
+            "satisfied_pre": 8,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R15": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 2,
+          "ok": 64,
+          "sample": {
+            "cases": 66,
+            "generator": "harvest/waves/W1/cases.json@15444fad5f37",
+            "satisfied_pre": 66,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R16": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 15,
+          "sample": {
+            "cases": 15,
+            "generator": "harvest/waves/W1/cases.json@15444fad5f37",
+            "satisfied_pre": 15,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R17": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 528,
+          "sample": {
+            "cases": 528,
+            "generator": "harvest/waves/W2/cases.json@f60e2de3d4dd",
+            "satisfied_pre": 528,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R18": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 8,
+          "ok": 3912,
+          "sample": {
+            "cases": 3920,
+            "generator": "harvest/waves/W2/cases.json@f60e2de3d4dd",
+            "satisfied_pre": 3920,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R19": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 864,
+          "sample": {
+            "cases": 864,
+            "generator": "harvest/waves/W2/cases.json@f60e2de3d4dd",
+            "satisfied_pre": 864,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R2": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 16,
+          "ok": 866,
+          "sample": {
+            "cases": 882,
+            "generator": "harvest/cases.json@7f864b5ee80d",
+            "satisfied_pre": 882,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R20": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 928,
+          "sample": {
+            "cases": 928,
+            "generator": "harvest/waves/W2/cases.json@f60e2de3d4dd",
+            "satisfied_pre": 928,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R3": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 8,
+          "ok": 132,
+          "sample": {
+            "cases": 140,
+            "generator": "harvest/cases.json@7f864b5ee80d",
+            "satisfied_pre": 140,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R4": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 14,
+          "ok": 196,
+          "sample": {
+            "cases": 210,
+            "generator": "harvest/cases.json@7f864b5ee80d",
+            "satisfied_pre": 210,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R5": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 132,
+          "sample": {
+            "cases": 132,
+            "generator": "harvest/cases.json@7f864b5ee80d",
+            "satisfied_pre": 132,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R6": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 49,
+          "ok": 714,
+          "sample": {
+            "cases": 763,
+            "generator": "harvest/cases.json@7f864b5ee80d",
+            "satisfied_pre": 763,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R7": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 7,
+          "ok": 1085,
+          "sample": {
+            "cases": 1092,
+            "generator": "harvest/cases.json@7f864b5ee80d",
+            "satisfied_pre": 1092,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R8": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 169,
+          "sample": {
+            "cases": 169,
+            "generator": "harvest/cases.json@7f864b5ee80d",
+            "satisfied_pre": 169,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R9": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 213,
+          "sample": {
+            "cases": 213,
+            "generator": "harvest/cases.json@7f864b5ee80d",
+            "satisfied_pre": 213,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        }
+      }
+    },
+    "forbid": {
+      "files": 7,
+      "status": "pass",
+      "violations": []
+    },
+    "glue": {
+      "status": "pass",
+      "uses": {},
+      "violations": []
+    },
+    "realizability": {
+      "N10": {
+        "hotspot": {
+          "per_entry": {
+            "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;": {
+              "counterexamples": [],
+              "failures": 0,
+              "free": 0,
+              "ok": 52,
+              "sample": {
+                "cases": 52,
+                "generator": "nodes/N7/work/contracts/table.cases.json@6d2c6502d48c",
+                "satisfied_pre": 52,
+                "seed": 20261208
+              },
+              "status": "pass",
+              "vacuous": 0
+            }
+          },
+          "status": "pass",
+          "vacuous": []
+        },
+        "lean": {
+          "issues": [
+            1,
+            2,
+            6,
+            9,
+            10
+          ],
+          "missing": [
+            "lean",
+            "checkout",
+            "pinned_jdk",
+            "subject_commons_lang3",
+            "entry_by_name",
+            "entry_instance",
+            "string_observers",
+            "jdk_loop_lemmas"
+          ],
+          "status": "unavailable"
+        },
+        "model": {
+          "admitted": 10,
+          "cases": 52,
+          "counts": {
+            "agree": 10,
+            "unsampled": 42
+          },
+          "examples": {},
+          "jdk": "25.0.2",
+          "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+          "slice": 10,
+          "status": "agree",
+          "system": "Linux x86_64",
+          "version": "model-v1"
+        }
+      },
+      "N8": {
+        "hotspot": {
+          "per_entry": {
+            "org.apache.commons.cli.Wrap.pad(I)Ljava/lang/String;": {
+              "counterexamples": [],
+              "failures": 0,
+              "free": 0,
+              "ok": 6,
+              "sample": {
+                "cases": 6,
+                "generator": "nodes/N7/work/contracts/wrap.cases.json@928591b62df4",
+                "satisfied_pre": 6,
+                "seed": 20261208
+              },
+              "status": "pass",
+              "vacuous": 0
+            },
+            "org.apache.commons.cli.Wrap.rtrim(Ljava/lang/String;)Ljava/lang/String;": {
+              "counterexamples": [],
+              "failures": 0,
+              "free": 0,
+              "ok": 24,
+              "sample": {
+                "cases": 24,
+                "generator": "nodes/N7/work/contracts/wrap.cases.json@928591b62df4",
+                "satisfied_pre": 24,
+                "seed": 20261208
+              },
+              "status": "pass",
+              "vacuous": 0
+            },
+            "org.apache.commons.cli.Wrap.wrap(Ljava/lang/String;IILjava/lang/String;)Ljava/lang/String;": {
+              "counterexamples": [],
+              "failures": 0,
+              "free": 0,
+              "ok": 740,
+              "sample": {
+                "cases": 740,
+                "generator": "nodes/N7/work/contracts/wrap.cases.json@928591b62df4",
+                "satisfied_pre": 740,
+                "seed": 20261208
+              },
+              "status": "pass",
+              "vacuous": 0
+            },
+            "org.apache.commons.cli.Wrap.wrapPos(Ljava/lang/String;II)I": {
+              "counterexamples": [],
+              "failures": 0,
+              "free": 0,
+              "ok": 762,
+              "sample": {
+                "cases": 762,
+                "generator": "nodes/N7/work/contracts/wrap.cases.json@928591b62df4",
+                "satisfied_pre": 762,
+                "seed": 20261208
+              },
+              "status": "pass",
+              "vacuous": 0
+            }
+          },
+          "status": "pass",
+          "vacuous": []
+        },
+        "lean": {
+          "issues": [
+            1,
+            2,
+            6,
+            9,
+            10
+          ],
+          "missing": [
+            "lean",
+            "checkout",
+            "pinned_jdk",
+            "subject_commons_lang3",
+            "entry_by_name",
+            "entry_instance",
+            "string_observers",
+            "jdk_loop_lemmas"
+          ],
+          "status": "unavailable"
+        },
+        "model": {
+          "admitted": 36,
+          "cases": 1532,
+          "counts": {
+            "agree": 36,
+            "unsampled": 1496
+          },
+          "examples": {},
+          "jdk": "25.0.2",
+          "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+          "slice": 10,
+          "status": "agree",
+          "system": "Linux x86_64",
+          "version": "model-v1"
+        }
+      },
+      "N9": {
+        "hotspot": {
+          "per_entry": {
+            "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;": {
+              "counterexamples": [],
+              "failures": 0,
+              "free": 0,
+              "ok": 32,
+              "sample": {
+                "cases": 32,
+                "generator": "nodes/N7/work/contracts/usage.cases.json@05555214de27",
+                "satisfied_pre": 32,
+                "seed": 20261208
+              },
+              "status": "pass",
+              "vacuous": 0
+            },
+            "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;": {
+              "counterexamples": [],
+              "failures": 0,
+              "free": 0,
+              "ok": 96,
+              "sample": {
+                "cases": 96,
+                "generator": "nodes/N7/work/contracts/usage.cases.json@05555214de27",
+                "satisfied_pre": 96,
+                "seed": 20261208
+              },
+              "status": "pass",
+              "vacuous": 0
+            }
+          },
+          "status": "pass",
+          "vacuous": []
+        },
+        "lean": {
+          "issues": [
+            1,
+            2,
+            6,
+            9,
+            10
+          ],
+          "missing": [
+            "lean",
+            "checkout",
+            "pinned_jdk",
+            "subject_commons_lang3",
+            "entry_by_name",
+            "entry_instance",
+            "string_observers",
+            "jdk_loop_lemmas"
+          ],
+          "status": "unavailable"
+        },
+        "model": {
+          "admitted": 20,
+          "cases": 128,
+          "counts": {
+            "agree": 20,
+            "unsampled": 108
+          },
+          "examples": {},
+          "jdk": "25.0.2",
+          "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
+          "slice": 10,
+          "status": "agree",
+          "system": "Linux x86_64",
+          "version": "model-v1"
+        }
+      }
+    }
+  },
+  "hybrid_classes": {
+    "org.apache.commons.cli.CommandLine": "ee3b75b9e4a102cc6b083f3da4e897f7ebc6ad340aaefb3f03bb8afa1bfb6738",
+    "org.apache.commons.cli.CommandLine$Builder": "1b6469695e3f954934c50933d45d62b4aabcd6cec968a6559a52aed9fdccb8d1",
+    "org.apache.commons.cli.DefaultParser": "05f3d9cd3ea0a8d3adc0775c17bab2b376e2d7c44c580a00fe94b04f550f8712",
+    "org.apache.commons.cli.GnuParser": "79711c5d48d16327fdad8478449592758e33f0df9b89dafc16a79a56d3af0a8b",
+    "org.apache.commons.cli.HelpFormatter": "425d256381b8b22229e6996e1612e1e76371710bc2db49d5284bdddfe8bb83b5",
+    "org.apache.commons.cli.HelpFormatter$1": "a2f8c5c0f7ce72d1cd0f6651298fc23b6c55246a4e1aeeedda16c2f5ccd4c186",
+    "org.apache.commons.cli.HelpFormatter$OptionComparator": "5b5769d8a02989b4fd30e4d83ae1454cebb563dccea412877df3381f4baec9cf",
+    "org.apache.commons.cli.LegacyTokens": "dbdf7079676c2ff6f05cc7d61899d697a34930e229cb0934d9a25346be92c9ad",
+    "org.apache.commons.cli.LegacyTokens$Posix": "86f513c9815e686839d4b0d61bd625623d2750793e90e73db707747fc886ba6c",
+    "org.apache.commons.cli.Lookup": "a929aeb67a7c64b1f76dbf048e4f952cf51fc2227ff4ed18354bec9fc6e9d637",
+    "org.apache.commons.cli.Names": "5f9cf8648e030a858958401ce5545f3cae3bdc13fc113ba9f3246fb62df16e00",
+    "org.apache.commons.cli.Option": "09aa974d4920757338826c2d7ad781ab9526de060aaca72ab1ee4abd2a44d177",
+    "org.apache.commons.cli.Option$1": "348e1ff0d46ab2b3c2292627a347e3e8e3b09d596709cf57c88946992c121a05",
+    "org.apache.commons.cli.Option$Builder": "ed4e7fa58311c50fd277f8279fa925de63c3c11c9b276141f27f0e61de2f9b31",
+    "org.apache.commons.cli.OptionGroup": "47ea8b6fd3b8ae74e91733af4e5fd4564e1804a994809320a1e60bee8040b211",
+    "org.apache.commons.cli.Options": "816d8a628d1196ee3ecb309e995320023f6aa5ee1b2b151173523fa1aa438022",
+    "org.apache.commons.cli.PatternOptionBuilder": "c570e3c6a1ea233e9765d607a45e65980637d0f1e0a40efd3054ea4b3147f5c0",
+    "org.apache.commons.cli.Patterns": "56dd55281ed57424df0f37235bedb8baff9ec6dc55dd3284a47ff77db6840eda",
+    "org.apache.commons.cli.PosixParser": "429de55353b23f5da7d421f94089cbd0b647cac81bef7bd4a9c82120d445b8d6",
+    "org.apache.commons.cli.Required": "03fb3c2854442a40cf461174399e2396d8c75abef644b591c7c4c4a9f395c669",
+    "org.apache.commons.cli.Table": "55729696f20c353f7b528207929065e10854589d7a2fd37165fda6b2ee4dc2d3",
+    "org.apache.commons.cli.TokenParse": "80b71b2f9a7284ef8aa5590eb86e8e9410733828c6ad0c394d6a217be3d8db01",
+    "org.apache.commons.cli.Tokens": "35299d39d6b48e10b529991e7cae2a69886f0ea43ae0dd8f1278dd6b937a3e18",
+    "org.apache.commons.cli.Usage": "c7e16414a23f0aa322beb96df9df8bb13230abd66a182c205ef85e4171887763",
+    "org.apache.commons.cli.Wrap": "5581aa9cf400d2bfd8d4b5f49000ae2b2d5342265425920798bb1f93902735ab"
+  },
+  "kind": "split",
+  "node": "N7",
+  "passed": true,
+  "split_digest": "27bcbf8d368bc1de457d0a5ffbe009bb72cc275bc5f0576c32e2eb58b41a1302"
+}
