@@ -483,7 +483,35 @@
     "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.midpoint(DD)D",
     "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.verifyBracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)V",
     "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.verifyInterval(DD)V",
-    "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.verifySequence(DDD)V"
+    "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.verifySequence(DDD)V",
+    "org.apache.commons.math3.special.Erf.erf(D)D",
+    "org.apache.commons.math3.special.Erf.erf(DD)D",
+    "org.apache.commons.math3.special.Erf.erfInv(D)D",
+    "org.apache.commons.math3.special.Erf.erfc(D)D",
+    "org.apache.commons.math3.special.Erf.erfcInv(D)D",
+    "org.apache.commons.math3.special.Gamma.digamma(D)D",
+    "org.apache.commons.math3.special.Gamma.invGamma1pm1(D)D",
+    "org.apache.commons.math3.special.Gamma.lanczos(D)D",
+    "org.apache.commons.math3.special.Gamma.logGamma(D)D",
+    "org.apache.commons.math3.special.Gamma.logGamma1p(D)D",
+    "org.apache.commons.math3.special.Gamma.regularizedGammaP(DD)D",
+    "org.apache.commons.math3.special.Gamma.regularizedGammaP(DDDI)D",
+    "org.apache.commons.math3.special.Gamma.regularizedGammaQ(DD)D",
+    "org.apache.commons.math3.special.Gamma.regularizedGammaQ(DDDI)D",
+    "org.apache.commons.math3.special.Gamma.trigamma(D)D",
+    "org.apache.commons.math3.special.Beta.logBeta(DD)D",
+    "org.apache.commons.math3.special.Beta.logBeta(DDDI)D",
+    "org.apache.commons.math3.special.Beta.regularizedBeta(DDD)D",
+    "org.apache.commons.math3.special.Beta.regularizedBeta(DDDD)D",
+    "org.apache.commons.math3.special.Beta.regularizedBeta(DDDDI)D",
+    "org.apache.commons.math3.special.Beta.regularizedBeta(DDDI)D",
+    "org.apache.commons.math3.util.FastMath.acos(D)D",
+    "org.apache.commons.math3.util.FastMath.asin(D)D",
+    "org.apache.commons.math3.util.FastMath.atan(D)D",
+    "org.apache.commons.math3.util.FastMath.atan2(DD)D",
+    "org.apache.commons.math3.util.FastMath.cos(D)D",
+    "org.apache.commons.math3.util.FastMath.sin(D)D",
+    "org.apache.commons.math3.util.FastMath.tan(D)D"
   ],
   "exceptions": [
     "org.apache.commons.math3.exception.MathArithmeticException",
@@ -504,7 +532,9 @@
     "java.lang.ArithmeticException",
     "java.lang.IllegalArgumentException",
     "org.apache.commons.math3.linear.NonSquareMatrixException",
-    "org.apache.commons.math3.exception.NoBracketingException"
+    "org.apache.commons.math3.exception.NoBracketingException",
+    "org.apache.commons.math3.exception.ConvergenceException",
+    "org.apache.commons.math3.exception.MaxCountExceededException"
   ],
   "observers": [
     "org.apache.commons.math3.fraction.Fraction.getNumerator()I",
@@ -618,6 +648,11 @@
     "org.apache.commons.math3.analysis.polynomials.PolynomialFunction$Parametric",
     "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm",
     "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils",
-    "org.apache.commons.math3.exception.NoBracketingException"
+    "org.apache.commons.math3.exception.NoBracketingException",
+    "org.apache.commons.math3.exception.ConvergenceException",
+    "org.apache.commons.math3.exception.MaxCountExceededException",
+    "org.apache.commons.math3.special.Erf",
+    "org.apache.commons.math3.special.Gamma",
+    "org.apache.commons.math3.special.Beta"
   ]
 }

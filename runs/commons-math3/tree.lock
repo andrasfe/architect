@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "hybrid": 85,
+  "hybrid": 91,
   "nodes": {
     "N0": {
       "contract": {
@@ -85,7 +85,15 @@
           "R300",
           "R301",
           "R302",
+          "R303",
+          "R304",
+          "R305",
+          "R306",
+          "R307",
+          "R308",
+          "R309",
           "R31",
+          "R310",
           "R32",
           "R33",
           "R34",
@@ -468,6 +476,27 @@
         "org.apache.commons.math3.primes.Primes.isPrime(I)Z",
         "org.apache.commons.math3.primes.Primes.nextPrime(I)I",
         "org.apache.commons.math3.primes.Primes.primeFactors(I)Ljava/util/List;",
+        "org.apache.commons.math3.special.Beta.logBeta(DD)D",
+        "org.apache.commons.math3.special.Beta.logBeta(DDDI)D",
+        "org.apache.commons.math3.special.Beta.regularizedBeta(DDD)D",
+        "org.apache.commons.math3.special.Beta.regularizedBeta(DDDD)D",
+        "org.apache.commons.math3.special.Beta.regularizedBeta(DDDDI)D",
+        "org.apache.commons.math3.special.Beta.regularizedBeta(DDDI)D",
+        "org.apache.commons.math3.special.Erf.erf(D)D",
+        "org.apache.commons.math3.special.Erf.erf(DD)D",
+        "org.apache.commons.math3.special.Erf.erfInv(D)D",
+        "org.apache.commons.math3.special.Erf.erfc(D)D",
+        "org.apache.commons.math3.special.Erf.erfcInv(D)D",
+        "org.apache.commons.math3.special.Gamma.digamma(D)D",
+        "org.apache.commons.math3.special.Gamma.invGamma1pm1(D)D",
+        "org.apache.commons.math3.special.Gamma.lanczos(D)D",
+        "org.apache.commons.math3.special.Gamma.logGamma(D)D",
+        "org.apache.commons.math3.special.Gamma.logGamma1p(D)D",
+        "org.apache.commons.math3.special.Gamma.regularizedGammaP(DD)D",
+        "org.apache.commons.math3.special.Gamma.regularizedGammaP(DDDI)D",
+        "org.apache.commons.math3.special.Gamma.regularizedGammaQ(DD)D",
+        "org.apache.commons.math3.special.Gamma.regularizedGammaQ(DDDI)D",
+        "org.apache.commons.math3.special.Gamma.trigamma(D)D",
         "org.apache.commons.math3.stat.Frequency.addValue(C)V",
         "org.apache.commons.math3.stat.Frequency.addValue(I)V",
         "org.apache.commons.math3.stat.Frequency.addValue(J)V",
@@ -590,6 +619,11 @@
         "org.apache.commons.math3.util.CombinatoricsUtils.binomialCoefficient(II)J",
         "org.apache.commons.math3.util.CombinatoricsUtils.factorial(I)J",
         "org.apache.commons.math3.util.CombinatoricsUtils.stirlingS2(II)J",
+        "org.apache.commons.math3.util.FastMath.acos(D)D",
+        "org.apache.commons.math3.util.FastMath.asin(D)D",
+        "org.apache.commons.math3.util.FastMath.atan(D)D",
+        "org.apache.commons.math3.util.FastMath.atan2(DD)D",
+        "org.apache.commons.math3.util.FastMath.cos(D)D",
         "org.apache.commons.math3.util.FastMath.exp(D)D",
         "org.apache.commons.math3.util.FastMath.expm1(D)D",
         "org.apache.commons.math3.util.FastMath.log(D)D",
@@ -599,6 +633,8 @@
         "org.apache.commons.math3.util.FastMath.pow(DD)D",
         "org.apache.commons.math3.util.FastMath.pow(DI)D",
         "org.apache.commons.math3.util.FastMath.pow(DJ)D",
+        "org.apache.commons.math3.util.FastMath.sin(D)D",
+        "org.apache.commons.math3.util.FastMath.tan(D)D",
         "org.apache.commons.math3.util.MathArrays.checkEqualLength([D[D)V",
         "org.apache.commons.math3.util.MathArrays.checkEqualLength([D[DZ)Z",
         "org.apache.commons.math3.util.MathArrays.checkEqualLength([I[I)V",
@@ -722,7 +758,10 @@
           "N79",
           "N81",
           "N83",
-          "N85"
+          "N85",
+          "N87",
+          "N89",
+          "N91"
         ],
         "digest": "2d11daf7f8d8256316c666cda14025314f649505b01b1604015b0a5a28fccfd8",
         "proposal": "nodes/N0/records/30b222c5c2462b0d"
@@ -8254,6 +8293,359 @@
       "parent": "N85",
       "status": "leaf"
     },
+    "N87": {
+      "contract": {
+        "cases": "harvest/waves/W61/cases.json",
+        "check_digest": "9dc53e3488c32304bac36c2ddcf11c32192d4db7ab3e4f4c6870ceb1611ac582",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W60/lean/Expo.lean",
+          "harvest/waves/W60/lean/ExpoTables.lean",
+          "harvest/waves/W61/lean/Special.lean",
+          "harvest/waves/W61/statements/R304.lean",
+          "harvest/waves/W61/statements/R305.lean"
+        ],
+        "digest": "9360e68d47cac0316579fe8d943e8b66b508bd4f7adf07b8cab177cfa9f89516",
+        "kind": "child",
+        "lean": "harvest/waves/W61/statements/R303.lean",
+        "oracle_class": "examples.math3.w61.SpecialOracle",
+        "oracle_sources": [
+          "harvest/waves/W61/oracle/examples/math3/w61/ExpLogRef.java",
+          "harvest/waves/W61/oracle/examples/math3/w61/RefTables.java",
+          "harvest/waves/W61/oracle/examples/math3/w61/SpecialOracle.java",
+          "harvest/waves/W61/oracle/examples/math3/w61/SpecialRef.java"
+        ],
+        "statements": [
+          "R303",
+          "R304",
+          "R305"
+        ]
+      },
+      "extension": [
+        "R303",
+        "R304",
+        "R305"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "env:clock",
+          "env:default-locale",
+          "env:identity-hash",
+          "env:randomness",
+          "serialization:java-serialization",
+          "static:org.apache.commons.math3.analysis.differentiation.DSCompiler.compilers",
+          "static:org.apache.commons.math3.analysis.solvers.AllowedSolution.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$BaseSecantSolver$Method",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$Method.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BracketingNthOrderBrentSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.distribution.ExponentialDistribution.EXPONENTIAL_SA_QI",
+          "static:org.apache.commons.math3.distribution.SaddlePointExpansion.EXACT_STIRLING_ERRORS",
+          "static:org.apache.commons.math3.ode.events.FilterType$3.$SwitchMap$org$apache$commons$math3$ode$events$Transformer",
+          "static:org.apache.commons.math3.ode.events.Transformer.$VALUES",
+          "static:org.apache.commons.math3.ode.nonstiff.DormandPrince853StepInterpolator.D",
+          "static:org.apache.commons.math3.random.MersenneTwister.MAG01",
+          "static:org.apache.commons.math3.special.BesselJ.FACT",
+          "static:org.apache.commons.math3.special.Beta.DELTA",
+          "static:org.apache.commons.math3.special.Gamma.LANCZOS",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$EstimationType.$VALUES",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Quantiles$1.$SwitchMap$org$apache$commons$math3$stat$descriptive$rank$Percentile$EstimationType",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Quantiles$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.ranking.NaNStrategy.$VALUES",
+          "static:org.apache.commons.math3.util.CombinatoricsUtils.FACTORIALS",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_INT_A",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_INT_B",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.LN_MANT_A",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.LN_MANT_B",
+          "static:org.apache.commons.math3.util.ExpLog.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.util.ExpLog.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.CBRTTWO",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.EIGHTHS",
+          "static:org.apache.commons.math3.util.FastMath.PI_O_4_BITS",
+          "static:org.apache.commons.math3.util.FastMath.RECIP_2PI",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_B",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$1.$SwitchMap$org$apache$commons$math3$util$ResizableDoubleArray$ExpansionMode",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$ExpansionMode.$VALUES",
+          "sync:instance:org.apache.commons.math3.random.SynchronizedRandomGenerator",
+          "sync:instance:org.apache.commons.math3.stat.descriptive.SynchronizedSummaryStatistics",
+          "sync:instance:org.apache.commons.math3.util.ResizableDoubleArray",
+          "sync:unknown"
+        ],
+        "network": [],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [],
+        "rewrites": {
+          "org.apache.commons.math3.special.Erf": {
+            "public static double erf(double x)": "return Specials.erf(x);",
+            "public static double erfInv(final double x)": "return Specials.erfInv(x);",
+            "public static double erfc(double x)": "return Specials.erfc(x);"
+          },
+          "org.apache.commons.math3.special.Gamma": {
+            "public static double digamma(double x)": "return Specials.digamma(x);",
+            "public static double invGamma1pm1(final double x)": "if (x < -0.5) {\n    throw new NumberIsTooSmallException(x, -0.5, true);\n}\nif (x > 1.5) {\n    throw new NumberIsTooLargeException(x, 1.5, true);\n}\nreturn Specials.invGamma1pm1(x);",
+            "public static double lanczos(final double x)": "return Specials.lanczos(x);",
+            "public static double logGamma(double x)": "return Specials.logGamma(x);",
+            "public static double logGamma1p(final double x)\n        throws NumberIsTooSmallException, NumberIsTooLargeException": "if (x < -0.5) {\n    throw new NumberIsTooSmallException(x, -0.5, true);\n}\nif (x > 1.5) {\n    throw new NumberIsTooLargeException(x, 1.5, true);\n}\nreturn Specials.logGamma1p(x);",
+            "public static double regularizedGammaP(double a,\n                                           double x,\n                                           double epsilon,\n                                           int maxIterations)": "return Specials.regularizedGammaP(a, x, epsilon, maxIterations);",
+            "public static double regularizedGammaP(double a, double x)": "return Specials.regularizedGammaP(a, x, DEFAULT_EPSILON, Integer.MAX_VALUE);",
+            "public static double regularizedGammaQ(double a, double x)": "return Specials.regularizedGammaQ(a, x, DEFAULT_EPSILON, Integer.MAX_VALUE);",
+            "public static double regularizedGammaQ(final double a,\n                                           double x,\n                                           double epsilon,\n                                           int maxIterations)": "return Specials.regularizedGammaQ(a, x, epsilon, maxIterations);",
+            "public static double trigamma(double x)": "return Specials.trigamma(x);"
+          }
+        },
+        "source_digests": {},
+        "sources": []
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.special.Erf.erf(D)D",
+        "org.apache.commons.math3.special.Erf.erf(DD)D",
+        "org.apache.commons.math3.special.Erf.erfInv(D)D",
+        "org.apache.commons.math3.special.Erf.erfc(D)D",
+        "org.apache.commons.math3.special.Erf.erfcInv(D)D",
+        "org.apache.commons.math3.special.Gamma.digamma(D)D",
+        "org.apache.commons.math3.special.Gamma.invGamma1pm1(D)D",
+        "org.apache.commons.math3.special.Gamma.lanczos(D)D",
+        "org.apache.commons.math3.special.Gamma.logGamma(D)D",
+        "org.apache.commons.math3.special.Gamma.logGamma1p(D)D",
+        "org.apache.commons.math3.special.Gamma.regularizedGammaP(DD)D",
+        "org.apache.commons.math3.special.Gamma.regularizedGammaP(DDDI)D",
+        "org.apache.commons.math3.special.Gamma.regularizedGammaQ(DD)D",
+        "org.apache.commons.math3.special.Gamma.regularizedGammaQ(DDDI)D",
+        "org.apache.commons.math3.special.Gamma.trigamma(D)D"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N88"
+        ],
+        "digest": "1238f87da028def6e13742ca34d59b378360b494c9e6338e2e87387de7cda931",
+        "proposal": "nodes/N87/records/5058f7d6fb699762"
+      },
+      "status": "frozen"
+    },
+    "N88": {
+      "contract": {
+        "cases": "nodes/N88/contract/contracts/specials.cases.json",
+        "check_digest": "e170b8998a6775ad38ee76d38229f6e62eeda0909475a42aa7ed9e6ca25ce21c",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W60/lean/ExpoTables.lean",
+          "harvest/waves/W60/lean/Expo.lean",
+          "harvest/waves/W61/lean/Special.lean"
+        ],
+        "digest": "34335f2b72c66e7e657d9bd8f3033894c6d84c4a2c3c03027c2af84c3cda2ba6",
+        "kind": "child",
+        "lean": "nodes/N88/contract/contracts/SpecialsC.lean",
+        "oracle_class": "examples.math3.w61.child.SpecialsChildOracle",
+        "oracle_sources": [
+          "nodes/N88/contract/contracts/child/SpecialsChildOracle.java",
+          "nodes/N88/contract/contracts/child/ChildRef.java",
+          "nodes/N88/contract/contracts/child/ExpLogRef.java",
+          "nodes/N88/contract/contracts/child/RefTables.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.special.Specials",
+          "org.apache.commons.math3.special.SpecialExpLog"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N88/impl/witness/SpecialExpLog.java": "bc5077c57a3a5d8960cb78f12d63ca28eada5f175cc07ca16bba16c0fa1fef7e",
+          "nodes/N88/impl/witness/Specials.java": "679f44dc5341072266ce1a3ddfcbd15191f84e994740fb722b23663d59b26699"
+        },
+        "sources": [
+          "nodes/N88/impl/witness/Specials.java",
+          "nodes/N88/impl/witness/SpecialExpLog.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.special.Specials.logGamma(D)D",
+        "org.apache.commons.math3.special.Specials.lanczos(D)D",
+        "org.apache.commons.math3.special.Specials.digamma(D)D",
+        "org.apache.commons.math3.special.Specials.trigamma(D)D",
+        "org.apache.commons.math3.special.Specials.invGamma1pm1(D)D",
+        "org.apache.commons.math3.special.Specials.logGamma1p(D)D",
+        "org.apache.commons.math3.special.Specials.regularizedGammaP(DDDI)D",
+        "org.apache.commons.math3.special.Specials.regularizedGammaQ(DDDI)D",
+        "org.apache.commons.math3.special.Specials.erf(D)D",
+        "org.apache.commons.math3.special.Specials.erfc(D)D",
+        "org.apache.commons.math3.special.Specials.erfInv(D)D"
+      ],
+      "parent": "N87",
+      "status": "leaf"
+    },
+    "N89": {
+      "contract": {
+        "cases": "harvest/waves/W62/cases.json",
+        "check_digest": "19d853b9b2205a9d1df40358561abcf35560c886b46e27a240273dd588dc5a9d",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W60/lean/Expo.lean",
+          "harvest/waves/W60/lean/ExpoTables.lean",
+          "harvest/waves/W61/lean/Special.lean",
+          "harvest/waves/W62/lean/BetaFn.lean",
+          "harvest/waves/W62/statements/R307.lean"
+        ],
+        "digest": "4282fb458c77277e6923fd5052dfda4f54479f3de12feecb99b7870ec881733b",
+        "kind": "child",
+        "lean": "harvest/waves/W62/statements/R306.lean",
+        "oracle_class": "examples.math3.w62.BetaOracle",
+        "oracle_sources": [
+          "harvest/waves/W62/oracle/examples/math3/w62/BetaOracle.java",
+          "harvest/waves/W62/oracle/examples/math3/w62/BetaRef.java",
+          "harvest/waves/W62/oracle/examples/math3/w62/ExpLogRef.java",
+          "harvest/waves/W62/oracle/examples/math3/w62/RefTables.java",
+          "harvest/waves/W62/oracle/examples/math3/w62/SpecialRef.java"
+        ],
+        "statements": [
+          "R306",
+          "R307"
+        ]
+      },
+      "extension": [
+        "R306",
+        "R307"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "env:clock",
+          "env:default-locale",
+          "env:identity-hash",
+          "env:randomness",
+          "serialization:java-serialization",
+          "static:org.apache.commons.math3.analysis.differentiation.DSCompiler.compilers",
+          "static:org.apache.commons.math3.analysis.solvers.AllowedSolution.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$BaseSecantSolver$Method",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$Method.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BracketingNthOrderBrentSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.distribution.ExponentialDistribution.EXPONENTIAL_SA_QI",
+          "static:org.apache.commons.math3.distribution.SaddlePointExpansion.EXACT_STIRLING_ERRORS",
+          "static:org.apache.commons.math3.ode.events.FilterType$3.$SwitchMap$org$apache$commons$math3$ode$events$Transformer",
+          "static:org.apache.commons.math3.ode.events.Transformer.$VALUES",
+          "static:org.apache.commons.math3.ode.nonstiff.DormandPrince853StepInterpolator.D",
+          "static:org.apache.commons.math3.random.MersenneTwister.MAG01",
+          "static:org.apache.commons.math3.special.BesselJ.FACT",
+          "static:org.apache.commons.math3.special.Beta.DELTA",
+          "static:org.apache.commons.math3.special.SpecialExpLog$Tables.EXP_FRAC_A",
+          "static:org.apache.commons.math3.special.SpecialExpLog$Tables.EXP_FRAC_B",
+          "static:org.apache.commons.math3.special.SpecialExpLog$Tables.EXP_INT_A",
+          "static:org.apache.commons.math3.special.SpecialExpLog$Tables.EXP_INT_B",
+          "static:org.apache.commons.math3.special.SpecialExpLog$Tables.LN_MANT_A",
+          "static:org.apache.commons.math3.special.SpecialExpLog$Tables.LN_MANT_B",
+          "static:org.apache.commons.math3.special.SpecialExpLog.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.special.SpecialExpLog.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.special.Specials.LANCZOS",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$EstimationType.$VALUES",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Quantiles$1.$SwitchMap$org$apache$commons$math3$stat$descriptive$rank$Percentile$EstimationType",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Quantiles$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.ranking.NaNStrategy.$VALUES",
+          "static:org.apache.commons.math3.util.CombinatoricsUtils.FACTORIALS",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_INT_A",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_INT_B",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.LN_MANT_A",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.LN_MANT_B",
+          "static:org.apache.commons.math3.util.ExpLog.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.util.ExpLog.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.CBRTTWO",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.EIGHTHS",
+          "static:org.apache.commons.math3.util.FastMath.PI_O_4_BITS",
+          "static:org.apache.commons.math3.util.FastMath.RECIP_2PI",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_B",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$1.$SwitchMap$org$apache$commons$math3$util$ResizableDoubleArray$ExpansionMode",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$ExpansionMode.$VALUES",
+          "sync:instance:org.apache.commons.math3.random.SynchronizedRandomGenerator",
+          "sync:instance:org.apache.commons.math3.stat.descriptive.SynchronizedSummaryStatistics",
+          "sync:instance:org.apache.commons.math3.util.ResizableDoubleArray",
+          "sync:unknown"
+        ],
+        "network": [],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [],
+        "rewrites": {
+          "org.apache.commons.math3.special.Beta": {
+            "public static double logBeta(double a, double b,\n                                 double epsilon,\n                                 int maxIterations)": "return Betas.logBeta(a, b);",
+            "public static double logBeta(final double p, final double q)": "return Betas.logBeta(p, q);",
+            "public static double regularizedBeta(double x,\n                                         double a, double b,\n                                         double epsilon)": "return Betas.regularizedBeta(x, a, b, epsilon, Integer.MAX_VALUE);",
+            "public static double regularizedBeta(double x,\n                                         double a, double b,\n                                         int maxIterations)": "return Betas.regularizedBeta(x, a, b, DEFAULT_EPSILON, maxIterations);",
+            "public static double regularizedBeta(double x,\n                                         final double a, final double b,\n                                         double epsilon, int maxIterations)": "return Betas.regularizedBeta(x, a, b, epsilon, maxIterations);",
+            "public static double regularizedBeta(double x, double a, double b)": "return Betas.regularizedBeta(x, a, b, DEFAULT_EPSILON, Integer.MAX_VALUE);"
+          }
+        },
+        "source_digests": {},
+        "sources": []
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.special.Beta.logBeta(DD)D",
+        "org.apache.commons.math3.special.Beta.logBeta(DDDI)D",
+        "org.apache.commons.math3.special.Beta.regularizedBeta(DDD)D",
+        "org.apache.commons.math3.special.Beta.regularizedBeta(DDDD)D",
+        "org.apache.commons.math3.special.Beta.regularizedBeta(DDDDI)D",
+        "org.apache.commons.math3.special.Beta.regularizedBeta(DDDI)D"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N90"
+        ],
+        "digest": "a6b37ad4f71e7f34d424c3eb2537f75dc0240adc605c6ecab2147ea7abc8ac7f",
+        "proposal": "nodes/N89/records/9f681896a473a668"
+      },
+      "status": "frozen"
+    },
     "N9": {
       "contract": {
         "cases": "harvest/waves/W4/cases.json",
@@ -8374,6 +8766,252 @@
         "proposal": "nodes/N9/records/63dee37f9855c702"
       },
       "status": "frozen"
+    },
+    "N90": {
+      "contract": {
+        "cases": "nodes/N90/contract/contracts/betas.cases.json",
+        "check_digest": "73e70a3231cf2dd8b2c17fb15e109c8d8305c2890fd25df63035c5c48ae094e2",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W60/lean/ExpoTables.lean",
+          "harvest/waves/W60/lean/Expo.lean",
+          "harvest/waves/W61/lean/Special.lean",
+          "harvest/waves/W62/lean/BetaFn.lean"
+        ],
+        "digest": "855bd2e8c50a36dece520c76d86059401ea81f98e3be72f26d1b386ee8dc3255",
+        "kind": "child",
+        "lean": "nodes/N90/contract/contracts/BetasC.lean",
+        "oracle_class": "examples.math3.w62.child.BetasChildOracle",
+        "oracle_sources": [
+          "nodes/N90/contract/contracts/child/BetasChildOracle.java",
+          "nodes/N90/contract/contracts/child/BetaRef.java",
+          "nodes/N90/contract/contracts/child/SpecialRef.java",
+          "nodes/N90/contract/contracts/child/ExpLogRef.java",
+          "nodes/N90/contract/contracts/child/RefTables.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.special.Betas",
+          "org.apache.commons.math3.special.BetaExpLog"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N90/impl/witness/BetaExpLog.java": "e0f7e384048c55656599e6cc800d1ae0ebe96f4d7404d04664ea625c56ae3386",
+          "nodes/N90/impl/witness/Betas.java": "01a5ebee35f05fed2794b8264c3d7ba7d4d56380427ad3ab416b0efa94b4f296"
+        },
+        "sources": [
+          "nodes/N90/impl/witness/Betas.java",
+          "nodes/N90/impl/witness/BetaExpLog.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.special.Betas.logBeta(DD)D",
+        "org.apache.commons.math3.special.Betas.regularizedBeta(DDDDI)D"
+      ],
+      "parent": "N89",
+      "status": "leaf"
+    },
+    "N91": {
+      "contract": {
+        "cases": "harvest/waves/W63/cases.json",
+        "check_digest": "580836897eb71d1dde8a0de3d46e1dd26921bf5d893e4e289aca5bd89999a3e8",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W60/lean/Expo.lean",
+          "harvest/waves/W60/lean/ExpoTables.lean",
+          "harvest/waves/W63/lean/Trig.lean",
+          "harvest/waves/W63/statements/R309.lean",
+          "harvest/waves/W63/statements/R310.lean"
+        ],
+        "digest": "dcc208c9c5f7fe063b2a232e6bff56b9c369e7af2041e1ff7b83de256812d837",
+        "kind": "child",
+        "lean": "harvest/waves/W63/statements/R308.lean",
+        "oracle_class": "examples.math3.w63.TrigOracle",
+        "oracle_sources": [
+          "harvest/waves/W63/oracle/examples/math3/w63/TrigOracle.java",
+          "harvest/waves/W63/oracle/examples/math3/w63/TrigRef.java"
+        ],
+        "statements": [
+          "R308",
+          "R309",
+          "R310"
+        ]
+      },
+      "extension": [
+        "R308",
+        "R309",
+        "R310"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "env:clock",
+          "env:default-locale",
+          "env:identity-hash",
+          "env:randomness",
+          "serialization:java-serialization",
+          "static:org.apache.commons.math3.analysis.differentiation.DSCompiler.compilers",
+          "static:org.apache.commons.math3.analysis.solvers.AllowedSolution.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$BaseSecantSolver$Method",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$Method.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BracketingNthOrderBrentSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.distribution.ExponentialDistribution.EXPONENTIAL_SA_QI",
+          "static:org.apache.commons.math3.distribution.SaddlePointExpansion.EXACT_STIRLING_ERRORS",
+          "static:org.apache.commons.math3.ode.events.FilterType$3.$SwitchMap$org$apache$commons$math3$ode$events$Transformer",
+          "static:org.apache.commons.math3.ode.events.Transformer.$VALUES",
+          "static:org.apache.commons.math3.ode.nonstiff.DormandPrince853StepInterpolator.D",
+          "static:org.apache.commons.math3.random.MersenneTwister.MAG01",
+          "static:org.apache.commons.math3.special.BesselJ.FACT",
+          "static:org.apache.commons.math3.special.BetaExpLog$Tables.EXP_FRAC_A",
+          "static:org.apache.commons.math3.special.BetaExpLog$Tables.EXP_FRAC_B",
+          "static:org.apache.commons.math3.special.BetaExpLog$Tables.EXP_INT_A",
+          "static:org.apache.commons.math3.special.BetaExpLog$Tables.EXP_INT_B",
+          "static:org.apache.commons.math3.special.BetaExpLog$Tables.LN_MANT_A",
+          "static:org.apache.commons.math3.special.BetaExpLog$Tables.LN_MANT_B",
+          "static:org.apache.commons.math3.special.BetaExpLog.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.special.BetaExpLog.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.special.Betas.DELTA",
+          "static:org.apache.commons.math3.special.Betas.LANCZOS",
+          "static:org.apache.commons.math3.special.SpecialExpLog$Tables.EXP_FRAC_A",
+          "static:org.apache.commons.math3.special.SpecialExpLog$Tables.EXP_FRAC_B",
+          "static:org.apache.commons.math3.special.SpecialExpLog$Tables.EXP_INT_A",
+          "static:org.apache.commons.math3.special.SpecialExpLog$Tables.EXP_INT_B",
+          "static:org.apache.commons.math3.special.SpecialExpLog$Tables.LN_MANT_A",
+          "static:org.apache.commons.math3.special.SpecialExpLog$Tables.LN_MANT_B",
+          "static:org.apache.commons.math3.special.SpecialExpLog.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.special.SpecialExpLog.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.special.Specials.LANCZOS",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$EstimationType.$VALUES",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Quantiles$1.$SwitchMap$org$apache$commons$math3$stat$descriptive$rank$Percentile$EstimationType",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Quantiles$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.ranking.NaNStrategy.$VALUES",
+          "static:org.apache.commons.math3.util.CombinatoricsUtils.FACTORIALS",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_INT_A",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_INT_B",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.LN_MANT_A",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.LN_MANT_B",
+          "static:org.apache.commons.math3.util.ExpLog.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.util.ExpLog.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.CBRTTWO",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.EIGHTHS",
+          "static:org.apache.commons.math3.util.FastMath.PI_O_4_BITS",
+          "static:org.apache.commons.math3.util.FastMath.RECIP_2PI",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_B",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$1.$SwitchMap$org$apache$commons$math3$util$ResizableDoubleArray$ExpansionMode",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$ExpansionMode.$VALUES",
+          "sync:instance:org.apache.commons.math3.random.SynchronizedRandomGenerator",
+          "sync:instance:org.apache.commons.math3.stat.descriptive.SynchronizedSummaryStatistics",
+          "sync:instance:org.apache.commons.math3.util.ResizableDoubleArray",
+          "sync:unknown"
+        ],
+        "network": [],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [],
+        "rewrites": {
+          "org.apache.commons.math3.util.FastMath": {
+            "public static double acos(double x)": "return Trigs.acos(x);",
+            "public static double asin(double x)": "return Trigs.asin(x);",
+            "public static double atan(double x)": "return Trigs.atan(x);",
+            "public static double atan2(double y, double x)": "return Trigs.atan2(y, x);",
+            "public static double cos(double x)": "return Trigs.cos(x);",
+            "public static double sin(double x)": "return Trigs.sin(x);",
+            "public static double tan(double x)": "return Trigs.tan(x);"
+          }
+        },
+        "source_digests": {},
+        "sources": []
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.util.FastMath.acos(D)D",
+        "org.apache.commons.math3.util.FastMath.asin(D)D",
+        "org.apache.commons.math3.util.FastMath.atan(D)D",
+        "org.apache.commons.math3.util.FastMath.atan2(DD)D",
+        "org.apache.commons.math3.util.FastMath.cos(D)D",
+        "org.apache.commons.math3.util.FastMath.sin(D)D",
+        "org.apache.commons.math3.util.FastMath.tan(D)D"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N92"
+        ],
+        "digest": "d0aea91dd1e297cf35b1da659195f94088b58a4d888337e605c709d104b62dff",
+        "proposal": "nodes/N91/records/5769acbc30e6c20d"
+      },
+      "status": "frozen"
+    },
+    "N92": {
+      "contract": {
+        "cases": "nodes/N92/contract/contracts/trigs.cases.json",
+        "check_digest": "d782fbb3b5ef0ea48f18153ca7325c03d1758eeb5cc98e9890e4ec3b7ed86d43",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W60/lean/ExpoTables.lean",
+          "harvest/waves/W60/lean/Expo.lean",
+          "harvest/waves/W63/lean/Trig.lean"
+        ],
+        "digest": "e7a4f8a71438dd89dfa9e29cffd52452dc00bc33d0c71cb273651e17e3294f93",
+        "kind": "child",
+        "lean": "nodes/N92/contract/contracts/TrigsC.lean",
+        "oracle_class": "examples.math3.w63.child.TrigsChildOracle",
+        "oracle_sources": [
+          "nodes/N92/contract/contracts/child/TrigsChildOracle.java",
+          "nodes/N92/contract/contracts/child/TrigRef.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.util.Trigs"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N92/impl/witness/Trigs.java": "592f483c568252a8bf466f2f68bd609019a34790a988ef4b20d4716781497f75"
+        },
+        "sources": [
+          "nodes/N92/impl/witness/Trigs.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.util.Trigs.sin(D)D",
+        "org.apache.commons.math3.util.Trigs.cos(D)D",
+        "org.apache.commons.math3.util.Trigs.tan(D)D",
+        "org.apache.commons.math3.util.Trigs.atan(D)D",
+        "org.apache.commons.math3.util.Trigs.atan2(DD)D",
+        "org.apache.commons.math3.util.Trigs.asin(D)D",
+        "org.apache.commons.math3.util.Trigs.acos(D)D"
+      ],
+      "parent": "N91",
+      "status": "leaf"
     }
   },
   "seed": 20261202

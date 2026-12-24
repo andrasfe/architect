@@ -1,0 +1,184 @@
+{
+  "_doc": "Wave W62 of the Commons Math system run: the special function Beta (logBeta in both forms, the regularized beta function in all four forms), bit for bit, on top of W60's FastMath and W61's Gamma.",
+  "name": "W62",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.special.Beta.logBeta(DD)D",
+      "org.apache.commons.math3.special.Beta.logBeta(DDDI)D",
+      "org.apache.commons.math3.special.Beta.regularizedBeta(DDD)D",
+      "org.apache.commons.math3.special.Beta.regularizedBeta(DDDD)D",
+      "org.apache.commons.math3.special.Beta.regularizedBeta(DDDI)D",
+      "org.apache.commons.math3.special.Beta.regularizedBeta(DDDDI)D"
+    ],
+    "types": [
+      "org.apache.commons.math3.special.Beta",
+      "org.apache.commons.math3.exception.MaxCountExceededException",
+      "org.apache.commons.math3.exception.ConvergenceException"
+    ],
+    "observers": [],
+    "exceptions": [
+      "org.apache.commons.math3.exception.MaxCountExceededException",
+      "org.apache.commons.math3.exception.ConvergenceException"
+    ]
+  },
+  "group": {
+    "oracle_class": "examples.math3.w62.BetaOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R306": {
+      "lean": "statements/R306.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W60/lean/ExpoTables.lean",
+        "harvest/waves/W60/lean/Expo.lean",
+        "harvest/waves/W61/lean/Special.lean",
+        "lean/BetaFn.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.special.Beta.logBeta(DD)D",
+        "org.apache.commons.math3.special.Beta.logBeta(DDDI)D"
+      ],
+      "evidence": [
+        "E5027",
+        "E5028",
+        "E5029"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w62/BetaOracle.java",
+        "oracle/examples/math3/w62/BetaRef.java",
+        "oracle/examples/math3/w62/SpecialRef.java",
+        "oracle/examples/math3/w62/ExpLogRef.java",
+        "oracle/examples/math3/w62/RefTables.java"
+      ]
+    },
+    "R307": {
+      "lean": "statements/R307.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W60/lean/ExpoTables.lean",
+        "harvest/waves/W60/lean/Expo.lean",
+        "harvest/waves/W61/lean/Special.lean",
+        "lean/BetaFn.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.special.Beta.regularizedBeta(DDD)D",
+        "org.apache.commons.math3.special.Beta.regularizedBeta(DDDD)D",
+        "org.apache.commons.math3.special.Beta.regularizedBeta(DDDI)D",
+        "org.apache.commons.math3.special.Beta.regularizedBeta(DDDDI)D"
+      ],
+      "evidence": [
+        "E5030",
+        "E5031",
+        "E5032",
+        "E5033"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w62/BetaOracle.java",
+        "oracle/examples/math3/w62/BetaRef.java",
+        "oracle/examples/math3/w62/SpecialRef.java",
+        "oracle/examples/math3/w62/ExpLogRef.java",
+        "oracle/examples/math3/w62/RefTables.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E5027",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/special/Beta.java",
+      "lines": [
+        24,
+        52
+      ],
+      "quote": "<p> This is a utility class that provides computation methods related to the Beta family of functions. </p> <p> Implementation of {@link #logBeta(double, double)} is based on the algorithms described in <ul> <li><a href=\"http://dx.doi.org/10.1145/22721.23109\">Didonato and Morris (1986)</a>, <em>Computation of the Incomplete Gamma Function Ratios and their Inverse</em>, TOMS 12(4), 377-393,</li> <li><a href=\"http://dx.doi.org/10.1145/131766.131776\">Didonato and Morris (1992)</a>, <em>Algorithm 708: Significant Digit Computation of the Incomplete Beta Function Ratios</em>, TOMS 18(3), 360-373,</li> </ul> and implemented in the <a href=\"http://www.dtic.mil/docs/citations/ADA476840\">NSWC Library of Mathematical Functions</a>, available <a href=\"http://www.ualberta.ca/CNS/RESEARCH/Software/NumericalNSWC/site.html\">here</a>. This library is \"approved for public release\", and the <a href=\"http://www.dtic.mil/dtic/pdf/announcements/CopyrightGuidance.pdf\">Copyright guidance</a> indicates that unless otherwise stated in the code, all FORTRAN functions in this library are license free. Since no such notice appears in the code these functions can safely be ported to Commons-Math. </p>"
+    },
+    {
+      "id": "E5028",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/special/Beta.java",
+      "lines": [
+        411,
+        420
+      ],
+      "quote": "Returns the value of log B(p, q) for 0 ≤ x ≤ 1 and p, q > 0. Based on the <em>NSWC Library of Mathematics Subroutines</em> implementation, {@code DBETLN}. @param p First argument. @param q Second argument. @return the value of {@code log(Beta(p, q))}, {@code NaN} if {@code p <= 0} or {@code q <= 0}."
+    },
+    {
+      "id": "E5029",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/special/Beta.java",
+      "lines": [
+        231,
+        249
+      ],
+      "quote": "Returns the natural logarithm of the beta function B(a, b). The implementation of this method is based on: <ul> <li><a href=\"http://mathworld.wolfram.com/BetaFunction.html\"> Beta Function</a>, equation (1).</li> </ul> @param a Parameter {@code a}. @param b Parameter {@code b}. @param epsilon This parameter is ignored. @param maxIterations This parameter is ignored. @return log(B(a, b)). @deprecated as of version 3.1, this method is deprecated as the computation of the beta function is no longer iterative; it will be removed in version 4.0. Current implementation of this method internally calls {@link #logBeta(double, double)}."
+    },
+    {
+      "id": "E5030",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/special/Beta.java",
+      "lines": [
+        103,
+        114
+      ],
+      "quote": "Returns the <a href=\"http://mathworld.wolfram.com/RegularizedBetaFunction.html\"> regularized beta function</a> I(x, a, b). @param x Value. @param a Parameter {@code a}. @param b Parameter {@code b}. @return the regularized beta function I(x, a, b). @throws org.apache.commons.math3.exception.MaxCountExceededException if the algorithm fails to converge."
+    },
+    {
+      "id": "E5031",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/special/Beta.java",
+      "lines": [
+        119,
+        133
+      ],
+      "quote": "Returns the <a href=\"http://mathworld.wolfram.com/RegularizedBetaFunction.html\"> regularized beta function</a> I(x, a, b). @param x Value. @param a Parameter {@code a}. @param b Parameter {@code b}. @param epsilon When the absolute value of the nth item in the series is less than epsilon the approximation ceases to calculate further elements in the series. @return the regularized beta function I(x, a, b) @throws org.apache.commons.math3.exception.MaxCountExceededException if the algorithm fails to converge."
+    },
+    {
+      "id": "E5032",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/special/Beta.java",
+      "lines": [
+        140,
+        150
+      ],
+      "quote": "Returns the regularized beta function I(x, a, b). @param x the value. @param a Parameter {@code a}. @param b Parameter {@code b}. @param maxIterations Maximum number of \"iterations\" to complete. @return the regularized beta function I(x, a, b) @throws org.apache.commons.math3.exception.MaxCountExceededException if the algorithm fails to converge."
+    },
+    {
+      "id": "E5033",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/special/Beta.java",
+      "lines": [
+        157,
+        180
+      ],
+      "quote": "Returns the regularized beta function I(x, a, b). The implementation of this method is based on: <ul> <li> <a href=\"http://mathworld.wolfram.com/RegularizedBetaFunction.html\"> Regularized Beta Function</a>.</li> <li> <a href=\"http://functions.wolfram.com/06.21.10.0001.01\"> Regularized Beta Function</a>.</li> </ul> @param x the value. @param a Parameter {@code a}. @param b Parameter {@code b}. @param epsilon When the absolute value of the nth item in the series is less than epsilon the approximation ceases to calculate further elements in the series. @param maxIterations Maximum number of \"iterations\" to complete. @return the regularized beta function I(x, a, b) @throws org.apache.commons.math3.exception.MaxCountExceededException if the algorithm fails to converge."
+    }
+  ],
+  "observations": {
+    "Beta logBeta (W62)": {
+      "value": "pinned bit for bit: DBETLN as the original computes it, with W61's logGamma and W60's FastMath",
+      "exception type": "none occurs (pinned)",
+      "open": "the bits of a NaN result",
+      "exception message": "free (unobservable channel)",
+      "effects": "none"
+    },
+    "Beta regularizedBeta (W62)": {
+      "value": "pinned bit for bit: the symmetry step and the continued fraction as the original computes them",
+      "exception type": "pinned exactly: MaxCountExceededException at the iteration bound",
+      "open": "where the original throws ConvergenceException (a or b above about 1.3e154, or infinite), which the Javadoc does not mention: that exception or any double in [0, 1]; the bits of a NaN result",
+      "exception message": "free (unobservable channel)",
+      "effects": "none"
+    }
+  }
+}
