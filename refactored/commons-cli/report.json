@@ -412,8 +412,8 @@
       ],
       "line_rate": 0.9849,
       "lines": [
-        521,
-        529
+        523,
+        531
       ],
       "missed_lines": {
         "org.apache.commons.cli.DefaultParser": [
@@ -507,7 +507,7 @@
   },
   "negative_control": {
     "caught": 3,
-    "changed": 77,
+    "changed": 79,
     "planted": 3,
     "sites": 221,
     "status": "pass",

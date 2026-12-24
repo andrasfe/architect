@@ -11,14 +11,14 @@ fails if it differs. Cite numbers from here, never by hand.
 * Root cases: 16904; differences from the original: 0; left open by the roots: 500.
 * The original's test suite: 372 tests in 26 classes; 318 pass on the original, 318 of those pass on the tree.
 * Perturbed root cases (3 seeds, on the 56 entries that reach changed code): 32214; differences: 0; outside the roots' domain: 0; left open: 583; not terminating on both: 0; not run: 0.
-* Coverage of the tree's new or changed code by these checks: lines 521 of 529, branch outcomes 423 of 428.
+* Coverage of the tree's new or changed code by these checks: lines 523 of 531, branch outcomes 423 of 428.
 * Coverage of all of the tree's code by these checks: lines 1096 of 1119, branch outcomes 610 of 618.
 * Mutants of the tree's changed code: 40 (of 221 sites); caught: 40 (roots 28, comparison 9, recorded calls 3, the original's suite 0); on lines no check runs: 0.
 * Calls the original's tests make at the boundary, recorded and replayed: 5296 calls recorded; 1848 distinct cases on 95 entries (calls left out: 116; a step outside the published API 3, object of unknown origin: java.io.PrintWriter 20, object of unknown origin: java.lang.Class 44, object of unknown origin: java.lang.StringBuffer 15, object of unknown origin: org.apache.commons.cli.AlreadySelectedException 4, object of unknown origin: org.apache.commons.cli.HelpFormatterTest$1 2, object of unknown origin: org.apache.commons.cli.MissingArgumentException 8, object of unknown origin: org.apache.commons.cli.Option 7, object of unknown origin: org.apache.commons.cli.OptionTest$DefaultOption 2, object of unknown origin: org.apache.commons.cli.OptionTest$TestOption 11); differences: 0; agreeing: 1848, of which compared exactly because no root oracle can judge them: 1472; left open by the roots: 0; outside the roots' domain: 0; not replayable on the original: 0; not terminating on both: 0; not run: 0.
 * The same recorded calls made a second time on the same objects: 1776; differences: 0; agreeing: 1776, of which compared exactly because no root oracle can judge them: 1456; left open by the roots: 0; outside the roots' domain: 0; not replayable on the original: 0; not terminating on both: 0; not run: 0.
 * Root cases made twice on the same objects: 841; differences: 0; agreeing: 814, of which compared exactly because no root oracle can judge them: 134; left open by the roots: 27; outside the roots' domain: 0; not replayable on the original: 0; not terminating on both: 0; not run: 0.
 * Recorded calls with one value perturbed: 1042; differences: 0; agreeing: 1007, of which compared exactly because no root oracle can judge them: 354; left open by the roots: 0; outside the roots' domain: 35; not replayable on the original: 0; not terminating on both: 0; not run: 0.
-* Negative control: 3 bug(s) planted in the tree's changed code that roots reach, 3 caught by these checks. Changed methods no root reaches: 2 of 77.
+* Negative control: 3 bug(s) planted in the tree's changed code that roots reach, 3 caught by these checks. Changed methods no root reaches: 2 of 79.
 * Published members removed: 0; overridable hooks no longer called: 0; removable dead methods: 0.
 
 ## How much the roots catch (seeded mutants of the original)
