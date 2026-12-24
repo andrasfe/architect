@@ -73,7 +73,7 @@ are judgment; everything they are checked against is code.
 import fnmatch
 import os
 
-from architect import architecture, canon, classfile, concerns, quality
+from architect import architecture, canon, concerns, quality
 
 VERSION = "target-3"
 CODE = __import__("hashlib").sha256(open(__file__, "rb").read()).hexdigest()[:12] + quality.CODE   # caches follow the code
@@ -313,11 +313,10 @@ def _match(name, patterns):
 
 # ---------------------------------------------------------------- goals
 
-def measures(cache, orig_dir, hybrid_dir, tree, entries, recompile, t, sources=None, scripted=()):
+def measures(cache, orig_dir, hybrid_dir, tree, entries, recompile, t, sources=None):
     """Everything the design goals read, for one hybrid. `sources`: (the original's source
     files, the hybrid's, the jar to attribute them against) for the source measures; without
-    them those goals are left out. `scripted`: the members the frozen root cases' scripts call
-    as steps (§17.21)."""
+    them those goals are left out."""
     excluded = sorted(t.get("drop_api", {}))
     o, n, m = quality.of_hybrid(cache, orig_dir, hybrid_dir, tree, recompile, excluded)
     st = None
@@ -339,89 +338,10 @@ def measures(cache, orig_dir, hybrid_dir, tree, entries, recompile, t, sources=N
             continue
         if _match(architecture.top(c), keep) or c in m.ix and _throwable(m.ix, c):
             continue           # exceptions are data carriers; the API keeps their classes as they are
-        if "abstract" in m.ix.get(c, {}).get("methods", {}).get(sig, {}).get("flags", ()):
-            continue           # no code of its own: nothing of it is left to refactor (§17.21)
         old_live.append(mid)
     oc = sum(m.cc.get(concerns.split_mid(x)[0], {}).get(concerns.split_mid(x)[1], [1, 0])[0] for x in old_live)
     return {"orig": o, "now": n, "entries": per, "old_live": old_live, "old_live_cc": oc, "structure": st,
-            "modules": _modules(m, alive, t.get("modules", {})),
-            "api_bound": bound_otherwise(m, orig_dir, hybrid_dir, o["api_methods"], o["api_fields"], set(scripted))}
-
-
-def bound_otherwise(m, orig_dir, hybrid_dir, methods, fields, scripted):
-    """{published member: why it needs no entry of its own} (DESIGN.md §17.21). A member is
-    checked without being an entry when a root case's script calls it as a step (the case's
-    outcome then depends on what it did), when it has no code (an abstract method: its
-    overrides are what run), when it is the original's code (it and everything it may run are
-    unchanged in the hybrid), or, for a field, when its constant value is the original's or its
-    class and the code that sets it are unchanged. Anything else must be an entry, an observer
-    or a stated exception of the target."""
-    subs, memo = architecture._subtypes(m.ix), {}
-
-    def touched(c):
-        t = architecture.top(c)
-        return any(architecture.top(x) == t for x in m.new) or bool(m.changed.get(t))
-    # what the hybrid's new code may be called back through: a JDK method (toString, compare,
-    # run...) that a new or changed program method overrides
-    callbacks = {sig for c, ms in m.ix.items() for sig in ms["methods"]
-                 if (c in m.new or sig in m.changed.get(c, ())) and not sig.startswith("<")}
-
-    def same(mids):
-        """Unchanged: every method it may run, and every class those methods belong to (so no
-        changed constructor or method set state they read), and no JDK call it makes can come
-        back into new code."""
-        for x in architecture.closure(m.ix, subs, sorted(mids), memo):
-            c, sig = concerns.split_mid(x)
-            if touched(c):
-                return False
-            for op, owner, name, desc in m.ix[c]["methods"].get(sig, {}).get("insns", []):
-                if op in ("invokevirtual", "invokeinterface") and owner not in m.ix and f"{name}{desc}" in callbacks:
-                    return False
-        return True
-
-    def written_by_new(c, name):
-        for k, ms in m.ix.items():
-            for sig, meth in ms["methods"].items():
-                if k in m.new or sig in m.changed.get(k, ()):
-                    if any(op in ("putfield", "putstatic") and owner == c and n == name
-                           for op, owner, n, _ in meth.get("insns", [])):
-                        return True
-        return False
-    out = {}
-    for x in methods:
-        c, sig = concerns.split_mid(x)
-        meth = m.ix.get(c, {}).get("methods", {}).get(sig)
-        if x in scripted:
-            out[x] = "a step of a root case's script"
-        elif meth is not None and "abstract" in meth["flags"]:
-            out[x] = "abstract: no code of its own"
-        elif meth is not None and same([x]):
-            out[x] = "the original's code, and so is everything it may run"
-    consts = {}
-
-    def constant(d, c, name):
-        if d is None:
-            return None
-        if (d, c) not in consts:
-            p = os.path.join(d, *c.split(".")) + ".class"
-            consts[d, c] = classfile.read(p)["constants"] if os.path.exists(p) else None
-        return (consts[d, c] or {}).get(name)
-    for x in fields:
-        c, rest = x.rsplit(".", 1)
-        name = rest.split(":")[0]
-        if c not in m.ix:
-            continue
-        was = constant(orig_dir, c, name)
-        now = constant(hybrid_dir, c, name) if c in m.hyb else was
-        if was is not None and now == was and not written_by_new(c, name):
-            out[x] = "a constant with the original's value"
-            continue
-        if written_by_new(c, name):
-            continue           # new code writes it: its value is not the original's by construction
-        setters = [f"{c}.{s}" for s in m.ix[c]["methods"] if s.startswith(("<clinit>", "<init>"))]
-        if not touched(c) and same(setters):
-            out[x] = "the original's class, and so is the code that sets it"
-    return out
+            "modules": _modules(m, alive, t.get("modules", {}))}
 
 
 def free_clinit(ix, cc, c):
@@ -556,7 +476,7 @@ def design_values(t, ms, boundary):
         out["propagation_cost"] = (g["propagation_cost"], budget("propagation_cost", go["propagation_cost"]), [])
         out["wmc_max"] = (n["wmc_max"][0], budget("wmc_max", o["wmc_max"][0]), [n["wmc_max"][1]] if n["wmc_max"][1] else [])
         out["rfc_max"] = (n["rfc_max"][0], budget("rfc_max", o["rfc_max"][0]), [n["rfc_max"][1]] if n["rfc_max"][1] else [])
-    bound = set(boundary.get("entries", [])) | set(boundary.get("observers", [])) | set(ms.get("api_bound", {}))
+    bound = set(boundary.get("entries", [])) | set(boundary.get("observers", []))
     unbound = sorted(x for x in o["api_methods"] + o["api_fields"] if x not in bound
                      and not _match(x, t.get("unbound", {})) and not _match(x, t.get("drop_api", {})))
     out["api_unbound"] = (len(unbound), budget("api_unbound", None), unbound)

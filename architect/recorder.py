@@ -19,15 +19,14 @@ import subprocess
 
 from architect import canon, hotspot
 
-VERSION = "recorder-2"   # (the recording; cases() is recomputed from it)
+VERSION = "recorder-1"
 MAX_STEPS = 300           # a longer script is dropped ("long")
 MAX_CASES = 20000
 JDK = ("java.", "javax.", "jdk.", "sun.", "com.sun.")
 # JDK objects a test may build and pass (their calls from the test are recorded too)
 JDK_CALLS = (("java.util.Properties", "<init>*"),
              ("java.util.Properties", "setProperty(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;"),
-             ("java.util.Properties", "put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"),
-             ("java.io.ByteArrayInputStream", "<init>*"), ("java.io.ByteArrayOutputStream", "<init>*"))
+             ("java.util.Properties", "put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"))
 
 
 def _dir_digest(d):
@@ -45,7 +44,7 @@ def arg_key(args):
     return [x if x == OUT else _dir_digest(x) if os.path.exists(x) else x for x in args]
 
 
-def record(cache, spec, classpath, main, args, timeout=int(os.environ.get("ARCHITECT_RECORD_TIMEOUT", 3600))):
+def record(cache, spec, classpath, main, args, timeout=3600):
     """Run `main args` on `classpath` under Record.java with `spec` (lines of tab-separated
     directives); returns the log lines. An argument OUT is a file the program writes (given a
     fresh path in the cache entry). Cached by the harness, spec, classpath contents and the
@@ -110,12 +109,10 @@ def cases(lines, entries, statics=None, max_steps=MAX_STEPS, steps=None, expect=
     recorded result where it is a value (not an object), so a replay can be checked against it.
     Objects keep their identity across marks: a test class's fields may be built before its
     test starts. An object an oracle provided (a K line) becomes a step "=" of its K name."""
-    log, seg, cut = [], 0, 0
+    log, seg = [], 0
     for line in lines:
         f = line.split("\t")
-        if f[0] == "T":
-            cut += 1
-        elif f[0] == "M":
+        if f[0] == "M":
             seg += 1
         elif f[0] == "K":
             log.append({"n": -1, "entry": "=", "toks": [f[2]], "result": f[1], "seg": seg})
@@ -134,25 +131,13 @@ def cases(lines, entries, statics=None, max_steps=MAX_STEPS, steps=None, expect=
         if s["entry"] in statics:
             by_owner[s["seg"], _owner(s["entry"])].append(i)
     rows, scripts, dropped, seen = [], {}, collections.Counter(), set()
-    if cut:
-        dropped["tests cut off after their first calls (Record.java max_calls)"] = cut
     for ti, t in enumerate(log):
         if t["entry"] not in entries or "<init>" in t["entry"]:
             continue
         if len(rows) >= MAX_CASES:
             dropped["beyond the first %d cases" % MAX_CASES] += 1
             continue
-        long_before = dropped["long"]
         row = _case(log, ti, statics, by_obj, by_owner, max_steps, scripts, dropped, steps)
-        if row is None and dropped["long"] > long_before and t["entry"] in statics:
-            # too long only through the class's earlier static calls: the call alone, on the
-            # objects it uses. Still a sound case (its outcome is the original's on the same
-            # script); it only no longer replays the test's static history
-            alone = _case(log, ti, (), by_obj, {}, max_steps, scripts, dropped, steps)
-            if alone is not None:
-                dropped["long"] -= 1
-                dropped["static history left out (long)"] += 1
-                row = alone
         if row and tuple(row) not in seen:
             seen.add(tuple(row))
             rows.append(row)
@@ -279,21 +264,16 @@ def write_scripts(path, scripts):
     return path
 
 
-def from_suite(run, ins, t, work, entries=None, calls=None):
+def from_suite(run, ins, t, work, entries=None):
     """The calls the original's own tests make at the boundary (or at `entries`), as cases
-    (module doc). None when the run has no tests or the target names no test_libs. With
-    `calls` (a directory of JUnit test sources written for the wave, DESIGN.md §17.21), those
-    tests are run on the original instead of the original's own."""
+    (module doc). None when the run has no tests or the target names no test_libs."""
     from architect import concerns, treecheck
-    src = calls or ins.get("tests")
-    if not src or not t.get("test_libs"):
+    if not ins.get("tests") or not t.get("test_libs"):
         return None
     libs = [hotspot.fetch(run.cache, x) for x in t["test_libs"]]
     runner = treecheck._runner(run.cache, libs)
-    tdir, _ = treecheck._compile_tests(src, [ins["jar"]] + libs, os.path.join(work, "rec-tests"))
-    names = treecheck._test_classes(tdir, src)
-    if calls and not names:
-        raise hotspot.GateError(f"{calls}: no JUnit test class compiled (each must compile against the original)")
+    tdir, _ = treecheck._compile_tests(ins["tests"], [ins["jar"]] + libs, os.path.join(work, "rec-tests"))
+    names = treecheck._test_classes(tdir, ins["tests"])
     lst = os.path.join(work, "rec-classes.txt")
     with open(lst, "w") as f:
         f.write("\n".join(names) + "\n")
@@ -304,11 +284,9 @@ def from_suite(run, ins, t, work, entries=None, calls=None):
     spec = [["call", c, "*"] for c in sorted(ix)]
     spec += [["call", c, m] for c, m in JDK_CALLS]
     spec += [["lib", c] for c in sorted({c.split("$")[0] for c in ix})] + [["lib", p] for p in JDK]
-    # every class's static fields may hold an object passed: the same spec, and so one recording,
-    # serves every wave of a run
-    spec += [["owner", c] for c in sorted(c for c in ix if "$" not in c)]
+    spec += [["owner", c] for c in sorted({concerns.split_mid(e)[0] for e in entries})]
     spec += [["mark", "SuiteRunner", "started"]]
-    lines = record(run.cache, spec, [runner, tdir, src, ins["jar"]] + libs, "SuiteRunner", [lst, OUT])
+    lines = record(run.cache, spec, [runner, tdir, ins["tests"], ins["jar"]] + libs, "SuiteRunner", [lst, OUT])
     statics = {f"{c}.{m}" for c, v in ix.items() for m, x in v["methods"].items() if "static" in x["flags"]}
     # a step may call what the tree keeps: the original's public and protected members (gate
     # api), not a dropped entry; a case calls a kept boundary entry

@@ -121,8 +121,6 @@ public final class Main {
                 }
             } catch (InvocationTargetException e) {
                 box[1] = e.getCause();
-            } catch (ExceptionInInitializerError | NoClassDefFoundError e) {
-                box[1] = e;        // the entry's class could not be initialised: what the call threw
             } catch (ReflectiveOperationException e) {
                 box[1] = e;
             } catch (IllegalArgumentException e) {
@@ -179,9 +177,7 @@ public final class Main {
         int paren = entry.indexOf('(');
         int dot = entry.lastIndexOf('.', paren);
         String owner = entry.substring(0, dot), name = entry.substring(dot + 1, paren), desc = entry.substring(paren);
-        // not initialised here: a class whose static initialiser throws (a mutant's, say)
-        // fails the case that calls it, inside the case, not the whole run
-        Class<?> c = Class.forName(owner, false, Main.class.getClassLoader());
+        Class<?> c = Class.forName(owner);
         List<Class<?>> params = new ArrayList<>();
         int i = 1;
         while (desc.charAt(i) != ')') {
@@ -211,8 +207,8 @@ public final class Main {
             case 'F': return float.class;
             case 'B': return byte.class;
             case 'S': return short.class;
-            case 'L': return Class.forName(d.substring(1, d.length() - 1).replace('/', '.'), false, Main.class.getClassLoader());
-            case '[': return Class.forName(d.replace('/', '.'), false, Main.class.getClassLoader());
+            case 'L': return Class.forName(d.substring(1, d.length() - 1).replace('/', '.'));
+            case '[': return Class.forName(d.replace('/', '.'));
             default: throw new IllegalArgumentException("descriptor " + d);
         }
     }

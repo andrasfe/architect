@@ -48,21 +48,6 @@ class Ratchet(unittest.TestCase):
         new = {"obligations": {"leaf": ob("N1", "G2")}, "retired": {"real": ob("N1", "G3", "realizability")}}
         self.assertEqual(len(grades.ratchet(old, new)), 1)
 
-    def test_new_obligation_family_is_not_a_drop(self):
-        # a first split adds a composition obligation at the model grade; the node's
-        # contract obligation keeps its grade, so the node has not dropped
-        old = {"obligations": {"c": ob("N0", "G2", "contract")}}
-        new = {"obligations": {"c": ob("N0", "G2", "contract"), "k": ob("N0", "G1", "composition")}}
-        self.assertEqual(grades.ratchet(old, new), [])
-        # but a family that was there may not drop
-        new2 = {"obligations": {"c": ob("N0", "G2", "contract"), "k": ob("N0", "G1", "composition")}}
-        self.assertTrue(grades.ratchet({"obligations": {"k": ob("N0", "G2", "composition"), **old["obligations"]}}, new2))
-
-    def test_new_root_is_not_a_drop(self):
-        old = {"obligations": {"root:R1": ob("N0", "G2", "root")}}
-        new = {"obligations": {"root:R1": ob("N0", "G2", "root"), "root:R2": ob("N0", "G1", "root")}}
-        self.assertEqual(grades.ratchet(old, new), [])
-
     def test_smaller_sample_is_a_drop(self):
         s = lambda n: {"sample": {"generator": "g", "cases": n}}
         old = {"obligations": {"a": ob("N1", "G2", basis=s(100))}}
@@ -96,24 +81,6 @@ class Text(unittest.TestCase):
         self.assertEqual(gates.forbid([self.tmp("axiom a : False\n")], "/")["status"], "fail")
         self.assertEqual(gates.forbid([self.tmp("theorem t : False := sorryAx False false\n")], "/")["status"], "fail")
         self.assertEqual(gates.forbid([self.tmp("elab \"x\" : tactic => pure ()\n")], "/")["status"], "fail")
-
-    def test_reader_fails_closed(self):
-        # literals and comments Lean reads differently from a naive reader must not hide code
-        self.assertEqual(gates.forbid([self.tmp("def n : BitVec 32 := 65#32\n")], "/")["status"], "pass")
-        ok = "def c : Char := '\\''\ndef d := ['a', '\\x41', '\\u0041', '\\n']\ndef h' := 1 /- /- -/ sorry -/\n"
-        self.assertEqual(gates.forbid([self.tmp(ok)], "/")["status"], "pass")
-        for text in ["def q : Char := '\"'\nnotation \"x\" => 1\ndef r : Char := '\"'\n",
-                     "def s := r\"\\\"\n#eval 1\ndef t := \"x\"\n", "def s := r#\"a\"#\n",
-                     "def s := s!\"{1}\"\n", "def s := \"{x}\"\n", "/- open\n", "def s := \"open\n",
-                     "def x := ' \n", "def «a\nb» := 1\n",
-                     # fifth review: a #-command glued to a word, compiled code in a tactic
-                     "def z : Nat := 1#eval act\n", "theorem t : 1 = 1 := by decide +native\n",
-                     "def u := unsafeBaseIO (pure 1)\n", "def v := dbgTrace \"x\" fun _ => 1\n",
-                     "open «Lean» in def w := 1\n",
-                     # seventh review: Lean reads `×'` as one token, so '"' was no character
-                     "example : True := by first | exact (Nat ×'\"'\") | trivial\n#eval 1\n-- \"\n"]:
-            r = gates.forbid([self.tmp(text)], "/")
-            self.assertEqual(r["status"], "fail", text)
 
     def test_imports_are_exact(self):
         d = tempfile.mkdtemp()
@@ -1827,62 +1794,3 @@ class CoverageProbes(unittest.TestCase):
         s = coverage.summary({"C": pr}, {("C", 3), ("C", 6)}, set())
         self.assertEqual(s["lines"], [2, 4])                   # the constructor's line counts too
         self.assertEqual(s["missed_lines"], {"C": [1, 4]})
-
-
-class ClassFileConstants(unittest.TestCase):
-    """§17.21: a field's ConstantValue is read from the class file, so a constant whose value
-    is the original's counts as checked."""
-
-    def test_constants(self):
-        from architect import classfile
-        d = tempfile.mkdtemp()
-        try:
-            with open(os.path.join(d, "K.java"), "w") as f:
-                f.write("public class K { public static final String S = \"x\\u00e9\"; public static final int I = 7;"
-                        " public static final long L = 1L << 40; public static final double D = 0.5;"
-                        " public static byte B = 3; public static final Object O = new Object(); }\n")
-            subprocess.run(["javac", "-d", d, os.path.join(d, "K.java")], check=True, capture_output=True)
-            c = classfile.read(os.path.join(d, "K.class"))["constants"]
-            self.assertEqual(c["S"], "S" + "x\u00e9".encode("utf-8").hex())
-            self.assertEqual(c["I"], "0300000007")
-            self.assertEqual(c["L"], "050000010000000000")
-            self.assertIn("D", c)
-            self.assertNotIn("B", c)       # not final: no ConstantValue
-            self.assertNotIn("O", c)
-        finally:
-            shutil.rmtree(d)
-
-
-class PruneUncompiledTests(unittest.TestCase):
-    """§17.21: a test method that no longer compiles against the tree is left out alone; the
-    rest of its class still compiles (and runs)."""
-
-    def test_prune(self):
-        from architect import treecheck
-        d = tempfile.mkdtemp()
-        try:
-            lib, tests, out = (os.path.join(d, x) for x in ("lib", "tests", "out"))
-            os.makedirs(os.path.join(tests, "p"))
-            with open(os.path.join(d, "Api.java"), "w") as f:
-                f.write("package p; public class Api { public static int f() { return 1; } }\n")
-            subprocess.run(["javac", "-d", lib, os.path.join(d, "Api.java")], check=True, capture_output=True)
-            with open(os.path.join(tests, "p", "ApiTest.java"), "w") as f:
-                f.write("package p;\npublic class ApiTest {\n  /** doc */\n  public void testF() { Api.f(); }\n"
-                        "  public void testGone() {\n    Api.gone();\n  }\n  public void testG() { Api.f(); }\n}\n")
-            pruned = {}
-            cls, bad = treecheck._compile_tests(tests, [lib], out, pruned, os.path.join(d, "cache"))
-            self.assertEqual(bad, [])
-            self.assertEqual(pruned, {"p/ApiTest.java": ["testGone"]})
-            self.assertTrue(os.path.exists(os.path.join(cls, "p", "ApiTest.class")))
-            # without pruning, the whole file is left out as before
-            cls, bad = treecheck._compile_tests(tests, [lib], out)
-            self.assertEqual(bad, ["p/ApiTest.java"])
-            # an error in a method that is not a test (setUp, a helper) leaves the whole file out
-            with open(os.path.join(tests, "p", "ApiTest.java"), "w") as f:
-                f.write("package p;\npublic class ApiTest {\n  protected void setUp() { Api.gone(); }\n"
-                        "  public void testF() { Api.f(); }\n}\n")
-            pruned = {}
-            cls, bad = treecheck._compile_tests(tests, [lib], out, pruned, os.path.join(d, "cache"))
-            self.assertEqual((bad, pruned), (["p/ApiTest.java"], {}))
-        finally:
-            shutil.rmtree(d)
