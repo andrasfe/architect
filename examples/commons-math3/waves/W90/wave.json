@@ -66,7 +66,8 @@
         "E6509",
         "E6510",
         "E6511",
-        "E6512"
+        "E6512",
+        "E6522"
       ],
       "oracle_sources": [
         "oracle/examples/math3/w90/UnifOracle.java"
@@ -336,13 +337,24 @@
         155
       ],
       "quote": "The support of this distribution is connected. @return {@code true}"
+    },
+    {
+      "id": "E6522",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/distribution/RealDistribution.java",
+      "lines": [
+        152,
+        158
+      ],
+      "quote": "Whether or not the upper bound of support is in the domain of the density function. Returns true iff {@code getSupportUpperBound()} is finite and {@code density(getSupportUpperBound())} returns a non-NaN, non-infinite value. @return true if the upper bound of support is finite and the density function returns a non-NaN, non-infinite value there"
     }
   ],
   "observations": {
     "UniformRealDistribution (W90)": {
-      "value": "pinned bit for bit on a proper receiver (l, u and u - l finite): density 0 outside [l, u] and 1 / (u - l) on [l, u); cdf 0 at or below l, 1 at or above u, (x - l) / (u - l) between (NaN at NaN); quantile p * (u - l) + l; mean 0.5 * (l + u); variance (u - l)^2 / 12; the lower support bound inclusive where 1 / (u - l) is finite; the support connected",
+      "value": "pinned bit for bit on a proper receiver (l, u and u - l finite): density 0 outside [l, u] and 1 / (u - l) on [l, u); cdf 0 at or below l, 1 at or above u, (x - l) / (u - l) between (NaN at NaN); quantile p * (u - l) + l; mean 0.5 * (l + u); variance (u - l)^2 / 12; both support bounds inclusive where 1 / (u - l) is finite (RealDistribution's Javadoc: true iff the density at the bound is finite); the support connected",
       "exception type": "pinned exactly: OutOfRangeException for a probability below 0 or above 1, on every receiver",
-      "open": "every value on an improper receiver (an infinite or NaN bound, or u - l overflowing: no proper uniform law); the density at u may be 0 (the constructor Javadoc calls u exclusive) and at NaN may be NaN; isSupportUpperBoundInclusive (true in the original, u exclusive in the constructor Javadoc), and isSupportLowerBoundInclusive where 1 / (u - l) is infinite (the Javadoc: true iff the density there is finite); the quantile at p = 0 may be l and at p = 1 may be u (the Javadoc infimum); NaN p (no quantile in the Javadoc) may throw OutOfRangeException or give NaN (the original); where l + u overflows the mean may be 0.5 * l + 0.5 * u; where (u - l)^2 overflows or is below the smallest normal double the variance may also be (u - l)^2 / 12 computed exactly and rounded once",
+      "open": "every value on an improper receiver (an infinite or NaN bound, or u - l overflowing: no proper uniform law); the density at u may be 0 (the constructor Javadoc calls u exclusive) and at NaN may be NaN; isSupportLowerBoundInclusive and isSupportUpperBoundInclusive where 1 / (u - l) is infinite (the Javadoc: true iff the density there is finite); the quantile at p = 0 may be l and at p = 1 may be u (the Javadoc infimum); NaN p (no quantile in the Javadoc) may throw OutOfRangeException or give NaN (the original); where l + u overflows the mean may be 0.5 * l + 0.5 * u; where (u - l)^2 overflows or is below the smallest normal double the variance may also be (u - l)^2 / 12 computed exactly and rounded once",
       "exception message": "free (unobservable channel)",
       "effects": "none (the distribution is immutable; no random generator is used)"
     },

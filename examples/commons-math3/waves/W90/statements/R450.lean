@@ -2,16 +2,15 @@
 Root statement R450 (wave W90). UniformRealDistribution on a receiver of exactly that class
 with support bounds l and u: density, cumulativeProbability, inverseCumulativeProbability,
 getNumericalMean, getNumericalVariance, isSupportLowerBoundInclusive,
-isSupportUpperBoundInclusive and isSupportConnected (E6501-E6512). On a proper receiver (l, u
+isSupportUpperBoundInclusive and isSupportConnected (E6501-E6512, E6522). On a proper receiver (l, u
 and u - l finite): density 0 outside [l, u] and 1 / (u - l) inside, where at x = u 0 is
 allowed too (the constructor's Javadoc calls u exclusive) and at NaN x NaN or 1 / (u - l);
 cdf 0 at or below l, 1 at or above u, else (x - l) / (u - l); quantile p · (u - l) + l, or l
 at p = 0 and u at p = 1 (the Javadoc's infimum); mean 0.5 · (l + u), or 0.5 · l + 0.5 · u
 where l + u overflows; variance (u - l)² / 12, or that value computed exactly and rounded
-once where (u - l)² is not a normal finite double; the lower support bound inclusive where
-1 / (u - l) is finite. On every receiver: quantile of p < 0 or p > 1 throws
-OutOfRangeException; of NaN p, that or NaN; isSupportUpperBoundInclusive is any boolean
-(true in the original, exclusive in the constructor's Javadoc); the support is connected.
+once where (u - l)² is not a normal finite double; both support bounds inclusive where
+1 / (u - l) is finite (RealDistribution: true iff the density at the bound is finite). On every receiver: quantile of p < 0 or p > 1 throws
+OutOfRangeException; of NaN p, that or NaN; the support is connected.
 Values on an improper receiver are open.
 SKETCH: see Unif.lean.
 -/
@@ -47,7 +46,8 @@ def R450 : (Env → Program) → Prop := fun Q =>
     else RetD ((u - l) * (u - l) / twelve) o) Q ∧
   OnUR "isSupportLowerBoundInclusive" "()Z" (fun l u rest o =>
     if Proper l u && fin (1 / (u - l)) then RetZ true o else AnyZ o) Q ∧
-  OnUR "isSupportUpperBoundInclusive" "()Z" (fun l u rest o => AnyZ o) Q ∧
+  OnUR "isSupportUpperBoundInclusive" "()Z" (fun l u rest o =>
+    if Proper l u && fin (1 / (u - l)) then RetZ true o else AnyZ o) Q ∧
   OnUR "isSupportConnected" "()Z" (fun l u rest o => RetZ true o) Q
 
 end Architect.Roots

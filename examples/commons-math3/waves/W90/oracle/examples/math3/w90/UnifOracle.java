@@ -21,9 +21,9 @@ import org.apache.commons.math3.random.RandomGenerator;
  * p = 0 also allows l and p = 1 also allows u (the Javadoc's infimum); mean 0.5 * (l + u),
  * or 0.5 * l + 0.5 * u where l + u overflows; variance (u - l)^2 / 12, or, where (u - l)^2
  * overflows or falls below the smallest normal double, also (u - l)^2 / 12 computed exactly
- * and rounded once; the lower support bound inclusive where 1 / (u - l) is finite (the
- * Javadoc: true iff the density there is finite). isSupportUpperBoundInclusive is any
- * boolean (the original says true, the constructor's Javadoc calls u exclusive). Open
+ * and rounded once; both support bounds inclusive where 1 / (u - l) is finite (the
+ * Javadoc: true iff the bound and the density there are finite; at u the density is 0 or
+ * 1 / (u - l), finite either way). Open
  * (FREE) on a receiver that is not proper (an infinite or NaN bound, or u - l overflowing):
  * any double, and any boolean for the inclusive flags.
  * Everywhere: inverse cdf with p < 0 or p > 1 throws OutOfRangeException exactly; with NaN p
@@ -140,10 +140,9 @@ public final class UnifOracle implements Oracle {
                 return dbl(sq / 12, result, thrown);
             }
             case "isSupportLowerBoundInclusive":
+            case "isSupportUpperBoundInclusive":
                 if (!proper || !finite(1 / (u - l))) return anyZ(result, thrown);
                 return bool(true, result, thrown);
-            case "isSupportUpperBoundInclusive":
-                return anyZ(result, thrown);
             case "isSupportConnected":
                 return bool(true, result, thrown);
             default:
