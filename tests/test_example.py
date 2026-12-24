@@ -77,6 +77,15 @@ def state_files(d):
     return out
 
 
+def without_cases(path, sig):
+    """Take an entry's cases out of a case spec."""
+    c = json.loads(read(path))
+    for k in ("entries", "literal"):
+        if k in c:
+            c[k] = [e for e in c[k] if e["sig"] != sig]
+    write(path, json.dumps(c))
+
+
 def git(d, *a):
     return subprocess.run(["git", "-C", d, "-c", "user.name=t", "-c", "user.email=t@example.invalid",
                            "-c", "commit.gpgsign=false", *a], check=True, capture_output=True, text=True).stdout
@@ -709,6 +718,54 @@ class ContractTests(unittest.TestCase):
         self.assertIn("original's tests", str(e.exception))
 
 
+class EveryEntryIsPinned(unittest.TestCase):
+    """What no root names, or no case calls, no gate looks at: later code could change it unseen."""
+
+    ONCE = "org.apache.commons.lang3.StringUtils.replaceOnceIgnoreCase(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+
+    def setUp(self):
+        tmp = tempfile.mkdtemp(prefix="architect-entries-")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        self.d = os.path.join(tmp, "run")
+        ex = os.path.join(HERE, "examples", "commons-lang3-replace")
+        shutil.copytree(ex, self.d, ignore=shutil.ignore_patterns(".cache", "scripted"))
+        os.environ.setdefault("ARCHITECT_CACHE", os.path.join(ex, ".cache"))
+        self.statements = os.path.join(self.d, "harvest", "statements.json")
+
+    def rejected(self, gate):
+        run = Run(self.d)
+        with self.assertRaises(machine.Rejected) as x:
+            machine.harvest(run)
+        self.assertEqual(x.exception.gate, gate)
+        self.assertIn(self.ONCE, str(x.exception.detail))
+        self.assertFalse(os.path.exists(run.p("roots.lock")))
+
+    def test_an_entry_without_a_root(self):
+        h = json.loads(read(self.statements))
+        self.assertEqual(h["roots"].pop("R6")["entries"], [self.ONCE])
+        write(self.statements, json.dumps(h))
+        self.rejected("harvest")
+
+    def test_an_entry_a_root_names_but_no_case_calls(self):
+        h = json.loads(read(self.statements))           # R5 has cases of its own, so R5 is not vacuous
+        h["roots"].pop("R6")
+        h["roots"]["R5"]["entries"].append(self.ONCE)
+        write(self.statements, json.dumps(h))
+        without_cases(os.path.join(self.d, "harvest", "cases.json"), self.ONCE)
+        self.rejected("decide-on-original")
+
+    def test_a_child_method_without_a_case(self):
+        run = Run(self.d)
+        machine.run_loop(run)
+        w = put_work(run, "N0", os.path.join(SCRIPTED, "N0-propose"))
+        p = json.loads(read(os.path.join(w, "proposal.json")))
+        more = "org.apache.commons.lang3.Matcher.toString()Ljava/lang/String;"
+        p["children"]["N1"]["interface"].append(more)
+        write(os.path.join(w, "proposal.json"), json.dumps(p))
+        r = machine.submit(run, "N0", "propose")
+        self.assertEqual((r["result"], r["gate"], r["explanation"]), ("rejected", "realizability", {"N1": [more]}))
+
+
 class AutomaticApproval(unittest.TestCase):
     """The automatic policy re-decides drifted roots before split work, and only then."""
 
@@ -834,6 +891,15 @@ class CommonsMathHarvest(unittest.TestCase):
             machine.grow(run, bad)
         self.assertEqual(state_files(d), before)
         self.assertFalse(os.path.exists(run.p("harvest", "waves")))
+        shutil.rmtree(bad)                              # nor add an entry its cases never call
+        shutil.copytree(w1, bad)
+        gone = json.loads(read(os.path.join(bad, "wave.json")))["roots"]["R11"]["entries"][0]
+        cases = os.path.join(bad, json.loads(read(os.path.join(bad, "wave.json")))["group"]["cases"])
+        without_cases(cases, gone)
+        with self.assertRaises(machine.Rejected) as x:
+            machine.grow(run, bad)
+        self.assertIn(gone, str(x.exception.detail))
+        self.assertEqual(state_files(d), before)
         key = machine.contract_key(run, run.tree(), "N0")
         r = machine.grow(run, w1)
         self.assertEqual((r["node"], r["entries"]), ("N2", 10))
