@@ -23,7 +23,10 @@ _SWITCH_ARM = re.compile(r"^\s*(?:-?\d+|default): (\d+)")
 def probes(classes_dir, cls):
     """{sig: {"lines": [line...], "branches": {offset: [destination...]}}} of one class."""
     path = os.path.join(classes_dir, cls.replace(".", os.sep) + ".class")
+    # -c with -l: newer JDKs (25) refuse -l alone and print no line table
     r = subprocess.run(["javap", "-c", "-l", "-p", "-s", path], capture_output=True, text=True)
+    if r.returncode:
+        raise concerns.ScanError(f"javap failed on {path}:\n{r.stdout}{r.stderr}")
     return _parse(r.stdout, cls)
 
 
