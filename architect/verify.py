@@ -8,7 +8,10 @@ the state files claim and fails if anything was edited by hand or drifted:
     opt-in human policies it is a signed commit (or a merged pull request) touching only
     roots.lock; the same for downgrades.json, which an automatic run may not have;
   * every grade, recomputed from the gate results recorded with it;
-  * the grade ratchet against a base revision;
+  * against a base revision: the grade ratchet, and that what was frozen there still is: the
+    roots, their checks, the boundary and run.json only grew, and the log continues the
+    base's. The files of a branch can all agree with each other, and replay, around roots the
+    branch weakened; only the base knows better;
   * no forbidden construct in any Lean file of the run;
   * with --full: the whole run replayed from its log and its records, in a scratch copy, on
     HotSpot, and every state file compared byte for byte with the committed one. Nothing an
@@ -30,10 +33,60 @@ def _toplevel(run):
     return r.stdout.strip() or run.dir
 
 
-def _at(run, base, name):
+def _text_at(run, base, name):
     rel = os.path.relpath(run.p(name), _toplevel(run))
-    r = subprocess.run(["git", "-C", run.dir, "show", f"{base}:{rel}"], capture_output=True, text=True)
-    return canon.json.loads(r.stdout) if r.returncode == 0 else None
+    r = subprocess.run(["git", "-C", run.dir, "show", f"{base}:{rel}"], capture_output=True, text=True, encoding="utf-8")
+    return r.stdout if r.returncode == 0 else None
+
+
+def _at(run, base, name):
+    t = _text_at(run, base, name)
+    return None if t is None else canon.json.loads(t)
+
+
+def against_base(run, base):
+    """(problems, notes): what the run on `base` had frozen and this one no longer has
+    (§6.3). Once split work has begun there, a root is never changed or dropped, the inputs
+    only grow as `architect grow` grows them, and the log only gets longer."""
+    r = subprocess.run(["git", "-C", run.dir, "rev-parse", "--verify", "--quiet", f"{base}^{{commit}}"], capture_output=True)
+    if r.returncode:
+        return [f"base {base}: no such revision here, so nothing can be compared with it (fetch it first)"], []
+    old = _at(run, base, "roots.lock")
+    if old is None:
+        return [], [f"no roots.lock on {base}: nothing was frozen there"]
+    if not machine.progressed(_at(run, base, "tree.lock")):
+        return [], [f"no split work on {base} yet: its roots may still change"]
+    roots = run.roots()
+    if roots is None:
+        return [f"roots.lock: gone, but split work has begun on {base}"], []
+    out = []
+    def pinned(lock, st):
+        return dict({k: v for k, v in st.items() if k != "tier"}, oracle_class=st.get("oracle_class", lock["oracle_class"]))
+    for rid, st in sorted(old["statements"].items()):
+        now = roots["statements"].get(rid)
+        if now is None:
+            out.append(f"{rid}: a root on {base}, dropped here")
+            continue
+        a, b = pinned(old, st), pinned(roots, now)
+        diff = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
+        if diff:
+            out.append(f"{rid}: not the root frozen on {base} ({', '.join(diff)} changed)")
+    out += machine.boundary_changes(_at(run, base, "boundary.json") or {}, run.boundary())
+    was = _at(run, base, "run.json") or {}
+    diff = sorted(k for k in set(was) | set(run.config) if k != "human_gate" and was.get(k) != run.config.get(k))
+    if diff:
+        out.append(f"run.json: {', '.join(diff)} changed")
+    ev = {e["id"]: e for e in canon.load(run.p("harvest", "evidence.json"), {"evidence": []})["evidence"]}
+    out += [f"evidence {e['id']} changed or was removed"
+            for e in (_at(run, base, "harvest/evidence.json") or {"evidence": []})["evidence"] if ev.get(e["id"]) != e]
+    log = (_text_at(run, base, "runlog.jsonl") or "").splitlines()
+    mine = canon.read_text(run.p("runlog.jsonl")).splitlines() if os.path.exists(run.p("runlog.jsonl")) else []
+    if mine[:len(log)] != log:
+        k = next((i for i, x in enumerate(log) if i >= len(mine) or mine[i] != x), 0)
+        out.append(f"runlog.jsonl: step {k + 1} is not the one on {base}; a log only grows (if {base} has moved on, "
+                   "merge it and do this branch's steps again on top)")
+    return [f"base: {x}; what was frozen never changes: that is a new run, in a new directory (§6.3)"
+            if not x.startswith("runlog") else f"base: {x}" for x in out], []
 
 
 def _policy_value(run, rel, rev):
@@ -117,9 +170,13 @@ def _gate_policy(run):
 def verify(run, base=None, full=False):
     problems, notes = [], []
     pin = jvm2lean.pin()
+    if base:
+        p, n = against_base(run, base)
+        problems += p
+        notes += n
     roots = run.roots()
     if roots is None:
-        return {"ok": True, "problems": [], "notes": ["no roots.lock yet: nothing is frozen"]}
+        return {"ok": not problems, "problems": problems, "notes": notes + ["no roots.lock yet: nothing is frozen"]}
     if machine.gate_policy(run) not in machine.GATE_POLICIES:
         problems.append(f"run.json: unknown human_gate {machine.gate_policy(run)!r} (one of {', '.join(machine.GATE_POLICIES)})")
     if roots.get("jvm2lean") != pin["commit"]:

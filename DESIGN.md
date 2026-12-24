@@ -749,6 +749,15 @@ human's signature (a signed commit). CI accepts a changed digest only with such 
 Strengthening a statement is not a relaxation. It is a new statement, and it is added
 through the harvest step, with its own evidence.
 
+*As built:* there is no relaxation yet, so a frozen root never changes. A run cannot show that
+by itself: a branch can weaken a root, delete the state and derive all of it again, and then
+every file agrees with every other and the replay passes. So `status --check --base REV`
+compares with the revision the branch starts from. Once split work has begun there, each of its
+roots must be here with the same statement, check and entries, the boundary and the evidence may
+only have grown, `run.json` is the same (but who approves), and the log must continue that log.
+CI gives a pull request's target branch, and for a push the commit that was replaced. A base
+that cannot be found is a failure, not a pass.
+
 A **replacement** is the third kind of change, and the only one with no proof behind it: a
 human decides that the system should behave *differently* on inputs a root pins (for
 example, adopting another team's rule, `ENTERPRISE_APIS.md` §4.2). The old root is dropped

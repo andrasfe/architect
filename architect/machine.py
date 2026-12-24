@@ -488,6 +488,24 @@ def _inputs_now(run):
             "evidence": {e["id"]: canon.digest_obj(e) for e in ev["evidence"]}}
 
 
+def boundary_changes(old, new):
+    """How boundary.json `new` is more than `old` with additions: entries, types, exceptions
+    and observers (of added types) may be added, nothing may be removed or changed."""
+    probs = []
+    for k in sorted((set(old) | set(new)) - {"_doc"}):
+        if k in ("entries", "types", "exceptions", "observers"):
+            gone = set(old.get(k, [])) - set(new.get(k, []))
+            if gone:
+                probs.append(f"boundary.json {k}: {sorted(gone)[:3]} removed")
+        elif old.get(k) != new.get(k):
+            probs.append(f"boundary.json {k} changed")
+    new_types = set(new.get("types", [])) - set(old.get("types", []))
+    for o in sorted(set(new.get("observers", [])) - set(old.get("observers", []))):
+        if gates.method_key(o)[0] not in new_types:
+            probs.append(f"observer {o}: an added observer must observe an added type (old values stay observed as before)")
+    return probs
+
+
 def extension_plan(run):
     """Whether the inputs changed since the roots were decided only by additions (DESIGN.md
     §16.5): new boundary entries, types, exceptions and observers (of new types), new
@@ -503,17 +521,7 @@ def extension_plan(run):
     if {k: v for k, v in run.config.items() if k != "human_gate"} != old["run"]:
         probs.append("run.json changed")
     b_old, b_new = old["boundary"], {k: v for k, v in run.boundary().items() if k != "_doc"}
-    for k in sorted(set(b_old) | set(b_new)):
-        if k in ("entries", "types", "exceptions", "observers"):
-            gone = set(b_old.get(k, [])) - set(b_new.get(k, []))
-            if gone:
-                probs.append(f"boundary.json {k}: {sorted(gone)[:3]} removed")
-        elif b_old.get(k) != b_new.get(k):
-            probs.append(f"boundary.json {k} changed")
-    new_types = set(b_new.get("types", [])) - set(b_old.get("types", []))
-    for o in sorted(set(b_new.get("observers", [])) - set(b_old.get("observers", []))):
-        if gates.method_key(o)[0] not in new_types:
-            probs.append(f"observer {o}: an added observer must observe an added type (old values stay observed as before)")
+    probs += boundary_changes(b_old, b_new)
     ev = canon.load(run.p("harvest", "evidence.json"), {"evidence": []})
     now_ev = {e["id"]: canon.digest_obj(e) for e in ev["evidence"]}
     probs += [f"evidence {i} changed or was removed" for i, d in sorted(old["evidence"].items()) if now_ev.get(i) != d]

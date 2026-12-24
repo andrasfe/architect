@@ -139,8 +139,9 @@ jobs:
           ARCHITECT_CACHE: ${{ github.workspace }}/.cache-architect
         run: |
           if [ -f ~/.cache/architect-jvm2lean/env.sh ]; then . ~/.cache/architect-jvm2lean/env.sh; fi
+          # a push is compared with the commit it replaced: against the default branch it would be itself
           python3 -m architect --run "${{ matrix.dir }}" status --check --full \
-            --base "origin/${{ github.base_ref || github.event.repository.default_branch }}"
+            --base "${{ github.event_name == 'push' && github.event.before || format('origin/{0}', github.base_ref) }}"
       - name: architecture report (rules and metrics against the original)
         if: always()
         env:
