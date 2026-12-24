@@ -6,12 +6,13 @@ write the new state and log it. `run_loop` repeats decide/step until a step need
 a proposal (the creative steps, done by the driving coding agent or a person), a human
 decision (a signed commit), or the budget is spent.
 """
+import functools
 import os
 import re
 import shutil
 import subprocess
 
-from architect import architecture, canon, concerns, gates, grades, hotspot, jvm2lean, model, target
+from architect import architecture, canon, concerns, gates, grades, hotspot, journal, jvm2lean, model, target
 from architect.state import ROOT_NODE, Run
 
 EXIT = {"ok": 0, "done": 0, "await-proposal": 10, "improve": 10, "await-human": 11, "budget": 12, "plateau": 12,
@@ -22,6 +23,33 @@ class Rejected(Exception):
     def __init__(self, gate, detail):
         super().__init__(f"{gate}: {detail}")
         self.gate, self.detail = gate, detail
+
+
+# ================================================================ steps (journal.py)
+
+def _exclusive(fn):
+    """One process at a time (journal.py): what `fn` reads is still so when it writes."""
+    @functools.wraps(fn)
+    def one(run, *a, **k):
+        try:
+            with run.locked():
+                return fn(run, *a, **k)
+        except journal.Busy as e:
+            raise Rejected("state", str(e))
+    return one
+
+
+def _step(fn=None, *, inputs=False):
+    """A step of the run: exclusive, and all of its writes or none (also when it is rejected
+    halfway, or its process dies). `inputs`: it writes the harvest's inputs too."""
+    if fn is None:
+        return functools.partial(_step, inputs=inputs)
+
+    @functools.wraps(fn)
+    def whole(run, *a, **k):
+        with run.transaction(fn.__name__, inputs):
+            return fn(run, *a, **k)
+    return _exclusive(whole)
 
 
 # ================================================================ inputs
@@ -803,6 +831,7 @@ def take_work(run, node, src):
 
 # ================================================================ harvest (§5.1)
 
+@_step
 def harvest(run):
     ins = inputs(run)
     h = canon.load(run.p("harvest", "statements.json"))
@@ -819,6 +848,9 @@ def harvest(run):
     problems += [f"boundary.json: exception type {e} is not a Throwable" for e in boundary.get("exceptions", [])
                  if not hotspot.is_throwable(ins["classes"], e)]
     rids = sorted(r for r in h["roots"] if r not in run.hidden_roots)
+    # what no root names, no gate looks at: any later code could change it unseen
+    bare = sorted(set(boundary["entries"]) - {e for r in rids for e in h["roots"][r]["entries"]})
+    problems += [f"boundary.json: entry {e} has no root statement" for e in bare]
     statements, more, lean_files = _statements(run, h, rids, boundary, ev_ids, allowed, subject, pin)
     problems += more
     results["forbid"] = gates.forbid(sorted(set(lean_files)), run.dir)
@@ -845,7 +877,8 @@ def harvest(run):
     classes, hashes = build(run, ins, tree)
     e2e = end_to_end(run, ins, tree, classes)
     refuted = {r: s["counterexamples"] for r, s in e2e["roots_on_hotspot"].items() if s["status"] != "pass"}
-    vacuous = [r for r, s in e2e["roots_on_hotspot"].items() if hotspot.pinned(s) == 0]
+    vacuous = [r for r, s in e2e["roots_on_hotspot"].items() if hotspot.pinned(s) == 0] + \
+        _unchecked(run, ins, boundary["entries"])
     e2e["prove_on_original"] = gates.lean_gate("prove_on_original")
     if refuted or vacuous:
         os.remove(run.p("roots.lock"))
@@ -874,6 +907,15 @@ def harvest(run):
     if automatic(run) and not getattr(run, "replaying", False):
         approve_roots(run, AUTOMATIC_BY)      # a replay approves where the log says it did
     return step
+
+
+def _unchecked(run, ins, entries):
+    """The entries no root case exercises within the hypotheses: a root may name an entry that
+    its case spec never calls. (An entry whose every admitted case is left open, such as a
+    hashCode, is a choice its oracle states; `min_nonfree` of a target design reports it.)"""
+    counts = entry_counts(run, ins)
+    return [f"{e}: no root case of this entry meets the hypotheses" for e in sorted(entries)
+            if not any(counts.get(e, {}).get(k) for k in ("ok", "fail", "free"))]
 
 
 def _statements(run, h, rids, boundary, ev_ids, allowed, subject, pin):
@@ -922,42 +964,8 @@ def _groups_of(h, statements, before=()):
     return {"case_groups": out} if out else {}
 
 
-STATE_FILES = ("boundary.json", "harvest/statements.json", "harvest/evidence.json", "harvest/observations.json",
-               "roots.lock", "tree.lock", "grades.lock", "budget.json", "runlog.jsonl")
-
-
-def _snapshot(run):
-    """The run's state files and its hybrid files, to put back if a step fails halfway."""
-    files = {f: (open(run.p(f), "rb").read() if os.path.exists(run.p(f)) else None) for f in STATE_FILES}
-    hyb = set(os.listdir(run.p("hybrids"))) if os.path.isdir(run.p("hybrids")) else set()
-    return files, hyb
-
-
-def _restore(run, snap):
-    files, hyb = snap
-    for f, data in files.items():
-        if data is None:
-            if os.path.exists(run.p(f)):
-                os.remove(run.p(f))
-        else:
-            with open(run.p(f), "wb") as fh:
-                fh.write(data)
-    if os.path.isdir(run.p("hybrids")):
-        for f in set(os.listdir(run.p("hybrids"))) - hyb:
-            os.remove(run.p("hybrids", f))
-
-
+@_step
 def extend(run):
-    """Grow the run; every state file is as it was if any part of it fails (see _extend)."""
-    snap = _snapshot(run)
-    try:
-        return _extend(run)
-    except BaseException:
-        _restore(run, snap)
-        raise
-
-
-def _extend(run):
     """Grow the run (DESIGN.md §16.5): the root statements a new wave adds, over new boundary
     entries, are gated like a harvest's, decided on the original program and on the current
     hybrid, and become a new open child of N0 (or join N0's own contract while N0 is still
@@ -1006,7 +1014,8 @@ def _extend(run):
         e0 = end_to_end(run, ins, t0, c0)
         refuted = {r: e0["roots_on_hotspot"][r]["counterexamples"] for r in plan["roots"]
                    if e0["roots_on_hotspot"][r]["status"] != "pass"}
-        vacuous = [r for r in plan["roots"] if hotspot.pinned(e0["roots_on_hotspot"][r]) == 0]
+        vacuous = [r for r in plan["roots"] if hotspot.pinned(e0["roots_on_hotspot"][r]) == 0] + \
+            _unchecked(run, ins, plan["entries"])
         if refuted or vacuous:
             raise Rejected("decide-on-original", {"refuted on HotSpot (§9.1)": refuted, "vacuous (§7.2)": vacuous})
         t, _ = target.adopted(run)
@@ -1092,6 +1101,7 @@ def _extend(run):
     return out
 
 
+@_step(inputs=True)
 def grow(run, src):
     """Bring a wave (a directory with wave.json, written by the driving agent) into the run:
     its files are copied to harvest/waves/<name>/, and boundary.json and harvest/'s
@@ -1115,46 +1125,38 @@ def grow(run, src):
     if os.path.exists(run.p(dest_rel)):
         raise Rejected("syntax", f"{dest_rel} exists: a wave is added once")
     pre = lambda x: f"{dest_rel}/{_inside(x)}"
-    snap = _snapshot(run)
-    try:
-        shutil.copytree(src, run.p(dest_rel), ignore=shutil.ignore_patterns("wave.json", "check.json"))
-        b = canon.load(run.p("boundary.json"))
-        for k in ("entries", "types", "observers", "exceptions"):
-            add = [x for x in w.get("boundary", {}).get(k, []) if x not in b.get(k, [])]
-            if add:
-                b[k] = list(b.get(k, [])) + sorted(set(add))
-        canon.dump(run.p("boundary.json"), b)
-        h = canon.load(run.p("harvest", "statements.json"))
-        g = w["group"]
-        h.setdefault("groups", {})[name] = {"oracle_class": g["oracle_class"], "cases": pre(g["cases"])}
-        for rid, st in sorted(w["roots"].items()):
-            if rid in h["roots"]:
-                raise Rejected("syntax", f"{rid} exists already")
-            h["roots"][rid] = {"lean": pre(st["lean"]), "depends": [x if x.startswith("harvest/") else pre(x) for x in st.get("depends", [])],
-                               "entries": st["entries"], "evidence": st["evidence"],
-                               "oracle_sources": [pre(x) for x in st["oracle_sources"]], "group": name}
-        canon.dump(run.p("harvest", "statements.json"), h)
-        ev = canon.load(run.p("harvest", "evidence.json"))
-        have = {e["id"] for e in ev["evidence"]}
-        for e in w.get("evidence", []):
-            if e["id"] in have:
-                raise Rejected("syntax", f"evidence {e['id']} exists already")
-        ev["evidence"] = ev["evidence"] + w.get("evidence", [])
-        canon.dump(run.p("harvest", "evidence.json"), ev)
-        obs = canon.load(run.p("harvest", "observations.json"), {})
-        for k, v in w.get("observations", {}).items():
-            if k in obs:
-                raise Rejected("syntax", f"observations.json already has {k!r}")
-            obs[k] = v
-        canon.dump(run.p("harvest", "observations.json"), obs)
-        run.config = canon.load(run.p("run.json"))
-        return extend(run)
-    except BaseException:
-        _restore(run, snap)
-        shutil.rmtree(run.p(dest_rel), ignore_errors=True)
-        if os.path.isdir(run.p("harvest", "waves")) and not os.listdir(run.p("harvest", "waves")):
-            os.rmdir(run.p("harvest", "waves"))
-        raise
+    shutil.copytree(src, run.p(dest_rel), ignore=shutil.ignore_patterns("wave.json", "check.json"))
+    b = canon.load(run.p("boundary.json"))
+    for k in ("entries", "types", "observers", "exceptions"):
+        add = [x for x in w.get("boundary", {}).get(k, []) if x not in b.get(k, [])]
+        if add:
+            b[k] = list(b.get(k, [])) + sorted(set(add))
+    canon.dump(run.p("boundary.json"), b)
+    h = canon.load(run.p("harvest", "statements.json"))
+    g = w["group"]
+    h.setdefault("groups", {})[name] = {"oracle_class": g["oracle_class"], "cases": pre(g["cases"])}
+    for rid, st in sorted(w["roots"].items()):
+        if rid in h["roots"]:
+            raise Rejected("syntax", f"{rid} exists already")
+        h["roots"][rid] = {"lean": pre(st["lean"]), "depends": [x if x.startswith("harvest/") else pre(x) for x in st.get("depends", [])],
+                           "entries": st["entries"], "evidence": st["evidence"],
+                           "oracle_sources": [pre(x) for x in st["oracle_sources"]], "group": name}
+    canon.dump(run.p("harvest", "statements.json"), h)
+    ev = canon.load(run.p("harvest", "evidence.json"))
+    have = {e["id"] for e in ev["evidence"]}
+    for e in w.get("evidence", []):
+        if e["id"] in have:
+            raise Rejected("syntax", f"evidence {e['id']} exists already")
+    ev["evidence"] = ev["evidence"] + w.get("evidence", [])
+    canon.dump(run.p("harvest", "evidence.json"), ev)
+    obs = canon.load(run.p("harvest", "observations.json"), {})
+    for k, v in w.get("observations", {}).items():
+        if k in obs:
+            raise Rejected("syntax", f"observations.json already has {k!r}")
+        obs[k] = v
+    canon.dump(run.p("harvest", "observations.json"), obs)
+    run.config = canon.load(run.p("run.json"))
+    return extend(run)
 
 
 def _gate_states(e2e, rid):
@@ -1207,6 +1209,7 @@ def regrade(gl):
             for k, o in gl["obligations"].items()}
 
 
+@_step
 def approve_roots(run, by):
     """Record the approval of roots.lock: who approved, under which policy, and what (the
     digest of the statements, their checks, the boundary and run.json). Under the automatic
@@ -1432,7 +1435,8 @@ def _contract_files(c):
 
 def _check_contract_on_hotspot(run, ins, tree, nid, classes):
     """The node's contract oracle on HotSpot, on cases its contract's case spec generates,
-    against the node's current implementation inside the hybrid. Includes the vacuity check."""
+    against the node's current implementation inside the hybrid. Includes the vacuity check:
+    every method of the node's interface needs a case whose outcome the contract decides."""
     c = tree["nodes"][nid]["contract"]
     spec = canon.load(run.p(c["cases"]))
     cases = hotspot.generate(spec, run.config["seed"])
@@ -1445,7 +1449,7 @@ def _check_contract_on_hotspot(run, ins, tree, nid, classes):
         out[e] = hotspot.summarize(mine, {k: v for k, v in res.items() if k in ids}, run.config["seed"],
                                    c["cases"] + "@" + canon.digest_obj(spec)[:12])
     status = "refuted" if any(s["status"] == "refuted" for s in out.values()) else "pass"
-    vac = [e for e, s in out.items() if hotspot.pinned(s) == 0]
+    vac = [e for e, s in out.items() if hotspot.pinned(s) == 0] + sorted(set(tree["nodes"][nid]["interface"]) - set(out))
     return {"status": "fail" if vac and status == "pass" else status, "per_entry": out, "vacuous": vac}
 
 
@@ -2467,6 +2471,7 @@ def leaf(run, node, d, c):
     return {"result": "leaf", "node": node, "proposal": name, "hybrid": tree["hybrid"], "step": step}
 
 
+@_exclusive
 def submit(run, node, step, author=None):
     """The submit gate of a creative step (§16.3). Runs every gate on nodes/<node>/work/. On
     failure nothing in the state changes and the reasons are returned (and left in
@@ -2488,21 +2493,24 @@ def submit(run, node, step, author=None):
     work = run.p("nodes", node, "work")
     if not os.path.isdir(work):
         return {"result": "rejected", "gate": "syntax", "explanation": f"no work directory nodes/{node}/work/"}
+    for f in os.listdir(work):          # a submit killed while it wrote check.json leaves this; it is not work
+        if f.startswith(".check.json.") and f.endswith(".tmp"):
+            os.remove(os.path.join(work, f))
     c = check(run, node, work, step)
     canon.dump(os.path.join(work, "check.json"), c)
     if not c["passed"]:
         return {"result": "rejected", "node": node, "step": step, "gate": c["rejected_by"], "explanation": c["explanation"]}
     key = record_key(run, node, step)
     rec = run.p("nodes", node, "records", key)
-    if os.path.exists(rec):
-        shutil.rmtree(rec)
-    shutil.copytree(work, rec, ignore=shutil.ignore_patterns(TAKEN))
-    canon.dump(os.path.join(rec, "meta.json"), {"key": key, "step": step, "node": node, "protocol": PROTOCOL,
-                                                "author": author or os.environ.get("ARCHITECT_AUTHOR", "unknown")})
     try:
-        r = apply(run, node, rec, c)
+        with run.transaction(f"{step} {node}"):
+            if os.path.exists(rec):
+                shutil.rmtree(rec)
+            shutil.copytree(work, rec, ignore=shutil.ignore_patterns(TAKEN))
+            canon.dump(os.path.join(rec, "meta.json"), {"key": key, "step": step, "node": node, "protocol": PROTOCOL,
+                                                        "author": author or os.environ.get("ARCHITECT_AUTHOR", "unknown")})
+            r = apply(run, node, rec, c)
     except Rejected as e:
-        shutil.rmtree(rec)
         return {"result": "rejected", "node": node, "step": step, "gate": e.gate, "explanation": e.detail}
     shutil.rmtree(work)
     return r
@@ -2512,6 +2520,7 @@ def apply(run, node, rec, c):
     return freeze(run, node, rec, c) if c["kind"] == "split" else leaf(run, node, rec, c)
 
 
+@_step
 def replay(run, node, rec_rel):
     """Use a record: the gates are re-run on it every time (a record is data, not trust)."""
     rec = run.p(rec_rel)
@@ -2534,6 +2543,7 @@ def evidence_offer(run):
     return new, lacking
 
 
+@_step
 def evidence(run, gates_=None, slice_=DEFAULT_MODEL_SLICE):
     """Enable jvm2lean's wired gates for this run and gather their evidence for the current
     state: every live contract and realizability obligation is checked again on its own sample,
@@ -2794,6 +2804,7 @@ def _not_in_worktree(run):
                                 f"checkout with `architect submit {mine} <step> --from <this worktree>`")
 
 
+@_step
 def climb(run, node, explanation, lesson):
     """Withdraw the split the explanation points at (§14.3, §14.4) and record a lesson there.
     The lesson and the withdrawn split's digest (a nogood) are kept under the target's
@@ -2849,6 +2860,7 @@ def climb(run, node, explanation, lesson):
     return {"result": "climbed", "target": target, "withdrawn": gone, "hybrid": tree["hybrid"], "step": step}
 
 
+@_step
 def revisit(run, node, why, goal=None):
     """Withdraw a frozen split because another alternative looks cheaper (§14.5, §15.3). No
     lesson is recorded, but the split becomes a nogood at its contract, so it is not proposed
@@ -2964,6 +2976,7 @@ def spec_goals(run, ins, t, entries=None):
     return target.goals(target.spec_values(t, counts, _target_entries(run) if entries is None else entries)), counts
 
 
+@_step
 def adopt_target(run, path):
     """`architect target FILE` (§17.1): check a target design, fill in its defaults, and adopt
     it as targets/T<k>.json. A target adopted before split work begins covers every root, and
@@ -3094,6 +3107,7 @@ def _improvement_round(run, goal):
     return a["gap"], {k: v[0] for k, v in a["goals"].items()}
 
 
+@_step
 def reopen(run, node, goal=None, veto=None):
     """Reopen a leaf for a round of improvement (§17.3): it becomes open again with its code
     as its implementation, so it can be implemented again or split. Its code stays in the
@@ -3203,6 +3217,7 @@ def audit(run):
 
 # ================================================================ run
 
+@_exclusive
 def step(run):
     """Do the one step `decide` names, if the orchestrator can do it alone. Returns
     (result dict, exit key)."""

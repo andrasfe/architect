@@ -718,6 +718,11 @@ def main(argv=None):
         if args.cmd == "demo":
             return cmd_demo(args)
         run = Run(args.run) if args.cmd != "capabilities" or os.path.exists(os.path.join(args.run, "run.json")) else None
+        if run is not None and not (args.cmd == "status" and args.check):      # the check reports it instead
+            undone = run.journal.recover()
+            if undone:
+                print(f"architect: the last step ({undone}) did not finish; the state is as it was before it",
+                      file=sys.stderr)
         return {"next": cmd_next, "status": cmd_status, "harvest": cmd_harvest, "approve": cmd_approve,
                 "check": cmd_check, "submit": cmd_submit, "explain": cmd_explain, "climb": cmd_climb, "run": cmd_run,
                 "revisit": cmd_revisit, "grow": cmd_grow, "scan": cmd_scan, "assign": cmd_assign,

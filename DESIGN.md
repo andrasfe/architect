@@ -492,6 +492,10 @@ Input: the original system, compiled; its tests; its documentation; the boundary
    harness's generators, plus aliasing and null cases), run them on HotSpot, and cluster the
    observed behaviours that no claim constrains. These become **unpinned observations**,
    listed for the human, not frozen (§9.1).
+   Leaving an *outcome* open is a choice; leaving an *entry* out is a hole, since no later
+   gate looks at what no root names. So a harvest, like an extension, is rejected when an
+   entry of `B` has no root statement, or no root case that meets the hypotheses; and a
+   child's contract is vacuous (§7.2) when a method of its interface has no case at all.
 5. **Bundle** the root theorems per entry, compute their digests (§6.1), and write
    `roots.lock`. That file is signed by a human once, at the start.
 
@@ -2063,6 +2067,13 @@ timestamps):
 | `nodes/<id>/` | per node: `work/` (the agent's scratch area), `records/<key>/` (accepted work, §16.4), and the frozen files in `contract/`, `glue/`, `impl/`, `leaf/` |
 | `hybrids/<k>.json` | the class set of hybrid `k`, its jvm2lean digest, and the result of each gate |
 | `runlog.jsonl` | append-only log of every step (G-28) |
+
+**A step is whole or it did not happen.** One step writes many of these files. `journal.py`
+locks the run directory (two processes never step one run), copies the state to `.journal/`
+before the first write, and commits by renaming that copy away. A rejected or failed step puts
+the copy back; if the process died, the next command does. `status --check` only reports an
+unfinished step, so a committed `.journal/` cannot stand in for the state CI checks. A killed
+process is covered at every point; a power failure is not (nothing is flushed to disk).
 
 **The loop is a state machine** over these files. Each command reads the state, does one
 step, writes the new state and commits:

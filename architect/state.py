@@ -13,10 +13,12 @@
     targets/T<k>.json the target designs adopted, in order (target.py; only ever stricter)
     runlog.jsonl      append-only log of every step
     .cache/           downloads and build products (not committed; reproducible)
+    .journal/         the state before the step in progress (journal.py; never committed)
 """
+import contextlib
 import os
 
-from architect import canon
+from architect import canon, journal
 
 ROOT_NODE = "N0"
 
@@ -32,12 +34,21 @@ class Run:
         # observers) a later `extend` adds, which are not there yet at the step replayed
         self.hidden_roots, self.hidden_entries, self.hidden_boundary = set(), set(), {}
         self.hidden_targets = set()      # target files (targets/T<k>.json) a later step adopts
+        self.replaying = False           # a replay works in a scratch copy it throws away
+        self.journal = journal.Journal(self.dir)
 
     def p(self, *parts):
         return os.path.join(self.dir, *parts)
 
     def rel(self, path):
         return os.path.relpath(path, self.dir)
+
+    # ---- one step at a time, whole or not at all (journal.py)
+    def locked(self):
+        return contextlib.nullcontext() if self.replaying else self.journal.locked()
+
+    def transaction(self, what, inputs=False):
+        return contextlib.nullcontext() if self.replaying else self.journal.transaction(what, inputs)
 
     # ---- state files
     def boundary(self):
