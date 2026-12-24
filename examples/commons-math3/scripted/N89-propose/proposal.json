@@ -1,0 +1,63 @@
+{
+  "kind": "split",
+  "rationale": "Beta is a utility class whose arithmetic leans on FastMath's exp, log, log1p, floor, rint, min and max, on Gamma (logGamma, logGamma1p, gamma) and on ContinuedFraction through an anonymous subclass with Beta's terms. The split moves all of it into one child with no state, N90 Betas, in the same package: the same algorithms operation for operation (DBETLN with DGSMLN, DLGDIV, DBCORR and the Delta series; the symmetry step and the modified Lentz loop with Beta's terms written out), with its own copies of Gamma's logGamma, logGamma1p, invGamma1pm1, lanczos and of gamma on (0, 20] (the only branch logBeta reaches), and a package-private copy of W60's exp, log and log1p (BetaExpLog), since a leaf may call neither Gamma nor FastMath. Beta's six boundary methods become delegations: logBeta(a, b, epsilon, maxIterations) ignores its last two arguments as before, and the shorter regularizedBeta forms pass Beta's DEFAULT_EPSILON and Integer.MAX_VALUE. Nothing changes in behaviour; where the original throws ConvergenceException (a or b above about 1.3e154, or infinite), so does the child, which the roots leave open for a later fix. Beta's private helpers, its Delta table and the anonymous ContinuedFraction stay in place, unused by the boundary methods, until the class is emptied.",
+  "glue": {
+    "sources": [],
+    "classes": [],
+    "rewrites": {
+      "org.apache.commons.math3.special.Beta": {
+        "public static double regularizedBeta(double x, double a, double b)": "return Betas.regularizedBeta(x, a, b, DEFAULT_EPSILON, Integer.MAX_VALUE);",
+        "public static double regularizedBeta(double x,\n                                         double a, double b,\n                                         double epsilon)": "return Betas.regularizedBeta(x, a, b, epsilon, Integer.MAX_VALUE);",
+        "public static double regularizedBeta(double x,\n                                         double a, double b,\n                                         int maxIterations)": "return Betas.regularizedBeta(x, a, b, DEFAULT_EPSILON, maxIterations);",
+        "public static double regularizedBeta(double x,\n                                         final double a, final double b,\n                                         double epsilon, int maxIterations)": "return Betas.regularizedBeta(x, a, b, epsilon, maxIterations);",
+        "public static double logBeta(double a, double b,\n                                 double epsilon,\n                                 int maxIterations)": "return Betas.logBeta(a, b);",
+        "public static double logBeta(final double p, final double q)": "return Betas.logBeta(p, q);"
+      }
+    }
+  },
+  "children": {
+    "N90": {
+      "interface": [
+        "org.apache.commons.math3.special.Betas.logBeta(DD)D",
+        "org.apache.commons.math3.special.Betas.regularizedBeta(DDDDI)D"
+      ],
+      "owns": [
+        "the arithmetic of Beta, with its own copies of Gamma's and FastMath's functions it uses"
+      ],
+      "contract": {
+        "lean": "contracts/BetasC.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W60/lean/ExpoTables.lean",
+          "harvest/waves/W60/lean/Expo.lean",
+          "harvest/waves/W61/lean/Special.lean",
+          "harvest/waves/W62/lean/BetaFn.lean"
+        ],
+        "cases": "contracts/betas.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Betas.java",
+          "witness/BetaExpLog.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.special.Betas",
+          "org.apache.commons.math3.special.BetaExpLog"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/child/BetasChildOracle.java",
+      "contracts/child/BetaRef.java",
+      "contracts/child/SpecialRef.java",
+      "contracts/child/ExpLogRef.java",
+      "contracts/child/RefTables.java"
+    ],
+    "class": "examples.math3.w62.child.BetasChildOracle"
+  }
+}

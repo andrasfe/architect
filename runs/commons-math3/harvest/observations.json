@@ -8,6 +8,15 @@
     "open": "getNorm where the column and row readings differ (either is allowed); getFrobeniusNorm where a square of finite entries overflows or underflows (any double >= 0, not NaN); receivers of another class",
     "value": "pinned bit for bit (Double.equals): element-wise results, left-to-right sums from 0; getNorm only where the code's column sums and the Javadoc's row sums agree; getFrobeniusNorm except where a square overflows or underflows"
   },
+  "AbstractRealMatrix power (W35)": {
+    "arguments": "pinned: the receiver left as it was",
+    "effects": "none",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: NotPositiveException for p < 0, then NonSquareMatrixException",
+    "identity": "observed: the result is a fresh matrix sharing no row with the receiver",
+    "open": "a receiver of another class",
+    "value": "pinned: the entries of the result in the original's order of squarings and products (Double.equals, so NaN payloads are free)"
+  },
   "AbstractRealMatrix setters (W34)": {
     "arguments": "pinned: the argument array or matrix (of any class, read through its observers) left as it was; no other array changes; nothing changes when the call throws",
     "effects": "none",
@@ -25,6 +34,15 @@
     "identity": "observed: results are fresh matrices sharing no row with the receiver; copySubMatrix writes into the destination's own row arrays",
     "open": "a null or empty destination, a null row among its first rows, and with selections the destination after MatrixDimensionMismatchException",
     "value": "pinned bit for bit: the block's entries"
+  },
+  "AbstractRealMatrix with another matrix or a vector (W36)": {
+    "arguments": "pinned: the argument matrix or vector left as it was; the receiver left as it was except by the setters",
+    "effects": "none",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: MatrixDimensionMismatchException (add, subtract, the vector setters' shape), DimensionMismatchException (multiply, preMultiply), OutOfRangeException (the setters' index)",
+    "identity": "observed: results are fresh matrices sharing no row with either matrix",
+    "open": "preMultiply by a matrix of another class than Array2DRowRealMatrix; a null argument (once the index check passes, for the setters); a vector sharing its array with a row of the receiver; a receiver two of whose rows are the same array",
+    "value": "pinned: the result's entries (Double.equals; NaN payloads free), equals and hashCode exactly"
   },
   "ArithmeticUtils checked arithmetic (W1)": {
     "effects": "none",
@@ -243,6 +261,25 @@
     "open": "slices holding NaN (kept above +inf as the Javadoc's example, or removed as the original does), the sign of a zero estimate, a slice end beyond the int range, p NaN, the bits of NaN results",
     "value": "pinned bit for bit where the slice has no NaN and the estimate is not zero: the LEGACY estimate on the sorted slice; NaN for an empty slice; the element for a slice of one"
   },
+  "PolynomialFunction (W120)": {
+    "effects": "none: polynomials are immutable and argument arrays are left as they were",
+    "equality": "pinned: equals as Arrays.equals on the coefficients, hashCode 31 + Arrays.hashCode",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: NullArgumentException for a null and NoDataException for an empty coefficient array (evaluate, differentiate, Parametric.value)",
+    "identity": "pinned: every polynomial or array result is a new object",
+    "open": "a null polynomial argument (add, subtract, multiply: the original throws NullPointerException), a null array for Parametric.gradient, differentiate of one coefficient ({0.0} as the code returns, or null as its Javadoc says), the bits of a NaN value",
+    "result type": "pinned: derivative() returns a PolynomialFunction (its declared type is UnivariateFunction; the original returns polynomialDerivative(), and the roots keep that so derivatives stay observable through getCoefficients)",
+    "text": "pinned exactly: toString as the original writes it (Double.toString without a trailing .0)",
+    "value": "pinned bit for bit: Horner's rule from the highest coefficient; sums, differences and negation term by term; each product coefficient summed from 0.0 in increasing index of the receiver's factor; derivative coefficients i * c[i]; Parametric.gradient 1, x, x*x, ... by repeated multiplication; results trimmed of trailing zeros as the constructor does"
+  },
+  "PolynomialFunctionNewtonForm (W121)": {
+    "effects": "none: the receiver keeps its coefficients and centers, and argument arrays are left as they were",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly, in the original's order: NullArgumentException (a, then c, null), NoDataException (either empty), DimensionMismatchException (a.length != c.length + 1)",
+    "identity": "pinned: every array result is a new array",
+    "open": "the bits of a NaN value",
+    "value": "pinned bit for bit: nested multiplication from a[n]; the ordinary coefficients by the original's O(n^2) update, on every call"
+  },
   "Precision and MathUtils scalar helpers (W9)": {
     "arguments": "pinned: left as they were",
     "effects": "none",
@@ -316,6 +353,26 @@
     "open": "SumOfSquares and Product of an empty range in the range form (its Javadoc says NaN and 0 or 1); a weighted call on an invalid range whose scan of the weights reads past the array, or on an empty range; a null values array in the weighted whole-array form (NullPointerException); a range end past Integer.MAX_VALUE; the receiver's state after the call",
     "value": "pinned bit for bit: the left-to-right sum from 0, sum of squares from 0, product from 1, and weighted sum; Sum of an empty range is 0, and SumOfSquares and Product of an empty whole array 0 and 1"
   },
+  "UniformIntegerDistribution (W90)": {
+    "effects": "none",
+    "exception message": "free (unobservable channel)",
+    "open": "where the original int arithmetic wraps (more than 2^31 - 1 values, or l + u outside int): the original value or the exact one",
+    "value": "pinned where no int arithmetic wraps: probability 0 outside [l, u] and 1 / n inside, cdf 0 below l, 1 above u, (x - l + 1) / n between, mean 0.5 * (l + u), variance (n^2 - 1) / 12 with n = u - l + 1; the support connected"
+  },
+  "UniformRealDistribution (W90)": {
+    "effects": "none (the distribution is immutable; no random generator is used)",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: OutOfRangeException for a probability below 0 or above 1, on every receiver",
+    "open": "every value on an improper receiver (an infinite or NaN bound, or u - l overflowing: no proper uniform law); the density at u may be 0 (the constructor Javadoc calls u exclusive) and at NaN may be NaN; isSupportLowerBoundInclusive and isSupportUpperBoundInclusive where 1 / (u - l) is infinite (the Javadoc: true iff the density there is finite); the quantile at p = 0 may be l and at p = 1 may be u (the Javadoc infimum); NaN p (no quantile in the Javadoc) may throw OutOfRangeException or give NaN (the original); where l + u overflows the mean may be 0.5 * l + 0.5 * u; where (u - l)^2 overflows or is below the smallest normal double the variance may also be (u - l)^2 / 12 computed exactly and rounded once",
+    "value": "pinned bit for bit on a proper receiver (l, u and u - l finite): density 0 outside [l, u] and 1 / (u - l) on [l, u); cdf 0 at or below l, 1 at or above u, (x - l) / (u - l) between (NaN at NaN); quantile p * (u - l) + l; mean 0.5 * (l + u); variance (u - l)^2 / 12; both support bounds inclusive where 1 / (u - l) is finite (RealDistribution's Javadoc: true iff the density at the bound is finite); the support connected"
+  },
+  "UnivariateSolverUtils checks (W122)": {
+    "effects": "none",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: NumberIsTooLargeException when lower >= upper (not when either is NaN), NullArgumentException for a null function before anything else, NoBracketingException when the values do not bracket",
+    "open": "the bits of a NaN midpoint; how often and in which order the function is called (the roots observe only its values)",
+    "value": "pinned: midpoint (a + b) * 0.5 bit for bit; isSequence and isBracketing with Java's comparisons on doubles (false on NaN, 0.0 == -0.0)"
+  },
   "Vector2D (W21)": {
     "effects": "none on the vectors (Vector2D is immutable)",
     "exception message": "free (unobservable channel)",
@@ -343,6 +400,12 @@
     "null arguments": "free (outside every statement; the old code throws NullArgumentException or NullPointerException)",
     "spurious overflow": "free (oracle verdict free, not compared with the original) where the original throws although the result is representable (R1 MIN_VALUE/negative, R2 R3 the 32-bit branch, R5 R8 dividing by a MIN_VALUE numerator): a refactoring may throw there or return the exact value",
     "value": "pinned through getNumerator() and getDenominator(), in lowest terms with a positive denominator"
+  },
+  "continuous laws: moments and support (W91)": {
+    "effects": "none (the distributions are immutable; no random generator is used)",
+    "exception message": "free (unobservable channel)",
+    "open": "for a Levy receiver whose scale is not positive and finite (no law), the mean and variance +inf or NaN and the lower bound m or NaN; the Logistic variance: the original's pi^2/3*(1/(s*s)) or the law's pi^2/3*(s*s); the Gumbel mean: the original's m + pi/(2e)*s (an approximation of Euler's constant) or m + 0.5772156649015329*s; Exponential's lower inclusive flag where 1/m is not finite",
+    "value": "pinned bit for bit from the parameters the observers report: Normal mean m and variance s*s; Exponential mean m and variance m*m; Laplace mean m and variance 2*s*s; Logistic mean m; Gumbel variance pi^2/6*(s*s); Cauchy NaN and NaN; Levy +inf and +inf and support [m, +inf) for a positive finite scale; support (-inf, +inf) otherwise and [0, +inf) for Exponential; every support connected; the inclusive flags false at infinite bounds and at Levy's lower bound, true at Exponential's lower bound where its density 1/m is finite"
   },
   "doubleValue()": {
     "value": "pinned: (double) numerator / (double) denominator, bit for bit"

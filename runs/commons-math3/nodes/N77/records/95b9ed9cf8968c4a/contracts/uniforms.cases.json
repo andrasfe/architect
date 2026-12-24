@@ -1,0 +1,774 @@
+{
+ "_doc": "Cases for N78 (Uniforms): doubles from zeros of both signs, ones, 0.1, 0.3, 1e16, 1e154, 1e-160, 1e308, MAX_VALUE, subnormals, both infinities, NaN and one ulp above 1, in every role; ints from Integer.MIN_VALUE to MAX_VALUE. Written-out cases: means whose plain sum overflows, quantiles at 0, -0.0 and 1, density at NaN, the full int range.",
+ "domain": {
+  "doubles": [
+   "0.0"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.meanR(DD)D",
+   "args": [
+    "D7fe1ccf385ebc8a0",
+    "D7fefffffffffffff"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.meanR(DD)D",
+   "args": [
+    "Dffefffffffffffff",
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.quantileR(DDD)D",
+   "args": [
+    "D3fb999999999999a",
+    "D3fd3333333333333",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.quantileR(DDD)D",
+   "args": [
+    "D8000000000000000",
+    "D3ff0000000000000",
+    "D0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.quantileR(DDD)D",
+   "args": [
+    "D3fb999999999999a",
+    "D3fd3333333333333",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.densityR(DDD)D",
+   "args": [
+    "D0",
+    "D3ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.probabilityI(III)D",
+   "args": [
+    "I-2147483648",
+    "I2147483647",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.cdfI(III)D",
+   "args": [
+    "I-2147483648",
+    "I2147483647",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.cdfI(III)D",
+   "args": [
+    "I-2147483648",
+    "I2147483647",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.meanI(II)D",
+   "args": [
+    "I2147483647",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.varianceI(II)D",
+   "args": [
+    "I-2147483648",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.quantileR(DDD)D",
+   "args": [
+    "D3fb999999999999a",
+    "D3fd3333333333333",
+    "D3fefffffffffffff"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.cdfR(DDD)D",
+   "args": [
+    "D0",
+    "D3ff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.densityR(DDD)D",
+   "args": [
+    "D0",
+    "D3ff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.densityR(DDD)D",
+   "args": [
+    "D0",
+    "D3ff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.meanR(DD)D",
+   "args": [
+    "Dffefffffffffffff",
+    "D7fefffffffffffff"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.varianceR(DD)D",
+   "args": [
+    "D0",
+    "D601dd55745cbb7ed"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.varianceR(DD)D",
+   "args": [
+    "D0",
+    "D1eb67e9c127b6e74"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.probabilityI(III)D",
+   "args": [
+    "I-2147483648",
+    "I2147483647",
+    "I-2147483648"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.cdfI(III)D",
+   "args": [
+    "I-10",
+    "I10",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.meanI(II)D",
+   "args": [
+    "I-2147483648",
+    "I-2147483648"
+   ]
+  }
+ ],
+ "samples_per_entry": 300,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.densityR(DDD)D",
+   "args": [
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D3fd3333333333333",
+      "D3fe0000000000000",
+      "D4000000000000000",
+      "D401e000000000000",
+      "Dc004000000000000",
+      "D4341c37937e08000",
+      "D5fe7dddf6b095ff1",
+      "D1eb67e9c127b6e74",
+      "D7fe1ccf385ebc8a0",
+      "Dffe1ccf385ebc8a0",
+      "D7fefffffffffffff",
+      "Dffefffffffffffff",
+      "D1",
+      "Dfff0000000000000",
+      "D7ff0000000000000",
+      "D7ff8000000000000",
+      "D3ff0000000000001",
+      "D3fd0000000000000"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D3fd3333333333333",
+      "D3fe0000000000000",
+      "D4000000000000000",
+      "D401e000000000000",
+      "Dc004000000000000",
+      "D4341c37937e08000",
+      "D5fe7dddf6b095ff1",
+      "D1eb67e9c127b6e74",
+      "D7fe1ccf385ebc8a0",
+      "Dffe1ccf385ebc8a0",
+      "D7fefffffffffffff",
+      "Dffefffffffffffff",
+      "D1",
+      "Dfff0000000000000",
+      "D7ff0000000000000",
+      "D7ff8000000000000",
+      "D3ff0000000000001",
+      "D3fd0000000000000"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D3fd3333333333333",
+      "D3fe0000000000000",
+      "D4000000000000000",
+      "D401e000000000000",
+      "Dc004000000000000",
+      "D4341c37937e08000",
+      "D5fe7dddf6b095ff1",
+      "D1eb67e9c127b6e74",
+      "D7fe1ccf385ebc8a0",
+      "Dffe1ccf385ebc8a0",
+      "D7fefffffffffffff",
+      "Dffefffffffffffff",
+      "D1",
+      "Dfff0000000000000",
+      "D7ff0000000000000",
+      "D7ff8000000000000",
+      "D3ff0000000000001",
+      "D3fd0000000000000"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.cdfR(DDD)D",
+   "args": [
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D3fd3333333333333",
+      "D3fe0000000000000",
+      "D4000000000000000",
+      "D401e000000000000",
+      "Dc004000000000000",
+      "D4341c37937e08000",
+      "D5fe7dddf6b095ff1",
+      "D1eb67e9c127b6e74",
+      "D7fe1ccf385ebc8a0",
+      "Dffe1ccf385ebc8a0",
+      "D7fefffffffffffff",
+      "Dffefffffffffffff",
+      "D1",
+      "Dfff0000000000000",
+      "D7ff0000000000000",
+      "D7ff8000000000000",
+      "D3ff0000000000001",
+      "D3fd0000000000000"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D3fd3333333333333",
+      "D3fe0000000000000",
+      "D4000000000000000",
+      "D401e000000000000",
+      "Dc004000000000000",
+      "D4341c37937e08000",
+      "D5fe7dddf6b095ff1",
+      "D1eb67e9c127b6e74",
+      "D7fe1ccf385ebc8a0",
+      "Dffe1ccf385ebc8a0",
+      "D7fefffffffffffff",
+      "Dffefffffffffffff",
+      "D1",
+      "Dfff0000000000000",
+      "D7ff0000000000000",
+      "D7ff8000000000000",
+      "D3ff0000000000001",
+      "D3fd0000000000000"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D3fd3333333333333",
+      "D3fe0000000000000",
+      "D4000000000000000",
+      "D401e000000000000",
+      "Dc004000000000000",
+      "D4341c37937e08000",
+      "D5fe7dddf6b095ff1",
+      "D1eb67e9c127b6e74",
+      "D7fe1ccf385ebc8a0",
+      "Dffe1ccf385ebc8a0",
+      "D7fefffffffffffff",
+      "Dffefffffffffffff",
+      "D1",
+      "Dfff0000000000000",
+      "D7ff0000000000000",
+      "D7ff8000000000000",
+      "D3ff0000000000001",
+      "D3fd0000000000000"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.quantileR(DDD)D",
+   "args": [
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D3fd3333333333333",
+      "D3fe0000000000000",
+      "D4000000000000000",
+      "D401e000000000000",
+      "Dc004000000000000",
+      "D4341c37937e08000",
+      "D5fe7dddf6b095ff1",
+      "D1eb67e9c127b6e74",
+      "D7fe1ccf385ebc8a0",
+      "Dffe1ccf385ebc8a0",
+      "D7fefffffffffffff",
+      "Dffefffffffffffff",
+      "D1",
+      "Dfff0000000000000",
+      "D7ff0000000000000",
+      "D7ff8000000000000",
+      "D3ff0000000000001",
+      "D3fd0000000000000"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D3fd3333333333333",
+      "D3fe0000000000000",
+      "D4000000000000000",
+      "D401e000000000000",
+      "Dc004000000000000",
+      "D4341c37937e08000",
+      "D5fe7dddf6b095ff1",
+      "D1eb67e9c127b6e74",
+      "D7fe1ccf385ebc8a0",
+      "Dffe1ccf385ebc8a0",
+      "D7fefffffffffffff",
+      "Dffefffffffffffff",
+      "D1",
+      "Dfff0000000000000",
+      "D7ff0000000000000",
+      "D7ff8000000000000",
+      "D3ff0000000000001",
+      "D3fd0000000000000"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D3fd3333333333333",
+      "D3fe0000000000000",
+      "D4000000000000000",
+      "D401e000000000000",
+      "Dc004000000000000",
+      "D4341c37937e08000",
+      "D5fe7dddf6b095ff1",
+      "D1eb67e9c127b6e74",
+      "D7fe1ccf385ebc8a0",
+      "Dffe1ccf385ebc8a0",
+      "D7fefffffffffffff",
+      "Dffefffffffffffff",
+      "D1",
+      "Dfff0000000000000",
+      "D7ff0000000000000",
+      "D7ff8000000000000",
+      "D3ff0000000000001",
+      "D3fd0000000000000"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.meanR(DD)D",
+   "args": [
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D3fd3333333333333",
+      "D3fe0000000000000",
+      "D4000000000000000",
+      "D401e000000000000",
+      "Dc004000000000000",
+      "D4341c37937e08000",
+      "D5fe7dddf6b095ff1",
+      "D1eb67e9c127b6e74",
+      "D7fe1ccf385ebc8a0",
+      "Dffe1ccf385ebc8a0",
+      "D7fefffffffffffff",
+      "Dffefffffffffffff",
+      "D1",
+      "Dfff0000000000000",
+      "D7ff0000000000000",
+      "D7ff8000000000000",
+      "D3ff0000000000001",
+      "D3fd0000000000000"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D3fd3333333333333",
+      "D3fe0000000000000",
+      "D4000000000000000",
+      "D401e000000000000",
+      "Dc004000000000000",
+      "D4341c37937e08000",
+      "D5fe7dddf6b095ff1",
+      "D1eb67e9c127b6e74",
+      "D7fe1ccf385ebc8a0",
+      "Dffe1ccf385ebc8a0",
+      "D7fefffffffffffff",
+      "Dffefffffffffffff",
+      "D1",
+      "Dfff0000000000000",
+      "D7ff0000000000000",
+      "D7ff8000000000000",
+      "D3ff0000000000001",
+      "D3fd0000000000000"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.varianceR(DD)D",
+   "args": [
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D3fd3333333333333",
+      "D3fe0000000000000",
+      "D4000000000000000",
+      "D401e000000000000",
+      "Dc004000000000000",
+      "D4341c37937e08000",
+      "D5fe7dddf6b095ff1",
+      "D1eb67e9c127b6e74",
+      "D7fe1ccf385ebc8a0",
+      "Dffe1ccf385ebc8a0",
+      "D7fefffffffffffff",
+      "Dffefffffffffffff",
+      "D1",
+      "Dfff0000000000000",
+      "D7ff0000000000000",
+      "D7ff8000000000000",
+      "D3ff0000000000001",
+      "D3fd0000000000000"
+     ]
+    },
+    {
+     "one_of": [
+      "D0",
+      "D8000000000000000",
+      "D3ff0000000000000",
+      "Dbff0000000000000",
+      "D3fb999999999999a",
+      "D3fd3333333333333",
+      "D3fe0000000000000",
+      "D4000000000000000",
+      "D401e000000000000",
+      "Dc004000000000000",
+      "D4341c37937e08000",
+      "D5fe7dddf6b095ff1",
+      "D1eb67e9c127b6e74",
+      "D7fe1ccf385ebc8a0",
+      "Dffe1ccf385ebc8a0",
+      "D7fefffffffffffff",
+      "Dffefffffffffffff",
+      "D1",
+      "Dfff0000000000000",
+      "D7ff0000000000000",
+      "D7ff8000000000000",
+      "D3ff0000000000001",
+      "D3fd0000000000000"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.probabilityI(III)D",
+   "args": [
+    {
+     "one_of": [
+      "I-2147483648",
+      "I-2147483647",
+      "I-1073741824",
+      "I-10",
+      "I-1",
+      "I0",
+      "I1",
+      "I3",
+      "I10",
+      "I1000",
+      "I1073741824",
+      "I2147483646",
+      "I2147483647",
+      "I4",
+      "I9",
+      "I11"
+     ]
+    },
+    {
+     "one_of": [
+      "I-2147483648",
+      "I-2147483647",
+      "I-1073741824",
+      "I-10",
+      "I-1",
+      "I0",
+      "I1",
+      "I3",
+      "I10",
+      "I1000",
+      "I1073741824",
+      "I2147483646",
+      "I2147483647",
+      "I4",
+      "I9",
+      "I11"
+     ]
+    },
+    {
+     "one_of": [
+      "I-2147483648",
+      "I-2147483647",
+      "I-1073741824",
+      "I-10",
+      "I-1",
+      "I0",
+      "I1",
+      "I3",
+      "I10",
+      "I1000",
+      "I1073741824",
+      "I2147483646",
+      "I2147483647",
+      "I4",
+      "I9",
+      "I11"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.cdfI(III)D",
+   "args": [
+    {
+     "one_of": [
+      "I-2147483648",
+      "I-2147483647",
+      "I-1073741824",
+      "I-10",
+      "I-1",
+      "I0",
+      "I1",
+      "I3",
+      "I10",
+      "I1000",
+      "I1073741824",
+      "I2147483646",
+      "I2147483647",
+      "I4",
+      "I9",
+      "I11"
+     ]
+    },
+    {
+     "one_of": [
+      "I-2147483648",
+      "I-2147483647",
+      "I-1073741824",
+      "I-10",
+      "I-1",
+      "I0",
+      "I1",
+      "I3",
+      "I10",
+      "I1000",
+      "I1073741824",
+      "I2147483646",
+      "I2147483647",
+      "I4",
+      "I9",
+      "I11"
+     ]
+    },
+    {
+     "one_of": [
+      "I-2147483648",
+      "I-2147483647",
+      "I-1073741824",
+      "I-10",
+      "I-1",
+      "I0",
+      "I1",
+      "I3",
+      "I10",
+      "I1000",
+      "I1073741824",
+      "I2147483646",
+      "I2147483647",
+      "I4",
+      "I9",
+      "I11"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.meanI(II)D",
+   "args": [
+    {
+     "one_of": [
+      "I-2147483648",
+      "I-2147483647",
+      "I-1073741824",
+      "I-10",
+      "I-1",
+      "I0",
+      "I1",
+      "I3",
+      "I10",
+      "I1000",
+      "I1073741824",
+      "I2147483646",
+      "I2147483647",
+      "I4",
+      "I9",
+      "I11"
+     ]
+    },
+    {
+     "one_of": [
+      "I-2147483648",
+      "I-2147483647",
+      "I-1073741824",
+      "I-10",
+      "I-1",
+      "I0",
+      "I1",
+      "I3",
+      "I10",
+      "I1000",
+      "I1073741824",
+      "I2147483646",
+      "I2147483647",
+      "I4",
+      "I9",
+      "I11"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.distribution.Uniforms.varianceI(II)D",
+   "args": [
+    {
+     "one_of": [
+      "I-2147483648",
+      "I-2147483647",
+      "I-1073741824",
+      "I-10",
+      "I-1",
+      "I0",
+      "I1",
+      "I3",
+      "I10",
+      "I1000",
+      "I1073741824",
+      "I2147483646",
+      "I2147483647",
+      "I4",
+      "I9",
+      "I11"
+     ]
+    },
+    {
+     "one_of": [
+      "I-2147483648",
+      "I-2147483647",
+      "I-1073741824",
+      "I-10",
+      "I-1",
+      "I0",
+      "I1",
+      "I3",
+      "I10",
+      "I1000",
+      "I1073741824",
+      "I2147483646",
+      "I2147483647",
+      "I4",
+      "I9",
+      "I11"
+     ]
+    }
+   ]
+  }
+ ]
+}

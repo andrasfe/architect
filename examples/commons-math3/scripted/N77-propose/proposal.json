@@ -1,63 +1,68 @@
 {
   "kind": "split",
-  "rationale": "FastMath's trigonometric functions share private helpers (polySine, polyCosine, sinQ, cosQ, tanQ, the three-argument atan, reducePayneHanek, the nested CodyWaite) and small tables (sin, cos and tan at the eighths, the bits of 2/pi and pi/4) with the rest of the class. The split moves sin, cos, tan, atan, atan2, asin and acos with those helpers and tables into one child with no state, N78 Trigs: the same code operation for operation (FastMath's sqrt is Math.sqrt, written in place), so every double the roots pin is the same; the review compared it with the original on 5 million calls per function without a difference. FastMath's seven public methods become one-line delegations. The helpers stay in FastMath for now: the hyperbolic functions and Gamma.gamma's reflection still call sin through the public method, and the private helpers go when FastMath's remaining code is split.",
+  "rationale": "UniformRealDistribution and UniformIntegerDistribution each keep their bounds in two fields and repeat the same few formulas inline. The split keeps the bounds, the class shapes and the range check of the quantile in the glue (the rewritten methods of the two classes) and moves the arithmetic on the bounds into one child with no state, N78 Uniforms. Results are the same bit for bit wherever the roots pin them. Changes, all where the roots leave the value open: the integer law counts u - l + 1, x - l and l + u in long, so a range of more than Integer.MAX_VALUE values (or bounds whose sum leaves int range) no longer gives a wrapped probability, cdf, mean or variance; the real mean is 0.5 * l + 0.5 * u where l + u overflows; the quantile is exactly l at p = 0 and u at p = 1 (the Javadoc's infimum); a NaN probability throws OutOfRangeException as the Javadoc says, and the density at NaN is NaN. The support bounds, the inclusive flags and isSupportConnected keep their code.",
   "glue": {
     "sources": [],
     "classes": [],
     "rewrites": {
-      "org.apache.commons.math3.util.FastMath": {
-        "public static double sin(double x)": "return Trigs.sin(x);",
-        "public static double cos(double x)": "return Trigs.cos(x);",
-        "public static double tan(double x)": "return Trigs.tan(x);",
-        "public static double atan(double x)": "return Trigs.atan(x);",
-        "public static double atan2(double y, double x)": "return Trigs.atan2(y, x);",
-        "public static double asin(double x)": "return Trigs.asin(x);",
-        "public static double acos(double x)": "return Trigs.acos(x);"
+      "org.apache.commons.math3.distribution.UniformRealDistribution": {
+        "public double density(double x)": "return Uniforms.densityR(lower, upper, x);",
+        "public double cumulativeProbability(double x)": "return Uniforms.cdfR(lower, upper, x);",
+        "public double inverseCumulativeProbability(final double p)": "if (!(p >= 0.0 && p <= 1.0)) {\n    throw new OutOfRangeException(p, 0, 1);\n}\nreturn Uniforms.quantileR(lower, upper, p);",
+        "public double getNumericalMean()": "return Uniforms.meanR(lower, upper);",
+        "public double getNumericalVariance()": "return Uniforms.varianceR(lower, upper);"
+      },
+      "org.apache.commons.math3.distribution.UniformIntegerDistribution": {
+        "public double probability(int x)": "return Uniforms.probabilityI(lower, upper, x);",
+        "public double cumulativeProbability(int x)": "return Uniforms.cdfI(lower, upper, x);",
+        "public double getNumericalMean()": "return Uniforms.meanI(lower, upper);",
+        "public double getNumericalVariance()": "return Uniforms.varianceI(lower, upper);"
       }
     }
   },
   "children": {
     "N78": {
       "interface": [
-        "org.apache.commons.math3.util.Trigs.sin(D)D",
-        "org.apache.commons.math3.util.Trigs.cos(D)D",
-        "org.apache.commons.math3.util.Trigs.tan(D)D",
-        "org.apache.commons.math3.util.Trigs.atan(D)D",
-        "org.apache.commons.math3.util.Trigs.atan2(DD)D",
-        "org.apache.commons.math3.util.Trigs.asin(D)D",
-        "org.apache.commons.math3.util.Trigs.acos(D)D"
+        "org.apache.commons.math3.distribution.Uniforms.densityR(DDD)D",
+        "org.apache.commons.math3.distribution.Uniforms.cdfR(DDD)D",
+        "org.apache.commons.math3.distribution.Uniforms.quantileR(DDD)D",
+        "org.apache.commons.math3.distribution.Uniforms.meanR(DD)D",
+        "org.apache.commons.math3.distribution.Uniforms.varianceR(DD)D",
+        "org.apache.commons.math3.distribution.Uniforms.probabilityI(III)D",
+        "org.apache.commons.math3.distribution.Uniforms.cdfI(III)D",
+        "org.apache.commons.math3.distribution.Uniforms.meanI(II)D",
+        "org.apache.commons.math3.distribution.Uniforms.varianceI(II)D"
       ],
       "owns": [
-        "the trigonometric arithmetic of FastMath and its tables"
+        "the arithmetic of the uniform laws on their bounds: density, mass, distribution function, quantile, mean, variance"
       ],
       "contract": {
-        "lean": "contracts/TrigsC.lean",
+        "lean": "contracts/Uniforms.lean",
         "depends": [
           "harvest/lean/Fraction.lean",
           "harvest/waves/W4/lean/Cx.lean",
           "harvest/waves/W5/lean/Stats.lean",
-          "harvest/waves/W60/lean/ExpoTables.lean",
-          "harvest/waves/W60/lean/Expo.lean",
-          "harvest/waves/W63/lean/Trig.lean"
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W90/lean/Unif.lean"
         ],
-        "cases": "contracts/trigs.cases.json"
+        "cases": "contracts/uniforms.cases.json"
       },
       "witness": {
         "kind": "direct",
         "sources": [
-          "witness/Trigs.java"
+          "witness/Uniforms.java"
         ],
         "classes": [
-          "org.apache.commons.math3.util.Trigs"
+          "org.apache.commons.math3.distribution.Uniforms"
         ]
       }
     }
   },
   "oracle": {
     "sources": [
-      "contracts/child/TrigsChildOracle.java",
-      "contracts/child/TrigRef.java"
+      "contracts/UniformsOracle.java"
     ],
-    "class": "examples.math3.w63.child.TrigsChildOracle"
+    "class": "examples.math3.w90.UniformsOracle"
   }
 }

@@ -1,0 +1,120 @@
+{
+ "kind": "split",
+ "rationale": "HelpFormatter is an 1,100-line class whose text layout is a web of protected, overridable methods (renderWrappedText calls findWrapPos, rtrim and createPadding through this), whose options table builds its left column inline, and whose usage line is spread over printUsage, appendOptionGroup and appendOption. The split moves the wrapping algorithm into N8 Wrap (wrap, wrapPos, pad, rtrim, pure functions of their arguments), the usage items into N9 Usage (items, group) and the left column of the table into N10 Table (prefix). The glue rewrites the four text methods to delegate to Wrap (renderWrappedText appends Wrap.wrap with the formatter's new line), renderOptions as two passes (left columns and their widest, then rows padded to it with the description wrapped under it), and printUsage(pw, width, app, options) as the syntax prefix, the application and Usage.items. The printing methods and the settings keep their code. Results are the same as the original's on every case the roots pin.",
+ "glue": {
+  "sources": [],
+  "classes": [],
+  "rewrites": {
+   "org.apache.commons.cli.HelpFormatter": {
+    "protected StringBuffer renderWrappedText(StringBuffer sb, int width,": "if (text == null) {\n    throw new NullPointerException(\"text\");\n}\nreturn sb.append(Wrap.wrap(text, width, nextLineTabStop, String.valueOf(getNewLine())));",
+    "protected int findWrapPos(String text, int width, int startPos)": "return Wrap.wrapPos(text, width, startPos);",
+    "protected String createPadding(int len)": "return Wrap.pad(len);",
+    "protected String rtrim(String s)": "return Wrap.rtrim(s);",
+    "protected StringBuffer renderOptions(StringBuffer sb, int width, Options options, int leftPad, int descPad)": "final String lpad = createPadding(leftPad);\nfinal String dpad = createPadding(descPad);\nfinal List<Option> optList = options.helpOptions();\nif (getOptionComparator() != null) {\n    Collections.sort(optList, getOptionComparator());\n}\n// the left column of every option, then the widest of them\nfinal List<String> left = new ArrayList<String>();\nint max = 0;\nfor (final Option option : optList) {\n    final String prefix = lpad + Table.prefix(option, getOptPrefix(), getLongOptPrefix(), getLongOptSeparator(), getArgName());\n    left.add(prefix);\n    max = Math.max(max, prefix.length());\n}\n// each row: the column padded to the widest, the description wrapped under the description column\nfor (int i = 0; i < optList.size(); i++) {\n    final StringBuilder row = new StringBuilder(left.get(i));\n    if (row.length() < max) {\n        row.append(createPadding(max - row.length()));\n    }\n    row.append(dpad);\n    if (optList.get(i).getDescription() != null) {\n        row.append(optList.get(i).getDescription());\n    }\n    renderWrappedText(sb, width, max + descPad, row.toString());\n    if (i + 1 < optList.size()) {\n        sb.append(getNewLine());\n    }\n}\nreturn sb;",
+    "public void printUsage(PrintWriter pw, int width, String app, Options options)": "final String line = new StringBuilder(getSyntaxPrefix()).append(app).append(' ')\n        .append(Usage.items(options, getOptionComparator(), getArgName(), getLongOptSeparator())).toString();\nprintWrapped(pw, width, line.indexOf(' ') + 1, line);"
+   }
+  }
+ },
+ "children": {
+  "N8": {
+   "interface": [
+    "org.apache.commons.cli.Wrap.wrap(Ljava/lang/String;IILjava/lang/String;)Ljava/lang/String;",
+    "org.apache.commons.cli.Wrap.wrapPos(Ljava/lang/String;II)I",
+    "org.apache.commons.cli.Wrap.pad(I)Ljava/lang/String;",
+    "org.apache.commons.cli.Wrap.rtrim(Ljava/lang/String;)Ljava/lang/String;"
+   ],
+   "owns": [
+    "wrapping text at a width: break positions, indentation, padding, trimming"
+   ],
+   "contract": {
+    "lean": "contracts/Wrap.lean",
+    "depends": [
+     "harvest/lean/Cli.lean"
+    ],
+    "cases": "contracts/wrap.cases.json"
+   },
+   "witness": {
+    "kind": "direct",
+    "sources": [
+     "witness/Wrap.java"
+    ],
+    "classes": [
+     "org.apache.commons.cli.Wrap"
+    ]
+   },
+   "concerns": [
+    "io:filesystem",
+    "io:stderr",
+    "network:java.net.URL.<init>"
+   ]
+  },
+  "N9": {
+   "interface": [
+    "org.apache.commons.cli.Usage.items(Lorg/apache/commons/cli/Options;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "org.apache.commons.cli.Usage.group(Lorg/apache/commons/cli/OptionGroup;Ljava/util/Comparator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+   ],
+   "owns": [
+    "the items of a usage line: options and groups in order"
+   ],
+   "contract": {
+    "lean": "contracts/Usage.lean",
+    "depends": [
+     "harvest/lean/Cli.lean",
+     "harvest/waves/W2/lean/Help.lean"
+    ],
+    "cases": "contracts/usage.cases.json"
+   },
+   "witness": {
+    "kind": "direct",
+    "sources": [
+     "witness/Usage.java"
+    ],
+    "classes": [
+     "org.apache.commons.cli.Usage"
+    ]
+   },
+   "concerns": [
+    "io:filesystem",
+    "io:stderr",
+    "network:java.net.URL.<init>"
+   ]
+  },
+  "N10": {
+   "interface": [
+    "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+   ],
+   "owns": [
+    "the left column of the options table"
+   ],
+   "contract": {
+    "lean": "contracts/Table.lean",
+    "depends": [
+     "harvest/lean/Cli.lean"
+    ],
+    "cases": "contracts/table.cases.json"
+   },
+   "witness": {
+    "kind": "direct",
+    "sources": [
+     "witness/Table.java"
+    ],
+    "classes": [
+     "org.apache.commons.cli.Table"
+    ]
+   },
+   "concerns": [
+    "io:filesystem",
+    "io:stderr",
+    "network:java.net.URL.<init>"
+   ]
+  }
+ },
+ "oracle": {
+  "sources": [
+   "contracts/HelpSplitOracle.java",
+   "contracts/Recipes.java",
+   "contracts/Show.java"
+  ],
+  "class": "examples.cli.n7.HelpSplitOracle"
+ }
+}

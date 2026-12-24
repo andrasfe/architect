@@ -1,0 +1,1190 @@
+{
+ "_doc": "Cases for N2 (Patterns), written out: every printable ASCII character, a non-ASCII letter, NUL and U+FFFF.",
+ "domain": {
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0020"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0021"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0021"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0022"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0022"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0023"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0023"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0024"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0024"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0025"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0025"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0026"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0026"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0027"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0027"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0028"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0028"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0029"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0029"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C002a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C002a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C002b"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C002b"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C002c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C002c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C002e"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C002e"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C002f"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C002f"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0030"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0030"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0031"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0031"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0032"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0032"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0033"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0033"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0034"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0034"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0035"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0035"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0036"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0036"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0037"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0037"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0038"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0038"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0039"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0039"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C003a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C003a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C003b"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C003b"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C003c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C003c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C003d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C003e"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C003e"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C003f"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C003f"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0040"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0040"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0041"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0041"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0042"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0042"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0043"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0043"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0044"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0045"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0045"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0046"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0046"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0047"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0047"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0048"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0048"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0049"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0049"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C004a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C004a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C004b"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C004b"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C004c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C004c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C004d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C004d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C004e"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C004e"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C004f"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C004f"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0050"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0050"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0051"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0051"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0052"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0052"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0053"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0053"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0054"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0054"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0055"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0055"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0056"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0056"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0057"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0057"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0058"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0058"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0059"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0059"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C005a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C005a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C005b"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C005b"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C005c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C005c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C005d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C005d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C005e"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C005e"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C005f"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C005f"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0060"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0060"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0063"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0063"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0064"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0064"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0065"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0065"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0066"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0066"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0068"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0068"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0069"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0069"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C006a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C006a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C006b"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C006b"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C006c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C006c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C006d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C006d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C006e"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C006e"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C006f"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C006f"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0070"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0070"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0071"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0071"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0072"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0072"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0073"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0073"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0074"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0074"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0075"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0075"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0076"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0076"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0077"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0077"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0079"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0079"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C007a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C007a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C007b"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C007b"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C007c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C007c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C007d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C007d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C007e"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C007e"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C00e9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C00e9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "C0000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "C0000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.valueClass(C)Ljava/lang/Class;",
+   "args": [
+    "Cffff"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Patterns.isCode(C)Z",
+   "args": [
+    "Cffff"
+   ]
+  }
+ ],
+ "samples_per_entry": 0,
+ "entries": []
+}

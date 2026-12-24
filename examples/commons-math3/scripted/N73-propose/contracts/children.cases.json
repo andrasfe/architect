@@ -1,0 +1,2225 @@
+{
+ "_doc": "Cases for N74 (Squarings): square double[][] from 1x1 to 4x4 holding zeros of both signs, NaN, infinities, subnormals and random reals; every p from 0 to 19, powers of two and their neighbours, and Integer.MAX_VALUE; fill into matrices of the same shape. Calls outside the preconditions are drawn too and not run (null, empty, ragged or non-square arrays, p < 0, fill into another shape or null).",
+ "domain": {
+  "doubles": [
+   "0.0"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I65536"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "V[D{VD{D3ff0000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "V[D{VD{D3ff0000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "V[D{VD{D3ff0000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "V[D{VD{D3ff0000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I65536"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D4000000000000000}}",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "V[D{VD{D4000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "V[D{VD{D4000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "V[D{VD{D4000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "V[D{VD{D4000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I65536"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "V[D{VD{D7ff8000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "V[D{VD{D7ff8000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "V[D{VD{D7ff8000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "V[D{VD{D7ff8000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I65536"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D8000000000000000}}",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "V[D{VD{D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "V[D{VD{D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "V[D{VD{D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "V[D{VD{D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I65536"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I65536"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I65536"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I65536"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I65536"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I65536"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.8531466903953369,0.1887238582724753,0.9788939235548184,-0.31203169079243565;0.08794858485146739,-0.25131913562220887,0.47920496341231167,0.37092763164172804;0.1974549908787,0.9521627573684557,0.40583116852207146,-0.314340722076323;-0.24010228897073405,0.2672760341622098,0.3840317846476238,-0.5560074529758805",
+    "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}"
+   ]
+  }
+ ],
+ "samples_per_entry": 400,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+   "args": [
+    {
+     "one_of": [
+      "V[D{VD{D3ff0000000000000}}",
+      "V[D{VD{D4000000000000000}}",
+      "V[D{VD{D7ff8000000000000}}",
+      "V[D{VD{D8000000000000000}}",
+      "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+      "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+      "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+      "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+      "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+      "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+      "N",
+      "V[D{}",
+      "V[D{VD{}}",
+      "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D3ff0000000000000}}",
+      "V[D{N}",
+      "V[D{VD{D3ff0000000000000,D4000000000000000}}"
+     ]
+    },
+    {
+     "one_of": [
+      "I-1",
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I5",
+      "I8",
+      "I17",
+      "I100",
+      "I2147483647"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    {
+     "one_of": [
+      "Xm:1.0",
+      "Xm:2.0",
+      "Xm:NaN",
+      "Xm:-0.0",
+      "Xm:0.1,0.2;0.3,0.4",
+      "Xm:1.0,1.0;1.0,0.0",
+      "Xm:NaN,1.0;Infinity,-0.0",
+      "Xm:1e-300,5e-324;1e+300,-1.0",
+      "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+      "Xm:-0.8531466903953369,0.1887238582724753,0.9788939235548184,-0.31203169079243565;0.08794858485146739,-0.25131913562220887,0.47920496341231167,0.37092763164172804;0.1974549908787,0.9521627573684557,0.40583116852207146,-0.314340722076323;-0.24010228897073405,0.2672760341622098,0.3840317846476238,-0.5560074529758805",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "V[D{VD{D3ff0000000000000}}",
+      "V[D{VD{D4000000000000000}}",
+      "V[D{VD{D7ff8000000000000}}",
+      "V[D{VD{D8000000000000000}}",
+      "V[D{VD{D3fb999999999999a,D3fc999999999999a},VD{D3fd3333333333333,D3fd999999999999a}}",
+      "V[D{VD{D3ff0000000000000,D3ff0000000000000},VD{D3ff0000000000000,D0}}",
+      "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+      "V[D{VD{D1a56e1fc2f8f359,D1},VD{D7e37e43c8800759c,Dbff0000000000000}}",
+      "V[D{VD{D3fb999999999999a,D3fc999999999999a,D3fd3333333333333},VD{D3fd999999999999a,D3fe0000000000000,D3fe3333333333333},VD{D3fe6666666666666,D3fe999999999999a,D3feccccccccccccd}}",
+      "V[D{VD{Dbfeb4cfa49be0916,D3fc8281a77a0ab10,D3fef5319597d7966,Dbfd3f853c4d138dc},VD{D3fb683cc67aaa1f0,Dbfd0159cdb16cedc,D3fdeab4b4b7bf3cc,D3fd7bd473fc55f8c},VD{D3fc946348420c470,D3fee781e07ebbc02,D3fd9f9234b1ffc18,Dbfd41e288c479af4},VD{Dbfcebbabfb697a48,D3fd11b0cf06ecd20,D3fd893fa0cebe864,Dbfe1cad0245ba324}}",
+      "N",
+      "V[D{}",
+      "V[D{VD{}}",
+      "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D3ff0000000000000}}",
+      "V[D{N}",
+      "V[D{VD{D3ff0000000000000,D4000000000000000}}"
+     ]
+    }
+   ]
+  }
+ ]
+}

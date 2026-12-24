@@ -22,22 +22,44 @@ approved what in `roots.lock` and `runlog.jsonl`; nobody signs anything. Read th
 | exit | meaning | what you do |
 |---|---|---|
 | 0 | a step was done, or nothing is left | `next` again |
-| 10 | a creative step is needed at a node | write it in `nodes/<id>/work/` (AGENTS.md), then `submit` |
+| 10 | a creative step is needed at a node, or `improve`: the target's goals are not met yet | write it in `nodes/<id>/work/` (AGENTS.md), then `submit`; for `improve`, start a round (`reopen` a leaf or `revisit --goal` a split, AGENTS.md) |
 | 11 | only on a run that opted into a person's sign-off (`human_gate` in `run.json`) | stop; tell the person what `next` printed. Never sign for them |
-| 12 | a node's budget is spent | stop; report what the run reached |
+| 12 | a node's budget is spent, or `plateau`: improvement rounds stopped paying off | stop; report what the run reached and the unmet goals |
 | 20 | a gate rejected your work (state unchanged) | read the reasons (`--json`, and `nodes/<id>/work/check.json`), fix, `submit` again |
-| 1 | an error (tool missing, broken file, roots changed after split work began) | report it; do not work around it |
+| 1 | an error (tool missing, broken file, roots changed after split work began) | report it; do not work around it. A run that uses jvm2lean's model on a machine without it: run `scripts/setup-jvm2lean.sh` and `. ~/.cache/architect-jvm2lean/env.sh` |
 
 To widen the system, write a wave and run `architect grow <wave-dir>` (AGENTS.md): it adds
 boundary entries and root statements, and a new open node for them. Never edit
 `boundary.json` or `harvest/` by hand.
 
+jvm2lean's model gate (G2) is part of every step once a run uses it: `architect evidence`
+(done by `run` wherever `architect capabilities` says the model gate runs) enables it and
+raises grades in place; it never lowers one. Set it up with `scripts/setup-jvm2lean.sh`.
+
 `architect check <node>` runs the same gates as `submit` without changing anything: use it
 while you iterate. `architect scan <node>` lists the concerns in the old code under a node
 (shared state, reflection, effects, network) that a split has to account for.
 `architect explain <node>` locates the contract an end-to-end failure points to.
+`architect target FILE` adopts the run's target design (modules, budgets; DESIGN.md §17): write
+one right after the harvest. From then on gate **target** holds every step to it, and the run is
+done only when its goals are met. `architect audit` shows every goal; `architect candidates <node>`
+computes what a split of a node is chosen from (entry clusters, shared code and state, clones).
+Once `done`, `architect assemble OUT` writes the clean standalone tree and `architect check-tree OUT`
+checks it against the original (the original's suite, perturbed cases, root adequacy);
+`architect report OUT` writes the numbers a tree's docs may cite. check-tree also replays the calls
+the original's tests make, measures the tree's coverage and, with `tree_mutants`, mutates it;
+`architect children <node>` checks the calls a split's glue really makes at its children
+(DESIGN.md §17.15). `architect tests OUT` writes the run's root and leaf-contract cases into the
+tree as its own JUnit tests (§17.16).
+`architect adequacy` runs seeded mutants of the original against the root cases and reports
+which ones the roots miss (read-only): add cases or tighten oracles where they survive.
+`architect scaffold DIR --classes ...` writes the mechanical part of a new wave; with `--recorded`
+it writes a whole wave whose root's cases are the calls the original's tests make (§17.17).
 `architect status` shows the tree and grades; `architect capabilities` shows which jvm2lean
-features this machine and pin have.
+features this machine and pin have. `architect metrics` reports the architecture rules and the
+CK metrics of the current hybrid against the original (CI attaches it to every pull request);
+the same rules, and a ratchet that new structure never gets costlier, are a gate of every
+`submit` (AGENTS.md, gate **architecture**).
 
 ## Rules
 
@@ -79,6 +101,10 @@ features this machine and pin have.
   and name every node whose contract the failing call passed through. architect then
   withdraws the split of their lowest common decomposed ancestor. It does not yet check §14.3's step "the ancestor's own contract
   allows the fix"; if that fails, the repeated climb is refused.
+* New code may call **settled entries** (static boundary entries of finished, frozen parts of
+  the tree, listed by `next` under `callable`), e.g. `FastMath.exp` once FastMath is done:
+  call them, never copy their code. A climb that would put old code back under such a call
+  is refused until it names the callers too (DESIGN.md §5.2a).
 * Lessons: `{"kind": "ban-contract", "nodes": ["N2"], "why": "..."}` bans that contract, by
   content, from every later split of the target. `{"kind": "same-child", "members": [...]}`
   keeps the named concerns (as listed under `owns`) in one child. Both are checked

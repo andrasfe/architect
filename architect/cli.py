@@ -19,7 +19,7 @@ import shutil
 import sys
 import tempfile
 
-from architect import canon, explain, jvm2lean, machine, verify
+from architect import architecture, canon, explain, jvm2lean, machine, verify
 from architect.state import Run
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -62,19 +62,30 @@ def _human_action(a):
         return f"grew the run by {', '.join(a['roots'])}" + (f"; new open node {a['node']}" if a.get("node") else "")
     if act == "approved":
         return f"roots approved automatically by architect (digest {a['approval']['digest'][:12]})"
+    if act == "evidence":
+        return f"next: gather jvm2lean's evidence ({a['why']}); `architect run` or `architect evidence` does it"
     if act == "error":
         return "stopped: " + a["why"]
     if act == "done":
         return "done: " + a["why"]
     if act == "budget":
         return f"stopped: the budget of {', '.join(a['nodes'])} is spent"
+    if act in ("improve", "plateau"):
+        lines = [("next: improve the design toward its target" if act == "improve" else "stopped at a plateau")
+                 + f" ({a['why']})"]
+        for g in a["unmet"]:
+            lines.append(f"  {g['goal']}: {g['value']} (budget {g['budget']})" +
+                         (f"  e.g. {', '.join(map(str, g['detail'][:3]))}" if g["detail"] else ""))
+        if act == "improve":
+            lines.append(f"  {a['how']}")
+        return "\n".join(lines)
     return _short(a)
 
 
 def cmd_next(run, args):
     a = machine.decide(run)
     code = machine.EXIT[{"work": "await-proposal"}.get(a["action"], a["action"]) if a["action"] in
-                        ("work", "await-human", "budget", "done", "error") else "ok"]
+                        ("work", "await-human", "budget", "done", "error", "improve", "plateau") else "ok"]
     return _out(args, a, _human_action(a), code)
 
 
@@ -199,9 +210,10 @@ def cmd_grow(run, args):
 
 
 def cmd_revisit(run, args):
-    r = machine.revisit(run, args.node, args.why)
-    _commit(run, args, f"architect: revisit {args.node} for cost")
-    return _out(args, r, f"withdrew the split of {args.node} ({', '.join(r['withdrawn']) or 'no children'}) for cost; "
+    r = machine.revisit(run, args.node, args.why, args.goal)
+    why = f"toward goal {args.goal}" if args.goal else "for cost"
+    _commit(run, args, f"architect: revisit {args.node} {why}")
+    return _out(args, r, f"withdrew the split of {args.node} ({', '.join(r['withdrawn']) or 'no children'}) {why}; "
                          f"it is a nogood there now; hybrid {r['hybrid']}", 0)
 
 
@@ -224,10 +236,18 @@ def cmd_run(run, args):
         if not args.json:
             print("·", _short({k: v for k, v in r.items() if k not in ("contract", "lessons", "interface", "impl")}, 300))
     results, key = machine.run_loop(run, args.max_steps, show)
-    if any(r.get("result") in ("harvested", "approved", "extended", "frozen", "leaf") for r in results):
+    if any(r.get("result") in ("harvested", "approved", "extended", "frozen", "leaf", "evidence") for r in results):
         _commit(run, args, f"architect run: {len(results)} step(s)")
     last = results[-1] if results else {}
     return _out(args, {"steps": results, "stopped": key}, _human_action(last) if "action" in last else f"stopped: {key}", machine.EXIT[key])
+
+
+def cmd_evidence(run, args):
+    r = machine.evidence(run, args.gates.split(",") if args.gates else None, args.model_slice)
+    _commit(run, args, f"architect evidence: {', '.join(r['gates'])}")
+    up = "\n  ".join(f"{k}: {a} -> {b}" for k, (a, b) in sorted(r["raised"].items()))
+    return _out(args, r, f"jvm2lean gates in use: {', '.join(r['gates'])}; hybrid {r['hybrid']}; "
+                         f"{len(r['raised'])} grade(s) raised" + (f"\n  {up}" if up else ""), 0)
 
 
 def cmd_capabilities(run, args):
@@ -237,11 +257,237 @@ def cmd_capabilities(run, args):
     for n, c in caps.items():
         iss = f"  {jvm2lean.ISSUES}{c['issue']}" if c["issue"] else ""
         lines.append(f"  {'yes' if c['ok'] else 'no ':3} {n:22} {c['why']}{iss}")
-    lines.append("gates:")
+    lines.append("gates (what DESIGN.md asks of jvm2lean):")
     for g, (ok, missing) in gates_.items():
         lines.append(f"  {'available' if ok else 'unverified':10} {g}" + (f"  (missing: {', '.join(missing)})" if missing else ""))
-    return _out(args, {"capabilities": caps, "gates": {g: {"available": ok, "missing": m} for g, (ok, m) in gates_.items()}},
+    wired = {g: jvm2lean.wired_status(g) for g in jvm2lean.wired_gates()}
+    lines.append("wired in architect (run by every step of a run that enabled them with `architect evidence`):")
+    for g, (ok, missing) in wired.items():
+        lines.append(f"  {'runs here' if ok else 'missing':10} {g}" + (f"  (missing: {', '.join(missing)})" if missing else ""))
+    if run is not None:
+        lines.append(f"this run uses: {', '.join(machine.enabled(run)) or 'none yet'}")
+    return _out(args, {"capabilities": caps, "gates": {g: {"available": ok, "missing": m} for g, (ok, m) in gates_.items()},
+                       "wired": {g: {"available": ok, "missing": m} for g, (ok, m) in wired.items()},
+                       "enabled": machine.enabled(run) if run is not None else None},
                 "\n".join(lines), 0)
+
+
+def cmd_metrics(run, args):
+    """Architecture rules and metrics of the current hybrid against the original
+    (architecture.py): what CI attaches to every pull request."""
+    tree = run.tree()
+    if not tree or not run.boundary():
+        return _out(args, {"result": "nothing", "why": "no tree yet"}, "nothing to measure yet: no tree", 0)
+    ins = machine.inputs(run)
+    classes = machine.build(run, ins, tree)[0] if tree["nodes"] else None
+    rep = architecture.report(run.cache, ins["classes"], classes, tree, run.boundary()["entries"],
+                              machine.recompiled(run, ins))
+    title = args.title or os.path.basename(os.path.abspath(run.dir))
+    md = architecture.markdown(rep, title)
+    if args.markdown:
+        with open(args.markdown, "a", encoding="utf-8") as f:
+            f.write(md + "\n")
+    if args.out:
+        canon.dump(args.out, rep)
+    code = 20 if rep["rules"] else 0
+    return _out(args, {"summary": rep["summary"], "rules": rep["rules"], "nodes": rep["nodes"]}, md, code)
+
+
+def cmd_target(run, args):
+    """§17.1: adopt a target design (checked, defaults filled in, only ever stricter)."""
+    r = machine.adopt_target(run, os.path.abspath(args.file))
+    _commit(run, args, f"architect: adopt target {r['file']}")
+    return _out(args, r, f"adopted {r['file']}" + (f" (the {r['inherited_roots']} roots approved before it are "
+                                                     "not held to its spec goals)" if r["inherited_roots"] else ""), 0)
+
+
+def cmd_reopen(run, args):
+    """§17.3: reopen a leaf for a round of improvement toward an unmet goal."""
+    r = machine.reopen(run, args.node, args.goal, args.veto)
+    why = f"goal {args.goal}" if args.goal else f"veto: {args.veto}"
+    _commit(run, args, f"architect: reopen {args.node} ({why})")
+    return _out(args, r, f"reopened {args.node} ({why}): it is open again; implement or split it", 0)
+
+
+def cmd_audit(run, args):
+    """§17: every goal of the target design on the current hybrid, read-only."""
+    if not run.roots() or not run.tree():
+        return _out(args, {"result": "nothing", "why": "no roots yet"}, "nothing to audit yet: harvest first", 0)
+    a = machine.audit(run)
+    lines = [f"target: {a['target']}   gap: {a['gap']}", "", "| goal | now | budget | |", "|---|---:|---:|---|"]
+    for g in a["goals"]:
+        lines.append(f"| {g['goal']} | {g['value']} | {'-' if g['budget'] is None else g['budget']} | "
+                     f"{'met' if g['met'] else 'UNMET'} |")
+    if a["measures"]:
+        o, n = a["measures"]["original"], a["measures"]["now"]
+        lines += ["", "| measure | original | now |", "|---|---:|---:|"]
+        lines += [f"| {k} | {o[k]} | {n[k]} |" for k in sorted(o)]
+    if a.get("since_first_round"):
+        lines += ["", f"trade-offs over {len(a['rounds'])} improvement round(s):", "",
+                  "| goal | at the first round | now |", "|---|---:|---:|"]
+        lines += [f"| {k} | {v[0]} | {v[1]} |" for k, v in sorted(a["since_first_round"].items())]
+    lines += ["", f"spec goals cover {a['spec_covers']} of {a['boundary_entries']} entries"]
+    for g in a["goals"]:
+        if not g["met"] and g["detail"]:
+            lines += ["", f"{g['goal']}:"] + [f"- {x}" for x in g["detail"][:10]] + \
+                ([f"- ... and {g['more']} more"] if g["more"] else [])
+    md = "\n".join(lines) + "\n"
+    if args.markdown:
+        with open(args.markdown, "a", encoding="utf-8") as f:
+            f.write(f"### Target: {args.title or os.path.basename(os.path.abspath(run.dir))}\n\n" + md + "\n")
+    if args.out:
+        canon.dump(args.out, a)
+    return _out(args, {k: v for k, v in a.items() if k != "entries"}, md, 20 if a["unmet"] else 0)
+
+
+def cmd_candidates(run, args):
+    """§17.4: candidate splits of a node, computed from the code (advice, not a gate)."""
+    from architect import candidates
+    ins = machine.inputs(run)
+    tree = run.tree()
+    if not tree or args.node not in tree["nodes"]:
+        return _out(args, {"result": "rejected", "gate": "state", "explanation": f"no node {args.node}"},
+                    f"no node {args.node}", 20)
+    classes = machine.build(run, ins, tree)[0]
+    r = candidates.analyse(run.cache, ins["classes"], classes, tree, args.node, machine.recompiled(run, ins),
+                           args.threshold)
+    lines = [f"{args.node}: {r['entries']} entries; kernel (code most of them run): {r['kernel']['methods']} methods, "
+             f"cc {r['kernel']['cc']}, in {', '.join(c.split('.')[-1] for c in r['kernel']['classes'])}"]
+    small = [c for c in r["clusters"] if c["trivial"]]
+    if small:
+        lines.append(f"  {len(small)} trivial clusters (complexity 2 or less, e.g. accessors): "
+                     + ", ".join(c["id"] for c in small))
+    for c in r["clusters"]:
+        if c["trivial"]:
+            continue
+        lines.append(f"  {c['id']}: {len(c['entries'])} entries, {c['methods']} methods, cc {c['cc']}, classes "
+                     f"{', '.join(x.split('.')[-1] for x in c['classes'][:8])}"
+                     + (f"; writes {', '.join(c['writes_static'][:4])}" if c["writes_static"] else "")
+                     + (f"; shares state with {', '.join(c['shares_state_with'])}" if c["shares_state_with"] else ""))
+        lines += [f"      {e}" for e in c["entries"][:6]] + ([f"      ... {len(c['entries']) - 6} more"] if len(c["entries"]) > 6 else [])
+    if r["clones"]:
+        lines.append(f"  clone groups: " + "; ".join(" = ".join(g) for g in r["clones"][:5]))
+    lines.append("  " + r["how"])
+    return _out(args, r, "\n".join(lines), 0)
+
+
+def cmd_assemble(run, args):
+    """§17.8: the clean standalone tree of a finished run (dead code pruned, reproducible)."""
+    from architect import assemble
+    r = assemble.assemble(run, os.path.abspath(args.out), check=args.check)
+    if args.check:
+        return _out(args, r, "the tree is what the run assembles" if r["result"] == "same" else
+                    "the tree differs from what the run assembles:\n  " + "\n  ".join(r["differences"][:20]),
+                    0 if r["result"] == "same" else 20)
+    return _out(args, r, f"assembled {args.out}: {r['files']['original']} original, {r['files']['rewritten']} rewritten, {r['files'].get('replaced', 0)} replaced by in-place leaves, "
+                         f"{r['files']['new']} new files; removed {r['removed_methods']} dead methods and "
+                         f"{r['removed_classes']} dead classes" + (f"; {len(r['kept_dead'])} dead methods could not be "
+                                                                    "removed safely" if r["kept_dead"] else ""), 0)
+
+
+def cmd_children(run, args):
+    """§17.15: each child's contract oracle on the calls the node's glue really makes at it."""
+    from architect import children
+    tree = run.tree()
+    n = tree["nodes"].get(args.node)
+    if not n or n["status"] != "frozen":
+        return _out(args, {"result": "error", "error": f"{args.node} is not a frozen split"},
+                    f"{args.node} is not a frozen split", 1)
+    ins = machine.inputs(run)
+    classes, _ = machine.build(run, ins, tree)
+    r = children.check(run, ins, tree, args.node, classes)
+    lines = []
+    for kid, v in r["children"].items():
+        lines.append(f"{kid}: {v['cases']} recorded calls; ok {v['ok']}, left open {v['free']}, outside the contract "
+                     f"{v['pre_count']}, refuted {v['refuted_count']}, not judged {v['unjudged']}"
+                     + (f"; not replayable: {sum(v['dropped'].values())}" if v["dropped"] else ""))
+    return _out(args, dict(r, result=r["status"]), "\n".join(lines), 0 if r["status"] == "pass" else 20)
+
+
+def cmd_adequacy(run, args):
+    """§17.9: seeded source mutants of the original against the root cases and oracles."""
+    from architect import adequacy
+    r = adequacy.run(run, args.limit, args.probe)
+    if args.out:
+        canon.dump(os.path.abspath(args.out), r)
+    k = r["counts"]
+    pct = (lambda x: "n/a" if x is None else f"{100 * x:.1f}%")
+    lines = [f"{r['sampled']} of {r['sites']} mutation sites sampled: {r['viable']} viable, "
+             f"{k['stillborn']} stillborn, {k['excluded']} excluded",
+             f"killed {k['killed-by-oracle'] + k['killed-by-comparison']} ({pct(r['kill_rate'])}): "
+             f"{k['killed-by-oracle']} by the root oracles ({pct(r['oracle_kill_rate'])}), "
+             f"{k['killed-by-comparison']} only by the comparison with the original; {k['survived']} survived"
+             + (f"; {k['killed-by-probe']} more told apart by perturbed cases (not equivalent: add those inputs)"
+                if args.probe else "")]
+    lines += [f"  probe: {m['file']}:{m['line']} {m['from']} -> {m['to']}   e.g. {m['example'][0]['entry'].split('.')[-1].split('(')[0]}"
+              f"{m['example'][0]['args']}" for m in r["probe_killed"][:20]]
+    lines += [f"  survived: {m['file']}:{m['line']} {m['from']} -> {m['to']}   {m['code']}" for m in r["survivors"][:40]]
+    return _out(args, r, "\n".join(lines), 0)
+
+
+def cmd_scaffold(run, args):
+    """§17.10: the mechanical part of a wave from the original's bytecode and Javadoc."""
+    from architect import scaffold
+    if not args.classes:
+        raise machine.Rejected("syntax", "scaffold needs --classes")
+    if args.recorded:
+        r = scaffold.recorded(run, args.classes.split(","), os.path.abspath(args.out), args.name, args.root, args.evidence,
+                              args.force, args.target)
+        return _out(args, r, f"scaffolded {r['dir']}: root {r['root']} on {r['entries']} entries, {r['cases']} recorded "
+                             f"cases ({r['scripts']} scripts) from {r['calls']} calls the original's tests make; left out "
+                             f"{r['left_out'] or 'none'}; {len(r['not_called'])} new entries no test calls left out; {r['evidence']} evidence (gate: {r['evidence_check']}). "
+                             "Nothing to write: `grow` it.", 0 if r["evidence_check"] == "pass" else 20)
+    r = scaffold.scaffold(run, args.classes.split(","), os.path.abspath(args.out), args.name, args.root, args.evidence,
+                          args.force)
+    return _out(args, r, f"scaffolded {r['dir']}: {r['entries']} entries, {r['types']} types, {r['exceptions']} "
+                         f"exceptions, roots {', '.join(r['roots'])}, {r['evidence']} Javadoc evidence "
+                         f"(gate: {r['evidence_check']}); {len(r['without_javadoc'])} entries without Javadoc. "
+                         "Write the statements, oracle and cases (scaffold.json lists hints), then `grow`.", 0)
+
+
+def cmd_report(run, args):
+    """§17.11: check-tree's result written into the tree as REPORT.md and report.json."""
+    from architect import assemble
+    r = assemble.report(run, os.path.abspath(args.dir), args.target, args.check)
+    if args.check:
+        ok = r["result"] == "same" and r["check"] == "pass"
+        return _out(args, r, ("the report is current" if r["result"] == "same" else
+                              "the report differs from a fresh check: " + ", ".join(r["differences"])
+                              + ("\n" + r["diff"] if r.get("diff") else ""))
+                    + f"; the tree's check: {r['check']}", 0 if ok else 20)
+    return _out(args, r, f"wrote {', '.join(r['files'])}: check {r['check']}" +
+                "".join(f"\n  {p}" for p in r["problems"]), 0 if r["check"] == "pass" else 20)
+
+
+def cmd_tests(run, args):
+    """§17.16: the run's cases written into a tree as its own tests (src/test-contracts)."""
+    from architect import contracttests
+    r = contracttests.tests(run, os.path.abspath(args.dir), check=args.check, target_file=args.target)
+    absent = sum(1 for g in r["groups"] if g["entries_absent"])
+    return _out(args, r, (f"{contracttests.DIR} is what the run generates; " if args.check else f"wrote {contracttests.DIR}: ")
+                + f"{len(r['groups'])} groups, {r['cases']} cases ({r['left_out']} left out: {absent} group(s) name entries "
+                f"the tree does not have); runner {r['runner']}; JUnit: {r['junit']}", 0)
+
+
+def cmd_check_tree(run, args):
+    """§17.8: hold a standalone tree to what the run proved of its hybrids."""
+    from architect import assemble
+    r = assemble.check_tree(run, os.path.abspath(args.dir), args.target)
+    c = r["compare_with_original"]
+    o, n = r["measures"]["original"], r["measures"]["tree"]
+    lines = [f"{'PASS' if r['result'] == 'pass' else 'FAIL'}: {len(r['roots'])} roots, {c['cases']} cases, "
+             f"{c['differences']} differences from the original ({c['free']} left open)"]
+    lines += [f"  {p}" for p in r["problems"]]
+    su, df = r["suite"], r["differential"]
+    lines.append(f"  original suite: " + (f"{su['passing_on_tree']} of {su['passing_on_original']} tests that pass on the "
+                                         f"original pass on the tree" if su["status"] in ("pass", "fail") else su["why"]))
+    lines.append(f"  differential: {df['variants']} perturbed cases, {df.get('differences', 0)} differences, "
+                 f"{df.get('outside', 0)} outside the roots' domain, {df.get('free', 0)} left open")
+    if r["adequacy"]:
+        a = r["adequacy"]
+        lines.append(f"  roots catch {a['kill_rate']} of {a['viable']} mutants ({a['oracle_kill_rate']} by oracles alone)")
+    lines += ["", "| measure | original | tree |", "|---|---:|---:|"] + [f"| {k} | {o[k]} | {n[k]} |" for k in sorted(o)]
+    return _out(args, r, "\n".join(lines), 0 if r["result"] == "pass" else 20)
 
 
 def _commit(run, args, msg):
@@ -378,6 +624,60 @@ def main(argv=None):
     s = sub.add_parser("revisit", help="§14.5: withdraw a frozen split for cost; it becomes a nogood (revisit budget)")
     s.add_argument("node")
     s.add_argument("--why", required=True)
+    s.add_argument("--goal", help="§17.3: a round of improvement toward this unmet goal of the target (target's rounds)")
+    s = sub.add_parser("target", help="§17.1: adopt a target design (modules, budgets, exceptions); only ever stricter")
+    s.add_argument("file")
+    s = sub.add_parser("reopen", help="§17.3: reopen a leaf for a round of improvement toward an unmet goal, or "
+                                      "(--veto) because a design review rejected its code (§17.13)")
+    s.add_argument("node")
+    s.add_argument("--goal")
+    s.add_argument("--veto", metavar="WHY", help="a design review rejected this leaf although its numbers passed: "
+                                                 "its code may not come back, the next step is held to the round start")
+    s = sub.add_parser("candidates", help="§17.4: candidate splits of a node from the code: kernel, entry clusters, "
+                                          "shared state, clones (advice for propose)")
+    s.add_argument("node")
+    s.add_argument("--threshold", type=float, default=0.3, help="similarity at which entry groups merge (default 0.3)")
+    s = sub.add_parser("assemble", help="§17.8: write the finished run as a clean standalone source tree (dead "
+                                        "code pruned, reproducible); --check compares an existing tree with it")
+    s.add_argument("out")
+    s.add_argument("--check", action="store_true")
+    s = sub.add_parser("check-tree", help="§17.8: compile a standalone tree alone and hold it to the run's roots, the "
+                                          "original's API and hooks, and no dead code")
+    s.add_argument("dir")
+    s.add_argument("--target", help="hold the tree to this target file (no looser than the adopted one)")
+    s = sub.add_parser("report", help="§17.11: write check-tree's result into a tree as REPORT.md and report.json; "
+                                      "--check fails if they are not current")
+    s.add_argument("dir")
+    s.add_argument("--target", help="hold the tree to this target file (no looser than the adopted one)")
+    s.add_argument("--check", action="store_true")
+    s = sub.add_parser("tests", help="§17.16: write the run's root and leaf-contract cases into a tree as plain "
+                                     "JUnit tests (src/test-contracts); --check fails if they are not current")
+    s.add_argument("dir")
+    s.add_argument("--check", action="store_true")
+    s.add_argument("--target", help="take test_libs (JUnit 4, to run the JUnit class) from this target file")
+    s = sub.add_parser("scaffold", help="§17.10: write the mechanical part of a wave (entries, types, exceptions, "
+                                        "Javadoc evidence, root skeletons, hints) for some classes of the original")
+    s.add_argument("out")
+    s.add_argument("--classes", help="comma-separated binary class names")
+    s.add_argument("--recorded", action="store_true", help="§17.17: a whole wave: the classes' new entries the original's "
+                                                          "tests call, with those calls as its root's cases")
+    s.add_argument("--target", help="with --recorded: take test_libs from this target file")
+    s.add_argument("--name", required=True, help="wave name, e.g. W3")
+    s.add_argument("--root", type=int, help="number of the first new root (default: after the run's highest)")
+    s.add_argument("--evidence", type=int, help="number of the first new evidence id (default: after the run's highest)")
+    s.add_argument("--force", action="store_true", help="overwrite an existing wave.json")
+    s = sub.add_parser("adequacy", help="§17.9: how much the roots pin down: seeded source mutants of the original, "
+                                        "killed by the root oracles or the comparison (read-only)")
+    s.add_argument("--limit", type=int, default=150, help="mutants to sample (default 150)")
+    s.add_argument("--probe", type=int, default=0, help="seeds of perturbed cases to run on each survivor (default 0)")
+    s.add_argument("--out", help="write the full report as JSON to this file")
+    s = sub.add_parser("children", help="§17.15: record the calls a split's glue makes at its children while the root "
+                                        "cases run, and check each against the child's contract (read-only)")
+    s.add_argument("node")
+    s = sub.add_parser("audit", help="§17: every goal of the target design on the current hybrid (read-only)")
+    s.add_argument("--markdown", help="append the report as Markdown to this file (e.g. $GITHUB_STEP_SUMMARY)")
+    s.add_argument("--out", help="write the full audit as JSON to this file")
+    s.add_argument("--title")
     s = sub.add_parser("grow", help="§16.5: bring a wave (a directory with wave.json) into the run: new entries "
                                     "and root statements, decided on the original and the current hybrid")
     s.add_argument("wave")
@@ -397,6 +697,16 @@ def main(argv=None):
     s = sub.add_parser("run", help="do every step the orchestrator can do alone (harvest, replay), until one needs someone")
     s.add_argument("--max-steps", type=int, default=100)
     sub.add_parser("capabilities", help="what the pinned jvm2lean can do here, and which gates are unverified")
+    s = sub.add_parser("metrics", help="§16.10: architecture rules and CK metrics of the current hybrid against the original")
+    s.add_argument("--markdown", help="append the report as Markdown to this file (e.g. $GITHUB_STEP_SUMMARY)")
+    s.add_argument("--out", help="write the full report (every entry and class) as JSON to this file")
+    s.add_argument("--title")
+    s = sub.add_parser("evidence", help="enable jvm2lean's wired gates (the model gate) for this run and gather their "
+                                        "evidence for the current state; grades only rise (`architect run` does it)")
+    s.add_argument("--gates", help="comma-separated gates to enable (default: every wired gate this machine runs)")
+    s.add_argument("--model-slice", type=int, default=machine.DEFAULT_MODEL_SLICE,
+                   help="admitted cases of each entry the model runs (default %(default)s; 0: every case); "
+                        "a later evidence may raise it, never lower it")
     s = sub.add_parser("demo", help="the commons-lang3 example end to end, in a scratch directory")
     s.add_argument("--climb", action="store_true", help="the variant where a too-weak contract is found at a leaf and climbed")
     s.add_argument("--dir")
@@ -411,7 +721,9 @@ def main(argv=None):
         return {"next": cmd_next, "status": cmd_status, "harvest": cmd_harvest, "approve": cmd_approve,
                 "check": cmd_check, "submit": cmd_submit, "explain": cmd_explain, "climb": cmd_climb, "run": cmd_run,
                 "revisit": cmd_revisit, "grow": cmd_grow, "scan": cmd_scan, "assign": cmd_assign,
-                "capabilities": cmd_capabilities}[args.cmd](run, args)
+                "capabilities": cmd_capabilities, "metrics": cmd_metrics, "evidence": cmd_evidence,
+                "target": cmd_target, "reopen": cmd_reopen, "audit": cmd_audit,
+                "candidates": cmd_candidates, "assemble": cmd_assemble, "check-tree": cmd_check_tree, "adequacy": cmd_adequacy, "children": cmd_children, "scaffold": cmd_scaffold, "report": cmd_report, "tests": cmd_tests}[args.cmd](run, args)
     except machine.Rejected as e:
         return _out(args, {"result": "rejected", "gate": e.gate, "explanation": e.detail}, f"REJECTED by {e.gate}: {_short(e.detail, 3000)}", 20)
     except SystemExit:

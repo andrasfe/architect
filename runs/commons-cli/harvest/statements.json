@@ -1,0 +1,575 @@
+{
+  "_doc": "The root statements to harvest: Lean statement, its dependencies, entries, evidence, and the executable mirror used for checks on HotSpot.",
+  "groups": {
+    "W1": {
+      "cases": "harvest/waves/W1/cases.json",
+      "oracle_class": "examples.cli.w1.ParseOracle"
+    },
+    "W2": {
+      "cases": "harvest/waves/W2/cases.json",
+      "oracle_class": "examples.cli.w2.HelpOracle"
+    }
+  },
+  "oracle_class": "examples.cli.RootOracle",
+  "roots": {
+    "R1": {
+      "depends": [
+        "harvest/lean/Cli.lean"
+      ],
+      "entries": [
+        "org.apache.commons.cli.Option.builder()Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option.builder(Ljava/lang/String;)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.argName(Ljava/lang/String;)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.desc(Ljava/lang/String;)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.longOpt(Ljava/lang/String;)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.numberOfArgs(I)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.optionalArg(Z)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.required()Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.required(Z)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.type(Ljava/lang/Class;)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.valueSeparator()Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.valueSeparator(C)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.hasArg()Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.hasArg(Z)Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.hasArgs()Lorg/apache/commons/cli/Option$Builder;",
+        "org.apache.commons.cli.Option$Builder.build()Lorg/apache/commons/cli/Option;"
+      ],
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "lean": "harvest/statements/R1.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/cli/RootOracle.java",
+        "harvest/oracle/examples/cli/Recipes.java",
+        "harvest/oracle/examples/cli/Show.java",
+        "harvest/oracle/examples/cli/Pending.java"
+      ]
+    },
+    "R10": {
+      "depends": [
+        "harvest/lean/Cli.lean",
+        "harvest/waves/W1/lean/Parse.lean"
+      ],
+      "entries": [
+        "org.apache.commons.cli.DefaultParser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;)Lorg/apache/commons/cli/CommandLine;",
+        "org.apache.commons.cli.DefaultParser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Ljava/util/Properties;)Lorg/apache/commons/cli/CommandLine;",
+        "org.apache.commons.cli.DefaultParser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Z)Lorg/apache/commons/cli/CommandLine;",
+        "org.apache.commons.cli.DefaultParser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Ljava/util/Properties;Z)Lorg/apache/commons/cli/CommandLine;"
+      ],
+      "evidence": [
+        "E101",
+        "E102",
+        "E103",
+        "E104",
+        "E105",
+        "E106",
+        "E107",
+        "E108"
+      ],
+      "group": "W1",
+      "lean": "harvest/waves/W1/statements/R10.lean",
+      "oracle_sources": [
+        "harvest/waves/W1/oracle/examples/cli/w1/ParseOracle.java",
+        "harvest/waves/W1/oracle/examples/cli/w1/Recipes.java",
+        "harvest/waves/W1/oracle/examples/cli/w1/Show.java"
+      ]
+    },
+    "R11": {
+      "depends": [
+        "harvest/lean/Cli.lean",
+        "harvest/waves/W1/lean/Parse.lean"
+      ],
+      "entries": [
+        "org.apache.commons.cli.Parser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;)Lorg/apache/commons/cli/CommandLine;",
+        "org.apache.commons.cli.Parser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Ljava/util/Properties;)Lorg/apache/commons/cli/CommandLine;",
+        "org.apache.commons.cli.Parser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Z)Lorg/apache/commons/cli/CommandLine;",
+        "org.apache.commons.cli.Parser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Ljava/util/Properties;Z)Lorg/apache/commons/cli/CommandLine;"
+      ],
+      "evidence": [
+        "E101",
+        "E104",
+        "E105",
+        "E106",
+        "E107",
+        "E108",
+        "E109"
+      ],
+      "group": "W1",
+      "lean": "harvest/waves/W1/statements/R11.lean",
+      "oracle_sources": [
+        "harvest/waves/W1/oracle/examples/cli/w1/ParseOracle.java",
+        "harvest/waves/W1/oracle/examples/cli/w1/Recipes.java",
+        "harvest/waves/W1/oracle/examples/cli/w1/Show.java"
+      ]
+    },
+    "R12": {
+      "depends": [
+        "harvest/lean/Cli.lean",
+        "harvest/waves/W1/lean/Parse.lean"
+      ],
+      "entries": [
+        "org.apache.commons.cli.BasicParser.flatten(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Z)[Ljava/lang/String;",
+        "org.apache.commons.cli.GnuParser.flatten(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Z)[Ljava/lang/String;",
+        "org.apache.commons.cli.PosixParser.flatten(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Z)[Ljava/lang/String;"
+      ],
+      "evidence": [
+        "E110",
+        "E111",
+        "E112",
+        "E113"
+      ],
+      "group": "W1",
+      "lean": "harvest/waves/W1/statements/R12.lean",
+      "oracle_sources": [
+        "harvest/waves/W1/oracle/examples/cli/w1/ParseOracle.java",
+        "harvest/waves/W1/oracle/examples/cli/w1/Recipes.java",
+        "harvest/waves/W1/oracle/examples/cli/w1/Show.java"
+      ]
+    },
+    "R13": {
+      "depends": [
+        "harvest/lean/Cli.lean",
+        "harvest/waves/W1/lean/Parse.lean"
+      ],
+      "entries": [
+        "org.apache.commons.cli.CommandLine.hasOption(Ljava/lang/String;)Z",
+        "org.apache.commons.cli.CommandLine.hasOption(C)Z",
+        "org.apache.commons.cli.CommandLine.getOptionValue(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.cli.CommandLine.getOptionValue(C)Ljava/lang/String;",
+        "org.apache.commons.cli.CommandLine.getOptionValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.cli.CommandLine.getOptionValue(CLjava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.cli.CommandLine.getOptionValues(Ljava/lang/String;)[Ljava/lang/String;",
+        "org.apache.commons.cli.CommandLine.getOptionValues(C)[Ljava/lang/String;",
+        "org.apache.commons.cli.CommandLine.getOptionProperties(Ljava/lang/String;)Ljava/util/Properties;",
+        "org.apache.commons.cli.CommandLine.getArgs()[Ljava/lang/String;",
+        "org.apache.commons.cli.CommandLine.getArgList()Ljava/util/List;",
+        "org.apache.commons.cli.CommandLine.getOptions()[Lorg/apache/commons/cli/Option;",
+        "org.apache.commons.cli.CommandLine.getParsedOptionValue(Ljava/lang/String;)Ljava/lang/Object;",
+        "org.apache.commons.cli.CommandLine.getOptionObject(Ljava/lang/String;)Ljava/lang/Object;",
+        "org.apache.commons.cli.CommandLine.getOptionObject(C)Ljava/lang/Object;"
+      ],
+      "evidence": [
+        "E114",
+        "E115",
+        "E116",
+        "E117",
+        "E118",
+        "E119",
+        "E120"
+      ],
+      "group": "W1",
+      "lean": "harvest/waves/W1/statements/R13.lean",
+      "oracle_sources": [
+        "harvest/waves/W1/oracle/examples/cli/w1/ParseOracle.java",
+        "harvest/waves/W1/oracle/examples/cli/w1/Recipes.java",
+        "harvest/waves/W1/oracle/examples/cli/w1/Show.java"
+      ]
+    },
+    "R14": {
+      "depends": [
+        "harvest/lean/Cli.lean",
+        "harvest/waves/W1/lean/Parse.lean"
+      ],
+      "entries": [
+        "org.apache.commons.cli.CommandLine$Builder.addOption(Lorg/apache/commons/cli/Option;)Lorg/apache/commons/cli/CommandLine$Builder;",
+        "org.apache.commons.cli.CommandLine$Builder.addArg(Ljava/lang/String;)Lorg/apache/commons/cli/CommandLine$Builder;",
+        "org.apache.commons.cli.CommandLine$Builder.build()Lorg/apache/commons/cli/CommandLine;"
+      ],
+      "evidence": [
+        "E126"
+      ],
+      "group": "W1",
+      "lean": "harvest/waves/W1/statements/R14.lean",
+      "oracle_sources": [
+        "harvest/waves/W1/oracle/examples/cli/w1/ParseOracle.java",
+        "harvest/waves/W1/oracle/examples/cli/w1/Recipes.java",
+        "harvest/waves/W1/oracle/examples/cli/w1/Show.java"
+      ]
+    },
+    "R15": {
+      "depends": [
+        "harvest/lean/Cli.lean",
+        "harvest/waves/W1/lean/Parse.lean"
+      ],
+      "entries": [
+        "org.apache.commons.cli.TypeHandler.createValue(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;",
+        "org.apache.commons.cli.TypeHandler.createValue(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;",
+        "org.apache.commons.cli.TypeHandler.createNumber(Ljava/lang/String;)Ljava/lang/Number;",
+        "org.apache.commons.cli.TypeHandler.createDate(Ljava/lang/String;)Ljava/util/Date;",
+        "org.apache.commons.cli.TypeHandler.createURL(Ljava/lang/String;)Ljava/net/URL;",
+        "org.apache.commons.cli.TypeHandler.createFile(Ljava/lang/String;)Ljava/io/File;",
+        "org.apache.commons.cli.TypeHandler.createFiles(Ljava/lang/String;)[Ljava/io/File;"
+      ],
+      "evidence": [
+        "E121",
+        "E122",
+        "E123",
+        "E124"
+      ],
+      "group": "W1",
+      "lean": "harvest/waves/W1/statements/R15.lean",
+      "oracle_sources": [
+        "harvest/waves/W1/oracle/examples/cli/w1/ParseOracle.java",
+        "harvest/waves/W1/oracle/examples/cli/w1/Recipes.java",
+        "harvest/waves/W1/oracle/examples/cli/w1/Show.java"
+      ]
+    },
+    "R16": {
+      "depends": [
+        "harvest/lean/Cli.lean",
+        "harvest/waves/W1/lean/Parse.lean"
+      ],
+      "entries": [
+        "org.apache.commons.cli.TypeHandler.createObject(Ljava/lang/String;)Ljava/lang/Object;",
+        "org.apache.commons.cli.TypeHandler.createClass(Ljava/lang/String;)Ljava/lang/Class;"
+      ],
+      "evidence": [
+        "E125"
+      ],
+      "group": "W1",
+      "lean": "harvest/waves/W1/statements/R16.lean",
+      "oracle_sources": [
+        "harvest/waves/W1/oracle/examples/cli/w1/ParseOracle.java",
+        "harvest/waves/W1/oracle/examples/cli/w1/Recipes.java",
+        "harvest/waves/W1/oracle/examples/cli/w1/Show.java"
+      ]
+    },
+    "R17": {
+      "depends": [
+        "harvest/lean/Cli.lean",
+        "harvest/waves/W2/lean/Help.lean"
+      ],
+      "entries": [
+        "org.apache.commons.cli.HelpFormatter.setWidth(I)V",
+        "org.apache.commons.cli.HelpFormatter.setLeftPadding(I)V",
+        "org.apache.commons.cli.HelpFormatter.setDescPadding(I)V",
+        "org.apache.commons.cli.HelpFormatter.setSyntaxPrefix(Ljava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.setNewLine(Ljava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.setOptPrefix(Ljava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.setLongOptPrefix(Ljava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.setLongOptSeparator(Ljava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.setArgName(Ljava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.getWidth()I",
+        "org.apache.commons.cli.HelpFormatter.getLeftPadding()I",
+        "org.apache.commons.cli.HelpFormatter.getDescPadding()I",
+        "org.apache.commons.cli.HelpFormatter.getSyntaxPrefix()Ljava/lang/String;",
+        "org.apache.commons.cli.HelpFormatter.getNewLine()Ljava/lang/String;",
+        "org.apache.commons.cli.HelpFormatter.getOptPrefix()Ljava/lang/String;",
+        "org.apache.commons.cli.HelpFormatter.getLongOptPrefix()Ljava/lang/String;",
+        "org.apache.commons.cli.HelpFormatter.getLongOptSeparator()Ljava/lang/String;",
+        "org.apache.commons.cli.HelpFormatter.getArgName()Ljava/lang/String;",
+        "org.apache.commons.cli.HelpFormatter.setOptionComparator(Ljava/util/Comparator;)V"
+      ],
+      "evidence": [
+        "E201",
+        "E215",
+        "E202",
+        "E203"
+      ],
+      "group": "W2",
+      "lean": "harvest/waves/W2/statements/R17.lean",
+      "oracle_sources": [
+        "harvest/waves/W2/oracle/examples/cli/w2/HelpOracle.java",
+        "harvest/waves/W2/oracle/examples/cli/w2/Recipes.java",
+        "harvest/waves/W2/oracle/examples/cli/w2/Show.java"
+      ]
+    },
+    "R18": {
+      "depends": [
+        "harvest/lean/Cli.lean",
+        "harvest/waves/W2/lean/Help.lean"
+      ],
+      "entries": [
+        "org.apache.commons.cli.HelpFormatter.renderWrappedText(Ljava/lang/StringBuffer;IILjava/lang/String;)Ljava/lang/StringBuffer;",
+        "org.apache.commons.cli.HelpFormatter.findWrapPos(Ljava/lang/String;II)I",
+        "org.apache.commons.cli.HelpFormatter.createPadding(I)Ljava/lang/String;",
+        "org.apache.commons.cli.HelpFormatter.rtrim(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.cli.HelpFormatter.printWrapped(Ljava/io/PrintWriter;ILjava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.printWrapped(Ljava/io/PrintWriter;IILjava/lang/String;)V"
+      ],
+      "evidence": [
+        "E209",
+        "E211",
+        "E212",
+        "E213",
+        "E214"
+      ],
+      "group": "W2",
+      "lean": "harvest/waves/W2/statements/R18.lean",
+      "oracle_sources": [
+        "harvest/waves/W2/oracle/examples/cli/w2/HelpOracle.java",
+        "harvest/waves/W2/oracle/examples/cli/w2/Recipes.java",
+        "harvest/waves/W2/oracle/examples/cli/w2/Show.java"
+      ]
+    },
+    "R19": {
+      "depends": [
+        "harvest/lean/Cli.lean",
+        "harvest/waves/W2/lean/Help.lean"
+      ],
+      "entries": [
+        "org.apache.commons.cli.HelpFormatter.renderOptions(Ljava/lang/StringBuffer;ILorg/apache/commons/cli/Options;II)Ljava/lang/StringBuffer;",
+        "org.apache.commons.cli.HelpFormatter.printOptions(Ljava/io/PrintWriter;ILorg/apache/commons/cli/Options;II)V"
+      ],
+      "evidence": [
+        "E208",
+        "E210"
+      ],
+      "group": "W2",
+      "lean": "harvest/waves/W2/statements/R19.lean",
+      "oracle_sources": [
+        "harvest/waves/W2/oracle/examples/cli/w2/HelpOracle.java",
+        "harvest/waves/W2/oracle/examples/cli/w2/Recipes.java",
+        "harvest/waves/W2/oracle/examples/cli/w2/Show.java"
+      ]
+    },
+    "R2": {
+      "depends": [
+        "harvest/lean/Cli.lean"
+      ],
+      "entries": [
+        "org.apache.commons.cli.Option.getId()I",
+        "org.apache.commons.cli.Option.getOpt()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getType()Ljava/lang/Object;",
+        "org.apache.commons.cli.Option.getLongOpt()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.hasOptionalArg()Z",
+        "org.apache.commons.cli.Option.hasLongOpt()Z",
+        "org.apache.commons.cli.Option.hasArg()Z",
+        "org.apache.commons.cli.Option.getDescription()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.isRequired()Z",
+        "org.apache.commons.cli.Option.getArgName()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.hasArgName()Z",
+        "org.apache.commons.cli.Option.hasArgs()Z",
+        "org.apache.commons.cli.Option.getValueSeparator()C",
+        "org.apache.commons.cli.Option.hasValueSeparator()Z",
+        "org.apache.commons.cli.Option.getArgs()I",
+        "org.apache.commons.cli.Option.setType(Ljava/lang/Object;)V",
+        "org.apache.commons.cli.Option.setType(Ljava/lang/Class;)V",
+        "org.apache.commons.cli.Option.setLongOpt(Ljava/lang/String;)V",
+        "org.apache.commons.cli.Option.setOptionalArg(Z)V",
+        "org.apache.commons.cli.Option.setDescription(Ljava/lang/String;)V",
+        "org.apache.commons.cli.Option.setRequired(Z)V",
+        "org.apache.commons.cli.Option.setArgName(Ljava/lang/String;)V",
+        "org.apache.commons.cli.Option.setArgs(I)V",
+        "org.apache.commons.cli.Option.setValueSeparator(C)V"
+      ],
+      "evidence": [
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "lean": "harvest/statements/R2.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/cli/RootOracle.java",
+        "harvest/oracle/examples/cli/Recipes.java",
+        "harvest/oracle/examples/cli/Show.java",
+        "harvest/oracle/examples/cli/Pending.java"
+      ]
+    },
+    "R20": {
+      "depends": [
+        "harvest/lean/Cli.lean",
+        "harvest/waves/W2/lean/Help.lean"
+      ],
+      "entries": [
+        "org.apache.commons.cli.HelpFormatter.printUsage(Ljava/io/PrintWriter;ILjava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.printUsage(Ljava/io/PrintWriter;ILjava/lang/String;Lorg/apache/commons/cli/Options;)V",
+        "org.apache.commons.cli.HelpFormatter.printHelp(Ljava/io/PrintWriter;ILjava/lang/String;Ljava/lang/String;Lorg/apache/commons/cli/Options;IILjava/lang/String;)V",
+        "org.apache.commons.cli.HelpFormatter.printHelp(Ljava/io/PrintWriter;ILjava/lang/String;Ljava/lang/String;Lorg/apache/commons/cli/Options;IILjava/lang/String;Z)V"
+      ],
+      "evidence": [
+        "E204",
+        "E205",
+        "E206",
+        "E207"
+      ],
+      "group": "W2",
+      "lean": "harvest/waves/W2/statements/R20.lean",
+      "oracle_sources": [
+        "harvest/waves/W2/oracle/examples/cli/w2/HelpOracle.java",
+        "harvest/waves/W2/oracle/examples/cli/w2/Recipes.java",
+        "harvest/waves/W2/oracle/examples/cli/w2/Show.java"
+      ]
+    },
+    "R3": {
+      "depends": [
+        "harvest/lean/Cli.lean"
+      ],
+      "entries": [
+        "org.apache.commons.cli.Option.getValue()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getValue(I)Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getValue(Ljava/lang/String;)Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getValues()[Ljava/lang/String;",
+        "org.apache.commons.cli.Option.getValuesList()Ljava/util/List;"
+      ],
+      "evidence": [
+        "E10",
+        "E11",
+        "E12"
+      ],
+      "lean": "harvest/statements/R3.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/cli/RootOracle.java",
+        "harvest/oracle/examples/cli/Recipes.java",
+        "harvest/oracle/examples/cli/Show.java",
+        "harvest/oracle/examples/cli/Pending.java"
+      ]
+    },
+    "R4": {
+      "depends": [
+        "harvest/lean/Cli.lean"
+      ],
+      "entries": [
+        "org.apache.commons.cli.Option.toString()Ljava/lang/String;",
+        "org.apache.commons.cli.Option.equals(Ljava/lang/Object;)Z",
+        "org.apache.commons.cli.Option.hashCode()I",
+        "org.apache.commons.cli.Option.clone()Ljava/lang/Object;",
+        "org.apache.commons.cli.Option.addValue(Ljava/lang/String;)Z"
+      ],
+      "evidence": [
+        "E13",
+        "E14",
+        "E15",
+        "E16"
+      ],
+      "lean": "harvest/statements/R4.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/cli/RootOracle.java",
+        "harvest/oracle/examples/cli/Recipes.java",
+        "harvest/oracle/examples/cli/Show.java",
+        "harvest/oracle/examples/cli/Pending.java"
+      ]
+    },
+    "R5": {
+      "depends": [
+        "harvest/lean/Cli.lean"
+      ],
+      "entries": [
+        "org.apache.commons.cli.OptionGroup.addOption(Lorg/apache/commons/cli/Option;)Lorg/apache/commons/cli/OptionGroup;",
+        "org.apache.commons.cli.OptionGroup.getNames()Ljava/util/Collection;",
+        "org.apache.commons.cli.OptionGroup.getOptions()Ljava/util/Collection;",
+        "org.apache.commons.cli.OptionGroup.setSelected(Lorg/apache/commons/cli/Option;)V",
+        "org.apache.commons.cli.OptionGroup.getSelected()Ljava/lang/String;",
+        "org.apache.commons.cli.OptionGroup.setRequired(Z)V",
+        "org.apache.commons.cli.OptionGroup.isRequired()Z",
+        "org.apache.commons.cli.OptionGroup.toString()Ljava/lang/String;"
+      ],
+      "evidence": [
+        "E17",
+        "E18",
+        "E19"
+      ],
+      "lean": "harvest/statements/R5.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/cli/RootOracle.java",
+        "harvest/oracle/examples/cli/Recipes.java",
+        "harvest/oracle/examples/cli/Show.java",
+        "harvest/oracle/examples/cli/Pending.java"
+      ]
+    },
+    "R6": {
+      "depends": [
+        "harvest/lean/Cli.lean"
+      ],
+      "entries": [
+        "org.apache.commons.cli.Options.addOptionGroup(Lorg/apache/commons/cli/OptionGroup;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.addOption(Ljava/lang/String;Ljava/lang/String;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.addOption(Ljava/lang/String;ZLjava/lang/String;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.addOption(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.addRequiredOption(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.addOption(Lorg/apache/commons/cli/Option;)Lorg/apache/commons/cli/Options;",
+        "org.apache.commons.cli.Options.getOptions()Ljava/util/Collection;",
+        "org.apache.commons.cli.Options.getRequiredOptions()Ljava/util/List;",
+        "org.apache.commons.cli.Options.toString()Ljava/lang/String;"
+      ],
+      "evidence": [
+        "E20",
+        "E21",
+        "E22",
+        "E26",
+        "E33"
+      ],
+      "lean": "harvest/statements/R6.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/cli/RootOracle.java",
+        "harvest/oracle/examples/cli/Recipes.java",
+        "harvest/oracle/examples/cli/Show.java",
+        "harvest/oracle/examples/cli/Pending.java"
+      ]
+    },
+    "R7": {
+      "depends": [
+        "harvest/lean/Cli.lean"
+      ],
+      "entries": [
+        "org.apache.commons.cli.Options.getOption(Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+        "org.apache.commons.cli.Options.getMatchingOptions(Ljava/lang/String;)Ljava/util/List;",
+        "org.apache.commons.cli.Options.hasOption(Ljava/lang/String;)Z",
+        "org.apache.commons.cli.Options.hasLongOption(Ljava/lang/String;)Z",
+        "org.apache.commons.cli.Options.hasShortOption(Ljava/lang/String;)Z",
+        "org.apache.commons.cli.Options.getOptionGroup(Lorg/apache/commons/cli/Option;)Lorg/apache/commons/cli/OptionGroup;"
+      ],
+      "evidence": [
+        "E23",
+        "E24",
+        "E25",
+        "E27"
+      ],
+      "lean": "harvest/statements/R7.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/cli/RootOracle.java",
+        "harvest/oracle/examples/cli/Recipes.java",
+        "harvest/oracle/examples/cli/Show.java",
+        "harvest/oracle/examples/cli/Pending.java"
+      ]
+    },
+    "R8": {
+      "depends": [
+        "harvest/lean/Cli.lean"
+      ],
+      "entries": [
+        "org.apache.commons.cli.OptionBuilder.create(C)Lorg/apache/commons/cli/Option;",
+        "org.apache.commons.cli.OptionBuilder.create()Lorg/apache/commons/cli/Option;",
+        "org.apache.commons.cli.OptionBuilder.create(Ljava/lang/String;)Lorg/apache/commons/cli/Option;"
+      ],
+      "evidence": [
+        "E28",
+        "E29",
+        "E30"
+      ],
+      "lean": "harvest/statements/R8.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/cli/RootOracle.java",
+        "harvest/oracle/examples/cli/Recipes.java",
+        "harvest/oracle/examples/cli/Show.java",
+        "harvest/oracle/examples/cli/Pending.java"
+      ]
+    },
+    "R9": {
+      "depends": [
+        "harvest/lean/Cli.lean"
+      ],
+      "entries": [
+        "org.apache.commons.cli.PatternOptionBuilder.getValueClass(C)Ljava/lang/Object;",
+        "org.apache.commons.cli.PatternOptionBuilder.isValueCode(C)Z",
+        "org.apache.commons.cli.PatternOptionBuilder.parsePattern(Ljava/lang/String;)Lorg/apache/commons/cli/Options;"
+      ],
+      "evidence": [
+        "E31",
+        "E32"
+      ],
+      "lean": "harvest/statements/R9.lean",
+      "oracle_sources": [
+        "harvest/oracle/examples/cli/RootOracle.java",
+        "harvest/oracle/examples/cli/Recipes.java",
+        "harvest/oracle/examples/cli/Show.java",
+        "harvest/oracle/examples/cli/Pending.java"
+      ]
+    }
+  }
+}

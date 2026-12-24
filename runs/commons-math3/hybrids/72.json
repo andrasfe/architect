@@ -148,10 +148,10 @@
   },
   "gates": {
     "compare_with_original": {
-      "cases": 84848,
+      "cases": 80972,
       "differences": 0,
       "examples": [],
-      "free": 14018,
+      "free": 13777,
       "status": "same",
       "unencodable": []
     },
@@ -942,6 +942,20 @@
         "status": "pass",
         "vacuous": 0
       },
+      "R148": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 139,
+        "ok": 1197,
+        "sample": {
+          "cases": 1336,
+          "generator": "harvest/waves/W35/cases.json@fad032b8d836",
+          "satisfied_pre": 1336,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
       "R15": {
         "counterexamples": [],
         "failures": 0,
@@ -1231,48 +1245,6 @@
           "cases": 4252,
           "generator": "harvest/waves/W60/cases.json@acf7cd700c4e",
           "satisfied_pre": 4252,
-          "seed": 20261202
-        },
-        "status": "pass",
-        "vacuous": 0
-      },
-      "R303": {
-        "counterexamples": [],
-        "failures": 0,
-        "free": 36,
-        "ok": 1636,
-        "sample": {
-          "cases": 1712,
-          "generator": "harvest/waves/W61/cases.json@3ffb6f2421b2",
-          "satisfied_pre": 1672,
-          "seed": 20261202
-        },
-        "status": "pass",
-        "vacuous": 40
-      },
-      "R304": {
-        "counterexamples": [],
-        "failures": 0,
-        "free": 266,
-        "ok": 1516,
-        "sample": {
-          "cases": 1782,
-          "generator": "harvest/waves/W61/cases.json@3ffb6f2421b2",
-          "satisfied_pre": 1782,
-          "seed": 20261202
-        },
-        "status": "pass",
-        "vacuous": 0
-      },
-      "R305": {
-        "counterexamples": [],
-        "failures": 0,
-        "free": 78,
-        "ok": 1640,
-        "sample": {
-          "cases": 1718,
-          "generator": "harvest/waves/W61/cases.json@3ffb6f2421b2",
-          "satisfied_pre": 1718,
           "seed": 20261202
         },
         "status": "pass",
@@ -2333,5 +2305,5 @@
   "javac": "Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock",
   "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
   "k": 72,
-  "why": "extension by R303, R304, R305"
+  "why": "extension by R148"
 }

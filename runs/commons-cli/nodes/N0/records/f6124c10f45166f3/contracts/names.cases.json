@@ -1,0 +1,1012 @@
+{
+ "_doc": "Cases for N1 (Names), written out: legal and illegal names (empty, hyphens, identifier parts, '?', '@', '$', '_', digits, non-ASCII, spaces, quotes, NUL), stripping zero to three hyphens and null; matching over seven ordered name sets (empty, one name, shared prefixes, an exact name that is also a prefix of others, the empty name) with exact names, prefixes, non-matches and the empty name; null names and collections are outside the precondition.",
+ "domain": {
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+   "args": [
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+   "args": [
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+   "args": [
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+   "args": [
+    "S002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "S002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+   "args": [
+    "S002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "S002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+   "args": [
+    "S002d002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "S002d002d002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+   "args": [
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+   "args": [
+    "S002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "S002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+   "args": [
+    "S002d002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "S002d002d002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+   "args": [
+    "S0061002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "S0061002d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+   "args": [
+    "S0061002d0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "S0061002d0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+   "args": [
+    "S003f"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "S003f"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+   "args": [
+    "S0040"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "S0040"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+   "args": [
+    "S0024"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "S0024"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+   "args": [
+    "S005f"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "S005f"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+   "args": [
+    "S0031"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "S0031"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+   "args": [
+    "S00e9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "S00e9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+   "args": [
+    "S00610062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "S00610062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+   "args": [
+    "S006100200062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "S006100200062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+   "args": [
+    "S006c006f006e0067005f006e0061006d0065"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "S006c006f006e0067005f006e0061006d0065"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+   "args": [
+    "S002d002d006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "S002d002d006c006f006e0067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+   "args": [
+    "S002d003f"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "S002d003f"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+   "args": [
+    "S0022"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "S0022"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+   "args": [
+    "S0076006500720062006f00730065"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "S0076006500720062006f00730065"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+   "args": [
+    "S002d002d0076006500720062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "S002d002d0076006500720062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.valid(Ljava/lang/String;)Z",
+   "args": [
+    "S00780000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.strip(Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "S00780000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:",
+    "S0061006c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:",
+    "S0061006c0070006800610062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:",
+    "S0076006500720062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:",
+    "S0076006500720073"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:",
+    "S006100620063"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:",
+    "S00610062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "N",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:alpha",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:alpha",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:alpha",
+    "S0061006c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:alpha",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:alpha",
+    "S0061006c0070006800610062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:alpha",
+    "S0076006500720062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:alpha",
+    "S0076006500720073"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:alpha",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:alpha",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:alpha",
+    "S006100620063"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:alpha",
+    "S00610062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:alpha",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:alpha",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "N",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:alpha;beta;alps",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:alpha;beta;alps",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:alpha;beta;alps",
+    "S0061006c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:alpha;beta;alps",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:alpha;beta;alps",
+    "S0061006c0070006800610062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:alpha;beta;alps",
+    "S0076006500720062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:alpha;beta;alps",
+    "S0076006500720073"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:alpha;beta;alps",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:alpha;beta;alps",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:alpha;beta;alps",
+    "S006100620063"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:alpha;beta;alps",
+    "S00610062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:alpha;beta;alps",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:alpha;beta;alps",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "N",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:verbose;version;verb",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:verbose;version;verb",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:verbose;version;verb",
+    "S0061006c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:verbose;version;verb",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:verbose;version;verb",
+    "S0061006c0070006800610062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:verbose;version;verb",
+    "S0076006500720062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:verbose;version;verb",
+    "S0076006500720073"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:verbose;version;verb",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:verbose;version;verb",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:verbose;version;verb",
+    "S006100620063"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:verbose;version;verb",
+    "S00610062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:verbose;version;verb",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:verbose;version;verb",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "N",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:all;almost-all;block-size",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:all;almost-all;block-size",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:all;almost-all;block-size",
+    "S0061006c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:all;almost-all;block-size",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:all;almost-all;block-size",
+    "S0061006c0070006800610062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:all;almost-all;block-size",
+    "S0076006500720062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:all;almost-all;block-size",
+    "S0076006500720073"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:all;almost-all;block-size",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:all;almost-all;block-size",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:all;almost-all;block-size",
+    "S006100620063"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:all;almost-all;block-size",
+    "S00610062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:all;almost-all;block-size",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:all;almost-all;block-size",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "N",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:a;ab;abc",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:a;ab;abc",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:a;ab;abc",
+    "S0061006c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:a;ab;abc",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:a;ab;abc",
+    "S0061006c0070006800610062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:a;ab;abc",
+    "S0076006500720062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:a;ab;abc",
+    "S0076006500720073"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:a;ab;abc",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:a;ab;abc",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:a;ab;abc",
+    "S006100620063"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:a;ab;abc",
+    "S00610062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:a;ab;abc",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:a;ab;abc",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "N",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:;x",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:;x",
+    "S0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:;x",
+    "S0061006c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:;x",
+    "S0061006c007000680061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:;x",
+    "S0061006c0070006800610062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:;x",
+    "S0076006500720062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:;x",
+    "S0076006500720073"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:;x",
+    "S0062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:;x",
+    "S0078"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:;x",
+    "S006100620063"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:;x",
+    "S00610062"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:;x",
+    "S002d0061"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "Xk:;x",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Names.matching(Ljava/util/Collection;Ljava/lang/String;)Ljava/util/List;",
+   "args": [
+    "N",
+    "S0061"
+   ]
+  }
+ ],
+ "samples_per_entry": 0,
+ "entries": []
+}

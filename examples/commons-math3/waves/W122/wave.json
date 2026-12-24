@@ -1,0 +1,154 @@
+{
+ "_doc": "Wave W122 of the Commons Math system run (area D, analysis): the interval and bracketing checks of UnivariateSolverUtils that every solver uses (midpoint, isSequence, verifyInterval, verifySequence, isBracketing, verifyBracketing). Functions in the cases are W120's PolynomialFunctions.",
+ "name": "W122",
+ "boundary": {
+  "entries": [
+   "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.isBracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.isSequence(DDD)Z",
+   "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.midpoint(DD)D",
+   "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.verifyBracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)V",
+   "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.verifyInterval(DD)V",
+   "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.verifySequence(DDD)V"
+  ],
+  "types": [
+   "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils",
+   "org.apache.commons.math3.exception.NoBracketingException"
+  ],
+  "observers": [],
+  "exceptions": [
+   "org.apache.commons.math3.exception.NoBracketingException"
+  ]
+ },
+ "group": {
+  "oracle_class": "examples.math3.w122.BracketOracle",
+  "cases": "cases.json"
+ },
+ "roots": {
+  "R606": {
+   "lean": "statements/R606.lean",
+   "depends": [
+    "harvest/lean/Fraction.lean",
+    "harvest/waves/W4/lean/Cx.lean",
+    "harvest/waves/W5/lean/Stats.lean",
+    "harvest/waves/W6/lean/Vec.lean",
+    "harvest/waves/W8/lean/Arr.lean",
+    "lean/Brk.lean"
+   ],
+   "entries": [
+    "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.midpoint(DD)D",
+    "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.isSequence(DDD)Z",
+    "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.verifyInterval(DD)V",
+    "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.verifySequence(DDD)V"
+   ],
+   "evidence": [
+    "E8201",
+    "E8202",
+    "E8203",
+    "E8204"
+   ],
+   "oracle_sources": [
+    "oracle/examples/math3/w122/BracketOracle.java"
+   ]
+  },
+  "R607": {
+   "lean": "statements/R607.lean",
+   "depends": [
+    "harvest/lean/Fraction.lean",
+    "harvest/waves/W4/lean/Cx.lean",
+    "harvest/waves/W5/lean/Stats.lean",
+    "harvest/waves/W6/lean/Vec.lean",
+    "harvest/waves/W8/lean/Arr.lean",
+    "lean/Brk.lean"
+   ],
+   "entries": [
+    "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.isBracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+    "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.verifyBracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)V"
+   ],
+   "evidence": [
+    "E8205",
+    "E8206",
+    "E8203"
+   ],
+   "oracle_sources": [
+    "oracle/examples/math3/w122/BracketOracle.java"
+   ]
+  }
+ },
+ "evidence": [
+  {
+   "id": "E8201",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/solvers/UnivariateSolverUtils.java",
+   "lines": [
+    359,
+    368
+   ],
+   "quote": "Compute the midpoint of two values. @param a first value. @param b second value. @return the midpoint. public static double midpoint(double a, double b) { return (a + b) * 0.5; }"
+  },
+  {
+   "id": "E8202",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/solvers/UnivariateSolverUtils.java",
+   "lines": [
+    394,
+    401
+   ],
+   "quote": "Check whether the arguments form a (strictly) increasing sequence. @param start First number. @param mid Second number. @param end Third number. @return {@code true} if the arguments form an increasing sequence."
+  },
+  {
+   "id": "E8203",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/solvers/UnivariateSolverUtils.java",
+   "lines": [
+    408,
+    414
+   ],
+   "quote": "Check that the endpoints specify an interval. @param lower Lower endpoint. @param upper Upper endpoint. @throws NumberIsTooLargeException if {@code lower >= upper}."
+  },
+  {
+   "id": "E8204",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/solvers/UnivariateSolverUtils.java",
+   "lines": [
+    424,
+    439
+   ],
+   "quote": "Check that {@code lower < initial < upper}. @param lower Lower endpoint. @param initial Initial value. @param upper Upper endpoint. @throws NumberIsTooLargeException if {@code lower >= initial} or {@code initial >= upper}. \u2026 verifyInterval(lower, initial); verifyInterval(initial, upper);"
+  },
+  {
+   "id": "E8205",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/solvers/UnivariateSolverUtils.java",
+   "lines": [
+    370,
+    392
+   ],
+   "quote": "Check whether the interval bounds bracket a root. That is, if the values at the endpoints are not equal to zero, then the function takes opposite signs at the endpoints. @param function Function. @param lower Lower endpoint. @param upper Upper endpoint. @return {@code true} if the function values have opposite signs at the given points. @throws NullArgumentException if {@code function} is {@code null}. \u2026 return (fLo >= 0 && fHi <= 0) || (fLo <= 0 && fHi >= 0);"
+  },
+  {
+   "id": "E8206",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/solvers/UnivariateSolverUtils.java",
+   "lines": [
+    440,
+    451
+   ],
+   "quote": "Check that the endpoints specify an interval and the end points bracket a root. @param function Function. @param lower Lower endpoint. @param upper Upper endpoint. @throws NoBracketingException if the function has the same sign at the endpoints. @throws NullArgumentException if {@code function} is {@code null}."
+  }
+ ],
+ "observations": {
+  "UnivariateSolverUtils checks (W122)": {
+   "value": "pinned: midpoint (a + b) * 0.5 bit for bit; isSequence and isBracketing with Java's comparisons on doubles (false on NaN, 0.0 == -0.0)",
+   "exception type": "pinned exactly: NumberIsTooLargeException when lower >= upper (not when either is NaN), NullArgumentException for a null function before anything else, NoBracketingException when the values do not bracket",
+   "open": "the bits of a NaN midpoint; how often and in which order the function is called (the roots observe only its values)",
+   "exception message": "free (unobservable channel)",
+   "effects": "none"
+  }
+ }
+}

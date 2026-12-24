@@ -1,0 +1,4964 @@
+{
+ "_doc": "Cases for Brackets (wave W122's split): midpoint and ordered on every pair of 12 doubles (zeros of both signs, +-1, 2, 0.5, +-1e308, both infinities, NaN, the smallest subnormal); sequence on every triple of 6; at and bracketing for 12 PolynomialFunctions (constants, NaN and infinite ones, lines, parabolas, overflowing ones) at 5 points and on 8 intervals. A null function is drawn too and not run.",
+ "domain": {
+  "doubles": [
+   "0.0"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D0000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D0000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D0000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D0000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D0000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D0000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D0000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D0000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D0000000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D0000000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D0000000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D0000000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D0000000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D0000000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D0000000000000000",
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D0000000000000000",
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D0000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D0000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D0000000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D0000000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D0000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D0000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D0000000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D0000000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D8000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D8000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D8000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D8000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D8000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D8000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D8000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D8000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D8000000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D8000000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D8000000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D8000000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D8000000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D8000000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D8000000000000000",
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D8000000000000000",
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D8000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D8000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D8000000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D8000000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D8000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D8000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D8000000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D8000000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D3ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D3ff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D3ff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D3ff0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D3ff0000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D3ff0000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D3ff0000000000000",
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D3ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D3ff0000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D3ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D3ff0000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dbff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dbff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dbff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dbff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dbff0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dbff0000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dbff0000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dbff0000000000000",
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dbff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dbff0000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dbff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dbff0000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D4000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D4000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D4000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D4000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D4000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D4000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D4000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D4000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D4000000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D4000000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D4000000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D4000000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D4000000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D4000000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D4000000000000000",
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D4000000000000000",
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D4000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D4000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D4000000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D4000000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D4000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D4000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D4000000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D4000000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D3fe0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D3fe0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D3fe0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D3fe0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D3fe0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D3fe0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D3fe0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D3fe0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D3fe0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D3fe0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D3fe0000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D3fe0000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D3fe0000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D3fe0000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D3fe0000000000000",
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D3fe0000000000000",
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D3fe0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D3fe0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D3fe0000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D3fe0000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D3fe0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D3fe0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D3fe0000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D3fe0000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7fe1ccf385ebc8a0",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7fe1ccf385ebc8a0",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7fe1ccf385ebc8a0",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7fe1ccf385ebc8a0",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7fe1ccf385ebc8a0",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7fe1ccf385ebc8a0",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7fe1ccf385ebc8a0",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7fe1ccf385ebc8a0",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7fe1ccf385ebc8a0",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7fe1ccf385ebc8a0",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7fe1ccf385ebc8a0",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7fe1ccf385ebc8a0",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7fe1ccf385ebc8a0",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7fe1ccf385ebc8a0",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7fe1ccf385ebc8a0",
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7fe1ccf385ebc8a0",
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7fe1ccf385ebc8a0",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7fe1ccf385ebc8a0",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7fe1ccf385ebc8a0",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7fe1ccf385ebc8a0",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7fe1ccf385ebc8a0",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7fe1ccf385ebc8a0",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7fe1ccf385ebc8a0",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7fe1ccf385ebc8a0",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dffe1ccf385ebc8a0",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dffe1ccf385ebc8a0",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dffe1ccf385ebc8a0",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dffe1ccf385ebc8a0",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dffe1ccf385ebc8a0",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dffe1ccf385ebc8a0",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dffe1ccf385ebc8a0",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dffe1ccf385ebc8a0",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dffe1ccf385ebc8a0",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dffe1ccf385ebc8a0",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dffe1ccf385ebc8a0",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dffe1ccf385ebc8a0",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dffe1ccf385ebc8a0",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dffe1ccf385ebc8a0",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dffe1ccf385ebc8a0",
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dffe1ccf385ebc8a0",
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dffe1ccf385ebc8a0",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dffe1ccf385ebc8a0",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dffe1ccf385ebc8a0",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dffe1ccf385ebc8a0",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dffe1ccf385ebc8a0",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dffe1ccf385ebc8a0",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dffe1ccf385ebc8a0",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dffe1ccf385ebc8a0",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7ff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7ff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7ff0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7ff0000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7ff0000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7ff0000000000000",
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7ff0000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7ff0000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dfff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dfff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dfff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dfff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dfff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dfff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dfff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dfff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dfff0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dfff0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dfff0000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dfff0000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dfff0000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dfff0000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dfff0000000000000",
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dfff0000000000000",
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dfff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dfff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dfff0000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dfff0000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dfff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dfff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "Dfff0000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "Dfff0000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7ff8000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7ff8000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7ff8000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7ff8000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7ff8000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7ff8000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7ff8000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7ff8000000000000",
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7ff8000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7ff8000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7ff8000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D7ff8000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D0000000000000001",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D0000000000000001",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D0000000000000001",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D0000000000000001",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D0000000000000001",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D0000000000000001",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D0000000000000001",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D0000000000000001",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D0000000000000001",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D0000000000000001",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D0000000000000001",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D0000000000000001",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D0000000000000001",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D0000000000000001",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D0000000000000001",
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D0000000000000001",
+    "Dffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D0000000000000001",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D0000000000000001",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D0000000000000001",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D0000000000000001",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D0000000000000001",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D0000000000000001",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+   "args": [
+    "D0000000000000001",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+   "args": [
+    "D0000000000000001",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D0000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D0000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D0000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D0000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D0000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D0000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D8000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D8000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D8000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D8000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D8000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D8000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D3ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D3ff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D3ff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D3ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D3ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "Dbff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "Dbff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "Dbff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "Dbff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "Dbff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "Dbff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D7ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D7ff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D7ff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D7ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D7ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D7ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D7ff8000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D7ff8000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D7ff8000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D7ff8000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D7ff8000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D0000000000000000",
+    "D7ff8000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D0000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D0000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D0000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D0000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D0000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D0000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D8000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D8000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D8000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D8000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D8000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D8000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D3ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D3ff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D3ff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D3ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D3ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "Dbff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "Dbff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "Dbff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "Dbff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "Dbff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "Dbff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D7ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D7ff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D7ff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D7ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D7ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D7ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D7ff8000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D7ff8000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D7ff8000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D7ff8000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D7ff8000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D8000000000000000",
+    "D7ff8000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D0000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D0000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D0000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D0000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D0000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D0000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D8000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D8000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D8000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D8000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D8000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D8000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D3ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D3ff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D3ff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D3ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D3ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "Dbff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "Dbff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "Dbff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "Dbff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "Dbff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "Dbff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D7ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D7ff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D7ff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D7ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D7ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D7ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D7ff8000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D7ff8000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D7ff8000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D7ff8000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D7ff8000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D3ff0000000000000",
+    "D7ff8000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D0000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D0000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D0000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D0000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D0000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D0000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D8000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D8000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D8000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D8000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D8000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D8000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D3ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D3ff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D3ff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D3ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D3ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "Dbff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "Dbff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "Dbff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "Dbff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "Dbff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "Dbff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D7ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D7ff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D7ff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D7ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D7ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D7ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D7ff8000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D7ff8000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D7ff8000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D7ff8000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D7ff8000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "Dbff0000000000000",
+    "D7ff8000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D0000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D0000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D0000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D0000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D0000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D0000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D8000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D8000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D8000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D8000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D8000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D8000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D3ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D3ff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D3ff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D3ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D3ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "Dbff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "Dbff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "Dbff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "Dbff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "Dbff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "Dbff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D7ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D7ff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D7ff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D7ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D7ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D7ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D7ff8000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D7ff8000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D7ff8000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D7ff8000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D7ff8000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff0000000000000",
+    "D7ff8000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D0000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D0000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D0000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D0000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D0000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D0000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D8000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D8000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D8000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D8000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D8000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D8000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D3ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D3ff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D3ff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D3ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D3ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "Dbff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "Dbff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "Dbff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "Dbff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "Dbff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "Dbff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D7ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D7ff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D7ff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D7ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D7ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D7ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D7ff8000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D7ff8000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D7ff8000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D7ff8000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D7ff8000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+   "args": [
+    "D7ff8000000000000",
+    "D7ff8000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:0000000000000000",
+    "Dbff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:0000000000000000",
+    "D0000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:0000000000000000",
+    "D8000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:0000000000000000",
+    "D3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:0000000000000000",
+    "D3fe0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:0000000000000000",
+    "Dfff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:0000000000000000",
+    "D7ff8000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:0000000000000000",
+    "Dffe1ccf385ebc8a0",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:0000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:0000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:0000000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:0000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:0000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:8000000000000000",
+    "Dbff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:8000000000000000",
+    "D0000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:8000000000000000",
+    "D8000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:8000000000000000",
+    "D3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:8000000000000000",
+    "D3fe0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:8000000000000000",
+    "Dfff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:8000000000000000",
+    "D7ff8000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:8000000000000000",
+    "Dffe1ccf385ebc8a0",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:8000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:8000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:8000000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:8000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:8000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:3ff0000000000000",
+    "Dbff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:3ff0000000000000",
+    "D0000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:3ff0000000000000",
+    "D8000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:3ff0000000000000",
+    "D3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:3ff0000000000000",
+    "D3fe0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:3ff0000000000000",
+    "Dfff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:3ff0000000000000",
+    "D7ff8000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:3ff0000000000000",
+    "Dffe1ccf385ebc8a0",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:3ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:3ff0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:3ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:3ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:bff0000000000000",
+    "Dbff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:bff0000000000000",
+    "D0000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:bff0000000000000",
+    "D8000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:bff0000000000000",
+    "D3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:bff0000000000000",
+    "D3fe0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:bff0000000000000",
+    "Dfff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:bff0000000000000",
+    "D7ff8000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:bff0000000000000",
+    "Dffe1ccf385ebc8a0",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:bff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:bff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:bff0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:bff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:bff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7ff8000000000000",
+    "Dbff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7ff8000000000000",
+    "D0000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7ff8000000000000",
+    "D8000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7ff8000000000000",
+    "D3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7ff8000000000000",
+    "D3fe0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7ff8000000000000",
+    "Dfff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7ff8000000000000",
+    "D7ff8000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7ff8000000000000",
+    "Dffe1ccf385ebc8a0",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:7ff8000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:7ff8000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:7ff8000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:7ff8000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:7ff8000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7ff0000000000000",
+    "Dbff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7ff0000000000000",
+    "D0000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7ff0000000000000",
+    "D8000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7ff0000000000000",
+    "D3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7ff0000000000000",
+    "D3fe0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7ff0000000000000",
+    "Dfff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7ff0000000000000",
+    "D7ff8000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7ff0000000000000",
+    "Dffe1ccf385ebc8a0",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:7ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:7ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:7ff0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:7ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:7ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:0000000000000000,3ff0000000000000",
+    "Dbff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:0000000000000000,3ff0000000000000",
+    "D0000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:0000000000000000,3ff0000000000000",
+    "D8000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:0000000000000000,3ff0000000000000",
+    "D3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:0000000000000000,3ff0000000000000",
+    "D3fe0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:0000000000000000,3ff0000000000000",
+    "Dfff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:0000000000000000,3ff0000000000000",
+    "D7ff8000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:0000000000000000,3ff0000000000000",
+    "Dffe1ccf385ebc8a0",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:0000000000000000,3ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:0000000000000000,3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:0000000000000000,3ff0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:0000000000000000,3ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:0000000000000000,3ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:0000000000000000,bff0000000000000",
+    "Dbff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:0000000000000000,bff0000000000000",
+    "D0000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:0000000000000000,bff0000000000000",
+    "D8000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:0000000000000000,bff0000000000000",
+    "D3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:0000000000000000,bff0000000000000",
+    "D3fe0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:0000000000000000,bff0000000000000",
+    "Dfff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:0000000000000000,bff0000000000000",
+    "D7ff8000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:0000000000000000,bff0000000000000",
+    "Dffe1ccf385ebc8a0",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:0000000000000000,bff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:0000000000000000,bff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:0000000000000000,bff0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:0000000000000000,bff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:0000000000000000,bff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:bff0000000000000,0000000000000000,3ff0000000000000",
+    "Dbff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:bff0000000000000,0000000000000000,3ff0000000000000",
+    "D0000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:bff0000000000000,0000000000000000,3ff0000000000000",
+    "D8000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:bff0000000000000,0000000000000000,3ff0000000000000",
+    "D3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:bff0000000000000,0000000000000000,3ff0000000000000",
+    "D3fe0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:bff0000000000000,0000000000000000,3ff0000000000000",
+    "Dfff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:bff0000000000000,0000000000000000,3ff0000000000000",
+    "D7ff8000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:bff0000000000000,0000000000000000,3ff0000000000000",
+    "Dffe1ccf385ebc8a0",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:bff0000000000000,0000000000000000,3ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:bff0000000000000,0000000000000000,3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:bff0000000000000,0000000000000000,3ff0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:bff0000000000000,0000000000000000,3ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:bff0000000000000,0000000000000000,3ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:3ff0000000000000,0000000000000000,3ff0000000000000",
+    "Dbff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:3ff0000000000000,0000000000000000,3ff0000000000000",
+    "D0000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:3ff0000000000000,0000000000000000,3ff0000000000000",
+    "D8000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:3ff0000000000000,0000000000000000,3ff0000000000000",
+    "D3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:3ff0000000000000,0000000000000000,3ff0000000000000",
+    "D3fe0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:3ff0000000000000,0000000000000000,3ff0000000000000",
+    "Dfff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:3ff0000000000000,0000000000000000,3ff0000000000000",
+    "D7ff8000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:3ff0000000000000,0000000000000000,3ff0000000000000",
+    "Dffe1ccf385ebc8a0",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:3ff0000000000000,0000000000000000,3ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:3ff0000000000000,0000000000000000,3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:3ff0000000000000,0000000000000000,3ff0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:3ff0000000000000,0000000000000000,3ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:3ff0000000000000,0000000000000000,3ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7ff8000000000000,3ff0000000000000",
+    "Dbff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7ff8000000000000,3ff0000000000000",
+    "D0000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7ff8000000000000,3ff0000000000000",
+    "D8000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7ff8000000000000,3ff0000000000000",
+    "D3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7ff8000000000000,3ff0000000000000",
+    "D3fe0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7ff8000000000000,3ff0000000000000",
+    "Dfff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7ff8000000000000,3ff0000000000000",
+    "D7ff8000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7ff8000000000000,3ff0000000000000",
+    "Dffe1ccf385ebc8a0",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:7ff8000000000000,3ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:7ff8000000000000,3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:7ff8000000000000,3ff0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:7ff8000000000000,3ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:7ff8000000000000,3ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "Dbff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D0000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D8000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D3fe0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "Dfff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D7ff8000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "Xp:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "Dffe1ccf385ebc8a0",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "Xp:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+   "args": [
+    "N",
+    "D0000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+   "args": [
+    "N",
+    "D0000000000000000"
+   ]
+  }
+ ],
+ "entries": [],
+ "samples_per_entry": 0
+}

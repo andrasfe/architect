@@ -1,0 +1,368 @@
+{
+  "_doc": "Wave W90 of the Commons Math system run (area C, distributions): the uniform distributions, UniformRealDistribution and UniformIntegerDistribution, on receivers made without a random generator.",
+  "name": "W90",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.distribution.UniformRealDistribution.density(D)D",
+      "org.apache.commons.math3.distribution.UniformRealDistribution.cumulativeProbability(D)D",
+      "org.apache.commons.math3.distribution.UniformRealDistribution.inverseCumulativeProbability(D)D",
+      "org.apache.commons.math3.distribution.UniformRealDistribution.getNumericalMean()D",
+      "org.apache.commons.math3.distribution.UniformRealDistribution.getNumericalVariance()D",
+      "org.apache.commons.math3.distribution.UniformRealDistribution.isSupportLowerBoundInclusive()Z",
+      "org.apache.commons.math3.distribution.UniformRealDistribution.isSupportUpperBoundInclusive()Z",
+      "org.apache.commons.math3.distribution.UniformRealDistribution.isSupportConnected()Z",
+      "org.apache.commons.math3.distribution.UniformIntegerDistribution.probability(I)D",
+      "org.apache.commons.math3.distribution.UniformIntegerDistribution.cumulativeProbability(I)D",
+      "org.apache.commons.math3.distribution.UniformIntegerDistribution.getNumericalMean()D",
+      "org.apache.commons.math3.distribution.UniformIntegerDistribution.getNumericalVariance()D",
+      "org.apache.commons.math3.distribution.UniformIntegerDistribution.isSupportConnected()Z"
+    ],
+    "types": [
+      "org.apache.commons.math3.distribution.UniformRealDistribution",
+      "org.apache.commons.math3.distribution.UniformIntegerDistribution"
+    ],
+    "observers": [
+      "org.apache.commons.math3.distribution.UniformRealDistribution.getSupportLowerBound()D",
+      "org.apache.commons.math3.distribution.UniformRealDistribution.getSupportUpperBound()D",
+      "org.apache.commons.math3.distribution.UniformIntegerDistribution.getSupportLowerBound()I",
+      "org.apache.commons.math3.distribution.UniformIntegerDistribution.getSupportUpperBound()I"
+    ],
+    "exceptions": []
+  },
+  "group": {
+    "oracle_class": "examples.math3.w90.UnifOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R450": {
+      "lean": "statements/R450.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "lean/Unif.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.distribution.UniformRealDistribution.density(D)D",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.cumulativeProbability(D)D",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.inverseCumulativeProbability(D)D",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.isSupportLowerBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.isSupportUpperBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.isSupportConnected()Z"
+      ],
+      "evidence": [
+        "E6501",
+        "E6502",
+        "E6503",
+        "E6504",
+        "E6505",
+        "E6506",
+        "E6507",
+        "E6508",
+        "E6509",
+        "E6510",
+        "E6511",
+        "E6512",
+        "E6522"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w90/UnifOracle.java"
+      ]
+    },
+    "R451": {
+      "lean": "statements/R451.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "lean/Unif.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.distribution.UniformIntegerDistribution.probability(I)D",
+        "org.apache.commons.math3.distribution.UniformIntegerDistribution.cumulativeProbability(I)D",
+        "org.apache.commons.math3.distribution.UniformIntegerDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.UniformIntegerDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.UniformIntegerDistribution.isSupportConnected()Z"
+      ],
+      "evidence": [
+        "E6513",
+        "E6514",
+        "E6515",
+        "E6516",
+        "E6517",
+        "E6518",
+        "E6519",
+        "E6520",
+        "E6521"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w90/UnifOracle.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E6501",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/distribution/RealDistribution.java",
+      "lines": [
+        40,
+        49
+      ],
+      "quote": "Returns the probability density function (PDF) of this distribution evaluated at the specified point {@code x}. In general, the PDF is the derivative of the {@link #cumulativeProbability(double) CDF}. If the derivative does not exist at {@code x}, then an appropriate replacement should be returned, e.g. {@code Double.POSITIVE_INFINITY}, {@code Double.NaN}, or the limit inferior or limit superior of the difference quotient. @param x the point at which the PDF is evaluated @return the value of the probability density function at point {@code x}"
+    },
+    {
+      "id": "E6502",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/distribution/RealDistribution.java",
+      "lines": [
+        54,
+        61
+      ],
+      "quote": "For a random variable {@code X} whose values are distributed according to this distribution, this method returns {@code P(X <= x)}. In other words, this method represents the (cumulative) distribution function (CDF) for this distribution. @param x the point at which the CDF is evaluated @return the probability that a random variable with this distribution takes a value less than or equal to {@code x}"
+    },
+    {
+      "id": "E6503",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/distribution/RealDistribution.java",
+      "lines": [
+        83,
+        94
+      ],
+      "quote": "Computes the quantile function of this distribution. For a random variable {@code X} distributed according to this distribution, the returned value is <ul> <li><code>inf{x in R | P(X<=x) >= p}</code> for {@code 0 < p <= 1},</li> <li><code>inf{x in R | P(X<=x) > 0}</code> for {@code p = 0}.</li> </ul> @param p the cumulative probability @return the smallest {@code p}-quantile of this distribution (largest 0-quantile for {@code p = 0}) @throws OutOfRangeException if {@code p < 0} or {@code p > 1}"
+    },
+    {
+      "id": "E6504",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/distribution/RealDistribution.java",
+      "lines": [
+        99,
+        102
+      ],
+      "quote": "Use this method to get the numerical value of the mean of this distribution. @return the mean or {@code Double.NaN} if it is not defined"
+    },
+    {
+      "id": "E6505",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/distribution/RealDistribution.java",
+      "lines": [
+        107,
+        112
+      ],
+      "quote": "Use this method to get the numerical value of the variance of this distribution. @return the variance (possibly {@code Double.POSITIVE_INFINITY} as for certain cases in {@link TDistribution}) or {@code Double.NaN} if it is not defined"
+    },
+    {
+      "id": "E6506",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/distribution/RealDistribution.java",
+      "lines": [
+        139,
+        145
+      ],
+      "quote": "Whether or not the lower bound of support is in the domain of the density function. Returns true iff {@code getSupporLowerBound()} is finite and {@code density(getSupportLowerBound())} returns a non-NaN, non-infinite value. @return true if the lower bound of support is finite and the density function returns a non-NaN, non-infinite value there"
+    },
+    {
+      "id": "E6507",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/distribution/RealDistribution.java",
+      "lines": [
+        152,
+        158
+      ],
+      "quote": "Whether or not the upper bound of support is in the domain of the density function. Returns true iff {@code getSupportUpperBound()} is finite and {@code density(getSupportUpperBound())} returns a non-NaN, non-infinite value. @return true if the upper bound of support is finite and the density function returns a non-NaN, non-infinite value there"
+    },
+    {
+      "id": "E6508",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/distribution/RealDistribution.java",
+      "lines": [
+        165,
+        169
+      ],
+      "quote": "Use this method to get information about whether the support is connected, i.e. whether all values between the lower and upper bound of the support are included in the support. @return whether the support is connected or not"
+    },
+    {
+      "id": "E6509",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/distribution/UniformRealDistribution.java",
+      "lines": [
+        120,
+        125
+      ],
+      "quote": "Creates a uniform distribution. @param rng Random number generator. @param lower Lower bound of this distribution (inclusive). @param upper Upper bound of this distribution (exclusive). @throws NumberIsTooLargeException if {@code lower >= upper}."
+    },
+    {
+      "id": "E6510",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/distribution/UniformRealDistribution.java",
+      "lines": [
+        175,
+        176
+      ],
+      "quote": "For lower bound {@code lower} and upper bound {@code upper}, the mean is {@code 0.5 * (lower + upper)}."
+    },
+    {
+      "id": "E6511",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/distribution/UniformRealDistribution.java",
+      "lines": [
+        185,
+        186
+      ],
+      "quote": "For lower bound {@code lower} and upper bound {@code upper}, the variance is {@code (upper - lower)^2 / 12}."
+    },
+    {
+      "id": "E6512",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/distribution/UniformRealDistribution.java",
+      "lines": [
+        230,
+        232
+      ],
+      "quote": "The support of this distribution is connected. @return {@code true}"
+    },
+    {
+      "id": "E6513",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/distribution/IntegerDistribution.java",
+      "lines": [
+        28,
+        34
+      ],
+      "quote": "For a random variable {@code X} whose values are distributed according to this distribution, this method returns {@code P(X = x)}. In other words, this method represents the probability mass function (PMF) for the distribution. @param x the point at which the PMF is evaluated @return the value of the probability mass function at {@code x}"
+    },
+    {
+      "id": "E6514",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/distribution/IntegerDistribution.java",
+      "lines": [
+        39,
+        46
+      ],
+      "quote": "For a random variable {@code X} whose values are distributed according to this distribution, this method returns {@code P(X <= x)}. In other words, this method represents the (cumulative) distribution function (CDF) for this distribution. @param x the point at which the CDF is evaluated @return the probability that a random variable with this distribution takes a value less than or equal to {@code x}"
+    },
+    {
+      "id": "E6515",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/distribution/IntegerDistribution.java",
+      "lines": [
+        82,
+        85
+      ],
+      "quote": "Use this method to get the numerical value of the mean of this distribution. @return the mean or {@code Double.NaN} if it is not defined"
+    },
+    {
+      "id": "E6516",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/distribution/IntegerDistribution.java",
+      "lines": [
+        90,
+        94
+      ],
+      "quote": "Use this method to get the numerical value of the variance of this distribution. @return the variance (possibly {@code Double.POSITIVE_INFINITY} or {@code Double.NaN} if it is not defined)"
+    },
+    {
+      "id": "E6517",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/distribution/IntegerDistribution.java",
+      "lines": [
+        121,
+        125
+      ],
+      "quote": "Use this method to get information about whether the support is connected, i.e. whether all integers between the lower and upper bound of the support are included in the support. @return whether the support is connected or not"
+    },
+    {
+      "id": "E6518",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/distribution/UniformIntegerDistribution.java",
+      "lines": [
+        62,
+        68
+      ],
+      "quote": "Creates a new uniform integer distribution using the given lower and upper bounds (both inclusive). @param rng Random number generator. @param lower Lower bound (inclusive) of this distribution. @param upper Upper bound (inclusive) of this distribution. @throws NumberIsTooLargeException if {@code lower > upper}."
+    },
+    {
+      "id": "E6519",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/distribution/UniformIntegerDistribution.java",
+      "lines": [
+        108,
+        109
+      ],
+      "quote": "For lower bound {@code lower} and upper bound {@code upper}, the mean is {@code 0.5 * (lower + upper)}."
+    },
+    {
+      "id": "E6520",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/distribution/UniformIntegerDistribution.java",
+      "lines": [
+        118,
+        119
+      ],
+      "quote": "For lower bound {@code lower} and upper bound {@code upper}, and {@code n = upper - lower + 1}, the variance is {@code (n^2 - 1) / 12}."
+    },
+    {
+      "id": "E6521",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/distribution/UniformIntegerDistribution.java",
+      "lines": [
+        153,
+        155
+      ],
+      "quote": "The support of this distribution is connected. @return {@code true}"
+    },
+    {
+      "id": "E6522",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/distribution/RealDistribution.java",
+      "lines": [
+        152,
+        158
+      ],
+      "quote": "Whether or not the upper bound of support is in the domain of the density function. Returns true iff {@code getSupportUpperBound()} is finite and {@code density(getSupportUpperBound())} returns a non-NaN, non-infinite value. @return true if the upper bound of support is finite and the density function returns a non-NaN, non-infinite value there"
+    }
+  ],
+  "observations": {
+    "UniformRealDistribution (W90)": {
+      "value": "pinned bit for bit on a proper receiver (l, u and u - l finite): density 0 outside [l, u] and 1 / (u - l) on [l, u); cdf 0 at or below l, 1 at or above u, (x - l) / (u - l) between (NaN at NaN); quantile p * (u - l) + l; mean 0.5 * (l + u); variance (u - l)^2 / 12; both support bounds inclusive where 1 / (u - l) is finite (RealDistribution's Javadoc: true iff the density at the bound is finite); the support connected",
+      "exception type": "pinned exactly: OutOfRangeException for a probability below 0 or above 1, on every receiver",
+      "open": "every value on an improper receiver (an infinite or NaN bound, or u - l overflowing: no proper uniform law); the density at u may be 0 (the constructor Javadoc calls u exclusive) and at NaN may be NaN; isSupportLowerBoundInclusive and isSupportUpperBoundInclusive where 1 / (u - l) is infinite (the Javadoc: true iff the density there is finite); the quantile at p = 0 may be l and at p = 1 may be u (the Javadoc infimum); NaN p (no quantile in the Javadoc) may throw OutOfRangeException or give NaN (the original); where l + u overflows the mean may be 0.5 * l + 0.5 * u; where (u - l)^2 overflows or is below the smallest normal double the variance may also be (u - l)^2 / 12 computed exactly and rounded once",
+      "exception message": "free (unobservable channel)",
+      "effects": "none (the distribution is immutable; no random generator is used)"
+    },
+    "UniformIntegerDistribution (W90)": {
+      "value": "pinned where no int arithmetic wraps: probability 0 outside [l, u] and 1 / n inside, cdf 0 below l, 1 above u, (x - l + 1) / n between, mean 0.5 * (l + u), variance (n^2 - 1) / 12 with n = u - l + 1; the support connected",
+      "open": "where the original int arithmetic wraps (more than 2^31 - 1 values, or l + u outside int): the original value or the exact one",
+      "exception message": "free (unobservable channel)",
+      "effects": "none"
+    }
+  }
+}

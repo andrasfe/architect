@@ -1,63 +1,75 @@
 {
   "kind": "split",
-  "rationale": "Beta is a utility class whose arithmetic leans on FastMath's exp, log, log1p, floor, rint, min and max, on Gamma (logGamma, logGamma1p, gamma) and on ContinuedFraction through an anonymous subclass with Beta's terms. The split moves all of it into one child with no state, N76 Betas, in the same package: the same algorithms operation for operation (DBETLN with DGSMLN, DLGDIV, DBCORR and the Delta series; the symmetry step and the modified Lentz loop with Beta's terms written out), with its own copies of Gamma's logGamma, logGamma1p, invGamma1pm1, lanczos and of gamma on (0, 20] (the only branch logBeta reaches), and a package-private copy of W60's exp, log and log1p (BetaExpLog), since a leaf may call neither Gamma nor FastMath. Beta's six boundary methods become delegations: logBeta(a, b, epsilon, maxIterations) ignores its last two arguments as before, and the shorter regularizedBeta forms pass Beta's DEFAULT_EPSILON and Integer.MAX_VALUE. Nothing changes in behaviour; where the original throws ConvergenceException (a or b above about 1.3e154, or infinite), so does the child, which the roots leave open for a later fix. Beta's private helpers, its Delta table and the anonymous ContinuedFraction stay in place, unused by the boundary methods, until the class is emptied.",
+  "rationale": "AbstractRealMatrix's operations with another matrix or a vector check shapes through MatrixUtils (and the vector setters' index through MatrixUtils, worded through LocalizedFormats), then loop over getEntry/setEntry; equals compares entries with == and hashCode folds MathUtils.hash of every entry. The split writes the checks out in the glue, in the original's order and with its exception types (and English wording, PairWording), and hands the work to one child with no state, N76 Pairwise: read copies a matrix's entries with getEntry (as the original read them), readVector a vector's, plus/minus/times compute the same sums and products in the same order, same compares with ==, hash folds the same 32-bit sum (Double.hashCode is MathUtils.hash), fill writes a result into the matrix createMatrix gives, and putRow/putColumn write a row or column through setEntry. preMultiply stays m.multiply(this), which now reaches the rewritten multiply. Results are pinned for Array2DRowRealMatrix receivers; for other receiver classes the glue does what the original did through setEntry, and the child's contract says only that (a DiagonalMatrix still throws where it cannot hold an entry). Arguments are read whole before any result is written, where the original interleaved reads and writes: that differs only for an argument that shares row arrays with the receiver (vector setters), which the roots leave open (the vector may then end as the original left it or not). Exception messages read the same in English; under another default locale getLocalizedMessage now gives the English text.",
   "glue": {
-    "sources": [],
-    "classes": [],
+    "sources": [
+      "glue/PairWording.java"
+    ],
+    "classes": [
+      "org.apache.commons.math3.linear.PairWording"
+    ],
     "rewrites": {
-      "org.apache.commons.math3.special.Beta": {
-        "public static double regularizedBeta(double x, double a, double b)": "return Betas.regularizedBeta(x, a, b, DEFAULT_EPSILON, Integer.MAX_VALUE);",
-        "public static double regularizedBeta(double x,\n                                         double a, double b,\n                                         double epsilon)": "return Betas.regularizedBeta(x, a, b, epsilon, Integer.MAX_VALUE);",
-        "public static double regularizedBeta(double x,\n                                         double a, double b,\n                                         int maxIterations)": "return Betas.regularizedBeta(x, a, b, DEFAULT_EPSILON, maxIterations);",
-        "public static double regularizedBeta(double x,\n                                         final double a, final double b,\n                                         double epsilon, int maxIterations)": "return Betas.regularizedBeta(x, a, b, epsilon, maxIterations);",
-        "public static double logBeta(double a, double b,\n                                 double epsilon,\n                                 int maxIterations)": "return Betas.logBeta(a, b);",
-        "public static double logBeta(final double p, final double q)": "return Betas.logBeta(p, q);"
+      "org.apache.commons.math3.linear.AbstractRealMatrix": {
+        "public RealMatrix add(RealMatrix m)": "if ((getRowDimension() != m.getRowDimension()) ||\n    (getColumnDimension() != m.getColumnDimension())) {\n    throw new MatrixDimensionMismatchException(getRowDimension(), getColumnDimension(),\n                                               m.getRowDimension(), m.getColumnDimension());\n}\nreturn Pairwise.fill(createMatrix(getRowDimension(), getColumnDimension()),\n                     Pairwise.plus(Pairwise.read(this), Pairwise.read(m)));",
+        "public RealMatrix subtract(final RealMatrix m)": "if ((getRowDimension() != m.getRowDimension()) ||\n    (getColumnDimension() != m.getColumnDimension())) {\n    throw new MatrixDimensionMismatchException(getRowDimension(), getColumnDimension(),\n                                               m.getRowDimension(), m.getColumnDimension());\n}\nreturn Pairwise.fill(createMatrix(getRowDimension(), getColumnDimension()),\n                     Pairwise.minus(Pairwise.read(this), Pairwise.read(m)));",
+        "public RealMatrix multiply(final RealMatrix m)": "if (getColumnDimension() != m.getRowDimension()) {\n    throw new org.apache.commons.math3.exception.DimensionMismatchException(getColumnDimension(), m.getRowDimension());\n}\nreturn Pairwise.fill(createMatrix(getRowDimension(), m.getColumnDimension()),\n                     Pairwise.times(Pairwise.read(this), Pairwise.read(m)));",
+        "public RealMatrix preMultiply(final RealMatrix m)": "return m.multiply(this);",
+        "public boolean equals(final Object object)": "if (object == this) {\n    return true;\n}\nif (!(object instanceof RealMatrix)) {\n    return false;\n}\nfinal RealMatrix m = (RealMatrix) object;\nif (m.getColumnDimension() != getColumnDimension() || m.getRowDimension() != getRowDimension()) {\n    return false;\n}\nif (getRowDimension() == 0 || getColumnDimension() == 0) {\n    return true;\n}\nreturn Pairwise.same(Pairwise.read(this), Pairwise.read(m));",
+        "public int hashCode()": "final int nRows = getRowDimension();\nfinal int nCols = getColumnDimension();\nreturn Pairwise.hash(nRows, nCols, (nRows == 0 || nCols == 0) ? new double[nRows][0] : Pairwise.read(this));",
+        "public void setRowVector(final int row, final RealVector vector)": "if (row < 0 || row >= getRowDimension()) {\n    throw new org.apache.commons.math3.exception.OutOfRangeException(PairWording.ROW_INDEX, row, 0, getRowDimension() - 1);\n}\nfinal int nCols = getColumnDimension();\nif (vector.getDimension() != nCols) {\n    throw new MatrixDimensionMismatchException(1, vector.getDimension(), 1, nCols);\n}\nPairwise.putRow(this, row, Pairwise.readVector(vector));",
+        "public void setColumnVector(final int column, final RealVector vector)": "if (column < 0 || column >= getColumnDimension()) {\n    throw new org.apache.commons.math3.exception.OutOfRangeException(PairWording.COLUMN_INDEX, column, 0, getColumnDimension() - 1);\n}\nfinal int nRows = getRowDimension();\nif (vector.getDimension() != nRows) {\n    throw new MatrixDimensionMismatchException(vector.getDimension(), 1, nRows, 1);\n}\nPairwise.putColumn(this, column, Pairwise.readVector(vector));"
       }
     }
   },
   "children": {
     "N76": {
       "interface": [
-        "org.apache.commons.math3.special.Betas.logBeta(DD)D",
-        "org.apache.commons.math3.special.Betas.regularizedBeta(DDDDI)D"
+        "org.apache.commons.math3.linear.Pairwise.read(Lorg/apache/commons/math3/linear/RealMatrix;)[[D",
+        "org.apache.commons.math3.linear.Pairwise.readVector(Lorg/apache/commons/math3/linear/RealVector;)[D",
+        "org.apache.commons.math3.linear.Pairwise.plus([[D[[D)[[D",
+        "org.apache.commons.math3.linear.Pairwise.minus([[D[[D)[[D",
+        "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+        "org.apache.commons.math3.linear.Pairwise.same([[D[[D)Z",
+        "org.apache.commons.math3.linear.Pairwise.hash(II[[D)I",
+        "org.apache.commons.math3.linear.Pairwise.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.Pairwise.putRow(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+        "org.apache.commons.math3.linear.Pairwise.putColumn(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V"
       ],
       "owns": [
-        "the arithmetic of Beta, with its own copies of Gamma's and FastMath's functions it uses"
+        "reading matrices and vectors into arrays, and entry-by-entry arithmetic, comparison and hashing of arrays of doubles, and writing them back"
       ],
       "contract": {
-        "lean": "contracts/BetasC.lean",
+        "lean": "contracts/Pairwise.lean",
         "depends": [
           "harvest/lean/Fraction.lean",
           "harvest/waves/W4/lean/Cx.lean",
           "harvest/waves/W5/lean/Stats.lean",
-          "harvest/waves/W60/lean/ExpoTables.lean",
-          "harvest/waves/W60/lean/Expo.lean",
-          "harvest/waves/W61/lean/Special.lean",
-          "harvest/waves/W62/lean/BetaFn.lean"
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W7/lean/Mat.lean",
+          "harvest/waves/W32/lean/Grid.lean",
+          "harvest/waves/W33/lean/Sub.lean",
+          "harvest/waves/W34/lean/Puts.lean",
+          "harvest/waves/W35/lean/MatPow.lean",
+          "harvest/waves/W36/lean/MatOps.lean"
         ],
-        "cases": "contracts/betas.cases.json"
+        "cases": "contracts/children.cases.json"
       },
       "witness": {
         "kind": "direct",
         "sources": [
-          "witness/Betas.java",
-          "witness/BetaExpLog.java"
+          "witness/Pairwise.java"
         ],
         "classes": [
-          "org.apache.commons.math3.special.Betas",
-          "org.apache.commons.math3.special.BetaExpLog"
+          "org.apache.commons.math3.linear.Pairwise"
         ]
       }
     }
   },
   "oracle": {
     "sources": [
-      "contracts/child/BetasChildOracle.java",
-      "contracts/child/BetaRef.java",
-      "contracts/child/SpecialRef.java",
-      "contracts/child/ExpLogRef.java",
-      "contracts/child/RefTables.java"
+      "contracts/ChildOracle.java"
     ],
-    "class": "examples.math3.w62.child.BetasChildOracle"
+    "class": "examples.math3.w36.ChildOracle"
   }
 }
