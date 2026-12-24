@@ -61,19 +61,6 @@ import subprocess
 from architect import canon, concerns, hotspot
 
 VERSION = "architecture-1"
-
-# How a run counts CK's RFC (run.json "measures"; DESIGN.md §17.18). 1 (every earlier run):
-# own methods plus distinct calls, so a helper a class extracts and calls counts twice and the
-# measure fights max_cc. 2: the response set as Chidamber and Kemerer define it, own methods
-# united with the methods they call.
-MEASURES = {"rfc": "sum"}
-
-
-def use_measures(config):
-    v = (config or {}).get("measures", 1)
-    if v not in (1, 2):
-        raise ValueError(f"run.json measures {v}: 1 or 2")
-    MEASURES["rfc"] = "union" if v == 2 else "sum"
 METRICS = ("wmc", "cbo", "rfc", "lcom", "dit", "noc")
 
 
@@ -292,16 +279,9 @@ class Model:
             self.cc.update(cc_index(cache, hybrid_dir))
         self.tree = tree
         self.owner, self.rewriters, self.iface_types = {}, {}, {}
-        # classes whose settled entries (§5.2a) a node's new code calls: the leaf and glue
-        # gates admitted those calls member by member, so layering lets them through
-        self.settled_owners = {}
         for nid, n in sorted(tree["nodes"].items()):
             if n["status"] == "withdrawn":
                 continue
-            us = dict(n["impl"].get("uses", {}) or {})
-            if n["status"] == "frozen":
-                us.update(n["glue"].get("uses", {}) or {})
-            self.settled_owners[nid] = {e.split("(")[0].rsplit(".", 1)[0] for e in us}
             if n["status"] == "frozen":
                 for c in n["glue"].get("classes", []):
                     self.owner[c] = nid
@@ -355,8 +335,8 @@ class Model:
 # ---------------------------------------------------------------- rules
 
 def layering(m):
-    """A node's new classes are used only by itself, its parent's glue, nodes whose
-    interface names them, and new code that calls settled entries of theirs (§5.2a)."""
+    """A node's new classes are used only by itself, its parent's glue and nodes whose
+    interface names them."""
     bad = []
     for u in sorted(set(m.new) | set(m.changed)):
         un = m.node_of(u)
@@ -368,8 +348,7 @@ def layering(m):
                 if x is None or x == un:
                     continue
                 users = {un} if un else (m.rewriters.get(top(u), set()) if sig else set())
-                ok = any(y is not None and (y == x or y == m.parent(x) or top(o) in m.iface_types.get(y, set())
-                                            or top(o) in m.settled_owners.get(y, set()))
+                ok = any(y is not None and (y == x or y == m.parent(x) or top(o) in m.iface_types.get(y, set()))
                          for y in users)
                 if not ok:
                     who = f"{un}'s {u}" if un else f"{u}.{sig or '<class>'} (old code)"
@@ -588,13 +567,12 @@ def ck(ix, cc, classes):
         members = [c for c in ix if top(c) == t]
         if not members:
             continue
-        wmc, used, calls, fields_of, nom, own = 0, set(), set(), [], 0, set()
+        wmc, used, calls, fields_of, nom = 0, set(), set(), [], 0
         for c in members:
             for sig, refs in class_refs(ix, c).items():
                 used |= {top(o) for o in refs}
             for sig, meth in ix[c]["methods"].items():
                 nom += 1
-                own.add((c, sig))
                 wmc += cc.get(c, {}).get(sig, [1, 0])[0]
                 touched = set()
                 for op, owner, name, desc in meth["insns"]:
@@ -617,7 +595,7 @@ def ck(ix, cc, classes):
             x = ix[x]["super"]
             if x not in ix:
                 break
-        out[t] = {"wmc": wmc, "cbo": len(used - {t}), "rfc": len(own | calls) if MEASURES["rfc"] == "union" else nom + len(calls), "lcom": max(p - q, 0),
+        out[t] = {"wmc": wmc, "cbo": len(used - {t}), "rfc": nom + len(calls), "lcom": max(p - q, 0),
                   "dit": dit, "noc": len(subs_direct.get(t, ()))}
     return out
 
@@ -628,15 +606,8 @@ def _shape(tree):
     """What the gate reads of a tree: who owns which classes, who rewrites which, interfaces."""
     return sorted([nid, n["status"], n["parent"], n.get("glue", {}).get("classes", []) if n["status"] == "frozen" else [],
                    sorted(n.get("glue", {}).get("rewrites", {})) if n["status"] == "frozen" else [],
-                   n["impl"]["kind"], n["impl"].get("classes", []), n["interface"],
-                   sorted(n["impl"].get("uses", {}) or {}),
-                   sorted(n.get("glue", {}).get("uses", {}) or {}) if n["status"] == "frozen" else []]
+                   n["impl"]["kind"], n["impl"].get("classes", []), n["interface"]]
                   for nid, n in tree["nodes"].items())
-
-
-# the gate's results follow its own code: a long-lived cache must not serve a verdict an older
-# rule gave (the settled-entry exemption of layering was missed that way)
-_GATE_CODE = canon.sha256_file(os.path.abspath(__file__))[:12]
 
 
 def gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entries, exempt=(), recompile=None):
@@ -652,7 +623,7 @@ def gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entrie
             return os.path.relpath(d, cache)
         return canon.digest_obj(sorted([os.path.relpath(os.path.join(dp, f), d), canon.sha256_file(os.path.join(dp, f))]
                                        for dp, _, fs in os.walk(d) for f in fs))
-    key = canon.digest_obj({"v": VERSION, "code": _GATE_CODE, "javap": _javap_version(), "orig": dkey(orig_dir),
+    key = canon.digest_obj({"v": VERSION, "javap": _javap_version(), "orig": dkey(orig_dir),
                             "before": dkey(before_dir), "after": dkey(after_dir),
                             "bt": _shape(before_tree), "at": _shape(after_tree),
                             "entries": sorted(entries), "exempt": sorted(exempt)})[:24]

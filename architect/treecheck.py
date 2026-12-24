@@ -3,8 +3,7 @@
   * suite: the original's own test suite, compiled against the tree alone and against the
     original jar, run with the framework jars the target pins (`test_libs`). Every test that
     passes on the original must pass on the tree, unless the target's `tests` names it with a
-    reason. A test that no longer compiles against the tree counts as failing; only the test
-    methods javac rejects are left out, the rest of their class still runs (§17.21).
+    reason. A test file that no longer compiles against the tree counts as failing.
   * differential: the root cases, perturbed (strings swapped for other strings the cases and
     the original's constants use, or cut, extended, prefixed with "-"; integers moved by one,
     to 0 or -1; booleans flipped; string array elements the same way), `differential_seeds`
@@ -37,101 +36,21 @@ def _javac(cp, out, srcs):
                            "-cp", os.pathsep.join(cp), "-d", out] + srcs, capture_output=True, text=True)
 
 
-def _members_tool(cache):
-    """architect/suite/Members.java compiled (the methods that hold given lines of a file)."""
-    tool = os.path.join(os.path.dirname(os.path.abspath(__file__)), "suite", "Members.java")
-    d = os.path.join(cache, "members-tool", canon.digest_obj([canon.sha256_file(tool), hotspot.java_version()])[:16])
-    if not os.path.exists(os.path.join(d, "Members.class")):
-        tmp = f"{d}.part{os.getpid()}"
-        os.makedirs(tmp, exist_ok=True)
-        r = subprocess.run(["javac", "-nowarn", "-d", tmp, tool], capture_output=True, text=True)
-        if r.returncode:
-            raise hotspot.GateError("Members.java does not compile:\n" + (r.stdout + r.stderr)[-2000:])
-        try:
-            os.replace(tmp, d)
-        except OSError:
-            if not os.path.exists(os.path.join(d, "Members.class")):
-                raise
-    return d
-
-
-def _prune(cache, path, lines):
-    """Blank out the test methods of the file at `path` that hold any of `lines` (line breaks
-    kept, so javac's line numbers stay right). Returns their names, or [] when an error is
-    outside every method or inside one that is not a test (a setUp, a helper, an override the
-    tests rely on): then the whole file is left out, as before."""
-    r = subprocess.run(["java", "-cp", _members_tool(cache), "Members", path] + [str(x) for x in sorted(lines)],
-                       capture_output=True, text=True)
-    rows = [ln.split("\t") for ln in r.stdout.splitlines() if ln.count("\t") == 3]
-    if r.returncode or not rows or any(x[3] != "test" for x in rows):
-        return []
-    with open(path, encoding="utf-8") as f:
-        text = f.read()
-    # javac's offsets count UTF-16 units; Python's count code points
-    at, u = [], 0
-    for i, ch in enumerate(text):
-        at.append(u)
-        u += 2 if ord(ch) > 0xFFFF else 1
-    index = {v: i for i, v in enumerate(at)}
-    index[u] = len(text)
-    spans = []
-    for name, a, b, _ in rows:
-        if int(a) not in index or int(b) not in index:
-            return []
-        spans.append((name, index[int(a)], index[int(b)]))
-    covered = set()
-    for _, a, b in spans:
-        covered |= set(range(a, b))
-    for ln in lines:            # every error line must lie inside a blanked test
-        start = sum(len(x) + 1 for x in text.split("\n")[:ln - 1])
-        if not any(a <= start + k < b for _, a, b in spans for k in range(len(text.split("\n")[ln - 1]) + 1)):
-            return []
-    for _, a, b in sorted(spans, key=lambda x: -x[1]):
-        text = text[:a] + re.sub(r"[^\n]", " ", text[a:b]) + text[b:]
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(text)
-    return sorted({n for n, _, _ in spans})
-
-
-def _compile_tests(tests_dir, cp, out, pruned=None, cache=None):
+def _compile_tests(tests_dir, cp, out):
     """Compile every test source; files javac rejects are left out and named. Returns
-    (classes dir, [files that do not compile]). With `pruned` (a dict) and `cache`, a file
-    whose errors all lie inside test methods keeps its other methods: those methods are left
-    out instead of the whole file (DESIGN.md §17.21) and named in `pruned` (file: [methods])."""
-    orig = sorted(os.path.join(dp, f) for dp, _, fs in os.walk(tests_dir) for f in fs if f.endswith(".java"))
-    # as UTF-8: a source in another encoding (Commons Codec's tests are ISO-8859-1) reads as
-    # canon.read_text reads it, rather than failing to compile and silently dropping its tests
-    utf = out.rstrip("/\\") + "-src"
-    shutil.rmtree(utf, ignore_errors=True)
-    srcs, back = [], {}
-    for f in orig:
-        g = os.path.join(utf, os.path.relpath(f, tests_dir))
-        os.makedirs(os.path.dirname(g), exist_ok=True)
-        with open(g, "w", encoding="utf-8", newline="\n") as h:
-            h.write(canon.read_text(f))
-        srcs.append(g)
-        back[g] = f
+    (classes dir, [files that do not compile])."""
+    srcs = sorted(os.path.join(dp, f) for dp, _, fs in os.walk(tests_dir) for f in fs if f.endswith(".java"))
     bad = set()
-    for _ in range(40):
+    for _ in range(20):
         shutil.rmtree(out, ignore_errors=True)
-        if not [s for s in srcs if s not in bad]:
-            os.makedirs(out)
-            return out, sorted(os.path.relpath(back[b], tests_dir).replace(os.sep, "/") for b in bad)
         r = _javac(cp, out, [s for s in srcs if s not in bad])
         if r.returncode == 0:
-            return out, sorted(os.path.relpath(back[b], tests_dir).replace(os.sep, "/") for b in bad)
-        errs = re.findall(r"^(/[^:\n]+\.java):(\d+): error", r.stdout + r.stderr, re.M)
-        hit = {m for m, _ in errs if m in srcs}
+            return out, sorted(os.path.relpath(b, tests_dir).replace(os.sep, "/") for b in bad)
+        hit = {m for m in re.findall(r"^(/[^:\n]+\.java):\d+: error", r.stdout + r.stderr, re.M) if m in srcs}
         if not hit - bad:
             raise hotspot.GateError("the original's tests do not compile:\n" + (r.stdout + r.stderr)[-3000:])
-        for m in sorted(hit - bad):
-            names = _prune(cache, m, {int(n) for f, n in errs if f == m}) if pruned is not None and cache else []
-            if names:
-                rel = os.path.relpath(back[m], tests_dir).replace(os.sep, "/")
-                pruned[rel] = sorted(set(pruned.get(rel, [])) | set(names))
-            else:
-                bad.add(m)
-    raise hotspot.GateError("the original's tests do not compile after leaving out 40 rounds of files")
+        bad |= hit
+    raise hotspot.GateError("the original's tests do not compile after leaving out 20 rounds of files")
 
 
 def _runner(cache, libs):
@@ -153,12 +72,6 @@ def _test_classes(classes_dir, tests_dir):
         if "$" in c or not fl & 0x0001 or fl & 0x0600:      # public, not abstract or an interface
             continue
         if re.search(r"(Test|Tests|TestCase)$", c.rsplit(".", 1)[-1]):
-            from architect import classfile
-            info = classfile.read(os.path.join(classes_dir, *c.split(".")) + ".class")
-            if info["super"] == "java.lang.Object" and \
-                    any(n == "suite" and d.startswith("()") and f & 0x0008 for n, d, f in info["methods"]) and \
-                    not any(n.startswith("test") for n, _, _ in info["methods"]):
-                continue        # a JUnit 3 suite that only gathers other test classes (AllTests)
             out.append(c)
     return out
 
@@ -226,9 +139,7 @@ def suite(run, ins, tree_classes, t, work):
     libs = [hotspot.fetch(run.cache, x) for x in t["test_libs"]]
     runner = _runner(run.cache, libs)
     o_cls, o_uncompiled = _compile_tests(ins["tests"], [ins["jar"]] + libs, os.path.join(work, "tests-orig"))
-    pruned = {}
-    n_cls, uncompiled = _compile_tests(ins["tests"], [tree_classes] + libs, os.path.join(work, "tests-tree"),
-                                       pruned, run.cache)
+    n_cls, uncompiled = _compile_tests(ins["tests"], [tree_classes] + libs, os.path.join(work, "tests-tree"))
     names = _test_classes(o_cls, ins["tests"])
     orig, o_rc, o_log, o_silent = _run_suite(run.cache, [runner, o_cls, ins["tests"], ins["jar"]] + libs, names, os.path.join(work, "tests-orig"))
     now, n_rc, n_log, _ = _run_suite(run.cache, [runner, n_cls, ins["tests"], tree_classes] + libs,
@@ -253,9 +164,6 @@ def suite(run, ins, tree_classes, t, work):
             "failing_on_original": sorted(k for k, v in orig.items() if v.startswith("FAIL")),
             "broken": [{"test": k, "now": now.get(k, "not run")} for k in broken],
             "excused": excused_hits, "uncompiled": uncompiled,
-            # test methods that no longer compile against the tree, left out one by one: they
-            # count as broken above (not run), the rest of their class still runs
-            "uncompiled_methods": pruned,
             "passing_on_tree": sum(1 for k in passing if now.get(k) == "PASS")}
 
 
@@ -810,7 +718,7 @@ def tree_coverage(run, ins, odir, tree_classes, groups, t, work, obs, rec_rows=(
     if ins.get("tests") and t.get("test_libs"):
         libs = [hotspot.fetch(run.cache, x) for x in t["test_libs"]]
         runner = _runner(run.cache, libs)
-        n_cls, _ = _compile_tests(ins["tests"], [tree_classes] + libs, os.path.join(work, "cov-tests"), {}, run.cache)
+        n_cls, _ = _compile_tests(ins["tests"], [tree_classes] + libs, os.path.join(work, "cov-tests"))
         o_cls, _ = _compile_tests(ins["tests"], [ins["jar"]] + libs, os.path.join(work, "cov-tests-orig"))
         names = [c for c in _test_classes(o_cls, ins["tests"])
                  if os.path.exists(os.path.join(n_cls, c.replace(".", os.sep) + ".class"))]
@@ -932,7 +840,7 @@ def tree_mutation(run, ins, odir, tree_dir, tree_classes, groups, tree_now, tree
                 libs = [hotspot.fetch(run.cache, x) for x in t["test_libs"]]
                 runner = _runner(run.cache, libs)
                 if suite_base is None:
-                    n_cls, _ = _compile_tests(ins["tests"], [tree_classes] + libs, os.path.join(work, "mut-tests"), {}, run.cache)
+                    n_cls, _ = _compile_tests(ins["tests"], [tree_classes] + libs, os.path.join(work, "mut-tests"))
                     o_cls, _ = _compile_tests(ins["tests"], [ins["jar"]] + libs, os.path.join(work, "mut-tests-orig"))
                     names = [c for c in _test_classes(o_cls, ins["tests"])
                              if os.path.exists(os.path.join(n_cls, c.replace(".", os.sep) + ".class"))]

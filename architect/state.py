@@ -16,7 +16,7 @@
 """
 import os
 
-from architect import canon, jvm2lean
+from architect import canon
 
 ROOT_NODE = "N0"
 
@@ -27,9 +27,6 @@ class Run:
         if not os.path.exists(self.p("run.json")):
             raise SystemExit(f"{self.dir}: no run.json here (is this a run directory?)")
         self.config = canon.load(self.p("run.json"))
-        jvm2lean.use_run(self.config)
-        from architect import architecture
-        architecture.use_measures(self.config)
         self.cache = os.environ.get("ARCHITECT_CACHE") or self.p(".cache")
         # during a replay: the roots, entries and other boundary items (types, exceptions,
         # observers) a later `extend` adds, which are not there yet at the step replayed

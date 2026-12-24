@@ -40,14 +40,12 @@ import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.TreeMap;
 import java.util.TreeSet;
 
 /**
@@ -80,8 +78,6 @@ import java.util.TreeSet;
  *   R TAB n TAB value                call n returned value ("-" for void; nothing for a throw)
  *   K TAB @id:class TAB K...         that object is what an oracle's object(name) returned
  *   M                                a mark
- *   T                                the test made more than architect.record.max_calls
- *                                    recorded calls: nothing more is recorded until the next mark
  *
  * An object is written @&lt;id&gt;:&lt;class&gt; (its identity, so a later call can be seen to use it;
  * a K line names an oracle's object), a static field's value F&lt;class&gt;#&lt;field&gt;,
@@ -127,47 +123,18 @@ public final class Record {
         VirtualMachine vm = lc.launch(args);
         Trace.drain(vm.process().getInputStream());
         Trace.drain(vm.process().getErrorStream());
-        // one request pair per group of classes that share a package prefix (at most three
-        // segments): the JDWP agent checks every request's filter on every method event, so
-        // one filter per class made a call-heavy program (a digest of a megabyte) crawl. Events
-        // of other classes under a prefix are dropped below (wanted).
-        Map<String, List<String>> groups = new TreeMap<>();
         for (String c : classes) {
-            String[] seg = c.split("\\.");
-            int k = Math.min(3, seg.length - 1);
-            groups.computeIfAbsent(k == 0 ? c : String.join(".", Arrays.copyOf(seg, k)), x -> new ArrayList<>()).add(c);
-        }
-        List<String> patterns = new ArrayList<>();
-        for (Map.Entry<String, List<String>> g : groups.entrySet()) {
-            if (g.getValue().size() > 1) patterns.add(g.getKey() + ".*");
-            else { patterns.add(g.getValue().get(0)); patterns.add(g.getValue().get(0) + "$*"); }
-        }
-        // requests that may pause until the next mark: those whose classes hold no mark or oracle
-        List<EventRequest> pausable = new ArrayList<>();
-        for (String pat : patterns) {
-            MethodEntryRequest r = vm.eventRequestManager().createMethodEntryRequest();
-            r.addClassFilter(pat);
-            r.setSuspendPolicy(EventRequest.SUSPEND_EVENT_THREAD);
-            r.enable();
-            MethodExitRequest x = vm.eventRequestManager().createMethodExitRequest();
-            x.addClassFilter(pat);
-            x.setSuspendPolicy(EventRequest.SUSPEND_EVENT_THREAD);
-            x.enable();
-            String pre = pat.endsWith(".*") ? pat.substring(0, pat.length() - 1) : null;
-            boolean holds = false;
-            for (String c : classes) {
-                boolean in = pre != null ? c.startsWith(pre) : c.equals(pat) || pat.equals(c + "$*");
-                if (in && (oracles.contains(c) || marks.stream().anyMatch(k -> k.startsWith(c + ".")))) holds = true;
+            for (String pat : new String[] {c, c + "$*"}) {
+                MethodEntryRequest r = vm.eventRequestManager().createMethodEntryRequest();
+                r.addClassFilter(pat);
+                r.setSuspendPolicy(EventRequest.SUSPEND_EVENT_THREAD);
+                r.enable();
+                MethodExitRequest x = vm.eventRequestManager().createMethodExitRequest();
+                x.addClassFilter(pat);
+                x.setSuspendPolicy(EventRequest.SUSPEND_EVENT_THREAD);
+                x.enable();
             }
-            if (!holds) { pausable.add(r); pausable.add(x); }
         }
-        // a test that makes more calls than this is cut off (a T line): its later calls would
-        // only make scripts too long to replay, and recording them costs a debugger round trip each
-        // only a program with marks (a test suite) is cut off; without them (root cases replayed
-        // for gate child-cases) every call is recorded
-        int maxCalls = marks.isEmpty() ? 0 : Integer.getInteger("architect.record.max_calls", 10000);
-        int inTest = 0;
-        boolean paused = false;
         Map<ThreadReference, Deque<Frame>> stacks = new HashMap<>();
         Map<ThreadReference, String> pendingName = new HashMap<>();
         int n = 0;
@@ -180,18 +147,11 @@ public final class Record {
                     if (e instanceof MethodEntryEvent me) {
                         Method m = me.method();
                         String owner = m.declaringType().name();
-                        if (!classes.contains(owner) && !classes.contains(top(owner))) continue;
                         ThreadReference th = me.thread();
                         if (marks.contains(owner + "." + m.name())) {
                             out.println("M");
-                            inTest = 0;
-                            if (paused) {
-                                for (EventRequest q : pausable) q.enable();
-                                paused = false;
-                            }
                             continue;
                         }
-                        if (paused) continue;
                         if (oracles.contains(owner) && m.name().equals("object") && m.signature().equals("(Ljava/lang/String;)Ljava/lang/Object;")) {
                             Value v = th.frame(0).getArgumentValues().get(0);
                             if (v instanceof StringReference s) pendingName.put(th, "K" + owner + "#" + s.value());
@@ -212,37 +172,17 @@ public final class Record {
                         }
                         // every entry is pushed, recorded or not, so an exit is never matched to
                         // a stale frame that a throw left behind
-                        if (entry != null && maxCalls > 0 && ++inTest > maxCalls && st.stream().noneMatch(f -> f.n() >= 0) && !pausable.isEmpty()) {
-                            out.println("T");
-                            for (EventRequest q : pausable) q.disable();
-                            paused = true;
-                            stacks.clear();
-                            continue;
-                        }
                         st.push(new Frame(depth, entry == null ? -1 : n, m));
                         if (entry == null) continue;
                         StackFrame fr = th.frame(0);
                         StringBuilder b = new StringBuilder();
                         if (!m.isStatic()) b.append('\t').append(encode(vm, owners, fr.thisObject(), 0));
-                        List<Value> argv;
-                        try {
-                            argv = fr.getArgumentValues();
-                        } catch (com.sun.jdi.InternalException ex) {
-                            // JDWP cannot read this frame's arguments (seen with an inner class's
-                            // constructor): the call is kept with arguments the recorder drops
-                            // as unencodable, never with made-up values
-                            System.err.println("recorder: arguments of " + entry + " unreadable: " + ex.getMessage());
-                            argv = null;
-                        }
-                        if (argv == null) for (int k = 0; k < m.argumentTypeNames().size(); k++) b.append("\t?");
-                        else for (Value v : argv) b.append('\t').append(encode(vm, owners, v, 0));
+                        for (Value v : fr.getArgumentValues()) b.append('\t').append(encode(vm, owners, v, 0));
                         out.println("C\t" + n + "\t" + entry + b);
                         n++;
                     } else if (e instanceof MethodExitEvent mx) {
                         ThreadReference th = mx.thread();
                         Method m = mx.method();
-                        String xo = m.declaringType().name();
-                        if (!classes.contains(xo) && !classes.contains(top(xo))) continue;
                         if (oracles.contains(m.declaringType().name()) && m.name().equals("object")) {
                             String name = pendingName.remove(th);
                             if (name != null && mx.returnValue() instanceof ObjectReference o) {

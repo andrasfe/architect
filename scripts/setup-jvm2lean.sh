@@ -17,9 +17,7 @@ ARCH_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DIR="${1:-$HOME/.cache/architect-jvm2lean}"
 mkdir -p "$DIR"; DIR="$(cd "$DIR" && pwd)"
 
-# The commit: architect.lock's pin, or JVM2LEAN_COMMIT (a run that pins its own jvm2lean in
-# run.json, DESIGN.md §17.18).
-PIN="${JVM2LEAN_COMMIT:-$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['jvm2lean']['commit'])" "$ARCH_ROOT/architect.lock")}"
+PIN=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['jvm2lean']['commit'])" "$ARCH_ROOT/architect.lock")
 REPO=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['jvm2lean']['repo'])" "$ARCH_ROOT/architect.lock")
 
 # The JDK the model is of: jvm2lean's scripts/subject.lock JDK_VERSION (checked below).
@@ -114,12 +112,10 @@ if [ ! -f "$STAMP" ]; then
   date -u +%FT%TZ > "$STAMP"
 fi
 
-ENVF="$DIR/env.sh"
-[ -n "${JVM2LEAN_COMMIT:-}" ] && ENVF="$DIR/env-${PIN:0:12}.sh"
 {
   echo "export ARCHITECT_JVM2LEAN=$J2L"
   echo "export ARCHITECT_JVM2LEAN_JDK=$JDK"
   if [ -x "$LEAN/bin/lake" ]; then echo "export PATH=$LEAN/bin:\$PATH"; fi
-} > "$ENVF"
-echo "setup-jvm2lean: ready. To use it:  . $ENVF"
+} > "$DIR/env.sh"
+echo "setup-jvm2lean: ready. To use it:  . $DIR/env.sh"
 cat "$DIR/env.sh"
