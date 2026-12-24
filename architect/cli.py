@@ -605,7 +605,7 @@ def main(argv=None):
     s = sub.add_parser("status", help="nodes, grades, next action; --check verifies the state (CI gate)")
     s.add_argument("--check", action="store_true")
     s.add_argument("--full", action="store_true", help="with --check: re-run the end-to-end check on HotSpot")
-    s.add_argument("--base", help="with --check: git revision whose grades.lock the ratchet compares with")
+    s.add_argument("--base", help="with --check: git revision to compare with: no grade dropped, no frozen root changed")
     sub.add_parser("harvest", help="§5.1: gate the harvest inputs, decide R* on the original, write roots.lock")
     s = sub.add_parser("approve", help="approve roots.lock: automatic runs approve themselves (`architect run` "
                                        "does it); the opt-in human policies record a person's approval to commit")

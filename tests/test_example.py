@@ -10,7 +10,7 @@ import sys
 import tempfile
 import unittest
 
-from architect import cli, explain, hotspot, machine, verify
+from architect import canon, cli, explain, hotspot, machine, verify
 from architect.state import Run
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -821,6 +821,114 @@ class AutomaticApproval(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             code = cli.main(["--run", d, "approve", "roots", "--by", "alice"])
         self.assertEqual(code, 20)
+
+
+class FrozenAgainstBase(unittest.TestCase):
+    """`status --check --base`: a branch whose files all agree with each other, and replay,
+    still may not have other roots than its base."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = os.path.realpath(tempfile.mkdtemp(prefix="architect-base-"))
+        os.environ.setdefault("ARCHITECT_CACHE", os.path.join(HERE, "examples", "commons-lang3-replace", ".cache"))
+        cls.d = os.path.join(cls.tmp, "run")
+        shutil.copytree(os.path.join(HERE, "examples", "commons-lang3-replace"), cls.d,
+                        ignore=shutil.ignore_patterns(".cache", "scripted"))
+        git(cls.tmp, "init", "-q", "-b", "main")
+        cls.commit("inputs")
+        git(cls.tmp, "tag", "inputs")
+        cls.split()
+        cls.commit("split")
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    @classmethod
+    def split(cls):
+        run = Run(cls.d)
+        machine.run_loop(run)
+        put_work(run, "N0", os.path.join(SCRIPTED, "N0-propose"))
+        r = machine.submit(run, "N0", "propose")
+        assert r["result"] == "frozen", r
+
+    @classmethod
+    def commit(cls, msg):
+        git(cls.tmp, "add", "-A", "-f", ".")
+        git(cls.tmp, "commit", "-q", "-m", msg)
+
+    def setUp(self):
+        git(self.tmp, "checkout", "-q", "-f", "-B", "branch", "main")
+        git(self.tmp, "clean", "-q", "-f", "-d", "-x")
+
+    def base(self, base="main"):
+        return verify.against_base(Run(self.d), base)[0]
+
+    def test_a_replaced_root_is_caught_although_the_branch_replays(self):
+        for f in ("roots.lock", "tree.lock", "grades.lock", "budget.json", "runlog.jsonl"):
+            os.remove(os.path.join(self.d, f))
+        for x in ("hybrids", "nodes"):
+            shutil.rmtree(os.path.join(self.d, x))
+        p = os.path.join(self.d, "harvest", "oracle", "examples", "lang3", "RootOracle.java")
+        old = "        if (t == null) return"
+        self.assertEqual(read(p).count(old), 1)
+        write(p, read(p).replace(old, "        if (ci && t != null && t.length() == 3) return FREE;\n" + old))
+        self.split()
+        self.commit("weaker roots, everything derived again")
+        self.assertTrue(verify.verify(Run(self.d), full=True)["ok"])
+        v = verify.verify(Run(self.d), base="main", full=True)
+        self.assertFalse(v["ok"])
+        for r in ("R1", "R5"):
+            self.assertTrue(any(f"base: {r}: not the root frozen on main (check_digest changed)" in x for x in v["problems"]),
+                            v["problems"])
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(cli.main(["--run", self.d, "status", "--check", "--base", "main"]), 20)
+
+    def test_work_on_top_of_the_base_passes(self):
+        run = Run(self.d)
+        put_work(run, "N1", os.path.join(SCRIPTED, "N1-implement"))
+        self.assertEqual(machine.submit(run, "N1", "implement")["result"], "leaf")
+        self.commit("a leaf")
+        v = verify.verify(Run(self.d), base="main")
+        self.assertTrue(v["ok"], v["problems"])
+        # and the roots may still change while no split work has begun on the base
+        self.assertEqual(verify.against_base(Run(self.d), "inputs")[0], [])
+
+    def test_growth_passes_and_loss_does_not(self):
+        run = Run(self.d)
+        roots, b = run.roots(), canon.load(run.p("boundary.json"))
+        new = dict(roots["statements"]["R1"], entries=["p.New.f(I)I"])
+        b["entries"].append("p.New.f(I)I")
+        b["types"].append("p.New")
+        run.write("boundary.json", b)
+        run.write("roots.lock", dict(roots, statements=dict(roots["statements"], R9=new)))
+        run.log({"cmd": "extend", "roots": ["R9"]})
+        self.assertEqual(self.base(), [])
+        grown = {k: v for k, v in roots["statements"].items() if k != "R6"}
+        run.write("roots.lock", dict(roots, statements=grown))
+        self.assertTrue(any("R6: a root on main, dropped here" in x for x in self.base()))
+        run.write("roots.lock", roots)
+        run.write("boundary.json", dict(b, entries=b["entries"][1:]))
+        self.assertTrue(any("boundary.json entries" in x and "removed" in x for x in self.base()))
+        run.write("boundary.json", dict(b, channels={}))
+        self.assertTrue(any("boundary.json channels changed" in x for x in self.base()))
+        run.write("boundary.json", b)
+        cfg = canon.load(run.p("run.json"))
+        run.write("run.json", dict(cfg, seed=1))
+        self.assertTrue(any("run.json: seed changed" in x for x in self.base()))
+        run.write("run.json", dict(cfg, human_gate="signed-commit"))      # who approves is another rule's business
+        self.assertEqual(self.base(), [])
+        run.write("run.json", cfg)
+        log = read(run.p("runlog.jsonl")).splitlines(True)
+        write(run.p("runlog.jsonl"), "".join(log[:1] + log[2:]))
+        self.assertTrue(any("runlog.jsonl: step 2 is not the one on main" in x for x in self.base()))
+
+    def test_nothing_to_compare_with_is_not_a_pass(self):
+        self.assertTrue(any("no such revision" in x for x in verify.verify(Run(self.d), base="origin/gone")["problems"]))
+        os.remove(os.path.join(self.d, "roots.lock"))
+        v = verify.verify(Run(self.d), base="main")
+        self.assertFalse(v["ok"])
+        self.assertIn("roots.lock: gone", v["problems"][0])
 
 
 class CommonsMathHarvest(unittest.TestCase):
