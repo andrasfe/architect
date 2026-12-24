@@ -1,68 +1,64 @@
 {
   "kind": "split",
-  "rationale": "PolynomialFunction keeps its arithmetic inline in each method and reaches three other parts of the library for small things: MathUtils.checkNotNull, FastMath.min, max and abs, and LocalizedFormats for one message. The split keeps the polynomial shape in the glue (the rewritten methods of PolynomialFunction: the null and empty checks, building each result with the old constructor, which trims trailing zeros as before) and moves the arithmetic on coefficient arrays into one child with no state, Polys: Horner's rule, term-by-term sum and difference, negation, the product's sums, the derivative's coefficients and the user-oriented text. The empty-array exception keeps the original's wording through the glue class PolyWording. derivative(), equals, hashCode and the two Parametric methods keep their code (Parametric.value reaches the rewritten evaluate). Results are the same bit for bit wherever the roots pin them, and no open behaviour changes: a null polynomial argument still throws NullPointerException, and differentiate of one coefficient still returns {0.0}.",
+  "rationale": "FastMath is one 4300-line class: the exponential, the logarithms and the powers share private helpers (exp(x, extra, hiPrec), log(x, hiPrec), the nested Split) and lazily loaded tables (FastMathLiteralArrays, 6000 lines of literals) with the trigonometric, hyperbolic and rounding code beside them. The split moves the exponential, logarithm and power family into one child with no state, N72 ExpLog: the same algorithms operation for operation (the same tables, now kept as the raw bits of each double in Base64 and decoded on first use; the same polynomials; the double-double steps through two small helpers, hi30 and twoSumLow, and a Horner helper for the two log polynomials), so every double the roots pin is the same. FastMath's public exp, expm1, log, log1p, log10, pow(double, double) and pow(double, long) become one-line delegations; pow(double, int) already calls pow(double, long). The glue keeps log(base, x), and its Javadoc's rules, which the original broke: a positive base and x = 0 now give -Infinity (the original gave +Infinity for a base below 1, NaN for an infinite base), and base 0 with a positive x gives 0.0 (the original gave -0.0 for x >= 1, NaN for an infinite x); the roots leave both open. One change in the child, also left open by the roots: expm1 of an x just below 710, where exp's table product overflows, is +Infinity; the original read a high-precision part its exp never wrote there and returned -1.0. FastMath keeps its private exp(x, extra, hiPrec) and expm1(x, hiPrec) for the hyperbolic functions, which a later wave moves; its private log(x, hiPrec), the log coefficient tables, lnMant and Split are left unused by the public methods (lnMant still serves FastMath.main's table printer) and go when FastMath's remaining code is split.",
   "glue": {
-    "sources": [
-      "glue/PolyWording.java"
-    ],
-    "classes": [
-      "org.apache.commons.math3.analysis.polynomials.PolyWording"
-    ],
+    "sources": [],
+    "classes": [],
     "rewrites": {
-      "org.apache.commons.math3.analysis.polynomials.PolynomialFunction": {
-        "public double value(double x)": "return Polys.horner(coefficients, x);",
-        "protected static double evaluate(double[] coefficients, double argument)": "if (coefficients == null) {\n    throw new org.apache.commons.math3.exception.NullArgumentException();\n}\nif (coefficients.length == 0) {\n    throw new NoDataException(PolyWording.EMPTY);\n}\nreturn Polys.horner(coefficients, argument);",
-        "public PolynomialFunction add(final PolynomialFunction p)": "return new PolynomialFunction(Polys.sum(coefficients, p.coefficients));",
-        "public PolynomialFunction subtract(final PolynomialFunction p)": "return new PolynomialFunction(Polys.difference(coefficients, p.coefficients));",
-        "public PolynomialFunction negate()": "return new PolynomialFunction(Polys.negated(coefficients));",
-        "public PolynomialFunction multiply(final PolynomialFunction p)": "return new PolynomialFunction(Polys.product(coefficients, p.coefficients));",
-        "protected static double[] differentiate(double[] coefficients)": "if (coefficients == null) {\n    throw new org.apache.commons.math3.exception.NullArgumentException();\n}\nif (coefficients.length == 0) {\n    throw new NoDataException(PolyWording.EMPTY);\n}\nreturn Polys.derivative(coefficients);",
-        "public PolynomialFunction polynomialDerivative()": "return new PolynomialFunction(Polys.derivative(coefficients));",
-        "public String toString()": "return Polys.text(coefficients);"
+      "org.apache.commons.math3.util.FastMath": {
+        "public static double exp(double x)": "return ExpLog.exp(x);",
+        "public static double expm1(double x)": "return ExpLog.expm1(x);",
+        "public static double log(final double x)": "return ExpLog.log(x);",
+        "public static double log1p(final double x)": "return ExpLog.log1p(x);",
+        "public static double log10(final double x)": "return ExpLog.log10(x);",
+        "public static double log(double base, double x)": "// the Javadoc's two zero rules, which log(x) / log(base) alone does not give\nif (base > 0 && x == 0) {\n    return Double.NEGATIVE_INFINITY;\n}\nif (base == 0 && x > 0) {\n    return 0.0;\n}\nreturn ExpLog.log(x) / ExpLog.log(base);",
+        "public static double pow(final double x, final double y)": "return ExpLog.pow(x, y);",
+        "public static double pow(double d, long e)": "return ExpLog.pow(d, e);"
       }
     }
   },
   "children": {
     "N72": {
       "interface": [
-        "org.apache.commons.math3.analysis.polynomials.Polys.horner([DD)D",
-        "org.apache.commons.math3.analysis.polynomials.Polys.sum([D[D)[D",
-        "org.apache.commons.math3.analysis.polynomials.Polys.difference([D[D)[D",
-        "org.apache.commons.math3.analysis.polynomials.Polys.negated([D)[D",
-        "org.apache.commons.math3.analysis.polynomials.Polys.product([D[D)[D",
-        "org.apache.commons.math3.analysis.polynomials.Polys.derivative([D)[D",
-        "org.apache.commons.math3.analysis.polynomials.Polys.text([D)Ljava/lang/String;"
+        "org.apache.commons.math3.util.ExpLog.exp(D)D",
+        "org.apache.commons.math3.util.ExpLog.expm1(D)D",
+        "org.apache.commons.math3.util.ExpLog.log(D)D",
+        "org.apache.commons.math3.util.ExpLog.log1p(D)D",
+        "org.apache.commons.math3.util.ExpLog.log10(D)D",
+        "org.apache.commons.math3.util.ExpLog.pow(DD)D",
+        "org.apache.commons.math3.util.ExpLog.pow(DJ)D"
       ],
       "owns": [
-        "the arithmetic and text of polynomials on coefficient arrays: Horner's rule, sums, differences, negation, products, derivatives"
+        "the exponential, logarithm and power arithmetic of FastMath and its tables"
       ],
       "contract": {
-        "lean": "contracts/Polys.lean",
+        "lean": "contracts/ExpLogC.lean",
         "depends": [
           "harvest/lean/Fraction.lean",
           "harvest/waves/W4/lean/Cx.lean",
           "harvest/waves/W5/lean/Stats.lean",
-          "harvest/waves/W6/lean/Vec.lean",
-          "harvest/waves/W8/lean/Arr.lean",
-          "harvest/waves/W120/lean/Poly.lean"
+          "harvest/waves/W60/lean/ExpoTables.lean",
+          "harvest/waves/W60/lean/Expo.lean"
         ],
-        "cases": "contracts/polys.cases.json"
+        "cases": "contracts/explog.cases.json"
       },
       "witness": {
         "kind": "direct",
         "sources": [
-          "witness/Polys.java"
+          "witness/ExpLog.java"
         ],
         "classes": [
-          "org.apache.commons.math3.analysis.polynomials.Polys"
+          "org.apache.commons.math3.util.ExpLog"
         ]
       }
     }
   },
   "oracle": {
     "sources": [
-      "contracts/PolysOracle.java"
+      "contracts/child/ExpLogChildOracle.java",
+      "contracts/child/ChildRef.java",
+      "contracts/child/ChildTables.java"
     ],
-    "class": "examples.math3.w120.PolysOracle"
+    "class": "examples.math3.w60.child.ExpLogChildOracle"
   }
 }

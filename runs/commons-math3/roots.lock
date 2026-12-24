@@ -1,7 +1,7 @@
 {
   "approval": {
     "by": "architect",
-    "digest": "3b7f5c20e42be57b047e9bf976fad810b09eb9106279f6bbb01f5916abf668e5",
+    "digest": "5edc27aec031daa1b74fe2dd7cbb2a6e6298bb814d30457b5ca86c07e10a13f1",
     "policy": "automatic",
     "statements": {
       "R1": "ff617f231805e05862a4d4a9341f42489881f325f26252c2c6bbc2178a179933",
@@ -58,7 +58,11 @@
       "R145": "9eb25836097b00144a83120f8b726ef237470a844701d7c0e044a01718a40ab1",
       "R146": "73e0d93e1ee0c4ded171942532b7e324497caa6d9586826c36ee94197884180b",
       "R147": "727e8cc6e1cd535d0cf6a4862b1a4d697a53feefe2e6ed4e54850f968fba5659",
+      "R148": "4bcf3d60b8d1ea3abb8dcaa8c99d537831863eec3bb1b5e624fba13d6fbecb08",
+      "R149": "708f7f50d117f03cad18dde4146d86c69eea57135895bcbf4a2cf1248abbccae",
       "R15": "afc10f04ab1bc917e41d9a35cd35e6a8ac192046f8654b5a3a537ec1ad55b672",
+      "R150": "b4595ecf64a3bbe4c7a98b9306d11ee439a8a78debd7728707155f6e8ce7d7ca",
+      "R151": "99949b370666dab888b3989bcfa5a3dd5f7dd876c5e411a3978d4e72b2bda497",
       "R16": "ff2886eb86c9f89a783a3f1abe63dc72ed6b1e857fda54b211f9dc4ca2d9c6d2",
       "R17": "5feab293850fe18021e3ebe6ad09e73341d4fb470cbda15ea07f2f75bc0b3108",
       "R18": "fb10b08b7a6eb08ae1bf7e4840cfb5e3e417bb284dfbc65ea9014cc464660919",
@@ -76,6 +80,9 @@
       "R29": "63591a866f2088647a37ebbd82fa24ff4c95f7145f9da92c852531203c2feee2",
       "R3": "9bb0ca1c0fe45f8426b017eecd1a0a6d71e9e1cd3cb6ee6bac1196d2fece5307",
       "R30": "801b344fdc48a0db0684a6d1bdedf8e948526b78cf05d02af7e79bab9f142708",
+      "R300": "58379b413de07a5afa677ddb00bb12f56bdd21472cbcca5a4ad0edf0ffda0df3",
+      "R301": "1c9acb36525f1fd8dad154ca9eea72cef4c23698e0db04ba6edd243749739d54",
+      "R302": "a9ceb13f41447e531383a8bead28d901f8b755b6f079b5e0ad90d798a922fc1d",
       "R31": "197af9e94cc17f8de1546f930bde20161348f28318cf53508c1fcbadf1c103a7",
       "R32": "7325b04ace2beea726d3d954033851aa4b10fd83fade169b76801d00d5a2108c",
       "R33": "9b8252c16db358da36820dde59ff34561402383429822d6a8a137770f69c6451",
@@ -92,6 +99,9 @@
       "R43": "e097eb6639e8f8a0efeb0cddca8458e19c4d59da206932a5436d2d3fab895a32",
       "R44": "c5e78596c5cb03e3a0db7315617ca520e1f43a6e3fa7e33ce763a27fea11a49a",
       "R45": "f1ca231beb8647b1564c05ec2372a507a91ad185f60082b9a22e612d43390fc2",
+      "R450": "7b41fb629b87a4c96d426c6bd8aa8c3ec60fbfc56e87a28e8136ae18e966548c",
+      "R451": "1d440723db2ca09a0326d7a37d23c7f5dc1fd4818a3d5a30150333100ff92d2b",
+      "R452": "8a8779f65433860191b92273a72fb513989f68464707279c8f34df4fab298ad0",
       "R46": "e771c2324c01650edc8afead371eba89939504530ebf9bb970f8f6ce9d70f87f",
       "R47": "7ee733b376c422394db3a04497838fad9bb608b32163e901afec8e9e9b3eb0d8",
       "R48": "d130de0bd1f08dd74e99be537dc7bede66b0af033da07b4ec59eecbbeb474cbd",
@@ -297,6 +307,26 @@
     {
       "cases": "harvest/waves/W34/cases.json",
       "oracle_class": "examples.math3.w34.PutOracle"
+    },
+    {
+      "cases": "harvest/waves/W60/cases.json",
+      "oracle_class": "examples.math3.w60.ExpLogOracle"
+    },
+    {
+      "cases": "harvest/waves/W35/cases.json",
+      "oracle_class": "examples.math3.w35.PowOracle"
+    },
+    {
+      "cases": "harvest/waves/W36/cases.json",
+      "oracle_class": "examples.math3.w36.OpsOracle"
+    },
+    {
+      "cases": "harvest/waves/W90/cases.json",
+      "oracle_class": "examples.math3.w90.UnifOracle"
+    },
+    {
+      "cases": "harvest/waves/W91/cases.json",
+      "oracle_class": "examples.math3.w91.LawsOracle"
     },
     {
       "cases": "harvest/waves/W120/cases.json",
@@ -697,6 +727,86 @@
         "org.apache.commons.math3.linear.AbstractRealMatrix.setColumnMatrix(ILorg/apache/commons/math3/linear/RealMatrix;)V",
         "org.apache.commons.math3.linear.AbstractRealMatrix.setRow(I[D)V",
         "org.apache.commons.math3.linear.AbstractRealMatrix.setRowMatrix(ILorg/apache/commons/math3/linear/RealMatrix;)V",
+        "org.apache.commons.math3.util.FastMath.exp(D)D",
+        "org.apache.commons.math3.util.FastMath.expm1(D)D",
+        "org.apache.commons.math3.util.FastMath.log(D)D",
+        "org.apache.commons.math3.util.FastMath.log(DD)D",
+        "org.apache.commons.math3.util.FastMath.log10(D)D",
+        "org.apache.commons.math3.util.FastMath.log1p(D)D",
+        "org.apache.commons.math3.util.FastMath.pow(DD)D",
+        "org.apache.commons.math3.util.FastMath.pow(DI)D",
+        "org.apache.commons.math3.util.FastMath.pow(DJ)D",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.add(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.equals(Ljava/lang/Object;)Z",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.hashCode()I",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.multiply(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.preMultiply(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.setColumnVector(ILorg/apache/commons/math3/linear/RealVector;)V",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.setRowVector(ILorg/apache/commons/math3/linear/RealVector;)V",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.subtract(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.distribution.UniformIntegerDistribution.cumulativeProbability(I)D",
+        "org.apache.commons.math3.distribution.UniformIntegerDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.UniformIntegerDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.UniformIntegerDistribution.isSupportConnected()Z",
+        "org.apache.commons.math3.distribution.UniformIntegerDistribution.probability(I)D",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.cumulativeProbability(D)D",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.density(D)D",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.inverseCumulativeProbability(D)D",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.isSupportConnected()Z",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.isSupportLowerBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.isSupportUpperBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.CauchyDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.CauchyDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.CauchyDistribution.getSupportLowerBound()D",
+        "org.apache.commons.math3.distribution.CauchyDistribution.getSupportUpperBound()D",
+        "org.apache.commons.math3.distribution.CauchyDistribution.isSupportConnected()Z",
+        "org.apache.commons.math3.distribution.CauchyDistribution.isSupportLowerBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.CauchyDistribution.isSupportUpperBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.ExponentialDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.ExponentialDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.ExponentialDistribution.getSupportLowerBound()D",
+        "org.apache.commons.math3.distribution.ExponentialDistribution.getSupportUpperBound()D",
+        "org.apache.commons.math3.distribution.ExponentialDistribution.isSupportConnected()Z",
+        "org.apache.commons.math3.distribution.ExponentialDistribution.isSupportLowerBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.ExponentialDistribution.isSupportUpperBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.GumbelDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.GumbelDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.GumbelDistribution.getSupportLowerBound()D",
+        "org.apache.commons.math3.distribution.GumbelDistribution.getSupportUpperBound()D",
+        "org.apache.commons.math3.distribution.GumbelDistribution.isSupportConnected()Z",
+        "org.apache.commons.math3.distribution.GumbelDistribution.isSupportLowerBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.GumbelDistribution.isSupportUpperBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.LaplaceDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.LaplaceDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.LaplaceDistribution.getSupportLowerBound()D",
+        "org.apache.commons.math3.distribution.LaplaceDistribution.getSupportUpperBound()D",
+        "org.apache.commons.math3.distribution.LaplaceDistribution.isSupportConnected()Z",
+        "org.apache.commons.math3.distribution.LaplaceDistribution.isSupportLowerBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.LaplaceDistribution.isSupportUpperBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.LevyDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.LevyDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.LevyDistribution.getSupportLowerBound()D",
+        "org.apache.commons.math3.distribution.LevyDistribution.getSupportUpperBound()D",
+        "org.apache.commons.math3.distribution.LevyDistribution.isSupportConnected()Z",
+        "org.apache.commons.math3.distribution.LevyDistribution.isSupportLowerBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.LevyDistribution.isSupportUpperBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.LogisticDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.LogisticDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.LogisticDistribution.getSupportLowerBound()D",
+        "org.apache.commons.math3.distribution.LogisticDistribution.getSupportUpperBound()D",
+        "org.apache.commons.math3.distribution.LogisticDistribution.isSupportConnected()Z",
+        "org.apache.commons.math3.distribution.LogisticDistribution.isSupportLowerBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.LogisticDistribution.isSupportUpperBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.NormalDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.NormalDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.NormalDistribution.getSupportLowerBound()D",
+        "org.apache.commons.math3.distribution.NormalDistribution.getSupportUpperBound()D",
+        "org.apache.commons.math3.distribution.NormalDistribution.isSupportConnected()Z",
+        "org.apache.commons.math3.distribution.NormalDistribution.isSupportLowerBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.NormalDistribution.isSupportUpperBoundInclusive()Z",
         "org.apache.commons.math3.analysis.polynomials.PolynomialFunction$Parametric.gradient(D[D)[D",
         "org.apache.commons.math3.analysis.polynomials.PolynomialFunction$Parametric.value(D[D)D",
         "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.add(Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;)Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
@@ -767,6 +877,23 @@
         "org.apache.commons.math3.stat.descriptive.rank.Percentile.getQuantile()D",
         "org.apache.commons.math3.stat.ranking.NaNStrategy.name()Ljava/lang/String;",
         "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation.isBiasCorrected()Z",
+        "org.apache.commons.math3.distribution.UniformIntegerDistribution.getSupportLowerBound()I",
+        "org.apache.commons.math3.distribution.UniformIntegerDistribution.getSupportUpperBound()I",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.getSupportLowerBound()D",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.getSupportUpperBound()D",
+        "org.apache.commons.math3.distribution.CauchyDistribution.getMedian()D",
+        "org.apache.commons.math3.distribution.CauchyDistribution.getScale()D",
+        "org.apache.commons.math3.distribution.ExponentialDistribution.getMean()D",
+        "org.apache.commons.math3.distribution.GumbelDistribution.getLocation()D",
+        "org.apache.commons.math3.distribution.GumbelDistribution.getScale()D",
+        "org.apache.commons.math3.distribution.LaplaceDistribution.getLocation()D",
+        "org.apache.commons.math3.distribution.LaplaceDistribution.getScale()D",
+        "org.apache.commons.math3.distribution.LevyDistribution.getLocation()D",
+        "org.apache.commons.math3.distribution.LevyDistribution.getScale()D",
+        "org.apache.commons.math3.distribution.LogisticDistribution.getLocation()D",
+        "org.apache.commons.math3.distribution.LogisticDistribution.getScale()D",
+        "org.apache.commons.math3.distribution.NormalDistribution.getMean()D",
+        "org.apache.commons.math3.distribution.NormalDistribution.getStandardDeviation()D",
         "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.getCoefficients()[D",
         "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
         "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D"
@@ -827,6 +954,16 @@
         "org.apache.commons.math3.stat.descriptive.moment.StandardDeviation",
         "org.apache.commons.math3.linear.AbstractRealMatrix",
         "org.apache.commons.math3.linear.NonSquareMatrixException",
+        "org.apache.commons.math3.util.FastMath",
+        "org.apache.commons.math3.distribution.UniformIntegerDistribution",
+        "org.apache.commons.math3.distribution.UniformRealDistribution",
+        "org.apache.commons.math3.distribution.CauchyDistribution",
+        "org.apache.commons.math3.distribution.ExponentialDistribution",
+        "org.apache.commons.math3.distribution.GumbelDistribution",
+        "org.apache.commons.math3.distribution.LaplaceDistribution",
+        "org.apache.commons.math3.distribution.LevyDistribution",
+        "org.apache.commons.math3.distribution.LogisticDistribution",
+        "org.apache.commons.math3.distribution.NormalDistribution",
         "org.apache.commons.math3.analysis.UnivariateFunction",
         "org.apache.commons.math3.analysis.polynomials.PolynomialFunction",
         "org.apache.commons.math3.analysis.polynomials.PolynomialFunction$Parametric",
@@ -1074,6 +1211,15 @@
       "E3302": "4ea9c28161d3961364bee56d30ac4328a4d9cf446c1c4490cfd34c18d3aa5073",
       "E3303": "07cedf8d0a730ab883ab138d913e69265c7beb1ac62024d39cf422adf655e5b7",
       "E3304": "b99a9df5e0fcac18a315023c5bfdb56a007dfe34dbc2b8b41d0af43927595ce1",
+      "E3401": "f99d57f4e885016329781a4437fa0757d6af11629a25de819f2eb5d2bc217dd2",
+      "E3501": "99b72f2d340498cca45d26d97268618aacc6c5b824a3a4517cb3478d17ffdd98",
+      "E3502": "1f20afaeaba3f5b31f4096aaf38fec57240a63323f6580a54ef481260bcd29db",
+      "E3503": "a8358101ddf553fa9cb2199eb71211c3ba1a74a886907d1d924465972b83db41",
+      "E3504": "d05e3a590cf4e2118b75ca8a0b6520af2d7fd840f21a25049138135020091ee8",
+      "E3505": "b282b1fd691183c47e4bbc897687967622d72b0555fd640ce83322ac68dd2b66",
+      "E3506": "3e93573739593f38aeefec385315e751b359758b60dd0d270f82da7d70e5f2d7",
+      "E3507": "5d851dac9db082b2fd2698854ba5e4f6788d27e1d4da5303e7c9676fb9d1c53c",
+      "E3508": "31cf06e6f809417b8ad83cfa4d801728fd3595d92412ba7138f3d086582e7f9c",
       "E4": "2b6837b16feef1eef403d7e8b7e39e513a2d4e3c8585ac333f736b6d8babe861",
       "E401": "3da95ea6b7ddae2ce4f007069587e7ae7f65fcd7933c4ddfc34a595927105569",
       "E402": "60d8f9387fc70f88cec946b96be85536f76743e1619e567da718e14186c2da1a",
@@ -1100,7 +1246,17 @@
       "E423": "98136d1701b1b0a8fa3700f4c0c1fab2832a34fbb89972e78f1da77e8adff6b5",
       "E424": "a6ec22e42d9245dbdd03bdf632ed9911efc337c598f766544aa2ba8fea64e009",
       "E5": "6310aac3d8eb2d7ea1df3d61385caa51be44f044bdbba1075cf687228fe3d5fd",
+      "E5001": "8930964e33ed330b518c568ad88336d26ea985320e9aca5c7882cdb0e795f2a5",
+      "E5002": "de8209cbfb316f701ce69a470eb913860ff4bbe1de05f86f90c39390b06ee0dd",
+      "E5003": "fe4e7938d69145c05e581f649e99f629332aafd0c0afddd5ac45123576b579f2",
+      "E5004": "b4a0495f6054f3929ec76f056af8d86646ff206b9312787fbf0c25f6a161421c",
+      "E5005": "9da4973e14b942fdd0dab902d2327d7b1bb31c4079d07168edeb8460584be88e",
+      "E5006": "a7b6d7fc8e8f15fdaddcf10772b0c5501b76b463b9f081db13419e7fd27fa87b",
+      "E5007": "51c7d9f6906c16a6b117270425874aad197bd56923e73fc7ef6c0824f4b7e9b5",
+      "E5008": "25726e0643a48c44e826e43ad12b5947d13a30c89c2868a30c64a5610daea18d",
+      "E5009": "c3a59bc13c1cfa84e1193e4f7f687c7d05b9c923f2eff144b48db8c0cf6178c6",
       "E501": "58d4424d9268c0b8b914cbce5db41a4513dbc5027d1d822b892cfc5976e1075c",
+      "E5010": "5d02d3f1ce136ec3eb99d232549a08599a9b05cec94fa686d5969c111a2c0d2d",
       "E502": "647c73b27a3ee419df0fb57bec7459c283d4dd852343a1365baaa7e141578d0f",
       "E503": "0b154ebef03863aafefc0e03e5e794785d24cca1e4e1f71fb5eefbfe6a2f63e9",
       "E504": "1847120bc857ba9c53efaec73303b4a3f9fd0b097f3da9a03b603de59daee555",
@@ -1136,6 +1292,52 @@
       "E611": "18c1b1066ab58e39f399bb534d45471634a08e61d6574378cbd6e4681fd78791",
       "E612": "b29cbfc72c7b47932816701f2dc624d944d1ce33408fd0019a0d1d67f4b110ad",
       "E613": "f3d4fb8ebf09c258755e807a93964161a181c5456908b953b7d6edcfbda0fa43",
+      "E6501": "8fd424fcba7864d697d6b4f4581094a48286fd4e583b79f3c2119b9a320e0970",
+      "E6502": "6c5395d09d9470f57c743e3e82fc8d160a46f083f82766336e904f979154f859",
+      "E6503": "f263700f97799ab285e93b5b4b07cf3531d04f57e694ba61482ac4287b5b55d4",
+      "E6504": "27332619597d9d07a2849b67d335bfd12d98034ce3b49752d1332a9d43ad33c8",
+      "E6505": "43d028c7698423a67c70e3794c906bc54604f0ad8898b8230552db11db17106c",
+      "E6506": "271b23a086e515fd87631d18e014d18af943d71486a775c6fe2785079632bec9",
+      "E6507": "ab092949f9d1f2c36256c191895cbe5b571ac5e75ab339cd217eb713e836024d",
+      "E6508": "d5cc5fe8d46ff0740f3cb5e6b7b4ea9de3c7027c76f7ac942eb198d2588744ef",
+      "E6509": "751479b8739b8186f2a6233f164432de7cdcde3d0126b799b05294061d12c502",
+      "E6510": "8d43303404c1d34d5d428a923a6be1a2bba8406661acff8d121bf19b3681678e",
+      "E6511": "5147a58eddd0411a6f9671b25e1f22c6574248098fd7cfe3626241ab18bda8ee",
+      "E6512": "95aa8a0c57f532a7c15e99518f7c251142f924e4dd39899894301e410f9d1761",
+      "E6513": "10e2c9758d12f7eae1fd361835ca64fc767bef31ae1dc32ac39c6477051269a1",
+      "E6514": "4217a2e315259f64cb98c23420327179f95ba6fa34f6007dc930d28a65f001e4",
+      "E6515": "f1ced258fa30d249f949315c0c60c2ea933e87a40ca2675c06862aae923ce6c4",
+      "E6516": "605546a1e4366748b386076f835919f595d8aa5f4b1f9237477e0b9de1a3c527",
+      "E6517": "c41b0eb489fd358f4a4a7be75caf75a183b695f9b9549c185cd0953e910ed69a",
+      "E6518": "dd0f2d7e72f793a2df7ba98c9606e030f584e2bbc11a22d62e838f521171e718",
+      "E6519": "12b3bda6e724c9ac7cb5486eafdde0dd55a6e8602994783b36988768582142f9",
+      "E6520": "0b762af9a7300ad43e1d41e312121e156a2d2ba4f30aad0670f06aa4d00bd49b",
+      "E6521": "e27a15e5734e801fd7b54d28fd8a42ff58b09d750d32655e670a336d64cc2c47",
+      "E6522": "6cf3a229b15c4304f9f7f98a94541fef645abdf701b08f47236068171f0d1c92",
+      "E6601": "5de9230260c9ac220342e4ec086e664f91e98d03fc4647133fd91ab713b6ed70",
+      "E6602": "70eb9f3897b12abcc1a774f7d87190ef5ef0d57dc6723754bd30705424044762",
+      "E6603": "4add4d5c00db51fac6cc7c7d38c03387679ae6abab27ed3af44eed1f7d97c67a",
+      "E6604": "65c572a3543f5c4d8ca6df5bcf33ab35338e0a533c32878760208da31e8b9fa3",
+      "E6605": "f9cfd0aa40b9c5f23aae7e7b9749ecc3d3cbf86232cccca5decd78306daafdb3",
+      "E6606": "66af9692b958a55022d69fa0630bd0165781ed7c67d8a5e76fdabc0565b57b18",
+      "E6607": "446ca46925f66f289b167ea018e7e5c8e33fc22e18de9ffd713001584cfdbf32",
+      "E6608": "18f7dcad538fdd909b520452473da4b484164e816930ab8d1b6b1e2cf3eaea91",
+      "E6609": "5294d2e611e4e9dfdcc0f8d81db280f65295d9d68076d23d63b71b5cdfc5b1d6",
+      "E6610": "34f7e5895f8327dce12940d2ae7363a98b5a28850db55700953f43f1a5a79c13",
+      "E6611": "5f69dd926980b6be60e5e2e06cc6f86510f9594959b83c9a3e4c8db19b4bd330",
+      "E6612": "612849d4479078bded7ea7702f612e24252be832eb48f8eafbe600501f25bf97",
+      "E6613": "00d041e2f67322ee59ba2ff060019115762b2feee9a4ac7e4ff5893b94142ceb",
+      "E6614": "d00d58bba14b56f3c3c443ef011cf18852e8e9298abe51b63908c8b9c05c34c3",
+      "E6615": "43520666de22b88b02d4bc206c52bd991e9b8c680f808e996fc967bcc09dce45",
+      "E6616": "4e99680606f5772f98ef8c9dc9fdffa18a878ae2bc806089b891c154a00f172b",
+      "E6617": "39d3fb27488314d3d30c5edb3322d2e523a7337473f63e6d0008ff1f0d5562aa",
+      "E6618": "38f74021a3af542a52c9a8e8df481cd0c19a355d7714e02ed7c841067a56c85a",
+      "E6619": "915ab277060eadde25957416fa4ebbd1961498299c828a9d158fc669ae1964c9",
+      "E6620": "cb8b81fd6df5b35b23e9b34b38feac1d6f0148d4f88fdd1e70e2e91d5c595abf",
+      "E6621": "f0ffd48f8041e06ff5581b4ee0d94ef97892a832fcd80c21095a4edf5c1ad042",
+      "E6622": "e71a7338089708c937ca9adf6e4d729f121ca9a191e23f444f28fd01778f5fcd",
+      "E6623": "d43a12147aeae08478c152febcf3b042e318900d3a3ee67a086a30859a9ffafb",
+      "E6624": "3c9383c0f201ac7bedafcf79bbdcd61f848380d11807a56d7c828fa48d41628c",
       "E7": "b41803697ece20bc23fcce89ed6827100f62c3048646a64dcfe083f76f60dac5",
       "E701": "653c1e56c73492adcc561918b1c18255ca519f9d040d7db6cb71059634f12116",
       "E702": "a85cd934fcbf369d5922a15dffd2d43ab675afa37eab7db62dc0d38e0e9aba09",
@@ -1245,7 +1447,7 @@
       "seed": 20261202
     }
   },
-  "decided_on": "3955af636c1109a8ccbe37cc323c5223e615a3792e0fedd91a7ee0f391e0ef67",
+  "decided_on": "c6fc5f98c32507d1ee11cc729177cffdc4c02fad6c80b9044547074865e12322",
   "digest_kind": "source-closure-v1",
   "harvest_gates": {
     "elaborate_statement": {
@@ -1502,6 +1704,15 @@
       "E3302": "ok",
       "E3303": "ok",
       "E3304": "ok",
+      "E3401": "ok",
+      "E3501": "ok",
+      "E3502": "ok",
+      "E3503": "ok",
+      "E3504": "ok",
+      "E3505": "ok",
+      "E3506": "ok",
+      "E3507": "ok",
+      "E3508": "ok",
       "E4": "ok",
       "E401": "ok",
       "E402": "ok",
@@ -1528,7 +1739,17 @@
       "E423": "ok",
       "E424": "ok",
       "E5": "ok",
+      "E5001": "ok",
+      "E5002": "ok",
+      "E5003": "ok",
+      "E5004": "ok",
+      "E5005": "ok",
+      "E5006": "ok",
+      "E5007": "ok",
+      "E5008": "ok",
+      "E5009": "ok",
       "E501": "ok",
+      "E5010": "ok",
       "E502": "ok",
       "E503": "ok",
       "E504": "ok",
@@ -1564,6 +1785,52 @@
       "E611": "ok",
       "E612": "ok",
       "E613": "ok",
+      "E6501": "ok",
+      "E6502": "ok",
+      "E6503": "ok",
+      "E6504": "ok",
+      "E6505": "ok",
+      "E6506": "ok",
+      "E6507": "ok",
+      "E6508": "ok",
+      "E6509": "ok",
+      "E6510": "ok",
+      "E6511": "ok",
+      "E6512": "ok",
+      "E6513": "ok",
+      "E6514": "ok",
+      "E6515": "ok",
+      "E6516": "ok",
+      "E6517": "ok",
+      "E6518": "ok",
+      "E6519": "ok",
+      "E6520": "ok",
+      "E6521": "ok",
+      "E6522": "ok",
+      "E6601": "ok",
+      "E6602": "ok",
+      "E6603": "ok",
+      "E6604": "ok",
+      "E6605": "ok",
+      "E6606": "ok",
+      "E6607": "ok",
+      "E6608": "ok",
+      "E6609": "ok",
+      "E6610": "ok",
+      "E6611": "ok",
+      "E6612": "ok",
+      "E6613": "ok",
+      "E6614": "ok",
+      "E6615": "ok",
+      "E6616": "ok",
+      "E6617": "ok",
+      "E6618": "ok",
+      "E6619": "ok",
+      "E6620": "ok",
+      "E6621": "ok",
+      "E6622": "ok",
+      "E6623": "ok",
+      "E6624": "ok",
       "E7": "ok",
       "E701": "ok",
       "E702": "ok",
@@ -1665,6 +1932,15 @@
       "open": "getNorm where the column and row readings differ (either is allowed); getFrobeniusNorm where a square of finite entries overflows or underflows (any double >= 0, not NaN); receivers of another class",
       "value": "pinned bit for bit (Double.equals): element-wise results, left-to-right sums from 0; getNorm only where the code's column sums and the Javadoc's row sums agree; getFrobeniusNorm except where a square overflows or underflows"
     },
+    "AbstractRealMatrix power (W35)": {
+      "arguments": "pinned: the receiver left as it was",
+      "effects": "none",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned exactly: NotPositiveException for p < 0, then NonSquareMatrixException",
+      "identity": "observed: the result is a fresh matrix sharing no row with the receiver",
+      "open": "a receiver of another class",
+      "value": "pinned: the entries of the result in the original's order of squarings and products (Double.equals, so NaN payloads are free)"
+    },
     "AbstractRealMatrix setters (W34)": {
       "arguments": "pinned: the argument array or matrix (of any class, read through its observers) left as it was; no other array changes; nothing changes when the call throws",
       "effects": "none",
@@ -1682,6 +1958,15 @@
       "identity": "observed: results are fresh matrices sharing no row with the receiver; copySubMatrix writes into the destination's own row arrays",
       "open": "a null or empty destination, a null row among its first rows, and with selections the destination after MatrixDimensionMismatchException",
       "value": "pinned bit for bit: the block's entries"
+    },
+    "AbstractRealMatrix with another matrix or a vector (W36)": {
+      "arguments": "pinned: the argument matrix or vector left as it was; the receiver left as it was except by the setters",
+      "effects": "none",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned exactly: MatrixDimensionMismatchException (add, subtract, the vector setters' shape), DimensionMismatchException (multiply, preMultiply), OutOfRangeException (the setters' index)",
+      "identity": "observed: results are fresh matrices sharing no row with either matrix",
+      "open": "preMultiply by a matrix of another class than Array2DRowRealMatrix; a null argument (once the index check passes, for the setters); a vector sharing its array with a row of the receiver; a receiver two of whose rows are the same array",
+      "value": "pinned: the result's entries (Double.equals; NaN payloads free), equals and hashCode exactly"
     },
     "ArithmeticUtils checked arithmetic (W1)": {
       "effects": "none",
@@ -1743,6 +2028,27 @@
       "exception type": "pinned exactly: MathIllegalArgumentException for arrays of two lengths and for fewer than two values",
       "open": "the bits of a NaN result; where the running mean overflows although every product of deviations is finite, the class Javadoc's literal formula is allowed too; a null array; the receiver's state after the call",
       "value": "pinned bit for bit: two-pass means, the running mean of the products of the deviations, times n / (n - 1) when bias-corrected"
+    },
+    "FastMath exp, expm1 (W60)": {
+      "effects": "none",
+      "exception message": "none",
+      "exception type": "none",
+      "open": "expm1 where the original loses an overflow and returns -1.0 (x in the last stretch below 710): -1.0 or +Infinity; the bits of a NaN result",
+      "value": "pinned bit for bit: the doubles the original computes from its tables and polynomials, also where they miss exp's stated accuracy (a few ulps near -708)"
+    },
+    "FastMath log, log1p, log10, log in a base (W60)": {
+      "effects": "none",
+      "exception message": "none",
+      "exception type": "none",
+      "open": "log(base, x) with base 0 and x positive (0 of either sign, as the Javadoc says, or the original's value) and with base positive and x 0 (-Infinity, as the Javadoc says, or the original's value: +Infinity for a base below 1, NaN for an infinite base); the bits of a NaN result",
+      "value": "pinned bit for bit: the doubles the original computes; log(base, x) as log(x) / log(base)"
+    },
+    "FastMath pow (W60)": {
+      "effects": "none",
+      "exception message": "none",
+      "exception type": "none",
+      "open": "the bits of a NaN result",
+      "value": "pinned bit for bit: the doubles the original computes, special values in its order, integral exponents through the split square-and-multiply"
     },
     "Frequency (W11)": {
       "effects": "the receiver's table only",
@@ -1929,6 +2235,19 @@
       "open": "SumOfSquares and Product of an empty range in the range form (its Javadoc says NaN and 0 or 1); a weighted call on an invalid range whose scan of the weights reads past the array, or on an empty range; a null values array in the weighted whole-array form (NullPointerException); a range end past Integer.MAX_VALUE; the receiver's state after the call",
       "value": "pinned bit for bit: the left-to-right sum from 0, sum of squares from 0, product from 1, and weighted sum; Sum of an empty range is 0, and SumOfSquares and Product of an empty whole array 0 and 1"
     },
+    "UniformIntegerDistribution (W90)": {
+      "effects": "none",
+      "exception message": "free (unobservable channel)",
+      "open": "where the original int arithmetic wraps (more than 2^31 - 1 values, or l + u outside int): the original value or the exact one",
+      "value": "pinned where no int arithmetic wraps: probability 0 outside [l, u] and 1 / n inside, cdf 0 below l, 1 above u, (x - l + 1) / n between, mean 0.5 * (l + u), variance (n^2 - 1) / 12 with n = u - l + 1; the support connected"
+    },
+    "UniformRealDistribution (W90)": {
+      "effects": "none (the distribution is immutable; no random generator is used)",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned exactly: OutOfRangeException for a probability below 0 or above 1, on every receiver",
+      "open": "every value on an improper receiver (an infinite or NaN bound, or u - l overflowing: no proper uniform law); the density at u may be 0 (the constructor Javadoc calls u exclusive) and at NaN may be NaN; isSupportLowerBoundInclusive and isSupportUpperBoundInclusive where 1 / (u - l) is infinite (the Javadoc: true iff the density there is finite); the quantile at p = 0 may be l and at p = 1 may be u (the Javadoc infimum); NaN p (no quantile in the Javadoc) may throw OutOfRangeException or give NaN (the original); where l + u overflows the mean may be 0.5 * l + 0.5 * u; where (u - l)^2 overflows or is below the smallest normal double the variance may also be (u - l)^2 / 12 computed exactly and rounded once",
+      "value": "pinned bit for bit on a proper receiver (l, u and u - l finite): density 0 outside [l, u] and 1 / (u - l) on [l, u); cdf 0 at or below l, 1 at or above u, (x - l) / (u - l) between (NaN at NaN); quantile p * (u - l) + l; mean 0.5 * (l + u); variance (u - l)^2 / 12; both support bounds inclusive where 1 / (u - l) is finite (RealDistribution's Javadoc: true iff the density at the bound is finite); the support connected"
+    },
     "UnivariateSolverUtils checks (W122)": {
       "effects": "none",
       "exception message": "free (unobservable channel)",
@@ -1963,6 +2282,12 @@
       "null arguments": "free (outside every statement; the old code throws NullArgumentException or NullPointerException)",
       "spurious overflow": "free (oracle verdict free, not compared with the original) where the original throws although the result is representable (R1 MIN_VALUE/negative, R2 R3 the 32-bit branch, R5 R8 dividing by a MIN_VALUE numerator): a refactoring may throw there or return the exact value",
       "value": "pinned through getNumerator() and getDenominator(), in lowest terms with a positive denominator"
+    },
+    "continuous laws: moments and support (W91)": {
+      "effects": "none (the distributions are immutable; no random generator is used)",
+      "exception message": "free (unobservable channel)",
+      "open": "for a Levy receiver whose scale is not positive and finite (no law), the mean and variance +inf or NaN and the lower bound m or NaN; the Logistic variance: the original's pi^2/3*(1/(s*s)) or the law's pi^2/3*(s*s); the Gumbel mean: the original's m + pi/(2e)*s (an approximation of Euler's constant) or m + 0.5772156649015329*s; Exponential's lower inclusive flag where 1/m is not finite",
+      "value": "pinned bit for bit from the parameters the observers report: Normal mean m and variance s*s; Exponential mean m and variance m*m; Laplace mean m and variance 2*s*s; Logistic mean m; Gumbel variance pi^2/6*(s*s); Cauchy NaN and NaN; Levy +inf and +inf and support [m, +inf) for a positive finite scale; support (-inf, +inf) otherwise and [0, +inf) for Exponential; every support connected; the inclusive flags false at infinite bounds and at Levy's lower bound, true at Exponential's lower bound where its density 1/m is finite"
     },
     "doubleValue()": {
       "value": "pinned: (double) numerator / (double) denominator, bit for bit"
@@ -3529,6 +3854,69 @@
       ],
       "tier": "check"
     },
+    "R148": {
+      "cases": "harvest/waves/W35/cases.json",
+      "check_digest": "66f8eac3423996111f84b51053899f3df780384ef968483d17060cb1ab909fb5",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W7/lean/Mat.lean",
+        "harvest/waves/W32/lean/Grid.lean",
+        "harvest/waves/W35/lean/MatPow.lean"
+      ],
+      "digest": "4bcf3d60b8d1ea3abb8dcaa8c99d537831863eec3bb1b5e624fba13d6fbecb08",
+      "entries": [
+        "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;"
+      ],
+      "evidence": [
+        "E3401"
+      ],
+      "lean": "harvest/waves/W35/statements/R148.lean",
+      "oracle_class": "examples.math3.w35.PowOracle",
+      "oracle_sources": [
+        "harvest/waves/W35/oracle/examples/math3/w35/PowOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R149": {
+      "cases": "harvest/waves/W36/cases.json",
+      "check_digest": "5d55f47b2e1200f3e85720a305c196528aa5f40f30eaa6b802460aecab2f78cf",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W7/lean/Mat.lean",
+        "harvest/waves/W32/lean/Grid.lean",
+        "harvest/waves/W33/lean/Sub.lean",
+        "harvest/waves/W34/lean/Puts.lean",
+        "harvest/waves/W35/lean/MatPow.lean",
+        "harvest/waves/W36/lean/MatOps.lean"
+      ],
+      "digest": "708f7f50d117f03cad18dde4146d86c69eea57135895bcbf4a2cf1248abbccae",
+      "entries": [
+        "org.apache.commons.math3.linear.AbstractRealMatrix.add(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.subtract(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.multiply(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.preMultiply(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;"
+      ],
+      "evidence": [
+        "E3501",
+        "E3502",
+        "E3503",
+        "E3504"
+      ],
+      "lean": "harvest/waves/W36/statements/R149.lean",
+      "oracle_class": "examples.math3.w36.OpsOracle",
+      "oracle_sources": [
+        "harvest/waves/W36/oracle/examples/math3/w36/OpsOracle.java"
+      ],
+      "tier": "check"
+    },
     "R15": {
       "cases": "harvest/waves/W1/cases.json",
       "check_digest": "3502f08efec0d7ddfdd575e204934b3b08af139d6ae3e3d904cacdb392f6983a",
@@ -3549,6 +3937,70 @@
       "oracle_class": "examples.math3.w1.CheckedOracle",
       "oracle_sources": [
         "harvest/waves/W1/oracle/examples/math3/w1/CheckedOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R150": {
+      "cases": "harvest/waves/W36/cases.json",
+      "check_digest": "5d55f47b2e1200f3e85720a305c196528aa5f40f30eaa6b802460aecab2f78cf",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W7/lean/Mat.lean",
+        "harvest/waves/W32/lean/Grid.lean",
+        "harvest/waves/W33/lean/Sub.lean",
+        "harvest/waves/W34/lean/Puts.lean",
+        "harvest/waves/W35/lean/MatPow.lean",
+        "harvest/waves/W36/lean/MatOps.lean"
+      ],
+      "digest": "b4595ecf64a3bbe4c7a98b9306d11ee439a8a78debd7728707155f6e8ce7d7ca",
+      "entries": [
+        "org.apache.commons.math3.linear.AbstractRealMatrix.equals(Ljava/lang/Object;)Z",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.hashCode()I"
+      ],
+      "evidence": [
+        "E3505",
+        "E3506"
+      ],
+      "lean": "harvest/waves/W36/statements/R150.lean",
+      "oracle_class": "examples.math3.w36.OpsOracle",
+      "oracle_sources": [
+        "harvest/waves/W36/oracle/examples/math3/w36/OpsOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R151": {
+      "cases": "harvest/waves/W36/cases.json",
+      "check_digest": "5d55f47b2e1200f3e85720a305c196528aa5f40f30eaa6b802460aecab2f78cf",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W7/lean/Mat.lean",
+        "harvest/waves/W32/lean/Grid.lean",
+        "harvest/waves/W33/lean/Sub.lean",
+        "harvest/waves/W34/lean/Puts.lean",
+        "harvest/waves/W35/lean/MatPow.lean",
+        "harvest/waves/W36/lean/MatOps.lean"
+      ],
+      "digest": "99949b370666dab888b3989bcfa5a3dd5f7dd876c5e411a3978d4e72b2bda497",
+      "entries": [
+        "org.apache.commons.math3.linear.AbstractRealMatrix.setRowVector(ILorg/apache/commons/math3/linear/RealVector;)V",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.setColumnVector(ILorg/apache/commons/math3/linear/RealVector;)V"
+      ],
+      "evidence": [
+        "E3507",
+        "E3508"
+      ],
+      "lean": "harvest/waves/W36/statements/R151.lean",
+      "oracle_class": "examples.math3.w36.OpsOracle",
+      "oracle_sources": [
+        "harvest/waves/W36/oracle/examples/math3/w36/OpsOracle.java"
       ],
       "tier": "check"
     },
@@ -3941,6 +4393,99 @@
       ],
       "tier": "check"
     },
+    "R300": {
+      "cases": "harvest/waves/W60/cases.json",
+      "check_digest": "4b96b1cc7fc7cabe67f52e1e749cfaa62dc5fe4501154c24eebfb6524eb39cc2",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W60/lean/ExpoTables.lean",
+        "harvest/waves/W60/lean/Expo.lean"
+      ],
+      "digest": "58379b413de07a5afa677ddb00bb12f56bdd21472cbcca5a4ad0edf0ffda0df3",
+      "entries": [
+        "org.apache.commons.math3.util.FastMath.exp(D)D",
+        "org.apache.commons.math3.util.FastMath.expm1(D)D"
+      ],
+      "evidence": [
+        "E5001",
+        "E5002",
+        "E5003"
+      ],
+      "lean": "harvest/waves/W60/statements/R300.lean",
+      "oracle_class": "examples.math3.w60.ExpLogOracle",
+      "oracle_sources": [
+        "harvest/waves/W60/oracle/examples/math3/w60/ExpLogOracle.java",
+        "harvest/waves/W60/oracle/examples/math3/w60/ExpLogRef.java",
+        "harvest/waves/W60/oracle/examples/math3/w60/RefTables.java"
+      ],
+      "tier": "check"
+    },
+    "R301": {
+      "cases": "harvest/waves/W60/cases.json",
+      "check_digest": "4b96b1cc7fc7cabe67f52e1e749cfaa62dc5fe4501154c24eebfb6524eb39cc2",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W60/lean/ExpoTables.lean",
+        "harvest/waves/W60/lean/Expo.lean"
+      ],
+      "digest": "1c9acb36525f1fd8dad154ca9eea72cef4c23698e0db04ba6edd243749739d54",
+      "entries": [
+        "org.apache.commons.math3.util.FastMath.log(D)D",
+        "org.apache.commons.math3.util.FastMath.log1p(D)D",
+        "org.apache.commons.math3.util.FastMath.log10(D)D",
+        "org.apache.commons.math3.util.FastMath.log(DD)D"
+      ],
+      "evidence": [
+        "E5001",
+        "E5004",
+        "E5005",
+        "E5006",
+        "E5007"
+      ],
+      "lean": "harvest/waves/W60/statements/R301.lean",
+      "oracle_class": "examples.math3.w60.ExpLogOracle",
+      "oracle_sources": [
+        "harvest/waves/W60/oracle/examples/math3/w60/ExpLogOracle.java",
+        "harvest/waves/W60/oracle/examples/math3/w60/ExpLogRef.java",
+        "harvest/waves/W60/oracle/examples/math3/w60/RefTables.java"
+      ],
+      "tier": "check"
+    },
+    "R302": {
+      "cases": "harvest/waves/W60/cases.json",
+      "check_digest": "4b96b1cc7fc7cabe67f52e1e749cfaa62dc5fe4501154c24eebfb6524eb39cc2",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W60/lean/ExpoTables.lean",
+        "harvest/waves/W60/lean/Expo.lean"
+      ],
+      "digest": "a9ceb13f41447e531383a8bead28d901f8b755b6f079b5e0ad90d798a922fc1d",
+      "entries": [
+        "org.apache.commons.math3.util.FastMath.pow(DD)D",
+        "org.apache.commons.math3.util.FastMath.pow(DI)D",
+        "org.apache.commons.math3.util.FastMath.pow(DJ)D"
+      ],
+      "evidence": [
+        "E5001",
+        "E5008",
+        "E5009",
+        "E5010"
+      ],
+      "lean": "harvest/waves/W60/statements/R302.lean",
+      "oracle_class": "examples.math3.w60.ExpLogOracle",
+      "oracle_sources": [
+        "harvest/waves/W60/oracle/examples/math3/w60/ExpLogOracle.java",
+        "harvest/waves/W60/oracle/examples/math3/w60/ExpLogRef.java",
+        "harvest/waves/W60/oracle/examples/math3/w60/RefTables.java"
+      ],
+      "tier": "check"
+    },
     "R31": {
       "cases": "harvest/waves/W4/cases.json",
       "check_digest": "83e3d4caccf683bfb4b79fa64a6664688cd2d04b25cd205b05a4eeaa676801ce",
@@ -4316,6 +4861,183 @@
       "oracle_class": "examples.math3.w5.StatsOracle",
       "oracle_sources": [
         "harvest/waves/W5/oracle/examples/math3/w5/StatsOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R450": {
+      "cases": "harvest/waves/W90/cases.json",
+      "check_digest": "524d7c2043a3981f9a0882d485f81e40c2525c0dab65428c98458355261f7741",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W90/lean/Unif.lean"
+      ],
+      "digest": "7b41fb629b87a4c96d426c6bd8aa8c3ec60fbfc56e87a28e8136ae18e966548c",
+      "entries": [
+        "org.apache.commons.math3.distribution.UniformRealDistribution.density(D)D",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.cumulativeProbability(D)D",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.inverseCumulativeProbability(D)D",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.isSupportLowerBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.isSupportUpperBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.UniformRealDistribution.isSupportConnected()Z"
+      ],
+      "evidence": [
+        "E6501",
+        "E6502",
+        "E6503",
+        "E6504",
+        "E6505",
+        "E6506",
+        "E6507",
+        "E6508",
+        "E6509",
+        "E6510",
+        "E6511",
+        "E6512",
+        "E6522"
+      ],
+      "lean": "harvest/waves/W90/statements/R450.lean",
+      "oracle_class": "examples.math3.w90.UnifOracle",
+      "oracle_sources": [
+        "harvest/waves/W90/oracle/examples/math3/w90/UnifOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R451": {
+      "cases": "harvest/waves/W90/cases.json",
+      "check_digest": "524d7c2043a3981f9a0882d485f81e40c2525c0dab65428c98458355261f7741",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W90/lean/Unif.lean"
+      ],
+      "digest": "1d440723db2ca09a0326d7a37d23c7f5dc1fd4818a3d5a30150333100ff92d2b",
+      "entries": [
+        "org.apache.commons.math3.distribution.UniformIntegerDistribution.probability(I)D",
+        "org.apache.commons.math3.distribution.UniformIntegerDistribution.cumulativeProbability(I)D",
+        "org.apache.commons.math3.distribution.UniformIntegerDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.UniformIntegerDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.UniformIntegerDistribution.isSupportConnected()Z"
+      ],
+      "evidence": [
+        "E6513",
+        "E6514",
+        "E6515",
+        "E6516",
+        "E6517",
+        "E6518",
+        "E6519",
+        "E6520",
+        "E6521"
+      ],
+      "lean": "harvest/waves/W90/statements/R451.lean",
+      "oracle_class": "examples.math3.w90.UnifOracle",
+      "oracle_sources": [
+        "harvest/waves/W90/oracle/examples/math3/w90/UnifOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R452": {
+      "cases": "harvest/waves/W91/cases.json",
+      "check_digest": "26e0945d48126e97c0ff527a23995c8f6cd6430110bb1d79dd9c0d002c4ba5fd",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W91/lean/Laws.lean"
+      ],
+      "digest": "8a8779f65433860191b92273a72fb513989f68464707279c8f34df4fab298ad0",
+      "entries": [
+        "org.apache.commons.math3.distribution.NormalDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.NormalDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.NormalDistribution.getSupportLowerBound()D",
+        "org.apache.commons.math3.distribution.NormalDistribution.getSupportUpperBound()D",
+        "org.apache.commons.math3.distribution.NormalDistribution.isSupportLowerBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.NormalDistribution.isSupportUpperBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.NormalDistribution.isSupportConnected()Z",
+        "org.apache.commons.math3.distribution.ExponentialDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.ExponentialDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.ExponentialDistribution.getSupportLowerBound()D",
+        "org.apache.commons.math3.distribution.ExponentialDistribution.getSupportUpperBound()D",
+        "org.apache.commons.math3.distribution.ExponentialDistribution.isSupportLowerBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.ExponentialDistribution.isSupportUpperBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.ExponentialDistribution.isSupportConnected()Z",
+        "org.apache.commons.math3.distribution.LaplaceDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.LaplaceDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.LaplaceDistribution.getSupportLowerBound()D",
+        "org.apache.commons.math3.distribution.LaplaceDistribution.getSupportUpperBound()D",
+        "org.apache.commons.math3.distribution.LaplaceDistribution.isSupportLowerBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.LaplaceDistribution.isSupportUpperBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.LaplaceDistribution.isSupportConnected()Z",
+        "org.apache.commons.math3.distribution.LogisticDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.LogisticDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.LogisticDistribution.getSupportLowerBound()D",
+        "org.apache.commons.math3.distribution.LogisticDistribution.getSupportUpperBound()D",
+        "org.apache.commons.math3.distribution.LogisticDistribution.isSupportLowerBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.LogisticDistribution.isSupportUpperBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.LogisticDistribution.isSupportConnected()Z",
+        "org.apache.commons.math3.distribution.GumbelDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.GumbelDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.GumbelDistribution.getSupportLowerBound()D",
+        "org.apache.commons.math3.distribution.GumbelDistribution.getSupportUpperBound()D",
+        "org.apache.commons.math3.distribution.GumbelDistribution.isSupportLowerBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.GumbelDistribution.isSupportUpperBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.GumbelDistribution.isSupportConnected()Z",
+        "org.apache.commons.math3.distribution.CauchyDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.CauchyDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.CauchyDistribution.getSupportLowerBound()D",
+        "org.apache.commons.math3.distribution.CauchyDistribution.getSupportUpperBound()D",
+        "org.apache.commons.math3.distribution.CauchyDistribution.isSupportLowerBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.CauchyDistribution.isSupportUpperBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.CauchyDistribution.isSupportConnected()Z",
+        "org.apache.commons.math3.distribution.LevyDistribution.getNumericalMean()D",
+        "org.apache.commons.math3.distribution.LevyDistribution.getNumericalVariance()D",
+        "org.apache.commons.math3.distribution.LevyDistribution.getSupportLowerBound()D",
+        "org.apache.commons.math3.distribution.LevyDistribution.getSupportUpperBound()D",
+        "org.apache.commons.math3.distribution.LevyDistribution.isSupportLowerBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.LevyDistribution.isSupportUpperBoundInclusive()Z",
+        "org.apache.commons.math3.distribution.LevyDistribution.isSupportConnected()Z"
+      ],
+      "evidence": [
+        "E6601",
+        "E6602",
+        "E6603",
+        "E6604",
+        "E6605",
+        "E6606",
+        "E6607",
+        "E6608",
+        "E6609",
+        "E6610",
+        "E6611",
+        "E6612",
+        "E6613",
+        "E6614",
+        "E6615",
+        "E6616",
+        "E6617",
+        "E6618",
+        "E6619",
+        "E6620",
+        "E6621",
+        "E6622",
+        "E6623",
+        "E6624"
+      ],
+      "lean": "harvest/waves/W91/statements/R452.lean",
+      "oracle_class": "examples.math3.w91.LawsOracle",
+      "oracle_sources": [
+        "harvest/waves/W91/oracle/examples/math3/w91/LawsOracle.java"
       ],
       "tier": "check"
     },

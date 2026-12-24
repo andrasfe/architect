@@ -1,0 +1,137 @@
+{
+ "kind": "split",
+ "rationale": "DefaultParser is a 700-line state machine whose state lives in protected fields and whose token tests (isOption, isLongOption, isShortOption, getLongPrefix, isJavaProperty, quote and hyphen stripping in Util) are private methods mixed into the dispatch; the required-option bookkeeping is repeated in Parser; PosixParser keeps its flattening state in instance fields that leak from one call to the next; CommandLine repeats the name test in four methods. The split moves the token tests into N4 Tokens (strip, unquote, isArgument, longPrefix, isJavaProperty), the required options and group selections into N5 Required (start, update, check, selected), and the lookups of a command line into N6 Lookup (find, values, properties). The glue keeps one state machine per parse in a new glue class TokenParse (one dispatch per token, the option taking values in one field) that DefaultParser.parse creates for each call, and the two legacy flattenings as functions in LegacyTokens (GnuParser.flatten and PosixParser.flatten delegate; PosixParser's state no longer outlives a call). CommandLine's hasOption, getOptionValue, getOptionValues and getOptionProperties delegate to Lookup. The original's failure on a token \"-=value\" (StringIndexOutOfBoundsException) is kept. Parser.parse, TypeHandler and the rest of CommandLine keep their code. Results are the same as the original's on every case the roots pin.",
+ "glue": {
+  "sources": [
+   "glue/TokenParse.java",
+   "glue/LegacyTokens.java"
+  ],
+  "classes": [
+   "org.apache.commons.cli.TokenParse",
+   "org.apache.commons.cli.LegacyTokens"
+  ],
+  "rewrites": {
+   "org.apache.commons.cli.DefaultParser": {
+    "public CommandLine parse(Options options, String[] arguments, Properties properties, boolean stopAtNonOption)": "if (options == null) {\n    throw new NullPointerException(\"options\");\n}\nreturn new TokenParse(options, stopAtNonOption).parse(arguments, properties);"
+   },
+   "org.apache.commons.cli.GnuParser": {
+    "protected String[] flatten(Options options, String[] arguments, boolean stopAtNonOption)": "return LegacyTokens.gnu(options, arguments, stopAtNonOption);"
+   },
+   "org.apache.commons.cli.PosixParser": {
+    "protected String[] flatten(Options options, String[] arguments, boolean stopAtNonOption) throws ParseException": "return LegacyTokens.posix(options, arguments, stopAtNonOption);"
+   },
+   "org.apache.commons.cli.CommandLine": {
+    "public boolean hasOption(String opt)": "return Lookup.find(getOptions(), opt) != null;",
+    "public String getOptionValue(String opt)": "final String[] values = Lookup.values(getOptions(), opt);\nreturn values == null ? null : values[0];",
+    "public String[] getOptionValues(String opt)": "return Lookup.values(getOptions(), opt);",
+    "public Properties getOptionProperties(String opt)": "return Lookup.properties(getOptions(), opt);"
+   }
+  }
+ },
+ "children": {
+  "N4": {
+   "interface": [
+    "org.apache.commons.cli.Tokens.strip(Ljava/lang/String;)Ljava/lang/String;",
+    "org.apache.commons.cli.Tokens.unquote(Ljava/lang/String;)Ljava/lang/String;",
+    "org.apache.commons.cli.Tokens.isArgument(Lorg/apache/commons/cli/Options;Ljava/lang/String;)Z",
+    "org.apache.commons.cli.Tokens.longPrefix(Lorg/apache/commons/cli/Options;Ljava/lang/String;)Ljava/lang/String;",
+    "org.apache.commons.cli.Tokens.isJavaProperty(Lorg/apache/commons/cli/Options;Ljava/lang/String;)Z"
+   ],
+   "owns": [
+    "how the default parser reads one token: hyphens, quotes, option or argument, long-name prefixes, Java properties"
+   ],
+   "contract": {
+    "lean": "contracts/Tokens.lean",
+    "depends": [
+     "harvest/lean/Cli.lean"
+    ],
+    "cases": "contracts/tokens.cases.json"
+   },
+   "witness": {
+    "kind": "direct",
+    "sources": [
+     "witness/Tokens.java"
+    ],
+    "classes": [
+     "org.apache.commons.cli.Tokens"
+    ]
+   },
+   "concerns": [
+    "io:filesystem",
+    "io:stderr",
+    "network:java.net.URL.<init>"
+   ]
+  },
+  "N5": {
+   "interface": [
+    "org.apache.commons.cli.Required.start(Lorg/apache/commons/cli/Options;)Ljava/util/List;",
+    "org.apache.commons.cli.Required.update(Lorg/apache/commons/cli/Options;Lorg/apache/commons/cli/Option;Ljava/util/List;)V",
+    "org.apache.commons.cli.Required.check(Ljava/util/List;)V",
+    "org.apache.commons.cli.Required.selected(Lorg/apache/commons/cli/OptionGroup;)Z"
+   ],
+   "owns": [
+    "what a parse still owes the Options: required options and groups, group selections"
+   ],
+   "contract": {
+    "lean": "contracts/Required.lean",
+    "depends": [
+     "harvest/lean/Cli.lean"
+    ],
+    "cases": "contracts/required.cases.json"
+   },
+   "witness": {
+    "kind": "direct",
+    "sources": [
+     "witness/Required.java"
+    ],
+    "classes": [
+     "org.apache.commons.cli.Required"
+    ]
+   },
+   "concerns": [
+    "io:filesystem",
+    "io:stderr",
+    "network:java.net.URL.<init>"
+   ]
+  },
+  "N6": {
+   "interface": [
+    "org.apache.commons.cli.Lookup.find([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Lorg/apache/commons/cli/Option;",
+    "org.apache.commons.cli.Lookup.values([Lorg/apache/commons/cli/Option;Ljava/lang/String;)[Ljava/lang/String;",
+    "org.apache.commons.cli.Lookup.properties([Lorg/apache/commons/cli/Option;Ljava/lang/String;)Ljava/util/Properties;"
+   ],
+   "owns": [
+    "finding options and their values among the options of a command line"
+   ],
+   "contract": {
+    "lean": "contracts/Lookup.lean",
+    "depends": [
+     "harvest/lean/Cli.lean"
+    ],
+    "cases": "contracts/lookup.cases.json"
+   },
+   "witness": {
+    "kind": "direct",
+    "sources": [
+     "witness/Lookup.java"
+    ],
+    "classes": [
+     "org.apache.commons.cli.Lookup"
+    ]
+   },
+   "concerns": [
+    "io:filesystem",
+    "io:stderr",
+    "network:java.net.URL.<init>"
+   ]
+  }
+ },
+ "oracle": {
+  "sources": [
+   "contracts/SplitOracle.java",
+   "contracts/Recipes.java",
+   "contracts/Show.java"
+  ],
+  "class": "examples.cli.n3.SplitOracle"
+ }
+}

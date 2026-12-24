@@ -1,0 +1,62 @@
+{
+  "kind": "split",
+  "rationale": "UnivariateSolverUtils mixes its checks with LocalizedFormats for messages. The split keeps the shape of each check in the glue (the rewritten midpoint, isSequence, verifyInterval, isBracketing and verifyBracketing: which exception is thrown when, null functions first, with the original's message wording through the glue class BracketWording) and moves the value tests into one child with no state, Brackets: the midpoint, the strict sequence, the interval test (true on NaN, as the original's lower >= upper is false there), a function's value, and the sign test on the values at the two ends. verifySequence keeps its code (two calls of the rewritten verifyInterval). Outcomes are the same wherever the roots pin them; the function is asked for the same values in the same order as before.",
+  "glue": {
+    "sources": [
+      "glue/BracketWording.java"
+    ],
+    "classes": [
+      "org.apache.commons.math3.analysis.solvers.BracketWording"
+    ],
+    "rewrites": {
+      "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils": {
+        "public static double midpoint(double a, double b)": "return Brackets.midpoint(a, b);",
+        "public static boolean isSequence(": "return Brackets.sequence(start, mid, end);",
+        "public static void verifyInterval(": "if (!Brackets.ordered(lower, upper)) {\n    throw new NumberIsTooLargeException(BracketWording.NOT_INTERVAL, lower, upper, false);\n}",
+        "public static boolean isBracketing(": "if (function == null) {\n    throw new NullArgumentException(BracketWording.FUNCTION);\n}\nreturn Brackets.bracketing(function, lower, upper);",
+        "public static void verifyBracketing(": "if (function == null) {\n    throw new NullArgumentException(BracketWording.FUNCTION);\n}\nverifyInterval(lower, upper);\nif (!Brackets.bracketing(function, lower, upper)) {\n    throw new NoBracketingException(lower, upper, Brackets.at(function, lower), Brackets.at(function, upper));\n}"
+      }
+    }
+  },
+  "children": {
+    "N86": {
+      "interface": [
+        "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+        "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+        "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+        "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+        "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z"
+      ],
+      "owns": [
+        "the value tests of the solvers' interval and bracketing checks"
+      ],
+      "contract": {
+        "lean": "contracts/Brackets.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W122/lean/Brk.lean"
+        ],
+        "cases": "contracts/brackets.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Brackets.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.analysis.solvers.Brackets"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/BracketsOracle.java"
+    ],
+    "class": "examples.math3.w122.BracketsOracle"
+  }
+}

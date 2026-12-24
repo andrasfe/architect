@@ -41,9 +41,14 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W32 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: scalarAdd, scalarMultiply, transpose, getNorm, getFrobeniusNorm, getTrace, isSquare, getRow, getColumn | 9 | N65, split: N66 `Grids` |
 | W33 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: getSubMatrix and copySubMatrix by ranges and by selections, getRowMatrix, getColumnMatrix | 6 | N67, split: N68 `Blocks` |
 | W34 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: setRow, setColumn, setRowMatrix, setColumnMatrix | 4 | N69, split: N70 `Writes` |
-| W120 | `PolynomialFunction`: value, the static evaluate and differentiate, add, subtract, negate, multiply, derivatives, degree, equals, hashCode, toString; `PolynomialFunction.Parametric` value and gradient | 15 | N71, split: N72 `Polys` |
-| W121 | `PolynomialFunctionNewtonForm`: the static evaluate and verifyInputArray, value, degree, getNewtonCoefficients, getCenters, getCoefficients | 7 | N73, split: N74 `NewtonPolys` |
-| W122 | `UnivariateSolverUtils`: midpoint, isSequence, verifyInterval, verifySequence, isBracketing, verifyBracketing | 6 | N75, split: N76 `Brackets` |
+| W60 | `FastMath`: exp, expm1, log, log1p, log10, log in a base, pow on two doubles, on a double and an int, on a double and a long | 9 | N71, split: N72 `ExpLog` |
+| W35 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: power | 1 | N73, split: N74 `Squarings` |
+| W36 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: add, subtract, multiply, preMultiply by a RealMatrix, equals, hashCode, setRowVector, setColumnVector | 8 | N75, split: N76 `Pairwise` |
+| W90 | `UniformRealDistribution` (density, cdf, inverse cdf, mean, variance, support flags) and `UniformIntegerDistribution` (probability, cdf, mean, variance, isSupportConnected) | 13 | N77, split: N78 `Uniforms` |
+| W91 | Mean, variance, support bounds and support flags of `NormalDistribution`, `ExponentialDistribution`, `LaplaceDistribution`, `LogisticDistribution`, `GumbelDistribution`, `CauchyDistribution`, `LevyDistribution` | 49 | N79, split: N80 `LawMoments` |
+| W120 | `PolynomialFunction`: value, the static evaluate and differentiate, add, subtract, negate, multiply, derivatives, degree, equals, hashCode, toString; `PolynomialFunction.Parametric` value and gradient | 15 | N81, split: N82 `Polys` |
+| W121 | `PolynomialFunctionNewtonForm`: the static evaluate and verifyInputArray, value, degree, getNewtonCoefficients, getCenters, getCoefficients | 7 | N83, split: N84 `NewtonPolys` |
+| W122 | `UnivariateSolverUtils`: midpoint, isSequence, verifyInterval, verifySequence, isBracketing, verifyBracketing | 6 | N85, split: N86 `Brackets` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -700,45 +705,27 @@ destination row before writing any, so a short or null row no longer leaves the 
 it written. Under a non-English default locale, `getLocalizedMessage` now gives the English text.
 No other change (67170 cases compared with the original, no difference).
 
-## Waves W120-W122: the analysis package (area D)
+## Wave W60 (`waves/W60/`, split `scripted/N71-propose/`)
 
-Waves W120 and up are numbered by area so that threads working in parallel never collide
-(area D, analysis: roots R600-R749, evidence E80xx-E94xx).
-
-**W120** (`waves/W120/`, split `scripted/N71-propose/`): `PolynomialFunction`, observed
-through `getCoefficients`. R600 pins value, the static evaluate and Parametric.value as
-Horner's rule from the highest coefficient (evaluate: `NullArgumentException`, then
-`NoDataException`, each exactly). R601 pins add, subtract, negate and multiply term by term
-(each product coefficient summed from 0.0 in the original's order), as new polynomials
-trimmed of trailing zeros as the constructor does. R602 pins the derivatives (i · c[i]) and
-Parametric.gradient (1, x, x·x, ...); differentiate of one coefficient may return {0.0} (the
-code) or null (its Javadoc). R603 pins degree, equals and hashCode (Arrays.equals and
-Arrays.hashCode on the coefficients) and the exact text of toString. Left open: a null
-polynomial argument (the original throws `NullPointerException`), a null array for gradient,
-NaN bits. The split keeps the checks and the construction of results in the glue
-(`PolyWording` for the message) and moves the arithmetic and the text into one child with no
-state, N72 `Polys`.
-
-**W121** (`waves/W121/`, split `scripted/N73-propose/`): `PolynomialFunctionNewtonForm`. R604
-pins the static evaluate and value as nested multiplication from a[n], with verifyInputArray's
-checks in the original's order (`NullArgumentException`, `NoDataException`,
-`DimensionMismatchException`, each exactly). R605 pins degree, the two getters (fresh copies)
-and getCoefficients, the ordinary coefficients by the original's O(n²) update, also on a
-second call that returns the cached ones. The split keeps the checks and the caching in the
-glue (`NewtonWording`) and moves the arithmetic into N74 `NewtonPolys`.
-
-**W122** (`waves/W122/`, split `scripted/N75-propose/`): the checks every solver uses in
-`UnivariateSolverUtils`, with W120's polynomials as functions. R606 pins midpoint ((a + b) ·
-0.5), isSequence, verifyInterval (`NumberIsTooLargeException` exactly when lower ≥ upper, so
-not on NaN) and verifySequence. R607 pins isBracketing (one value ≥ 0 and the other ≤ 0) and
-verifyBracketing (`NullArgumentException` for a null function first, then the interval check,
-then `NoBracketingException`). How often and in which order the function is called is left
-open. The split keeps which exception is thrown when in the glue (`BracketWording`) and moves
-the value tests into N76 `Brackets`, whose contract also says it leaves the heap as it was,
-so the glue may ask the function again to build the exception.
-
-No change where the roots pin behaviour (74039 cases compared with the original after W122,
-no difference).
+The first wave of FastMath (area B of the parallel plan, which numbers its waves from W60).
+R300 (E5001-E5003) pins `exp` and `expm1`, R301 (E5004-E5007) `log`, `log1p`, `log10` and
+`log(base, x)`, R302 (E5008-E5010) the three `pow`s, all bit for bit as the original
+computes them (Expo.lean, with the tables of ExpoTables.lean). FastMath's class Javadoc calls
+its accuracy a rough observation, not a guarantee, so the doubles are pinned, also near −708
+where `exp` misses its own "less than 1 ULP" by a few ulps. Two places where the original
+contradicts its Javadoc are left open: `expm1` of an x in [709.7832, 710), where exp's table
+product overflows and the original reads a high-precision part that exp never wrote, returns
+−1.0 (the roots allow −1.0 or +∞); and `log(base, x)`'s zero rules (a positive base with x = 0
+may give the Javadoc's −∞ or the original's +∞/NaN; base 0 with a positive x a zero of either
+sign or the original's value). The split of N71 makes FastMath's public methods one-line
+delegations to one stateless child, N72 `ExpLog`: the same algorithms operation for
+operation, its tables kept as the raw bits of each double (Base64, decoded on first use)
+instead of 6000 lines of literals, and the double-double steps through small helpers. It
+returns +∞ for the lost `expm1` overflow, and the glue applies `log(base, x)`'s Javadoc rules.
+The review compared the leaf with the original on about 47 million inputs: the only
+differences are those two. 10114 root cases (79 538 compared with the original in all).
+Downstream waves (special functions, distributions) can state their values with Expo.lean's
+`expF`, `logF`, `powD`.
 
 ## Wave W34 (`waves/W34/`, split `scripted/N69-propose/`)
 
@@ -756,6 +743,43 @@ shape checks, and asks one child with no state, N70 `Writes`, to write a row or 
 through the matrix's `setEntry`. setRowMatrix and setColumnMatrix read their argument with
 `getEntry` into a fresh array before writing. No change where the roots pin behaviour (69522 cases
 compared with the original, no difference).
+
+## Wave W35 (`waves/W35/`, split `scripted/N73-propose/`)
+
+`power(p)` of `AbstractRealMatrix` on an `Array2DRowRealMatrix`. R148 (E3401) pins
+`NotPositiveException` for p < 0, then `NonSquareMatrixException`, then a fresh matrix
+holding the identity (p = 0), a copy (p = 1), or the products in the original's order: the
+squares A^(2^i) up to the highest set bit of p - 1, then A times the squares for those bits
+from the highest down, each product summed from 0.0 in index order. The Javadoc names no
+order, and floating-point products are not associative, so the order is part of the value.
+NaN payloads are free (a NaN entry's sign bit depends on which NaN operand IEEE arithmetic
+passes on; growing the wave already found 28 cases where the system so far and the
+original differ only there). The split keeps both checks in
+the glue (`PowWording`), reads the receiver once with `getData()`, and asks one child with
+no state, N74 `Squarings`, for the same squarings and products on `double[][]` and to fill
+the result matrix (its contract states `fill` as the row-major `setEntry` calls, so it holds
+for any matrix class). Changes only for receiver classes the roots leave open (p = 0 now
+gives an identity of the receiver's own class; an empty receiver throws from `createMatrix`).
+No change where the roots pin behaviour (80972 cases compared with the original, no
+difference).
+
+## Wave W36 (`waves/W36/`, split `scripted/N75-propose/`)
+
+The operations `AbstractRealMatrix` gives `Array2DRowRealMatrix` with another matrix or a
+vector. R149 (E3501–E3504) pins add, subtract, multiply and preMultiply by a RealMatrix:
+`MatrixDimensionMismatchException` or `DimensionMismatchException` for shapes that do not fit,
+otherwise a fresh matrix of sums, differences or products (summed from 0.0 in index order),
+for an argument of any class (the cases also use `BlockRealMatrix` arguments, except for preMultiply), except that
+preMultiply is pinned only for an `Array2DRowRealMatrix` argument: the original runs the
+argument's own multiply, and a `DiagonalMatrix` or `OpenMapRealMatrix` skips zero entries. R150
+(E3505, E3506) pins equals (Java `==` on every entry, false for null and non-matrices) and
+hashCode exactly. R151 (E3507, E3508) pins setRowVector and setColumnVector like W34's
+setters. The split writes the checks out in the glue (`PairWording`) and asks one child with
+no state, N76 `Pairwise`, to read matrices and vectors with `getEntry`, do the arithmetic,
+comparison and hash on arrays, and write results back through `setEntry`; its contract pins
+results only for `Array2DRowRealMatrix` targets and otherwise states the `setEntry` calls.
+No change where the roots pin behaviour (86272 cases compared with the original, no
+difference).
 
 ## Wave W32 (`waves/W32/`, split `scripted/N65-propose/`)
 
@@ -844,3 +868,81 @@ end-to-end proof) are unavailable at the jvm2lean pin.
 Left for later slices: `doubleValue` and `toString` keep their old bodies (they need no
 overflow policy), and N1 builds its result with the old `Fraction(int, int)` constructor,
 which is not in this boundary.
+
+## Wave W90 (`waves/W90/`, split `scripted/N77-propose/`)
+
+The first wave of the distributions area (ids R450-R599, E65xx-E79xx). The uniform laws,
+on receivers made without a random generator (as their Javadoc advises when nothing is
+sampled), read through `getSupportLowerBound` and `getSupportUpperBound`. R450 (E6501-E6512)
+pins `UniformRealDistribution` on a proper receiver (l, u and u - l finite) to the original's
+formulas: density, cdf, quantile p(u - l) + l, mean, variance, both bounds inclusive
+(E6522), the support connected, and `OutOfRangeException` for a probability outside [0, 1] on every
+receiver. Where the code and the Javadoc differ both are allowed: the density at u (the
+constructor calls u exclusive), the quantile at p = 0 and
+1 (the infimum l or u), NaN p (a throw or NaN), the mean where l + u overflows, the variance
+where (u - l)² overflows or underflows (the exact value rounded once), and the two inclusive
+flags where 1 / (u - l) is infinite. An improper receiver (infinite or NaN bound, or u - l
+overflowing) has no uniform law and is left open. R451 (E6513-E6521) pins
+`UniformIntegerDistribution` where no int arithmetic wraps and allows the exact value where
+the original's `upper - lower + 1` or `lower + upper` wraps (more than 2^31 - 1 values). The
+split keeps the bounds and the quantile's range check in the glue and moves the arithmetic
+into one child with no state, N78 `Uniforms`. Changes, all where the roots allow them: the
+integer counts are taken in long (no wraparound), the real mean no longer overflows, the
+quantile is exactly l at 0 and u at 1, NaN p throws `OutOfRangeException`, and the density at
+NaN is NaN. No change where the roots pin behaviour (compared with the original, no
+difference).
+
+## Wave W91 (`waves/W91/`, split `scripted/N79-propose/`)
+
+Mean, variance, support bounds and support flags of seven continuous laws: Normal,
+Exponential, Laplace, Logistic, Gumbel, Cauchy and Levy, read through their parameter
+observers. R452 (E6601-E6624) pins the original's values except two old bugs, where the
+original and the law disagree and both are allowed: the Logistic variance, computed as
+π²/3 · (1 / s²) instead of π²/3 · s², and the Gumbel mean, computed with π / (2e) ≈ 0.5779
+for Euler's constant (0.5772...). The inclusive flags follow `RealDistribution`'s Javadoc
+(true iff the bound and the density there are finite); Exponential's lower flag is open where
+1 / m overflows. A Levy receiver whose scale is not positive and finite (its constructor
+checks nothing) has no law: its mean and variance may be +∞ or NaN and its lower bound m or
+NaN. The split rewrites the five variances and the Gumbel mean to call one child with no
+state, N80 `LawMoments`, which uses the law's Logistic variance and Euler's constant itself.
+No other change (compared with the original, no difference).
+
+## Waves W120-W122: the analysis package (area D)
+
+Waves W120 and up are numbered by area so that threads working in parallel never collide
+(area D, analysis: roots R600-R749, evidence E80xx-E94xx).
+
+**W120** (`waves/W120/`, split `scripted/N81-propose/`): `PolynomialFunction`, observed
+through `getCoefficients`. R600 pins value, the static evaluate and Parametric.value as
+Horner's rule from the highest coefficient (evaluate: `NullArgumentException`, then
+`NoDataException`, each exactly). R601 pins add, subtract, negate and multiply term by term
+(each product coefficient summed from 0.0 in the original's order), as new polynomials
+trimmed of trailing zeros as the constructor does. R602 pins the derivatives (i · c[i]) and
+Parametric.gradient (1, x, x·x, ...); differentiate of one coefficient may return {0.0} (the
+code) or null (its Javadoc). R603 pins degree, equals and hashCode (Arrays.equals and
+Arrays.hashCode on the coefficients) and the exact text of toString. Left open: a null
+polynomial argument (the original throws `NullPointerException`), a null array for gradient,
+NaN bits. The split keeps the checks and the construction of results in the glue
+(`PolyWording` for the message) and moves the arithmetic and the text into one child with no
+state, N82 `Polys`.
+
+**W121** (`waves/W121/`, split `scripted/N83-propose/`): `PolynomialFunctionNewtonForm`. R604
+pins the static evaluate and value as nested multiplication from a[n], with verifyInputArray's
+checks in the original's order (`NullArgumentException`, `NoDataException`,
+`DimensionMismatchException`, each exactly). R605 pins degree, the two getters (fresh copies)
+and getCoefficients, the ordinary coefficients by the original's O(n²) update, also on a
+second call that returns the cached ones. The split keeps the checks and the caching in the
+glue (`NewtonWording`) and moves the arithmetic into N84 `NewtonPolys`.
+
+**W122** (`waves/W122/`, split `scripted/N85-propose/`): the checks every solver uses in
+`UnivariateSolverUtils`, with W120's polynomials as functions. R606 pins midpoint ((a + b) ·
+0.5), isSequence, verifyInterval (`NumberIsTooLargeException` exactly when lower ≥ upper, so
+not on NaN) and verifySequence. R607 pins isBracketing (one value ≥ 0 and the other ≤ 0) and
+verifyBracketing (`NullArgumentException` for a null function first, then the interval check,
+then `NoBracketingException`). How often and in which order the function is called is left
+open. The split keeps which exception is thrown when in the glue (`BracketWording`) and moves
+the value tests into N86 `Brackets`, whose contract also says it leaves the heap as it was,
+so the glue may ask the function again to build the exception.
+
+No change where the roots pin behaviour (74039 cases compared with the original after W122,
+no difference).

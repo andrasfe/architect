@@ -139,10 +139,10 @@
   },
   "gates": {
     "compare_with_original": {
-      "cases": 71966,
+      "cases": 79636,
       "differences": 0,
       "examples": [],
-      "free": 13179,
+      "free": 13638,
       "status": "same",
       "unencodable": []
     },
@@ -1185,6 +1185,48 @@
         "status": "pass",
         "vacuous": 0
       },
+      "R300": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 110,
+        "ok": 2989,
+        "sample": {
+          "cases": 3099,
+          "generator": "harvest/waves/W60/cases.json@acf7cd700c4e",
+          "satisfied_pre": 3099,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R301": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 392,
+        "ok": 2371,
+        "sample": {
+          "cases": 2763,
+          "generator": "harvest/waves/W60/cases.json@acf7cd700c4e",
+          "satisfied_pre": 2763,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R302": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 262,
+        "ok": 3990,
+        "sample": {
+          "cases": 4252,
+          "generator": "harvest/waves/W60/cases.json@acf7cd700c4e",
+          "satisfied_pre": 4252,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
       "R31": {
         "counterexamples": [],
         "failures": 0,
@@ -1642,62 +1684,6 @@
           "cases": 140,
           "generator": "harvest/waves/W7/cases.json@b6003ac3d09c",
           "satisfied_pre": 140,
-          "seed": 20261202
-        },
-        "status": "pass",
-        "vacuous": 0
-      },
-      "R600": {
-        "counterexamples": [],
-        "failures": 0,
-        "free": 201,
-        "ok": 859,
-        "sample": {
-          "cases": 1060,
-          "generator": "harvest/waves/W120/cases.json@4b8af8b37e48",
-          "satisfied_pre": 1060,
-          "seed": 20261202
-        },
-        "status": "pass",
-        "vacuous": 0
-      },
-      "R601": {
-        "counterexamples": [],
-        "failures": 0,
-        "free": 102,
-        "ok": 634,
-        "sample": {
-          "cases": 736,
-          "generator": "harvest/waves/W120/cases.json@4b8af8b37e48",
-          "satisfied_pre": 736,
-          "seed": 20261202
-        },
-        "status": "pass",
-        "vacuous": 0
-      },
-      "R602": {
-        "counterexamples": [],
-        "failures": 0,
-        "free": 2,
-        "ok": 310,
-        "sample": {
-          "cases": 312,
-          "generator": "harvest/waves/W120/cases.json@4b8af8b37e48",
-          "satisfied_pre": 312,
-          "seed": 20261202
-        },
-        "status": "pass",
-        "vacuous": 0
-      },
-      "R603": {
-        "counterexamples": [],
-        "failures": 0,
-        "free": 0,
-        "ok": 336,
-        "sample": {
-          "cases": 336,
-          "generator": "harvest/waves/W120/cases.json@4b8af8b37e48",
-          "satisfied_pre": 336,
           "seed": 20261202
         },
         "status": "pass",
@@ -2296,5 +2282,5 @@
   "javac": "Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock",
   "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
   "k": 70,
-  "why": "extension by R600, R601, R602, R603"
+  "why": "extension by R300, R301, R302"
 }

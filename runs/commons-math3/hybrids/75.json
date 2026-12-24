@@ -20,16 +20,6 @@
     "version_compare": false
   },
   "classes": {
-    "org.apache.commons.math3.analysis.polynomials.NewtonPolys": "ad40580cd35a62a60e05ef4043456a488f0d3d69031af788217ea2ac382769bf",
-    "org.apache.commons.math3.analysis.polynomials.NewtonWording": "27fc815e9662a9350e2d9aa52c2aec4924fe9c5e46202c2090c72fe25547abe2",
-    "org.apache.commons.math3.analysis.polynomials.PolyWording": "383dc8ae3255d95fca1d3390cad6ada989f77406d9b42de7d2f1658ceda4874e",
-    "org.apache.commons.math3.analysis.polynomials.PolynomialFunction": "819ec7799490743764e87f9e85d6e313dcb12595a583d940851f9a3e42b9d7e5",
-    "org.apache.commons.math3.analysis.polynomials.PolynomialFunction$Parametric": "c9d889f95c1ae8cc48f120dfe45b6b1a9dad773136e455730a5e6e53d6ca53d0",
-    "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm": "f29be1a450362b2e038d6dd78e3db2cbafd40e3f221b7c861ba432719abf058a",
-    "org.apache.commons.math3.analysis.polynomials.Polys": "88cf3ac9c57f24e59fe7b53516e537139f0ed3bbcb659834816e40ba9f9aef12",
-    "org.apache.commons.math3.analysis.solvers.BracketWording": "70c0f933dd39c3e56d4b8412d0aada119a79bdeb6ce89c7fec88ae9c318ddfc8",
-    "org.apache.commons.math3.analysis.solvers.Brackets": "c0add6b2a26a1a55fd28039d8e8814575ca6a64219f851bdade4c69d58e84827",
-    "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils": "037a7ff3f5943be8edc2da9f4b12275aa910f583fde9358b18b2d738d055fb1d",
     "org.apache.commons.math3.complex.Complex": "fe03ea3b3f651cfc502203197e13802c2858b34b5105422f2ed72fe4c3d0cdf8",
     "org.apache.commons.math3.complex.Scaled": "6b6844eceed4b4533a32451d876b6675f80d30bd5afadd5447f28c127e7e61d3",
     "org.apache.commons.math3.fraction.BigFraction": "51204e58cec41549eb22b0dbf5cbccd23f70f1329cd38a3350c7197492d92134",
@@ -42,7 +32,7 @@
     "org.apache.commons.math3.geometry.euclidean.twod.Planar": "6ed9162f207ddf5f5e476e661f06c06fc9a6c4b0fdd9e51e33465dd5228fb206",
     "org.apache.commons.math3.geometry.euclidean.twod.PlaneWording": "7764f94b5f6d779d1270b44987764a700372020b8003764687ab8062b858f795",
     "org.apache.commons.math3.geometry.euclidean.twod.Vector2D": "a0789f02b0cb488f1d5c3441b3263aeb495fab3fd096df5d5456a79ae928f5c8",
-    "org.apache.commons.math3.linear.AbstractRealMatrix": "4b13b1d1743c9b69ef12728b6159a6990c283a0b018ae4bf1ddc419954ddb129",
+    "org.apache.commons.math3.linear.AbstractRealMatrix": "63ba15953fe2bd2cccdcded7f3a020091fe3019946aafdb48946b7521e89a655",
     "org.apache.commons.math3.linear.Array2DRowRealMatrix": "7c5f93939a34fd6291cec5cb5ef5559f8cae5b8e48f59af91a3840c4b55f2561",
     "org.apache.commons.math3.linear.ArrayRealVector": "44940c6d72acce41a293962f7138e363bd4cf0606b469d9d1aa91bf590301236",
     "org.apache.commons.math3.linear.Blocks": "291df29e6624865df7864843b3fe072f432ac11282731fdbac71f115ec6e4af7",
@@ -52,7 +42,11 @@
     "org.apache.commons.math3.linear.GridWording": "47455a10471faf01855392b645046a9e8606aa35528c56ede54e96e16ecf9f12",
     "org.apache.commons.math3.linear.Grids": "82c899279abc4e2673f6c7a60001d4eb09b457be7139e4652abfa5c8d0172a81",
     "org.apache.commons.math3.linear.Operand": "b11ba446700313d9a710b4a759d30ac00570270f88fcf72c629469038b524218",
+    "org.apache.commons.math3.linear.PairWording": "99b0e3b9f8bf6560dabfb4c613db4cd1c0f7f9b895aac255be1ce615f07ac250",
+    "org.apache.commons.math3.linear.Pairwise": "2c0850e1fff5486cf571b665e1e1ce150cea523f71d5a21a1f7e2295a7097656",
+    "org.apache.commons.math3.linear.PowWording": "6af25c07ddb28a93087962eae4c90bf51421b929b558aecb79919104fdd97de5",
     "org.apache.commons.math3.linear.PutWording": "4424a31f63355d32b305ffcbed344ed1d7e4f53f41d709f635c7955efd8455c8",
+    "org.apache.commons.math3.linear.Squarings": "599bb280d7c895c36c632ae6b9ee5ced818294702dac461c870cda536550899b",
     "org.apache.commons.math3.linear.SubWording": "d65c507d2b0e160f1285f38c9c9874606f20e2bca1e7962819c081ad806f265b",
     "org.apache.commons.math3.linear.Writes": "c864240ded3859286cacac5f79952c39e9e90f56581ed4518ecb54cd2154c77e",
     "org.apache.commons.math3.primes.IntPrimes": "6c9b50c35b5b3227f8c32506186e6ea9afedf6af4db440189cae32eb6d1d33f5",
@@ -127,8 +121,17 @@
     "org.apache.commons.math3.util.Counting": "e852b953f39b160473bd91c00abc69348175b980aae0fff499bb56843a553e92",
     "org.apache.commons.math3.util.Decimals": "f700e79950995e04fe2719433c06189f78b113602ea43a3f4e2c627e42f655e0",
     "org.apache.commons.math3.util.Exact": "494f0fc805fbccf0876b7a7fb6eb2e2cabed4f51adc8b5d2f330ce68b3c31af6",
+    "org.apache.commons.math3.util.ExpLog": "65977cec66e159d36da5ca80f51d5d5a4859be10ae241bde85cf24677e46f22b",
+    "org.apache.commons.math3.util.ExpLog$Split": "13c32c33c6b4feaa0a821801f71fc346bebb7ac93b710de189a9d87b0706d6ce",
+    "org.apache.commons.math3.util.ExpLog$Tables": "26811c80c7896e4e11849375176c51f88d3287e19ca468159a4d42cd90f97c07",
     "org.apache.commons.math3.util.ExponentWording": "42f9ca5a4a8d2a1c34484293b1071b5ca7ff09d63943aaf761495ba6d66852d3",
     "org.apache.commons.math3.util.Exponentiation": "556f1391aded703ea5b0a4daa76b2f63732a4d9fe408a792ee558fda235ababc",
+    "org.apache.commons.math3.util.FastMath": "df1ae25f4eaa75cd44ab60144a615a77db5024eed1e0e7f2b0ea0f22dbddec5c",
+    "org.apache.commons.math3.util.FastMath$CodyWaite": "d00f0aabcc6e00610530219248a29fbb2b94a8996c4981b7ea342e670b917b61",
+    "org.apache.commons.math3.util.FastMath$ExpFracTable": "7e460edd460cf107bd73bd803ee9c8edf32b23529a9aac863859e34927f3a6e6",
+    "org.apache.commons.math3.util.FastMath$ExpIntTable": "60497d97581cf119469d39a66ae1ccaac71778d3c0812aca1795e76917025f6a",
+    "org.apache.commons.math3.util.FastMath$Split": "5e8db318b9d754bffa2eb6d3c39704bb3791c7d4c2486c79cdcda6076609ab3e",
+    "org.apache.commons.math3.util.FastMath$lnMant": "3cc3539cb165d4c46d6d4e46e070bee5196096ecbff6c0e8c138325f9d736f5e",
     "org.apache.commons.math3.util.FloatCloseness": "ba9ce20ccf31fdb7e79dfaf2d34cadc937cbdc2f05623e176ec86196bdd95c63",
     "org.apache.commons.math3.util.Hashes": "99ffd5c854ca5a6d72bae130ff0ea3576770b2d6656597daff4ef517b2790237",
     "org.apache.commons.math3.util.MathArrays": "8f7e70bc17e4a7d72f6c1dd1283b6e646eea8c56b443e37c6f830f4ecab917fe",
@@ -149,10 +152,10 @@
   },
   "gates": {
     "compare_with_original": {
-      "cases": 74058,
+      "cases": 86272,
       "differences": 0,
       "examples": [],
-      "free": 13406,
+      "free": 14179,
       "status": "same",
       "unencodable": []
     },
@@ -943,6 +946,34 @@
         "status": "pass",
         "vacuous": 0
       },
+      "R148": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 139,
+        "ok": 1197,
+        "sample": {
+          "cases": 1336,
+          "generator": "harvest/waves/W35/cases.json@fad032b8d836",
+          "satisfied_pre": 1336,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R149": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 351,
+        "ok": 2621,
+        "sample": {
+          "cases": 2972,
+          "generator": "harvest/waves/W36/cases.json@ed989d2f01fc",
+          "satisfied_pre": 2972,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
       "R15": {
         "counterexamples": [],
         "failures": 0,
@@ -952,6 +983,34 @@
           "cases": 182,
           "generator": "harvest/waves/W1/cases.json@feb21bd3b709",
           "satisfied_pre": 182,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R150": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 0,
+        "ok": 1248,
+        "sample": {
+          "cases": 1248,
+          "generator": "harvest/waves/W36/cases.json@ed989d2f01fc",
+          "satisfied_pre": 1248,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R151": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 51,
+        "ok": 1029,
+        "sample": {
+          "cases": 1080,
+          "generator": "harvest/waves/W36/cases.json@ed989d2f01fc",
+          "satisfied_pre": 1080,
           "seed": 20261202
         },
         "status": "pass",
@@ -1190,6 +1249,48 @@
           "cases": 40,
           "generator": "harvest/waves/W3/cases.json@6be878f66a01",
           "satisfied_pre": 40,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R300": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 110,
+        "ok": 2989,
+        "sample": {
+          "cases": 3099,
+          "generator": "harvest/waves/W60/cases.json@acf7cd700c4e",
+          "satisfied_pre": 3099,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R301": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 392,
+        "ok": 2371,
+        "sample": {
+          "cases": 2763,
+          "generator": "harvest/waves/W60/cases.json@acf7cd700c4e",
+          "satisfied_pre": 2763,
+          "seed": 20261202
+        },
+        "status": "pass",
+        "vacuous": 0
+      },
+      "R302": {
+        "counterexamples": [],
+        "failures": 0,
+        "free": 262,
+        "ok": 3990,
+        "sample": {
+          "cases": 4252,
+          "generator": "harvest/waves/W60/cases.json@acf7cd700c4e",
+          "satisfied_pre": 4252,
           "seed": 20261202
         },
         "status": "pass",
@@ -1652,118 +1753,6 @@
           "cases": 140,
           "generator": "harvest/waves/W7/cases.json@b6003ac3d09c",
           "satisfied_pre": 140,
-          "seed": 20261202
-        },
-        "status": "pass",
-        "vacuous": 0
-      },
-      "R600": {
-        "counterexamples": [],
-        "failures": 0,
-        "free": 201,
-        "ok": 859,
-        "sample": {
-          "cases": 1060,
-          "generator": "harvest/waves/W120/cases.json@4b8af8b37e48",
-          "satisfied_pre": 1060,
-          "seed": 20261202
-        },
-        "status": "pass",
-        "vacuous": 0
-      },
-      "R601": {
-        "counterexamples": [],
-        "failures": 0,
-        "free": 102,
-        "ok": 634,
-        "sample": {
-          "cases": 736,
-          "generator": "harvest/waves/W120/cases.json@4b8af8b37e48",
-          "satisfied_pre": 736,
-          "seed": 20261202
-        },
-        "status": "pass",
-        "vacuous": 0
-      },
-      "R602": {
-        "counterexamples": [],
-        "failures": 0,
-        "free": 2,
-        "ok": 310,
-        "sample": {
-          "cases": 312,
-          "generator": "harvest/waves/W120/cases.json@4b8af8b37e48",
-          "satisfied_pre": 312,
-          "seed": 20261202
-        },
-        "status": "pass",
-        "vacuous": 0
-      },
-      "R603": {
-        "counterexamples": [],
-        "failures": 0,
-        "free": 0,
-        "ok": 336,
-        "sample": {
-          "cases": 336,
-          "generator": "harvest/waves/W120/cases.json@4b8af8b37e48",
-          "satisfied_pre": 336,
-          "seed": 20261202
-        },
-        "status": "pass",
-        "vacuous": 0
-      },
-      "R604": {
-        "counterexamples": [],
-        "failures": 0,
-        "free": 200,
-        "ok": 377,
-        "sample": {
-          "cases": 577,
-          "generator": "harvest/waves/W121/cases.json@8ff90774ed73",
-          "satisfied_pre": 577,
-          "seed": 20261202
-        },
-        "status": "pass",
-        "vacuous": 0
-      },
-      "R605": {
-        "counterexamples": [],
-        "failures": 0,
-        "free": 0,
-        "ok": 95,
-        "sample": {
-          "cases": 95,
-          "generator": "harvest/waves/W121/cases.json@8ff90774ed73",
-          "satisfied_pre": 95,
-          "seed": 20261202
-        },
-        "status": "pass",
-        "vacuous": 0
-      },
-      "R606": {
-        "counterexamples": [],
-        "failures": 0,
-        "free": 27,
-        "ok": 997,
-        "sample": {
-          "cases": 1024,
-          "generator": "harvest/waves/W122/cases.json@b2a3fc239320",
-          "satisfied_pre": 1024,
-          "seed": 20261202
-        },
-        "status": "pass",
-        "vacuous": 0
-      },
-      "R607": {
-        "counterexamples": [],
-        "failures": 0,
-        "free": 0,
-        "ok": 396,
-        "sample": {
-          "cases": 396,
-          "generator": "harvest/waves/W122/cases.json@b2a3fc239320",
-          "satisfied_pre": 396,
           "seed": 20261202
         },
         "status": "pass",
@@ -2362,5 +2351,5 @@
   "javac": "Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock",
   "jvm2lean": "7db7ed4351a34e67898620ba5717fdab9bf31995",
   "k": 75,
-  "why": "split of N75 (nodes/N75/records/282e7f1f75fb1c14)"
+  "why": "split of N75 (nodes/N75/records/9559bce3159cab47)"
 }

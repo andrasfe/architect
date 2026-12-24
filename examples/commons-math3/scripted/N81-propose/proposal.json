@@ -1,0 +1,68 @@
+{
+  "kind": "split",
+  "rationale": "PolynomialFunction keeps its arithmetic inline in each method and reaches three other parts of the library for small things: MathUtils.checkNotNull, FastMath.min, max and abs, and LocalizedFormats for one message. The split keeps the polynomial shape in the glue (the rewritten methods of PolynomialFunction: the null and empty checks, building each result with the old constructor, which trims trailing zeros as before) and moves the arithmetic on coefficient arrays into one child with no state, Polys: Horner's rule, term-by-term sum and difference, negation, the product's sums, the derivative's coefficients and the user-oriented text. The empty-array exception keeps the original's wording through the glue class PolyWording. derivative(), equals, hashCode and the two Parametric methods keep their code (Parametric.value reaches the rewritten evaluate). Results are the same bit for bit wherever the roots pin them, and no open behaviour changes: a null polynomial argument still throws NullPointerException, and differentiate of one coefficient still returns {0.0}.",
+  "glue": {
+    "sources": [
+      "glue/PolyWording.java"
+    ],
+    "classes": [
+      "org.apache.commons.math3.analysis.polynomials.PolyWording"
+    ],
+    "rewrites": {
+      "org.apache.commons.math3.analysis.polynomials.PolynomialFunction": {
+        "public double value(double x)": "return Polys.horner(coefficients, x);",
+        "protected static double evaluate(double[] coefficients, double argument)": "if (coefficients == null) {\n    throw new org.apache.commons.math3.exception.NullArgumentException();\n}\nif (coefficients.length == 0) {\n    throw new NoDataException(PolyWording.EMPTY);\n}\nreturn Polys.horner(coefficients, argument);",
+        "public PolynomialFunction add(final PolynomialFunction p)": "return new PolynomialFunction(Polys.sum(coefficients, p.coefficients));",
+        "public PolynomialFunction subtract(final PolynomialFunction p)": "return new PolynomialFunction(Polys.difference(coefficients, p.coefficients));",
+        "public PolynomialFunction negate()": "return new PolynomialFunction(Polys.negated(coefficients));",
+        "public PolynomialFunction multiply(final PolynomialFunction p)": "return new PolynomialFunction(Polys.product(coefficients, p.coefficients));",
+        "protected static double[] differentiate(double[] coefficients)": "if (coefficients == null) {\n    throw new org.apache.commons.math3.exception.NullArgumentException();\n}\nif (coefficients.length == 0) {\n    throw new NoDataException(PolyWording.EMPTY);\n}\nreturn Polys.derivative(coefficients);",
+        "public PolynomialFunction polynomialDerivative()": "return new PolynomialFunction(Polys.derivative(coefficients));",
+        "public String toString()": "return Polys.text(coefficients);"
+      }
+    }
+  },
+  "children": {
+    "N82": {
+      "interface": [
+        "org.apache.commons.math3.analysis.polynomials.Polys.horner([DD)D",
+        "org.apache.commons.math3.analysis.polynomials.Polys.sum([D[D)[D",
+        "org.apache.commons.math3.analysis.polynomials.Polys.difference([D[D)[D",
+        "org.apache.commons.math3.analysis.polynomials.Polys.negated([D)[D",
+        "org.apache.commons.math3.analysis.polynomials.Polys.product([D[D)[D",
+        "org.apache.commons.math3.analysis.polynomials.Polys.derivative([D)[D",
+        "org.apache.commons.math3.analysis.polynomials.Polys.text([D)Ljava/lang/String;"
+      ],
+      "owns": [
+        "the arithmetic and text of polynomials on coefficient arrays: Horner's rule, sums, differences, negation, products, derivatives"
+      ],
+      "contract": {
+        "lean": "contracts/Polys.lean",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W120/lean/Poly.lean"
+        ],
+        "cases": "contracts/polys.cases.json"
+      },
+      "witness": {
+        "kind": "direct",
+        "sources": [
+          "witness/Polys.java"
+        ],
+        "classes": [
+          "org.apache.commons.math3.analysis.polynomials.Polys"
+        ]
+      }
+    }
+  },
+  "oracle": {
+    "sources": [
+      "contracts/PolysOracle.java"
+    ],
+    "class": "examples.math3.w120.PolysOracle"
+  }
+}

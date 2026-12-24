@@ -1,0 +1,241 @@
+{
+  "_doc": "Wave W60 of the Commons Math system run: FastMath's exponential and logarithm family (exp, expm1, log, log1p, log10, log in a base) and its powers (pow on two doubles, on a double and an int, on a double and a long), bit for bit, the base that the special functions and the distributions compute with.",
+  "name": "W60",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.util.FastMath.exp(D)D",
+      "org.apache.commons.math3.util.FastMath.expm1(D)D",
+      "org.apache.commons.math3.util.FastMath.log(D)D",
+      "org.apache.commons.math3.util.FastMath.log1p(D)D",
+      "org.apache.commons.math3.util.FastMath.log10(D)D",
+      "org.apache.commons.math3.util.FastMath.log(DD)D",
+      "org.apache.commons.math3.util.FastMath.pow(DD)D",
+      "org.apache.commons.math3.util.FastMath.pow(DI)D",
+      "org.apache.commons.math3.util.FastMath.pow(DJ)D"
+    ],
+    "types": [
+      "org.apache.commons.math3.util.FastMath"
+    ],
+    "observers": [],
+    "exceptions": []
+  },
+  "group": {
+    "oracle_class": "examples.math3.w60.ExpLogOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R300": {
+      "lean": "statements/R300.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "lean/ExpoTables.lean",
+        "lean/Expo.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.FastMath.exp(D)D",
+        "org.apache.commons.math3.util.FastMath.expm1(D)D"
+      ],
+      "evidence": [
+        "E5001",
+        "E5002",
+        "E5003"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w60/ExpLogOracle.java",
+        "oracle/examples/math3/w60/ExpLogRef.java",
+        "oracle/examples/math3/w60/RefTables.java"
+      ]
+    },
+    "R301": {
+      "lean": "statements/R301.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "lean/ExpoTables.lean",
+        "lean/Expo.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.FastMath.log(D)D",
+        "org.apache.commons.math3.util.FastMath.log1p(D)D",
+        "org.apache.commons.math3.util.FastMath.log10(D)D",
+        "org.apache.commons.math3.util.FastMath.log(DD)D"
+      ],
+      "evidence": [
+        "E5001",
+        "E5004",
+        "E5005",
+        "E5006",
+        "E5007"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w60/ExpLogOracle.java",
+        "oracle/examples/math3/w60/ExpLogRef.java",
+        "oracle/examples/math3/w60/RefTables.java"
+      ]
+    },
+    "R302": {
+      "lean": "statements/R302.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "lean/ExpoTables.lean",
+        "lean/Expo.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.util.FastMath.pow(DD)D",
+        "org.apache.commons.math3.util.FastMath.pow(DI)D",
+        "org.apache.commons.math3.util.FastMath.pow(DJ)D"
+      ],
+      "evidence": [
+        "E5001",
+        "E5008",
+        "E5009",
+        "E5010"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w60/ExpLogOracle.java",
+        "oracle/examples/math3/w60/ExpLogRef.java",
+        "oracle/examples/math3/w60/RefTables.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E5001",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/FastMath.java",
+      "lines": [
+        25,
+        57
+      ],
+      "quote": "FastMath is a drop-in replacement for both Math and StrictMath. … FastMath accuracy should be mostly independent of the JVM as it relies only on IEEE-754 basic operations and on embedded tables. Almost all operations are accurate to about 0.5 ulp throughout the domain range. This statement, of course is only a rough global observed behavior, it is <em>not</em> a guarantee for <em>every</em> double numbers input"
+    },
+    {
+      "id": "E5002",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/FastMath.java",
+      "lines": [
+        843,
+        861
+      ],
+      "quote": "Exponential function. Computes exp(x), function result is nearly rounded. It will be correctly rounded to the theoretical value for 99.9% of input values, otherwise it will have a 1 ULP error. Method: Lookup intVal = exp(int(x)) Lookup fracVal = exp(int(x-int(x) / 1024.0) * 1024.0 ); Compute z as the exponential of the remaining bits by a polynomial minus one exp(x) = intVal * fracVal * (1 + z) Accuracy: Calculation is done with 63 bits of precision, so result should be correctly rounded for 99.9% of input values, with less than 1 ULP error otherwise. @param x a double @return double e<sup>x</sup>"
+    },
+    {
+      "id": "E5003",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/FastMath.java",
+      "lines": [
+        994,
+        996
+      ],
+      "quote": "Compute exp(x) - 1 @param x number to compute shifted exponential @return exp(x) - 1"
+    },
+    {
+      "id": "E5004",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/FastMath.java",
+      "lines": [
+        1149,
+        1153
+      ],
+      "quote": "Natural logarithm. @param x a double @return log(x)"
+    },
+    {
+      "id": "E5005",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/FastMath.java",
+      "lines": [
+        1387,
+        1391
+      ],
+      "quote": "Computes log(1 + x). @param x Number. @return {@code log(1 + x)}."
+    },
+    {
+      "id": "E5006",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/FastMath.java",
+      "lines": [
+        1425,
+        1427
+      ],
+      "quote": "Compute the base 10 logarithm. @param x a number @return log10(x)"
+    },
+    {
+      "id": "E5007",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/FastMath.java",
+      "lines": [
+        1447,
+        1460
+      ],
+      "quote": "Computes the <a href=\"http://mathworld.wolfram.com/Logarithm.html\"> logarithm</a> in a given base. Returns {@code NaN} if either argument is negative. If {@code base} is 0 and {@code x} is positive, 0 is returned. If {@code base} is positive and {@code x} is 0, {@code Double.NEGATIVE_INFINITY} is returned. If both arguments are 0, the result is {@code NaN}. @param base Base of the logarithm, must be greater than 0. @param x Argument, must be greater than 0. @return the value of the logarithm, i.e. the number {@code y} such that <code>base<sup>y</sup> = x</code>."
+    },
+    {
+      "id": "E5008",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/FastMath.java",
+      "lines": [
+        1467,
+        1472
+      ],
+      "quote": "Power function. Compute x^y. @param x a double @param y a double @return double"
+    },
+    {
+      "id": "E5009",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/FastMath.java",
+      "lines": [
+        1610,
+        1617
+      ],
+      "quote": "Raise a double to an int power. @param d Number to raise. @param e Exponent. @return d<sup>e</sup> @since 3.1"
+    },
+    {
+      "id": "E5010",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/util/FastMath.java",
+      "lines": [
+        1622,
+        1629
+      ],
+      "quote": "Raise a double to a long power. @param d Number to raise. @param e Exponent. @return d<sup>e</sup> @since 3.6"
+    }
+  ],
+  "observations": {
+    "FastMath exp, expm1 (W60)": {
+      "value": "pinned bit for bit: the doubles the original computes from its tables and polynomials, also where they miss exp's stated accuracy (a few ulps near -708)",
+      "exception type": "none",
+      "open": "expm1 where the original loses an overflow and returns -1.0 (x in the last stretch below 710): -1.0 or +Infinity; the bits of a NaN result",
+      "exception message": "none",
+      "effects": "none"
+    },
+    "FastMath log, log1p, log10, log in a base (W60)": {
+      "value": "pinned bit for bit: the doubles the original computes; log(base, x) as log(x) / log(base)",
+      "exception type": "none",
+      "open": "log(base, x) with base 0 and x positive (0 of either sign, as the Javadoc says, or the original's value) and with base positive and x 0 (-Infinity, as the Javadoc says, or the original's value: +Infinity for a base below 1, NaN for an infinite base); the bits of a NaN result",
+      "exception message": "none",
+      "effects": "none"
+    },
+    "FastMath pow (W60)": {
+      "value": "pinned bit for bit: the doubles the original computes, special values in its order, integral exponents through the split square-and-multiply",
+      "exception type": "none",
+      "open": "the bits of a NaN result",
+      "exception message": "none",
+      "effects": "none"
+    }
+  }
+}

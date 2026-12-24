@@ -1,58 +1,59 @@
 {
   "kind": "split",
-  "rationale": "PolynomialFunctionNewtonForm checks its arrays through MathUtils.checkNotNull and LocalizedFormats, evaluates by nested multiplication in the static evaluate (which value calls, checking the arrays again), and builds the ordinary coefficients in a protected method that writes its fields. The split keeps the checks and the caching of the ordinary coefficients in the glue (the rewritten verifyInputArray, evaluate, value and getCoefficients; the wording of the two messages through the glue class NewtonWording) and moves the arithmetic into one child with no state, NewtonPolys: the nested product and the O(n^2) update to the ordinary coefficients. value no longer re-checks the arrays the constructor already checked. degree and the getters of the coefficients and centers keep their code. Results are the same bit for bit wherever the roots pin them.",
+  "rationale": "AbstractRealMatrix.power checks the exponent (worded through LocalizedFormats) and squareness, then returns MatrixUtils' identity for p = 0, a copy for p = 1, and otherwise squares the matrix through its own multiply (an ArrayList of bit positions from Integer.toBinaryString, an array of RealMatrix squares) and multiplies the copy by the squares for the set bits of p - 1. The split keeps both checks in the glue, in the original's order and with its exception types and English wording (PowWording), reads the receiver once with getData(), and hands the arithmetic to one child with no state, N74 Squarings: power does the same squarings and products on double[][] in the same order and with the same sums (from 0.0, in index order), so every entry is the same double; fill writes the result into the matrix createMatrix gives. For p = 0 the result now comes from createMatrix rather than MatrixUtils.createRealIdentityMatrix: the same class (Array2DRowRealMatrix) for Array2DRowRealMatrix receivers up to 64 x 64 and the same entries always (from 65 x 65 the original gave a BlockRealMatrix). Changes only where the roots leave the receiver's class open: other receiver classes now get an identity of their own class for p = 0, an empty receiver throws NotStrictlyPositiveException from createMatrix instead of NoDataException, and a receiver class that cannot hold every entry (a DiagonalMatrix whose square has NaN off the diagonal) now throws from setEntry in fill. Exception messages read the same in English; under another default locale getLocalizedMessage now gives the English text.",
   "glue": {
     "sources": [
-      "glue/NewtonWording.java"
+      "glue/PowWording.java"
     ],
     "classes": [
-      "org.apache.commons.math3.analysis.polynomials.NewtonWording"
+      "org.apache.commons.math3.linear.PowWording"
     ],
     "rewrites": {
-      "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm": {
-        "protected static void verifyInputArray(double a[], double c[])": "if (a == null || c == null) {\n    throw new org.apache.commons.math3.exception.NullArgumentException();\n}\nif (a.length == 0 || c.length == 0) {\n    throw new NoDataException(NewtonWording.EMPTY);\n}\nif (a.length != c.length + 1) {\n    throw new DimensionMismatchException(NewtonWording.SIZES, a.length, c.length);\n}",
-        "public static double evaluate(double a[], double c[], double z)": "verifyInputArray(a, c);\nreturn NewtonPolys.nested(a, c, z);",
-        "public double value(double z)": "return NewtonPolys.nested(a, c, z);",
-        "public double[] getCoefficients()": "if (!coefficientsComputed) {\n    coefficients = NewtonPolys.ordinary(a, c);\n    coefficientsComputed = true;\n}\nreturn coefficients.clone();"
+      "org.apache.commons.math3.linear.AbstractRealMatrix": {
+        "public RealMatrix power(final int p)": "if (p < 0) {\n    throw new org.apache.commons.math3.exception.NotPositiveException(PowWording.NOT_POSITIVE_EXPONENT, p);\n}\nif (!isSquare()) {\n    throw new NonSquareMatrixException(getRowDimension(), getColumnDimension());\n}\nfinal int n = getRowDimension();\nreturn Squarings.fill(createMatrix(n, n), Squarings.power(getData(), p));"
       }
     }
   },
   "children": {
     "N74": {
       "interface": [
-        "org.apache.commons.math3.analysis.polynomials.NewtonPolys.nested([D[DD)D",
-        "org.apache.commons.math3.analysis.polynomials.NewtonPolys.ordinary([D[D)[D"
+        "org.apache.commons.math3.linear.Squarings.power([[DI)[[D",
+        "org.apache.commons.math3.linear.Squarings.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;"
       ],
       "owns": [
-        "the arithmetic of polynomials in Newton form: nested multiplication and the ordinary coefficients"
+        "powers of a square array of doubles by repeated squaring, and writing an array into a matrix"
       ],
       "contract": {
-        "lean": "contracts/NewtonPolys.lean",
+        "lean": "contracts/Squarings.lean",
         "depends": [
           "harvest/lean/Fraction.lean",
           "harvest/waves/W4/lean/Cx.lean",
           "harvest/waves/W5/lean/Stats.lean",
           "harvest/waves/W6/lean/Vec.lean",
           "harvest/waves/W8/lean/Arr.lean",
-          "harvest/waves/W121/lean/Newton.lean"
+          "harvest/waves/W7/lean/Mat.lean",
+          "harvest/waves/W32/lean/Grid.lean",
+          "harvest/waves/W33/lean/Sub.lean",
+          "harvest/waves/W34/lean/Puts.lean",
+          "harvest/waves/W35/lean/MatPow.lean"
         ],
-        "cases": "contracts/newtonpolys.cases.json"
+        "cases": "contracts/children.cases.json"
       },
       "witness": {
         "kind": "direct",
         "sources": [
-          "witness/NewtonPolys.java"
+          "witness/Squarings.java"
         ],
         "classes": [
-          "org.apache.commons.math3.analysis.polynomials.NewtonPolys"
+          "org.apache.commons.math3.linear.Squarings"
         ]
       }
     }
   },
   "oracle": {
     "sources": [
-      "contracts/NewtonPolysOracle.java"
+      "contracts/ChildOracle.java"
     ],
-    "class": "examples.math3.w121.NewtonPolysOracle"
+    "class": "examples.math3.w35.ChildOracle"
   }
 }
