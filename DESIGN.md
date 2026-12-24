@@ -2055,6 +2055,13 @@ timestamps):
 | `hybrids/<k>.json` | the class set of hybrid `k`, its jvm2lean digest, and the result of each gate |
 | `runlog.jsonl` | append-only log of every step (G-28) |
 
+**A step is whole or it did not happen.** One step writes many of these files. `journal.py`
+locks the run directory (two processes never step one run), copies the state to `.journal/`
+before the first write, and commits by renaming that copy away. A rejected or failed step puts
+the copy back; if the process died, the next command does. `status --check` only reports an
+unfinished step, so a committed `.journal/` cannot stand in for the state CI checks. A killed
+process is covered at every point; a power failure is not (nothing is flushed to disk).
+
 **The loop is a state machine** over these files. Each command reads the state, does one
 step, writes the new state and commits:
 
