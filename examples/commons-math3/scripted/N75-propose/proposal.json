@@ -1,67 +1,75 @@
 {
   "kind": "split",
-  "rationale": "Five of the seven laws compute a variance (and Gumbel a mean) inline from their parameter fields, Logistic and Gumbel through MathUtils.PI_SQUARED and a FastMath-built constant. The split keeps the fields and the classes in the glue (the rewritten getNumericalVariance of Normal, Exponential, Laplace, Logistic and Gumbel, and Gumbel's getNumericalMean) and moves the arithmetic on the parameters into one child with no state, N76 LawMoments. Results are the same bit for bit wherever the root pins them. Two changes, where the root allows the law's value: the Logistic variance is pi^2/3 * s^2 (the original divides by s^2), and the Gumbel mean uses Euler's constant 0.5772156649015329 (the original uses pi/(2e), about 0.5778). The glue reads the parameter fields where the original called getStandardDeviation() and getMean(): the same values for the classes the root names; a subclass that overrode those getters would now see the fields. The means equal to a parameter, the support bounds and the support flags keep their code.",
+  "rationale": "AbstractRealMatrix's operations with another matrix or a vector check shapes through MatrixUtils (and the vector setters' index through MatrixUtils, worded through LocalizedFormats), then loop over getEntry/setEntry; equals compares entries with == and hashCode folds MathUtils.hash of every entry. The split writes the checks out in the glue, in the original's order and with its exception types (and English wording, PairWording), and hands the work to one child with no state, N76 Pairwise: read copies a matrix's entries with getEntry (as the original read them), readVector a vector's, plus/minus/times compute the same sums and products in the same order, same compares with ==, hash folds the same 32-bit sum (Double.hashCode is MathUtils.hash), fill writes a result into the matrix createMatrix gives, and putRow/putColumn write a row or column through setEntry. preMultiply stays m.multiply(this), which now reaches the rewritten multiply. Results are pinned for Array2DRowRealMatrix receivers; for other receiver classes the glue does what the original did through setEntry, and the child's contract says only that (a DiagonalMatrix still throws where it cannot hold an entry). Arguments are read whole before any result is written, where the original interleaved reads and writes: that differs only for an argument that shares row arrays with the receiver (vector setters), which the roots leave open (the vector may then end as the original left it or not). Exception messages read the same in English; under another default locale getLocalizedMessage now gives the English text.",
   "glue": {
-    "sources": [],
-    "classes": [],
+    "sources": [
+      "glue/PairWording.java"
+    ],
+    "classes": [
+      "org.apache.commons.math3.linear.PairWording"
+    ],
     "rewrites": {
-      "org.apache.commons.math3.distribution.NormalDistribution": {
-        "public double getNumericalVariance()": "return LawMoments.square(standardDeviation);"
-      },
-      "org.apache.commons.math3.distribution.ExponentialDistribution": {
-        "public double getNumericalVariance()": "return LawMoments.square(mean);"
-      },
-      "org.apache.commons.math3.distribution.LaplaceDistribution": {
-        "public double getNumericalVariance()": "return LawMoments.laplaceVariance(beta);"
-      },
-      "org.apache.commons.math3.distribution.LogisticDistribution": {
-        "public double getNumericalVariance()": "return LawMoments.logisticVariance(s);"
-      },
-      "org.apache.commons.math3.distribution.GumbelDistribution": {
-        "public double getNumericalMean()": "return LawMoments.gumbelMean(mu, beta);",
-        "public double getNumericalVariance()": "return LawMoments.gumbelVariance(beta);"
+      "org.apache.commons.math3.linear.AbstractRealMatrix": {
+        "public RealMatrix add(RealMatrix m)": "if ((getRowDimension() != m.getRowDimension()) ||\n    (getColumnDimension() != m.getColumnDimension())) {\n    throw new MatrixDimensionMismatchException(getRowDimension(), getColumnDimension(),\n                                               m.getRowDimension(), m.getColumnDimension());\n}\nreturn Pairwise.fill(createMatrix(getRowDimension(), getColumnDimension()),\n                     Pairwise.plus(Pairwise.read(this), Pairwise.read(m)));",
+        "public RealMatrix subtract(final RealMatrix m)": "if ((getRowDimension() != m.getRowDimension()) ||\n    (getColumnDimension() != m.getColumnDimension())) {\n    throw new MatrixDimensionMismatchException(getRowDimension(), getColumnDimension(),\n                                               m.getRowDimension(), m.getColumnDimension());\n}\nreturn Pairwise.fill(createMatrix(getRowDimension(), getColumnDimension()),\n                     Pairwise.minus(Pairwise.read(this), Pairwise.read(m)));",
+        "public RealMatrix multiply(final RealMatrix m)": "if (getColumnDimension() != m.getRowDimension()) {\n    throw new org.apache.commons.math3.exception.DimensionMismatchException(getColumnDimension(), m.getRowDimension());\n}\nreturn Pairwise.fill(createMatrix(getRowDimension(), m.getColumnDimension()),\n                     Pairwise.times(Pairwise.read(this), Pairwise.read(m)));",
+        "public RealMatrix preMultiply(final RealMatrix m)": "return m.multiply(this);",
+        "public boolean equals(final Object object)": "if (object == this) {\n    return true;\n}\nif (!(object instanceof RealMatrix)) {\n    return false;\n}\nfinal RealMatrix m = (RealMatrix) object;\nif (m.getColumnDimension() != getColumnDimension() || m.getRowDimension() != getRowDimension()) {\n    return false;\n}\nif (getRowDimension() == 0 || getColumnDimension() == 0) {\n    return true;\n}\nreturn Pairwise.same(Pairwise.read(this), Pairwise.read(m));",
+        "public int hashCode()": "final int nRows = getRowDimension();\nfinal int nCols = getColumnDimension();\nreturn Pairwise.hash(nRows, nCols, (nRows == 0 || nCols == 0) ? new double[nRows][0] : Pairwise.read(this));",
+        "public void setRowVector(final int row, final RealVector vector)": "if (row < 0 || row >= getRowDimension()) {\n    throw new org.apache.commons.math3.exception.OutOfRangeException(PairWording.ROW_INDEX, row, 0, getRowDimension() - 1);\n}\nfinal int nCols = getColumnDimension();\nif (vector.getDimension() != nCols) {\n    throw new MatrixDimensionMismatchException(1, vector.getDimension(), 1, nCols);\n}\nPairwise.putRow(this, row, Pairwise.readVector(vector));",
+        "public void setColumnVector(final int column, final RealVector vector)": "if (column < 0 || column >= getColumnDimension()) {\n    throw new org.apache.commons.math3.exception.OutOfRangeException(PairWording.COLUMN_INDEX, column, 0, getColumnDimension() - 1);\n}\nfinal int nRows = getRowDimension();\nif (vector.getDimension() != nRows) {\n    throw new MatrixDimensionMismatchException(vector.getDimension(), 1, nRows, 1);\n}\nPairwise.putColumn(this, column, Pairwise.readVector(vector));"
       }
     }
   },
   "children": {
     "N76": {
       "interface": [
-        "org.apache.commons.math3.distribution.LawMoments.square(D)D",
-        "org.apache.commons.math3.distribution.LawMoments.laplaceVariance(D)D",
-        "org.apache.commons.math3.distribution.LawMoments.logisticVariance(D)D",
-        "org.apache.commons.math3.distribution.LawMoments.gumbelMean(DD)D",
-        "org.apache.commons.math3.distribution.LawMoments.gumbelVariance(D)D"
+        "org.apache.commons.math3.linear.Pairwise.read(Lorg/apache/commons/math3/linear/RealMatrix;)[[D",
+        "org.apache.commons.math3.linear.Pairwise.readVector(Lorg/apache/commons/math3/linear/RealVector;)[D",
+        "org.apache.commons.math3.linear.Pairwise.plus([[D[[D)[[D",
+        "org.apache.commons.math3.linear.Pairwise.minus([[D[[D)[[D",
+        "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+        "org.apache.commons.math3.linear.Pairwise.same([[D[[D)Z",
+        "org.apache.commons.math3.linear.Pairwise.hash(II[[D)I",
+        "org.apache.commons.math3.linear.Pairwise.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.Pairwise.putRow(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+        "org.apache.commons.math3.linear.Pairwise.putColumn(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V"
       ],
       "owns": [
-        "the arithmetic of the continuous laws' moments on their parameters"
+        "reading matrices and vectors into arrays, and entry-by-entry arithmetic, comparison and hashing of arrays of doubles, and writing them back"
       ],
       "contract": {
-        "lean": "contracts/LawMoments.lean",
+        "lean": "contracts/Pairwise.lean",
         "depends": [
           "harvest/lean/Fraction.lean",
           "harvest/waves/W4/lean/Cx.lean",
           "harvest/waves/W5/lean/Stats.lean",
           "harvest/waves/W6/lean/Vec.lean",
           "harvest/waves/W8/lean/Arr.lean",
-          "harvest/waves/W91/lean/Laws.lean"
+          "harvest/waves/W7/lean/Mat.lean",
+          "harvest/waves/W32/lean/Grid.lean",
+          "harvest/waves/W33/lean/Sub.lean",
+          "harvest/waves/W34/lean/Puts.lean",
+          "harvest/waves/W35/lean/MatPow.lean",
+          "harvest/waves/W36/lean/MatOps.lean"
         ],
-        "cases": "contracts/lawmoments.cases.json"
+        "cases": "contracts/children.cases.json"
       },
       "witness": {
         "kind": "direct",
         "sources": [
-          "witness/LawMoments.java"
+          "witness/Pairwise.java"
         ],
         "classes": [
-          "org.apache.commons.math3.distribution.LawMoments"
+          "org.apache.commons.math3.linear.Pairwise"
         ]
       }
     }
   },
   "oracle": {
     "sources": [
-      "contracts/LawMomentsOracle.java"
+      "contracts/ChildOracle.java"
     ],
-    "class": "examples.math3.w91.LawMomentsOracle"
+    "class": "examples.math3.w36.ChildOracle"
   }
 }

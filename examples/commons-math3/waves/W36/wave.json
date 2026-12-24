@@ -1,0 +1,211 @@
+{
+  "_doc": "Wave W36 of the Commons Math system run: the operations AbstractRealMatrix gives Array2DRowRealMatrix with another matrix or a vector (add, subtract, multiply, preMultiply by a RealMatrix, equals, hashCode, setRowVector, setColumnVector), as entries of AbstractRealMatrix called on an Array2DRowRealMatrix. The vector-returning forms (getRowVector, operate(RealVector), ...) and the visitors come later.",
+  "name": "W36",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.linear.AbstractRealMatrix.add(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;",
+      "org.apache.commons.math3.linear.AbstractRealMatrix.equals(Ljava/lang/Object;)Z",
+      "org.apache.commons.math3.linear.AbstractRealMatrix.hashCode()I",
+      "org.apache.commons.math3.linear.AbstractRealMatrix.multiply(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;",
+      "org.apache.commons.math3.linear.AbstractRealMatrix.preMultiply(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;",
+      "org.apache.commons.math3.linear.AbstractRealMatrix.setColumnVector(ILorg/apache/commons/math3/linear/RealVector;)V",
+      "org.apache.commons.math3.linear.AbstractRealMatrix.setRowVector(ILorg/apache/commons/math3/linear/RealVector;)V",
+      "org.apache.commons.math3.linear.AbstractRealMatrix.subtract(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;"
+    ],
+    "types": [],
+    "observers": [],
+    "exceptions": []
+  },
+  "group": {
+    "oracle_class": "examples.math3.w36.OpsOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R149": {
+      "lean": "statements/R149.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W7/lean/Mat.lean",
+        "harvest/waves/W32/lean/Grid.lean",
+        "harvest/waves/W33/lean/Sub.lean",
+        "harvest/waves/W34/lean/Puts.lean",
+        "harvest/waves/W35/lean/MatPow.lean",
+        "lean/MatOps.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.AbstractRealMatrix.add(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.subtract(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.multiply(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.preMultiply(Lorg/apache/commons/math3/linear/RealMatrix;)Lorg/apache/commons/math3/linear/RealMatrix;"
+      ],
+      "evidence": [
+        "E3501",
+        "E3502",
+        "E3503",
+        "E3504"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w36/OpsOracle.java"
+      ]
+    },
+    "R150": {
+      "lean": "statements/R150.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W7/lean/Mat.lean",
+        "harvest/waves/W32/lean/Grid.lean",
+        "harvest/waves/W33/lean/Sub.lean",
+        "harvest/waves/W34/lean/Puts.lean",
+        "harvest/waves/W35/lean/MatPow.lean",
+        "lean/MatOps.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.AbstractRealMatrix.equals(Ljava/lang/Object;)Z",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.hashCode()I"
+      ],
+      "evidence": [
+        "E3505",
+        "E3506"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w36/OpsOracle.java"
+      ]
+    },
+    "R151": {
+      "lean": "statements/R151.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W7/lean/Mat.lean",
+        "harvest/waves/W32/lean/Grid.lean",
+        "harvest/waves/W33/lean/Sub.lean",
+        "harvest/waves/W34/lean/Puts.lean",
+        "harvest/waves/W35/lean/MatPow.lean",
+        "lean/MatOps.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.AbstractRealMatrix.setRowVector(ILorg/apache/commons/math3/linear/RealVector;)V",
+        "org.apache.commons.math3.linear.AbstractRealMatrix.setColumnVector(ILorg/apache/commons/math3/linear/RealVector;)V"
+      ],
+      "evidence": [
+        "E3507",
+        "E3508"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w36/OpsOracle.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E3501",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "lines": [
+        59,
+        66
+      ],
+      "quote": "Returns the sum of {@code this} and {@code m}. @param m matrix to be added @return {@code this + m} @throws MatrixDimensionMismatchException if {@code m} is not the same size as {@code this}."
+    },
+    {
+      "id": "E3502",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "lines": [
+        70,
+        77
+      ],
+      "quote": "Returns {@code this} minus {@code m}. @param m matrix to be subtracted @return {@code this - m} @throws MatrixDimensionMismatchException if {@code m} is not the same size as {@code this}."
+    },
+    {
+      "id": "E3503",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "lines": [
+        98,
+        105
+      ],
+      "quote": "Returns the result of postmultiplying {@code this} by {@code m}. @param m matrix to postmultiply by @return {@code this * m} @throws DimensionMismatchException if {@code columnDimension(this) != rowDimension(m)}"
+    },
+    {
+      "id": "E3504",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "lines": [
+        109,
+        116
+      ],
+      "quote": "Returns the result of premultiplying {@code this} by {@code m}. @param m matrix to premultiply by @return {@code m * this} @throws DimensionMismatchException if {@code rowDimension(this) != columnDimension(m)}"
+    },
+    {
+      "id": "E3505",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/AbstractRealMatrix.java",
+      "lines": [
+        919,
+        926
+      ],
+      "quote": "Returns true iff <code>object</code> is a <code>RealMatrix</code> instance with the same dimensions as this and all corresponding matrix entries are equal. @param object the object to test equality against. @return true if object equals this"
+    },
+    {
+      "id": "E3506",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/AbstractRealMatrix.java",
+      "lines": [
+        951,
+        955
+      ],
+      "quote": "Computes a hashcode for the matrix. @return hashcode for matrix"
+    },
+    {
+      "id": "E3507",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "lines": [
+        326,
+        336
+      ],
+      "quote": "Sets the specified {@code row} of {@code this} matrix to the entries of the specified {@code vector}. Row indices start at 0. @param row Row to be set. @param vector row vector to be copied (must have the same number of column as the instance). @throws OutOfRangeException if the specified row index is invalid. @throws MatrixDimensionMismatchException if the {@code vector} dimension does not match the column dimension of {@code this} matrix."
+    },
+    {
+      "id": "E3508",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "lines": [
+        351,
+        361
+      ],
+      "quote": "Sets the specified {@code column} of {@code this} matrix to the entries of the specified {@code vector}. Column indices start at 0. @param column Column to be set. @param vector column vector to be copied (must have the same number of rows as the instance). @throws OutOfRangeException if the specified column index is invalid. @throws MatrixDimensionMismatchException if the {@code vector} dimension does not match the row dimension of {@code this} matrix."
+    }
+  ],
+  "observations": {
+    "AbstractRealMatrix with another matrix or a vector (W36)": {
+      "value": "pinned: the result's entries (Double.equals; NaN payloads free), equals and hashCode exactly",
+      "identity": "observed: results are fresh matrices sharing no row with either matrix",
+      "exception type": "pinned exactly: MatrixDimensionMismatchException (add, subtract, the vector setters' shape), DimensionMismatchException (multiply, preMultiply), OutOfRangeException (the setters' index)",
+      "open": "preMultiply by a matrix of another class than Array2DRowRealMatrix; a null argument (once the index check passes, for the setters); a vector sharing its array with a row of the receiver; a receiver two of whose rows are the same array",
+      "arguments": "pinned: the argument matrix or vector left as it was; the receiver left as it was except by the setters",
+      "exception message": "free (unobservable channel)",
+      "effects": "none"
+    }
+  }
+}

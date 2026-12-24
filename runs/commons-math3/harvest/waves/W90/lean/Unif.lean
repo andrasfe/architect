@@ -11,8 +11,8 @@ pinned, with the Javadoc's values allowed too where the two differ: 0 for the de
 (the constructor's Javadoc calls u exclusive) and NaN at NaN x, the infimum l or u of the
 quantile at p = 0 or 1, the mean where l + u overflows, (u - l)² / 12 computed exactly and
 rounded once (`varExact`) where (u - l)² overflows or falls below the smallest normal
-double, and either boolean for isSupportUpperBoundInclusive, and for the lower flag where
-the density 1 / (u - l) is infinite (its Javadoc: true iff the density there is finite). An
+double, and either boolean for the two inclusive flags where the density 1 / (u - l) is
+infinite (their Javadoc: true iff the density there is finite). An
 improper receiver (an infinite or NaN bound, or u - l overflowing) has no proper uniform
 law, so its values are left open. The inverse cdf throws OutOfRangeException for p below 0
 or above 1 on every receiver; NaN p has no quantile in the Javadoc, and either that throw

@@ -1,0 +1,170 @@
+{
+ "_doc": "Evidence for the root statements R17-R20 (wave W2). Each quote is checked against the pinned sources: main = commons-cli-1.4-sources.jar, test = commons-cli-1.4-test-sources.jar. ' … ' separates quoted fragments inside the cited lines.",
+ "evidence": [
+  {
+   "id": "E201",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/HelpFormatter.java",
+   "fragments": [
+    "Sets the 'width'.",
+    "Returns the 'width'.",
+    "Sets the 'leftPadding'.",
+    "Returns the 'leftPadding'.",
+    "Sets the 'descPadding'.",
+    "Returns the 'descPadding'.",
+    "Sets the 'syntaxPrefix'.",
+    "Returns the 'syntaxPrefix'."
+   ]
+  },
+  {
+   "id": "E202",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/HelpFormatter.java",
+   "fragments": [
+    "Set the separator displayed between a long option and its value.",
+    "Returns the separator displayed between a long option and its value.",
+    "Sets the 'argName'.",
+    "Returns the 'argName'."
+   ]
+  },
+  {
+   "id": "E203",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/HelpFormatter.java",
+   "fragments": [
+    "Set the comparator used to sort the options when they output in help text.",
+    "Passing in a null comparator will keep the options in the order they were declared."
+   ]
+  },
+  {
+   "id": "E204",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/HelpFormatter.java",
+   "fragments": [
+    "Print the help for <code>options</code> with the specified",
+    "command line syntax.",
+    "@param pw the writer to which the help will be written"
+   ]
+  },
+  {
+   "id": "E205",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/HelpFormatter.java",
+   "fragments": [
+    "Prints the usage statement for the specified application."
+   ]
+  },
+  {
+   "id": "E206",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/cli/HelpFormatterTest.java",
+   "fragments": [
+    "formatter.printUsage(new PrintWriter(out), 80, \"app\", options);",
+    "assertEquals(\"usage: app [-a | -b | -c]\" + EOL, out.toString());"
+   ]
+  },
+  {
+   "id": "E207",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/HelpFormatter.java",
+   "fragments": [
+    "Print the cmdLineSyntax to the specified writer, using the",
+    "specified width."
+   ]
+  },
+  {
+   "id": "E208",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/HelpFormatter.java",
+   "fragments": [
+    "Print the help for the specified Options to the specified writer,",
+    "using the specified width, left padding and description padding."
+   ]
+  },
+  {
+   "id": "E209",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/HelpFormatter.java",
+   "fragments": [
+    "Print the specified text to the specified PrintWriter.",
+    "Print the specified text to the specified PrintWriter."
+   ]
+  },
+  {
+   "id": "E210",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/HelpFormatter.java",
+   "fragments": [
+    "Render the specified Options and return the rendered Options",
+    "in a StringBuffer.",
+    "@return the StringBuffer with the rendered Options contents."
+   ]
+  },
+  {
+   "id": "E211",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/HelpFormatter.java",
+   "fragments": [
+    "Render the specified text and return the rendered Options",
+    "in a StringBuffer."
+   ]
+  },
+  {
+   "id": "E212",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/HelpFormatter.java",
+   "fragments": [
+    "Finds the next text wrap position after <code>startPos</code> for the",
+    "@return position on which the text must be wrapped or -1 if the wrap",
+    "position is at the end of the text"
+   ]
+  },
+  {
+   "id": "E213",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/HelpFormatter.java",
+   "fragments": [
+    "Return a String of padding of length <code>len</code>.",
+    "Remove the trailing whitespace from the specified String."
+   ]
+  },
+  {
+   "id": "E214",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/cli/HelpFormatterTest.java",
+   "fragments": [
+    "String text = \"Thisisatest.\";",
+    "String expected = \"Thisisa\" + EOL +",
+    "\"test.\";"
+   ]
+  },
+  {
+   "id": "E215",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/HelpFormatter.java",
+   "fragments": [
+    "Sets the 'newLine'.",
+    "Returns the 'newLine'.",
+    "Sets the 'optPrefix'.",
+    "Returns the 'optPrefix'.",
+    "Sets the 'longOptPrefix'.",
+    "Returns the 'longOptPrefix'."
+   ]
+  }
+ ]
+}

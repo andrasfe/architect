@@ -8,6 +8,15 @@
     "open": "getNorm where the column and row readings differ (either is allowed); getFrobeniusNorm where a square of finite entries overflows or underflows (any double >= 0, not NaN); receivers of another class",
     "value": "pinned bit for bit (Double.equals): element-wise results, left-to-right sums from 0; getNorm only where the code's column sums and the Javadoc's row sums agree; getFrobeniusNorm except where a square overflows or underflows"
   },
+  "AbstractRealMatrix power (W35)": {
+    "arguments": "pinned: the receiver left as it was",
+    "effects": "none",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: NotPositiveException for p < 0, then NonSquareMatrixException",
+    "identity": "observed: the result is a fresh matrix sharing no row with the receiver",
+    "open": "a receiver of another class",
+    "value": "pinned: the entries of the result in the original's order of squarings and products (Double.equals, so NaN payloads are free)"
+  },
   "AbstractRealMatrix setters (W34)": {
     "arguments": "pinned: the argument array or matrix (of any class, read through its observers) left as it was; no other array changes; nothing changes when the call throws",
     "effects": "none",
@@ -25,6 +34,15 @@
     "identity": "observed: results are fresh matrices sharing no row with the receiver; copySubMatrix writes into the destination's own row arrays",
     "open": "a null or empty destination, a null row among its first rows, and with selections the destination after MatrixDimensionMismatchException",
     "value": "pinned bit for bit: the block's entries"
+  },
+  "AbstractRealMatrix with another matrix or a vector (W36)": {
+    "arguments": "pinned: the argument matrix or vector left as it was; the receiver left as it was except by the setters",
+    "effects": "none",
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned exactly: MatrixDimensionMismatchException (add, subtract, the vector setters' shape), DimensionMismatchException (multiply, preMultiply), OutOfRangeException (the setters' index)",
+    "identity": "observed: results are fresh matrices sharing no row with either matrix",
+    "open": "preMultiply by a matrix of another class than Array2DRowRealMatrix; a null argument (once the index check passes, for the setters); a vector sharing its array with a row of the receiver; a receiver two of whose rows are the same array",
+    "value": "pinned: the result's entries (Double.equals; NaN payloads free), equals and hashCode exactly"
   },
   "ArithmeticUtils checked arithmetic (W1)": {
     "effects": "none",
@@ -284,8 +302,8 @@
     "effects": "none (the distribution is immutable; no random generator is used)",
     "exception message": "free (unobservable channel)",
     "exception type": "pinned exactly: OutOfRangeException for a probability below 0 or above 1, on every receiver",
-    "open": "every value on an improper receiver (an infinite or NaN bound, or u - l overflowing: no proper uniform law); the density at u may be 0 (the constructor Javadoc calls u exclusive) and at NaN may be NaN; isSupportUpperBoundInclusive (true in the original, u exclusive in the constructor Javadoc), and isSupportLowerBoundInclusive where 1 / (u - l) is infinite (the Javadoc: true iff the density there is finite); the quantile at p = 0 may be l and at p = 1 may be u (the Javadoc infimum); NaN p (no quantile in the Javadoc) may throw OutOfRangeException or give NaN (the original); where l + u overflows the mean may be 0.5 * l + 0.5 * u; where (u - l)^2 overflows or is below the smallest normal double the variance may also be (u - l)^2 / 12 computed exactly and rounded once",
-    "value": "pinned bit for bit on a proper receiver (l, u and u - l finite): density 0 outside [l, u] and 1 / (u - l) on [l, u); cdf 0 at or below l, 1 at or above u, (x - l) / (u - l) between (NaN at NaN); quantile p * (u - l) + l; mean 0.5 * (l + u); variance (u - l)^2 / 12; the lower support bound inclusive where 1 / (u - l) is finite; the support connected"
+    "open": "every value on an improper receiver (an infinite or NaN bound, or u - l overflowing: no proper uniform law); the density at u may be 0 (the constructor Javadoc calls u exclusive) and at NaN may be NaN; isSupportLowerBoundInclusive and isSupportUpperBoundInclusive where 1 / (u - l) is infinite (the Javadoc: true iff the density there is finite); the quantile at p = 0 may be l and at p = 1 may be u (the Javadoc infimum); NaN p (no quantile in the Javadoc) may throw OutOfRangeException or give NaN (the original); where l + u overflows the mean may be 0.5 * l + 0.5 * u; where (u - l)^2 overflows or is below the smallest normal double the variance may also be (u - l)^2 / 12 computed exactly and rounded once",
+    "value": "pinned bit for bit on a proper receiver (l, u and u - l finite): density 0 outside [l, u] and 1 / (u - l) on [l, u); cdf 0 at or below l, 1 at or above u, (x - l) / (u - l) between (NaN at NaN); quantile p * (u - l) + l; mean 0.5 * (l + u); variance (u - l)^2 / 12; both support bounds inclusive where 1 / (u - l) is finite (RealDistribution's Javadoc: true iff the density at the bound is finite); the support connected"
   },
   "Vector2D (W21)": {
     "effects": "none on the vectors (Vector2D is immutable)",

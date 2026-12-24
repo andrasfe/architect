@@ -82,7 +82,9 @@ public final class Trace {
         }
         LaunchingConnector lc = Bootstrap.virtualMachineManager().defaultConnector();
         Map<String, Connector.Argument> args = lc.defaultArguments();
-        args.get("options").setValue("-Xss8m -XX:-OmitStackTraceInFastThrow -Darchitect.timeout=600000 -cp \"" + a[3] + "\"");
+        String scripts = System.getProperty("architect.scripts");     // recorded call scripts the case names
+        args.get("options").setValue("-Xss8m -XX:-OmitStackTraceInFastThrow -Darchitect.timeout=600000"
+                + (scripts != null ? " \"-Darchitect.scripts=" + scripts + "\"" : "") + " -cp \"" + a[3] + "\"");
         String oracle = a.length > 4 ? a[4] : "-";
         args.get("main").setValue("architect.harness.Main \"" + a[0] + "\" \"" + a[2] + ".run\" " + oracle);
         VirtualMachine vm = lc.launch(args);

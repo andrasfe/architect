@@ -1,0 +1,534 @@
+{
+ "_doc": "Cases for N10 (Table), written out: thirteen options (short, long, both, with values, argument names, empty argument names, optional values) with four prefix sets, null ones.",
+ "domain": {
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=a",
+    "S002d",
+    "S002d002d",
+    "S0020",
+    "S006100720067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=a",
+    "S002f",
+    "S002f002f",
+    "S003d",
+    "S00760061006c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=a",
+    "S",
+    "S",
+    "S",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=a",
+    "N",
+    "N",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=a|l=alpha",
+    "S002d",
+    "S002d002d",
+    "S0020",
+    "S006100720067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=a|l=alpha",
+    "S002f",
+    "S002f002f",
+    "S003d",
+    "S00760061006c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=a|l=alpha",
+    "S",
+    "S",
+    "S",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=a|l=alpha",
+    "N",
+    "N",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=-|l=long",
+    "S002d",
+    "S002d002d",
+    "S0020",
+    "S006100720067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=-|l=long",
+    "S002f",
+    "S002f002f",
+    "S003d",
+    "S00760061006c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=-|l=long",
+    "S",
+    "S",
+    "S",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=-|l=long",
+    "N",
+    "N",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=b|n=1",
+    "S002d",
+    "S002d002d",
+    "S0020",
+    "S006100720067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=b|n=1",
+    "S002f",
+    "S002f002f",
+    "S003d",
+    "S00760061006c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=b|n=1",
+    "S",
+    "S",
+    "S",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=b|n=1",
+    "N",
+    "N",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=b|l=beta|n=1",
+    "S002d",
+    "S002d002d",
+    "S0020",
+    "S006100720067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=b|l=beta|n=1",
+    "S002f",
+    "S002f002f",
+    "S003d",
+    "S00760061006c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=b|l=beta|n=1",
+    "S",
+    "S",
+    "S",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=b|l=beta|n=1",
+    "N",
+    "N",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=-|l=file|n=1",
+    "S002d",
+    "S002d002d",
+    "S0020",
+    "S006100720067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=-|l=file|n=1",
+    "S002f",
+    "S002f002f",
+    "S003d",
+    "S00760061006c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=-|l=file|n=1",
+    "S",
+    "S",
+    "S",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=-|l=file|n=1",
+    "N",
+    "N",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=f|n=1|an=FILE",
+    "S002d",
+    "S002d002d",
+    "S0020",
+    "S006100720067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=f|n=1|an=FILE",
+    "S002f",
+    "S002f002f",
+    "S003d",
+    "S00760061006c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=f|n=1|an=FILE",
+    "S",
+    "S",
+    "S",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=f|n=1|an=FILE",
+    "N",
+    "N",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=-|l=file|n=1|an=FILE",
+    "S002d",
+    "S002d002d",
+    "S0020",
+    "S006100720067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=-|l=file|n=1|an=FILE",
+    "S002f",
+    "S002f002f",
+    "S003d",
+    "S00760061006c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=-|l=file|n=1|an=FILE",
+    "S",
+    "S",
+    "S",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=-|l=file|n=1|an=FILE",
+    "N",
+    "N",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=x|n=1|an=",
+    "S002d",
+    "S002d002d",
+    "S0020",
+    "S006100720067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=x|n=1|an=",
+    "S002f",
+    "S002f002f",
+    "S003d",
+    "S00760061006c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=x|n=1|an=",
+    "S",
+    "S",
+    "S",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=x|n=1|an=",
+    "N",
+    "N",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=-|l=x|n=1|an=",
+    "S002d",
+    "S002d002d",
+    "S0020",
+    "S006100720067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=-|l=x|n=1|an=",
+    "S002f",
+    "S002f002f",
+    "S003d",
+    "S00760061006c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=-|l=x|n=1|an=",
+    "S",
+    "S",
+    "S",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=-|l=x|n=1|an=",
+    "N",
+    "N",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=D|n=-2|an=k=v",
+    "S002d",
+    "S002d002d",
+    "S0020",
+    "S006100720067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=D|n=-2|an=k=v",
+    "S002f",
+    "S002f002f",
+    "S003d",
+    "S00760061006c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=D|n=-2|an=k=v",
+    "S",
+    "S",
+    "S",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=D|n=-2|an=k=v",
+    "N",
+    "N",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=o|n=1|oa",
+    "S002d",
+    "S002d002d",
+    "S0020",
+    "S006100720067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=o|n=1|oa",
+    "S002f",
+    "S002f002f",
+    "S003d",
+    "S00760061006c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=o|n=1|oa",
+    "S",
+    "S",
+    "S",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=o|n=1|oa",
+    "N",
+    "N",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=m|l=mmm|n=2",
+    "S002d",
+    "S002d002d",
+    "S0020",
+    "S006100720067"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=m|l=mmm|n=2",
+    "S002f",
+    "S002f002f",
+    "S003d",
+    "S00760061006c"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=m|l=mmm|n=2",
+    "S",
+    "S",
+    "S",
+    "S"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.cli.Table.prefix(Lorg/apache/commons/cli/Option;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "args": [
+    "Xo:o=m|l=mmm|n=2",
+    "N",
+    "N",
+    "N",
+    "N"
+   ]
+  }
+ ],
+ "samples_per_entry": 0,
+ "entries": []
+}

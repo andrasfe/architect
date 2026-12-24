@@ -1,0 +1,291 @@
+{
+ "_doc": "Evidence for the root statements R10-R16 (wave W1). Each quote is checked against the pinned sources: main = commons-cli-1.4-sources.jar, test = commons-cli-1.4-test-sources.jar. ' … ' separates quoted fragments inside the cited lines.",
+ "evidence": [
+  {
+   "id": "E101",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/CommandLineParser.java",
+   "lines": [
+    21,
+    23
+   ],
+   "quote": "A class that implements the <code>CommandLineParser</code> interface … can parse a String array according to the {@link Options} specified … and return a {@link CommandLine}."
+  },
+  {
+   "id": "E102",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/DefaultParser.java",
+   "lines": [
+    85,
+    96
+   ],
+   "quote": "Parse the arguments according to the specified options and properties. … the parsing and the remaining arguments are added to the … {@link CommandLine}s args list. If <tt>false</tt> an unrecognized … argument triggers a ParseException. … @throws ParseException if there are any problems encountered"
+  },
+  {
+   "id": "E103",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/DefaultParser.java",
+   "lines": [
+    188,
+    189
+   ],
+   "quote": "Throws a {@link MissingOptionException} if all of the required options … are not present."
+  },
+  {
+   "id": "E104",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/cli/ParserTestCase.java",
+   "lines": [
+    125,
+    134
+   ],
+   "quote": "String[] args = new String[] { \"-a\", \"-d\", \"-b\", \"toast\", \"foo\", \"bar\" }; … fail(\"UnrecognizedOptionException wasn't thrown\"); … assertEquals(\"-d\", e.getOption());"
+  },
+  {
+   "id": "E105",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/cli/ParserTestCase.java",
+   "lines": [
+    161,
+    168
+   ],
+   "quote": "String[] args = new String[] { \"--copt\", … \"--\", … assertTrue(\"Confirm -c is set\", cl.hasOption(\"c\")); … assertTrue(\"Confirm -b is not set\", !cl.hasOption(\"b\"));"
+  },
+  {
+   "id": "E106",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/cli/ParserTestCase.java",
+   "lines": [
+    240,
+    241
+   ],
+   "quote": "CommandLine cl = parser.parse(options, args, true); … assertFalse(\"Confirm -a is not set\", cl.hasOption(\"a\"));"
+  },
+  {
+   "id": "E107",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/cli/ParserTestCase.java",
+   "lines": [
+    549,
+    566
+   ],
+   "quote": "String[] args = new String[] { \"--ver\" }; … assertEquals(\"Partial option\", \"--ver\", e.getOption()); … assertEquals(\"Matching options size\", 2, e.getMatchingOptions().size());"
+  },
+  {
+   "id": "E108",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/cli/ParserTestCase.java",
+   "lines": [
+    141,
+    152
+   ],
+   "quote": "String[] args = new String[] { \"-b\" }; … catch (MissingArgumentException e) … assertEquals(\"option missing an argument\", \"b\", e.getOption().getOpt());"
+  },
+  {
+   "id": "E109",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/Parser.java",
+   "lines": [
+    109,
+    117
+   ],
+   "quote": "Parses the specified <code>arguments</code> … based on the specified {@link Options}. … the parsing and the remaining arguments are added to the … argument triggers a ParseException."
+  },
+  {
+   "id": "E110",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/Parser.java",
+   "lines": [
+    62,
+    69
+   ],
+   "quote": "Subclasses must implement this method to reduce … the <code>arguments</code> that have been passed to the parse method. … @return a String array of the flattened arguments"
+  },
+  {
+   "id": "E111",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/GnuParser.java",
+   "lines": [
+    34,
+    41
+   ],
+   "quote": "This flatten method does so using the following rules: … <li>Otherwise just add the token to the processed tokens list.</li>"
+  },
+  {
+   "id": "E112",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/PosixParser.java",
+   "lines": [
+    62,
+    69
+   ],
+   "quote": "<p>The following are the rules used by this flatten method.</p> … if the current <code>arguments</code> entry is \"<b>--</b>\" … just add the entry to the list of processed tokens"
+  },
+  {
+   "id": "E113",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/BasicParser.java",
+   "lines": [
+    31,
+    32
+   ],
+   "quote": "A simple implementation of {@link Parser}'s abstract … {@link Parser#flatten(Options, String[], boolean) flatten} method."
+  },
+  {
+   "id": "E114",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/CommandLine.java",
+   "lines": [
+    60,
+    63
+   ],
+   "quote": "Query to see if an option has been set. … @return true if set, false if not"
+  },
+  {
+   "id": "E115",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/CommandLine.java",
+   "lines": [
+    136,
+    140
+   ],
+   "quote": "Retrieve the first argument, if any, of this option. … @return Value of the argument if option is set, and has an argument, … otherwise null."
+  },
+  {
+   "id": "E116",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/CommandLine.java",
+   "lines": [
+    162,
+    165
+   ],
+   "quote": "Retrieves the array of values, if any, of an option. … @return Values of the argument if option is set, and has an argument,"
+  },
+  {
+   "id": "E117",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/CommandLine.java",
+   "lines": [
+    251,
+    259
+   ],
+   "quote": "Retrieve the map of values associated to the option. … The first argument of the option is the key, and … the 2nd argument is the value. If the option has only one argument … <tt>\"true\"</tt>. … @return The Properties mapped by the option, never <tt>null</tt>"
+  },
+  {
+   "id": "E118",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/CommandLine.java",
+   "lines": [
+    289,
+    291
+   ],
+   "quote": "Retrieve any left-over non-recognized options and arguments … @return remaining items passed in but not parsed as an array"
+  },
+  {
+   "id": "E119",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/CommandLine.java",
+   "lines": [
+    103,
+    107
+   ],
+   "quote": "Return a version of this <code>Option</code> converted to a particular type. … @throws ParseException if there are problems turning the option value into the desired type"
+  },
+  {
+   "id": "E120",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/cli/CommandLineTest.java",
+   "lines": [
+    45,
+    47
+   ],
+   "quote": "assertEquals(\"property 1\", \"value1\", props.getProperty(\"param1\")); … assertEquals(\"property 3\", \"true\", props.getProperty(\"param3\"));"
+  },
+  {
+   "id": "E121",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/TypeHandler.java",
+   "lines": [
+    53,
+    60
+   ],
+   "quote": "Returns the <code>Object</code> of type <code>clazz</code> … with the value of <code>str</code>. … @throws ParseException if the value creation for the given class failed"
+  },
+  {
+   "id": "E122",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/TypeHandler.java",
+   "lines": [
+    137,
+    142
+   ],
+   "quote": "Create a number from a String. If a . is present, it creates a … Double, otherwise a Long. … @throws ParseException if <code>str</code> is not a number"
+  },
+  {
+   "id": "E123",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/TypeHandler.java",
+   "lines": [
+    228,
+    233
+   ],
+   "quote": "This method is not yet implemented and always throws an … {@link UnsupportedOperationException}. … @throws UnsupportedOperationException always"
+  },
+  {
+   "id": "E124",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/TypeHandler.java",
+   "lines": [
+    196,
+    215
+   ],
+   "quote": "Returns the URL represented by <code>str</code>. … @throws ParseException if the URL in <code>str</code> is not well-formed … Returns the File represented by <code>str</code>."
+  },
+  {
+   "id": "E125",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/TypeHandler.java",
+   "lines": [
+    107,
+    165
+   ],
+   "quote": "Create an Object from the classname and empty constructor. … @throws ParseException if the class could not be found or the object could not be created … Returns the class whose name is <code>classname</code>. … @throws ParseException if the class could not be found"
+  },
+  {
+   "id": "E126",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/cli/CommandLine.java",
+   "lines": [
+    382,
+    399
+   ],
+   "quote": "A nested builder class to create <code>CommandLine</code> instance … Add an option to the command line. … @return this Builder instance for method chaining."
+  }
+ ]
+}

@@ -27,7 +27,13 @@ import java.util.List;
  *   J<long>     a long
  *   F<cls>#<f>  the value of a static field (a receiver such as Matcher.CASE_SENSITIVE)
  *   X<name>     an object the oracle provides
+ *   K<cls>#<n>  the object an oracle class provides under name n (any oracle, not the case's)
+ *   Y<sid>.<j>  the object step j of script sid built (Scripts: recorded calls, §17.15)
+ *   D, Z, C, W, B, H, G, V   a double by its bits, boolean, char, float, byte, short,
+ *               BigInteger and an array of these (see decode)
  * For an instance entry the first argument is the receiver.
+ *
+ * ORACLE-CLASS "~C" makes C only the provider of X objects: nothing is admitted or judged.
  *
  * OUT gets one line per case: id TAB outcome TAB value TAB identity TAB verdict
  *   outcome   R (returned) or T (threw)
@@ -49,7 +55,9 @@ public final class Main {
     public static void main(String[] a) throws Exception {
         Oracle oracle = null;
         if (a.length > 2 && !a[2].equals("-")) {
-            oracle = (Oracle) Class.forName(a[2]).getDeclaredConstructor().newInstance();
+            // "~CLASS": the oracle only provides its objects (X arguments); nothing is judged
+            JUDGE = !a[2].startsWith("~");
+            oracle = (Oracle) Class.forName(a[2].substring(JUDGE ? 0 : 1)).getDeclaredConstructor().newInstance();
         }
         try (BufferedReader in = new BufferedReader(new InputStreamReader(new FileInputStream(a[0]), StandardCharsets.UTF_8));
              PrintWriter out = new PrintWriter(new OutputStreamWriter(new FileOutputStream(a[1]), StandardCharsets.UTF_8))) {
@@ -68,17 +76,29 @@ public final class Main {
         }
     }
 
+    static boolean JUDGE = true;
+
     static String runCase(String[] f, Oracle oracle) throws Exception {
         String entry = f[1];
         Object[] args = new Object[f.length - 2];
-        for (int i = 2; i < f.length; i++) args[i - 2] = decode(f[i], oracle);
         Method m = resolve(entry);
         Object[] box = new Object[4];
         Oracle o = oracle;
         // the oracle's admits, the call, its check and the encoding through observers all run
         // under the timeout: a rewritten observer is subject code too, and may loop or throw
         Thread t = new Thread(null, () -> {
-            if (o != null) {
+            // the arguments are built by the program under test (an oracle's recipe calls its
+            // constructors), so under the timeout too, and a version that breaks them fails this
+            // case, not the whole run. Only the exception's class is recorded: its message may
+            // hold identity hash codes, and verdicts are replayed byte for byte
+            try {
+                Scripts.reset();
+                for (int i = 2; i < f.length; i++) args[i - 2] = decode(f[i], o);
+            } catch (Throwable e) {
+                box[2] = "-\t-\t-\tFAIL:building the arguments threw " + e.getClass().getName();
+                return;
+            }
+            if (o != null && JUDGE) {
                 boolean in;
                 try {
                     in = o.admits(entry, args);
@@ -103,9 +123,14 @@ public final class Main {
                 box[1] = e.getCause();
             } catch (ReflectiveOperationException e) {
                 box[1] = e;
+            } catch (IllegalArgumentException e) {
+                // the arguments do not fit the entry's parameters (Method.invoke's own check;
+                // the method's exceptions arrive wrapped above)
+                box[2] = "-\t-\t-\tFAIL:the arguments do not fit the entry";
+                return;
             }
             try {
-                box[2] = finish(entry, args, box[0], (Throwable) box[1], o);
+                box[2] = finish(entry, args, box[0], (Throwable) box[1], JUDGE ? o : null);
             } catch (Throwable e) {
                 box[3] = e;
             }
@@ -117,7 +142,8 @@ public final class Main {
             throw new Diverged();
         }
         if (box[3] != null) {
-            throw new IllegalStateException("encoding the outcome: " + box[3], (Throwable) box[3]);
+            // an observer of the version under test threw while its result was encoded
+            return "-\t-\t-\tFAIL:encoding the outcome threw " + box[3].getClass().getName();
         }
         return (String) box[2];
     }
@@ -233,6 +259,19 @@ public final class Main {
                 if (o == null) throw new IllegalArgumentException("no oracle object " + s);
                 return o;
             }
+            case 'K': {
+                // an object a named oracle class provides: K<oracle class>#<name> (recorded calls, §17.15)
+                // one object per name within a case, as in the program it was recorded from
+                Object o = Scripts.NAMED.get().get(s);
+                if (o != null) return o;
+                int h = s.indexOf('#');
+                Oracle k = (Oracle) Class.forName(s.substring(1, h)).getDeclaredConstructor().newInstance();
+                o = k.object(s.substring(h + 1));
+                if (o == null) throw new IllegalArgumentException("no oracle object " + s);
+                Scripts.NAMED.get().put(s, o);
+                return o;
+            }
+            case 'Y': return Scripts.object(s, oracle);
             default: throw new IllegalArgumentException("argument " + s);
         }
     }

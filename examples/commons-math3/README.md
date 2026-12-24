@@ -42,8 +42,10 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W33 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: getSubMatrix and copySubMatrix by ranges and by selections, getRowMatrix, getColumnMatrix | 6 | N67, split: N68 `Blocks` |
 | W34 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: setRow, setColumn, setRowMatrix, setColumnMatrix | 4 | N69, split: N70 `Writes` |
 | W60 | `FastMath`: exp, expm1, log, log1p, log10, log in a base, pow on two doubles, on a double and an int, on a double and a long | 9 | N71, split: N72 `ExpLog` |
-| W90 | `UniformRealDistribution` (density, cdf, inverse cdf, mean, variance, support flags) and `UniformIntegerDistribution` (probability, cdf, mean, variance, isSupportConnected) | 13 | N73, split: N74 `Uniforms` |
-| W91 | Mean, variance, support bounds and support flags of `NormalDistribution`, `ExponentialDistribution`, `LaplaceDistribution`, `LogisticDistribution`, `GumbelDistribution`, `CauchyDistribution`, `LevyDistribution` | 49 | N75, split: N76 `LawMoments` |
+| W35 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: power | 1 | N73, split: N74 `Squarings` |
+| W36 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: add, subtract, multiply, preMultiply by a RealMatrix, equals, hashCode, setRowVector, setColumnVector | 8 | N75, split: N76 `Pairwise` |
+| W90 | `UniformRealDistribution` (density, cdf, inverse cdf, mean, variance, support flags) and `UniformIntegerDistribution` (probability, cdf, mean, variance, isSupportConnected) | 13 | N77, split: N78 `Uniforms` |
+| W91 | Mean, variance, support bounds and support flags of `NormalDistribution`, `ExponentialDistribution`, `LaplaceDistribution`, `LogisticDistribution`, `GumbelDistribution`, `CauchyDistribution`, `LevyDistribution` | 49 | N79, split: N80 `LawMoments` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -739,43 +741,42 @@ through the matrix's `setEntry`. setRowMatrix and setColumnMatrix read their arg
 `getEntry` into a fresh array before writing. No change where the roots pin behaviour (69522 cases
 compared with the original, no difference).
 
-## Wave W90 (`waves/W90/`, split `scripted/N73-propose/`)
+## Wave W35 (`waves/W35/`, split `scripted/N73-propose/`)
 
-The first wave of the distributions area (ids R450-R599, E65xx-E79xx). The uniform laws,
-on receivers made without a random generator (as their Javadoc advises when nothing is
-sampled), read through `getSupportLowerBound` and `getSupportUpperBound`. R450 (E6501-E6512)
-pins `UniformRealDistribution` on a proper receiver (l, u and u - l finite) to the original's
-formulas: density, cdf, quantile p(u - l) + l, mean, variance, the lower bound inclusive, the
-support connected, and `OutOfRangeException` for a probability outside [0, 1] on every
-receiver. Where the code and the Javadoc differ both are allowed: the density at u (the
-constructor calls u exclusive) and `isSupportUpperBoundInclusive`, the quantile at p = 0 and
-1 (the infimum l or u), NaN p (a throw or NaN), the mean where l + u overflows, the variance
-where (u - l)² overflows or underflows (the exact value rounded once), and the lower flag
-where 1 / (u - l) is infinite. An improper receiver (infinite or NaN bound, or u - l
-overflowing) has no uniform law and is left open. R451 (E6513-E6521) pins
-`UniformIntegerDistribution` where no int arithmetic wraps and allows the exact value where
-the original's `upper - lower + 1` or `lower + upper` wraps (more than 2^31 - 1 values). The
-split keeps the bounds and the quantile's range check in the glue and moves the arithmetic
-into one child with no state, N74 `Uniforms`. Changes, all where the roots allow them: the
-integer counts are taken in long (no wraparound), the real mean no longer overflows, the
-quantile is exactly l at 0 and u at 1, NaN p throws `OutOfRangeException`, and the density at
-NaN is NaN. No change where the roots pin behaviour (compared with the original, no
+`power(p)` of `AbstractRealMatrix` on an `Array2DRowRealMatrix`. R148 (E3401) pins
+`NotPositiveException` for p < 0, then `NonSquareMatrixException`, then a fresh matrix
+holding the identity (p = 0), a copy (p = 1), or the products in the original's order: the
+squares A^(2^i) up to the highest set bit of p - 1, then A times the squares for those bits
+from the highest down, each product summed from 0.0 in index order. The Javadoc names no
+order, and floating-point products are not associative, so the order is part of the value.
+NaN payloads are free (a NaN entry's sign bit depends on which NaN operand IEEE arithmetic
+passes on; growing the wave already found 28 cases where the system so far and the
+original differ only there). The split keeps both checks in
+the glue (`PowWording`), reads the receiver once with `getData()`, and asks one child with
+no state, N74 `Squarings`, for the same squarings and products on `double[][]` and to fill
+the result matrix (its contract states `fill` as the row-major `setEntry` calls, so it holds
+for any matrix class). Changes only for receiver classes the roots leave open (p = 0 now
+gives an identity of the receiver's own class; an empty receiver throws from `createMatrix`).
+No change where the roots pin behaviour (80972 cases compared with the original, no
 difference).
 
-## Wave W91 (`waves/W91/`, split `scripted/N75-propose/`)
+## Wave W36 (`waves/W36/`, split `scripted/N75-propose/`)
 
-Mean, variance, support bounds and support flags of seven continuous laws: Normal,
-Exponential, Laplace, Logistic, Gumbel, Cauchy and Levy, read through their parameter
-observers. R452 (E6601-E6624) pins the original's values except two old bugs, where the
-original and the law disagree and both are allowed: the Logistic variance, computed as
-π²/3 · (1 / s²) instead of π²/3 · s², and the Gumbel mean, computed with π / (2e) ≈ 0.5779
-for Euler's constant (0.5772...). The inclusive flags follow `RealDistribution`'s Javadoc
-(true iff the bound and the density there are finite); Exponential's lower flag is open where
-1 / m overflows. A Levy receiver whose scale is not positive and finite (its constructor
-checks nothing) has no law: its mean and variance may be +∞ or NaN and its lower bound m or
-NaN. The split rewrites the five variances and the Gumbel mean to call one child with no
-state, N76 `LawMoments`, which uses the law's Logistic variance and Euler's constant itself.
-No other change (compared with the original, no difference).
+The operations `AbstractRealMatrix` gives `Array2DRowRealMatrix` with another matrix or a
+vector. R149 (E3501–E3504) pins add, subtract, multiply and preMultiply by a RealMatrix:
+`MatrixDimensionMismatchException` or `DimensionMismatchException` for shapes that do not fit,
+otherwise a fresh matrix of sums, differences or products (summed from 0.0 in index order),
+for an argument of any class (the cases also use `BlockRealMatrix` arguments, except for preMultiply), except that
+preMultiply is pinned only for an `Array2DRowRealMatrix` argument: the original runs the
+argument's own multiply, and a `DiagonalMatrix` or `OpenMapRealMatrix` skips zero entries. R150
+(E3505, E3506) pins equals (Java `==` on every entry, false for null and non-matrices) and
+hashCode exactly. R151 (E3507, E3508) pins setRowVector and setColumnVector like W34's
+setters. The split writes the checks out in the glue (`PairWording`) and asks one child with
+no state, N76 `Pairwise`, to read matrices and vectors with `getEntry`, do the arithmetic,
+comparison and hash on arrays, and write results back through `setEntry`; its contract pins
+results only for `Array2DRowRealMatrix` targets and otherwise states the `setEntry` calls.
+No change where the roots pin behaviour (86272 cases compared with the original, no
+difference).
 
 ## Wave W32 (`waves/W32/`, split `scripted/N65-propose/`)
 
@@ -864,3 +865,41 @@ end-to-end proof) are unavailable at the jvm2lean pin.
 Left for later slices: `doubleValue` and `toString` keep their old bodies (they need no
 overflow policy), and N1 builds its result with the old `Fraction(int, int)` constructor,
 which is not in this boundary.
+
+## Wave W90 (`waves/W90/`, split `scripted/N77-propose/`)
+
+The first wave of the distributions area (ids R450-R599, E65xx-E79xx). The uniform laws,
+on receivers made without a random generator (as their Javadoc advises when nothing is
+sampled), read through `getSupportLowerBound` and `getSupportUpperBound`. R450 (E6501-E6512)
+pins `UniformRealDistribution` on a proper receiver (l, u and u - l finite) to the original's
+formulas: density, cdf, quantile p(u - l) + l, mean, variance, both bounds inclusive
+(E6522), the support connected, and `OutOfRangeException` for a probability outside [0, 1] on every
+receiver. Where the code and the Javadoc differ both are allowed: the density at u (the
+constructor calls u exclusive), the quantile at p = 0 and
+1 (the infimum l or u), NaN p (a throw or NaN), the mean where l + u overflows, the variance
+where (u - l)² overflows or underflows (the exact value rounded once), and the two inclusive
+flags where 1 / (u - l) is infinite. An improper receiver (infinite or NaN bound, or u - l
+overflowing) has no uniform law and is left open. R451 (E6513-E6521) pins
+`UniformIntegerDistribution` where no int arithmetic wraps and allows the exact value where
+the original's `upper - lower + 1` or `lower + upper` wraps (more than 2^31 - 1 values). The
+split keeps the bounds and the quantile's range check in the glue and moves the arithmetic
+into one child with no state, N78 `Uniforms`. Changes, all where the roots allow them: the
+integer counts are taken in long (no wraparound), the real mean no longer overflows, the
+quantile is exactly l at 0 and u at 1, NaN p throws `OutOfRangeException`, and the density at
+NaN is NaN. No change where the roots pin behaviour (compared with the original, no
+difference).
+
+## Wave W91 (`waves/W91/`, split `scripted/N79-propose/`)
+
+Mean, variance, support bounds and support flags of seven continuous laws: Normal,
+Exponential, Laplace, Logistic, Gumbel, Cauchy and Levy, read through their parameter
+observers. R452 (E6601-E6624) pins the original's values except two old bugs, where the
+original and the law disagree and both are allowed: the Logistic variance, computed as
+π²/3 · (1 / s²) instead of π²/3 · s², and the Gumbel mean, computed with π / (2e) ≈ 0.5779
+for Euler's constant (0.5772...). The inclusive flags follow `RealDistribution`'s Javadoc
+(true iff the bound and the density there are finite); Exponential's lower flag is open where
+1 / m overflows. A Levy receiver whose scale is not positive and finite (its constructor
+checks nothing) has no law: its mean and variance may be +∞ or NaN and its lower bound m or
+NaN. The split rewrites the five variances and the Gumbel mean to call one child with no
+state, N80 `LawMoments`, which uses the law's Logistic variance and Euler's constant itself.
+No other change (compared with the original, no difference).

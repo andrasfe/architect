@@ -1,0 +1,1237 @@
+{
+ "A": {
+  "checkstyle_coupling": {
+   "class_fan_out_max": 10,
+   "class_fan_out_mean": 3.07,
+   "data_abstraction_coupling_max": 5
+  },
+  "ck": {
+   "cbo_max": 10,
+   "cbo_mean": 3.16,
+   "cbo_median": 3.0,
+   "classes": 32,
+   "fanin_max": 22,
+   "fanout_max": 10,
+   "lcom_max": 721,
+   "lcom_star_mean": 0.393,
+   "rfc_max": 51,
+   "rfc_median": 10.5,
+   "tcc_mean": 0.258,
+   "wmc_max": 79,
+   "wmc_median": 13.0,
+   "wmc_total": 610
+  },
+  "ck_classes": {
+   "AlreadySelectedException": {
+    "cbo": 3,
+    "lcom*": 0.67,
+    "rfc": 2,
+    "wmc": 4
+   },
+   "AmbiguousOptionException": {
+    "cbo": 2,
+    "lcom*": 0.5,
+    "rfc": 6,
+    "wmc": 5
+   },
+   "BasicParser": {
+    "cbo": 2,
+    "lcom*": 0.0,
+    "rfc": 0,
+    "wmc": 1
+   },
+   "CommandLine": {
+    "cbo": 5,
+    "lcom*": 0.88,
+    "rfc": 27,
+    "wmc": 29
+   },
+   "CommandLineParser": {
+    "cbo": 2,
+    "lcom*": 0.0,
+    "rfc": 0,
+    "wmc": 2
+   },
+   "DefaultParser": {
+    "cbo": 9,
+    "lcom*": 0.73,
+    "rfc": 26,
+    "wmc": 26
+   },
+   "GnuParser": {
+    "cbo": 3,
+    "lcom*": 0.0,
+    "rfc": 1,
+    "wmc": 1
+   },
+   "HelpFormatter": {
+    "cbo": 7,
+    "lcom*": 0.97,
+    "rfc": 50,
+    "wmc": 56
+   },
+   "LegacyTokens": {
+    "cbo": 3,
+    "lcom*": 0.0,
+    "rfc": 11,
+    "wmc": 13
+   },
+   "Lookup": {
+    "cbo": 2,
+    "lcom*": 0.0,
+    "rfc": 14,
+    "wmc": 18
+   },
+   "MissingArgumentException": {
+    "cbo": 2,
+    "lcom*": 0.67,
+    "rfc": 1,
+    "wmc": 3
+   },
+   "MissingOptionException": {
+    "cbo": 2,
+    "lcom*": 0.62,
+    "rfc": 8,
+    "wmc": 7
+   },
+   "Names": {
+    "cbo": 0,
+    "lcom*": 0.0,
+    "rfc": 5,
+    "wmc": 9
+   },
+   "Option": {
+    "cbo": 3,
+    "lcom*": 0.88,
+    "rfc": 33,
+    "wmc": 79
+   },
+   "OptionBuilder": {
+    "cbo": 2,
+    "lcom*": 0.74,
+    "rfc": 11,
+    "wmc": 24
+   },
+   "OptionGroup": {
+    "cbo": 3,
+    "lcom*": 0.75,
+    "rfc": 11,
+    "wmc": 14
+   },
+   "OptionValidator": {
+    "cbo": 1,
+    "lcom*": 0.0,
+    "rfc": 6,
+    "wmc": 10
+   },
+   "Options": {
+    "cbo": 4,
+    "lcom*": 0.79,
+    "rfc": 27,
+    "wmc": 22
+   },
+   "ParseException": {
+    "cbo": 0,
+    "lcom*": 1.0,
+    "rfc": 0,
+    "wmc": 1
+   },
+   "Parser": {
+    "cbo": 10,
+    "lcom*": 0.69,
+    "rfc": 46,
+    "wmc": 51
+   },
+   "PatternOptionBuilder": {
+    "cbo": 3,
+    "lcom*": 1.0,
+    "rfc": 8,
+    "wmc": 9
+   },
+   "Patterns": {
+    "cbo": 1,
+    "lcom*": 0.0,
+    "rfc": 1,
+    "wmc": 14
+   },
+   "PosixParser": {
+    "cbo": 5,
+    "lcom*": 0.42,
+    "rfc": 10,
+    "wmc": 11
+   },
+   "Required": {
+    "cbo": 4,
+    "lcom*": 0.0,
+    "rfc": 11,
+    "wmc": 13
+   },
+   "Table": {
+    "cbo": 1,
+    "lcom*": 0.0,
+    "rfc": 9,
+    "wmc": 9
+   },
+   "TokenParse": {
+    "cbo": 9,
+    "lcom*": 0.61,
+    "rfc": 51,
+    "wmc": 67
+   },
+   "Tokens": {
+    "cbo": 3,
+    "lcom*": 0.0,
+    "rfc": 19,
+    "wmc": 28
+   },
+   "TypeHandler": {
+    "cbo": 3,
+    "lcom*": 0.0,
+    "rfc": 16,
+    "wmc": 24
+   },
+   "UnrecognizedOptionException": {
+    "cbo": 1,
+    "lcom*": 0.67,
+    "rfc": 0,
+    "wmc": 3
+   },
+   "Usage": {
+    "cbo": 4,
+    "lcom*": 0.0,
+    "rfc": 21,
+    "wmc": 22
+   },
+   "Util": {
+    "cbo": 0,
+    "lcom*": 0.0,
+    "rfc": 5,
+    "wmc": 9
+   },
+   "Wrap": {
+    "cbo": 2,
+    "lcom*": 0.0,
+    "rfc": 14,
+    "wmc": 26
+   }
+  },
+  "complexity": {
+   "bool_expr_max": 4,
+   "cc_max": 15,
+   "cc_mean": 2.25,
+   "cc_p90": 5.0,
+   "cc_total": 665,
+   "methods_cc_over_10": 8,
+   "methods_npath_over_200": 2,
+   "ncss_class_max": 216,
+   "ncss_method_max": 44,
+   "npath_max": 360
+  },
+  "dependency_graph": {
+   "acd": 8.16,
+   "classes": 32,
+   "classes_in_cycles": 2,
+   "cycle_groups": 1,
+   "cycle_members": [
+    [
+     "AlreadySelectedException",
+     "OptionGroup"
+    ]
+   ],
+   "edges": 90,
+   "largest_cycle": 2,
+   "max_fan_in": 18,
+   "max_fan_out": 10,
+   "mean_fan_out": 2.81,
+   "nccd": 1.94,
+   "propagation_cost_pct": 25.5
+  },
+  "pmd": {
+   "cpd_clones": 3,
+   "cpd_duplicated_lines": 60,
+   "cpd_duplicated_tokens": 188,
+   "design_per_kloc": 9.4,
+   "design_rules": {
+    "AvoidCatchingGenericException": 2,
+    "AvoidDeeplyNestedIfStmts": 5,
+    "AvoidThrowingNullPointerException": 2,
+    "AvoidThrowingRawExceptionTypes": 3,
+    "AvoidUncheckedExceptionsInSignatures": 9,
+    "ClassWithOnlyPrivateConstructorsShouldBeFinal": 1,
+    "CognitiveComplexity": 8,
+    "CyclomaticComplexity": 10,
+    "GodClass": 2,
+    "InstantiableUtilityClass": 4,
+    "LawOfDemeter": 1,
+    "NPathComplexity": 1,
+    "TooManyMethods": 8
+   },
+   "design_violations": 56,
+   "quickstart_per_kloc": 8.7,
+   "quickstart_rules": {
+    "ClassWithOnlyPrivateConstructorsShouldBeFinal": 1,
+    "CloneMethodReturnTypeMustMatchClassName": 1,
+    "CloseResource": 2,
+    "DanglingJavadoc": 5,
+    "InstantiableUtilityClass": 4,
+    "MissingOverride": 5,
+    "OptimizableToArrayCall": 4,
+    "PreserveStackTrace": 6,
+    "ReturnEmptyCollectionRatherThanNull": 2,
+    "UnnecessaryFullyQualifiedName": 22
+   },
+   "quickstart_violations": 52
+  },
+  "size": {
+   "methods": 295,
+   "ncss": 1663,
+   "physical_lines": 5985
+  },
+  "sonar": {
+   "cognitive_complexity": 500,
+   "complexity": 650,
+   "debt_minutes": 594,
+   "debt_ratio_pct": 0.8,
+   "duplicated_lines_pct": 0.0,
+   "issues": 52,
+   "issues_per_kloc": 19.8,
+   "maintainability_issues": 52,
+   "maintainability_rating": "A",
+   "ncloc": 2629,
+   "rules": {
+    "java:S106": 2,
+    "java:S1068": 1,
+    "java:S107": 2,
+    "java:S1118": 4,
+    "java:S112": 3,
+    "java:S1133": 2,
+    "java:S1135": 2,
+    "java:S1165": 5,
+    "java:S125": 4,
+    "java:S127": 4,
+    "java:S135": 4,
+    "java:S1450": 1,
+    "java:S1948": 1,
+    "java:S2143": 2,
+    "java:S2975": 1,
+    "java:S3012": 2,
+    "java:S3776": 5,
+    "java:S7158": 5,
+    "java:S8491": 2
+   }
+  },
+  "spotbugs": {
+   "by_category": {
+    "BAD_PRACTICE": 14,
+    "CORRECTNESS": 2,
+    "I18N": 1,
+    "MALICIOUS_CODE": 14,
+    "PERFORMANCE": 1,
+    "STYLE": 14
+   },
+   "by_type": {
+    "CT_CONSTRUCTOR_THROW": 3,
+    "DM_DEFAULT_ENCODING": 1,
+    "EI_EXPOSE_REP": 9,
+    "EI_EXPOSE_REP2": 5,
+    "NP_UNWRITTEN_FIELD": 1,
+    "NP_UNWRITTEN_PUBLIC_OR_PROTECTED_FIELD": 5,
+    "PA_PUBLIC_PRIMITIVE_ATTRIBUTE": 8,
+    "THROWS_METHOD_THROWS_RUNTIMEEXCEPTION": 3,
+    "URF_UNREAD_FIELD": 1,
+    "URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD": 1,
+    "UUF_UNUSED_PUBLIC_OR_PROTECTED_FIELD": 1,
+    "UWF_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR": 3,
+    "UWF_UNWRITTEN_FIELD": 1,
+    "UWF_UNWRITTEN_PUBLIC_OR_PROTECTED_FIELD": 4
+   },
+   "total": 46
+  }
+ },
+ "B": {
+  "checkstyle_coupling": {
+   "class_fan_out_max": 8,
+   "class_fan_out_mean": 3.04,
+   "data_abstraction_coupling_max": 4
+  },
+  "ck": {
+   "cbo_max": 12,
+   "cbo_mean": 3.44,
+   "cbo_median": 3.0,
+   "classes": 25,
+   "fanin_max": 18,
+   "fanout_max": 12,
+   "lcom_max": 831,
+   "lcom_star_mean": 0.463,
+   "rfc_max": 68,
+   "rfc_median": 10.0,
+   "tcc_mean": 0.312,
+   "wmc_max": 102,
+   "wmc_median": 11.0,
+   "wmc_total": 552
+  },
+  "ck_classes": {
+   "AlreadySelectedException": {
+    "cbo": 3,
+    "lcom*": 0.67,
+    "rfc": 2,
+    "wmc": 4
+   },
+   "AmbiguousOptionException": {
+    "cbo": 2,
+    "lcom*": 0.5,
+    "rfc": 6,
+    "wmc": 5
+   },
+   "BasicParser": {
+    "cbo": 2,
+    "lcom*": 0.0,
+    "rfc": 0,
+    "wmc": 1
+   },
+   "CommandLine": {
+    "cbo": 4,
+    "lcom*": 0.83,
+    "rfc": 29,
+    "wmc": 37
+   },
+   "CommandLineParser": {
+    "cbo": 2,
+    "lcom*": 0.0,
+    "rfc": 0,
+    "wmc": 2
+   },
+   "DefaultParser": {
+    "cbo": 12,
+    "lcom*": 0.66,
+    "rfc": 52,
+    "wmc": 64
+   },
+   "Defaults": {
+    "cbo": 5,
+    "lcom*": 0.0,
+    "rfc": 7,
+    "wmc": 11
+   },
+   "GnuParser": {
+    "cbo": 3,
+    "lcom*": 0.0,
+    "rfc": 10,
+    "wmc": 11
+   },
+   "HelpFormatter": {
+    "cbo": 6,
+    "lcom*": 0.97,
+    "rfc": 68,
+    "wmc": 102
+   },
+   "MissingArgumentException": {
+    "cbo": 2,
+    "lcom*": 0.67,
+    "rfc": 1,
+    "wmc": 3
+   },
+   "MissingOptionException": {
+    "cbo": 2,
+    "lcom*": 0.62,
+    "rfc": 8,
+    "wmc": 7
+   },
+   "Option": {
+    "cbo": 3,
+    "lcom*": 0.89,
+    "rfc": 35,
+    "wmc": 85
+   },
+   "OptionBuilder": {
+    "cbo": 2,
+    "lcom*": 0.74,
+    "rfc": 11,
+    "wmc": 24
+   },
+   "OptionGroup": {
+    "cbo": 3,
+    "lcom*": 0.78,
+    "rfc": 12,
+    "wmc": 14
+   },
+   "OptionValidator": {
+    "cbo": 1,
+    "lcom*": 0.0,
+    "rfc": 6,
+    "wmc": 10
+   },
+   "Options": {
+    "cbo": 4,
+    "lcom*": 0.79,
+    "rfc": 30,
+    "wmc": 25
+   },
+   "ParseException": {
+    "cbo": 0,
+    "lcom*": 1.0,
+    "rfc": 0,
+    "wmc": 1
+   },
+   "Parser": {
+    "cbo": 10,
+    "lcom*": 0.67,
+    "rfc": 40,
+    "wmc": 39
+   },
+   "PatternOptionBuilder": {
+    "cbo": 3,
+    "lcom*": 0.93,
+    "rfc": 10,
+    "wmc": 13
+   },
+   "PosixParser": {
+    "cbo": 5,
+    "lcom*": 0.2,
+    "rfc": 23,
+    "wmc": 30
+   },
+   "Required": {
+    "cbo": 4,
+    "lcom*": 0.0,
+    "rfc": 10,
+    "wmc": 9
+   },
+   "Tokens": {
+    "cbo": 4,
+    "lcom*": 0.0,
+    "rfc": 17,
+    "wmc": 19
+   },
+   "TypeHandler": {
+    "cbo": 3,
+    "lcom*": 0.0,
+    "rfc": 16,
+    "wmc": 24
+   },
+   "UnrecognizedOptionException": {
+    "cbo": 1,
+    "lcom*": 0.67,
+    "rfc": 0,
+    "wmc": 3
+   },
+   "Util": {
+    "cbo": 0,
+    "lcom*": 0.0,
+    "rfc": 5,
+    "wmc": 9
+   }
+  },
+  "complexity": {
+   "bool_expr_max": 4,
+   "cc_max": 14,
+   "cc_mean": 2.19,
+   "cc_p90": 5.0,
+   "cc_total": 573,
+   "methods_cc_over_10": 6,
+   "methods_npath_over_200": 0,
+   "ncss_class_max": 236,
+   "ncss_method_max": 41,
+   "npath_max": 180
+  },
+  "dependency_graph": {
+   "acd": 8.08,
+   "classes": 25,
+   "classes_in_cycles": 2,
+   "cycle_groups": 1,
+   "cycle_members": [
+    [
+     "AlreadySelectedException",
+     "OptionGroup"
+    ]
+   ],
+   "edges": 75,
+   "largest_cycle": 2,
+   "max_fan_in": 14,
+   "max_fan_out": 12,
+   "mean_fan_out": 3.0,
+   "nccd": 2.08,
+   "propagation_cost_pct": 32.3
+  },
+  "pmd": {
+   "cpd_clones": 1,
+   "cpd_duplicated_lines": 42,
+   "cpd_duplicated_tokens": 83,
+   "design_per_kloc": 8.3,
+   "design_rules": {
+    "AvoidCatchingGenericException": 2,
+    "AvoidDeeplyNestedIfStmts": 4,
+    "AvoidThrowingRawExceptionTypes": 3,
+    "AvoidUncheckedExceptionsInSignatures": 9,
+    "ClassWithOnlyPrivateConstructorsShouldBeFinal": 1,
+    "CognitiveComplexity": 6,
+    "CyclomaticComplexity": 8,
+    "GodClass": 2,
+    "InstantiableUtilityClass": 4,
+    "LawOfDemeter": 1,
+    "SingularField": 1,
+    "TooManyMethods": 8
+   },
+   "design_violations": 49,
+   "quickstart_per_kloc": 9.0,
+   "quickstart_rules": {
+    "ClassWithOnlyPrivateConstructorsShouldBeFinal": 1,
+    "CloneMethodReturnTypeMustMatchClassName": 1,
+    "CloseResource": 2,
+    "DanglingJavadoc": 5,
+    "InstantiableUtilityClass": 4,
+    "MissingOverride": 5,
+    "OptimizableToArrayCall": 4,
+    "PreserveStackTrace": 6,
+    "ReturnEmptyCollectionRatherThanNull": 2,
+    "SingularField": 1,
+    "UnnecessaryFullyQualifiedName": 22
+   },
+   "quickstart_violations": 53
+  },
+  "size": {
+   "methods": 262,
+   "ncss": 1457,
+   "physical_lines": 5875
+  },
+  "sonar": {
+   "cognitive_complexity": 413,
+   "complexity": 560,
+   "debt_minutes": 471,
+   "debt_ratio_pct": 0.6,
+   "duplicated_lines_pct": 0.0,
+   "issues": 43,
+   "issues_per_kloc": 17.0,
+   "maintainability_issues": 43,
+   "maintainability_rating": "A",
+   "ncloc": 2524,
+   "rules": {
+    "java:S106": 2,
+    "java:S107": 2,
+    "java:S1118": 4,
+    "java:S112": 3,
+    "java:S1133": 2,
+    "java:S1165": 5,
+    "java:S125": 4,
+    "java:S127": 4,
+    "java:S135": 1,
+    "java:S1948": 1,
+    "java:S2143": 2,
+    "java:S2975": 1,
+    "java:S3012": 2,
+    "java:S3776": 3,
+    "java:S7158": 5,
+    "java:S8491": 2
+   }
+  },
+  "spotbugs": {
+   "by_category": {
+    "BAD_PRACTICE": 14,
+    "I18N": 1,
+    "MALICIOUS_CODE": 15,
+    "STYLE": 5
+   },
+   "by_type": {
+    "CT_CONSTRUCTOR_THROW": 3,
+    "DM_DEFAULT_ENCODING": 1,
+    "EI_EXPOSE_REP": 10,
+    "EI_EXPOSE_REP2": 5,
+    "PA_PUBLIC_PRIMITIVE_ATTRIBUTE": 8,
+    "THROWS_METHOD_THROWS_RUNTIMEEXCEPTION": 3,
+    "UWF_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR": 5
+   },
+   "total": 35
+  }
+ },
+ "_env": {
+  "architect_commit": "820d558b2520bc9740868e7ddce898a33bbdc2e4",
+  "checkstyle": "14.5.0",
+  "ck": "0.7.0",
+  "ck_jars": "checker-qual-3.8.0.jar ck-0.7.0.jar commons-csv-1.8.jar commons-io-2.10.0.jar commons-lang3-3.12.0.jar error_prone_annotations-2.5.1.jar failureaccess-1.0.1.jar guava-30.1.1-jre.jar j2objc-annotations-1.3.jar javassist-3.26.0-GA.jar jna-5.19.1.jar jsr305-3.0.2.jar listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar log4j-1.2.17.jar org.eclipse.core.commands-3.13.100.jar org.eclipse.core.contenttype-3.9.1000.jar org.eclipse.core.expressions-3.9.800.jar org.eclipse.core.filesystem-1.11.500.jar org.eclipse.core.jobs-3.15.900.jar org.eclipse.core.resources-3.24.100.jar org.eclipse.core.runtime-3.35.100.jar org.eclipse.equinox.app-1.7.700.jar org.eclipse.equinox.common-3.21.100.jar org.eclipse.equinox.preferences-3.12.200.jar org.eclipse.equinox.registry-3.12.700.jar org.eclipse.jdt.core-3.26.0.jar org.eclipse.osgi-3.25.0.jar org.eclipse.text-3.14.900.jar org.osgi.service.prefs-1.1.2.jar osgi.annotation-8.0.1.jar reflections-0.9.12.jar slf4j-api-1.7.30.jar slf4j-log4j12-1.7.30.jar ",
+  "javac": "javac 21.0.13.1",
+  "pmd": "7.30.0",
+  "sonar_image": "sonarqube@sha256:94ee8e7807f7eabc591eb00000a71d6d4e13327e631a3af0cd9b8abe2d3d6be6",
+  "sonar_scanner": "8.5.0.16571",
+  "spotbugs": "4.10.5",
+  "worktree_clean": "yes"
+ },
+ "final": {
+  "checkstyle_coupling": {
+   "class_fan_out_max": 8,
+   "class_fan_out_mean": 3.04,
+   "data_abstraction_coupling_max": 4
+  },
+  "ck": {
+   "cbo_max": 12,
+   "cbo_mean": 3.52,
+   "cbo_median": 3.0,
+   "classes": 25,
+   "fanin_max": 18,
+   "fanout_max": 12,
+   "lcom_max": 1051,
+   "lcom_star_mean": 0.474,
+   "rfc_max": 73,
+   "rfc_median": 10.0,
+   "tcc_mean": 0.312,
+   "wmc_max": 105,
+   "wmc_median": 11.0,
+   "wmc_total": 555
+  },
+  "ck_classes": {
+   "AlreadySelectedException": {
+    "cbo": 3,
+    "lcom*": 0.67,
+    "rfc": 2,
+    "wmc": 4
+   },
+   "AmbiguousOptionException": {
+    "cbo": 2,
+    "lcom*": 0.5,
+    "rfc": 6,
+    "wmc": 5
+   },
+   "BasicParser": {
+    "cbo": 2,
+    "lcom*": 0.0,
+    "rfc": 0,
+    "wmc": 1
+   },
+   "CommandLine": {
+    "cbo": 4,
+    "lcom*": 0.83,
+    "rfc": 29,
+    "wmc": 37
+   },
+   "CommandLineParser": {
+    "cbo": 2,
+    "lcom*": 0.0,
+    "rfc": 0,
+    "wmc": 2
+   },
+   "DefaultParser": {
+    "cbo": 12,
+    "lcom*": 0.71,
+    "rfc": 56,
+    "wmc": 67
+   },
+   "Defaults": {
+    "cbo": 6,
+    "lcom*": 0.0,
+    "rfc": 9,
+    "wmc": 11
+   },
+   "GnuParser": {
+    "cbo": 4,
+    "lcom*": 0.0,
+    "rfc": 14,
+    "wmc": 11
+   },
+   "HelpFormatter": {
+    "cbo": 6,
+    "lcom*": 0.97,
+    "rfc": 73,
+    "wmc": 105
+   },
+   "MissingArgumentException": {
+    "cbo": 2,
+    "lcom*": 0.67,
+    "rfc": 1,
+    "wmc": 3
+   },
+   "MissingOptionException": {
+    "cbo": 2,
+    "lcom*": 0.62,
+    "rfc": 8,
+    "wmc": 7
+   },
+   "Option": {
+    "cbo": 3,
+    "lcom*": 0.89,
+    "rfc": 35,
+    "wmc": 81
+   },
+   "OptionBuilder": {
+    "cbo": 2,
+    "lcom*": 0.74,
+    "rfc": 11,
+    "wmc": 24
+   },
+   "OptionGroup": {
+    "cbo": 3,
+    "lcom*": 0.78,
+    "rfc": 12,
+    "wmc": 14
+   },
+   "OptionValidator": {
+    "cbo": 1,
+    "lcom*": 0.0,
+    "rfc": 6,
+    "wmc": 10
+   },
+   "Options": {
+    "cbo": 4,
+    "lcom*": 0.79,
+    "rfc": 30,
+    "wmc": 25
+   },
+   "ParseException": {
+    "cbo": 0,
+    "lcom*": 1.0,
+    "rfc": 0,
+    "wmc": 1
+   },
+   "Parser": {
+    "cbo": 10,
+    "lcom*": 0.69,
+    "rfc": 42,
+    "wmc": 38
+   },
+   "PatternOptionBuilder": {
+    "cbo": 3,
+    "lcom*": 0.93,
+    "rfc": 10,
+    "wmc": 13
+   },
+   "PosixParser": {
+    "cbo": 5,
+    "lcom*": 0.39,
+    "rfc": 25,
+    "wmc": 32
+   },
+   "Required": {
+    "cbo": 4,
+    "lcom*": 0.0,
+    "rfc": 10,
+    "wmc": 9
+   },
+   "Tokens": {
+    "cbo": 4,
+    "lcom*": 0.0,
+    "rfc": 18,
+    "wmc": 19
+   },
+   "TypeHandler": {
+    "cbo": 3,
+    "lcom*": 0.0,
+    "rfc": 16,
+    "wmc": 24
+   },
+   "UnrecognizedOptionException": {
+    "cbo": 1,
+    "lcom*": 0.67,
+    "rfc": 0,
+    "wmc": 3
+   },
+   "Util": {
+    "cbo": 0,
+    "lcom*": 0.0,
+    "rfc": 5,
+    "wmc": 9
+   }
+  },
+  "complexity": {
+   "bool_expr_max": 4,
+   "cc_max": 10,
+   "cc_mean": 2.08,
+   "cc_p90": 5.0,
+   "cc_total": 581,
+   "methods_cc_over_10": 0,
+   "methods_npath_over_200": 0,
+   "ncss_class_max": 246,
+   "ncss_method_max": 26,
+   "npath_max": 36
+  },
+  "dependency_graph": {
+   "acd": 8.08,
+   "classes": 25,
+   "classes_in_cycles": 2,
+   "cycle_groups": 1,
+   "cycle_members": [
+    [
+     "AlreadySelectedException",
+     "OptionGroup"
+    ]
+   ],
+   "edges": 75,
+   "largest_cycle": 2,
+   "max_fan_in": 14,
+   "max_fan_out": 12,
+   "mean_fan_out": 3.0,
+   "nccd": 2.08,
+   "propagation_cost_pct": 32.3
+  },
+  "pmd": {
+   "cpd_clones": 1,
+   "cpd_duplicated_lines": 42,
+   "cpd_duplicated_tokens": 83,
+   "design_per_kloc": 5.7,
+   "design_rules": {
+    "AvoidCatchingGenericException": 2,
+    "AvoidThrowingRawExceptionTypes": 3,
+    "AvoidUncheckedExceptionsInSignatures": 9,
+    "ClassWithOnlyPrivateConstructorsShouldBeFinal": 1,
+    "CyclomaticComplexity": 2,
+    "GodClass": 2,
+    "InstantiableUtilityClass": 4,
+    "LawOfDemeter": 1,
+    "SimplifyBooleanReturns": 1,
+    "SingularField": 1,
+    "TooManyMethods": 8
+   },
+   "design_violations": 34,
+   "quickstart_per_kloc": 9.1,
+   "quickstart_rules": {
+    "ClassWithOnlyPrivateConstructorsShouldBeFinal": 1,
+    "CloneMethodReturnTypeMustMatchClassName": 1,
+    "CloseResource": 2,
+    "DanglingJavadoc": 5,
+    "InstantiableUtilityClass": 4,
+    "MissingOverride": 5,
+    "OptimizableToArrayCall": 4,
+    "PreserveStackTrace": 6,
+    "ReturnEmptyCollectionRatherThanNull": 2,
+    "SimplifyBooleanReturns": 1,
+    "SingularField": 1,
+    "UnnecessaryFullyQualifiedName": 22
+   },
+   "quickstart_violations": 54
+  },
+  "size": {
+   "methods": 279,
+   "ncss": 1476,
+   "physical_lines": 5955
+  },
+  "sonar": {
+   "cognitive_complexity": 387,
+   "complexity": 568,
+   "debt_minutes": 408,
+   "debt_ratio_pct": 0.5,
+   "duplicated_lines_pct": 0.0,
+   "issues": 36,
+   "issues_per_kloc": 14.0,
+   "maintainability_issues": 36,
+   "maintainability_rating": "A",
+   "ncloc": 2568,
+   "rules": {
+    "java:S106": 2,
+    "java:S107": 2,
+    "java:S1118": 4,
+    "java:S112": 3,
+    "java:S1133": 2,
+    "java:S1165": 5,
+    "java:S125": 4,
+    "java:S127": 2,
+    "java:S135": 1,
+    "java:S1948": 1,
+    "java:S2143": 2,
+    "java:S2975": 1,
+    "java:S3012": 1,
+    "java:S7158": 4,
+    "java:S8491": 2
+   }
+  },
+  "spotbugs": {
+   "by_category": {
+    "BAD_PRACTICE": 14,
+    "I18N": 1,
+    "MALICIOUS_CODE": 15,
+    "STYLE": 2
+   },
+   "by_type": {
+    "CT_CONSTRUCTOR_THROW": 3,
+    "DM_DEFAULT_ENCODING": 1,
+    "EI_EXPOSE_REP": 10,
+    "EI_EXPOSE_REP2": 5,
+    "PA_PUBLIC_PRIMITIVE_ATTRIBUTE": 8,
+    "THROWS_METHOD_THROWS_RUNTIMEEXCEPTION": 3,
+    "UWF_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR": 2
+   },
+   "total": 32
+  }
+ },
+ "v14": {
+  "checkstyle_coupling": {
+   "class_fan_out_max": 12,
+   "class_fan_out_mean": 3.09,
+   "data_abstraction_coupling_max": 5
+  },
+  "ck": {
+   "cbo_max": 11,
+   "cbo_mean": 3.32,
+   "cbo_median": 3.0,
+   "classes": 22,
+   "fanin_max": 15,
+   "fanout_max": 11,
+   "lcom_max": 790,
+   "lcom_star_mean": 0.524,
+   "rfc_max": 67,
+   "rfc_median": 10.5,
+   "tcc_mean": 0.329,
+   "wmc_max": 104,
+   "wmc_median": 13.0,
+   "wmc_total": 578
+  },
+  "ck_classes": {
+   "AlreadySelectedException": {
+    "cbo": 3,
+    "lcom*": 0.67,
+    "rfc": 2,
+    "wmc": 4
+   },
+   "AmbiguousOptionException": {
+    "cbo": 2,
+    "lcom*": 0.5,
+    "rfc": 6,
+    "wmc": 5
+   },
+   "BasicParser": {
+    "cbo": 2,
+    "lcom*": 0.0,
+    "rfc": 0,
+    "wmc": 1
+   },
+   "CommandLine": {
+    "cbo": 4,
+    "lcom*": 0.83,
+    "rfc": 29,
+    "wmc": 37
+   },
+   "CommandLineParser": {
+    "cbo": 2,
+    "lcom*": 0.0,
+    "rfc": 0,
+    "wmc": 2
+   },
+   "DefaultParser": {
+    "cbo": 11,
+    "lcom*": 0.75,
+    "rfc": 67,
+    "wmc": 99
+   },
+   "GnuParser": {
+    "cbo": 3,
+    "lcom*": 0.0,
+    "rfc": 10,
+    "wmc": 11
+   },
+   "HelpFormatter": {
+    "cbo": 6,
+    "lcom*": 0.97,
+    "rfc": 65,
+    "wmc": 104
+   },
+   "MissingArgumentException": {
+    "cbo": 2,
+    "lcom*": 0.67,
+    "rfc": 1,
+    "wmc": 3
+   },
+   "MissingOptionException": {
+    "cbo": 2,
+    "lcom*": 0.62,
+    "rfc": 8,
+    "wmc": 7
+   },
+   "Option": {
+    "cbo": 3,
+    "lcom*": 0.88,
+    "rfc": 33,
+    "wmc": 83
+   },
+   "OptionBuilder": {
+    "cbo": 2,
+    "lcom*": 0.74,
+    "rfc": 11,
+    "wmc": 24
+   },
+   "OptionGroup": {
+    "cbo": 3,
+    "lcom*": 0.78,
+    "rfc": 14,
+    "wmc": 15
+   },
+   "OptionValidator": {
+    "cbo": 1,
+    "lcom*": 0.0,
+    "rfc": 6,
+    "wmc": 10
+   },
+   "Options": {
+    "cbo": 4,
+    "lcom*": 0.79,
+    "rfc": 33,
+    "wmc": 26
+   },
+   "ParseException": {
+    "cbo": 0,
+    "lcom*": 1.0,
+    "rfc": 0,
+    "wmc": 1
+   },
+   "Parser": {
+    "cbo": 10,
+    "lcom*": 0.69,
+    "rfc": 46,
+    "wmc": 51
+   },
+   "PatternOptionBuilder": {
+    "cbo": 4,
+    "lcom*": 0.67,
+    "rfc": 11,
+    "wmc": 27
+   },
+   "PosixParser": {
+    "cbo": 5,
+    "lcom*": 0.29,
+    "rfc": 28,
+    "wmc": 32
+   },
+   "TypeHandler": {
+    "cbo": 3,
+    "lcom*": 0.0,
+    "rfc": 16,
+    "wmc": 24
+   },
+   "UnrecognizedOptionException": {
+    "cbo": 1,
+    "lcom*": 0.67,
+    "rfc": 0,
+    "wmc": 3
+   },
+   "Util": {
+    "cbo": 0,
+    "lcom*": 0.0,
+    "rfc": 5,
+    "wmc": 9
+   }
+  },
+  "complexity": {
+   "bool_expr_max": 9,
+   "cc_max": 15,
+   "cc_mean": 2.35,
+   "cc_p90": 5.5,
+   "cc_total": 602,
+   "methods_cc_over_10": 9,
+   "methods_npath_over_200": 3,
+   "ncss_class_max": 243,
+   "ncss_method_max": 47,
+   "npath_max": 774
+  },
+  "dependency_graph": {
+   "acd": 7.36,
+   "classes": 22,
+   "classes_in_cycles": 2,
+   "cycle_groups": 1,
+   "cycle_members": [
+    [
+     "AlreadySelectedException",
+     "OptionGroup"
+    ]
+   ],
+   "edges": 61,
+   "largest_cycle": 2,
+   "max_fan_in": 11,
+   "max_fan_out": 12,
+   "mean_fan_out": 2.77,
+   "nccd": 1.97,
+   "propagation_cost_pct": 33.5
+  },
+  "pmd": {
+   "cpd_clones": 2,
+   "cpd_duplicated_lines": 72,
+   "cpd_duplicated_tokens": 232,
+   "design_per_kloc": 10.4,
+   "design_rules": {
+    "AvoidCatchingGenericException": 2,
+    "AvoidDeeplyNestedIfStmts": 7,
+    "AvoidThrowingRawExceptionTypes": 3,
+    "AvoidUncheckedExceptionsInSignatures": 9,
+    "ClassWithOnlyPrivateConstructorsShouldBeFinal": 1,
+    "CognitiveComplexity": 7,
+    "CyclomaticComplexity": 15,
+    "GodClass": 4,
+    "InstantiableUtilityClass": 4,
+    "LawOfDemeter": 1,
+    "NPathComplexity": 2,
+    "SimplifyBooleanReturns": 2,
+    "TooManyMethods": 8
+   },
+   "design_violations": 65,
+   "quickstart_per_kloc": 10.4,
+   "quickstart_rules": {
+    "AssignmentInOperand": 1,
+    "ClassWithOnlyPrivateConstructorsShouldBeFinal": 1,
+    "CloneMethodReturnTypeMustMatchClassName": 1,
+    "CloseResource": 2,
+    "DanglingJavadoc": 5,
+    "InstantiableUtilityClass": 4,
+    "MissingOverride": 5,
+    "NonExhaustiveSwitch": 1,
+    "OptimizableToArrayCall": 4,
+    "PreserveStackTrace": 6,
+    "ReturnEmptyCollectionRatherThanNull": 2,
+    "SimplifyBooleanReturns": 2,
+    "UnnecessaryFullyQualifiedName": 31
+   },
+   "quickstart_violations": 65
+  },
+  "size": {
+   "methods": 256,
+   "ncss": 1543,
+   "physical_lines": 6268
+  },
+  "sonar": {
+   "cognitive_complexity": 481,
+   "complexity": 588,
+   "debt_minutes": 603,
+   "debt_ratio_pct": 0.7,
+   "duplicated_lines_pct": 0.9,
+   "issues": 55,
+   "issues_per_kloc": 20.2,
+   "maintainability_issues": 55,
+   "maintainability_rating": "A",
+   "ncloc": 2719,
+   "rules": {
+    "java:S106": 2,
+    "java:S107": 2,
+    "java:S1118": 4,
+    "java:S112": 3,
+    "java:S1126": 1,
+    "java:S1133": 2,
+    "java:S1135": 2,
+    "java:S1165": 5,
+    "java:S125": 4,
+    "java:S127": 2,
+    "java:S131": 1,
+    "java:S135": 3,
+    "java:S1854": 1,
+    "java:S1871": 1,
+    "java:S1948": 1,
+    "java:S2143": 2,
+    "java:S2975": 1,
+    "java:S3012": 1,
+    "java:S3776": 7,
+    "java:S7158": 8,
+    "java:S8491": 2
+   }
+  },
+  "spotbugs": {
+   "by_category": {
+    "BAD_PRACTICE": 14,
+    "I18N": 1,
+    "MALICIOUS_CODE": 15,
+    "STYLE": 5
+   },
+   "by_type": {
+    "CT_CONSTRUCTOR_THROW": 3,
+    "DM_DEFAULT_ENCODING": 1,
+    "EI_EXPOSE_REP": 10,
+    "EI_EXPOSE_REP2": 5,
+    "PA_PUBLIC_PRIMITIVE_ATTRIBUTE": 8,
+    "THROWS_METHOD_THROWS_RUNTIMEEXCEPTION": 3,
+    "UWF_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR": 5
+   },
+   "total": 35
+  }
+ }
+}

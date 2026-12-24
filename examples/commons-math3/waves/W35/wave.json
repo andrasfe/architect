@@ -1,0 +1,64 @@
+{
+  "_doc": "Wave W35 of the Commons Math system run: power(p) that AbstractRealMatrix gives Array2DRowRealMatrix, as an entry of AbstractRealMatrix called on an Array2DRowRealMatrix. The visitors and the RealVector forms come later.",
+  "name": "W35",
+  "boundary": {
+    "entries": [
+      "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;"
+    ],
+    "types": [],
+    "observers": [],
+    "exceptions": []
+  },
+  "group": {
+    "oracle_class": "examples.math3.w35.PowOracle",
+    "cases": "cases.json"
+  },
+  "roots": {
+    "R148": {
+      "lean": "statements/R148.lean",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W7/lean/Mat.lean",
+        "harvest/waves/W32/lean/Grid.lean",
+        "lean/MatPow.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;"
+      ],
+      "evidence": [
+        "E3401"
+      ],
+      "oracle_sources": [
+        "oracle/examples/math3/w35/PowOracle.java"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E3401",
+      "kind": "javadoc",
+      "source": "main",
+      "file": "org/apache/commons/math3/linear/RealMatrix.java",
+      "lines": [
+        120,
+        129
+      ],
+      "quote": "Returns the result of multiplying {@code this} with itself {@code p} times. Depending on the underlying storage, instability for high powers might occur. @param p raise {@code this} to power {@code p} @return {@code this^p} @throws NotPositiveException if {@code p < 0} @throws NonSquareMatrixException if the matrix is not square"
+    }
+  ],
+  "observations": {
+    "AbstractRealMatrix power (W35)": {
+      "value": "pinned: the entries of the result in the original's order of squarings and products (Double.equals, so NaN payloads are free)",
+      "identity": "observed: the result is a fresh matrix sharing no row with the receiver",
+      "exception type": "pinned exactly: NotPositiveException for p < 0, then NonSquareMatrixException",
+      "open": "a receiver of another class",
+      "arguments": "pinned: the receiver left as it was",
+      "exception message": "free (unobservable channel)",
+      "effects": "none"
+    }
+  }
+}

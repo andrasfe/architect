@@ -63,6 +63,15 @@ Gates, in order (the first failure is reported):
    check (no old code).
 9. **end-to-end**: on the new hybrid, every root check holds on HotSpot and every boundary
    call behaves as in the original, compared through observers only (§5.6).
+10. **architecture** (DESIGN.md §16.10; checked right after **glue**), on the new hybrid read from its bytecode:
+   *layering* (a node's new classes are used only by itself, its parent's glue, and nodes
+   whose interface names them as a type: siblings never use each other's code);
+   *node-cycles* (no two nodes' new code depends on each other both ways); *package-cycles*
+   (no package cycle the original lacks); and the *ratchet*: when this step replaces new code
+   (a leaf replacing an adapter), no boundary entry that ran it may get costlier (cyclomatic
+   complexity of everything it may run) or touch more classes than before this step. To fix a rejection, move the shared
+   code into the node that owns it, put a type both need into the parent's interface, or
+   simplify the code the entry now runs. `architect metrics` shows where the run stands.
 
 **Keep finished work (DESIGN.md §14.4).** After a climb, `architect next` lists under
 `reusable` the withdrawn leaves and splits below the node, with their contract files. A child
@@ -79,8 +88,28 @@ and lessons at its new place; if one fails, the rejection says so. Set `"fresh":
 
 The classes replace the node's witness under the same names. Gates: **build**,
 **leaf-shape** (only the JDK, its own classes, its interface types and the boundary's
-exception types: calling old code makes it an adapter, not a leaf), **contract** (the node's frozen oracle on HotSpot),
+exception types: calling old code makes it an adapter, not a leaf), **architecture** (as
+above: a leaf that replaces an adapter may not make an entry costlier than the adapter and the
+old code behind it were), **contract** (the node's frozen oracle on HotSpot),
 **end-to-end** (as above), and the **ratchet** (the node's grade may not drop).
+
+**In-place leaf (DESIGN.md §17.12).** A leaf's sources may be whole classes of the original
+(same file names and packages, for example `DefaultParser.java`). The node then owns those classes
+and may change them freely inside. It must keep every public and protected member, the class's
+supertypes, what other code of the program uses, and the bytecode of boundary entries that belong
+to other nodes. Prefer this to extraction when the design you want edits the original classes:
+it adds no indirection and keeps hooks where they were. List every class the files produce under
+`classes`; `check` shows the owned ones under `leaf_shape.owns`.
+
+**Calling refactored code: settled entries (DESIGN.md §5.2a).** A leaf, a `direct` witness and
+glue may call a static boundary entry that another part of the tree has finished, such as
+`FastMath.exp` once FastMath's split and its leaves are frozen, instead of copying its code.
+`architect next` lists them under `callable` (entry and the node that settles it). Call them
+like any static method; do not copy their tables or algorithms. The gate checks on the class
+files that the entry's code in the hybrid is all new (otherwise: `calls X, which a leaf may
+not use (...)` with the reason), and records the use. Your node's grade is then capped by the
+entry's grade, and the entry's subtree cannot be withdrawn while you use it. Instance methods
+of other boundary types are not callable this way yet.
 
 ## grow: add a wave to the run (`wave.json`, then `architect grow <dir>`)
 
@@ -112,6 +141,94 @@ Rules, checked by `grow` (nothing changes if one fails):
   A root that the original refutes is a wrong statement: fix it in the wave and grow again.
 
 The new roots become the contract of a new open child of N0, which `next` then lists.
+
+Start a wave with `architect scaffold DIR --classes C1,C2 --name W<n> --root <next R> --evidence
+<next E>`. It writes the entries, types, exceptions, Javadoc evidence and root skeletons; you
+write the statements, oracle and cases (hints per entry in `scaffold.json`).
+
+## target: the design the run must reach (`architect target FILE`, DESIGN.md §17)
+
+Write it once, right after the harvest, before the first split. It is where the design is
+decided. Everything in it is then checked by code.
+
+```json
+{
+  "_doc": "why this design",
+  "modules": {"model": {"classes": ["org.x.Option*", "org.x.Names"]},
+              "parse": {"classes": ["org.x.*Parser", "org.x.Tokens"], "may_use": ["model"]}},
+  "budgets": {"live_cc": 600, "classes": 24, "max_cc": 15},
+  "keep_old": ["org.x.OptionBuilder"],
+  "drop_api": {"org.x.Parser.processOption(Ljava/lang/String;Ljava/util/ListIterator;)V": "protected hook of a deprecated parser"},
+  "unbound": {"org.x.*Exception.<init>*": "made by the parsers; observed through getMessage"},
+  "rounds": 6
+}
+```
+
+Unlisted budgets take their defaults: no worse than the original for `live_cc`, `max_cc` and
+`lcom4_over_1`, and 0 for forwarders, clone groups, old live code, costlier entries, removed or
+unbound API, module violations, thin entries and free-heavy entries. `architect audit` shows each
+goal now. A later target may only be stricter.
+
+* **Right after the harvest,** run `architect adequacy`. Each survivor is a mutant of the original
+  that no root case notices: add a case that tells it apart (in a wave) unless the change is
+  unobservable on purpose, such as a different exception message.
+* **Before a split,** run `architect candidates <node>`. It lists the kernel (code most entries
+  run), clusters of entries that run the same code, the static state each cluster shares, and
+  clone groups. Pick among these and name the children. Give each clone group, and each piece of
+  shared state, one home.
+* **Gate target** rejects a split or leaf that makes a goal worse: a met goal that is no longer
+  met, or an unmet goal that moves further from its budget. Read the goal and the examples it
+  names.
+* **The bar includes source and class-graph measures** (DESIGN.md §17.14): worst NPath, worst
+  and total cognitive complexity, longest method, class-to-class dependencies, propagation cost,
+  and the worst class's WMC and RFC, none worse than the original by default. An extraction that
+  splits methods but adds dependencies shows up here; prefer in-place leaves when it does.
+* **When `next` says `improve`,** start one round toward one unmet goal, then propose again.
+  * `architect reopen <leaf> --goal G` lets you implement the leaf again, or split it.
+  * `architect revisit <node> --goal G --why TEXT` withdraws a split, so you can propose a deeper
+    or different one.
+  * A goal about the API or about thin specifications needs a wave instead (`grow`).
+  * Have an independent reviewer read each accepted round. If it judges the change to game the
+    numbers (an arbitrary split of a flat dispatch, a loop over a new array that only hides
+    branches), run `architect reopen <leaf> --veto WHY`: that code may not come back at this
+    contract, and the next step is measured against the round's start (DESIGN.md §17.13).
+  * A method whose complexity is inherent can be exempted in the FIRST target, by its exact name
+    and with a reason (`exempt`); later targets may not add exemptions.
+* **When `next` says `plateau`,** two rounds in a row gained nothing, or the rounds ran out.
+  Report the unmet goals and stop.
+* **When `next` says `done`,** run `architect assemble OUT` to write the clean standalone tree
+  (dead code pruned, reproducible with `assemble OUT --check`), then `architect check-tree OUT`.
+  It runs every root case on the tree against the original and fails on removed API, bypassed
+  overridable hooks, or leftover dead code. A failure there means another improvement round.
+* **The target holds the tree to more** (DESIGN.md §17.11): the original's own suite (pin its
+  framework jars under `test_libs`), perturbed root cases on entries that reach changed code
+  (`differential_seeds`), and `min_kill` / `min_oracle_kill` for the roots. Write `unsupported`
+  (usage the tree promises nothing about, with reasons) in the FIRST target: later ones may not
+  add to it. `check-tree OUT --target FILE` tries a stricter target without adopting it.
+* **check-tree also plants bugs** in the tree's own changed code (`negative_control`, default 3)
+  and fails if none is caught: a check that cannot fail proves nothing.
+* **check-tree replays real use** (DESIGN.md §17.15): the calls the original's tests make at the
+  boundary, recorded under the debugger and replayed on both versions; each again on the same
+  objects; and perturbed. It reports which lines and branch outcomes of the tree the checks run.
+  Set `tree_mutants` (and `min_tree_kill`, `min_line_coverage`, `min_branch_coverage`) to mutate
+  the tree's own changed code and hold it to a score. A survivor or an uncovered line is a case to
+  add in a wave, never evidence of dead code.
+* **Child cases.** `architect children <node>` records the calls a split's glue makes at its
+  children while the root cases run and checks each against the child's contract. A target with
+  `child_cases: true` makes it a gate at every split and leaf. A rejection names the calls: fix
+  the glue, or write a child contract that covers how it is used.
+* **Recorded roots.** For classes whose behaviour the original's tests describe best, write the
+  wave with `architect scaffold DIR --classes C,... --recorded --name W<n>` (DESIGN.md §17.17):
+  the new entries the tests call, with those calls as the root's cases, pinned to the original.
+  It needs nothing written by hand. `grow` it like any wave; it extends only new entries.
+* **Give the tree its tests.** `architect tests OUT` writes the run's root cases and every
+  leaf's contract cases into `OUT/src/test-contracts` as plain JUnit 4 tests with a Java 8 runner
+  (DESIGN.md §17.16). It refuses a tree that fails a case. `tests OUT --check` fails when they are
+  stale, so regenerate them; never edit them.
+* **Then `architect report OUT`.** It writes `REPORT.md` and `report.json` into the tree. Cite them
+  for every number and every claim about tests, mutants and metrics; never type a number by hand.
+  `report OUT --check` fails when they are stale. Never call a surviving mutant equivalent without
+  a case or a per-mutant argument; `architect adequacy --probe 3` tells many of them apart.
 
 ## prove, formalise
 

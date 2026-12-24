@@ -26,15 +26,42 @@ class GateError(Exception):
 
 def _run(cmd, cwd=None, timeout=1800):
     r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
-    return r.returncode, r.stdout + r.stderr
+    return r.returncode, r.stdout + _quiet(r.stderr)
+
+
+def _quiet(err):
+    """stderr without the JVM's "Picked up JAVA_TOOL_OPTIONS ..." banners. They name the
+    machine's settings (a proxy port that changes per session), and javap's output is parsed and
+    cached: a banner appended to it became part of the last method's listing, so one cache saw
+    a method as changed and another did not."""
+    return "".join(l for l in err.splitlines(True) if not l.startswith("Picked up "))
+
+
+_JAVA_VERSION = {}
 
 
 def java_version():
-    rc, out = _run(["javac", "-version"])
-    return out.strip().splitlines()[-1] if rc == 0 else None
+    """`javac -version`, asked once per process and PATH (it was asked about 30 times a step)."""
+    path = os.environ.get("PATH", "")
+    if path not in _JAVA_VERSION:
+        rc, out = _run(["javac", "-version"])
+        _JAVA_VERSION[path] = out.strip().splitlines()[-1] if rc == 0 else None
+    return _JAVA_VERSION[path]
 
 
 # ---------------------------------------------------------------- pinned inputs
+
+def _retry_delay(err, attempt):
+    """Seconds to wait before retrying a download: what a rate-limiting server asks for
+    (HTTP 429 or 503 with Retry-After, capped at 5 minutes), at least 30 s, doubling, for those;
+    1, 2, 4, 8 s for other errors."""
+    code = getattr(err, "code", None)
+    if code in (429, 503):
+        after = (getattr(err, "headers", None) or {}).get("Retry-After", "")
+        wait = int(after) if str(after).strip().isdigit() else 30 * 2 ** attempt
+        return min(max(wait, 30), 300)
+    return 2 ** attempt
+
 
 def fetch(cache, item):
     """Download a pinned input once; refuse it unless its SHA-256 matches."""
@@ -42,16 +69,21 @@ def fetch(cache, item):
     if not os.path.exists(path):
         os.makedirs(os.path.dirname(path), exist_ok=True)
         tmp = path + ".part"
+        urls = [item["url"]]
+        if item["url"].startswith("https://repo1.maven.org/maven2/"):
+            # the same bytes from Maven Central's mirror (repo1 rate-limits some networks); the
+            # pin below decides either way
+            urls.append(item["url"].replace("https://repo1.maven.org/", "https://maven-central.storage-download.googleapis.com/"))
         for attempt in range(5):
             try:
-                req = urllib.request.Request(item["url"], headers={"User-Agent": "architect"})
+                req = urllib.request.Request(urls[attempt % len(urls)], headers={"User-Agent": "architect"})
                 with urllib.request.urlopen(req, timeout=300) as r, open(tmp, "wb") as f:
                     shutil.copyfileobj(r, f)
                 break
-            except OSError:
+            except OSError as e:
                 if attempt == 4:
                     raise
-                time.sleep(2 ** attempt)
+                time.sleep(_retry_delay(e, attempt))
         os.replace(tmp, path)
     got = canon.sha256_file(path)
     if got != item["sha256"]:
@@ -105,6 +137,20 @@ def rewrite_methods(source, methods):
     return source
 
 
+REWRITER = __import__("hashlib").sha256(open(__file__, "rb").read()).hexdigest()[:12]   # rewrite_methods lives here
+_SHA = {}
+
+
+def _sha_file(p):
+    """sha256 of a file, remembered per process by path, size and mtime (compile_hybrid's key
+    reads every rewritten source on every call)."""
+    st = os.stat(p)
+    k = (p, st.st_size, st.st_mtime_ns)
+    if k not in _SHA:
+        _SHA[k] = canon.sha256_file(p)
+    return _SHA[k]
+
+
 def compile_hybrid(cache, base_jar, sources_dir, plan):
     """Compile the new and rewritten classes of a hybrid.
 
@@ -112,25 +158,28 @@ def compile_hybrid(cache, base_jar, sources_dir, plan):
     Returns (classes_dir, {class name: sha256 of its class file}). The directory is keyed by
     the digest of everything that went in, so the same plan is compiled once.
     """
-    ins = {"jar": canon.sha256_file(base_jar), "javac": java_version(),
-           "sources": sorted([os.path.basename(s), canon.sha256_file(s)] for s in plan["sources"]),
-           "rewrites": plan["rewrites"]}
+    # the key holds what is compiled: each rewritten class's source file by content (and the
+    # rewriter's version), not only the plan, so a cache that outlives a change of the sources
+    # or of rewrite_methods never hands back classes compiled from other text
+    srcs_of = {cls: os.path.join(sources_dir, cls.replace(".", "/") + ".java") for cls in plan["rewrites"]}
+    ins = {"jar": _sha_file(base_jar), "javac": java_version(), "rewriter": REWRITER,
+           "sources": sorted([os.path.basename(s), _sha_file(s)] for s in plan["sources"]),
+           "rewrites": {c: [_sha_file(srcs_of[c]), m] for c, m in sorted(plan["rewrites"].items())}}
     key = canon.digest_obj(ins)[:20]
     out = os.path.join(cache, "hybrids", key)
     classes = os.path.join(out, "classes")
     if not os.path.isdir(classes):
-        work = out + ".part"
+        work = f"{out}.part{os.getpid()}"      # one per process: concurrent builds never share it
         shutil.rmtree(work, ignore_errors=True)
         os.makedirs(os.path.join(work, "classes"))
         srcs = list(plan["sources"])
         for cls, methods in sorted(plan["rewrites"].items()):
-            rel = cls.replace(".", "/") + ".java"
-            with open(os.path.join(sources_dir, rel), encoding="utf-8") as f:
-                text = f.read()
-            dst = os.path.join(work, "src", rel)
+            with open(srcs_of[cls], encoding="utf-8") as f:
+                text = rewrite_methods(f.read(), methods)
+            dst = os.path.join(work, "src", cls.replace(".", "/") + ".java")
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             with open(dst, "w", encoding="utf-8") as f:
-                f.write(rewrite_methods(text, methods))
+                f.write(text)
             srcs.append(dst)
         if srcs:
             rc, log = _run(["javac", "-nowarn", "-encoding", "UTF-8", "--release", "8", "-Xlint:-options",
@@ -138,7 +187,12 @@ def compile_hybrid(cache, base_jar, sources_dir, plan):
             if rc:
                 shutil.rmtree(work, ignore_errors=True)
                 raise GateError("hybrid does not compile:\n" + log[-4000:])
-        os.replace(work, out)
+        try:
+            os.replace(work, out)
+        except OSError:
+            if not os.path.isdir(classes):
+                raise
+            shutil.rmtree(work, ignore_errors=True)    # another process finished the same build first
     hashes = {}
     for dp, _, fs in os.walk(classes):
         for f in fs:
@@ -182,11 +236,19 @@ def shadowing(odir, dirs):
 _INVOKE = re.compile(r"\b(invoke\w+|getstatic|putstatic|getfield|putfield|new|anewarray|multianewarray|checkcast|instanceof|ldc_w|ldc2_w|ldc)\s+#\d+(?:,\s*\d+)?\s+//\s+(\w+)\s+(\S+)")
 
 
+_JAVAP_OUT = {}
+
+
 def _javap(path):
-    rc, out = _run(["javap", "-c", "-p", "-s", path])
-    if rc:
-        raise GateError(f"javap failed on {path}:\n{out}")
-    return out
+    """`javap -c -p -s` of one class file, kept in memory by the file's content: the same
+    class is read at every step of a run, and each javap is a JVM start."""
+    key = (canon.sha256_file(path), os.environ.get("PATH", ""))   # without -v the output names no path
+    if key not in _JAVAP_OUT:
+        rc, out = _run(["javap", "-c", "-p", "-s", path])
+        if rc:
+            raise GateError(f"javap failed on {path}:\n{out}")
+        _JAVAP_OUT[key] = out
+    return _JAVAP_OUT[key]
 
 
 def constructor_types(classes_dir, cls):
@@ -205,6 +267,20 @@ def constructor_types(classes_dir, cls):
             if "." in t:
                 types.add(t)
     return types
+
+
+def superclass(dirs, cls):
+    """The superclass of `cls`, read with javap from the first of `dirs` that has its class
+    file; None for a class in none of them (a JDK class) or for java.lang.Object's subclasses."""
+    for d in dirs:
+        f = os.path.join(d, cls.replace(".", os.sep) + ".class")
+        if os.path.exists(f):
+            rc, out = _run(["javap", f])
+            if rc:
+                raise GateError(f"javap failed on {f}:\n{out}")
+            m = re.search(r"\bclass\s+[\w.$]+(?:<[^{]*?>)?\s+extends\s+([\w.$]+)", out)
+            return m.group(1) if m and m.group(1) != "java.lang.Object" else None
+    return None
 
 
 def is_throwable(classes_dir, cls):
@@ -333,12 +409,52 @@ def _canonical_offsets(lines):
     return out
 
 
-def references(classes_dir, cls, methods=None):
+# the bootstraps javac emits for lambdas, method references and string concatenation; their
+# behaviour is the JDK's and fixed, so the code they run is the handles among their arguments
+INDY_BOOTSTRAPS = ("java.lang.invoke.LambdaMetafactory.metafactory", "java.lang.invoke.LambdaMetafactory.altMetafactory",
+                   "java.lang.invoke.StringConcatFactory.makeConcatWithConstants",
+                   "java.lang.invoke.StringConcatFactory.makeConcat")
+_HANDLE_OP = {"invokeStatic": "invokestatic", "invokeVirtual": "invokevirtual", "invokeInterface": "invokeinterface",
+              "invokeSpecial": "invokespecial", "newInvokeSpecial": "invokespecial", "getStatic": "getstatic",
+              "putStatic": "putstatic", "getField": "getfield", "putField": "putfield"}
+_BOOTSTRAPS = {}
+
+
+def _bootstraps(path):
+    """{bootstrap index: (bootstrap method 'owner.name', [(REF kind, owner, member, desc)] of
+    its method-handle arguments)} of one class file (javap -v), kept by content."""
+    key = canon.sha256_file(path)
+    if key not in _BOOTSTRAPS:
+        rc, out = _run(["javap", "-v", "-p", path])
+        if rc:
+            raise GateError(f"javap failed on {path}:\n{out}")
+        table, cur = {}, None
+        parts = out.split("\nBootstrapMethods:\n", 1)
+        for line in (parts[1].splitlines() if len(parts) == 2 else []):
+            st = line.strip()
+            if line and not line.startswith(" "):
+                break
+            m = re.match(r"^(\d+): #\d+ REF_\w+ (\S+?):", st)
+            if m and line.startswith("  ") and not line.startswith("   "):
+                cur = int(m.group(1))
+                table[cur] = (m.group(2).replace("/", "."), [])
+                continue
+            h = re.match(r"^#\d+ REF_(\w+) (\S+?)\.([\w$<>]+):(\S+)$", st)
+            if h and cur is not None:
+                table[cur][1].append((h.group(1), h.group(2).replace("/", "."), h.group(3), h.group(4)))
+        _BOOTSTRAPS[key] = table
+    return _BOOTSTRAPS[key]
+
+
+def references(classes_dir, cls, methods=None, typed=False):
     """What a class's bytecode refers to, as {(method, owner, member)}: invocations, field
     accesses, `new`, casts, instanceof and class constants (ldc). `member` is the method or
     field name ("" for a class reference). With `methods` (names with descriptors,
-    'name(desc)ret') only those methods are looked at."""
-    out = _javap(os.path.join(classes_dir, cls.replace(".", os.sep) + ".class"))
+    'name(desc)ret') only those methods are looked at. With `typed`, each is
+    (method, owner, member, op) and a method's member carries its descriptor ('exp(D)D'),
+    so one overload can be told from another."""
+    path = os.path.join(classes_dir, cls.replace(".", os.sep) + ".class")
+    out = _javap(path)
     refs, current, sig_next = set(), None, False
     for line in out.splitlines():
         s = line.strip()
@@ -358,7 +474,18 @@ def references(classes_dir, cls, methods=None):
             continue
         op, kind, target = m.groups()
         if kind == "InvokeDynamic":
-            refs.add((current, "java.lang.invoke.<indy>", ""))
+            # a lambda, method reference or string concatenation: what it calls is in the
+            # bootstrap table, so every method handle among the bootstrap's arguments counts as
+            # a reference (a leaf cannot call old code through Old::m unseen). The bootstrap
+            # itself is the JDK's and fixed; any other bootstrap is reported as <indy> and is
+            # not admitted.
+            bsm, handles = _bootstraps(path).get(int(target.lstrip("#").split(":", 1)[0]), ("?", []))
+            if bsm not in INDY_BOOTSTRAPS:
+                refs.add((current, "java.lang.invoke.<indy>", bsm) + (("invokedynamic",) if typed else ()))
+                continue
+            for ref_kind, h_owner, h_member, h_desc in handles:
+                refs.add((current, h_owner, h_member + (h_desc if typed else "")) +
+                         ((_HANDLE_OP.get(ref_kind, "invokestatic"),) if typed else ()))
             continue
         if op.startswith("ldc") and kind != "class":
             continue                     # a string or number constant
@@ -371,6 +498,8 @@ def references(classes_dir, cls, methods=None):
                 owner, member = name_part.rsplit(".", 1)
             else:
                 owner, member = cls.replace(".", "/"), name_part
+            if typed and kind in ("Method", "InterfaceMethod") and ":" in target:
+                member = member.strip('"') + target.split(":", 1)[1]
         owner = owner.strip('"')
         member = member.strip('"')
         if owner.startswith("["):
@@ -378,7 +507,7 @@ def references(classes_dir, cls, methods=None):
             if not owner.startswith("L"):
                 continue
             owner = owner[1:].rstrip(";")
-        refs.add((current, owner.replace("/", "."), member))
+        refs.add((current, owner.replace("/", "."), member) + ((op,) if typed else ()))
     return refs
 
 
@@ -488,14 +617,87 @@ def _arg(kind, dom, rnd):
     raise GateError(f"unknown argument kind {kind}")
 
 
+# Recorded call scripts that cases name (Y<id>.<j>, Scripts.java, §17.15/§17.17), by content:
+# generate() registers the scripts of a spec under ids derived from their steps, and run_cases
+# writes the ones its cases name into the harness's scripts file. An id is a digest of the
+# steps, so a case names exactly one script content wherever it is run, and cached results stay
+# keyed by what ran.
+SCRIPTS = {}
+_YTOK = re.compile(r"(^|[{,])Y([A-Za-z0-9_-]+)\.")
+
+
+def script_id(steps):
+    return "s" + canon.digest_obj(steps)[:16]
+
+
+def script_ids(cases):
+    """The script ids the cases' arguments name, sorted."""
+    return sorted({m.group(2) for c in cases for a in c[2:] if a[:1] in "YV" for m in _YTOK.finditer(a)})
+
+
+def scripts_file(cache, cases, extra=None):
+    """The harness's scripts file for these cases: the registered scripts they name, then the
+    lines of `extra` (a scripts file of recorded calls, §17.15); None if neither."""
+    named = script_ids(cases)
+    have = {x.split("\t", 1)[0] for x in canon.read_text(extra).splitlines() if x} if extra else set()
+    unknown = [i for i in named if i not in SCRIPTS and i not in have]
+    if unknown:
+        # a case would fail to build on every version alike and pass unnoticed: never run it so
+        raise GateError(f"cases name recorded scripts this process does not have: {unknown[:3]}")
+    ids = [i for i in named if i in SCRIPTS]
+    if not ids:
+        return extra
+    lines = [("\t".join([i, str(j)] + list(step))) for i in ids for j, step in enumerate(SCRIPTS[i])]
+    if extra:
+        lines += [x for x in canon.read_text(extra).splitlines() if x]
+    text = "".join(x + "\n" for x in lines)
+    path = os.path.join(cache, "scripts", canon.digest_obj(text)[:20] + ".tsv")
+    if not os.path.exists(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path + ".part", "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+        os.replace(path + ".part", path)
+    return path
+
+
+def _spec_scripts(spec):
+    """{name in the spec: id}: the spec's scripts, registered (module comment above SCRIPTS)."""
+    out = {}
+    for name, steps in sorted(spec.get("scripts", {}).items()):
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", name) or not isinstance(steps, list) or not steps:
+            raise GateError(f"script {name!r}: a name of letters, digits, '_' or '-', and a list of steps")
+        for st in steps:
+            if not isinstance(st, list) or not st or not all(isinstance(x, str) for x in st):
+                raise GateError(f"script {name!r}: a step is [entry or '=', argument...]")
+            if any(x[:1] in "YV" and _YTOK.search(x) for x in st[1:]):
+                raise GateError(f"script {name!r}: a step names another script (use R<j> for this script's steps)")
+        steps = [list(st) for st in steps]
+        out[name] = script_id(steps)
+        SCRIPTS[out[name]] = steps
+    return out
+
+
 def generate(spec, seed):
-    """Cases from a spec (see examples/*/harvest/cases.json). A pure function of (spec, seed)."""
+    """Cases from a spec (see examples/*/harvest/cases.json). A pure function of (spec, seed).
+    A spec's `scripts` ({name: [[entry or "=", arg...], ...]}) are recorded call scripts its
+    literal cases name as Y<name>.<j>; the cases name them by content (script_id)."""
     rnd = random.Random(f"{seed}:{canon.digest_obj(spec)}")
     dom = spec["domain"]
     cases = []
+    ids = _spec_scripts(spec)
+
+    def lit_arg(x):
+        if x[:1] == "d":           # a literal double may be written d<decimal> (d0.1, dNaN, d-0.0, dInfinity)
+            return enc_double(x[1:])
+        if x[:1] in "YV":         # a script reference, also as an array element
+            def sub(m):
+                if m.group(2) not in ids:
+                    raise GateError(f"a case names script {m.group(2)!r}, which the spec does not have")
+                return m.group(1) + "Y" + ids[m.group(2)] + "."
+            return _YTOK.sub(sub, x)
+        return x
     for lit in spec.get("literal", []):
-        # a literal double may be written d<decimal> (d0.1, dNaN, d-0.0, dInfinity)
-        cases.append([lit["sig"]] + [enc_double(x[1:]) if x[:1] == "d" else x for x in lit["args"]])
+        cases.append([lit["sig"]] + [lit_arg(x) for x in lit["args"]])
     for e in spec["entries"]:
         recvs = e.get("receivers", [None])
         for i in range(spec["samples_per_entry"]):
@@ -509,14 +711,17 @@ def generate(spec, seed):
     return [[f"c{i}"] + row for i, row in enumerate(cases)]
 
 
-def run_cases(cache, classpath, cases, oracle_class=None, tag="run", observers=()):
+def run_cases(cache, classpath, cases, oracle_class=None, tag="run", observers=(), scripts=None):
     """Run cases on HotSpot; returns {case id: (outcome, value, identity, verdict)}. A returned
     object of a type with `observers` (no-argument methods, owner.name(descriptor)) is
-    encoded through them, so versions with different internals compare (DESIGN.md §5.6)."""
+    encoded through them, so versions with different internals compare (DESIGN.md §5.6).
+    `scripts`: the file of recorded call scripts that Y arguments name (Scripts.java, §17.15)."""
     harness = compile_harness(cache)
     stamp = canon.load(os.path.join(harness, ".stamp.json"))["digest"]
     observers = [o for o in observers if "()" in o]      # in the boundary's order
-    key = canon.digest_obj([stamp, classpath, cases, oracle_class] + ([observers] if observers else []))[:20]
+    scripts = scripts_file(cache, cases, scripts)
+    key = canon.digest_obj([stamp, classpath, cases, oracle_class] + ([observers] if observers else [])
+                           + ([canon.sha256_file(scripts)] if scripts else []))[:20]
     d = os.path.join(cache, "runs", f"{tag}-{key}")
     os.makedirs(d, exist_ok=True)
     cf, of = os.path.join(d, "cases.tsv"), os.path.join(d, "out.tsv")
@@ -531,6 +736,8 @@ def run_cases(cache, classpath, cases, oracle_class=None, tag="run", observers=(
             with open(obf, "w", encoding="utf-8") as f:
                 f.write("\n".join(observers) + "\n")
             obs = [f"-Darchitect.observers={obf}"]
+        if scripts:
+            obs.append(f"-Darchitect.scripts={scripts}")
         rc, log = _run(["java", "-Xss8m", "-XX:-OmitStackTraceInFastThrow"] + obs + ["-cp", cp, "architect.harness.Main",
                         cf, of + ".part", oracle_class or "-"])
         if rc not in (0, 3):
@@ -561,8 +768,16 @@ def summarize(cases, results, seed, generator):
             fails.append({"entry": c[1], "args": [str(dec_value(a)) if a[0] in "SNIJ" else a for a in c[2:]],
                           "outcome": outcome, "value": str(dec_value(value)), "identity": ident, "reason": verdict[5:]})
     sample = {"generator": generator, "seed": seed, "cases": len(cases), "satisfied_pre": ok + free + len(fails)}
+    # what a sample pins: admitted cases whose outcome the contract decides. A free case is
+    # admitted but decides nothing, and is not compared with the original either, so a
+    # contract whose admitted cases are all free checks nothing at all (vacuous, §7.2)
     return {"status": "refuted" if fails else "pass", "sample": sample, "ok": ok, "free": free, "vacuous": pre,
             "counterexamples": fails[:5], "failures": len(fails)}
+
+
+def pinned(summary):
+    """Admitted cases whose outcome the contract decides (ok or failed, not free)."""
+    return summary["ok"] + summary["failures"]
 
 
 def free(original, now):
@@ -614,7 +829,8 @@ def trace(cache, classpath, case, targets, oracle_class=None):
                 f.write("\t".join(t) + "\n")
         cp = os.pathsep.join([harness] + list(classpath))
         try:
-            rc, log = _run(["java", "-cp", harness, "architect.harness.Trace", cf, tf, of + ".part", cp]
+            sf = scripts_file(cache, [case])
+            rc, log = _run(["java"] + ([f"-Darchitect.scripts={sf}"] if sf else []) + ["-cp", harness, "architect.harness.Trace", cf, tf, of + ".part", cp]
                            + ([oracle_class] if oracle_class else []), timeout=TRACE_TIMEOUT_S + 60)
         except subprocess.TimeoutExpired:
             raise GateError(f"the traced call did not finish within {TRACE_TIMEOUT_S} s")
