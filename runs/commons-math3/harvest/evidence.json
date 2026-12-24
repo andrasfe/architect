@@ -4103,6 +4103,512 @@
       ],
       "quote": "Sets the specified {@code column} of {@code this} matrix to the entries of the specified {@code vector}. Column indices start at 0. @param column Column to be set. @param vector column vector to be copied (must have the same number of rows as the instance). @throws OutOfRangeException if the specified column index is invalid. @throws MatrixDimensionMismatchException if the {@code vector} dimension does not match the row dimension of {@code this} matrix.",
       "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/RealDistribution.java",
+      "id": "E6501",
+      "kind": "javadoc",
+      "lines": [
+        40,
+        49
+      ],
+      "quote": "Returns the probability density function (PDF) of this distribution evaluated at the specified point {@code x}. In general, the PDF is the derivative of the {@link #cumulativeProbability(double) CDF}. If the derivative does not exist at {@code x}, then an appropriate replacement should be returned, e.g. {@code Double.POSITIVE_INFINITY}, {@code Double.NaN}, or the limit inferior or limit superior of the difference quotient. @param x the point at which the PDF is evaluated @return the value of the probability density function at point {@code x}",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/RealDistribution.java",
+      "id": "E6502",
+      "kind": "javadoc",
+      "lines": [
+        54,
+        61
+      ],
+      "quote": "For a random variable {@code X} whose values are distributed according to this distribution, this method returns {@code P(X <= x)}. In other words, this method represents the (cumulative) distribution function (CDF) for this distribution. @param x the point at which the CDF is evaluated @return the probability that a random variable with this distribution takes a value less than or equal to {@code x}",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/RealDistribution.java",
+      "id": "E6503",
+      "kind": "javadoc",
+      "lines": [
+        83,
+        94
+      ],
+      "quote": "Computes the quantile function of this distribution. For a random variable {@code X} distributed according to this distribution, the returned value is <ul> <li><code>inf{x in R | P(X<=x) >= p}</code> for {@code 0 < p <= 1},</li> <li><code>inf{x in R | P(X<=x) > 0}</code> for {@code p = 0}.</li> </ul> @param p the cumulative probability @return the smallest {@code p}-quantile of this distribution (largest 0-quantile for {@code p = 0}) @throws OutOfRangeException if {@code p < 0} or {@code p > 1}",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/RealDistribution.java",
+      "id": "E6504",
+      "kind": "javadoc",
+      "lines": [
+        99,
+        102
+      ],
+      "quote": "Use this method to get the numerical value of the mean of this distribution. @return the mean or {@code Double.NaN} if it is not defined",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/RealDistribution.java",
+      "id": "E6505",
+      "kind": "javadoc",
+      "lines": [
+        107,
+        112
+      ],
+      "quote": "Use this method to get the numerical value of the variance of this distribution. @return the variance (possibly {@code Double.POSITIVE_INFINITY} as for certain cases in {@link TDistribution}) or {@code Double.NaN} if it is not defined",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/RealDistribution.java",
+      "id": "E6506",
+      "kind": "javadoc",
+      "lines": [
+        139,
+        145
+      ],
+      "quote": "Whether or not the lower bound of support is in the domain of the density function. Returns true iff {@code getSupporLowerBound()} is finite and {@code density(getSupportLowerBound())} returns a non-NaN, non-infinite value. @return true if the lower bound of support is finite and the density function returns a non-NaN, non-infinite value there",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/RealDistribution.java",
+      "id": "E6507",
+      "kind": "javadoc",
+      "lines": [
+        152,
+        158
+      ],
+      "quote": "Whether or not the upper bound of support is in the domain of the density function. Returns true iff {@code getSupportUpperBound()} is finite and {@code density(getSupportUpperBound())} returns a non-NaN, non-infinite value. @return true if the upper bound of support is finite and the density function returns a non-NaN, non-infinite value there",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/RealDistribution.java",
+      "id": "E6508",
+      "kind": "javadoc",
+      "lines": [
+        165,
+        169
+      ],
+      "quote": "Use this method to get information about whether the support is connected, i.e. whether all values between the lower and upper bound of the support are included in the support. @return whether the support is connected or not",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/UniformRealDistribution.java",
+      "id": "E6509",
+      "kind": "javadoc",
+      "lines": [
+        120,
+        125
+      ],
+      "quote": "Creates a uniform distribution. @param rng Random number generator. @param lower Lower bound of this distribution (inclusive). @param upper Upper bound of this distribution (exclusive). @throws NumberIsTooLargeException if {@code lower >= upper}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/UniformRealDistribution.java",
+      "id": "E6510",
+      "kind": "javadoc",
+      "lines": [
+        175,
+        176
+      ],
+      "quote": "For lower bound {@code lower} and upper bound {@code upper}, the mean is {@code 0.5 * (lower + upper)}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/UniformRealDistribution.java",
+      "id": "E6511",
+      "kind": "javadoc",
+      "lines": [
+        185,
+        186
+      ],
+      "quote": "For lower bound {@code lower} and upper bound {@code upper}, the variance is {@code (upper - lower)^2 / 12}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/UniformRealDistribution.java",
+      "id": "E6512",
+      "kind": "javadoc",
+      "lines": [
+        230,
+        232
+      ],
+      "quote": "The support of this distribution is connected. @return {@code true}",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/IntegerDistribution.java",
+      "id": "E6513",
+      "kind": "javadoc",
+      "lines": [
+        28,
+        34
+      ],
+      "quote": "For a random variable {@code X} whose values are distributed according to this distribution, this method returns {@code P(X = x)}. In other words, this method represents the probability mass function (PMF) for the distribution. @param x the point at which the PMF is evaluated @return the value of the probability mass function at {@code x}",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/IntegerDistribution.java",
+      "id": "E6514",
+      "kind": "javadoc",
+      "lines": [
+        39,
+        46
+      ],
+      "quote": "For a random variable {@code X} whose values are distributed according to this distribution, this method returns {@code P(X <= x)}. In other words, this method represents the (cumulative) distribution function (CDF) for this distribution. @param x the point at which the CDF is evaluated @return the probability that a random variable with this distribution takes a value less than or equal to {@code x}",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/IntegerDistribution.java",
+      "id": "E6515",
+      "kind": "javadoc",
+      "lines": [
+        82,
+        85
+      ],
+      "quote": "Use this method to get the numerical value of the mean of this distribution. @return the mean or {@code Double.NaN} if it is not defined",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/IntegerDistribution.java",
+      "id": "E6516",
+      "kind": "javadoc",
+      "lines": [
+        90,
+        94
+      ],
+      "quote": "Use this method to get the numerical value of the variance of this distribution. @return the variance (possibly {@code Double.POSITIVE_INFINITY} or {@code Double.NaN} if it is not defined)",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/IntegerDistribution.java",
+      "id": "E6517",
+      "kind": "javadoc",
+      "lines": [
+        121,
+        125
+      ],
+      "quote": "Use this method to get information about whether the support is connected, i.e. whether all integers between the lower and upper bound of the support are included in the support. @return whether the support is connected or not",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/UniformIntegerDistribution.java",
+      "id": "E6518",
+      "kind": "javadoc",
+      "lines": [
+        62,
+        68
+      ],
+      "quote": "Creates a new uniform integer distribution using the given lower and upper bounds (both inclusive). @param rng Random number generator. @param lower Lower bound (inclusive) of this distribution. @param upper Upper bound (inclusive) of this distribution. @throws NumberIsTooLargeException if {@code lower > upper}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/UniformIntegerDistribution.java",
+      "id": "E6519",
+      "kind": "javadoc",
+      "lines": [
+        108,
+        109
+      ],
+      "quote": "For lower bound {@code lower} and upper bound {@code upper}, the mean is {@code 0.5 * (lower + upper)}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/UniformIntegerDistribution.java",
+      "id": "E6520",
+      "kind": "javadoc",
+      "lines": [
+        118,
+        119
+      ],
+      "quote": "For lower bound {@code lower} and upper bound {@code upper}, and {@code n = upper - lower + 1}, the variance is {@code (n^2 - 1) / 12}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/UniformIntegerDistribution.java",
+      "id": "E6521",
+      "kind": "javadoc",
+      "lines": [
+        153,
+        155
+      ],
+      "quote": "The support of this distribution is connected. @return {@code true}",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/RealDistribution.java",
+      "id": "E6522",
+      "kind": "javadoc",
+      "lines": [
+        152,
+        158
+      ],
+      "quote": "Whether or not the upper bound of support is in the domain of the density function. Returns true iff {@code getSupportUpperBound()} is finite and {@code density(getSupportUpperBound())} returns a non-NaN, non-infinite value. @return true if the upper bound of support is finite and the density function returns a non-NaN, non-infinite value there",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/RealDistribution.java",
+      "id": "E6601",
+      "kind": "javadoc",
+      "lines": [
+        99,
+        102
+      ],
+      "quote": "Use this method to get the numerical value of the mean of this distribution. @return the mean or {@code Double.NaN} if it is not defined",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/RealDistribution.java",
+      "id": "E6602",
+      "kind": "javadoc",
+      "lines": [
+        107,
+        112
+      ],
+      "quote": "Use this method to get the numerical value of the variance of this distribution. @return the variance (possibly {@code Double.POSITIVE_INFINITY} as for certain cases in {@link TDistribution}) or {@code Double.NaN} if it is not defined",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/RealDistribution.java",
+      "id": "E6603",
+      "kind": "javadoc",
+      "lines": [
+        117,
+        123
+      ],
+      "quote": "Access the lower bound of the support. This method must return the same value as {@code inverseCumulativeProbability(0)}. In other words, this method must return <p><code>inf {x in R | P(X <= x) > 0}</code>.</p> @return lower bound of the support (might be {@code Double.NEGATIVE_INFINITY})",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/RealDistribution.java",
+      "id": "E6604",
+      "kind": "javadoc",
+      "lines": [
+        128,
+        134
+      ],
+      "quote": "Access the upper bound of the support. This method must return the same value as {@code inverseCumulativeProbability(1)}. In other words, this method must return <p><code>inf {x in R | P(X <= x) = 1}</code>.</p> @return upper bound of the support (might be {@code Double.POSITIVE_INFINITY})",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/RealDistribution.java",
+      "id": "E6605",
+      "kind": "javadoc",
+      "lines": [
+        139,
+        145
+      ],
+      "quote": "Whether or not the lower bound of support is in the domain of the density function. Returns true iff {@code getSupporLowerBound()} is finite and {@code density(getSupportLowerBound())} returns a non-NaN, non-infinite value. @return true if the lower bound of support is finite and the density function returns a non-NaN, non-infinite value there",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/RealDistribution.java",
+      "id": "E6606",
+      "kind": "javadoc",
+      "lines": [
+        152,
+        158
+      ],
+      "quote": "Whether or not the upper bound of support is in the domain of the density function. Returns true iff {@code getSupportUpperBound()} is finite and {@code density(getSupportUpperBound())} returns a non-NaN, non-infinite value. @return true if the upper bound of support is finite and the density function returns a non-NaN, non-infinite value there",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/RealDistribution.java",
+      "id": "E6607",
+      "kind": "javadoc",
+      "lines": [
+        165,
+        169
+      ],
+      "quote": "Use this method to get information about whether the support is connected, i.e. whether all values between the lower and upper bound of the support are included in the support. @return whether the support is connected or not",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/NormalDistribution.java",
+      "id": "E6608",
+      "kind": "javadoc",
+      "lines": [
+        243,
+        243
+      ],
+      "quote": "For mean parameter {@code mu}, the mean is {@code mu}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/NormalDistribution.java",
+      "id": "E6609",
+      "kind": "javadoc",
+      "lines": [
+        252,
+        252
+      ],
+      "quote": "For standard deviation parameter {@code s}, the variance is {@code s^2}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/NormalDistribution.java",
+      "id": "E6610",
+      "kind": "javadoc",
+      "lines": [
+        262,
+        266
+      ],
+      "quote": "The lower bound of the support is always negative infinity no matter the parameters. @return lower bound of the support (always {@code Double.NEGATIVE_INFINITY})",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/NormalDistribution.java",
+      "id": "E6611",
+      "kind": "javadoc",
+      "lines": [
+        275,
+        279
+      ],
+      "quote": "The upper bound of the support is always positive infinity no matter the parameters. @return upper bound of the support (always {@code Double.POSITIVE_INFINITY})",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/ExponentialDistribution.java",
+      "id": "E6612",
+      "kind": "javadoc",
+      "lines": [
+        292,
+        292
+      ],
+      "quote": "For mean parameter {@code k}, the mean is {@code k}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/ExponentialDistribution.java",
+      "id": "E6613",
+      "kind": "javadoc",
+      "lines": [
+        301,
+        301
+      ],
+      "quote": "For mean parameter {@code k}, the variance is {@code k^2}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/ExponentialDistribution.java",
+      "id": "E6614",
+      "kind": "javadoc",
+      "lines": [
+        311,
+        313
+      ],
+      "quote": "The lower bound of the support is always 0 no matter the mean parameter. @return lower bound of the support (always 0)",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/ExponentialDistribution.java",
+      "id": "E6615",
+      "kind": "javadoc",
+      "lines": [
+        322,
+        325
+      ],
+      "quote": "The upper bound of the support is always positive infinity no matter the mean parameter. @return upper bound of the support (always Double.POSITIVE_INFINITY)",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/CauchyDistribution.java",
+      "id": "E6616",
+      "kind": "javadoc",
+      "lines": [
+        193,
+        195
+      ],
+      "quote": "The mean is always undefined no matter the parameters. @return mean (always Double.NaN)",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/CauchyDistribution.java",
+      "id": "E6617",
+      "kind": "javadoc",
+      "lines": [
+        204,
+        206
+      ],
+      "quote": "The variance is always undefined no matter the parameters. @return variance (always Double.NaN)",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/CauchyDistribution.java",
+      "id": "E6618",
+      "kind": "javadoc",
+      "lines": [
+        215,
+        218
+      ],
+      "quote": "The lower bound of the support is always negative infinity no matter the parameters. @return lower bound of the support (always Double.NEGATIVE_INFINITY)",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/CauchyDistribution.java",
+      "id": "E6619",
+      "kind": "javadoc",
+      "lines": [
+        227,
+        230
+      ],
+      "quote": "The upper bound of the support is always positive infinity no matter the parameters. @return upper bound of the support (always Double.POSITIVE_INFINITY)",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/LaplaceDistribution.java",
+      "id": "E6620",
+      "kind": "javadoc",
+      "lines": [
+        27,
+        29
+      ],
+      "quote": "This class implements the Laplace distribution. @see <a href=\"http://en.wikipedia.org/wiki/Laplace_distribution\">Laplace distribution (Wikipedia)</a>",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/LogisticDistribution.java",
+      "id": "E6621",
+      "kind": "javadoc",
+      "lines": [
+        28,
+        30
+      ],
+      "quote": "This class implements the Logistic distribution. @see <a href=\"http://en.wikipedia.org/wiki/Logistic_distribution\">Logistic Distribution (Wikipedia)</a>",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/GumbelDistribution.java",
+      "id": "E6622",
+      "kind": "javadoc",
+      "lines": [
+        28,
+        30
+      ],
+      "quote": "This class implements the Gumbel distribution. @see <a href=\"http://en.wikipedia.org/wiki/Gumbel_distribution\">Gumbel Distribution (Wikipedia)</a>",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/GumbelDistribution.java",
+      "id": "E6623",
+      "kind": "javadoc",
+      "lines": [
+        41,
+        44
+      ],
+      "quote": "Approximation of Euler's constant see http://mathworld.wolfram.com/Euler-MascheroniConstantApproximations.html private static final double EULER = FastMath.PI / (2 * FastMath.E);",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/distribution/LevyDistribution.java",
+      "id": "E6624",
+      "kind": "javadoc",
+      "lines": [
+        26,
+        27
+      ],
+      "quote": "This class implements the <a href=\"http://en.wikipedia.org/wiki/L%C3%A9vy_distribution\"> L&eacute;vy distribution</a>.",
+      "source": "main"
     }
   ]
 }
