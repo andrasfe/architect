@@ -1,7 +1,7 @@
 {
   "approval": {
     "by": "architect",
-    "digest": "b265450537c7747bf885f5dd6af9b16bf22a6179992f566b64b48d86e02c42f6",
+    "digest": "5edc27aec031daa1b74fe2dd7cbb2a6e6298bb814d30457b5ca86c07e10a13f1",
     "policy": "automatic",
     "statements": {
       "R1": "ff617f231805e05862a4d4a9341f42489881f325f26252c2c6bbc2178a179933",
@@ -119,6 +119,14 @@
       "R59": "cac60af6d46f1a61d6bc2b0970bca50da44e8528573713b568fb36c2f63fb45a",
       "R6": "422da01926d8e343b22c506005d95be3f8544964566a436e8b96578692eeeab6",
       "R60": "0ffe875523e5bdbae00c77c913d4daa837c1cedb199aedd179d325e52bd8013b",
+      "R600": "624d5bb0964dfe4225c245be8034209615f0c8bef158fa5e9472eb0198ee4f58",
+      "R601": "6d906a54ba4ded2b3be69dd16f323f312bfd0c017bc06ecb160072c261236758",
+      "R602": "0b2a242b15e9414dafd02d305eab9acc1b8bb7de269e4987e04c9b905dbf5ace",
+      "R603": "6e4eb617fe013a6347e22c0f8469eb97937e281a070336ae5b7d0483538a658f",
+      "R604": "166ae016e1ad5f79339a0ba175b7c2ec8353a76e4ac2674ef84fad788da50c17",
+      "R605": "2af3b0edf08780898bacb4b53b3cfcd712b9dabad302715c1debbd1450097c54",
+      "R606": "79e5d3acf87e24a107b21b3977a9c221603d293973d2faa028e9853b63ccfcfa",
+      "R607": "839faad3aef41190f23d0ee58e2a96acd62a19abbadb7becbdf172acb93d605e",
       "R61": "702bf53cc9ad2923047fe43863cc01c67b6bb277ae24377e8ac22f294322e41d",
       "R62": "075a64859abe128c2f9eb3a07584aae816aa25fb5b6e44db4b024780a1fba5bb",
       "R63": "b7c4b155a7701228301292934bcd2d63783d04b1005ce9316059387cd7a1d965",
@@ -319,6 +327,18 @@
     {
       "cases": "harvest/waves/W91/cases.json",
       "oracle_class": "examples.math3.w91.LawsOracle"
+    },
+    {
+      "cases": "harvest/waves/W120/cases.json",
+      "oracle_class": "examples.math3.w120.PolyOracle"
+    },
+    {
+      "cases": "harvest/waves/W121/cases.json",
+      "oracle_class": "examples.math3.w121.NewtonOracle"
+    },
+    {
+      "cases": "harvest/waves/W122/cases.json",
+      "oracle_class": "examples.math3.w122.BracketOracle"
     }
   ],
   "channels": {
@@ -786,7 +806,35 @@
         "org.apache.commons.math3.distribution.NormalDistribution.getSupportUpperBound()D",
         "org.apache.commons.math3.distribution.NormalDistribution.isSupportConnected()Z",
         "org.apache.commons.math3.distribution.NormalDistribution.isSupportLowerBoundInclusive()Z",
-        "org.apache.commons.math3.distribution.NormalDistribution.isSupportUpperBoundInclusive()Z"
+        "org.apache.commons.math3.distribution.NormalDistribution.isSupportUpperBoundInclusive()Z",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction$Parametric.gradient(D[D)[D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction$Parametric.value(D[D)D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.add(Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;)Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.degree()I",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.derivative()Lorg/apache/commons/math3/analysis/UnivariateFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.differentiate([D)[D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.equals(Ljava/lang/Object;)Z",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.evaluate([DD)D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.hashCode()I",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.multiply(Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;)Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.negate()Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.polynomialDerivative()Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.subtract(Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;)Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.toString()Ljava/lang/String;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.value(D)D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.degree()I",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.isBracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.isSequence(DDD)Z",
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.midpoint(DD)D",
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.verifyBracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)V",
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.verifyInterval(DD)V",
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.verifySequence(DDD)V"
       ],
       "exceptions": [
         "org.apache.commons.math3.exception.MathArithmeticException",
@@ -806,7 +854,8 @@
         "org.apache.commons.math3.exception.NotStrictlyPositiveException",
         "java.lang.ArithmeticException",
         "java.lang.IllegalArgumentException",
-        "org.apache.commons.math3.linear.NonSquareMatrixException"
+        "org.apache.commons.math3.linear.NonSquareMatrixException",
+        "org.apache.commons.math3.exception.NoBracketingException"
       ],
       "observers": [
         "org.apache.commons.math3.fraction.Fraction.getNumerator()I",
@@ -844,7 +893,10 @@
         "org.apache.commons.math3.distribution.LogisticDistribution.getLocation()D",
         "org.apache.commons.math3.distribution.LogisticDistribution.getScale()D",
         "org.apache.commons.math3.distribution.NormalDistribution.getMean()D",
-        "org.apache.commons.math3.distribution.NormalDistribution.getStandardDeviation()D"
+        "org.apache.commons.math3.distribution.NormalDistribution.getStandardDeviation()D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.getCoefficients()[D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D"
       ],
       "types": [
         "java.lang.String",
@@ -911,7 +963,13 @@
         "org.apache.commons.math3.distribution.LaplaceDistribution",
         "org.apache.commons.math3.distribution.LevyDistribution",
         "org.apache.commons.math3.distribution.LogisticDistribution",
-        "org.apache.commons.math3.distribution.NormalDistribution"
+        "org.apache.commons.math3.distribution.NormalDistribution",
+        "org.apache.commons.math3.analysis.UnivariateFunction",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction$Parametric",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm",
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils",
+        "org.apache.commons.math3.exception.NoBracketingException"
       ]
     },
     "evidence": {
@@ -1309,7 +1367,24 @@
       "E726": "5ea8678a9cd7378a852de098aae38de25746f6dee8f8ce79cf37233f1997eff7",
       "E727": "c2e371274165c42bfc03b84be581bcdc82cf456cd35aa590eaad4ef9c1ed5654",
       "E8": "0b800e5c4cd2cb89d2dff4ff2f5959f721b38da25adb0d7ef7d5f4ff05782663",
+      "E8001": "94546ff5f277924fd340dcaf76d837fa5380a6bee4e1dbf10cbbe0ba49f56d0f",
+      "E8002": "1a7dada0da632ea50d0537396cf403f94b27c94c4cfcdfd2861db2be0f0f62e0",
+      "E8003": "b7b1a2442bfad0542d62c8346a5eb6a74ae49371080ede3f9d9647bd235d2a4a",
+      "E8004": "a2475ebbb7573cd6eae5cdb2e5e6480651561b61c647666cda098fb8c7d3ca2b",
+      "E8005": "d7b5260717cca956565e4f815e0e73cfb98c4a8b3e66a1e38ecfd6edfdcbb313",
+      "E8006": "d585fd323fb542437dcc2d7cac11c309ab20a7604af614d522e6fa6ecbbfcee3",
+      "E8007": "7012847ca86828926618d2e3c2bf87e40279607f1d6c13f9fffc0a2a8c0f8285",
+      "E8008": "fa77f2a08f2ae4654c0c5b073e929d02b8fe45a74fe5dbfb4739cba0dbc72343",
+      "E8009": "3f4c7be990f8f25f409e6c8e9e86c862c7915a3403a020df28cb6051840ab316",
       "E801": "fecb97e76305ca993cc8d33780066eb137eb0cf3edcf8b07f37e251428d21ed0",
+      "E8010": "16975470b22fc60f9fcd0223467db98d890d0d1dc3c66bc67c2ba19daa459720",
+      "E8011": "7b55fa94cd7709fd1324befccd89dc91972ee483e406e91bcda65fce273bce0b",
+      "E8012": "d6dad2653df213df394c59e460ec814023b1f78e0c8df696264a43bc81cbcdaf",
+      "E8013": "6d96eaa757756bcb5695d4c2d19cf160ea31a011409e408f821ce5d44d0c0dc6",
+      "E8014": "8cf076ef90111ad4aa90dc8b6716ecdc074c3ab6cb8127c9e78aefcfdd3503bf",
+      "E8015": "08a9f6e63833d6f3939191f5196c51e9da9df15a86c7646a81bcd2ba12efc97d",
+      "E8016": "f459d9567fd2f3a6bcb023ec0ce0e7cc26fcd15c5a7673c2d48ee0fd0a428808",
+      "E8017": "5f4b4f3e788d4c8fdd1d63b38a1806bb9745b90734cb369b060bee8337782d50",
       "E802": "487e4be86c74d7bbbbf0c8d20b96c18e2a8b023a75f14472d7baa447533cd814",
       "E803": "d17594d505ca78171df4fb7209fb6fafa7afe61ee00a0335fe628ee9ab119d5f",
       "E804": "be70678d75add8785d94a22e0f9098266ab71c155567ecd268b175f41fa26c6f",
@@ -1319,12 +1394,28 @@
       "E808": "4856630d1e4677097baacf504055132b72d75e140c94c02eff3ba8146e571218",
       "E809": "c9342436960c4949761370952c16429b063768d530a978189e9e8d012032acfa",
       "E810": "96edd787d715949b020afcffc4e956e5aa5628d70ca21e1bfc5ac0923444e13f",
+      "E8101": "295a2d405ac50c0906650fe6344ffc1dfda6e07d2c9f85c79d9ffbb172581ef8",
+      "E8102": "06b9a5dd87722547954488c14f94eed082d8a84e1bbd5a289079eb7eb7293622",
+      "E8103": "474e74f92d08c72634c86c9451a00af13c4f253f77bc92367b4a9a3e41dcdf9d",
+      "E8104": "aeef409c5bdb5b9d394ddb319216009a954c37dd5e29f562dba6b65f5c1daea0",
+      "E8105": "51564a1954a414cc882189a46b36f54925158f6f76f5bbd2977ec066bf137850",
+      "E8106": "7372715229887579d01a751c40710178d09275656933dbd5c7be613b56e13911",
+      "E8107": "1b527e7c7c8b9775f02281e214d6303afa1050865879132c34117c583c6f8eac",
+      "E8108": "17a0379cbb95571103d3370fe50bae4124ba6df3c32b7d2640dfc4d0b3c4e73e",
+      "E8109": "801353d70dc2d4a9a57bde9166de318d1fa9c9194e50b338a7f663fbe640e488",
       "E811": "14a211e9aa668afc5d871335fbc4c3c8b93f1726574eec0a5710c8dcdb1d619a",
+      "E8110": "96d96b920387ca964eec163ee505d6b0cb0ba6d7a9870759d7bb1df9264585e6",
       "E812": "dc8a80eb5b9db5d90130979a992523ac85cae7a5f6c6c303e4c8cd48cb8c7ff9",
       "E813": "24cd7702dca369f48629c4f4dbce62bbed54dce3bd3446ddd90703b8906133e9",
       "E814": "26b78af53872d16a7237ae8470bf323bb9bc68c69ed8c4275ed1f63e9c4ee3ec",
       "E815": "5e7b3c8961c4c6fac230d47c7bec7129385a2a0d45d5b32828f98fb96ae9caec",
       "E816": "68437124002da070fff82881a23768c286fec21ad05856e5b661f666e237b48e",
+      "E8201": "5c3ba8c6f3a12bcbea4a5c005f36d8bd7b8c8ba281f72f7c5f1f653739b0c90a",
+      "E8202": "068ab36aadc2bb9221dd26622ef97fc5e9a00406cb13af0900ffde471a590935",
+      "E8203": "a41fc212ce35a1ecf8a66aa63b0bbc7e0f0e7fe790d07fe1539652855aada132",
+      "E8204": "8a07bc244951b2cd6704d30e10abd3b2b6dab8597ec30b70d244503ea0160996",
+      "E8205": "416caa8721dfae8f76d09b426dcf7eb303fd9b491a0653f5788b2f1164d063ca",
+      "E8206": "823698c14205f8e3e6d3684158b9d5420676e6a98e0a62b42e1966b500846462",
       "E9": "08337cf8ecf1f896660657f454fb96e83ae483a217e94c84bce84d13dfdef41e",
       "E901": "420da35acd8c12dd1ef9a047256b2e11c802b0902c573d44de766daa7aa82a85",
       "E902": "86ef3f59be9aeafec9b757e3eeb22496ea8b156ec02277b91c941bb75e47d3d7",
@@ -1356,7 +1447,7 @@
       "seed": 20261202
     }
   },
-  "decided_on": "e73ae08759dbc01e3cd2effa8e27d4cb4e60f91e1c8b736b8ea18a2e6eb6b28d",
+  "decided_on": "c6fc5f98c32507d1ee11cc729177cffdc4c02fad6c80b9044547074865e12322",
   "digest_kind": "source-closure-v1",
   "harvest_gates": {
     "elaborate_statement": {
@@ -1769,7 +1860,24 @@
       "E726": "ok",
       "E727": "ok",
       "E8": "ok",
+      "E8001": "ok",
+      "E8002": "ok",
+      "E8003": "ok",
+      "E8004": "ok",
+      "E8005": "ok",
+      "E8006": "ok",
+      "E8007": "ok",
+      "E8008": "ok",
+      "E8009": "ok",
       "E801": "ok",
+      "E8010": "ok",
+      "E8011": "ok",
+      "E8012": "ok",
+      "E8013": "ok",
+      "E8014": "ok",
+      "E8015": "ok",
+      "E8016": "ok",
+      "E8017": "ok",
       "E802": "ok",
       "E803": "ok",
       "E804": "ok",
@@ -1779,12 +1887,28 @@
       "E808": "ok",
       "E809": "ok",
       "E810": "ok",
+      "E8101": "ok",
+      "E8102": "ok",
+      "E8103": "ok",
+      "E8104": "ok",
+      "E8105": "ok",
+      "E8106": "ok",
+      "E8107": "ok",
+      "E8108": "ok",
+      "E8109": "ok",
       "E811": "ok",
+      "E8110": "ok",
       "E812": "ok",
       "E813": "ok",
       "E814": "ok",
       "E815": "ok",
       "E816": "ok",
+      "E8201": "ok",
+      "E8202": "ok",
+      "E8203": "ok",
+      "E8204": "ok",
+      "E8205": "ok",
+      "E8206": "ok",
       "E9": "ok",
       "E901": "ok",
       "E902": "ok",
@@ -2019,6 +2143,25 @@
       "open": "slices holding NaN (kept above +inf as the Javadoc's example, or removed as the original does), the sign of a zero estimate, a slice end beyond the int range, p NaN, the bits of NaN results",
       "value": "pinned bit for bit where the slice has no NaN and the estimate is not zero: the LEGACY estimate on the sorted slice; NaN for an empty slice; the element for a slice of one"
     },
+    "PolynomialFunction (W120)": {
+      "effects": "none: polynomials are immutable and argument arrays are left as they were",
+      "equality": "pinned: equals as Arrays.equals on the coefficients, hashCode 31 + Arrays.hashCode",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned exactly: NullArgumentException for a null and NoDataException for an empty coefficient array (evaluate, differentiate, Parametric.value)",
+      "identity": "pinned: every polynomial or array result is a new object",
+      "open": "a null polynomial argument (add, subtract, multiply: the original throws NullPointerException), a null array for Parametric.gradient, differentiate of one coefficient ({0.0} as the code returns, or null as its Javadoc says), the bits of a NaN value",
+      "result type": "pinned: derivative() returns a PolynomialFunction (its declared type is UnivariateFunction; the original returns polynomialDerivative(), and the roots keep that so derivatives stay observable through getCoefficients)",
+      "text": "pinned exactly: toString as the original writes it (Double.toString without a trailing .0)",
+      "value": "pinned bit for bit: Horner's rule from the highest coefficient; sums, differences and negation term by term; each product coefficient summed from 0.0 in increasing index of the receiver's factor; derivative coefficients i * c[i]; Parametric.gradient 1, x, x*x, ... by repeated multiplication; results trimmed of trailing zeros as the constructor does"
+    },
+    "PolynomialFunctionNewtonForm (W121)": {
+      "effects": "none: the receiver keeps its coefficients and centers, and argument arrays are left as they were",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned exactly, in the original's order: NullArgumentException (a, then c, null), NoDataException (either empty), DimensionMismatchException (a.length != c.length + 1)",
+      "identity": "pinned: every array result is a new array",
+      "open": "the bits of a NaN value",
+      "value": "pinned bit for bit: nested multiplication from a[n]; the ordinary coefficients by the original's O(n^2) update, on every call"
+    },
     "Precision and MathUtils scalar helpers (W9)": {
       "arguments": "pinned: left as they were",
       "effects": "none",
@@ -2104,6 +2247,13 @@
       "exception type": "pinned exactly: OutOfRangeException for a probability below 0 or above 1, on every receiver",
       "open": "every value on an improper receiver (an infinite or NaN bound, or u - l overflowing: no proper uniform law); the density at u may be 0 (the constructor Javadoc calls u exclusive) and at NaN may be NaN; isSupportLowerBoundInclusive and isSupportUpperBoundInclusive where 1 / (u - l) is infinite (the Javadoc: true iff the density there is finite); the quantile at p = 0 may be l and at p = 1 may be u (the Javadoc infimum); NaN p (no quantile in the Javadoc) may throw OutOfRangeException or give NaN (the original); where l + u overflows the mean may be 0.5 * l + 0.5 * u; where (u - l)^2 overflows or is below the smallest normal double the variance may also be (u - l)^2 / 12 computed exactly and rounded once",
       "value": "pinned bit for bit on a proper receiver (l, u and u - l finite): density 0 outside [l, u] and 1 / (u - l) on [l, u); cdf 0 at or below l, 1 at or above u, (x - l) / (u - l) between (NaN at NaN); quantile p * (u - l) + l; mean 0.5 * (l + u); variance (u - l)^2 / 12; both support bounds inclusive where 1 / (u - l) is finite (RealDistribution's Javadoc: true iff the density at the bound is finite); the support connected"
+    },
+    "UnivariateSolverUtils checks (W122)": {
+      "effects": "none",
+      "exception message": "free (unobservable channel)",
+      "exception type": "pinned exactly: NumberIsTooLargeException when lower >= upper (not when either is NaN), NullArgumentException for a null function before anything else, NoBracketingException when the values do not bracket",
+      "open": "the bits of a NaN midpoint; how often and in which order the function is called (the roots observe only its values)",
+      "value": "pinned: midpoint (a + b) * 0.5 bit for bit; isSequence and isBracketing with Java's comparisons on doubles (false on NaN, 0.0 == -0.0)"
     },
     "Vector2D (W21)": {
       "effects": "none on the vectors (Vector2D is immutable)",
@@ -5296,6 +5446,257 @@
       "oracle_class": "examples.math3.w7.MatrixOracle",
       "oracle_sources": [
         "harvest/waves/W7/oracle/examples/math3/w7/MatrixOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R600": {
+      "cases": "harvest/waves/W120/cases.json",
+      "check_digest": "87533bae27e8317354b1fc0ecf030427638595f79f247c9d74976495e54cc467",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W120/lean/Poly.lean"
+      ],
+      "digest": "624d5bb0964dfe4225c245be8034209615f0c8bef158fa5e9472eb0198ee4f58",
+      "entries": [
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.value(D)D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.evaluate([DD)D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction$Parametric.value(D[D)D"
+      ],
+      "evidence": [
+        "E8002",
+        "E8004",
+        "E8010",
+        "E8001",
+        "E8016"
+      ],
+      "lean": "harvest/waves/W120/statements/R600.lean",
+      "oracle_class": "examples.math3.w120.PolyOracle",
+      "oracle_sources": [
+        "harvest/waves/W120/oracle/examples/math3/w120/PolyOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R601": {
+      "cases": "harvest/waves/W120/cases.json",
+      "check_digest": "87533bae27e8317354b1fc0ecf030427638595f79f247c9d74976495e54cc467",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W120/lean/Poly.lean"
+      ],
+      "digest": "6d906a54ba4ded2b3be69dd16f323f312bfd0c017bc06ecb160072c261236758",
+      "entries": [
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.add(Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;)Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.subtract(Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;)Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.negate()Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.multiply(Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;)Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;"
+      ],
+      "evidence": [
+        "E8005",
+        "E8006",
+        "E8007",
+        "E8008",
+        "E8001",
+        "E8016"
+      ],
+      "lean": "harvest/waves/W120/statements/R601.lean",
+      "oracle_class": "examples.math3.w120.PolyOracle",
+      "oracle_sources": [
+        "harvest/waves/W120/oracle/examples/math3/w120/PolyOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R602": {
+      "cases": "harvest/waves/W120/cases.json",
+      "check_digest": "87533bae27e8317354b1fc0ecf030427638595f79f247c9d74976495e54cc467",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W120/lean/Poly.lean"
+      ],
+      "digest": "0b2a242b15e9414dafd02d305eab9acc1b8bb7de269e4987e04c9b905dbf5ace",
+      "entries": [
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.polynomialDerivative()Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.derivative()Lorg/apache/commons/math3/analysis/UnivariateFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.differentiate([D)[D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction$Parametric.gradient(D[D)[D"
+      ],
+      "evidence": [
+        "E8009",
+        "E8011",
+        "E8012",
+        "E8013",
+        "E8001",
+        "E8016"
+      ],
+      "lean": "harvest/waves/W120/statements/R602.lean",
+      "oracle_class": "examples.math3.w120.PolyOracle",
+      "oracle_sources": [
+        "harvest/waves/W120/oracle/examples/math3/w120/PolyOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R603": {
+      "cases": "harvest/waves/W120/cases.json",
+      "check_digest": "87533bae27e8317354b1fc0ecf030427638595f79f247c9d74976495e54cc467",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W120/lean/Poly.lean"
+      ],
+      "digest": "6e4eb617fe013a6347e22c0f8469eb97937e281a070336ae5b7d0483538a658f",
+      "entries": [
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.degree()I",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.equals(Ljava/lang/Object;)Z",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.hashCode()I",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.toString()Ljava/lang/String;"
+      ],
+      "evidence": [
+        "E8003",
+        "E8014",
+        "E8015",
+        "E8017",
+        "E8016"
+      ],
+      "lean": "harvest/waves/W120/statements/R603.lean",
+      "oracle_class": "examples.math3.w120.PolyOracle",
+      "oracle_sources": [
+        "harvest/waves/W120/oracle/examples/math3/w120/PolyOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R604": {
+      "cases": "harvest/waves/W121/cases.json",
+      "check_digest": "fd1a5ad6b1fdc050ef98c742ec926e45a19d713f956c204c50f5573fc0f68ba3",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W121/lean/Newton.lean"
+      ],
+      "digest": "166ae016e1ad5f79339a0ba175b7c2ec8353a76e4ac2674ef84fad788da50c17",
+      "entries": [
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D"
+      ],
+      "evidence": [
+        "E8101",
+        "E8102",
+        "E8103",
+        "E8104"
+      ],
+      "lean": "harvest/waves/W121/statements/R604.lean",
+      "oracle_class": "examples.math3.w121.NewtonOracle",
+      "oracle_sources": [
+        "harvest/waves/W121/oracle/examples/math3/w121/NewtonOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R605": {
+      "cases": "harvest/waves/W121/cases.json",
+      "check_digest": "fd1a5ad6b1fdc050ef98c742ec926e45a19d713f956c204c50f5573fc0f68ba3",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W121/lean/Newton.lean"
+      ],
+      "digest": "2af3b0edf08780898bacb4b53b3cfcd712b9dabad302715c1debbd1450097c54",
+      "entries": [
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.degree()I",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D"
+      ],
+      "evidence": [
+        "E8105",
+        "E8106",
+        "E8107",
+        "E8108",
+        "E8109",
+        "E8110"
+      ],
+      "lean": "harvest/waves/W121/statements/R605.lean",
+      "oracle_class": "examples.math3.w121.NewtonOracle",
+      "oracle_sources": [
+        "harvest/waves/W121/oracle/examples/math3/w121/NewtonOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R606": {
+      "cases": "harvest/waves/W122/cases.json",
+      "check_digest": "ed484514bb71a3d31b70a411512df678c0c3564a10d833e92786b79eba8d78a1",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W122/lean/Brk.lean"
+      ],
+      "digest": "79e5d3acf87e24a107b21b3977a9c221603d293973d2faa028e9853b63ccfcfa",
+      "entries": [
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.midpoint(DD)D",
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.isSequence(DDD)Z",
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.verifyInterval(DD)V",
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.verifySequence(DDD)V"
+      ],
+      "evidence": [
+        "E8201",
+        "E8202",
+        "E8203",
+        "E8204"
+      ],
+      "lean": "harvest/waves/W122/statements/R606.lean",
+      "oracle_class": "examples.math3.w122.BracketOracle",
+      "oracle_sources": [
+        "harvest/waves/W122/oracle/examples/math3/w122/BracketOracle.java"
+      ],
+      "tier": "check"
+    },
+    "R607": {
+      "cases": "harvest/waves/W122/cases.json",
+      "check_digest": "ed484514bb71a3d31b70a411512df678c0c3564a10d833e92786b79eba8d78a1",
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W122/lean/Brk.lean"
+      ],
+      "digest": "839faad3aef41190f23d0ee58e2a96acd62a19abbadb7becbdf172acb93d605e",
+      "entries": [
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.isBracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.verifyBracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)V"
+      ],
+      "evidence": [
+        "E8205",
+        "E8206",
+        "E8203"
+      ],
+      "lean": "harvest/waves/W122/statements/R607.lean",
+      "oracle_class": "examples.math3.w122.BracketOracle",
+      "oracle_sources": [
+        "harvest/waves/W122/oracle/examples/math3/w122/BracketOracle.java"
       ],
       "tier": "check"
     },

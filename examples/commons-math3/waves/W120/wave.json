@@ -1,0 +1,349 @@
+{
+ "_doc": "Wave W120 of the Commons Math system run (area D, analysis): PolynomialFunction (value, the static evaluate and differentiate, arithmetic, derivatives, degree, equals, hashCode, toString) and PolynomialFunction.Parametric (value, gradient). A polynomial is observed through getCoefficients.",
+ "name": "W120",
+ "boundary": {
+  "entries": [
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunction$Parametric.gradient(D[D)[D",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunction$Parametric.value(D[D)D",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.add(Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;)Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.degree()I",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.derivative()Lorg/apache/commons/math3/analysis/UnivariateFunction;",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.differentiate([D)[D",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.equals(Ljava/lang/Object;)Z",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.evaluate([DD)D",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.hashCode()I",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.multiply(Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;)Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.negate()Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.polynomialDerivative()Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.subtract(Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;)Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.toString()Ljava/lang/String;",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.value(D)D"
+  ],
+  "types": [
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunction",
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunction$Parametric",
+   "org.apache.commons.math3.analysis.UnivariateFunction"
+  ],
+  "observers": [
+   "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.getCoefficients()[D"
+  ],
+  "exceptions": []
+ },
+ "group": {
+  "oracle_class": "examples.math3.w120.PolyOracle",
+  "cases": "cases.json"
+ },
+ "roots": {
+  "R600": {
+   "lean": "statements/R600.lean",
+   "depends": [
+    "harvest/lean/Fraction.lean",
+    "harvest/waves/W4/lean/Cx.lean",
+    "harvest/waves/W5/lean/Stats.lean",
+    "harvest/waves/W6/lean/Vec.lean",
+    "harvest/waves/W8/lean/Arr.lean",
+    "lean/Poly.lean"
+   ],
+   "entries": [
+    "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.value(D)D",
+    "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.evaluate([DD)D",
+    "org.apache.commons.math3.analysis.polynomials.PolynomialFunction$Parametric.value(D[D)D"
+   ],
+   "evidence": [
+    "E8002",
+    "E8004",
+    "E8010",
+    "E8001",
+    "E8016"
+   ],
+   "oracle_sources": [
+    "oracle/examples/math3/w120/PolyOracle.java"
+   ]
+  },
+  "R601": {
+   "lean": "statements/R601.lean",
+   "depends": [
+    "harvest/lean/Fraction.lean",
+    "harvest/waves/W4/lean/Cx.lean",
+    "harvest/waves/W5/lean/Stats.lean",
+    "harvest/waves/W6/lean/Vec.lean",
+    "harvest/waves/W8/lean/Arr.lean",
+    "lean/Poly.lean"
+   ],
+   "entries": [
+    "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.add(Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;)Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+    "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.subtract(Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;)Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+    "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.negate()Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+    "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.multiply(Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;)Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;"
+   ],
+   "evidence": [
+    "E8005",
+    "E8006",
+    "E8007",
+    "E8008",
+    "E8001",
+    "E8016"
+   ],
+   "oracle_sources": [
+    "oracle/examples/math3/w120/PolyOracle.java"
+   ]
+  },
+  "R602": {
+   "lean": "statements/R602.lean",
+   "depends": [
+    "harvest/lean/Fraction.lean",
+    "harvest/waves/W4/lean/Cx.lean",
+    "harvest/waves/W5/lean/Stats.lean",
+    "harvest/waves/W6/lean/Vec.lean",
+    "harvest/waves/W8/lean/Arr.lean",
+    "lean/Poly.lean"
+   ],
+   "entries": [
+    "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.polynomialDerivative()Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+    "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.derivative()Lorg/apache/commons/math3/analysis/UnivariateFunction;",
+    "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.differentiate([D)[D",
+    "org.apache.commons.math3.analysis.polynomials.PolynomialFunction$Parametric.gradient(D[D)[D"
+   ],
+   "evidence": [
+    "E8009",
+    "E8011",
+    "E8012",
+    "E8013",
+    "E8001",
+    "E8016"
+   ],
+   "oracle_sources": [
+    "oracle/examples/math3/w120/PolyOracle.java"
+   ]
+  },
+  "R603": {
+   "lean": "statements/R603.lean",
+   "depends": [
+    "harvest/lean/Fraction.lean",
+    "harvest/waves/W4/lean/Cx.lean",
+    "harvest/waves/W5/lean/Stats.lean",
+    "harvest/waves/W6/lean/Vec.lean",
+    "harvest/waves/W8/lean/Arr.lean",
+    "lean/Poly.lean"
+   ],
+   "entries": [
+    "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.degree()I",
+    "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.equals(Ljava/lang/Object;)Z",
+    "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.hashCode()I",
+    "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.toString()Ljava/lang/String;"
+   ],
+   "evidence": [
+    "E8003",
+    "E8014",
+    "E8015",
+    "E8017",
+    "E8016"
+   ],
+   "oracle_sources": [
+    "oracle/examples/math3/w120/PolyOracle.java"
+   ]
+  }
+ },
+ "evidence": [
+  {
+   "id": "E8001",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+   "lines": [
+    53,
+    65
+   ],
+   "quote": "Construct a polynomial with the given coefficients. The first element of the coefficients array is the constant term. Higher degree coefficients follow in sequence. The degree of the resulting polynomial is the index of the last non-null element of the array, or 0 if all elements are null. <p> The constructor makes a copy of the input array and assigns the copy to the coefficients property.</p>"
+  },
+  {
+   "id": "E8002",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+   "lines": [
+    82,
+    89
+   ],
+   "quote": "Compute the value of the function for the given argument. <p> The value returned is </p><p> {@code coefficients[n] * x^n + ... + coefficients[1] * x + coefficients[0]} </p>"
+  },
+  {
+   "id": "E8003",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+   "lines": [
+    97,
+    99
+   ],
+   "quote": "Returns the degree of the polynomial. @return the degree of the polynomial."
+  },
+  {
+   "id": "E8004",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+   "lines": [
+    118,
+    126
+   ],
+   "quote": "Uses Horner's Method to evaluate the polynomial with the given coefficients at the argument. \u2026 @return the value of the polynomial. @throws NoDataException if {@code coefficients} is empty. @throws NullArgumentException if {@code coefficients} is {@code null}."
+  },
+  {
+   "id": "E8005",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+   "lines": [
+    163,
+    166
+   ],
+   "quote": "Add a polynomial to the instance. @param p Polynomial to add. @return a new polynomial which is the sum of the instance and {@code p}."
+  },
+  {
+   "id": "E8006",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+   "lines": [
+    188,
+    191
+   ],
+   "quote": "Subtract a polynomial from the instance. @param p Polynomial to subtract. @return a new polynomial which is the instance minus {@code p}."
+  },
+  {
+   "id": "E8007",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+   "lines": [
+    216,
+    218
+   ],
+   "quote": "Negate the instance. @return a new polynomial with all coefficients negated"
+  },
+  {
+   "id": "E8008",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+   "lines": [
+    229,
+    232
+   ],
+   "quote": "Multiply the instance by a polynomial. @param p Polynomial to multiply by. @return a new polynomial equal to this times {@code p}"
+  },
+  {
+   "id": "E8009",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+   "lines": [
+    250,
+    255
+   ],
+   "quote": "Returns the coefficients of the derivative of the polynomial with the given coefficients. @param coefficients Coefficients of the polynomial to differentiate. @return the coefficients of the derivative or {@code null} if coefficients has length 1. @throws NoDataException if {@code coefficients} is empty. @throws NullArgumentException if {@code coefficients} is {@code null}."
+  },
+  {
+   "id": "E8010",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/ParametricUnivariateFunction.java",
+   "lines": [
+    28,
+    34
+   ],
+   "quote": "Compute the value of the function. @param x Point for which the function value should be computed. @param parameters Function parameters. @return the value. double value(double x, double ... parameters);"
+  },
+  {
+   "id": "E8011",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/ParametricUnivariateFunction.java",
+   "lines": [
+    37,
+    43
+   ],
+   "quote": "Compute the gradient of the function with respect to its parameters. \u2026 double[] gradient(double x, double ... parameters);"
+  },
+  {
+   "id": "E8012",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+   "lines": [
+    275,
+    277
+   ],
+   "quote": "Returns the derivative as a {@link PolynomialFunction}. @return the derivative polynomial."
+  },
+  {
+   "id": "E8013",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+   "lines": [
+    284,
+    286
+   ],
+   "quote": "Returns the derivative as a {@link UnivariateFunction}. @return the derivative function."
+  },
+  {
+   "id": "E8014",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+   "lines": [
+    293,
+    305
+   ],
+   "quote": "Returns a string representation of the polynomial. <p>The representation is user oriented. Terms are displayed lowest degrees first. The multiplications signs, coefficients equals to one and null terms are not displayed (except if the polynomial is 0, in which case the 0 constant term is displayed). Addition of terms with negative coefficients are replaced by subtraction of terms with positive coefficients except for the first displayed term (i.e. we display <code>-3</code> for a constant negative polynomial, but <code>1 - 3 x + x^2</code> if the negative coefficient is not the first one displayed).</p> @return a string representation of the polynomial."
+  },
+  {
+   "id": "E8015",
+   "kind": "test",
+   "source": "test",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunctionTest.java",
+   "lines": [
+    156,
+    171
+   ],
+   "quote": "public void testString() { PolynomialFunction p = new PolynomialFunction(new double[] { -5, 3, 1 }); checkPolynomial(p, \"-5 + 3 x + x^2\"); \u2026 checkPolynomial(new PolynomialFunction(new double[] { 1, 0, 3 }), \"1 + 3 x^2\"); checkPolynomial(new PolynomialFunction(new double[] { 0 }), \"0\");"
+  },
+  {
+   "id": "E8016",
+   "kind": "javadoc",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+   "lines": [
+    106,
+    112
+   ],
+   "quote": "Returns a copy of the coefficients array. <p> Changes made to the returned copy will not affect the coefficients of the polynomial.</p> @return a fresh copy of the coefficients array."
+  },
+  {
+   "id": "E8017",
+   "kind": "code",
+   "source": "main",
+   "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+   "lines": [
+    366,
+    386
+   ],
+   "quote": "result = prime * result + Arrays.hashCode(coefficients); \u2026 if (!(obj instanceof PolynomialFunction)) { return false; } PolynomialFunction other = (PolynomialFunction) obj; if (!Arrays.equals(coefficients, other.coefficients)) { return false; } return true;"
+  }
+ ],
+ "observations": {
+  "PolynomialFunction (W120)": {
+   "value": "pinned bit for bit: Horner's rule from the highest coefficient; sums, differences and negation term by term; each product coefficient summed from 0.0 in increasing index of the receiver's factor; derivative coefficients i * c[i]; Parametric.gradient 1, x, x*x, ... by repeated multiplication; results trimmed of trailing zeros as the constructor does",
+   "text": "pinned exactly: toString as the original writes it (Double.toString without a trailing .0)",
+   "equality": "pinned: equals as Arrays.equals on the coefficients, hashCode 31 + Arrays.hashCode",
+   "exception type": "pinned exactly: NullArgumentException for a null and NoDataException for an empty coefficient array (evaluate, differentiate, Parametric.value)",
+   "identity": "pinned: every polynomial or array result is a new object",
+   "open": "a null polynomial argument (add, subtract, multiply: the original throws NullPointerException), a null array for Parametric.gradient, differentiate of one coefficient ({0.0} as the code returns, or null as its Javadoc says), the bits of a NaN value",
+   "exception message": "free (unobservable channel)",
+   "effects": "none: polynomials are immutable and argument arrays are left as they were",
+   "result type": "pinned: derivative() returns a PolynomialFunction (its declared type is UnivariateFunction; the original returns polynomialDerivative(), and the roots keep that so derivatives stay observable through getCoefficients)"
+  }
+ }
+}

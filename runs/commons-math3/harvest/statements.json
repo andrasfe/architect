@@ -17,6 +17,18 @@
       "cases": "harvest/waves/W12/cases.json",
       "oracle_class": "examples.math3.w12.MomentOracle"
     },
+    "W120": {
+      "cases": "harvest/waves/W120/cases.json",
+      "oracle_class": "examples.math3.w120.PolyOracle"
+    },
+    "W121": {
+      "cases": "harvest/waves/W121/cases.json",
+      "oracle_class": "examples.math3.w121.NewtonOracle"
+    },
+    "W122": {
+      "cases": "harvest/waves/W122/cases.json",
+      "oracle_class": "examples.math3.w122.BracketOracle"
+    },
     "W13": {
       "cases": "harvest/waves/W13/cases.json",
       "oracle_class": "examples.math3.w13.SumOracle"
@@ -2856,6 +2868,225 @@
       "lean": "harvest/waves/W7/statements/R60.lean",
       "oracle_sources": [
         "harvest/waves/W7/oracle/examples/math3/w7/MatrixOracle.java"
+      ]
+    },
+    "R600": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W120/lean/Poly.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.value(D)D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.evaluate([DD)D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction$Parametric.value(D[D)D"
+      ],
+      "evidence": [
+        "E8002",
+        "E8004",
+        "E8010",
+        "E8001",
+        "E8016"
+      ],
+      "group": "W120",
+      "lean": "harvest/waves/W120/statements/R600.lean",
+      "oracle_sources": [
+        "harvest/waves/W120/oracle/examples/math3/w120/PolyOracle.java"
+      ]
+    },
+    "R601": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W120/lean/Poly.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.add(Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;)Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.subtract(Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;)Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.negate()Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.multiply(Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;)Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;"
+      ],
+      "evidence": [
+        "E8005",
+        "E8006",
+        "E8007",
+        "E8008",
+        "E8001",
+        "E8016"
+      ],
+      "group": "W120",
+      "lean": "harvest/waves/W120/statements/R601.lean",
+      "oracle_sources": [
+        "harvest/waves/W120/oracle/examples/math3/w120/PolyOracle.java"
+      ]
+    },
+    "R602": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W120/lean/Poly.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.polynomialDerivative()Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.derivative()Lorg/apache/commons/math3/analysis/UnivariateFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.differentiate([D)[D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction$Parametric.gradient(D[D)[D"
+      ],
+      "evidence": [
+        "E8009",
+        "E8011",
+        "E8012",
+        "E8013",
+        "E8001",
+        "E8016"
+      ],
+      "group": "W120",
+      "lean": "harvest/waves/W120/statements/R602.lean",
+      "oracle_sources": [
+        "harvest/waves/W120/oracle/examples/math3/w120/PolyOracle.java"
+      ]
+    },
+    "R603": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W120/lean/Poly.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.degree()I",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.equals(Ljava/lang/Object;)Z",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.hashCode()I",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.toString()Ljava/lang/String;"
+      ],
+      "evidence": [
+        "E8003",
+        "E8014",
+        "E8015",
+        "E8017",
+        "E8016"
+      ],
+      "group": "W120",
+      "lean": "harvest/waves/W120/statements/R603.lean",
+      "oracle_sources": [
+        "harvest/waves/W120/oracle/examples/math3/w120/PolyOracle.java"
+      ]
+    },
+    "R604": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W121/lean/Newton.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D"
+      ],
+      "evidence": [
+        "E8101",
+        "E8102",
+        "E8103",
+        "E8104"
+      ],
+      "group": "W121",
+      "lean": "harvest/waves/W121/statements/R604.lean",
+      "oracle_sources": [
+        "harvest/waves/W121/oracle/examples/math3/w121/NewtonOracle.java"
+      ]
+    },
+    "R605": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W121/lean/Newton.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.degree()I",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D"
+      ],
+      "evidence": [
+        "E8105",
+        "E8106",
+        "E8107",
+        "E8108",
+        "E8109",
+        "E8110"
+      ],
+      "group": "W121",
+      "lean": "harvest/waves/W121/statements/R605.lean",
+      "oracle_sources": [
+        "harvest/waves/W121/oracle/examples/math3/w121/NewtonOracle.java"
+      ]
+    },
+    "R606": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W122/lean/Brk.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.midpoint(DD)D",
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.isSequence(DDD)Z",
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.verifyInterval(DD)V",
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.verifySequence(DDD)V"
+      ],
+      "evidence": [
+        "E8201",
+        "E8202",
+        "E8203",
+        "E8204"
+      ],
+      "group": "W122",
+      "lean": "harvest/waves/W122/statements/R606.lean",
+      "oracle_sources": [
+        "harvest/waves/W122/oracle/examples/math3/w122/BracketOracle.java"
+      ]
+    },
+    "R607": {
+      "depends": [
+        "harvest/lean/Fraction.lean",
+        "harvest/waves/W4/lean/Cx.lean",
+        "harvest/waves/W5/lean/Stats.lean",
+        "harvest/waves/W6/lean/Vec.lean",
+        "harvest/waves/W8/lean/Arr.lean",
+        "harvest/waves/W122/lean/Brk.lean"
+      ],
+      "entries": [
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.isBracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.verifyBracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)V"
+      ],
+      "evidence": [
+        "E8205",
+        "E8206",
+        "E8203"
+      ],
+      "group": "W122",
+      "lean": "harvest/waves/W122/statements/R607.lean",
+      "oracle_sources": [
+        "harvest/waves/W122/oracle/examples/math3/w122/BracketOracle.java"
       ]
     },
     "R61": {

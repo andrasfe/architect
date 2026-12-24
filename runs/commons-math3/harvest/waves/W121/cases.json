@@ -1,0 +1,4905 @@
+{
+ "_doc": "Cases for R604-R605 (wave W121): PolynomialFunctionNewtonForm with 1 to 5 centers (11 written out and 8 drawn with a fixed seed) whose coefficients and centers come from zeros of both signs, +-1, 2, -3, 0.5, 1/3, +-1e308, both infinities, NaN, the smallest subnormal, 7.25, -0.125, 1e-200, at 14 points (zeros, +-1, 2, 0.5, -2.5, 1e100, -1e200, both infinities, NaN, the smallest subnormal, 1/3). Written-out cases: evaluate and value at each point; verifyInputArray; degree and the three getters, and getCoefficients once more on a receiver that has computed them already (the cached path); and the argument checks of evaluate and verifyInputArray: null, empty and mismatched arrays in each position and combination.",
+ "domain": {
+  "doubles": [
+   "0.0"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000|0000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000|0000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000|0000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000|0000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000|0000000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000|0000000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000|0000000000000000",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000|0000000000000000",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000|0000000000000000",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000|0000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000|0000000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000|0000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000|0000000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000|0000000000000000",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.degree()I",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000|0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000|0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000|0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000|0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xm:3ff0000000000000,3ff0000000000000|0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000000,D8000000000000000}",
+    "VD{D8000000000000000}",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000000,8000000000000000|8000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000000,D8000000000000000}",
+    "VD{D8000000000000000}",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000000,8000000000000000|8000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000000,D8000000000000000}",
+    "VD{D8000000000000000}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000000,8000000000000000|8000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000000,D8000000000000000}",
+    "VD{D8000000000000000}",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000000,8000000000000000|8000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000000,D8000000000000000}",
+    "VD{D8000000000000000}",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000000,8000000000000000|8000000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000000,D8000000000000000}",
+    "VD{D8000000000000000}",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000000,8000000000000000|8000000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000000,D8000000000000000}",
+    "VD{D8000000000000000}",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000000,8000000000000000|8000000000000000",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000000,D8000000000000000}",
+    "VD{D8000000000000000}",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000000,8000000000000000|8000000000000000",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000000,D8000000000000000}",
+    "VD{D8000000000000000}",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000000,8000000000000000|8000000000000000",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000000,D8000000000000000}",
+    "VD{D8000000000000000}",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000000,8000000000000000|8000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000000,D8000000000000000}",
+    "VD{D8000000000000000}",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000000,8000000000000000|8000000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000000,D8000000000000000}",
+    "VD{D8000000000000000}",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000000,8000000000000000|8000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000000,D8000000000000000}",
+    "VD{D8000000000000000}",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000000,8000000000000000|8000000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000000,D8000000000000000}",
+    "VD{D8000000000000000}",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000000,8000000000000000|8000000000000000",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{D0000000000000000,D8000000000000000}",
+    "VD{D8000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.degree()I",
+   "args": [
+    "Xn:0000000000000000,8000000000000000|8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D",
+   "args": [
+    "Xn:0000000000000000,8000000000000000|8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+   "args": [
+    "Xn:0000000000000000,8000000000000000|8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xn:0000000000000000,8000000000000000|8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xm:0000000000000000,8000000000000000|8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D4000000000000000,Dbff0000000000000,D3fe0000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:4000000000000000,bff0000000000000,3fe0000000000000|3ff0000000000000,4000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D4000000000000000,Dbff0000000000000,D3fe0000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:4000000000000000,bff0000000000000,3fe0000000000000|3ff0000000000000,4000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D4000000000000000,Dbff0000000000000,D3fe0000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:4000000000000000,bff0000000000000,3fe0000000000000|3ff0000000000000,4000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D4000000000000000,Dbff0000000000000,D3fe0000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:4000000000000000,bff0000000000000,3fe0000000000000|3ff0000000000000,4000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D4000000000000000,Dbff0000000000000,D3fe0000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:4000000000000000,bff0000000000000,3fe0000000000000|3ff0000000000000,4000000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D4000000000000000,Dbff0000000000000,D3fe0000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:4000000000000000,bff0000000000000,3fe0000000000000|3ff0000000000000,4000000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D4000000000000000,Dbff0000000000000,D3fe0000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:4000000000000000,bff0000000000000,3fe0000000000000|3ff0000000000000,4000000000000000",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D4000000000000000,Dbff0000000000000,D3fe0000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:4000000000000000,bff0000000000000,3fe0000000000000|3ff0000000000000,4000000000000000",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D4000000000000000,Dbff0000000000000,D3fe0000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:4000000000000000,bff0000000000000,3fe0000000000000|3ff0000000000000,4000000000000000",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D4000000000000000,Dbff0000000000000,D3fe0000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:4000000000000000,bff0000000000000,3fe0000000000000|3ff0000000000000,4000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D4000000000000000,Dbff0000000000000,D3fe0000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:4000000000000000,bff0000000000000,3fe0000000000000|3ff0000000000000,4000000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D4000000000000000,Dbff0000000000000,D3fe0000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:4000000000000000,bff0000000000000,3fe0000000000000|3ff0000000000000,4000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D4000000000000000,Dbff0000000000000,D3fe0000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:4000000000000000,bff0000000000000,3fe0000000000000|3ff0000000000000,4000000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D4000000000000000,Dbff0000000000000,D3fe0000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:4000000000000000,bff0000000000000,3fe0000000000000|3ff0000000000000,4000000000000000",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{D4000000000000000,Dbff0000000000000,D3fe0000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.degree()I",
+   "args": [
+    "Xn:4000000000000000,bff0000000000000,3fe0000000000000|3ff0000000000000,4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D",
+   "args": [
+    "Xn:4000000000000000,bff0000000000000,3fe0000000000000|3ff0000000000000,4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+   "args": [
+    "Xn:4000000000000000,bff0000000000000,3fe0000000000000|3ff0000000000000,4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xn:4000000000000000,bff0000000000000,3fe0000000000000|3ff0000000000000,4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xm:4000000000000000,bff0000000000000,3fe0000000000000|3ff0000000000000,4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+    "VD{D0000000000000000,D0000000000000000,D0000000000000000}",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,4000000000000000,4008000000000000,4010000000000000|0000000000000000,0000000000000000,0000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+    "VD{D0000000000000000,D0000000000000000,D0000000000000000}",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,4000000000000000,4008000000000000,4010000000000000|0000000000000000,0000000000000000,0000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+    "VD{D0000000000000000,D0000000000000000,D0000000000000000}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,4000000000000000,4008000000000000,4010000000000000|0000000000000000,0000000000000000,0000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+    "VD{D0000000000000000,D0000000000000000,D0000000000000000}",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,4000000000000000,4008000000000000,4010000000000000|0000000000000000,0000000000000000,0000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+    "VD{D0000000000000000,D0000000000000000,D0000000000000000}",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,4000000000000000,4008000000000000,4010000000000000|0000000000000000,0000000000000000,0000000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+    "VD{D0000000000000000,D0000000000000000,D0000000000000000}",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,4000000000000000,4008000000000000,4010000000000000|0000000000000000,0000000000000000,0000000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+    "VD{D0000000000000000,D0000000000000000,D0000000000000000}",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,4000000000000000,4008000000000000,4010000000000000|0000000000000000,0000000000000000,0000000000000000",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+    "VD{D0000000000000000,D0000000000000000,D0000000000000000}",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,4000000000000000,4008000000000000,4010000000000000|0000000000000000,0000000000000000,0000000000000000",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+    "VD{D0000000000000000,D0000000000000000,D0000000000000000}",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,4000000000000000,4008000000000000,4010000000000000|0000000000000000,0000000000000000,0000000000000000",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+    "VD{D0000000000000000,D0000000000000000,D0000000000000000}",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,4000000000000000,4008000000000000,4010000000000000|0000000000000000,0000000000000000,0000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+    "VD{D0000000000000000,D0000000000000000,D0000000000000000}",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,4000000000000000,4008000000000000,4010000000000000|0000000000000000,0000000000000000,0000000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+    "VD{D0000000000000000,D0000000000000000,D0000000000000000}",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,4000000000000000,4008000000000000,4010000000000000|0000000000000000,0000000000000000,0000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+    "VD{D0000000000000000,D0000000000000000,D0000000000000000}",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,4000000000000000,4008000000000000,4010000000000000|0000000000000000,0000000000000000,0000000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+    "VD{D0000000000000000,D0000000000000000,D0000000000000000}",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,4000000000000000,4008000000000000,4010000000000000|0000000000000000,0000000000000000,0000000000000000",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000,D4010000000000000}",
+    "VD{D0000000000000000,D0000000000000000,D0000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.degree()I",
+   "args": [
+    "Xn:3ff0000000000000,4000000000000000,4008000000000000,4010000000000000|0000000000000000,0000000000000000,0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D",
+   "args": [
+    "Xn:3ff0000000000000,4000000000000000,4008000000000000,4010000000000000|0000000000000000,0000000000000000,0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+   "args": [
+    "Xn:3ff0000000000000,4000000000000000,4008000000000000,4010000000000000|0000000000000000,0000000000000000,0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xn:3ff0000000000000,4000000000000000,4008000000000000,4010000000000000|0000000000000000,0000000000000000,0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xm:3ff0000000000000,4000000000000000,4008000000000000,4010000000000000|0000000000000000,0000000000000000,0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7fe1ccf385ebc8a0,D7fe1ccf385ebc8a0}",
+    "VD{Dffe1ccf385ebc8a0}",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0|ffe1ccf385ebc8a0",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7fe1ccf385ebc8a0,D7fe1ccf385ebc8a0}",
+    "VD{Dffe1ccf385ebc8a0}",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0|ffe1ccf385ebc8a0",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7fe1ccf385ebc8a0,D7fe1ccf385ebc8a0}",
+    "VD{Dffe1ccf385ebc8a0}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0|ffe1ccf385ebc8a0",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7fe1ccf385ebc8a0,D7fe1ccf385ebc8a0}",
+    "VD{Dffe1ccf385ebc8a0}",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0|ffe1ccf385ebc8a0",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7fe1ccf385ebc8a0,D7fe1ccf385ebc8a0}",
+    "VD{Dffe1ccf385ebc8a0}",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0|ffe1ccf385ebc8a0",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7fe1ccf385ebc8a0,D7fe1ccf385ebc8a0}",
+    "VD{Dffe1ccf385ebc8a0}",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0|ffe1ccf385ebc8a0",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7fe1ccf385ebc8a0,D7fe1ccf385ebc8a0}",
+    "VD{Dffe1ccf385ebc8a0}",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0|ffe1ccf385ebc8a0",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7fe1ccf385ebc8a0,D7fe1ccf385ebc8a0}",
+    "VD{Dffe1ccf385ebc8a0}",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0|ffe1ccf385ebc8a0",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7fe1ccf385ebc8a0,D7fe1ccf385ebc8a0}",
+    "VD{Dffe1ccf385ebc8a0}",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0|ffe1ccf385ebc8a0",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7fe1ccf385ebc8a0,D7fe1ccf385ebc8a0}",
+    "VD{Dffe1ccf385ebc8a0}",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0|ffe1ccf385ebc8a0",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7fe1ccf385ebc8a0,D7fe1ccf385ebc8a0}",
+    "VD{Dffe1ccf385ebc8a0}",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0|ffe1ccf385ebc8a0",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7fe1ccf385ebc8a0,D7fe1ccf385ebc8a0}",
+    "VD{Dffe1ccf385ebc8a0}",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0|ffe1ccf385ebc8a0",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7fe1ccf385ebc8a0,D7fe1ccf385ebc8a0}",
+    "VD{Dffe1ccf385ebc8a0}",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0|ffe1ccf385ebc8a0",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7fe1ccf385ebc8a0,D7fe1ccf385ebc8a0}",
+    "VD{Dffe1ccf385ebc8a0}",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0|ffe1ccf385ebc8a0",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{D7fe1ccf385ebc8a0,D7fe1ccf385ebc8a0}",
+    "VD{Dffe1ccf385ebc8a0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.degree()I",
+   "args": [
+    "Xn:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0|ffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D",
+   "args": [
+    "Xn:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0|ffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+   "args": [
+    "Xn:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0|ffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xn:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0|ffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xm:7fe1ccf385ebc8a0,7fe1ccf385ebc8a0|ffe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff8000000000000,3ff0000000000000|0000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff8000000000000,3ff0000000000000|0000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff8000000000000,3ff0000000000000|0000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff8000000000000,3ff0000000000000|0000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff8000000000000,3ff0000000000000|0000000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff8000000000000,3ff0000000000000|0000000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff8000000000000,3ff0000000000000|0000000000000000",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff8000000000000,3ff0000000000000|0000000000000000",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff8000000000000,3ff0000000000000|0000000000000000",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff8000000000000,3ff0000000000000|0000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff8000000000000,3ff0000000000000|0000000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff8000000000000,3ff0000000000000|0000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff8000000000000,3ff0000000000000|0000000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff8000000000000,3ff0000000000000|0000000000000000",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{D7ff8000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.degree()I",
+   "args": [
+    "Xn:7ff8000000000000,3ff0000000000000|0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D",
+   "args": [
+    "Xn:7ff8000000000000,3ff0000000000000|0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+   "args": [
+    "Xn:7ff8000000000000,3ff0000000000000|0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xn:7ff8000000000000,3ff0000000000000|0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xm:7ff8000000000000,3ff0000000000000|0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "VD{D7ff0000000000000,D0000000000000000}",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000,3ff0000000000000|7ff0000000000000,0000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "VD{D7ff0000000000000,D0000000000000000}",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000,3ff0000000000000|7ff0000000000000,0000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "VD{D7ff0000000000000,D0000000000000000}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000,3ff0000000000000|7ff0000000000000,0000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "VD{D7ff0000000000000,D0000000000000000}",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000,3ff0000000000000|7ff0000000000000,0000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "VD{D7ff0000000000000,D0000000000000000}",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000,3ff0000000000000|7ff0000000000000,0000000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "VD{D7ff0000000000000,D0000000000000000}",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000,3ff0000000000000|7ff0000000000000,0000000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "VD{D7ff0000000000000,D0000000000000000}",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000,3ff0000000000000|7ff0000000000000,0000000000000000",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "VD{D7ff0000000000000,D0000000000000000}",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000,3ff0000000000000|7ff0000000000000,0000000000000000",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "VD{D7ff0000000000000,D0000000000000000}",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000,3ff0000000000000|7ff0000000000000,0000000000000000",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "VD{D7ff0000000000000,D0000000000000000}",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000,3ff0000000000000|7ff0000000000000,0000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "VD{D7ff0000000000000,D0000000000000000}",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000,3ff0000000000000|7ff0000000000000,0000000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "VD{D7ff0000000000000,D0000000000000000}",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000,3ff0000000000000|7ff0000000000000,0000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "VD{D7ff0000000000000,D0000000000000000}",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000,3ff0000000000000|7ff0000000000000,0000000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "VD{D7ff0000000000000,D0000000000000000}",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000,3ff0000000000000|7ff0000000000000,0000000000000000",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{D3ff0000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "VD{D7ff0000000000000,D0000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.degree()I",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000,3ff0000000000000|7ff0000000000000,0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000,3ff0000000000000|7ff0000000000000,0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000,3ff0000000000000|7ff0000000000000,0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xn:3ff0000000000000,3ff0000000000000,3ff0000000000000|7ff0000000000000,0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xm:3ff0000000000000,3ff0000000000000,3ff0000000000000|7ff0000000000000,0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dc008000000000000,D3fe0000000000000,D401d000000000000,Dbfc0000000000000,D3fd5555555555555}",
+    "VD{D3ff0000000000000,Dbff0000000000000,D4000000000000000,D3fe0000000000000}",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:c008000000000000,3fe0000000000000,401d000000000000,bfc0000000000000,3fd5555555555555|3ff0000000000000,bff0000000000000,4000000000000000,3fe0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dc008000000000000,D3fe0000000000000,D401d000000000000,Dbfc0000000000000,D3fd5555555555555}",
+    "VD{D3ff0000000000000,Dbff0000000000000,D4000000000000000,D3fe0000000000000}",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:c008000000000000,3fe0000000000000,401d000000000000,bfc0000000000000,3fd5555555555555|3ff0000000000000,bff0000000000000,4000000000000000,3fe0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dc008000000000000,D3fe0000000000000,D401d000000000000,Dbfc0000000000000,D3fd5555555555555}",
+    "VD{D3ff0000000000000,Dbff0000000000000,D4000000000000000,D3fe0000000000000}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:c008000000000000,3fe0000000000000,401d000000000000,bfc0000000000000,3fd5555555555555|3ff0000000000000,bff0000000000000,4000000000000000,3fe0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dc008000000000000,D3fe0000000000000,D401d000000000000,Dbfc0000000000000,D3fd5555555555555}",
+    "VD{D3ff0000000000000,Dbff0000000000000,D4000000000000000,D3fe0000000000000}",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:c008000000000000,3fe0000000000000,401d000000000000,bfc0000000000000,3fd5555555555555|3ff0000000000000,bff0000000000000,4000000000000000,3fe0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dc008000000000000,D3fe0000000000000,D401d000000000000,Dbfc0000000000000,D3fd5555555555555}",
+    "VD{D3ff0000000000000,Dbff0000000000000,D4000000000000000,D3fe0000000000000}",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:c008000000000000,3fe0000000000000,401d000000000000,bfc0000000000000,3fd5555555555555|3ff0000000000000,bff0000000000000,4000000000000000,3fe0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dc008000000000000,D3fe0000000000000,D401d000000000000,Dbfc0000000000000,D3fd5555555555555}",
+    "VD{D3ff0000000000000,Dbff0000000000000,D4000000000000000,D3fe0000000000000}",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:c008000000000000,3fe0000000000000,401d000000000000,bfc0000000000000,3fd5555555555555|3ff0000000000000,bff0000000000000,4000000000000000,3fe0000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dc008000000000000,D3fe0000000000000,D401d000000000000,Dbfc0000000000000,D3fd5555555555555}",
+    "VD{D3ff0000000000000,Dbff0000000000000,D4000000000000000,D3fe0000000000000}",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:c008000000000000,3fe0000000000000,401d000000000000,bfc0000000000000,3fd5555555555555|3ff0000000000000,bff0000000000000,4000000000000000,3fe0000000000000",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dc008000000000000,D3fe0000000000000,D401d000000000000,Dbfc0000000000000,D3fd5555555555555}",
+    "VD{D3ff0000000000000,Dbff0000000000000,D4000000000000000,D3fe0000000000000}",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:c008000000000000,3fe0000000000000,401d000000000000,bfc0000000000000,3fd5555555555555|3ff0000000000000,bff0000000000000,4000000000000000,3fe0000000000000",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dc008000000000000,D3fe0000000000000,D401d000000000000,Dbfc0000000000000,D3fd5555555555555}",
+    "VD{D3ff0000000000000,Dbff0000000000000,D4000000000000000,D3fe0000000000000}",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:c008000000000000,3fe0000000000000,401d000000000000,bfc0000000000000,3fd5555555555555|3ff0000000000000,bff0000000000000,4000000000000000,3fe0000000000000",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dc008000000000000,D3fe0000000000000,D401d000000000000,Dbfc0000000000000,D3fd5555555555555}",
+    "VD{D3ff0000000000000,Dbff0000000000000,D4000000000000000,D3fe0000000000000}",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:c008000000000000,3fe0000000000000,401d000000000000,bfc0000000000000,3fd5555555555555|3ff0000000000000,bff0000000000000,4000000000000000,3fe0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dc008000000000000,D3fe0000000000000,D401d000000000000,Dbfc0000000000000,D3fd5555555555555}",
+    "VD{D3ff0000000000000,Dbff0000000000000,D4000000000000000,D3fe0000000000000}",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:c008000000000000,3fe0000000000000,401d000000000000,bfc0000000000000,3fd5555555555555|3ff0000000000000,bff0000000000000,4000000000000000,3fe0000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dc008000000000000,D3fe0000000000000,D401d000000000000,Dbfc0000000000000,D3fd5555555555555}",
+    "VD{D3ff0000000000000,Dbff0000000000000,D4000000000000000,D3fe0000000000000}",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:c008000000000000,3fe0000000000000,401d000000000000,bfc0000000000000,3fd5555555555555|3ff0000000000000,bff0000000000000,4000000000000000,3fe0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dc008000000000000,D3fe0000000000000,D401d000000000000,Dbfc0000000000000,D3fd5555555555555}",
+    "VD{D3ff0000000000000,Dbff0000000000000,D4000000000000000,D3fe0000000000000}",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:c008000000000000,3fe0000000000000,401d000000000000,bfc0000000000000,3fd5555555555555|3ff0000000000000,bff0000000000000,4000000000000000,3fe0000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dc008000000000000,D3fe0000000000000,D401d000000000000,Dbfc0000000000000,D3fd5555555555555}",
+    "VD{D3ff0000000000000,Dbff0000000000000,D4000000000000000,D3fe0000000000000}",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:c008000000000000,3fe0000000000000,401d000000000000,bfc0000000000000,3fd5555555555555|3ff0000000000000,bff0000000000000,4000000000000000,3fe0000000000000",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{Dc008000000000000,D3fe0000000000000,D401d000000000000,Dbfc0000000000000,D3fd5555555555555}",
+    "VD{D3ff0000000000000,Dbff0000000000000,D4000000000000000,D3fe0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.degree()I",
+   "args": [
+    "Xn:c008000000000000,3fe0000000000000,401d000000000000,bfc0000000000000,3fd5555555555555|3ff0000000000000,bff0000000000000,4000000000000000,3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D",
+   "args": [
+    "Xn:c008000000000000,3fe0000000000000,401d000000000000,bfc0000000000000,3fd5555555555555|3ff0000000000000,bff0000000000000,4000000000000000,3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+   "args": [
+    "Xn:c008000000000000,3fe0000000000000,401d000000000000,bfc0000000000000,3fd5555555555555|3ff0000000000000,bff0000000000000,4000000000000000,3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xn:c008000000000000,3fe0000000000000,401d000000000000,bfc0000000000000,3fd5555555555555|3ff0000000000000,bff0000000000000,4000000000000000,3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xm:c008000000000000,3fe0000000000000,401d000000000000,bfc0000000000000,3fd5555555555555|3ff0000000000000,bff0000000000000,4000000000000000,3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D0000000000000000,D0000000000000000}",
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,0000000000000000,0000000000000000|3ff0000000000000,3ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D0000000000000000,D0000000000000000}",
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,0000000000000000,0000000000000000|3ff0000000000000,3ff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D0000000000000000,D0000000000000000}",
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,0000000000000000,0000000000000000|3ff0000000000000,3ff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D0000000000000000,D0000000000000000}",
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,0000000000000000,0000000000000000|3ff0000000000000,3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D0000000000000000,D0000000000000000}",
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,0000000000000000,0000000000000000|3ff0000000000000,3ff0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D0000000000000000,D0000000000000000}",
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,0000000000000000,0000000000000000|3ff0000000000000,3ff0000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D0000000000000000,D0000000000000000}",
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,0000000000000000,0000000000000000|3ff0000000000000,3ff0000000000000",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D0000000000000000,D0000000000000000}",
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,0000000000000000,0000000000000000|3ff0000000000000,3ff0000000000000",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D0000000000000000,D0000000000000000}",
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,0000000000000000,0000000000000000|3ff0000000000000,3ff0000000000000",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D0000000000000000,D0000000000000000}",
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,0000000000000000,0000000000000000|3ff0000000000000,3ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D0000000000000000,D0000000000000000}",
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,0000000000000000,0000000000000000|3ff0000000000000,3ff0000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D0000000000000000,D0000000000000000}",
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,0000000000000000,0000000000000000|3ff0000000000000,3ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D0000000000000000,D0000000000000000}",
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,0000000000000000,0000000000000000|3ff0000000000000,3ff0000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D0000000000000000,D0000000000000000}",
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3ff0000000000000,0000000000000000,0000000000000000|3ff0000000000000,3ff0000000000000",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{D3ff0000000000000,D0000000000000000,D0000000000000000}",
+    "VD{D3ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.degree()I",
+   "args": [
+    "Xn:3ff0000000000000,0000000000000000,0000000000000000|3ff0000000000000,3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D",
+   "args": [
+    "Xn:3ff0000000000000,0000000000000000,0000000000000000|3ff0000000000000,3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+   "args": [
+    "Xn:3ff0000000000000,0000000000000000,0000000000000000|3ff0000000000000,3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xn:3ff0000000000000,0000000000000000,0000000000000000|3ff0000000000000,3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xm:3ff0000000000000,0000000000000000,0000000000000000|3ff0000000000000,3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000001}",
+    "VD{D0000000000000001}",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000001|0000000000000001",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000001}",
+    "VD{D0000000000000001}",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000001|0000000000000001",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000001}",
+    "VD{D0000000000000001}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000001|0000000000000001",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000001}",
+    "VD{D0000000000000001}",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000001|0000000000000001",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000001}",
+    "VD{D0000000000000001}",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000001|0000000000000001",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000001}",
+    "VD{D0000000000000001}",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000001|0000000000000001",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000001}",
+    "VD{D0000000000000001}",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000001|0000000000000001",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000001}",
+    "VD{D0000000000000001}",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000001|0000000000000001",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000001}",
+    "VD{D0000000000000001}",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000001|0000000000000001",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000001}",
+    "VD{D0000000000000001}",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000001|0000000000000001",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000001}",
+    "VD{D0000000000000001}",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000001|0000000000000001",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000001}",
+    "VD{D0000000000000001}",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000001|0000000000000001",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000001}",
+    "VD{D0000000000000001}",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000001|0000000000000001",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000001}",
+    "VD{D0000000000000001}",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000001|0000000000000001",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{D0000000000000001,D0000000000000001}",
+    "VD{D0000000000000001}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.degree()I",
+   "args": [
+    "Xn:0000000000000001,0000000000000001|0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D",
+   "args": [
+    "Xn:0000000000000001,0000000000000001|0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+   "args": [
+    "Xn:0000000000000001,0000000000000001|0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xn:0000000000000001,0000000000000001|0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xm:0000000000000001,0000000000000001|0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,D6974e718d7d7625a,D3ff0000000000000}",
+    "VD{D16687e92154ef7ac,D96687e92154ef7ac}",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,6974e718d7d7625a,3ff0000000000000|16687e92154ef7ac,96687e92154ef7ac",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,D6974e718d7d7625a,D3ff0000000000000}",
+    "VD{D16687e92154ef7ac,D96687e92154ef7ac}",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,6974e718d7d7625a,3ff0000000000000|16687e92154ef7ac,96687e92154ef7ac",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,D6974e718d7d7625a,D3ff0000000000000}",
+    "VD{D16687e92154ef7ac,D96687e92154ef7ac}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,6974e718d7d7625a,3ff0000000000000|16687e92154ef7ac,96687e92154ef7ac",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,D6974e718d7d7625a,D3ff0000000000000}",
+    "VD{D16687e92154ef7ac,D96687e92154ef7ac}",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,6974e718d7d7625a,3ff0000000000000|16687e92154ef7ac,96687e92154ef7ac",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,D6974e718d7d7625a,D3ff0000000000000}",
+    "VD{D16687e92154ef7ac,D96687e92154ef7ac}",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,6974e718d7d7625a,3ff0000000000000|16687e92154ef7ac,96687e92154ef7ac",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,D6974e718d7d7625a,D3ff0000000000000}",
+    "VD{D16687e92154ef7ac,D96687e92154ef7ac}",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,6974e718d7d7625a,3ff0000000000000|16687e92154ef7ac,96687e92154ef7ac",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,D6974e718d7d7625a,D3ff0000000000000}",
+    "VD{D16687e92154ef7ac,D96687e92154ef7ac}",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,6974e718d7d7625a,3ff0000000000000|16687e92154ef7ac,96687e92154ef7ac",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,D6974e718d7d7625a,D3ff0000000000000}",
+    "VD{D16687e92154ef7ac,D96687e92154ef7ac}",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,6974e718d7d7625a,3ff0000000000000|16687e92154ef7ac,96687e92154ef7ac",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,D6974e718d7d7625a,D3ff0000000000000}",
+    "VD{D16687e92154ef7ac,D96687e92154ef7ac}",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,6974e718d7d7625a,3ff0000000000000|16687e92154ef7ac,96687e92154ef7ac",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,D6974e718d7d7625a,D3ff0000000000000}",
+    "VD{D16687e92154ef7ac,D96687e92154ef7ac}",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,6974e718d7d7625a,3ff0000000000000|16687e92154ef7ac,96687e92154ef7ac",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,D6974e718d7d7625a,D3ff0000000000000}",
+    "VD{D16687e92154ef7ac,D96687e92154ef7ac}",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,6974e718d7d7625a,3ff0000000000000|16687e92154ef7ac,96687e92154ef7ac",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,D6974e718d7d7625a,D3ff0000000000000}",
+    "VD{D16687e92154ef7ac,D96687e92154ef7ac}",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,6974e718d7d7625a,3ff0000000000000|16687e92154ef7ac,96687e92154ef7ac",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,D6974e718d7d7625a,D3ff0000000000000}",
+    "VD{D16687e92154ef7ac,D96687e92154ef7ac}",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,6974e718d7d7625a,3ff0000000000000|16687e92154ef7ac,96687e92154ef7ac",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,D6974e718d7d7625a,D3ff0000000000000}",
+    "VD{D16687e92154ef7ac,D96687e92154ef7ac}",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,6974e718d7d7625a,3ff0000000000000|16687e92154ef7ac,96687e92154ef7ac",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{D16687e92154ef7ac,D6974e718d7d7625a,D3ff0000000000000}",
+    "VD{D16687e92154ef7ac,D96687e92154ef7ac}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.degree()I",
+   "args": [
+    "Xn:16687e92154ef7ac,6974e718d7d7625a,3ff0000000000000|16687e92154ef7ac,96687e92154ef7ac"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D",
+   "args": [
+    "Xn:16687e92154ef7ac,6974e718d7d7625a,3ff0000000000000|16687e92154ef7ac,96687e92154ef7ac"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+   "args": [
+    "Xn:16687e92154ef7ac,6974e718d7d7625a,3ff0000000000000|16687e92154ef7ac,96687e92154ef7ac"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xn:16687e92154ef7ac,6974e718d7d7625a,3ff0000000000000|16687e92154ef7ac,96687e92154ef7ac"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xm:16687e92154ef7ac,6974e718d7d7625a,3ff0000000000000|16687e92154ef7ac,96687e92154ef7ac"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3fe0000000000000,D7ff8000000000000}",
+    "VD{Dc008000000000000}",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3fe0000000000000,7ff8000000000000|c008000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3fe0000000000000,D7ff8000000000000}",
+    "VD{Dc008000000000000}",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3fe0000000000000,7ff8000000000000|c008000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3fe0000000000000,D7ff8000000000000}",
+    "VD{Dc008000000000000}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3fe0000000000000,7ff8000000000000|c008000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3fe0000000000000,D7ff8000000000000}",
+    "VD{Dc008000000000000}",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3fe0000000000000,7ff8000000000000|c008000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3fe0000000000000,D7ff8000000000000}",
+    "VD{Dc008000000000000}",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3fe0000000000000,7ff8000000000000|c008000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3fe0000000000000,D7ff8000000000000}",
+    "VD{Dc008000000000000}",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3fe0000000000000,7ff8000000000000|c008000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3fe0000000000000,D7ff8000000000000}",
+    "VD{Dc008000000000000}",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3fe0000000000000,7ff8000000000000|c008000000000000",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3fe0000000000000,D7ff8000000000000}",
+    "VD{Dc008000000000000}",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3fe0000000000000,7ff8000000000000|c008000000000000",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3fe0000000000000,D7ff8000000000000}",
+    "VD{Dc008000000000000}",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3fe0000000000000,7ff8000000000000|c008000000000000",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3fe0000000000000,D7ff8000000000000}",
+    "VD{Dc008000000000000}",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3fe0000000000000,7ff8000000000000|c008000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3fe0000000000000,D7ff8000000000000}",
+    "VD{Dc008000000000000}",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3fe0000000000000,7ff8000000000000|c008000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3fe0000000000000,D7ff8000000000000}",
+    "VD{Dc008000000000000}",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3fe0000000000000,7ff8000000000000|c008000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3fe0000000000000,D7ff8000000000000}",
+    "VD{Dc008000000000000}",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3fe0000000000000,7ff8000000000000|c008000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3fe0000000000000,D7ff8000000000000}",
+    "VD{Dc008000000000000}",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:3fe0000000000000,7ff8000000000000|c008000000000000",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{D3fe0000000000000,D7ff8000000000000}",
+    "VD{Dc008000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.degree()I",
+   "args": [
+    "Xn:3fe0000000000000,7ff8000000000000|c008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D",
+   "args": [
+    "Xn:3fe0000000000000,7ff8000000000000|c008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+   "args": [
+    "Xn:3fe0000000000000,7ff8000000000000|c008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xn:3fe0000000000000,7ff8000000000000|c008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xm:3fe0000000000000,7ff8000000000000|c008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,Dc008000000000000,D7ff0000000000000,Dffe1ccf385ebc8a0,Dc008000000000000,D0000000000000001}",
+    "VD{D8000000000000000,D0000000000000001,D4000000000000000,D0000000000000000,Dbfc0000000000000}",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,c008000000000000,7ff0000000000000,ffe1ccf385ebc8a0,c008000000000000,0000000000000001|8000000000000000,0000000000000001,4000000000000000,0000000000000000,bfc0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,Dc008000000000000,D7ff0000000000000,Dffe1ccf385ebc8a0,Dc008000000000000,D0000000000000001}",
+    "VD{D8000000000000000,D0000000000000001,D4000000000000000,D0000000000000000,Dbfc0000000000000}",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,c008000000000000,7ff0000000000000,ffe1ccf385ebc8a0,c008000000000000,0000000000000001|8000000000000000,0000000000000001,4000000000000000,0000000000000000,bfc0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,Dc008000000000000,D7ff0000000000000,Dffe1ccf385ebc8a0,Dc008000000000000,D0000000000000001}",
+    "VD{D8000000000000000,D0000000000000001,D4000000000000000,D0000000000000000,Dbfc0000000000000}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,c008000000000000,7ff0000000000000,ffe1ccf385ebc8a0,c008000000000000,0000000000000001|8000000000000000,0000000000000001,4000000000000000,0000000000000000,bfc0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,Dc008000000000000,D7ff0000000000000,Dffe1ccf385ebc8a0,Dc008000000000000,D0000000000000001}",
+    "VD{D8000000000000000,D0000000000000001,D4000000000000000,D0000000000000000,Dbfc0000000000000}",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,c008000000000000,7ff0000000000000,ffe1ccf385ebc8a0,c008000000000000,0000000000000001|8000000000000000,0000000000000001,4000000000000000,0000000000000000,bfc0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,Dc008000000000000,D7ff0000000000000,Dffe1ccf385ebc8a0,Dc008000000000000,D0000000000000001}",
+    "VD{D8000000000000000,D0000000000000001,D4000000000000000,D0000000000000000,Dbfc0000000000000}",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,c008000000000000,7ff0000000000000,ffe1ccf385ebc8a0,c008000000000000,0000000000000001|8000000000000000,0000000000000001,4000000000000000,0000000000000000,bfc0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,Dc008000000000000,D7ff0000000000000,Dffe1ccf385ebc8a0,Dc008000000000000,D0000000000000001}",
+    "VD{D8000000000000000,D0000000000000001,D4000000000000000,D0000000000000000,Dbfc0000000000000}",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,c008000000000000,7ff0000000000000,ffe1ccf385ebc8a0,c008000000000000,0000000000000001|8000000000000000,0000000000000001,4000000000000000,0000000000000000,bfc0000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,Dc008000000000000,D7ff0000000000000,Dffe1ccf385ebc8a0,Dc008000000000000,D0000000000000001}",
+    "VD{D8000000000000000,D0000000000000001,D4000000000000000,D0000000000000000,Dbfc0000000000000}",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,c008000000000000,7ff0000000000000,ffe1ccf385ebc8a0,c008000000000000,0000000000000001|8000000000000000,0000000000000001,4000000000000000,0000000000000000,bfc0000000000000",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,Dc008000000000000,D7ff0000000000000,Dffe1ccf385ebc8a0,Dc008000000000000,D0000000000000001}",
+    "VD{D8000000000000000,D0000000000000001,D4000000000000000,D0000000000000000,Dbfc0000000000000}",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,c008000000000000,7ff0000000000000,ffe1ccf385ebc8a0,c008000000000000,0000000000000001|8000000000000000,0000000000000001,4000000000000000,0000000000000000,bfc0000000000000",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,Dc008000000000000,D7ff0000000000000,Dffe1ccf385ebc8a0,Dc008000000000000,D0000000000000001}",
+    "VD{D8000000000000000,D0000000000000001,D4000000000000000,D0000000000000000,Dbfc0000000000000}",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,c008000000000000,7ff0000000000000,ffe1ccf385ebc8a0,c008000000000000,0000000000000001|8000000000000000,0000000000000001,4000000000000000,0000000000000000,bfc0000000000000",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,Dc008000000000000,D7ff0000000000000,Dffe1ccf385ebc8a0,Dc008000000000000,D0000000000000001}",
+    "VD{D8000000000000000,D0000000000000001,D4000000000000000,D0000000000000000,Dbfc0000000000000}",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,c008000000000000,7ff0000000000000,ffe1ccf385ebc8a0,c008000000000000,0000000000000001|8000000000000000,0000000000000001,4000000000000000,0000000000000000,bfc0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,Dc008000000000000,D7ff0000000000000,Dffe1ccf385ebc8a0,Dc008000000000000,D0000000000000001}",
+    "VD{D8000000000000000,D0000000000000001,D4000000000000000,D0000000000000000,Dbfc0000000000000}",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,c008000000000000,7ff0000000000000,ffe1ccf385ebc8a0,c008000000000000,0000000000000001|8000000000000000,0000000000000001,4000000000000000,0000000000000000,bfc0000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,Dc008000000000000,D7ff0000000000000,Dffe1ccf385ebc8a0,Dc008000000000000,D0000000000000001}",
+    "VD{D8000000000000000,D0000000000000001,D4000000000000000,D0000000000000000,Dbfc0000000000000}",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,c008000000000000,7ff0000000000000,ffe1ccf385ebc8a0,c008000000000000,0000000000000001|8000000000000000,0000000000000001,4000000000000000,0000000000000000,bfc0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,Dc008000000000000,D7ff0000000000000,Dffe1ccf385ebc8a0,Dc008000000000000,D0000000000000001}",
+    "VD{D8000000000000000,D0000000000000001,D4000000000000000,D0000000000000000,Dbfc0000000000000}",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,c008000000000000,7ff0000000000000,ffe1ccf385ebc8a0,c008000000000000,0000000000000001|8000000000000000,0000000000000001,4000000000000000,0000000000000000,bfc0000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D16687e92154ef7ac,Dc008000000000000,D7ff0000000000000,Dffe1ccf385ebc8a0,Dc008000000000000,D0000000000000001}",
+    "VD{D8000000000000000,D0000000000000001,D4000000000000000,D0000000000000000,Dbfc0000000000000}",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:16687e92154ef7ac,c008000000000000,7ff0000000000000,ffe1ccf385ebc8a0,c008000000000000,0000000000000001|8000000000000000,0000000000000001,4000000000000000,0000000000000000,bfc0000000000000",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{D16687e92154ef7ac,Dc008000000000000,D7ff0000000000000,Dffe1ccf385ebc8a0,Dc008000000000000,D0000000000000001}",
+    "VD{D8000000000000000,D0000000000000001,D4000000000000000,D0000000000000000,Dbfc0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.degree()I",
+   "args": [
+    "Xn:16687e92154ef7ac,c008000000000000,7ff0000000000000,ffe1ccf385ebc8a0,c008000000000000,0000000000000001|8000000000000000,0000000000000001,4000000000000000,0000000000000000,bfc0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D",
+   "args": [
+    "Xn:16687e92154ef7ac,c008000000000000,7ff0000000000000,ffe1ccf385ebc8a0,c008000000000000,0000000000000001|8000000000000000,0000000000000001,4000000000000000,0000000000000000,bfc0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+   "args": [
+    "Xn:16687e92154ef7ac,c008000000000000,7ff0000000000000,ffe1ccf385ebc8a0,c008000000000000,0000000000000001|8000000000000000,0000000000000001,4000000000000000,0000000000000000,bfc0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xn:16687e92154ef7ac,c008000000000000,7ff0000000000000,ffe1ccf385ebc8a0,c008000000000000,0000000000000001|8000000000000000,0000000000000001,4000000000000000,0000000000000000,bfc0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xm:16687e92154ef7ac,c008000000000000,7ff0000000000000,ffe1ccf385ebc8a0,c008000000000000,0000000000000001|8000000000000000,0000000000000001,4000000000000000,0000000000000000,bfc0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff0000000000000,D401d000000000000,D3fd5555555555555,D4000000000000000,Dfff0000000000000}",
+    "VD{Dc008000000000000,D0000000000000001,Dbff0000000000000,D7ff0000000000000}",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff0000000000000,401d000000000000,3fd5555555555555,4000000000000000,fff0000000000000|c008000000000000,0000000000000001,bff0000000000000,7ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff0000000000000,D401d000000000000,D3fd5555555555555,D4000000000000000,Dfff0000000000000}",
+    "VD{Dc008000000000000,D0000000000000001,Dbff0000000000000,D7ff0000000000000}",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff0000000000000,401d000000000000,3fd5555555555555,4000000000000000,fff0000000000000|c008000000000000,0000000000000001,bff0000000000000,7ff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff0000000000000,D401d000000000000,D3fd5555555555555,D4000000000000000,Dfff0000000000000}",
+    "VD{Dc008000000000000,D0000000000000001,Dbff0000000000000,D7ff0000000000000}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff0000000000000,401d000000000000,3fd5555555555555,4000000000000000,fff0000000000000|c008000000000000,0000000000000001,bff0000000000000,7ff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff0000000000000,D401d000000000000,D3fd5555555555555,D4000000000000000,Dfff0000000000000}",
+    "VD{Dc008000000000000,D0000000000000001,Dbff0000000000000,D7ff0000000000000}",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff0000000000000,401d000000000000,3fd5555555555555,4000000000000000,fff0000000000000|c008000000000000,0000000000000001,bff0000000000000,7ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff0000000000000,D401d000000000000,D3fd5555555555555,D4000000000000000,Dfff0000000000000}",
+    "VD{Dc008000000000000,D0000000000000001,Dbff0000000000000,D7ff0000000000000}",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff0000000000000,401d000000000000,3fd5555555555555,4000000000000000,fff0000000000000|c008000000000000,0000000000000001,bff0000000000000,7ff0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff0000000000000,D401d000000000000,D3fd5555555555555,D4000000000000000,Dfff0000000000000}",
+    "VD{Dc008000000000000,D0000000000000001,Dbff0000000000000,D7ff0000000000000}",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff0000000000000,401d000000000000,3fd5555555555555,4000000000000000,fff0000000000000|c008000000000000,0000000000000001,bff0000000000000,7ff0000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff0000000000000,D401d000000000000,D3fd5555555555555,D4000000000000000,Dfff0000000000000}",
+    "VD{Dc008000000000000,D0000000000000001,Dbff0000000000000,D7ff0000000000000}",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff0000000000000,401d000000000000,3fd5555555555555,4000000000000000,fff0000000000000|c008000000000000,0000000000000001,bff0000000000000,7ff0000000000000",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff0000000000000,D401d000000000000,D3fd5555555555555,D4000000000000000,Dfff0000000000000}",
+    "VD{Dc008000000000000,D0000000000000001,Dbff0000000000000,D7ff0000000000000}",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff0000000000000,401d000000000000,3fd5555555555555,4000000000000000,fff0000000000000|c008000000000000,0000000000000001,bff0000000000000,7ff0000000000000",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff0000000000000,D401d000000000000,D3fd5555555555555,D4000000000000000,Dfff0000000000000}",
+    "VD{Dc008000000000000,D0000000000000001,Dbff0000000000000,D7ff0000000000000}",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff0000000000000,401d000000000000,3fd5555555555555,4000000000000000,fff0000000000000|c008000000000000,0000000000000001,bff0000000000000,7ff0000000000000",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff0000000000000,D401d000000000000,D3fd5555555555555,D4000000000000000,Dfff0000000000000}",
+    "VD{Dc008000000000000,D0000000000000001,Dbff0000000000000,D7ff0000000000000}",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff0000000000000,401d000000000000,3fd5555555555555,4000000000000000,fff0000000000000|c008000000000000,0000000000000001,bff0000000000000,7ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff0000000000000,D401d000000000000,D3fd5555555555555,D4000000000000000,Dfff0000000000000}",
+    "VD{Dc008000000000000,D0000000000000001,Dbff0000000000000,D7ff0000000000000}",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff0000000000000,401d000000000000,3fd5555555555555,4000000000000000,fff0000000000000|c008000000000000,0000000000000001,bff0000000000000,7ff0000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff0000000000000,D401d000000000000,D3fd5555555555555,D4000000000000000,Dfff0000000000000}",
+    "VD{Dc008000000000000,D0000000000000001,Dbff0000000000000,D7ff0000000000000}",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff0000000000000,401d000000000000,3fd5555555555555,4000000000000000,fff0000000000000|c008000000000000,0000000000000001,bff0000000000000,7ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff0000000000000,D401d000000000000,D3fd5555555555555,D4000000000000000,Dfff0000000000000}",
+    "VD{Dc008000000000000,D0000000000000001,Dbff0000000000000,D7ff0000000000000}",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff0000000000000,401d000000000000,3fd5555555555555,4000000000000000,fff0000000000000|c008000000000000,0000000000000001,bff0000000000000,7ff0000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D7ff0000000000000,D401d000000000000,D3fd5555555555555,D4000000000000000,Dfff0000000000000}",
+    "VD{Dc008000000000000,D0000000000000001,Dbff0000000000000,D7ff0000000000000}",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:7ff0000000000000,401d000000000000,3fd5555555555555,4000000000000000,fff0000000000000|c008000000000000,0000000000000001,bff0000000000000,7ff0000000000000",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{D7ff0000000000000,D401d000000000000,D3fd5555555555555,D4000000000000000,Dfff0000000000000}",
+    "VD{Dc008000000000000,D0000000000000001,Dbff0000000000000,D7ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.degree()I",
+   "args": [
+    "Xn:7ff0000000000000,401d000000000000,3fd5555555555555,4000000000000000,fff0000000000000|c008000000000000,0000000000000001,bff0000000000000,7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D",
+   "args": [
+    "Xn:7ff0000000000000,401d000000000000,3fd5555555555555,4000000000000000,fff0000000000000|c008000000000000,0000000000000001,bff0000000000000,7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+   "args": [
+    "Xn:7ff0000000000000,401d000000000000,3fd5555555555555,4000000000000000,fff0000000000000|c008000000000000,0000000000000001,bff0000000000000,7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xn:7ff0000000000000,401d000000000000,3fd5555555555555,4000000000000000,fff0000000000000|c008000000000000,0000000000000001,bff0000000000000,7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xm:7ff0000000000000,401d000000000000,3fd5555555555555,4000000000000000,fff0000000000000|c008000000000000,0000000000000001,bff0000000000000,7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D16687e92154ef7ac,Dbfc0000000000000}",
+    "VD{Dc008000000000000,D7ff0000000000000}",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,16687e92154ef7ac,bfc0000000000000|c008000000000000,7ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D16687e92154ef7ac,Dbfc0000000000000}",
+    "VD{Dc008000000000000,D7ff0000000000000}",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,16687e92154ef7ac,bfc0000000000000|c008000000000000,7ff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D16687e92154ef7ac,Dbfc0000000000000}",
+    "VD{Dc008000000000000,D7ff0000000000000}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,16687e92154ef7ac,bfc0000000000000|c008000000000000,7ff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D16687e92154ef7ac,Dbfc0000000000000}",
+    "VD{Dc008000000000000,D7ff0000000000000}",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,16687e92154ef7ac,bfc0000000000000|c008000000000000,7ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D16687e92154ef7ac,Dbfc0000000000000}",
+    "VD{Dc008000000000000,D7ff0000000000000}",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,16687e92154ef7ac,bfc0000000000000|c008000000000000,7ff0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D16687e92154ef7ac,Dbfc0000000000000}",
+    "VD{Dc008000000000000,D7ff0000000000000}",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,16687e92154ef7ac,bfc0000000000000|c008000000000000,7ff0000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D16687e92154ef7ac,Dbfc0000000000000}",
+    "VD{Dc008000000000000,D7ff0000000000000}",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,16687e92154ef7ac,bfc0000000000000|c008000000000000,7ff0000000000000",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D16687e92154ef7ac,Dbfc0000000000000}",
+    "VD{Dc008000000000000,D7ff0000000000000}",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,16687e92154ef7ac,bfc0000000000000|c008000000000000,7ff0000000000000",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D16687e92154ef7ac,Dbfc0000000000000}",
+    "VD{Dc008000000000000,D7ff0000000000000}",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,16687e92154ef7ac,bfc0000000000000|c008000000000000,7ff0000000000000",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D16687e92154ef7ac,Dbfc0000000000000}",
+    "VD{Dc008000000000000,D7ff0000000000000}",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,16687e92154ef7ac,bfc0000000000000|c008000000000000,7ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D16687e92154ef7ac,Dbfc0000000000000}",
+    "VD{Dc008000000000000,D7ff0000000000000}",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,16687e92154ef7ac,bfc0000000000000|c008000000000000,7ff0000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D16687e92154ef7ac,Dbfc0000000000000}",
+    "VD{Dc008000000000000,D7ff0000000000000}",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,16687e92154ef7ac,bfc0000000000000|c008000000000000,7ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D16687e92154ef7ac,Dbfc0000000000000}",
+    "VD{Dc008000000000000,D7ff0000000000000}",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,16687e92154ef7ac,bfc0000000000000|c008000000000000,7ff0000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D16687e92154ef7ac,Dbfc0000000000000}",
+    "VD{Dc008000000000000,D7ff0000000000000}",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,16687e92154ef7ac,bfc0000000000000|c008000000000000,7ff0000000000000",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{D0000000000000001,D16687e92154ef7ac,Dbfc0000000000000}",
+    "VD{Dc008000000000000,D7ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.degree()I",
+   "args": [
+    "Xn:0000000000000001,16687e92154ef7ac,bfc0000000000000|c008000000000000,7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D",
+   "args": [
+    "Xn:0000000000000001,16687e92154ef7ac,bfc0000000000000|c008000000000000,7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+   "args": [
+    "Xn:0000000000000001,16687e92154ef7ac,bfc0000000000000|c008000000000000,7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xn:0000000000000001,16687e92154ef7ac,bfc0000000000000|c008000000000000,7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xm:0000000000000001,16687e92154ef7ac,bfc0000000000000|c008000000000000,7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000000}",
+    "VD{D4000000000000000}",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000000|4000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000000}",
+    "VD{D4000000000000000}",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000000|4000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000000}",
+    "VD{D4000000000000000}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000000|4000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000000}",
+    "VD{D4000000000000000}",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000000|4000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000000}",
+    "VD{D4000000000000000}",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000000|4000000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000000}",
+    "VD{D4000000000000000}",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000000|4000000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000000}",
+    "VD{D4000000000000000}",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000000|4000000000000000",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000000}",
+    "VD{D4000000000000000}",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000000|4000000000000000",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000000}",
+    "VD{D4000000000000000}",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000000|4000000000000000",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000000}",
+    "VD{D4000000000000000}",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000000|4000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000000}",
+    "VD{D4000000000000000}",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000000|4000000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000000}",
+    "VD{D4000000000000000}",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000000|4000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000000}",
+    "VD{D4000000000000000}",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000000|4000000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D0000000000000001,D0000000000000000}",
+    "VD{D4000000000000000}",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:0000000000000001,0000000000000000|4000000000000000",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{D0000000000000001,D0000000000000000}",
+    "VD{D4000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.degree()I",
+   "args": [
+    "Xn:0000000000000001,0000000000000000|4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D",
+   "args": [
+    "Xn:0000000000000001,0000000000000000|4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+   "args": [
+    "Xn:0000000000000001,0000000000000000|4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xn:0000000000000001,0000000000000000|4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xm:0000000000000001,0000000000000000|4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D401d000000000000,Dfff0000000000000,Dfff0000000000000,D0000000000000000}",
+    "VD{D4000000000000000,D0000000000000000,D7fe1ccf385ebc8a0}",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:401d000000000000,fff0000000000000,fff0000000000000,0000000000000000|4000000000000000,0000000000000000,7fe1ccf385ebc8a0",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D401d000000000000,Dfff0000000000000,Dfff0000000000000,D0000000000000000}",
+    "VD{D4000000000000000,D0000000000000000,D7fe1ccf385ebc8a0}",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:401d000000000000,fff0000000000000,fff0000000000000,0000000000000000|4000000000000000,0000000000000000,7fe1ccf385ebc8a0",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D401d000000000000,Dfff0000000000000,Dfff0000000000000,D0000000000000000}",
+    "VD{D4000000000000000,D0000000000000000,D7fe1ccf385ebc8a0}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:401d000000000000,fff0000000000000,fff0000000000000,0000000000000000|4000000000000000,0000000000000000,7fe1ccf385ebc8a0",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D401d000000000000,Dfff0000000000000,Dfff0000000000000,D0000000000000000}",
+    "VD{D4000000000000000,D0000000000000000,D7fe1ccf385ebc8a0}",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:401d000000000000,fff0000000000000,fff0000000000000,0000000000000000|4000000000000000,0000000000000000,7fe1ccf385ebc8a0",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D401d000000000000,Dfff0000000000000,Dfff0000000000000,D0000000000000000}",
+    "VD{D4000000000000000,D0000000000000000,D7fe1ccf385ebc8a0}",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:401d000000000000,fff0000000000000,fff0000000000000,0000000000000000|4000000000000000,0000000000000000,7fe1ccf385ebc8a0",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D401d000000000000,Dfff0000000000000,Dfff0000000000000,D0000000000000000}",
+    "VD{D4000000000000000,D0000000000000000,D7fe1ccf385ebc8a0}",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:401d000000000000,fff0000000000000,fff0000000000000,0000000000000000|4000000000000000,0000000000000000,7fe1ccf385ebc8a0",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D401d000000000000,Dfff0000000000000,Dfff0000000000000,D0000000000000000}",
+    "VD{D4000000000000000,D0000000000000000,D7fe1ccf385ebc8a0}",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:401d000000000000,fff0000000000000,fff0000000000000,0000000000000000|4000000000000000,0000000000000000,7fe1ccf385ebc8a0",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D401d000000000000,Dfff0000000000000,Dfff0000000000000,D0000000000000000}",
+    "VD{D4000000000000000,D0000000000000000,D7fe1ccf385ebc8a0}",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:401d000000000000,fff0000000000000,fff0000000000000,0000000000000000|4000000000000000,0000000000000000,7fe1ccf385ebc8a0",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D401d000000000000,Dfff0000000000000,Dfff0000000000000,D0000000000000000}",
+    "VD{D4000000000000000,D0000000000000000,D7fe1ccf385ebc8a0}",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:401d000000000000,fff0000000000000,fff0000000000000,0000000000000000|4000000000000000,0000000000000000,7fe1ccf385ebc8a0",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D401d000000000000,Dfff0000000000000,Dfff0000000000000,D0000000000000000}",
+    "VD{D4000000000000000,D0000000000000000,D7fe1ccf385ebc8a0}",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:401d000000000000,fff0000000000000,fff0000000000000,0000000000000000|4000000000000000,0000000000000000,7fe1ccf385ebc8a0",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D401d000000000000,Dfff0000000000000,Dfff0000000000000,D0000000000000000}",
+    "VD{D4000000000000000,D0000000000000000,D7fe1ccf385ebc8a0}",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:401d000000000000,fff0000000000000,fff0000000000000,0000000000000000|4000000000000000,0000000000000000,7fe1ccf385ebc8a0",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D401d000000000000,Dfff0000000000000,Dfff0000000000000,D0000000000000000}",
+    "VD{D4000000000000000,D0000000000000000,D7fe1ccf385ebc8a0}",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:401d000000000000,fff0000000000000,fff0000000000000,0000000000000000|4000000000000000,0000000000000000,7fe1ccf385ebc8a0",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D401d000000000000,Dfff0000000000000,Dfff0000000000000,D0000000000000000}",
+    "VD{D4000000000000000,D0000000000000000,D7fe1ccf385ebc8a0}",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:401d000000000000,fff0000000000000,fff0000000000000,0000000000000000|4000000000000000,0000000000000000,7fe1ccf385ebc8a0",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D401d000000000000,Dfff0000000000000,Dfff0000000000000,D0000000000000000}",
+    "VD{D4000000000000000,D0000000000000000,D7fe1ccf385ebc8a0}",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:401d000000000000,fff0000000000000,fff0000000000000,0000000000000000|4000000000000000,0000000000000000,7fe1ccf385ebc8a0",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{D401d000000000000,Dfff0000000000000,Dfff0000000000000,D0000000000000000}",
+    "VD{D4000000000000000,D0000000000000000,D7fe1ccf385ebc8a0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.degree()I",
+   "args": [
+    "Xn:401d000000000000,fff0000000000000,fff0000000000000,0000000000000000|4000000000000000,0000000000000000,7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D",
+   "args": [
+    "Xn:401d000000000000,fff0000000000000,fff0000000000000,0000000000000000|4000000000000000,0000000000000000,7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+   "args": [
+    "Xn:401d000000000000,fff0000000000000,fff0000000000000,0000000000000000|4000000000000000,0000000000000000,7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xn:401d000000000000,fff0000000000000,fff0000000000000,0000000000000000|4000000000000000,0000000000000000,7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xm:401d000000000000,fff0000000000000,fff0000000000000,0000000000000000|4000000000000000,0000000000000000,7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D8000000000000000,D4000000000000000,D3fe0000000000000,Dc008000000000000,D0000000000000000}",
+    "VD{D3fe0000000000000,D7ff8000000000000,D3fe0000000000000,Dbfc0000000000000}",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:8000000000000000,4000000000000000,3fe0000000000000,c008000000000000,0000000000000000|3fe0000000000000,7ff8000000000000,3fe0000000000000,bfc0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D8000000000000000,D4000000000000000,D3fe0000000000000,Dc008000000000000,D0000000000000000}",
+    "VD{D3fe0000000000000,D7ff8000000000000,D3fe0000000000000,Dbfc0000000000000}",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:8000000000000000,4000000000000000,3fe0000000000000,c008000000000000,0000000000000000|3fe0000000000000,7ff8000000000000,3fe0000000000000,bfc0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D8000000000000000,D4000000000000000,D3fe0000000000000,Dc008000000000000,D0000000000000000}",
+    "VD{D3fe0000000000000,D7ff8000000000000,D3fe0000000000000,Dbfc0000000000000}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:8000000000000000,4000000000000000,3fe0000000000000,c008000000000000,0000000000000000|3fe0000000000000,7ff8000000000000,3fe0000000000000,bfc0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D8000000000000000,D4000000000000000,D3fe0000000000000,Dc008000000000000,D0000000000000000}",
+    "VD{D3fe0000000000000,D7ff8000000000000,D3fe0000000000000,Dbfc0000000000000}",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:8000000000000000,4000000000000000,3fe0000000000000,c008000000000000,0000000000000000|3fe0000000000000,7ff8000000000000,3fe0000000000000,bfc0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D8000000000000000,D4000000000000000,D3fe0000000000000,Dc008000000000000,D0000000000000000}",
+    "VD{D3fe0000000000000,D7ff8000000000000,D3fe0000000000000,Dbfc0000000000000}",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:8000000000000000,4000000000000000,3fe0000000000000,c008000000000000,0000000000000000|3fe0000000000000,7ff8000000000000,3fe0000000000000,bfc0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D8000000000000000,D4000000000000000,D3fe0000000000000,Dc008000000000000,D0000000000000000}",
+    "VD{D3fe0000000000000,D7ff8000000000000,D3fe0000000000000,Dbfc0000000000000}",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:8000000000000000,4000000000000000,3fe0000000000000,c008000000000000,0000000000000000|3fe0000000000000,7ff8000000000000,3fe0000000000000,bfc0000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D8000000000000000,D4000000000000000,D3fe0000000000000,Dc008000000000000,D0000000000000000}",
+    "VD{D3fe0000000000000,D7ff8000000000000,D3fe0000000000000,Dbfc0000000000000}",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:8000000000000000,4000000000000000,3fe0000000000000,c008000000000000,0000000000000000|3fe0000000000000,7ff8000000000000,3fe0000000000000,bfc0000000000000",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D8000000000000000,D4000000000000000,D3fe0000000000000,Dc008000000000000,D0000000000000000}",
+    "VD{D3fe0000000000000,D7ff8000000000000,D3fe0000000000000,Dbfc0000000000000}",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:8000000000000000,4000000000000000,3fe0000000000000,c008000000000000,0000000000000000|3fe0000000000000,7ff8000000000000,3fe0000000000000,bfc0000000000000",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D8000000000000000,D4000000000000000,D3fe0000000000000,Dc008000000000000,D0000000000000000}",
+    "VD{D3fe0000000000000,D7ff8000000000000,D3fe0000000000000,Dbfc0000000000000}",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:8000000000000000,4000000000000000,3fe0000000000000,c008000000000000,0000000000000000|3fe0000000000000,7ff8000000000000,3fe0000000000000,bfc0000000000000",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D8000000000000000,D4000000000000000,D3fe0000000000000,Dc008000000000000,D0000000000000000}",
+    "VD{D3fe0000000000000,D7ff8000000000000,D3fe0000000000000,Dbfc0000000000000}",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:8000000000000000,4000000000000000,3fe0000000000000,c008000000000000,0000000000000000|3fe0000000000000,7ff8000000000000,3fe0000000000000,bfc0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D8000000000000000,D4000000000000000,D3fe0000000000000,Dc008000000000000,D0000000000000000}",
+    "VD{D3fe0000000000000,D7ff8000000000000,D3fe0000000000000,Dbfc0000000000000}",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:8000000000000000,4000000000000000,3fe0000000000000,c008000000000000,0000000000000000|3fe0000000000000,7ff8000000000000,3fe0000000000000,bfc0000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D8000000000000000,D4000000000000000,D3fe0000000000000,Dc008000000000000,D0000000000000000}",
+    "VD{D3fe0000000000000,D7ff8000000000000,D3fe0000000000000,Dbfc0000000000000}",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:8000000000000000,4000000000000000,3fe0000000000000,c008000000000000,0000000000000000|3fe0000000000000,7ff8000000000000,3fe0000000000000,bfc0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D8000000000000000,D4000000000000000,D3fe0000000000000,Dc008000000000000,D0000000000000000}",
+    "VD{D3fe0000000000000,D7ff8000000000000,D3fe0000000000000,Dbfc0000000000000}",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:8000000000000000,4000000000000000,3fe0000000000000,c008000000000000,0000000000000000|3fe0000000000000,7ff8000000000000,3fe0000000000000,bfc0000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D8000000000000000,D4000000000000000,D3fe0000000000000,Dc008000000000000,D0000000000000000}",
+    "VD{D3fe0000000000000,D7ff8000000000000,D3fe0000000000000,Dbfc0000000000000}",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:8000000000000000,4000000000000000,3fe0000000000000,c008000000000000,0000000000000000|3fe0000000000000,7ff8000000000000,3fe0000000000000,bfc0000000000000",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{D8000000000000000,D4000000000000000,D3fe0000000000000,Dc008000000000000,D0000000000000000}",
+    "VD{D3fe0000000000000,D7ff8000000000000,D3fe0000000000000,Dbfc0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.degree()I",
+   "args": [
+    "Xn:8000000000000000,4000000000000000,3fe0000000000000,c008000000000000,0000000000000000|3fe0000000000000,7ff8000000000000,3fe0000000000000,bfc0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D",
+   "args": [
+    "Xn:8000000000000000,4000000000000000,3fe0000000000000,c008000000000000,0000000000000000|3fe0000000000000,7ff8000000000000,3fe0000000000000,bfc0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+   "args": [
+    "Xn:8000000000000000,4000000000000000,3fe0000000000000,c008000000000000,0000000000000000|3fe0000000000000,7ff8000000000000,3fe0000000000000,bfc0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xn:8000000000000000,4000000000000000,3fe0000000000000,c008000000000000,0000000000000000|3fe0000000000000,7ff8000000000000,3fe0000000000000,bfc0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xm:8000000000000000,4000000000000000,3fe0000000000000,c008000000000000,0000000000000000|3fe0000000000000,7ff8000000000000,3fe0000000000000,bfc0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dbff0000000000000,D0000000000000000,Dc008000000000000,D3fd5555555555555,D3fe0000000000000,D3fe0000000000000}",
+    "VD{Dc008000000000000,D0000000000000000,Dfff0000000000000,D7ff8000000000000,D7ff8000000000000}",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:bff0000000000000,0000000000000000,c008000000000000,3fd5555555555555,3fe0000000000000,3fe0000000000000|c008000000000000,0000000000000000,fff0000000000000,7ff8000000000000,7ff8000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dbff0000000000000,D0000000000000000,Dc008000000000000,D3fd5555555555555,D3fe0000000000000,D3fe0000000000000}",
+    "VD{Dc008000000000000,D0000000000000000,Dfff0000000000000,D7ff8000000000000,D7ff8000000000000}",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:bff0000000000000,0000000000000000,c008000000000000,3fd5555555555555,3fe0000000000000,3fe0000000000000|c008000000000000,0000000000000000,fff0000000000000,7ff8000000000000,7ff8000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dbff0000000000000,D0000000000000000,Dc008000000000000,D3fd5555555555555,D3fe0000000000000,D3fe0000000000000}",
+    "VD{Dc008000000000000,D0000000000000000,Dfff0000000000000,D7ff8000000000000,D7ff8000000000000}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:bff0000000000000,0000000000000000,c008000000000000,3fd5555555555555,3fe0000000000000,3fe0000000000000|c008000000000000,0000000000000000,fff0000000000000,7ff8000000000000,7ff8000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dbff0000000000000,D0000000000000000,Dc008000000000000,D3fd5555555555555,D3fe0000000000000,D3fe0000000000000}",
+    "VD{Dc008000000000000,D0000000000000000,Dfff0000000000000,D7ff8000000000000,D7ff8000000000000}",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:bff0000000000000,0000000000000000,c008000000000000,3fd5555555555555,3fe0000000000000,3fe0000000000000|c008000000000000,0000000000000000,fff0000000000000,7ff8000000000000,7ff8000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dbff0000000000000,D0000000000000000,Dc008000000000000,D3fd5555555555555,D3fe0000000000000,D3fe0000000000000}",
+    "VD{Dc008000000000000,D0000000000000000,Dfff0000000000000,D7ff8000000000000,D7ff8000000000000}",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:bff0000000000000,0000000000000000,c008000000000000,3fd5555555555555,3fe0000000000000,3fe0000000000000|c008000000000000,0000000000000000,fff0000000000000,7ff8000000000000,7ff8000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dbff0000000000000,D0000000000000000,Dc008000000000000,D3fd5555555555555,D3fe0000000000000,D3fe0000000000000}",
+    "VD{Dc008000000000000,D0000000000000000,Dfff0000000000000,D7ff8000000000000,D7ff8000000000000}",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:bff0000000000000,0000000000000000,c008000000000000,3fd5555555555555,3fe0000000000000,3fe0000000000000|c008000000000000,0000000000000000,fff0000000000000,7ff8000000000000,7ff8000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dbff0000000000000,D0000000000000000,Dc008000000000000,D3fd5555555555555,D3fe0000000000000,D3fe0000000000000}",
+    "VD{Dc008000000000000,D0000000000000000,Dfff0000000000000,D7ff8000000000000,D7ff8000000000000}",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:bff0000000000000,0000000000000000,c008000000000000,3fd5555555555555,3fe0000000000000,3fe0000000000000|c008000000000000,0000000000000000,fff0000000000000,7ff8000000000000,7ff8000000000000",
+    "Dc004000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dbff0000000000000,D0000000000000000,Dc008000000000000,D3fd5555555555555,D3fe0000000000000,D3fe0000000000000}",
+    "VD{Dc008000000000000,D0000000000000000,Dfff0000000000000,D7ff8000000000000,D7ff8000000000000}",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:bff0000000000000,0000000000000000,c008000000000000,3fd5555555555555,3fe0000000000000,3fe0000000000000|c008000000000000,0000000000000000,fff0000000000000,7ff8000000000000,7ff8000000000000",
+    "D54b249ad2594c37d"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dbff0000000000000,D0000000000000000,Dc008000000000000,D3fd5555555555555,D3fe0000000000000,D3fe0000000000000}",
+    "VD{Dc008000000000000,D0000000000000000,Dfff0000000000000,D7ff8000000000000,D7ff8000000000000}",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:bff0000000000000,0000000000000000,c008000000000000,3fd5555555555555,3fe0000000000000,3fe0000000000000|c008000000000000,0000000000000000,fff0000000000000,7ff8000000000000,7ff8000000000000",
+    "De974e718d7d7625a"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dbff0000000000000,D0000000000000000,Dc008000000000000,D3fd5555555555555,D3fe0000000000000,D3fe0000000000000}",
+    "VD{Dc008000000000000,D0000000000000000,Dfff0000000000000,D7ff8000000000000,D7ff8000000000000}",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:bff0000000000000,0000000000000000,c008000000000000,3fd5555555555555,3fe0000000000000,3fe0000000000000|c008000000000000,0000000000000000,fff0000000000000,7ff8000000000000,7ff8000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dbff0000000000000,D0000000000000000,Dc008000000000000,D3fd5555555555555,D3fe0000000000000,D3fe0000000000000}",
+    "VD{Dc008000000000000,D0000000000000000,Dfff0000000000000,D7ff8000000000000,D7ff8000000000000}",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:bff0000000000000,0000000000000000,c008000000000000,3fd5555555555555,3fe0000000000000,3fe0000000000000|c008000000000000,0000000000000000,fff0000000000000,7ff8000000000000,7ff8000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dbff0000000000000,D0000000000000000,Dc008000000000000,D3fd5555555555555,D3fe0000000000000,D3fe0000000000000}",
+    "VD{Dc008000000000000,D0000000000000000,Dfff0000000000000,D7ff8000000000000,D7ff8000000000000}",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:bff0000000000000,0000000000000000,c008000000000000,3fd5555555555555,3fe0000000000000,3fe0000000000000|c008000000000000,0000000000000000,fff0000000000000,7ff8000000000000,7ff8000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dbff0000000000000,D0000000000000000,Dc008000000000000,D3fd5555555555555,D3fe0000000000000,D3fe0000000000000}",
+    "VD{Dc008000000000000,D0000000000000000,Dfff0000000000000,D7ff8000000000000,D7ff8000000000000}",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:bff0000000000000,0000000000000000,c008000000000000,3fd5555555555555,3fe0000000000000,3fe0000000000000|c008000000000000,0000000000000000,fff0000000000000,7ff8000000000000,7ff8000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{Dbff0000000000000,D0000000000000000,Dc008000000000000,D3fd5555555555555,D3fe0000000000000,D3fe0000000000000}",
+    "VD{Dc008000000000000,D0000000000000000,Dfff0000000000000,D7ff8000000000000,D7ff8000000000000}",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+   "args": [
+    "Xn:bff0000000000000,0000000000000000,c008000000000000,3fd5555555555555,3fe0000000000000,3fe0000000000000|c008000000000000,0000000000000000,fff0000000000000,7ff8000000000000,7ff8000000000000",
+    "D3fd5555555555555"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{Dbff0000000000000,D0000000000000000,Dc008000000000000,D3fd5555555555555,D3fe0000000000000,D3fe0000000000000}",
+    "VD{Dc008000000000000,D0000000000000000,Dfff0000000000000,D7ff8000000000000,D7ff8000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.degree()I",
+   "args": [
+    "Xn:bff0000000000000,0000000000000000,c008000000000000,3fd5555555555555,3fe0000000000000,3fe0000000000000|c008000000000000,0000000000000000,fff0000000000000,7ff8000000000000,7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D",
+   "args": [
+    "Xn:bff0000000000000,0000000000000000,c008000000000000,3fd5555555555555,3fe0000000000000,3fe0000000000000|c008000000000000,0000000000000000,fff0000000000000,7ff8000000000000,7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+   "args": [
+    "Xn:bff0000000000000,0000000000000000,c008000000000000,3fd5555555555555,3fe0000000000000,3fe0000000000000|c008000000000000,0000000000000000,fff0000000000000,7ff8000000000000,7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xn:bff0000000000000,0000000000000000,c008000000000000,3fd5555555555555,3fe0000000000000,3fe0000000000000|c008000000000000,0000000000000000,fff0000000000000,7ff8000000000000,7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+   "args": [
+    "Xm:bff0000000000000,0000000000000000,c008000000000000,3fd5555555555555,3fe0000000000000,3fe0000000000000|c008000000000000,0000000000000000,fff0000000000000,7ff8000000000000,7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "N",
+    "VD{D3ff0000000000000}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "N",
+    "VD{D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "N",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "N",
+    "N",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "N",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "N",
+    "VD{}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "N",
+    "VD{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{}",
+    "N",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{}",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{}",
+    "VD{}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{}",
+    "VD{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{}",
+    "VD{D3ff0000000000000}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{}",
+    "VD{D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000}",
+    "VD{}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{D3ff0000000000000}",
+    "VD{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "VD{}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "VD{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000}",
+    "VD{D3ff0000000000000}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{D3ff0000000000000}",
+    "VD{D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "VD{D3ff0000000000000}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "VD{D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+   "args": [
+    "VD{D3ff0000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+   "args": [
+    "VD{D3ff0000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}"
+   ]
+  }
+ ],
+ "entries": [],
+ "samples_per_entry": 0
+}

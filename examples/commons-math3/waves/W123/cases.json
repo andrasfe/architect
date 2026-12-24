@@ -1,0 +1,2537 @@
+{
+ "_doc": "Cases for R608-R609 (wave W123): LinearInterpolator.interpolate on 21 written-out data sets (signed zeros, tiny and huge spacings, infinite and NaN abscissae and values, overflowing slopes, repeated, decreasing and too few points, two lengths, empty) and 10 drawn with a fixed seed, and with a null array; PolynomialSplineFunction on 8 splines (an interior NaN knot, a knot at -0.0 or 0.0, NaN and overflowing coefficients, infinite end knots, constant segments) at 18 points (outside, on knots, between, zeros of both signs, both infinities, NaN, subnormals): value, isValidPoint, and getN, getKnots, getPolynomials and both derivatives.",
+ "domain": {
+  "doubles": [
+   "0.0"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{D0000000000000000,D3ff0000000000000}",
+    "VD{D0000000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{Dbff0000000000000,D0000000000000000,D3ff0000000000000}",
+    "VD{D3ff0000000000000,D0000000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{D8000000000000000,D3ff0000000000000}",
+    "VD{D4000000000000000,D4000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{D0000000000000000,D01a56e1fc2f8f359,D3ff0000000000000}",
+    "VD{D3ff0000000000000,Dbff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{D3ff0000000000000,D4000000000000000,D4010000000000000,D4020000000000000}",
+    "VD{D3ff0000000000000,D4010000000000000,D4030000000000000,D4050000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{Dffe1ccf385ebc8a0,D7fe1ccf385ebc8a0}",
+    "VD{D3ff0000000000000,D4000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{D0000000000000000,D3ff0000000000000}",
+    "VD{D7ff8000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{D0000000000000000,D3ff0000000000000}",
+    "VD{D7ff0000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{D0000000000000000,D3ff0000000000000,D4000000000000000}",
+    "VD{D7fe1ccf385ebc8a0,Dffe1ccf385ebc8a0,D7fe1ccf385ebc8a0}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{D0000000000000001,D0000000000000002}",
+    "VD{D0000000000000000,D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{Dfff0000000000000,D0000000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{D0000000000000000,D7ff0000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{D0000000000000000,D7ff8000000000000,D3ff0000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{D3ff0000000000000,D3ff0000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{D4000000000000000,D3ff0000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{D0000000000000000,D3ff0000000000000,D3ff0000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000,D4008000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{D0000000000000000,D8000000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{D0000000000000000}",
+    "VD{D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{}",
+    "VD{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{D0000000000000000,D3ff0000000000000}",
+    "VD{D3ff0000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{D0000000000000000,D3ff0000000000000,D4000000000000000}",
+    "VD{D3ff0000000000000,D4000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{Dc01295f8bd20cd59,D4015843a121289f6}",
+    "VD{D0000000000000000,D400c000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{Dc01b3a1d36a640c0,Dc00a97b31df7592c,Dc00a0b9b10c7dfe0,D401c2abbe484de44}",
+    "VD{D0000000000000000,D0000000000000000,D400e4a596bf9dac8,D400c000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{Dc023268b2a8a7e7b,Dc0204a1744aa102b,Dc01ca04132bccd02,Dbff0897c53eb24e0,D401734abdf10ea9a,D402037483e382d0a,D4020722e7e273752}",
+    "VD{D400c000000000000,D0000000000000000,D400c000000000000,D3fcbbce8603d4cc0,D400c000000000000,Dc0137f81ee024154,D3ffd92eeb6c53830}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{Dc022b9f1ecc3670c,Dc0197b9938bde17a,Dc00413980dcc7604,D400af48a5063d21c,D4014557770745b00,D40199d7eb6d37b20}",
+    "VD{D400c000000000000,D400c000000000000,D0000000000000000,D4001d95c629152de,D400c000000000000,D0000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{Dc0219c6719ce55be,Dc005d6694fbe50a6,Dbffe2b82fab85880,D3f94a2e13c940200,D4019ed6173176eb0,D401fb1249584e624,D4023e6f03425493e}",
+    "VD{Dc000fbdb4015027a,Dbff0000000000000,Dbff0000000000000,Dc00bb2f5fa14968e,Dbff36cf264f78d1c,Dbff0000000000000,D0000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{D40057ba284683ac0,D400d9838e97047e4,D4017e93e87853ddc,D40222fd7ac2bdd20}",
+    "VD{D0000000000000000,D0000000000000000,D0000000000000000,D4007a8a4cd5ba68c}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{D3fedd024a7895640,D40059d6a18158a88}",
+    "VD{D400c000000000000,Dc002ff2e2e713d24}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{Dc00a6d574fb7f41c,D401410b0a39daa74}",
+    "VD{Dbff0000000000000,D400eb5dd7fa1bdf8}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{D400ca5f7cae132f0,D40116adcdcb27cb0}",
+    "VD{Dbff0000000000000,D0000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{Dc010b454343d1982,Dc00f03884d13c468,Dc0020befb53fd054,D4015cbce452881e4,D401ada9ed3e480f4,D40208c83ba4797b4}",
+    "VD{D400c000000000000,Dbff0000000000000,D40082ea02de49868,Dbff0000000000000,D0000000000000000,Dbff812dabf0169ee}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "N",
+    "VD{D3ff0000000000000,D4000000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.interpolation.LinearInterpolator.interpolate([D[D)Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xli",
+    "VD{D3ff0000000000000,D4000000000000000}",
+    "N"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "Dc008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "Dc008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "Dc000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "Dc000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "Dbfe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "Dbfe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "D4008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "D4008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "D4010000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "D4010000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "D4014000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "D4014000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "D8000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000",
+    "D8000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getN()I",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getKnots()[D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getPolynomials()[Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.polynomialSplineDerivative()Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.derivative()Lorg/apache/commons/math3/analysis/UnivariateFunction;",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000|3ff0000000000000,4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "Dc008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "Dc008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "Dc000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "Dc000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "Dbfe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "Dbfe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "D4008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "D4008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "D4010000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "D4010000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "D4014000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "D4014000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "D8000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000",
+    "D8000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getN()I",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getKnots()[D",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getPolynomials()[Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.polynomialSplineDerivative()Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.derivative()Lorg/apache/commons/math3/analysis/UnivariateFunction;",
+   "args": [
+    "Xs:bff0000000000000,0000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;0000000000000000,3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "Dc008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "Dc008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "Dc000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "Dc000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "Dbfe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "Dbfe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "D4008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "D4008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "D4010000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "D4010000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "D4014000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "D4014000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "D8000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000",
+    "D8000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getN()I",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getKnots()[D",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getPolynomials()[Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.polynomialSplineDerivative()Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.derivative()Lorg/apache/commons/math3/analysis/UnivariateFunction;",
+   "args": [
+    "Xs:bff0000000000000,8000000000000000,3ff0000000000000|3ff0000000000000,bff0000000000000;4014000000000000,3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "Dc008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "Dc008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "Dc000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "Dc000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "Dbfe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "Dbfe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "D4008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "D4008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "D4010000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "D4010000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "D4014000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "D4014000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "D8000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000",
+    "D8000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getN()I",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getKnots()[D",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getPolynomials()[Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.polynomialSplineDerivative()Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.derivative()Lorg/apache/commons/math3/analysis/UnivariateFunction;",
+   "args": [
+    "Xs:c000000000000000,0000000000000000,4008000000000000,4010000000000000,4014000000000000|3ff0000000000000,0000000000000000,3ff0000000000000;401c000000000000;7ff8000000000000,3ff0000000000000;bff0000000000000,3fe0000000000000,3fd0000000000000,4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "Dc008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "Dc008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "Dc000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "Dc000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "Dbfe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "Dbfe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D4008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D4008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D4010000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D4010000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D4014000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D4014000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D8000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0",
+    "D8000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getN()I",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getKnots()[D",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getPolynomials()[Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.polynomialSplineDerivative()Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.derivative()Lorg/apache/commons/math3/analysis/UnivariateFunction;",
+   "args": [
+    "Xs:0000000000000000,7fe1ccf385ebc8a0|3ff0000000000000,7fe1ccf385ebc8a0,7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "Dc008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "Dc008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "Dc000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "Dc000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "Dbfe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "Dbfe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "D4008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "D4008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "D4010000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "D4010000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "D4014000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "D4014000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "D8000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000",
+    "D8000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getN()I",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getKnots()[D",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getPolynomials()[Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.polynomialSplineDerivative()Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.derivative()Lorg/apache/commons/math3/analysis/UnivariateFunction;",
+   "args": [
+    "Xs:fff0000000000000,0000000000000000,7ff0000000000000|3ff0000000000000,3ff0000000000000;4000000000000000,bff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "Dc008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "Dc008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "Dc000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "Dc000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "Dbfe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "Dbfe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "D4008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "D4008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "D4010000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "D4010000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "D4014000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "D4014000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "D8000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000",
+    "D8000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getN()I",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getKnots()[D",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getPolynomials()[Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.polynomialSplineDerivative()Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.derivative()Lorg/apache/commons/math3/analysis/UnivariateFunction;",
+   "args": [
+    "Xs:3ff0000000000000,4000000000000000,4008000000000000|0000000000000000;8000000000000000,4008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "Dc008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "Dc008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "Dc000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "Dc000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "Dbff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "Dbfe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "Dbfe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "D8000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "D0000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "D3fe0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "D3ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "D4000000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "D4008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "D4008000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "D4010000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "D4010000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "D4014000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "D4014000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "D7fe1ccf385ebc8a0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "Dfff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "D7ff0000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "D7ff8000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "D0000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.value(D)D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "D8000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.isValidPoint(D)Z",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000",
+    "D8000000000000001"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getN()I",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getKnots()[D",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.getPolynomials()[Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.polynomialSplineDerivative()Lorg/apache/commons/math3/analysis/polynomials/PolynomialSplineFunction;",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction.derivative()Lorg/apache/commons/math3/analysis/UnivariateFunction;",
+   "args": [
+    "Xs:0000000000000000,3ff0000000000000,7ff8000000000000,4008000000000000,4010000000000000|3ff0000000000000,3ff0000000000000;4000000000000000;4008000000000000,bff0000000000000;4010000000000000"
+   ]
+  }
+ ],
+ "entries": [],
+ "samples_per_entry": 0
+}

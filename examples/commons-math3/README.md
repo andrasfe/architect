@@ -46,6 +46,9 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W36 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: add, subtract, multiply, preMultiply by a RealMatrix, equals, hashCode, setRowVector, setColumnVector | 8 | N75, split: N76 `Pairwise` |
 | W90 | `UniformRealDistribution` (density, cdf, inverse cdf, mean, variance, support flags) and `UniformIntegerDistribution` (probability, cdf, mean, variance, isSupportConnected) | 13 | N77, split: N78 `Uniforms` |
 | W91 | Mean, variance, support bounds and support flags of `NormalDistribution`, `ExponentialDistribution`, `LaplaceDistribution`, `LogisticDistribution`, `GumbelDistribution`, `CauchyDistribution`, `LevyDistribution` | 49 | N79, split: N80 `LawMoments` |
+| W120 | `PolynomialFunction`: value, the static evaluate and differentiate, add, subtract, negate, multiply, derivatives, degree, equals, hashCode, toString; `PolynomialFunction.Parametric` value and gradient | 15 | N81, split: N82 `Polys` |
+| W121 | `PolynomialFunctionNewtonForm`: the static evaluate and verifyInputArray, value, degree, getNewtonCoefficients, getCenters, getCoefficients | 7 | N83, split: N84 `NewtonPolys` |
+| W122 | `UnivariateSolverUtils`: midpoint, isSequence, verifyInterval, verifySequence, isBracketing, verifyBracketing | 6 | N85, split: N86 `Brackets` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -903,3 +906,43 @@ checks nothing) has no law: its mean and variance may be +∞ or NaN and its low
 NaN. The split rewrites the five variances and the Gumbel mean to call one child with no
 state, N80 `LawMoments`, which uses the law's Logistic variance and Euler's constant itself.
 No other change (compared with the original, no difference).
+
+## Waves W120-W122: the analysis package (area D)
+
+Waves W120 and up are numbered by area so that threads working in parallel never collide
+(area D, analysis: roots R600-R749, evidence E80xx-E94xx).
+
+**W120** (`waves/W120/`, split `scripted/N81-propose/`): `PolynomialFunction`, observed
+through `getCoefficients`. R600 pins value, the static evaluate and Parametric.value as
+Horner's rule from the highest coefficient (evaluate: `NullArgumentException`, then
+`NoDataException`, each exactly). R601 pins add, subtract, negate and multiply term by term
+(each product coefficient summed from 0.0 in the original's order), as new polynomials
+trimmed of trailing zeros as the constructor does. R602 pins the derivatives (i · c[i]) and
+Parametric.gradient (1, x, x·x, ...); differentiate of one coefficient may return {0.0} (the
+code) or null (its Javadoc). R603 pins degree, equals and hashCode (Arrays.equals and
+Arrays.hashCode on the coefficients) and the exact text of toString. Left open: a null
+polynomial argument (the original throws `NullPointerException`), a null array for gradient,
+NaN bits. The split keeps the checks and the construction of results in the glue
+(`PolyWording` for the message) and moves the arithmetic and the text into one child with no
+state, N82 `Polys`.
+
+**W121** (`waves/W121/`, split `scripted/N83-propose/`): `PolynomialFunctionNewtonForm`. R604
+pins the static evaluate and value as nested multiplication from a[n], with verifyInputArray's
+checks in the original's order (`NullArgumentException`, `NoDataException`,
+`DimensionMismatchException`, each exactly). R605 pins degree, the two getters (fresh copies)
+and getCoefficients, the ordinary coefficients by the original's O(n²) update, also on a
+second call that returns the cached ones. The split keeps the checks and the caching in the
+glue (`NewtonWording`) and moves the arithmetic into N84 `NewtonPolys`.
+
+**W122** (`waves/W122/`, split `scripted/N85-propose/`): the checks every solver uses in
+`UnivariateSolverUtils`, with W120's polynomials as functions. R606 pins midpoint ((a + b) ·
+0.5), isSequence, verifyInterval (`NumberIsTooLargeException` exactly when lower ≥ upper, so
+not on NaN) and verifySequence. R607 pins isBracketing (one value ≥ 0 and the other ≤ 0) and
+verifyBracketing (`NullArgumentException` for a null function first, then the interval check,
+then `NoBracketingException`). How often and in which order the function is called is left
+open. The split keeps which exception is thrown when in the glue (`BracketWording`) and moves
+the value tests into N86 `Brackets`, whose contract also says it leaves the heap as it was,
+so the glue may ask the function again to build the exception.
+
+No change where the roots pin behaviour (74039 cases compared with the original after W122,
+no difference).

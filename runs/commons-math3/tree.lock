@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "hybrid": 79,
+  "hybrid": 85,
   "nodes": {
     "N0": {
       "contract": {
@@ -121,6 +121,14 @@
           "R59",
           "R6",
           "R60",
+          "R600",
+          "R601",
+          "R602",
+          "R603",
+          "R604",
+          "R605",
+          "R606",
+          "R607",
           "R61",
           "R62",
           "R63",
@@ -193,6 +201,34 @@
         "sources": []
       },
       "interface": [
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction$Parametric.gradient(D[D)[D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction$Parametric.value(D[D)D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.add(Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;)Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.degree()I",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.derivative()Lorg/apache/commons/math3/analysis/UnivariateFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.differentiate([D)[D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.equals(Ljava/lang/Object;)Z",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.evaluate([DD)D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.hashCode()I",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.multiply(Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;)Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.negate()Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.polynomialDerivative()Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.subtract(Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;)Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.toString()Ljava/lang/String;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.value(D)D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.degree()I",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V",
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.isBracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.isSequence(DDD)Z",
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.midpoint(DD)D",
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.verifyBracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)V",
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.verifyInterval(DD)V",
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.verifySequence(DDD)V",
         "org.apache.commons.math3.complex.Complex.abs()D",
         "org.apache.commons.math3.complex.Complex.add(D)Lorg/apache/commons/math3/complex/Complex;",
         "org.apache.commons.math3.complex.Complex.add(Lorg/apache/commons/math3/complex/Complex;)Lorg/apache/commons/math3/complex/Complex;",
@@ -683,7 +719,10 @@
           "N73",
           "N75",
           "N77",
-          "N79"
+          "N79",
+          "N81",
+          "N83",
+          "N85"
         ],
         "digest": "2d11daf7f8d8256316c666cda14025314f649505b01b1604015b0a5a28fccfd8",
         "proposal": "nodes/N0/records/30b222c5c2462b0d"
@@ -7661,6 +7700,558 @@
         "org.apache.commons.math3.distribution.LawMoments.gumbelVariance(D)D"
       ],
       "parent": "N79",
+      "status": "leaf"
+    },
+    "N81": {
+      "contract": {
+        "cases": "harvest/waves/W120/cases.json",
+        "check_digest": "87533bae27e8317354b1fc0ecf030427638595f79f247c9d74976495e54cc467",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W120/lean/Poly.lean",
+          "harvest/waves/W120/statements/R601.lean",
+          "harvest/waves/W120/statements/R602.lean",
+          "harvest/waves/W120/statements/R603.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean"
+        ],
+        "digest": "9fa369e15f6cfe64d3fffc4b846dbe42697ae5e3413f25f0de9826abf21d8def",
+        "kind": "child",
+        "lean": "harvest/waves/W120/statements/R600.lean",
+        "oracle_class": "examples.math3.w120.PolyOracle",
+        "oracle_sources": [
+          "harvest/waves/W120/oracle/examples/math3/w120/PolyOracle.java"
+        ],
+        "statements": [
+          "R600",
+          "R601",
+          "R602",
+          "R603"
+        ]
+      },
+      "extension": [
+        "R600",
+        "R601",
+        "R602",
+        "R603"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "env:clock",
+          "env:default-locale",
+          "env:identity-hash",
+          "env:randomness",
+          "serialization:java-serialization",
+          "static:org.apache.commons.math3.analysis.differentiation.DSCompiler.compilers",
+          "static:org.apache.commons.math3.analysis.solvers.AllowedSolution.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$BaseSecantSolver$Method",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$Method.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BracketingNthOrderBrentSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.distribution.ExponentialDistribution.EXPONENTIAL_SA_QI",
+          "static:org.apache.commons.math3.distribution.SaddlePointExpansion.EXACT_STIRLING_ERRORS",
+          "static:org.apache.commons.math3.ode.events.FilterType$3.$SwitchMap$org$apache$commons$math3$ode$events$Transformer",
+          "static:org.apache.commons.math3.ode.events.Transformer.$VALUES",
+          "static:org.apache.commons.math3.ode.nonstiff.DormandPrince853StepInterpolator.D",
+          "static:org.apache.commons.math3.random.MersenneTwister.MAG01",
+          "static:org.apache.commons.math3.special.BesselJ.FACT",
+          "static:org.apache.commons.math3.special.Beta.DELTA",
+          "static:org.apache.commons.math3.special.Gamma.LANCZOS",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$EstimationType.$VALUES",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Quantiles$1.$SwitchMap$org$apache$commons$math3$stat$descriptive$rank$Percentile$EstimationType",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Quantiles$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.ranking.NaNStrategy.$VALUES",
+          "static:org.apache.commons.math3.util.CombinatoricsUtils.FACTORIALS",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_INT_A",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_INT_B",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.LN_MANT_A",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.LN_MANT_B",
+          "static:org.apache.commons.math3.util.ExpLog.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.util.ExpLog.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.CBRTTWO",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.EIGHTHS",
+          "static:org.apache.commons.math3.util.FastMath.PI_O_4_BITS",
+          "static:org.apache.commons.math3.util.FastMath.RECIP_2PI",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_B",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$1.$SwitchMap$org$apache$commons$math3$util$ResizableDoubleArray$ExpansionMode",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$ExpansionMode.$VALUES",
+          "sync:instance:org.apache.commons.math3.random.SynchronizedRandomGenerator",
+          "sync:instance:org.apache.commons.math3.stat.descriptive.SynchronizedSummaryStatistics",
+          "sync:instance:org.apache.commons.math3.util.ResizableDoubleArray",
+          "sync:unknown"
+        ],
+        "network": [],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [
+          "org.apache.commons.math3.analysis.polynomials.PolyWording"
+        ],
+        "rewrites": {
+          "org.apache.commons.math3.analysis.polynomials.PolynomialFunction": {
+            "protected static double evaluate(double[] coefficients, double argument)": "if (coefficients == null) {\n    throw new org.apache.commons.math3.exception.NullArgumentException();\n}\nif (coefficients.length == 0) {\n    throw new NoDataException(PolyWording.EMPTY);\n}\nreturn Polys.horner(coefficients, argument);",
+            "protected static double[] differentiate(double[] coefficients)": "if (coefficients == null) {\n    throw new org.apache.commons.math3.exception.NullArgumentException();\n}\nif (coefficients.length == 0) {\n    throw new NoDataException(PolyWording.EMPTY);\n}\nreturn Polys.derivative(coefficients);",
+            "public PolynomialFunction add(final PolynomialFunction p)": "return new PolynomialFunction(Polys.sum(coefficients, p.coefficients));",
+            "public PolynomialFunction multiply(final PolynomialFunction p)": "return new PolynomialFunction(Polys.product(coefficients, p.coefficients));",
+            "public PolynomialFunction negate()": "return new PolynomialFunction(Polys.negated(coefficients));",
+            "public PolynomialFunction polynomialDerivative()": "return new PolynomialFunction(Polys.derivative(coefficients));",
+            "public PolynomialFunction subtract(final PolynomialFunction p)": "return new PolynomialFunction(Polys.difference(coefficients, p.coefficients));",
+            "public String toString()": "return Polys.text(coefficients);",
+            "public double value(double x)": "return Polys.horner(coefficients, x);"
+          }
+        },
+        "source_digests": {
+          "nodes/N81/glue/glue/PolyWording.java": "0f611969a69eac4aee22d6a247ef91f91c555ba5796a427f8c24aad5c2473f3d"
+        },
+        "sources": [
+          "nodes/N81/glue/glue/PolyWording.java"
+        ]
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction$Parametric.gradient(D[D)[D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction$Parametric.value(D[D)D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.add(Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;)Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.degree()I",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.derivative()Lorg/apache/commons/math3/analysis/UnivariateFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.differentiate([D)[D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.equals(Ljava/lang/Object;)Z",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.evaluate([DD)D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.hashCode()I",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.multiply(Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;)Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.negate()Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.polynomialDerivative()Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.subtract(Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;)Lorg/apache/commons/math3/analysis/polynomials/PolynomialFunction;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.toString()Ljava/lang/String;",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunction.value(D)D"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N82"
+        ],
+        "digest": "5e29cbf46ecaa793c47aeacf5689c79e3f441b54fa9dfddbd8fbc593515b3b29",
+        "proposal": "nodes/N81/records/0876659c339cf696"
+      },
+      "status": "frozen"
+    },
+    "N82": {
+      "contract": {
+        "cases": "nodes/N82/contract/contracts/polys.cases.json",
+        "check_digest": "3046e03cd8406e6845658f4c7c0ae79d088c7ee85ebb1fc9316c0ebde23b755d",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W120/lean/Poly.lean"
+        ],
+        "digest": "e8ca0b3578c38fa15bf803311fb2b88302b25220db8226df2a9c04d5e5185492",
+        "kind": "child",
+        "lean": "nodes/N82/contract/contracts/Polys.lean",
+        "oracle_class": "examples.math3.w120.PolysOracle",
+        "oracle_sources": [
+          "nodes/N82/contract/contracts/PolysOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.analysis.polynomials.Polys"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N82/impl/witness/Polys.java": "9d1e40ea4b3fb57c8e5d8c1bf41cd5c61184fb5bfd6a831ea1489b029b14f15d"
+        },
+        "sources": [
+          "nodes/N82/impl/witness/Polys.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.analysis.polynomials.Polys.horner([DD)D",
+        "org.apache.commons.math3.analysis.polynomials.Polys.sum([D[D)[D",
+        "org.apache.commons.math3.analysis.polynomials.Polys.difference([D[D)[D",
+        "org.apache.commons.math3.analysis.polynomials.Polys.negated([D)[D",
+        "org.apache.commons.math3.analysis.polynomials.Polys.product([D[D)[D",
+        "org.apache.commons.math3.analysis.polynomials.Polys.derivative([D)[D",
+        "org.apache.commons.math3.analysis.polynomials.Polys.text([D)Ljava/lang/String;"
+      ],
+      "parent": "N81",
+      "status": "leaf"
+    },
+    "N83": {
+      "contract": {
+        "cases": "harvest/waves/W121/cases.json",
+        "check_digest": "fd1a5ad6b1fdc050ef98c742ec926e45a19d713f956c204c50f5573fc0f68ba3",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W121/lean/Newton.lean",
+          "harvest/waves/W121/statements/R605.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean"
+        ],
+        "digest": "98e090d298e66f56abe1f620477fb880e3db19249d379fa004f686a9f556cfb6",
+        "kind": "child",
+        "lean": "harvest/waves/W121/statements/R604.lean",
+        "oracle_class": "examples.math3.w121.NewtonOracle",
+        "oracle_sources": [
+          "harvest/waves/W121/oracle/examples/math3/w121/NewtonOracle.java"
+        ],
+        "statements": [
+          "R604",
+          "R605"
+        ]
+      },
+      "extension": [
+        "R604",
+        "R605"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "env:clock",
+          "env:default-locale",
+          "env:identity-hash",
+          "env:randomness",
+          "serialization:java-serialization",
+          "static:org.apache.commons.math3.analysis.differentiation.DSCompiler.compilers",
+          "static:org.apache.commons.math3.analysis.solvers.AllowedSolution.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$BaseSecantSolver$Method",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$Method.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BracketingNthOrderBrentSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.distribution.ExponentialDistribution.EXPONENTIAL_SA_QI",
+          "static:org.apache.commons.math3.distribution.SaddlePointExpansion.EXACT_STIRLING_ERRORS",
+          "static:org.apache.commons.math3.ode.events.FilterType$3.$SwitchMap$org$apache$commons$math3$ode$events$Transformer",
+          "static:org.apache.commons.math3.ode.events.Transformer.$VALUES",
+          "static:org.apache.commons.math3.ode.nonstiff.DormandPrince853StepInterpolator.D",
+          "static:org.apache.commons.math3.random.MersenneTwister.MAG01",
+          "static:org.apache.commons.math3.special.BesselJ.FACT",
+          "static:org.apache.commons.math3.special.Beta.DELTA",
+          "static:org.apache.commons.math3.special.Gamma.LANCZOS",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$EstimationType.$VALUES",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Quantiles$1.$SwitchMap$org$apache$commons$math3$stat$descriptive$rank$Percentile$EstimationType",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Quantiles$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.ranking.NaNStrategy.$VALUES",
+          "static:org.apache.commons.math3.util.CombinatoricsUtils.FACTORIALS",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_INT_A",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_INT_B",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.LN_MANT_A",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.LN_MANT_B",
+          "static:org.apache.commons.math3.util.ExpLog.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.util.ExpLog.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.CBRTTWO",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.EIGHTHS",
+          "static:org.apache.commons.math3.util.FastMath.PI_O_4_BITS",
+          "static:org.apache.commons.math3.util.FastMath.RECIP_2PI",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_B",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$1.$SwitchMap$org$apache$commons$math3$util$ResizableDoubleArray$ExpansionMode",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$ExpansionMode.$VALUES",
+          "sync:instance:org.apache.commons.math3.random.SynchronizedRandomGenerator",
+          "sync:instance:org.apache.commons.math3.stat.descriptive.SynchronizedSummaryStatistics",
+          "sync:instance:org.apache.commons.math3.util.ResizableDoubleArray",
+          "sync:unknown"
+        ],
+        "network": [],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [
+          "org.apache.commons.math3.analysis.polynomials.NewtonWording"
+        ],
+        "rewrites": {
+          "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm": {
+            "protected static void verifyInputArray(double a[], double c[])": "if (a == null || c == null) {\n    throw new org.apache.commons.math3.exception.NullArgumentException();\n}\nif (a.length == 0 || c.length == 0) {\n    throw new NoDataException(NewtonWording.EMPTY);\n}\nif (a.length != c.length + 1) {\n    throw new DimensionMismatchException(NewtonWording.SIZES, a.length, c.length);\n}",
+            "public double value(double z)": "return NewtonPolys.nested(a, c, z);",
+            "public double[] getCoefficients()": "if (!coefficientsComputed) {\n    coefficients = NewtonPolys.ordinary(a, c);\n    coefficientsComputed = true;\n}\nreturn coefficients.clone();",
+            "public static double evaluate(double a[], double c[], double z)": "verifyInputArray(a, c);\nreturn NewtonPolys.nested(a, c, z);"
+          }
+        },
+        "source_digests": {
+          "nodes/N83/glue/glue/NewtonWording.java": "7ccabd16693ce4bf9ccde338b656871115c8d992d4c766941776e09a6ff9d34a"
+        },
+        "sources": [
+          "nodes/N83/glue/glue/NewtonWording.java"
+        ]
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.degree()I",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.evaluate([D[DD)D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCenters()[D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getCoefficients()[D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.getNewtonCoefficients()[D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.value(D)D",
+        "org.apache.commons.math3.analysis.polynomials.PolynomialFunctionNewtonForm.verifyInputArray([D[D)V"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N84"
+        ],
+        "digest": "aed055aa4954f80b384e84bd67fbc50a49636ed39937d3f04e722ced0f84d094",
+        "proposal": "nodes/N83/records/ffbf7a6e503cf25e"
+      },
+      "status": "frozen"
+    },
+    "N84": {
+      "contract": {
+        "cases": "nodes/N84/contract/contracts/newtonpolys.cases.json",
+        "check_digest": "4ed32ce20c2e020e40b35cf8f6ad846119635a06201b6090e56026e607ece30b",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W121/lean/Newton.lean"
+        ],
+        "digest": "239dbfdcdc9a3f086823b4544e43ab6894190926bb29a7461eb561cd774b0d78",
+        "kind": "child",
+        "lean": "nodes/N84/contract/contracts/NewtonPolys.lean",
+        "oracle_class": "examples.math3.w121.NewtonPolysOracle",
+        "oracle_sources": [
+          "nodes/N84/contract/contracts/NewtonPolysOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.analysis.polynomials.NewtonPolys"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N84/impl/witness/NewtonPolys.java": "9281532f19ef6dbe648b57ded88460a4113f4174e28450ca90b739407b9ff24d"
+        },
+        "sources": [
+          "nodes/N84/impl/witness/NewtonPolys.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.analysis.polynomials.NewtonPolys.nested([D[DD)D",
+        "org.apache.commons.math3.analysis.polynomials.NewtonPolys.ordinary([D[D)[D"
+      ],
+      "parent": "N83",
+      "status": "leaf"
+    },
+    "N85": {
+      "contract": {
+        "cases": "harvest/waves/W122/cases.json",
+        "check_digest": "ed484514bb71a3d31b70a411512df678c0c3564a10d833e92786b79eba8d78a1",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W122/lean/Brk.lean",
+          "harvest/waves/W122/statements/R607.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean"
+        ],
+        "digest": "a2c0ae3ad8b22ebb2cbb6f60b1cb750f448515dcec17637dff09c7adeef11f0f",
+        "kind": "child",
+        "lean": "harvest/waves/W122/statements/R606.lean",
+        "oracle_class": "examples.math3.w122.BracketOracle",
+        "oracle_sources": [
+          "harvest/waves/W122/oracle/examples/math3/w122/BracketOracle.java"
+        ],
+        "statements": [
+          "R606",
+          "R607"
+        ]
+      },
+      "extension": [
+        "R606",
+        "R607"
+      ],
+      "extension_scan": {
+        "concerns": [
+          "env:clock",
+          "env:default-locale",
+          "env:identity-hash",
+          "env:randomness",
+          "serialization:java-serialization",
+          "static:org.apache.commons.math3.analysis.differentiation.DSCompiler.compilers",
+          "static:org.apache.commons.math3.analysis.solvers.AllowedSolution.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$BaseSecantSolver$Method",
+          "static:org.apache.commons.math3.analysis.solvers.BaseSecantSolver$Method.$VALUES",
+          "static:org.apache.commons.math3.analysis.solvers.BracketingNthOrderBrentSolver$1.$SwitchMap$org$apache$commons$math3$analysis$solvers$AllowedSolution",
+          "static:org.apache.commons.math3.distribution.ExponentialDistribution.EXPONENTIAL_SA_QI",
+          "static:org.apache.commons.math3.distribution.SaddlePointExpansion.EXACT_STIRLING_ERRORS",
+          "static:org.apache.commons.math3.ode.events.FilterType$3.$SwitchMap$org$apache$commons$math3$ode$events$Transformer",
+          "static:org.apache.commons.math3.ode.events.Transformer.$VALUES",
+          "static:org.apache.commons.math3.ode.nonstiff.DormandPrince853StepInterpolator.D",
+          "static:org.apache.commons.math3.random.MersenneTwister.MAG01",
+          "static:org.apache.commons.math3.special.BesselJ.FACT",
+          "static:org.apache.commons.math3.special.Beta.DELTA",
+          "static:org.apache.commons.math3.special.Gamma.LANCZOS",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Percentile$EstimationType.$VALUES",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Quantiles$1.$SwitchMap$org$apache$commons$math3$stat$descriptive$rank$Percentile$EstimationType",
+          "static:org.apache.commons.math3.stat.descriptive.rank.Quantiles$1.$SwitchMap$org$apache$commons$math3$stat$ranking$NaNStrategy",
+          "static:org.apache.commons.math3.stat.ranking.NaNStrategy.$VALUES",
+          "static:org.apache.commons.math3.util.CombinatoricsUtils.FACTORIALS",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_INT_A",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.EXP_INT_B",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.LN_MANT_A",
+          "static:org.apache.commons.math3.util.ExpLog$Tables.LN_MANT_B",
+          "static:org.apache.commons.math3.util.ExpLog.LN_HI_PREC_COEF",
+          "static:org.apache.commons.math3.util.ExpLog.LN_QUICK_COEF",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpFracTable.EXP_FRAC_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath$ExpIntTable.EXP_INT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.CBRTTWO",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.COSINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.EIGHTHS",
+          "static:org.apache.commons.math3.util.FastMath.PI_O_4_BITS",
+          "static:org.apache.commons.math3.util.FastMath.RECIP_2PI",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.SINE_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_A",
+          "static:org.apache.commons.math3.util.FastMath.TANGENT_TABLE_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_FRAC_B",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_A",
+          "static:org.apache.commons.math3.util.FastMathLiteralArrays.EXP_INT_B",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$1.$SwitchMap$org$apache$commons$math3$util$ResizableDoubleArray$ExpansionMode",
+          "static:org.apache.commons.math3.util.ResizableDoubleArray$ExpansionMode.$VALUES",
+          "sync:instance:org.apache.commons.math3.random.SynchronizedRandomGenerator",
+          "sync:instance:org.apache.commons.math3.stat.descriptive.SynchronizedSummaryStatistics",
+          "sync:instance:org.apache.commons.math3.util.ResizableDoubleArray",
+          "sync:unknown"
+        ],
+        "network": [],
+        "version": "concern-scan-3"
+      },
+      "glue": {
+        "classes": [
+          "org.apache.commons.math3.analysis.solvers.BracketWording"
+        ],
+        "rewrites": {
+          "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils": {
+            "public static boolean isBracketing(": "if (function == null) {\n    throw new NullArgumentException(BracketWording.FUNCTION);\n}\nreturn Brackets.bracketing(function, lower, upper);",
+            "public static boolean isSequence(": "return Brackets.sequence(start, mid, end);",
+            "public static double midpoint(double a, double b)": "return Brackets.midpoint(a, b);",
+            "public static void verifyBracketing(": "if (function == null) {\n    throw new NullArgumentException(BracketWording.FUNCTION);\n}\nverifyInterval(lower, upper);\nif (!Brackets.bracketing(function, lower, upper)) {\n    throw new NoBracketingException(lower, upper, Brackets.at(function, lower), Brackets.at(function, upper));\n}",
+            "public static void verifyInterval(": "if (!Brackets.ordered(lower, upper)) {\n    throw new NumberIsTooLargeException(BracketWording.NOT_INTERVAL, lower, upper, false);\n}"
+          }
+        },
+        "source_digests": {
+          "nodes/N85/glue/glue/BracketWording.java": "71e27d5d68478749d2e4d9d4f85c0cf4cd6aab504953ddbf0850083a93f4516b"
+        },
+        "sources": [
+          "nodes/N85/glue/glue/BracketWording.java"
+        ]
+      },
+      "impl": {
+        "classes": [],
+        "kind": "old",
+        "sources": []
+      },
+      "interface": [
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.isBracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z",
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.isSequence(DDD)Z",
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.midpoint(DD)D",
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.verifyBracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)V",
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.verifyInterval(DD)V",
+        "org.apache.commons.math3.analysis.solvers.UnivariateSolverUtils.verifySequence(DDD)V"
+      ],
+      "parent": "N0",
+      "split": {
+        "children": [
+          "N86"
+        ],
+        "digest": "1059b429dfc95d12153332eacce8437d4fbdc4cb8693353841e0bb999756d332",
+        "proposal": "nodes/N85/records/3001b267cb6c63c1"
+      },
+      "status": "frozen"
+    },
+    "N86": {
+      "contract": {
+        "cases": "nodes/N86/contract/contracts/brackets.cases.json",
+        "check_digest": "d17699a231732e9802508063ee6b694ddbe8f5f2708651cbac4474595283b3af",
+        "depends": [
+          "harvest/lean/Fraction.lean",
+          "harvest/waves/W4/lean/Cx.lean",
+          "harvest/waves/W5/lean/Stats.lean",
+          "harvest/waves/W6/lean/Vec.lean",
+          "harvest/waves/W8/lean/Arr.lean",
+          "harvest/waves/W122/lean/Brk.lean"
+        ],
+        "digest": "dc89c235db945ed1ccff836e2858ae46eac861077e86e0327d64ada02bd5626c",
+        "kind": "child",
+        "lean": "nodes/N86/contract/contracts/Brackets.lean",
+        "oracle_class": "examples.math3.w122.BracketsOracle",
+        "oracle_sources": [
+          "nodes/N86/contract/contracts/BracketsOracle.java"
+        ]
+      },
+      "impl": {
+        "classes": [
+          "org.apache.commons.math3.analysis.solvers.Brackets"
+        ],
+        "kind": "direct",
+        "source_digests": {
+          "nodes/N86/impl/witness/Brackets.java": "2574c73b7c84df7e96fb3de7b1aea9abe35969ab3abe0ca90d97874a28e1e32d"
+        },
+        "sources": [
+          "nodes/N86/impl/witness/Brackets.java"
+        ]
+      },
+      "interface": [
+        "org.apache.commons.math3.analysis.solvers.Brackets.midpoint(DD)D",
+        "org.apache.commons.math3.analysis.solvers.Brackets.sequence(DDD)Z",
+        "org.apache.commons.math3.analysis.solvers.Brackets.ordered(DD)Z",
+        "org.apache.commons.math3.analysis.solvers.Brackets.at(Lorg/apache/commons/math3/analysis/UnivariateFunction;D)D",
+        "org.apache.commons.math3.analysis.solvers.Brackets.bracketing(Lorg/apache/commons/math3/analysis/UnivariateFunction;DD)Z"
+      ],
+      "parent": "N85",
       "status": "leaf"
     },
     "N9": {

@@ -4609,6 +4609,369 @@
       ],
       "quote": "This class implements the <a href=\"http://en.wikipedia.org/wiki/L%C3%A9vy_distribution\"> L&eacute;vy distribution</a>.",
       "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+      "id": "E8001",
+      "kind": "javadoc",
+      "lines": [
+        53,
+        65
+      ],
+      "quote": "Construct a polynomial with the given coefficients. The first element of the coefficients array is the constant term. Higher degree coefficients follow in sequence. The degree of the resulting polynomial is the index of the last non-null element of the array, or 0 if all elements are null. <p> The constructor makes a copy of the input array and assigns the copy to the coefficients property.</p>",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+      "id": "E8002",
+      "kind": "javadoc",
+      "lines": [
+        82,
+        89
+      ],
+      "quote": "Compute the value of the function for the given argument. <p> The value returned is </p><p> {@code coefficients[n] * x^n + ... + coefficients[1] * x + coefficients[0]} </p>",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+      "id": "E8003",
+      "kind": "javadoc",
+      "lines": [
+        97,
+        99
+      ],
+      "quote": "Returns the degree of the polynomial. @return the degree of the polynomial.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+      "id": "E8004",
+      "kind": "javadoc",
+      "lines": [
+        118,
+        126
+      ],
+      "quote": "Uses Horner's Method to evaluate the polynomial with the given coefficients at the argument. … @return the value of the polynomial. @throws NoDataException if {@code coefficients} is empty. @throws NullArgumentException if {@code coefficients} is {@code null}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+      "id": "E8005",
+      "kind": "javadoc",
+      "lines": [
+        163,
+        166
+      ],
+      "quote": "Add a polynomial to the instance. @param p Polynomial to add. @return a new polynomial which is the sum of the instance and {@code p}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+      "id": "E8006",
+      "kind": "javadoc",
+      "lines": [
+        188,
+        191
+      ],
+      "quote": "Subtract a polynomial from the instance. @param p Polynomial to subtract. @return a new polynomial which is the instance minus {@code p}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+      "id": "E8007",
+      "kind": "javadoc",
+      "lines": [
+        216,
+        218
+      ],
+      "quote": "Negate the instance. @return a new polynomial with all coefficients negated",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+      "id": "E8008",
+      "kind": "javadoc",
+      "lines": [
+        229,
+        232
+      ],
+      "quote": "Multiply the instance by a polynomial. @param p Polynomial to multiply by. @return a new polynomial equal to this times {@code p}",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+      "id": "E8009",
+      "kind": "javadoc",
+      "lines": [
+        250,
+        255
+      ],
+      "quote": "Returns the coefficients of the derivative of the polynomial with the given coefficients. @param coefficients Coefficients of the polynomial to differentiate. @return the coefficients of the derivative or {@code null} if coefficients has length 1. @throws NoDataException if {@code coefficients} is empty. @throws NullArgumentException if {@code coefficients} is {@code null}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/ParametricUnivariateFunction.java",
+      "id": "E8010",
+      "kind": "javadoc",
+      "lines": [
+        28,
+        34
+      ],
+      "quote": "Compute the value of the function. @param x Point for which the function value should be computed. @param parameters Function parameters. @return the value. double value(double x, double ... parameters);",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/ParametricUnivariateFunction.java",
+      "id": "E8011",
+      "kind": "javadoc",
+      "lines": [
+        37,
+        43
+      ],
+      "quote": "Compute the gradient of the function with respect to its parameters. … double[] gradient(double x, double ... parameters);",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+      "id": "E8012",
+      "kind": "javadoc",
+      "lines": [
+        275,
+        277
+      ],
+      "quote": "Returns the derivative as a {@link PolynomialFunction}. @return the derivative polynomial.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+      "id": "E8013",
+      "kind": "javadoc",
+      "lines": [
+        284,
+        286
+      ],
+      "quote": "Returns the derivative as a {@link UnivariateFunction}. @return the derivative function.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+      "id": "E8014",
+      "kind": "javadoc",
+      "lines": [
+        293,
+        305
+      ],
+      "quote": "Returns a string representation of the polynomial. <p>The representation is user oriented. Terms are displayed lowest degrees first. The multiplications signs, coefficients equals to one and null terms are not displayed (except if the polynomial is 0, in which case the 0 constant term is displayed). Addition of terms with negative coefficients are replaced by subtraction of terms with positive coefficients except for the first displayed term (i.e. we display <code>-3</code> for a constant negative polynomial, but <code>1 - 3 x + x^2</code> if the negative coefficient is not the first one displayed).</p> @return a string representation of the polynomial.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunctionTest.java",
+      "id": "E8015",
+      "kind": "test",
+      "lines": [
+        156,
+        171
+      ],
+      "quote": "public void testString() { PolynomialFunction p = new PolynomialFunction(new double[] { -5, 3, 1 }); checkPolynomial(p, \"-5 + 3 x + x^2\"); … checkPolynomial(new PolynomialFunction(new double[] { 1, 0, 3 }), \"1 + 3 x^2\"); checkPolynomial(new PolynomialFunction(new double[] { 0 }), \"0\");",
+      "source": "test"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+      "id": "E8016",
+      "kind": "javadoc",
+      "lines": [
+        106,
+        112
+      ],
+      "quote": "Returns a copy of the coefficients array. <p> Changes made to the returned copy will not affect the coefficients of the polynomial.</p> @return a fresh copy of the coefficients array.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunction.java",
+      "id": "E8017",
+      "kind": "code",
+      "lines": [
+        366,
+        386
+      ],
+      "quote": "result = prime * result + Arrays.hashCode(coefficients); … if (!(obj instanceof PolynomialFunction)) { return false; } PolynomialFunction other = (PolynomialFunction) obj; if (!Arrays.equals(coefficients, other.coefficients)) { return false; } return true;",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunctionNewtonForm.java",
+      "id": "E8101",
+      "kind": "javadoc",
+      "lines": [
+        64,
+        77
+      ],
+      "quote": "Construct a Newton polynomial with the given a[] and c[]. The order of centers are important in that if c[] shuffle, then values of a[] would completely change, not just a permutation of old a[]. <p> The constructor makes copy of the input arrays and assigns them.</p> @param a Coefficients in Newton form formula. @param c Centers. @throws NullArgumentException if any argument is {@code null}. @throws NoDataException if any array has zero length. @throws DimensionMismatchException if the size difference between {@code a} and {@code c} is not equal to 1.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunctionNewtonForm.java",
+      "id": "E8102",
+      "kind": "javadoc",
+      "lines": [
+        89,
+        94
+      ],
+      "quote": "Calculate the function value at the given point. @param z Point at which the function value is to be computed. @return the function value.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunctionNewtonForm.java",
+      "id": "E8103",
+      "kind": "javadoc",
+      "lines": [
+        167,
+        180
+      ],
+      "quote": "Evaluate the Newton polynomial using nested multiplication. It is also called <a href=\"http://mathworld.wolfram.com/HornersRule.html\"> Horner's Rule</a> and takes O(N) time. @param a Coefficients in Newton form formula. @param c Centers. @param z Point at which the function value is to be computed. @return the function value. @throws NullArgumentException if any argument is {@code null}. @throws NoDataException if any array has zero length. @throws DimensionMismatchException if the size difference between {@code a} and {@code c} is not equal to 1.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunctionNewtonForm.java",
+      "id": "E8104",
+      "kind": "javadoc",
+      "lines": [
+        217,
+        228
+      ],
+      "quote": "Verifies that the input arrays are valid. <p> The centers must be distinct for interpolation purposes, but not for general use. Thus it is not verified here.</p> @param a the coefficients in Newton form formula @param c the centers @throws NullArgumentException if any argument is {@code null}. @throws NoDataException if any array has zero length. @throws DimensionMismatchException if the size difference between {@code a} and {@code c} is not equal to 1.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunctionNewtonForm.java",
+      "id": "E8105",
+      "kind": "javadoc",
+      "lines": [
+        116,
+        120
+      ],
+      "quote": "Returns the degree of the polynomial. @return the degree of the polynomial",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunctionNewtonForm.java",
+      "id": "E8106",
+      "kind": "javadoc",
+      "lines": [
+        125,
+        131
+      ],
+      "quote": "Returns a copy of coefficients in Newton form formula. <p> Changes made to the returned copy will not affect the polynomial.</p> @return a fresh copy of coefficients in Newton form formula",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunctionNewtonForm.java",
+      "id": "E8107",
+      "kind": "javadoc",
+      "lines": [
+        138,
+        144
+      ],
+      "quote": "Returns a copy of the centers array. <p> Changes made to the returned copy will not affect the polynomial.</p> @return a fresh copy of the centers array.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunctionNewtonForm.java",
+      "id": "E8108",
+      "kind": "javadoc",
+      "lines": [
+        151,
+        157
+      ],
+      "quote": "Returns a copy of the coefficients array. <p> Changes made to the returned copy will not affect the polynomial.</p> @return a fresh copy of the coefficients array.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunctionNewtonForm.java",
+      "id": "E8109",
+      "kind": "javadoc",
+      "lines": [
+        41,
+        45
+      ],
+      "quote": "The coefficients of the polynomial, ordered by degree -- i.e. coefficients[0] is the constant term and coefficients[n] is the coefficient of x^n where n is the degree of the polynomial.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/polynomials/PolynomialFunctionNewtonForm.java",
+      "id": "E8110",
+      "kind": "code",
+      "lines": [
+        194,
+        215
+      ],
+      "quote": "Calculate the normal polynomial coefficients given the Newton form. It also uses nested multiplication but takes O(N^2) time. … coefficients[0] = a[n]; for (int i = n-1; i >= 0; i--) { for (int j = n-i; j > 0; j--) { coefficients[j] = coefficients[j-1] - c[i] * coefficients[j]; } coefficients[0] = a[i] - c[i] * coefficients[0]; }",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/solvers/UnivariateSolverUtils.java",
+      "id": "E8201",
+      "kind": "javadoc",
+      "lines": [
+        359,
+        368
+      ],
+      "quote": "Compute the midpoint of two values. @param a first value. @param b second value. @return the midpoint. public static double midpoint(double a, double b) { return (a + b) * 0.5; }",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/solvers/UnivariateSolverUtils.java",
+      "id": "E8202",
+      "kind": "javadoc",
+      "lines": [
+        394,
+        401
+      ],
+      "quote": "Check whether the arguments form a (strictly) increasing sequence. @param start First number. @param mid Second number. @param end Third number. @return {@code true} if the arguments form an increasing sequence.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/solvers/UnivariateSolverUtils.java",
+      "id": "E8203",
+      "kind": "javadoc",
+      "lines": [
+        408,
+        414
+      ],
+      "quote": "Check that the endpoints specify an interval. @param lower Lower endpoint. @param upper Upper endpoint. @throws NumberIsTooLargeException if {@code lower >= upper}.",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/solvers/UnivariateSolverUtils.java",
+      "id": "E8204",
+      "kind": "javadoc",
+      "lines": [
+        424,
+        439
+      ],
+      "quote": "Check that {@code lower < initial < upper}. @param lower Lower endpoint. @param initial Initial value. @param upper Upper endpoint. @throws NumberIsTooLargeException if {@code lower >= initial} or {@code initial >= upper}. … verifyInterval(lower, initial); verifyInterval(initial, upper);",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/solvers/UnivariateSolverUtils.java",
+      "id": "E8205",
+      "kind": "javadoc",
+      "lines": [
+        370,
+        392
+      ],
+      "quote": "Check whether the interval bounds bracket a root. That is, if the values at the endpoints are not equal to zero, then the function takes opposite signs at the endpoints. @param function Function. @param lower Lower endpoint. @param upper Upper endpoint. @return {@code true} if the function values have opposite signs at the given points. @throws NullArgumentException if {@code function} is {@code null}. … return (fLo >= 0 && fHi <= 0) || (fLo <= 0 && fHi >= 0);",
+      "source": "main"
+    },
+    {
+      "file": "org/apache/commons/math3/analysis/solvers/UnivariateSolverUtils.java",
+      "id": "E8206",
+      "kind": "javadoc",
+      "lines": [
+        440,
+        451
+      ],
+      "quote": "Check that the endpoints specify an interval and the end points bracket a root. @param function Function. @param lower Lower endpoint. @param upper Upper endpoint. @throws NoBracketingException if the function has the same sign at the endpoints. @throws NullArgumentException if {@code function} is {@code null}.",
+      "source": "main"
     }
   ]
 }
