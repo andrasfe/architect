@@ -840,6 +840,9 @@ def harvest(run):
     problems += [f"boundary.json: exception type {e} is not a Throwable" for e in boundary.get("exceptions", [])
                  if not hotspot.is_throwable(ins["classes"], e)]
     rids = sorted(r for r in h["roots"] if r not in run.hidden_roots)
+    # what no root names, no gate looks at: any later code could change it unseen
+    bare = sorted(set(boundary["entries"]) - {e for r in rids for e in h["roots"][r]["entries"]})
+    problems += [f"boundary.json: entry {e} has no root statement" for e in bare]
     statements, more, lean_files = _statements(run, h, rids, boundary, ev_ids, allowed, subject, pin)
     problems += more
     results["forbid"] = gates.forbid(sorted(set(lean_files)), run.dir)
@@ -866,7 +869,8 @@ def harvest(run):
     classes, hashes = build(run, ins, tree)
     e2e = end_to_end(run, ins, tree, classes)
     refuted = {r: s["counterexamples"] for r, s in e2e["roots_on_hotspot"].items() if s["status"] != "pass"}
-    vacuous = [r for r, s in e2e["roots_on_hotspot"].items() if hotspot.pinned(s) == 0]
+    vacuous = [r for r, s in e2e["roots_on_hotspot"].items() if hotspot.pinned(s) == 0] + \
+        _unchecked(run, ins, boundary["entries"])
     e2e["prove_on_original"] = gates.lean_gate("prove_on_original")
     if refuted or vacuous:
         os.remove(run.p("roots.lock"))
@@ -895,6 +899,15 @@ def harvest(run):
     if automatic(run) and not getattr(run, "replaying", False):
         approve_roots(run, AUTOMATIC_BY)      # a replay approves where the log says it did
     return step
+
+
+def _unchecked(run, ins, entries):
+    """The entries no root case exercises within the hypotheses: a root may name an entry that
+    its case spec never calls. (An entry whose every admitted case is left open, such as a
+    hashCode, is a choice its oracle states; `min_nonfree` of a target design reports it.)"""
+    counts = entry_counts(run, ins)
+    return [f"{e}: no root case of this entry meets the hypotheses" for e in sorted(entries)
+            if not any(counts.get(e, {}).get(k) for k in ("ok", "fail", "free"))]
 
 
 def _statements(run, h, rids, boundary, ev_ids, allowed, subject, pin):
@@ -993,7 +1006,8 @@ def extend(run):
         e0 = end_to_end(run, ins, t0, c0)
         refuted = {r: e0["roots_on_hotspot"][r]["counterexamples"] for r in plan["roots"]
                    if e0["roots_on_hotspot"][r]["status"] != "pass"}
-        vacuous = [r for r in plan["roots"] if hotspot.pinned(e0["roots_on_hotspot"][r]) == 0]
+        vacuous = [r for r in plan["roots"] if hotspot.pinned(e0["roots_on_hotspot"][r]) == 0] + \
+            _unchecked(run, ins, plan["entries"])
         if refuted or vacuous:
             raise Rejected("decide-on-original", {"refuted on HotSpot (§9.1)": refuted, "vacuous (§7.2)": vacuous})
         t, _ = target.adopted(run)
@@ -1413,7 +1427,8 @@ def _contract_files(c):
 
 def _check_contract_on_hotspot(run, ins, tree, nid, classes):
     """The node's contract oracle on HotSpot, on cases its contract's case spec generates,
-    against the node's current implementation inside the hybrid. Includes the vacuity check."""
+    against the node's current implementation inside the hybrid. Includes the vacuity check:
+    every method of the node's interface needs a case whose outcome the contract decides."""
     c = tree["nodes"][nid]["contract"]
     spec = canon.load(run.p(c["cases"]))
     cases = hotspot.generate(spec, run.config["seed"])
@@ -1426,7 +1441,7 @@ def _check_contract_on_hotspot(run, ins, tree, nid, classes):
         out[e] = hotspot.summarize(mine, {k: v for k, v in res.items() if k in ids}, run.config["seed"],
                                    c["cases"] + "@" + canon.digest_obj(spec)[:12])
     status = "refuted" if any(s["status"] == "refuted" for s in out.values()) else "pass"
-    vac = [e for e, s in out.items() if hotspot.pinned(s) == 0]
+    vac = [e for e, s in out.items() if hotspot.pinned(s) == 0] + sorted(set(tree["nodes"][nid]["interface"]) - set(out))
     return {"status": "fail" if vac and status == "pass" else status, "per_entry": out, "vacuous": vac}
 
 

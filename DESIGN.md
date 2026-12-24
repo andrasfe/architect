@@ -492,6 +492,10 @@ Input: the original system, compiled; its tests; its documentation; the boundary
    harness's generators, plus aliasing and null cases), run them on HotSpot, and cluster the
    observed behaviours that no claim constrains. These become **unpinned observations**,
    listed for the human, not frozen (§9.1).
+   Leaving an *outcome* open is a choice; leaving an *entry* out is a hole, since no later
+   gate looks at what no root names. So a harvest, like an extension, is rejected when an
+   entry of `B` has no root statement, or no root case that meets the hypotheses; and a
+   child's contract is vacuous (§7.2) when a method of its interface has no case at all.
 5. **Bundle** the root theorems per entry, compute their digests (§6.1), and write
    `roots.lock`. That file is signed by a human once, at the start.
 
