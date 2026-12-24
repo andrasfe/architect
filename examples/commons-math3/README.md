@@ -42,6 +42,8 @@ A real refactoring with architect: [Apache Commons Math 3.6.1](https://commons.a
 | W33 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: getSubMatrix and copySubMatrix by ranges and by selections, getRowMatrix, getColumnMatrix | 6 | N67, split: N68 `Blocks` |
 | W34 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: setRow, setColumn, setRowMatrix, setColumnMatrix | 4 | N69, split: N70 `Writes` |
 | W60 | `FastMath`: exp, expm1, log, log1p, log10, log in a base, pow on two doubles, on a double and an int, on a double and a long | 9 | N71, split: N72 `ExpLog` |
+| W35 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: power | 1 | N73, split: N74 `Squarings` |
+| W36 | `AbstractRealMatrix` on an `Array2DRowRealMatrix`: add, subtract, multiply, preMultiply by a RealMatrix, equals, hashCode, setRowVector, setColumnVector | 8 | N75, split: N76 `Pairwise` |
 
 The first slice is the `Fraction` class of
 [Apache Commons Math 3.6.1](https://commons.apache.org/proper/commons-math/) (Apache-2.0).
@@ -736,6 +738,43 @@ shape checks, and asks one child with no state, N70 `Writes`, to write a row or 
 through the matrix's `setEntry`. setRowMatrix and setColumnMatrix read their argument with
 `getEntry` into a fresh array before writing. No change where the roots pin behaviour (69522 cases
 compared with the original, no difference).
+
+## Wave W35 (`waves/W35/`, split `scripted/N73-propose/`)
+
+`power(p)` of `AbstractRealMatrix` on an `Array2DRowRealMatrix`. R148 (E3401) pins
+`NotPositiveException` for p < 0, then `NonSquareMatrixException`, then a fresh matrix
+holding the identity (p = 0), a copy (p = 1), or the products in the original's order: the
+squares A^(2^i) up to the highest set bit of p - 1, then A times the squares for those bits
+from the highest down, each product summed from 0.0 in index order. The Javadoc names no
+order, and floating-point products are not associative, so the order is part of the value.
+NaN payloads are free (a NaN entry's sign bit depends on which NaN operand IEEE arithmetic
+passes on; growing the wave already found 28 cases where the system so far and the
+original differ only there). The split keeps both checks in
+the glue (`PowWording`), reads the receiver once with `getData()`, and asks one child with
+no state, N74 `Squarings`, for the same squarings and products on `double[][]` and to fill
+the result matrix (its contract states `fill` as the row-major `setEntry` calls, so it holds
+for any matrix class). Changes only for receiver classes the roots leave open (p = 0 now
+gives an identity of the receiver's own class; an empty receiver throws from `createMatrix`).
+No change where the roots pin behaviour (80972 cases compared with the original, no
+difference).
+
+## Wave W36 (`waves/W36/`, split `scripted/N75-propose/`)
+
+The operations `AbstractRealMatrix` gives `Array2DRowRealMatrix` with another matrix or a
+vector. R149 (E3501–E3504) pins add, subtract, multiply and preMultiply by a RealMatrix:
+`MatrixDimensionMismatchException` or `DimensionMismatchException` for shapes that do not fit,
+otherwise a fresh matrix of sums, differences or products (summed from 0.0 in index order),
+for an argument of any class (the cases also use `BlockRealMatrix` arguments, except for preMultiply), except that
+preMultiply is pinned only for an `Array2DRowRealMatrix` argument: the original runs the
+argument's own multiply, and a `DiagonalMatrix` or `OpenMapRealMatrix` skips zero entries. R150
+(E3505, E3506) pins equals (Java `==` on every entry, false for null and non-matrices) and
+hashCode exactly. R151 (E3507, E3508) pins setRowVector and setColumnVector like W34's
+setters. The split writes the checks out in the glue (`PairWording`) and asks one child with
+no state, N76 `Pairwise`, to read matrices and vectors with `getEntry`, do the arithmetic,
+comparison and hash on arrays, and write results back through `setEntry`; its contract pins
+results only for `Array2DRowRealMatrix` targets and otherwise states the `setEntry` calls.
+No change where the roots pin behaviour (86272 cases compared with the original, no
+difference).
 
 ## Wave W32 (`waves/W32/`, split `scripted/N65-propose/`)
 

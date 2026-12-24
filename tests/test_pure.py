@@ -578,6 +578,19 @@ class Capabilities(unittest.TestCase):
         self.assertTrue(jvm2lean.capabilities(d)["jdk_loop_lemmas"]["ok"])
 
 
+class DownloadRetry(unittest.TestCase):
+    def test_rate_limits_wait_longer(self):
+        import urllib.error
+        from architect import hotspot
+        e = urllib.error.HTTPError("u", 429, "Too Many Requests", {"Retry-After": "90"}, None)
+        self.assertEqual(hotspot._retry_delay(e, 0), 90)
+        e = urllib.error.HTTPError("u", 429, "Too Many Requests", {}, None)
+        self.assertEqual([hotspot._retry_delay(e, a) for a in range(4)], [30, 60, 120, 240])
+        e = urllib.error.HTTPError("u", 503, "Unavailable", {"Retry-After": "9999"}, None)
+        self.assertEqual(hotspot._retry_delay(e, 0), 300)
+        self.assertEqual(hotspot._retry_delay(OSError("reset"), 3), 8)
+
+
 class PoolIndices(unittest.TestCase):
     def test_padding_after_pool_indices_is_ignored(self):
         from architect import hotspot

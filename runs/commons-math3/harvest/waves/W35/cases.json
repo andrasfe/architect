@@ -1,0 +1,5923 @@
+{
+ "_doc": "Cases for R148 (wave W35): power(p) of AbstractRealMatrix on Array2DRowRealMatrix receivers from 1x1 to 4x4 (and non-square ones) holding zeros of both signs, NaN, infinities, subnormals, values near 1 and random reals; every p from -1 to 33, powers of two and their neighbours, and the int extremes.",
+ "domain": {
+  "doubles": [
+   "0.0"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I20"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I21"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I22"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I23"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I24"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I25"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I26"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I27"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I28"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I29"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I30"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I63"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I65"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I127"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I128"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I2147483646"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "I-2147483648"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I20"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I21"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I22"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I23"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I24"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I25"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I26"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I27"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I28"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I29"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I30"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I63"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I65"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I127"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I128"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I2147483646"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:2.0",
+    "I-2147483648"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I20"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I21"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I22"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I23"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I24"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I25"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I26"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I27"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I28"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I29"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I30"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I63"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I65"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I127"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I128"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I2147483646"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.5",
+    "I-2147483648"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I20"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I21"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I22"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I23"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I24"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I25"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I26"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I27"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I28"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I29"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I30"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I63"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I65"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I127"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I128"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I2147483646"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "I-2147483648"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I20"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I21"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I22"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I23"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I24"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I25"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I26"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I27"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I28"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I29"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I30"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I63"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I65"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I127"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I128"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I2147483646"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:Infinity",
+    "I-2147483648"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I20"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I21"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I22"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I23"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I24"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I25"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I26"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I27"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I28"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I29"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I30"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I63"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I65"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I127"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I128"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I2147483646"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:-0.0",
+    "I-2147483648"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I20"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I21"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I22"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I23"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I24"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I25"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I26"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I27"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I28"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I29"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I30"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I63"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I65"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I127"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I128"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I2147483646"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0000001",
+    "I-2147483648"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I20"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I21"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I22"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I23"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I24"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I25"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I26"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I27"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I28"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I29"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I30"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I63"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I65"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I127"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I128"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I2147483646"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2;0.3,0.4",
+    "I-2147483648"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I20"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I21"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I22"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I23"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I24"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I25"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I26"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I27"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I28"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I29"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I30"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I63"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I65"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I127"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I128"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I2147483646"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,1.0;1.0,0.0",
+    "I-2147483648"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I20"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I21"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I22"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I23"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I24"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I25"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I26"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I27"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I28"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I29"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I30"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I63"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I65"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I127"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I128"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I2147483646"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,1.0;-1.0,0.0",
+    "I-2147483648"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I20"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I21"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I22"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I23"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I24"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I25"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I26"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I27"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I28"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I29"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I30"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I63"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I65"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I127"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I128"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I2147483646"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I-2147483648"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I20"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I21"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I22"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I23"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I24"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I25"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I26"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I27"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I28"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I29"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I30"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I63"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I65"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I127"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I128"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I2147483646"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "I-2147483648"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I20"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I21"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I22"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I23"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I24"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I25"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I26"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I27"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I28"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I29"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I30"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I63"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I65"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I127"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I128"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I2147483646"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "I-2147483648"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I20"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I21"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I22"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I23"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I24"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I25"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I26"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I27"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I28"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I29"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I30"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I63"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I65"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I127"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I128"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I2147483646"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I-2147483648"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I20"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I21"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I22"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I23"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I24"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I25"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I26"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I27"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I28"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I29"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I30"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I63"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I65"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I127"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I128"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I2147483646"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "I-2147483648"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I20"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I21"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I22"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I23"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I24"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I25"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I26"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I27"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I28"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I29"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I30"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I63"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I65"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I127"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I128"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I2147483646"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "I-2147483648"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I20"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I21"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I22"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I23"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I24"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I25"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I26"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I27"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I28"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I29"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I30"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I63"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I65"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I127"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I128"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I2147483646"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "I-2147483648"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I20"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I21"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I22"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I23"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I24"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I25"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I26"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I27"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I28"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I29"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I30"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I63"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I65"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I127"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I128"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I2147483646"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "I-2147483648"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I-1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I1"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I2"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I3"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I4"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I5"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I6"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I7"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I8"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I9"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I10"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I11"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I12"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I13"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I14"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I15"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I16"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I17"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I18"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I19"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I20"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I21"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I22"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I23"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I24"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I25"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I26"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I27"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I28"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I29"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I30"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I31"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I32"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I33"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I63"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I64"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I65"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I127"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I128"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I1000"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I2147483646"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I2147483647"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0",
+    "I-2147483648"
+   ]
+  }
+ ],
+ "samples_per_entry": 500,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.linear.AbstractRealMatrix.power(I)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "receivers": [
+    "Xm:1.0",
+    "Xm:2.0",
+    "Xm:-0.5",
+    "Xm:NaN",
+    "Xm:Infinity",
+    "Xm:-0.0",
+    "Xm:1.0000001",
+    "Xm:0.1,0.2;0.3,0.4",
+    "Xm:1.0,1.0;1.0,0.0",
+    "Xm:0.0,1.0;-1.0,0.0",
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "Xm:1e-300,5e-324;1e+300,-1.0",
+    "Xm:0.1,0.2,0.3;0.4,0.5,0.6;0.7,0.8,0.9",
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "Xm:3.0,4.0",
+    "Xm:1.0;2.0",
+    "Xm:0.09738921128764444,0.5010819007713414,0.49461345881920815,0.7300902479000198;-0.42818641019276615,0.9311449267290317,0.13348005804138263,0.4947781939171796;0.5097966322719836,0.8583989113564305,-0.45177555601451247,-0.2667563735632268;0.434689013949763,0.1705933202916765,0.5007357462750803,-0.27141870545415836",
+    "Xm:1.8209448311951864,-1.95489614913863,0.8867276160501625;-0.5018109759379721,-1.8991224366149435,0.700335636620911;-1.7936893992611687,-1.0613936489884908,-0.7000561333101518",
+    "Xm:1.0,2.0;3.0,4.0;5.0,6.0"
+   ],
+   "args": [
+    {
+     "one_of": [
+      "I-2147483648",
+      "I-5",
+      "I-1",
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I9",
+      "I15",
+      "I16",
+      "I17",
+      "I31",
+      "I33",
+      "I100",
+      "I1023",
+      "I1024",
+      "I65537",
+      "I2147483647"
+     ]
+    }
+   ]
+  }
+ ]
+}

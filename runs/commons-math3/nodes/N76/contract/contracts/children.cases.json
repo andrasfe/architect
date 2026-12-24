@@ -1,0 +1,1697 @@
+{
+ "_doc": "Cases for N76 (Pairwise): matrices and arrays from 1x1 to 3x3 holding zeros of both signs, NaN, infinities, subnormals and random values; every pair of the same shape for plus, minus, same and fill, every compatible pair for times; hash of each array and of empty ones (0x0, rows of length 0); every row and column written; vectors of both classes read. Calls outside the preconditions are drawn too and not run.",
+ "domain": {
+  "doubles": [
+   "0.0"
+  ],
+  "ints": [
+   0
+  ],
+  "alphabet": "a",
+  "max_len": 0
+ },
+ "literal": [
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.read(Lorg/apache/commons/math3/linear/RealMatrix;)[[D",
+   "args": [
+    "Xm:1.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.hash(II[[D)I",
+   "args": [
+    "I1",
+    "I1",
+    "V[D{VD{D3ff0000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.plus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "V[D{VD{D3ff0000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.minus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "V[D{VD{D3ff0000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.same([[D[[D)Z",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "V[D{VD{D3ff0000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "V[D{VD{D3ff0000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "V[D{VD{D3ff0000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.plus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "V[D{VD{D7ff8000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.minus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "V[D{VD{D7ff8000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.same([[D[[D)Z",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "V[D{VD{D7ff8000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "V[D{VD{D3ff0000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "V[D{VD{D7ff8000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000}}",
+    "V[D{VD{D4008000000000000,D4010000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putRow(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:1.0",
+    "I0",
+    "VD{D4024000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putColumn(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:1.0",
+    "I0",
+    "VD{Dc024000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.read(Lorg/apache/commons/math3/linear/RealMatrix;)[[D",
+   "args": [
+    "Xm:NaN"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.hash(II[[D)I",
+   "args": [
+    "I1",
+    "I1",
+    "V[D{VD{D7ff8000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.plus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "V[D{VD{D3ff0000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.minus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "V[D{VD{D3ff0000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.same([[D[[D)Z",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "V[D{VD{D3ff0000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0",
+    "V[D{VD{D7ff8000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "V[D{VD{D3ff0000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.plus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "V[D{VD{D7ff8000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.minus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "V[D{VD{D7ff8000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.same([[D[[D)Z",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "V[D{VD{D7ff8000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN",
+    "V[D{VD{D7ff8000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "V[D{VD{D7ff8000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000}}",
+    "V[D{VD{D4008000000000000,D4010000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putRow(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:NaN",
+    "I0",
+    "VD{D4024000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putColumn(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:NaN",
+    "I0",
+    "VD{Dc024000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.read(Lorg/apache/commons/math3/linear/RealMatrix;)[[D",
+   "args": [
+    "Xm:3.0,4.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.hash(II[[D)I",
+   "args": [
+    "I1",
+    "I2",
+    "V[D{VD{D4008000000000000,D4010000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.plus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D4008000000000000,D4010000000000000}}",
+    "V[D{VD{D4008000000000000,D4010000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.minus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D4008000000000000,D4010000000000000}}",
+    "V[D{VD{D4008000000000000,D4010000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.same([[D[[D)Z",
+   "args": [
+    "V[D{VD{D4008000000000000,D4010000000000000}}",
+    "V[D{VD{D4008000000000000,D4010000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:3.0,4.0",
+    "V[D{VD{D4008000000000000,D4010000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D4008000000000000,D4010000000000000}}",
+    "V[D{VD{D3ff0000000000000},VD{D4000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D4008000000000000,D4010000000000000}}",
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D4008000000000000,D4010000000000000}}",
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D4008000000000000,D4010000000000000}}",
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D4008000000000000,D4010000000000000}}",
+    "V[D{VD{D3ff0000000000000,D4000000000000000,D4008000000000000},VD{D4010000000000000,D4014000000000000,D4018000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putRow(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:3.0,4.0",
+    "I0",
+    "VD{D4024000000000000,D4026000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putColumn(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:3.0,4.0",
+    "I0",
+    "VD{Dc024000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putColumn(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:3.0,4.0",
+    "I1",
+    "VD{Dc024000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.read(Lorg/apache/commons/math3/linear/RealMatrix;)[[D",
+   "args": [
+    "Xm:1.0;2.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.hash(II[[D)I",
+   "args": [
+    "I2",
+    "I1",
+    "V[D{VD{D3ff0000000000000},VD{D4000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000},VD{D4000000000000000}}",
+    "V[D{VD{D3ff0000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000},VD{D4000000000000000}}",
+    "V[D{VD{D7ff8000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000},VD{D4000000000000000}}",
+    "V[D{VD{D4008000000000000,D4010000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.plus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000},VD{D4000000000000000}}",
+    "V[D{VD{D3ff0000000000000},VD{D4000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.minus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000},VD{D4000000000000000}}",
+    "V[D{VD{D3ff0000000000000},VD{D4000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.same([[D[[D)Z",
+   "args": [
+    "V[D{VD{D3ff0000000000000},VD{D4000000000000000}}",
+    "V[D{VD{D3ff0000000000000},VD{D4000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0;2.0",
+    "V[D{VD{D3ff0000000000000},VD{D4000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putRow(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:1.0;2.0",
+    "I0",
+    "VD{D4024000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putRow(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:1.0;2.0",
+    "I1",
+    "VD{D4024000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putColumn(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:1.0;2.0",
+    "I0",
+    "VD{Dc024000000000000,Dc026000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.read(Lorg/apache/commons/math3/linear/RealMatrix;)[[D",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.hash(II[[D)I",
+   "args": [
+    "I2",
+    "I2",
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}",
+    "V[D{VD{D3ff0000000000000},VD{D4000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.plus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}",
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.minus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}",
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.same([[D[[D)Z",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}",
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0",
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}",
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.plus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}",
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.minus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}",
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.same([[D[[D)Z",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}",
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,2.0;3.0,-0.0",
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}",
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.plus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}",
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.minus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}",
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.same([[D[[D)Z",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}",
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}",
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}",
+    "V[D{VD{D3ff0000000000000,D4000000000000000,D4008000000000000},VD{D4010000000000000,D4014000000000000,D4018000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putRow(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0",
+    "I0",
+    "VD{D4024000000000000,D4026000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putRow(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0",
+    "I1",
+    "VD{D4024000000000000,D4026000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putColumn(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0",
+    "I0",
+    "VD{Dc024000000000000,Dc026000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putColumn(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0",
+    "I1",
+    "VD{Dc024000000000000,Dc026000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.read(Lorg/apache/commons/math3/linear/RealMatrix;)[[D",
+   "args": [
+    "Xm:0.0,2.0;3.0,-0.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.hash(II[[D)I",
+   "args": [
+    "I2",
+    "I2",
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}",
+    "V[D{VD{D3ff0000000000000},VD{D4000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.plus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}",
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.minus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}",
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.same([[D[[D)Z",
+   "args": [
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}",
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0",
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}",
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.plus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}",
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.minus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}",
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.same([[D[[D)Z",
+   "args": [
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}",
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,2.0;3.0,-0.0",
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}",
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.plus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}",
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.minus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}",
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.same([[D[[D)Z",
+   "args": [
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}",
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}",
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}",
+    "V[D{VD{D3ff0000000000000,D4000000000000000,D4008000000000000},VD{D4010000000000000,D4014000000000000,D4018000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putRow(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:0.0,2.0;3.0,-0.0",
+    "I0",
+    "VD{D4024000000000000,D4026000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putRow(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:0.0,2.0;3.0,-0.0",
+    "I1",
+    "VD{D4024000000000000,D4026000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putColumn(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:0.0,2.0;3.0,-0.0",
+    "I0",
+    "VD{Dc024000000000000,Dc026000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putColumn(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:0.0,2.0;3.0,-0.0",
+    "I1",
+    "VD{Dc024000000000000,Dc026000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.read(Lorg/apache/commons/math3/linear/RealMatrix;)[[D",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.hash(II[[D)I",
+   "args": [
+    "I2",
+    "I2",
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "V[D{VD{D3ff0000000000000},VD{D4000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.plus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.minus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.same([[D[[D)Z",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0;3.0,4.0",
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.plus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.minus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.same([[D[[D)Z",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.0,2.0;3.0,-0.0",
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.plus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.minus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.same([[D[[D)Z",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+    "V[D{VD{D3ff0000000000000,D4000000000000000,D4008000000000000},VD{D4010000000000000,D4014000000000000,D4018000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putRow(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I0",
+    "VD{D4024000000000000,D4026000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putRow(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I1",
+    "VD{D4024000000000000,D4026000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putColumn(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I0",
+    "VD{Dc024000000000000,Dc026000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putColumn(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:NaN,1.0;Infinity,-0.0",
+    "I1",
+    "VD{Dc024000000000000,Dc026000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.read(Lorg/apache/commons/math3/linear/RealMatrix;)[[D",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.hash(II[[D)I",
+   "args": [
+    "I2",
+    "I3",
+    "V[D{VD{D3ff0000000000000,D4000000000000000,D4008000000000000},VD{D4010000000000000,D4014000000000000,D4018000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.plus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D4000000000000000,D4008000000000000},VD{D4010000000000000,D4014000000000000,D4018000000000000}}",
+    "V[D{VD{D3ff0000000000000,D4000000000000000,D4008000000000000},VD{D4010000000000000,D4014000000000000,D4018000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.minus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D4000000000000000,D4008000000000000},VD{D4010000000000000,D4014000000000000,D4018000000000000}}",
+    "V[D{VD{D3ff0000000000000,D4000000000000000,D4008000000000000},VD{D4010000000000000,D4014000000000000,D4018000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.same([[D[[D)Z",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D4000000000000000,D4008000000000000},VD{D4010000000000000,D4014000000000000,D4018000000000000}}",
+    "V[D{VD{D3ff0000000000000,D4000000000000000,D4008000000000000},VD{D4010000000000000,D4014000000000000,D4018000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "V[D{VD{D3ff0000000000000,D4000000000000000,D4008000000000000},VD{D4010000000000000,D4014000000000000,D4018000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D4000000000000000,D4008000000000000},VD{D4010000000000000,D4014000000000000,D4018000000000000}}",
+    "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3ff0000000000000,D4000000000000000,D4008000000000000},VD{D4010000000000000,D4014000000000000,D4018000000000000}}",
+    "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putRow(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I0",
+    "VD{D4024000000000000,D4026000000000000,D4028000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putRow(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I1",
+    "VD{D4024000000000000,D4026000000000000,D4028000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putColumn(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I0",
+    "VD{Dc024000000000000,Dc026000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putColumn(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I1",
+    "VD{Dc024000000000000,Dc026000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putColumn(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+    "I2",
+    "VD{Dc024000000000000,Dc026000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.read(Lorg/apache/commons/math3/linear/RealMatrix;)[[D",
+   "args": [
+    "Xm:1e+308,5e-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.hash(II[[D)I",
+   "args": [
+    "I3",
+    "I3",
+    "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.plus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}",
+    "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.minus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}",
+    "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.same([[D[[D)Z",
+   "args": [
+    "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}",
+    "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e+308,5e-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+    "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}",
+    "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.plus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}",
+    "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.minus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}",
+    "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.same([[D[[D)Z",
+   "args": [
+    "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}",
+    "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.7194568903837308,0.03055965702624408,-0.7727784317840369;-0.7587698727847505,-0.3817575397810242,0.7508252688674453;0.8672964754196031,-0.2971753162130415,-0.11667111811504105",
+    "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}",
+    "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putRow(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:1e+308,5e-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+    "I0",
+    "VD{D4024000000000000,D4026000000000000,D4028000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putRow(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:1e+308,5e-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+    "I1",
+    "VD{D4024000000000000,D4026000000000000,D4028000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putRow(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:1e+308,5e-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+    "I2",
+    "VD{D4024000000000000,D4026000000000000,D4028000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putColumn(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:1e+308,5e-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+    "I0",
+    "VD{Dc024000000000000,Dc026000000000000,Dc028000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putColumn(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:1e+308,5e-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+    "I1",
+    "VD{Dc024000000000000,Dc026000000000000,Dc028000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putColumn(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:1e+308,5e-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+    "I2",
+    "VD{Dc024000000000000,Dc026000000000000,Dc028000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.read(Lorg/apache/commons/math3/linear/RealMatrix;)[[D",
+   "args": [
+    "Xm:0.7194568903837308,0.03055965702624408,-0.7727784317840369;-0.7587698727847505,-0.3817575397810242,0.7508252688674453;0.8672964754196031,-0.2971753162130415,-0.11667111811504105"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.hash(II[[D)I",
+   "args": [
+    "I3",
+    "I3",
+    "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.plus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}",
+    "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.minus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}",
+    "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.same([[D[[D)Z",
+   "args": [
+    "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}",
+    "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:1e+308,5e-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+    "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}",
+    "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.plus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}",
+    "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.minus([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}",
+    "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.same([[D[[D)Z",
+   "args": [
+    "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}",
+    "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    "Xm:0.7194568903837308,0.03055965702624408,-0.7727784317840369;-0.7587698727847505,-0.3817575397810242,0.7508252688674453;0.8672964754196031,-0.2971753162130415,-0.11667111811504105",
+    "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}",
+    "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putRow(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:0.7194568903837308,0.03055965702624408,-0.7727784317840369;-0.7587698727847505,-0.3817575397810242,0.7508252688674453;0.8672964754196031,-0.2971753162130415,-0.11667111811504105",
+    "I0",
+    "VD{D4024000000000000,D4026000000000000,D4028000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putRow(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:0.7194568903837308,0.03055965702624408,-0.7727784317840369;-0.7587698727847505,-0.3817575397810242,0.7508252688674453;0.8672964754196031,-0.2971753162130415,-0.11667111811504105",
+    "I1",
+    "VD{D4024000000000000,D4026000000000000,D4028000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putRow(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:0.7194568903837308,0.03055965702624408,-0.7727784317840369;-0.7587698727847505,-0.3817575397810242,0.7508252688674453;0.8672964754196031,-0.2971753162130415,-0.11667111811504105",
+    "I2",
+    "VD{D4024000000000000,D4026000000000000,D4028000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putColumn(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:0.7194568903837308,0.03055965702624408,-0.7727784317840369;-0.7587698727847505,-0.3817575397810242,0.7508252688674453;0.8672964754196031,-0.2971753162130415,-0.11667111811504105",
+    "I0",
+    "VD{Dc024000000000000,Dc026000000000000,Dc028000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putColumn(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:0.7194568903837308,0.03055965702624408,-0.7727784317840369;-0.7587698727847505,-0.3817575397810242,0.7508252688674453;0.8672964754196031,-0.2971753162130415,-0.11667111811504105",
+    "I1",
+    "VD{Dc024000000000000,Dc026000000000000,Dc028000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putColumn(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    "Xm:0.7194568903837308,0.03055965702624408,-0.7727784317840369;-0.7587698727847505,-0.3817575397810242,0.7508252688674453;0.8672964754196031,-0.2971753162130415,-0.11667111811504105",
+    "I2",
+    "VD{Dc024000000000000,Dc026000000000000,Dc028000000000000}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.hash(II[[D)I",
+   "args": [
+    "I0",
+    "I0",
+    "V[D{}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.hash(II[[D)I",
+   "args": [
+    "I1",
+    "I0",
+    "V[D{VD{}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.hash(II[[D)I",
+   "args": [
+    "I3",
+    "I0",
+    "V[D{VD{},VD{},VD{}}"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.readVector(Lorg/apache/commons/math3/linear/RealVector;)[D",
+   "args": [
+    "Xv:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.readVector(Lorg/apache/commons/math3/linear/RealVector;)[D",
+   "args": [
+    "Xs:"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.readVector(Lorg/apache/commons/math3/linear/RealVector;)[D",
+   "args": [
+    "Xv:1.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.readVector(Lorg/apache/commons/math3/linear/RealVector;)[D",
+   "args": [
+    "Xs:1.0"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.readVector(Lorg/apache/commons/math3/linear/RealVector;)[D",
+   "args": [
+    "Xv:NaN,-0.0,Infinity"
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.readVector(Lorg/apache/commons/math3/linear/RealVector;)[D",
+   "args": [
+    "Xs:NaN,-0.0,Infinity"
+   ]
+  }
+ ],
+ "samples_per_entry": 300,
+ "entries": [
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.read(Lorg/apache/commons/math3/linear/RealMatrix;)[[D",
+   "args": [
+    {
+     "one_of": [
+      "Xm:1.0",
+      "Xm:NaN",
+      "Xm:3.0,4.0",
+      "Xm:1.0;2.0",
+      "Xm:1.0,2.0;3.0,4.0",
+      "Xm:0.0,2.0;3.0,-0.0",
+      "Xm:NaN,1.0;Infinity,-0.0",
+      "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+      "Xm:1e+308,5e-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+      "Xm:0.7194568903837308,0.03055965702624408,-0.7727784317840369;-0.7587698727847505,-0.3817575397810242,0.7508252688674453;0.8672964754196031,-0.2971753162130415,-0.11667111811504105",
+      "N"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.readVector(Lorg/apache/commons/math3/linear/RealVector;)[D",
+   "args": [
+    {
+     "one_of": [
+      "N",
+      "Xs:",
+      "Xv:1.0,NaN",
+      "Xs:-0.0,Infinity,2.0"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.plus([[D[[D)[[D",
+   "args": [
+    {
+     "one_of": [
+      "V[D{VD{D3ff0000000000000}}",
+      "V[D{VD{D7ff8000000000000}}",
+      "V[D{VD{D4008000000000000,D4010000000000000}}",
+      "V[D{VD{D3ff0000000000000},VD{D4000000000000000}}",
+      "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}",
+      "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}",
+      "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+      "V[D{VD{D3ff0000000000000,D4000000000000000,D4008000000000000},VD{D4010000000000000,D4014000000000000,D4018000000000000}}",
+      "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}",
+      "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}",
+      "V[D{}",
+      "V[D{VD{},VD{}}",
+      "N",
+      "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D3ff0000000000000}}",
+      "V[D{N}"
+     ]
+    },
+    {
+     "one_of": [
+      "V[D{VD{D3ff0000000000000}}",
+      "V[D{VD{D7ff8000000000000}}",
+      "V[D{VD{D4008000000000000,D4010000000000000}}",
+      "V[D{VD{D3ff0000000000000},VD{D4000000000000000}}",
+      "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}",
+      "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}",
+      "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+      "V[D{VD{D3ff0000000000000,D4000000000000000,D4008000000000000},VD{D4010000000000000,D4014000000000000,D4018000000000000}}",
+      "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}",
+      "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}",
+      "V[D{}",
+      "V[D{VD{},VD{}}",
+      "N",
+      "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D3ff0000000000000}}",
+      "V[D{N}"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.minus([[D[[D)[[D",
+   "args": [
+    {
+     "one_of": [
+      "V[D{VD{D3ff0000000000000}}",
+      "V[D{VD{D7ff8000000000000}}",
+      "V[D{VD{D4008000000000000,D4010000000000000}}",
+      "V[D{VD{D3ff0000000000000},VD{D4000000000000000}}",
+      "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}",
+      "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}",
+      "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+      "V[D{VD{D3ff0000000000000,D4000000000000000,D4008000000000000},VD{D4010000000000000,D4014000000000000,D4018000000000000}}",
+      "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}",
+      "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}",
+      "V[D{}",
+      "V[D{VD{},VD{}}",
+      "N",
+      "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D3ff0000000000000}}",
+      "V[D{N}"
+     ]
+    },
+    {
+     "one_of": [
+      "V[D{VD{D3ff0000000000000}}",
+      "V[D{VD{D7ff8000000000000}}",
+      "V[D{VD{D4008000000000000,D4010000000000000}}",
+      "V[D{VD{D3ff0000000000000},VD{D4000000000000000}}",
+      "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}",
+      "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}",
+      "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+      "V[D{VD{D3ff0000000000000,D4000000000000000,D4008000000000000},VD{D4010000000000000,D4014000000000000,D4018000000000000}}",
+      "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}",
+      "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}",
+      "V[D{}",
+      "V[D{VD{},VD{}}",
+      "N",
+      "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D3ff0000000000000}}",
+      "V[D{N}"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.times([[D[[D)[[D",
+   "args": [
+    {
+     "one_of": [
+      "V[D{VD{D3ff0000000000000}}",
+      "V[D{VD{D7ff8000000000000}}",
+      "V[D{VD{D4008000000000000,D4010000000000000}}",
+      "V[D{VD{D3ff0000000000000},VD{D4000000000000000}}",
+      "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}",
+      "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}",
+      "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+      "V[D{VD{D3ff0000000000000,D4000000000000000,D4008000000000000},VD{D4010000000000000,D4014000000000000,D4018000000000000}}",
+      "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}",
+      "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}",
+      "V[D{}",
+      "V[D{VD{},VD{}}",
+      "N",
+      "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D3ff0000000000000}}",
+      "V[D{N}"
+     ]
+    },
+    {
+     "one_of": [
+      "V[D{VD{D3ff0000000000000}}",
+      "V[D{VD{D7ff8000000000000}}",
+      "V[D{VD{D4008000000000000,D4010000000000000}}",
+      "V[D{VD{D3ff0000000000000},VD{D4000000000000000}}",
+      "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}",
+      "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}",
+      "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+      "V[D{VD{D3ff0000000000000,D4000000000000000,D4008000000000000},VD{D4010000000000000,D4014000000000000,D4018000000000000}}",
+      "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}",
+      "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}",
+      "V[D{}",
+      "V[D{VD{},VD{}}",
+      "N",
+      "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D3ff0000000000000}}",
+      "V[D{N}"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.same([[D[[D)Z",
+   "args": [
+    {
+     "one_of": [
+      "V[D{VD{D3ff0000000000000}}",
+      "V[D{VD{D7ff8000000000000}}",
+      "V[D{VD{D4008000000000000,D4010000000000000}}",
+      "V[D{VD{D3ff0000000000000},VD{D4000000000000000}}",
+      "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}",
+      "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}",
+      "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+      "V[D{VD{D3ff0000000000000,D4000000000000000,D4008000000000000},VD{D4010000000000000,D4014000000000000,D4018000000000000}}",
+      "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}",
+      "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}",
+      "V[D{}",
+      "V[D{VD{},VD{}}",
+      "N",
+      "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D3ff0000000000000}}",
+      "V[D{N}"
+     ]
+    },
+    {
+     "one_of": [
+      "V[D{VD{D3ff0000000000000}}",
+      "V[D{VD{D7ff8000000000000}}",
+      "V[D{VD{D4008000000000000,D4010000000000000}}",
+      "V[D{VD{D3ff0000000000000},VD{D4000000000000000}}",
+      "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}",
+      "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}",
+      "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+      "V[D{VD{D3ff0000000000000,D4000000000000000,D4008000000000000},VD{D4010000000000000,D4014000000000000,D4018000000000000}}",
+      "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}",
+      "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}",
+      "V[D{}",
+      "V[D{VD{},VD{}}",
+      "N",
+      "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D3ff0000000000000}}",
+      "V[D{N}"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.hash(II[[D)I",
+   "args": [
+    {
+     "one_of": [
+      "I-1",
+      "I0",
+      "I1",
+      "I2",
+      "I3"
+     ]
+    },
+    {
+     "one_of": [
+      "I-1",
+      "I0",
+      "I1",
+      "I2",
+      "I3"
+     ]
+    },
+    {
+     "one_of": [
+      "V[D{VD{D3ff0000000000000}}",
+      "V[D{VD{D7ff8000000000000}}",
+      "V[D{VD{D4008000000000000,D4010000000000000}}",
+      "V[D{VD{D3ff0000000000000},VD{D4000000000000000}}",
+      "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}",
+      "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}",
+      "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+      "V[D{VD{D3ff0000000000000,D4000000000000000,D4008000000000000},VD{D4010000000000000,D4014000000000000,D4018000000000000}}",
+      "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}",
+      "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}",
+      "V[D{}",
+      "V[D{VD{},VD{}}",
+      "N",
+      "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D3ff0000000000000}}",
+      "V[D{N}"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.fill(Lorg/apache/commons/math3/linear/RealMatrix;[[D)Lorg/apache/commons/math3/linear/RealMatrix;",
+   "args": [
+    {
+     "one_of": [
+      "Xm:1.0",
+      "Xm:NaN",
+      "Xm:3.0,4.0",
+      "Xm:1.0;2.0",
+      "Xm:1.0,2.0;3.0,4.0",
+      "Xm:0.0,2.0;3.0,-0.0",
+      "Xm:NaN,1.0;Infinity,-0.0",
+      "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+      "Xm:1e+308,5e-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+      "Xm:0.7194568903837308,0.03055965702624408,-0.7727784317840369;-0.7587698727847505,-0.3817575397810242,0.7508252688674453;0.8672964754196031,-0.2971753162130415,-0.11667111811504105",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "V[D{VD{D3ff0000000000000}}",
+      "V[D{VD{D7ff8000000000000}}",
+      "V[D{VD{D4008000000000000,D4010000000000000}}",
+      "V[D{VD{D3ff0000000000000},VD{D4000000000000000}}",
+      "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D4008000000000000,D4010000000000000}}",
+      "V[D{VD{D0,D4000000000000000},VD{D4008000000000000,D8000000000000000}}",
+      "V[D{VD{D7ff8000000000000,D3ff0000000000000},VD{D7ff0000000000000,D8000000000000000}}",
+      "V[D{VD{D3ff0000000000000,D4000000000000000,D4008000000000000},VD{D4010000000000000,D4014000000000000,D4018000000000000}}",
+      "V[D{VD{D7fe1ccf385ebc8a0,D1,D3ff0000000000000},VD{Dbff0000000000000,D4000000000000000,Dfff0000000000000},VD{D0,D8000000000000000,D4008000000000000}}",
+      "V[D{VD{D3fe705ca74e28f34,D3f9f4b07de04cec0,Dbfe8ba99d57221a2},VD{Dbfe847d7c1999e62,Dbfd86eb72d171948,D3fe806c2b6d97986},VD{D3febc0e489bb9fda,Dbfd304eb9e140fec,Dbfbdde288cb11d60}}",
+      "V[D{}",
+      "V[D{VD{},VD{}}",
+      "N",
+      "V[D{VD{D3ff0000000000000,D4000000000000000},VD{D3ff0000000000000}}",
+      "V[D{N}"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putRow(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    {
+     "one_of": [
+      "Xm:1.0",
+      "Xm:NaN",
+      "Xm:3.0,4.0",
+      "Xm:1.0;2.0",
+      "Xm:1.0,2.0;3.0,4.0",
+      "Xm:0.0,2.0;3.0,-0.0",
+      "Xm:NaN,1.0;Infinity,-0.0",
+      "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+      "Xm:1e+308,5e-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+      "Xm:0.7194568903837308,0.03055965702624408,-0.7727784317840369;-0.7587698727847505,-0.3817575397810242,0.7508252688674453;0.8672964754196031,-0.2971753162130415,-0.11667111811504105",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "I-1",
+      "I0",
+      "I1",
+      "I2",
+      "I3"
+     ]
+    },
+    {
+     "one_of": [
+      "N",
+      "VD{}",
+      "VD{D401c000000000000}",
+      "VD{D401c000000000000,D8000000000000000}",
+      "VD{D7ff8000000000000,D7ff0000000000000,D3fe0000000000000}"
+     ]
+    }
+   ]
+  },
+  {
+   "sig": "org.apache.commons.math3.linear.Pairwise.putColumn(Lorg/apache/commons/math3/linear/RealMatrix;I[D)V",
+   "args": [
+    {
+     "one_of": [
+      "Xm:1.0",
+      "Xm:NaN",
+      "Xm:3.0,4.0",
+      "Xm:1.0;2.0",
+      "Xm:1.0,2.0;3.0,4.0",
+      "Xm:0.0,2.0;3.0,-0.0",
+      "Xm:NaN,1.0;Infinity,-0.0",
+      "Xm:1.0,2.0,3.0;4.0,5.0,6.0",
+      "Xm:1e+308,5e-324,1.0;-1.0,2.0,-Infinity;0.0,-0.0,3.0",
+      "Xm:0.7194568903837308,0.03055965702624408,-0.7727784317840369;-0.7587698727847505,-0.3817575397810242,0.7508252688674453;0.8672964754196031,-0.2971753162130415,-0.11667111811504105",
+      "N"
+     ]
+    },
+    {
+     "one_of": [
+      "I-1",
+      "I0",
+      "I1",
+      "I2",
+      "I3"
+     ]
+    },
+    {
+     "one_of": [
+      "N",
+      "VD{}",
+      "VD{D401c000000000000}",
+      "VD{D401c000000000000,D8000000000000000}",
+      "VD{D7ff8000000000000,D7ff0000000000000,D3fe0000000000000}"
+     ]
+    }
+   ]
+  }
+ ]
+}
