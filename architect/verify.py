@@ -19,7 +19,7 @@ import shutil
 import subprocess
 import tempfile
 
-from architect import canon, gates, grades, jvm2lean, machine
+from architect import canon, gates, grades, journal, jvm2lean, machine
 from architect.state import Run
 
 STATE = ("roots.lock", "tree.lock", "grades.lock", "budget.json", "runlog.jsonl")
@@ -115,6 +115,11 @@ def _gate_policy(run):
 
 
 def verify(run, base=None, full=False):
+    if os.path.exists(run.p(journal.DIR)):
+        # only reported: a check that put the journal's copy back would check that copy, not the files here
+        return {"ok": False, "notes": [], "problems": [
+            f"{journal.DIR}/: a step ({journal.pending(run.dir)}) is running or did not finish; if none is running, "
+            "`architect next` puts the state back as it was before it"]}
     problems, notes = [], []
     pin = jvm2lean.pin()
     roots = run.roots()
