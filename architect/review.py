@@ -8,13 +8,14 @@ the code, and nobody but this module writes their prompt. Two rounds:
   1. review: three reviewers score the code against suite/design-rubric.md, independently;
   2. vote: three fresh ones vote on every blocking (MUST) finding of round 1, and on every
      exception asked for: an analyzer finding said to be unfixable under the fixed API and
-     behaviour. They also get the original's sources, to tell what is forced.
+     behaviour. They also get the original's sources, to tell what is forced, and its test suite
+     where the target requires that (`test_libs`): the tree must compile with it and pass it.
 
 What they answer is judgment; what follows from it is code (`judge`):
 
   * a reviewer accepts when every criterion scores at least 4;
   * a blocking finding stands when two voters say it is real and blocking, unless two say the
-    API or the behaviour forces it; then it is on record as an exception;
+    API, the behaviour or that suite forces it; then it is on record as an exception;
   * an exception is granted when two voters say the finding is forced;
   * the design is accepted when two reviewers accept it and no blocking finding stands.
 
@@ -37,7 +38,7 @@ from architect import canon, hotspot
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RUBRIC = os.path.join(HERE, "suite", "design-rubric.md")
-VERSION = "review-1"
+VERSION = "review-2"
 PANEL, AGREE, PASS = 3, 2, 4
 CRITERIA = ("cohesion", "coupling", "one_place", "encapsulation", "simplicity", "changeability")
 MAX_EXCEPTIONS = 150            # a panel checks each one by hand
@@ -74,6 +75,14 @@ For every item give its `id` and:
 * `why`: one or two sentences, with `path:line` where it helps.
 
 Vote on every item exactly once.
+"""
+
+# added where the finished tree must pass the original's own suite (treecheck.suite)
+SUITE_NOTE = """
+One more thing is fixed: the original's own test suite, in `original-tests/`. `code/` must compile
+with it and pass it, unchanged. Some of its tests use members that are not published. A fix that would
+break one of them is not possible, so when no other fix is left, the problem is `forced`. Look the
+use up in the tests yourself, and name it in `why`; a claim that a test needs something is not proof.
 """
 
 
@@ -230,9 +239,10 @@ def judge(reviews, its, votes):
             "excused": excused, "granted": sorted(granted), "refused": sorted(refused), "problems": problems}
 
 
-def hold(tree_dir, original, findings, exceptions, model=None, kept=()):
+def hold(tree_dir, original, findings, exceptions, model=None, kept=(), tests=None, excused=()):
     """Hold a panel on the sources under tree_dir; the classes in `kept` stay as they are on
-    purpose, so they are there to read but not to judge. Returns the record (without its tree)."""
+    purpose, so they are there to read but not to judge. `tests`: the original's test sources, when
+    the tree must pass them, but for the tests named in `excused`. Returns the record (without its tree)."""
     code = {}
     for dp, _, fs in os.walk(tree_dir):
         for f in fs:
@@ -256,10 +266,14 @@ def hold(tree_dir, original, findings, exceptions, model=None, kept=()):
         shutil.copytree(tree_dir, os.path.join(d, "code"))
         shutil.copytree(original, os.path.join(d, "original"), ignore=lambda p, ns: [
             n for n in ns if not n.endswith(".java") and not os.path.isdir(os.path.join(p, n))])
+        if tests:
+            shutil.copytree(tests, os.path.join(d, "original-tests"))
         canon.dump(os.path.join(d, "items.json"), its)
-    r2 = _panel(fill, VOTE_PROMPT, VOTE_SCHEMA, lambda a: check_votes(a, [i["id"] for i in its]), model) if its else []
+    vote = VOTE_PROMPT + (SUITE_NOTE if tests else "") + ("" if not tests or not excused else
+                                                          "\nThese tests are left out of it:\n\n" + "".join(f"* `{x}`\n" for x in sorted(excused)))
+    r2 = _panel(fill, vote, VOTE_SCHEMA, lambda a: check_votes(a, [i["id"] for i in its]), model) if its else []
     votes = [v for v, _ in r2]
-    return {"version": VERSION, "rubric": canon.sha256_text(rubric)[:16], "out_of_scope": len(names), "reviewer": command(model)[1],
+    return {"version": VERSION, "rubric": canon.sha256_text(rubric)[:16], "out_of_scope": len(names), "suite": bool(tests), "reviewer": command(model)[1],
             "models": {"review": [m for _, m in r1], "vote": [m for _, m in r2]},
             "exceptions": exceptions, "reviews": reviews, "items": its, "votes": votes, "verdict": judge(reviews, its, votes)}
 

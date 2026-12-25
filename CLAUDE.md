@@ -77,7 +77,7 @@ the same rules, and a ratchet that new structure never gets costlier, are a gate
   frozen nodes, no `sorry`/`axiom`/`native_decide`. A grade is computed, never written.
 * Never review your own design. `architect review` starts the reviewers and writes `reviews/`; do not
   write or edit a review, do not steer reviewers through comments in the code, and ask for an
-  exception only for a finding the API or the behaviour really forces.
+  exception only for a finding the API, the behaviour or the original's test suite really forces.
 * Unsupported is unverified. If a step needs a jvm2lean feature that is missing (`submit`
   says `unavailable` with issue links), report that; do not approximate it.
 * Approvals are automatic by default. Never hand-write an approval: CI's full replay

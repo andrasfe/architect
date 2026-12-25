@@ -69,7 +69,8 @@ children against the children's contracts (gate child-cases).
 Good design (DESIGN.md §18): with `design_check`, on in every newly adopted target,
   analyzer_findings  findings of the outside analyzers (analyzers.py) on the clean tree <= 0
   design_panel       problems left open by the panel of three reviewers (review.py)     <= 0
-and no step may add a finding of any rule.
+and no step may add a finding of any rule. There an "original" budget of class_deps also allows the
+dependencies of classes split off (`split_deps`): the panel, not a count, judges whether a split pays.
 
 What the driving agent decides is the design: the modules, which classes stay old on
 purpose, what may be dropped from the API, and budgets stricter than the defaults. Those
@@ -483,7 +484,11 @@ def design_values(t, ms, boundary):
         out["cognitive"] = (st["now"]["cognitive"], budget("cognitive", st["orig"]["cognitive"]), [])
     if "graph" in n and "graph" in o:
         g, go = n["graph"], o["graph"]
-        out["class_deps"] = (g["class_deps"], budget("class_deps", go["class_deps"]), [])
+        bud, det = budget("class_deps", go["class_deps"]), []
+        extra = split_deps(t, o, n) if b.get("class_deps") == "original" and not costlier else 0
+        if extra:
+            det = [f"{bud} as in the original, and {extra} to or from classes it did not have"]
+        out["class_deps"] = (g["class_deps"], bud + extra if extra else bud, det)
         out["propagation_cost"] = (g["propagation_cost"], budget("propagation_cost", go["propagation_cost"]), [])
         out["wmc_max"] = (n["wmc_max"][0], budget("wmc_max", o["wmc_max"][0]), [n["wmc_max"][1]] if n["wmc_max"][1] else [])
         out["rfc_max"] = (n["rfc_max"][0], budget("rfc_max", o["rfc_max"][0]), [n["rfc_max"][1]] if n["rfc_max"][1] else [])
@@ -492,6 +497,18 @@ def design_values(t, ms, boundary):
                      and not _match(x, t.get("unbound", {})) and not _match(x, t.get("drop_api", {})))
     out["api_unbound"] = (len(unbound), budget("api_unbound", None), unbound)
     return out
+
+
+def split_deps(t, o, n):
+    """The dependencies that a design may have over the original's number because it split classes up
+    (DESIGN.md §18.5): those to or from a class the original did not have. Only with design_check,
+    where a panel judges what the split is good for, and only while a change spreads no further than
+    in the original (propagation_cost); the caller checks that no entry is costlier. The classes the
+    original had may still not depend on each other more than they did there."""
+    if not t.get("design_check") or n["graph"]["propagation_cost"] > o["graph"]["propagation_cost"]:
+        return 0
+    had = {architecture.top(concerns.split_mid(x)[0]) for x in o["live"]} | set(o["dead_classes"])
+    return sum(1 for a, b in n["graph"]["edges"] if a not in had or b not in had)
 
 
 def goals(values):

@@ -52,6 +52,10 @@ node's witness is decomposition and exempt. Rewriting old code for the first tim
 not blocked: like a new obligation, it starts at whatever it reaches and can only go down
 from there. (A per-entry rule "never costlier once refactored" would also block the first
 refactoring of a shared old helper, whose glue adds a class to every entry that calls it.)
+
+In a run held to good design (target.py's `design_check`, DESIGN.md §18.5) splitting a class up is
+not "worse": an entry may touch more classes than before the step when each one more is a class the
+step itself makes or one the entry ran in the original. Its cost may still not rise.
 """
 import json
 import os
@@ -610,12 +614,14 @@ def _shape(tree):
                   for nid, n in tree["nodes"].items())
 
 
-def gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entries, exempt=(), recompile=None):
+def gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entries, exempt=(), recompile=None,
+         splitting=False):
     """The architecture gate of a step: the rules on the candidate hybrid, and the ratchet
     from the hybrid before the step to the candidate. Returns a result dict for check.json.
     Cached by everything it reads (hybrid directories are named by the digest of what was
     compiled into them), so the same step checked twice (a submit, then CI's replays) costs
-    one computation."""
+    one computation. `splitting`: the run's target has design_check, so the footprint may grow
+    by classes split off (module doc)."""
     def dkey(d):
         if not d:
             return None
@@ -626,16 +632,17 @@ def gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entrie
     key = canon.digest_obj({"v": VERSION, "javap": _javap_version(), "orig": dkey(orig_dir),
                             "before": dkey(before_dir), "after": dkey(after_dir),
                             "bt": _shape(before_tree), "at": _shape(after_tree),
-                            "entries": sorted(entries), "exempt": sorted(exempt)})[:24]
+                            "entries": sorted(entries), "exempt": sorted(exempt),
+                            **({"splitting": True} if splitting else {})})[:24]
     p = os.path.join(cache, "architecture", VERSION, "gates", key + ".json")
     if os.path.exists(p):
         return canon.load(p)
-    out = _gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entries, exempt, recompile)
+    out = _gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entries, exempt, recompile, splitting)
     canon.dump(p, out)
     return out
 
 
-def _gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entries, exempt, recompile):
+def _gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entries, exempt, recompile, splitting=False):
     after = Model(cache, orig_dir, after_dir, after_tree, recompile)
     before = Model(cache, orig_dir, before_dir, before_tree, recompile)
     orig_pairs = _orig_pairs(cache, orig_dir, after.orig)
@@ -648,6 +655,7 @@ def _gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entri
     a = entry_costs(after.ix, after.cc, entries)
     replaced = {mid for mid in _replaced(before, after) if top(concerns.split_mid(mid)[0]) not in set(exempt)}
     ratchet, first = [], 0
+    o = entry_costs(after.orig, after.cc_orig, entries) if splitting else {}
     for e in sorted(entries):
         if not refactored(before, b[e]["_closure"]):
             first += refactored(after, a[e]["_closure"])
@@ -657,6 +665,8 @@ def _gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entri
             continue                   # this step replaces none of the new code the entry ran
         for k in ("cost", "footprint"):
             if a[e][k] > b[e][k]:
+                if k == "footprint" and splitting and not coupled(b[e], a[e], o[e], before.ix):
+                    continue
                 ratchet.append(f"ratchet: {e}: {k} rose from {b[e][k]} to {a[e][k]}; this step replaces new code "
                                f"this entry ran ({', '.join(hit[:3])}), and new structure may not get worse")
     v += ratchet
@@ -664,6 +674,15 @@ def _gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entri
             "entries": len(entries), "refactored_first_here": first,
             "cost": [sum(x["cost"] for x in b.values()), sum(x["cost"] for x in a.values())],
             "footprint": [sum(x["footprint"] for x in b.values()), sum(x["footprint"] for x in a.values())]}
+
+
+def coupled(before, after, orig, had):
+    """The classes an entry touches after a step and not before it that are not explained by
+    splitting a class up: they were there before the step (`had`: its class index), and the entry
+    did not run them in the original either."""
+    def tops(v):
+        return {top(concerns.split_mid(x)[0]) for x in v["_closure"]}
+    return sorted(((tops(after) - tops(before)) & {top(c) for c in had}) - tops(orig))
 
 
 def _replaced(before, after):

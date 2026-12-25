@@ -2149,15 +2149,16 @@ def _architecture(run, ins, tree, classes, g, split=None, node=None):
     exempt = set()
     if split and before and split in before["nodes"] and before["nodes"][split]["impl"]["kind"] != "old":
         exempt = set(before["nodes"][split]["impl"].get("classes", []))
+    t, _ = target.adopted(run)
     try:
         before_classes = build(run, ins, before)[0] if before and before["nodes"] else None
         g["architecture"] = architecture.gate(run.cache, ins["classes"], before_classes, before or {"nodes": {}},
-                                              classes, tree, run.boundary()["entries"], exempt, recompiled(run, ins))
+                                              classes, tree, run.boundary()["entries"], exempt, recompiled(run, ins),
+                                              splitting=bool(t and t.get("design_check")))
     except (hotspot.GateError, concerns.ScanError) as e:
         raise Rejected("architecture", str(e))
     if g["architecture"]["status"] != "pass":
         raise Rejected("architecture", g["architecture"]["violations"])
-    t, _ = target.adopted(run)
     if t is not None and before_classes is not None:
         # gate target (§17): no goal of the run's target design may get worse with this step
         try:
@@ -2994,8 +2995,8 @@ def hold_review(run, exceptions=None, model_name=None):
     t, tree, ins, digest, found = _reviewable(run)
     exceptions = exceptions or {}
     if not isinstance(exceptions, dict) or not all(isinstance(v, str) and v.strip() for v in exceptions.values()):
-        raise Rejected("review", "exceptions: an object of finding key -> why it cannot be fixed under the fixed API "
-                                 "and behaviour (a reason may not be empty)")
+        raise Rejected("review", "exceptions: an object of finding key -> why it cannot be fixed under the fixed API, "
+                                 "behaviour and test suite (a reason may not be empty)")
     keys = {x["key"] for x in found}
     bad = [f"no such finding: {k}" for k in sorted(set(exceptions) - keys)] + \
         [f"not fixed, and no exception asked for: {k}" for k in sorted(keys - set(exceptions))]
@@ -3007,7 +3008,8 @@ def hold_review(run, exceptions=None, model_name=None):
     from architect import assemble
     d, _ = clean_tree(run, ins, tree, t)
     try:
-        rec = review.hold(os.path.join(d, assemble.SRC), ins["sources"], found, exceptions, model_name, assemble.kept(d, t))
+        rec = review.hold(os.path.join(d, assemble.SRC), ins["sources"], found, exceptions, model_name, assemble.kept(d, t),
+                          tests=ins["tests"] if t.get("test_libs") else None, excused=t.get("tests", {}))
     except review.ReviewError as e:
         raise Rejected("review", str(e))
     return record_review(run, dict(rec, tree=digest))
@@ -3250,7 +3252,7 @@ def _target_decision(run):
     report = [{k: g[k] for k in ("goal", "value", "budget", "detail", "more")} for g in unmet]
     askable = t.get("design_check") and rec is None and [g["goal"] for g in unmet] == ["analyzer_findings"]
     ask = "`architect review --exceptions FILE` asks the panel to except findings that cannot be fixed without changing " \
-          "the API or the behaviour (`architect review --list FILE` writes the list to fill in); fix all others first"
+          "the API, the behaviour or the original's tests (`architect review --list FILE` writes the list to fill in); fix all others first"
     if why and askable:
         # out of rounds, but what is left may be excepted: the panel has not been asked yet
         return {"action": "review", "why": f"{why}; only analyzer findings are left ({unmet[0]['over']})", "unmet": report,

@@ -1448,6 +1448,24 @@ public class L {
         v = target.design_values(target.normalized({"exempt": {top: "why"}}), ms, {"entries": []})
         self.assertLessEqual(v["max_cc"][0], m["max_cc"][0])
         self.assertNotIn(top, " ".join(v["max_cc"][2]))
+        # §18.5: under design_check, dependencies of classes split off may come on top of the original's
+        g, had = m["graph"], m["graph"]["edges"]
+        def deps(more, check=True, prop=0, budget="original", entries=None):
+            now = dict(m, graph=dict(g, edges=had + more, class_deps=g["class_deps"] + len(more),
+                                     propagation_cost=g["propagation_cost"] + prop))
+            t = target.normalized({"design_check": check, "budgets": {"class_deps": budget}})
+            v = target.design_values(t, dict(ms, now=now, entries=entries or {}), {"entries": []})
+            return next(x["met"] for x in target.goals(v) if x["goal"] == "class_deps")
+        self.assertEqual(g["class_deps"], len(had))
+        split = [["p.Api", "p.Part"], ["p.Part", "p.Api"]]
+        self.assertTrue(deps([]))
+        self.assertTrue(deps(split))
+        self.assertFalse(deps(split, check=False))                       # no panel judges the split
+        self.assertFalse(deps(split, prop=0.1))                          # a change spreads further
+        self.assertFalse(deps(split, budget=g["class_deps"]))            # a number is a number
+        self.assertFalse(deps(split, entries={"e": {"original": {"cost": 10}, "now": {"cost": 20}}}))
+        old = sorted({architecture.top(concerns.split_mid(x)[0]) for x in m["live"]} | set(m["dead_classes"]))
+        self.assertFalse(deps(split + [[old[0], old[0]]]))               # one more between old classes
         # a static constant table is free in entry cost; a computed initialiser is not
         out2 = self._compile(os.path.join(self.d, "k"), {"k.K": """package k;
 public class K {
@@ -1531,6 +1549,19 @@ public class S1 {
             f.write("package q; class B { void m(Missing x) { } }")
         with self.assertRaises(hotspot.GateError):
             structure.measure(os.path.join(d, "cache"), [bad], "")
+
+    def test_footprint_may_grow_only_by_splitting(self):
+        from architect import architecture
+
+        def cost(*classes):
+            return {"_closure": {f"{c}.f()V" for c in classes}}
+        had = {"A": 1, "B": 1, "C": 1, "C$1": 1}
+        def f(now, orig=("A",)):
+            return architecture.coupled(cost("A"), cost(*now), cost(*orig), had)
+        self.assertEqual(f(["A", "Part", "Part$1"]), [])                  # split off by the step
+        self.assertEqual(f(["A", "B"]), ["B"])                            # coupled to a class there was
+        self.assertEqual(f(["A", "C$1", "Part"]), ["C"])
+        self.assertEqual(f(["A", "B", "Part"], orig=("A", "B")), [])      # the original's entry ran it
 
     def test_graph(self):
         from architect import structure

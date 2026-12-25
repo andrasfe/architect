@@ -344,7 +344,7 @@ def measure(ix, cc, code_of, access, excluded=()):
         "forwarders": fwd,
         "lcom4": {"max": max(lc.values()) if lc else 0, "over_1": sorted(c for c, v in lc.items() if v > 1)},
         "clones": cl, "cloned_methods": sum(len(g) for g in cl),
-        "graph": structure.graph(deps), "wmc_max": [wmc[0], wmc[1]], "rfc_max": [rfc[0], rfc[1]],
+        "graph": dict(structure.graph(deps), edges=sorted([a, b] for a in deps for b in deps[a])), "wmc_max": [wmc[0], wmc[1]], "rfc_max": [rfc[0], rfc[1]],
         "live": sorted(alive),
     }
 

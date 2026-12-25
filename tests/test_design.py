@@ -151,6 +151,21 @@ class DesignInARun(unittest.TestCase):
         os.environ["ARCHITECT_REVIEWER"] = f"{sys.executable} {fake}"
         os.environ["FAKE_REVIEW"] = self.plan
 
+    def test_voters_get_the_suite_the_tree_must_pass(self):
+        d = {k: os.path.join(self.tmp, k) for k in ("new", "old", "suite")}
+        for k, v in d.items():
+            os.makedirs(os.path.join(v, "p"))
+            write(os.path.join(v, "p", "ATest.java" if k == "suite" else "A.java"), "package p;\nclass A { }\n")
+        self.answers(must=["a helper only a test calls"])
+        r = review.hold(d["new"], d["old"], [], {}, tests=d["suite"], excused={"p.BTest": "why"})
+        self.assertEqual((r["suite"], r["verdict"]["accepted"], r["verdict"]["excused"]), (True, True, ["M1", "M2", "M3"]))
+        self.assertEqual(review.hold(d["new"], d["old"], [], {})["suite"], False)
+        seen = [json.loads(l) for l in read(self.plan + ".seen").splitlines()]
+        for s, (vote, suite) in zip(seen, [(False, True)] * 3 + [(True, True)] * 3 + [(False, False)] * 3 + [(True, False)] * 3):
+            self.assertEqual(s["vote"], vote)
+            self.assertEqual("original-tests" in s["files"], vote and suite)          # round 1 does not know of it
+            self.assertEqual("original-tests/" in s["prompt"] and "p.BTest" in s["prompt"], vote and suite)
+
     def answers(self, **k):
         write(self.plan, json.dumps(dict({"score": 5, "must": [], "blocking": True, "forced": True}, **k)))
 

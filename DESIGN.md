@@ -3309,8 +3309,10 @@ object. Whoever wrote the code writes no part of the prompt except the reasons f
    cohesion, coupling, one place per rule, encapsulation, simplicity, changeability. They list
    findings, each with a line that must exist. They are not told that there is an original.
 2. **Vote.** Three new reviewers get the code, the original's sources, every blocking finding of
-   round 1 and every exception asked for. They vote on each: is it real and blocking, and do the
-   published API or the observable behaviour force it?
+   round 1 and every exception asked for. Where the target requires the original's own test suite
+   (`test_libs`), they get that too, and are told that the code must compile with it and pass it.
+   They vote on each: is it real and blocking, and do the published API, the observable behaviour or
+   that suite force it?
 
 What follows is code (`review.judge`). A reviewer accepts when every score is at least 4. A blocking
 finding stands when two voters confirm it, unless two say it is forced. The design is accepted when
@@ -3318,7 +3320,8 @@ two reviewers accept it and no blocking finding stands.
 
 ### 18.3 Exceptions, and what happens after a rejection
 
-A finding that cannot be fixed without changing the API or the behaviour may be excepted:
+A finding that cannot be fixed without changing the API or the behaviour, or breaking the original's
+test suite where the target requires it, may be excepted:
 `architect review --list FILE` writes the findings left, the agent gives each a reason, and
 `architect review --exceptions FILE` puts them to the vote. Two of three must agree. Every finding
 left needs either a fix or a reason before a panel sits, and a panel takes at most 150.
@@ -3345,3 +3348,31 @@ What this does not prove:
   recognise a well-known library.
 * **That the design is good for what comes next.** The panel judges ease of change by reading. Making
   the same change to both versions and comparing the work would measure it, and is not built.
+
+### 18.5 Where the panel and the other checks disagreed
+
+The second run on Commons CLI (`runs/commons-cli-design`) was the first that a panel judged from the start. Three
+panels rejected it, and two of their demands could not be met under the rules as they were:
+
+* **Size.** All reviewers asked for a class of 550 lines to be split into its three concerns. Two limits
+  forbade it: an entry may not touch more classes than before the step (§16.10), and `class_deps` may not
+  exceed the original's number (§17.14). An earlier step had put the classes inside one another only
+  to stay within them, and the panel rejected that as well. Both limits count classes and dependencies, so
+  they favour one large class over three small ones that do the same.
+* **The original's tests.** An analyzer finding came from a package-private method that the original's own
+  suite calls. The target requires that suite to pass, but the voters were told only of the API and the
+  behaviour. They refused the exception, rightly by what they knew, and the goal could not be reached.
+
+So under a target with `design_check`, where a panel judges whether a split pays:
+
+* An entry may touch more classes than before a step when each one more is a class the step makes, or one
+  the entry ran in the original (`architecture.coupled`). Its cost may still not rise.
+* An `"original"` budget of `class_deps` allows, on top of the original's number, the dependencies to and from
+  classes the original did not have (`target.split_deps`). This holds only while `propagation_cost` is
+  within the original's value and no entry is costlier. The classes the original had may not depend
+  on each other more than they did. A budget given as a number stays that number.
+* The voters get the original's tests and look the claimed use up there (§18.2).
+
+Other targets are held to the old limits. What this gives up: `propagation_cost` is a share, which small classes
+lower, and a dependency can be routed through a new class, where it is not counted. No number stops a
+design from being split too far any more. Only the panel does, by its scores for coupling and simplicity.

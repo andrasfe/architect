@@ -64,6 +64,9 @@ The analyzers run on every step, and a step may not add a finding of any rule. S
 * No parameter that only repeats a field, and no `Supplier` or wrapper that serves a single caller.
 * Names that say everything the method does. One that also handles errors is not a "find".
 
+Split a class with several jobs into classes of their own, at top level: under `design_check` the size limits allow for
+that (DESIGN.md §18.5). Nesting them in one class to keep a count down is what a panel rejects.
+
 Improve the design, not the number. Splitting a method in arbitrary halves or hiding branches in a table may
 pass a tool, but the panel reads the code.
 
@@ -73,8 +76,8 @@ pass a tool, but the panel reads the code.
 finding and every exception. You never review, score or vote yourself, and comments never address reviewers.
 
 * **A finding you cannot fix.** `architect review --list exceptions.json` writes what is left. Fix all you can. For the
-  rest, state which published member or observable behaviour rules a fix out, then run
-  `architect review --exceptions exceptions.json`. Voters check each reason against the original.
+  rest, state which published member, observable behaviour or test of the original's suite rules a fix out, then run
+  `architect review --exceptions exceptions.json`. Voters check each reason against the original and its tests.
 * **Rejected.** `next` lists what is open. Start a round with `architect reopen <leaf> --goal design_panel`, or
   `architect revisit <node> --goal design_panel --why ...` if the split itself is the problem. The same code is
   never reviewed twice.

@@ -310,7 +310,7 @@ def cmd_review(run, args):
         canon.dump(args.list, {x["key"]: "" for x in found})
         return _out(args, {"result": "listed", "file": args.list, "findings": found},
                     f"wrote {args.list}: {len(found)} finding(s) left. Fix what can be fixed; for the rest state why the "
-                    "API or the behaviour rules a fix out, then `architect review --exceptions` it", 0)
+                    "API, the behaviour or the original's tests rule a fix out, then `architect review --exceptions` it", 0)
     r = machine.hold_review(run, canon.load(args.exceptions) if args.exceptions else {}, args.model)
     _commit(run, args, f"architect: design review {r['file']} ({'accepted' if r['accepted'] else 'rejected'})")
     ok = r["accepted"] and not r["refused"]
