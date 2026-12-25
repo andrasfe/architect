@@ -27,6 +27,7 @@ The document covers:
 | What happens when the bottom of the tree reveals something the top missed | §14 |
 | The process as an AND-OR tree search | §15 |
 | How architect itself is built: deterministic orchestrator, gated agents, human sign-offs | §16 |
+| What makes a finished design good, and who decides it | §18 |
 
 Lean in this document is a **sketch**. It is written against the names jvm2lean uses
 (`JVM.Program`, `JVM.Env`, `Heap`, `Outcome`, `Runs`, `Calls`, `AReaches`), but it has not
@@ -3262,3 +3263,83 @@ result, one whose build order differs from the script's, one whose recorded call
 with a static field's object between two recorded objects, and one whose entry class the script
 does not make first. Each is skipped with its reason.
 
+
+## 18. Good design: outside analyzers and a panel of three
+
+The goals of §17 are measures architect computes itself. A run could meet all of them and still not
+be well designed: on Commons CLI every goal about duplicates was met while PMD still found a
+block repeated in two parsers, and three independent reviewers named indirection that the
+refactoring itself had added. So "good" has a definition that does not come from architect:
+
+> A design is good when every code quality analyzer passes and a panel of three reviewers
+> decides that it meets design best practice.
+
+A target with `design_check` holds a run to it. `architect target` puts it into every newly
+adopted target, and an agent may not turn it off. Only the run's setup can: `"design_check": false`
+in `run.json`, before the harvest. Targets adopted before this section stay as they were.
+
+### 18.1 The analyzers (goal `analyzer_findings`)
+
+`analyzers.py` runs PMD (its Design, Best Practices, Error Prone, Multithreading and Performance
+categories), PMD's copy-paste detector (50 tokens), SpotBugs (every detector, highest effort,
+lowest threshold) and Checkstyle (the Sun rules without those about layout, which are a
+formatter's job). Versions are pinned by SHA-256. A tool that cannot read some of the code is an
+error, never "no findings".
+
+* They run on the **clean tree** (§17.8), so dead code behind the frontier does not count. The
+  adapters of open nodes do not count either: the next step replaces them. Nor do the classes the
+  target keeps on purpose (`keep_old`).
+* **No step adds a finding of any rule** (gate `target`), however many of another rule it removes.
+  The end of an improvement round is also compared with its start, by the total.
+* **A run is done with none left**, except those a panel has excepted.
+
+A finding's key names the tool, the rule, the class and member and the message, without line numbers.
+
+### 18.2 The panel (goal `design_panel`)
+
+When every other goal is met, `next` says `review` (exit 10) and `architect review` holds the
+panel. architect starts the reviewers itself, each a new process in an empty directory that holds
+only the code. The default is Claude Code with every customisation off and only reading tools;
+`$ARCHITECT_REVIEWER` names any other program that reads a prompt on stdin and prints one JSON
+object. Whoever wrote the code writes no part of the prompt except the reasons for exceptions.
+
+1. **Review.** Three reviewers score the code from 1 to 5 against `suite/design-rubric.md`:
+   cohesion, coupling, one place per rule, encapsulation, simplicity, changeability. They list
+   findings, each with a line that must exist. They are not told that there is an original.
+2. **Vote.** Three new reviewers get the code, the original's sources, every blocking finding of
+   round 1 and every exception asked for. They vote on each: is it real and blocking, and do the
+   published API or the observable behaviour force it?
+
+What follows is code (`review.judge`). A reviewer accepts when every score is at least 4. A blocking
+finding stands when two voters confirm it, unless two say it is forced. The design is accepted when
+two reviewers accept it and no blocking finding stands.
+
+### 18.3 Exceptions, and what happens after a rejection
+
+A finding that cannot be fixed without changing the API or the behaviour may be excepted:
+`architect review --list FILE` writes the findings left, the agent gives each a reason, and
+`architect review --exceptions FILE` puts them to the vote. Two of three must agree. Every finding
+left needs either a fix or a reason before a panel sits, and a panel takes at most 150.
+
+A rejection is an unmet goal like any other. `next` says `improve` and lists what the panel left
+open, and `architect reopen <leaf> --goal design_panel` (or `revisit`) starts a round, charged to the
+target's `rounds`. A panel's record holds for exactly the code it saw, so any change needs a new one.
+The same code never gets a second panel: asking again until the answer pleases costs a round each time.
+
+### 18.4 What is on record, and what that proves
+
+Each panel is kept as `reviews/V<k>.json`: every score, finding, vote and reason, the models that
+answered, and the digest of the rubric and of the tree. `status --check` recomputes the verdict from
+the votes and rejects a record that was edited or not logged, and the replay checks that the record is
+about the tree the run had at that step. `check-tree` and `REPORT.md` hold a finished tree to both goals.
+
+What this does not prove:
+
+* **That the panel sat.** A model's answers do not replay. Someone who can edit the run directory
+  could write a whole false record and log line that agree with each other. Everything else in a
+  replay is derived again; this is trusted.
+* **That three reviewers are three opinions.** They are usually the same model. `--model` changes it.
+* **That the reviewers do not know the code.** They are not told where it comes from, but a model may
+  recognise a well-known library.
+* **That the design is good for what comes next.** The panel judges ease of change by reading. Making
+  the same change to both versions and comparing the work would measure it, and is not built.

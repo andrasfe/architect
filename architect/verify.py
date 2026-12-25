@@ -22,7 +22,7 @@ import shutil
 import subprocess
 import tempfile
 
-from architect import canon, gates, grades, journal, jvm2lean, machine
+from architect import canon, gates, grades, journal, jvm2lean, machine, review
 from architect.state import Run
 
 STATE = ("roots.lock", "tree.lock", "grades.lock", "budget.json", "runlog.jsonl")
@@ -246,7 +246,7 @@ def verify(run, base=None, full=False):
             problems.append(f"{k}: grade {gl['obligations'][k]['grade']} does not follow from its recorded gates ({g})")
     problems += _network_marks(run, tree, gl)
     problems += gates.forbid(sorted({run.p(x) for x in lean}), run.dir)["violations"]
-    problems += _targets(run)
+    problems += _targets(run) + _reviews(run)
     k = tree.get("hybrid", 0)
     if run.hybrid(k) is None:
         problems.append(f"tree.lock names hybrid {k}, but hybrids/{k}.json is missing")
@@ -272,6 +272,25 @@ def _targets(run):
     out += [f"{f}: adopted, but missing" for f in sorted(logged) if f not in have]
     out += [f"{f}: changed since it was adopted; a new target is adopted as a new file, and only if stricter"
             for f in have if f in logged and canon.digest_obj(canon.load(run.p(f)))[:16] != logged[f]]
+    return out
+
+
+def _reviews(run):
+    """Every panel record was logged by `architect review`, is as it was, and says what its
+    scores and votes give (§18.4). Whether the panel sat cannot be checked: its answers do not replay."""
+    log = {e["file"]: e for e in review.logged(run)}
+    d = run.p("reviews")
+    have = sorted(f"reviews/{f}" for f in os.listdir(d)) if os.path.isdir(d) else []
+    out = [f"{f}: not logged by `architect review` (a verdict is never written by hand)" for f in have if f not in log]
+    out += [f"{f}: logged, but missing" for f in sorted(log) if f not in have]
+    for f in have:
+        if f in log:
+            rec = canon.load(run.p(f))
+            if canon.digest_obj(rec)[:16] != log[f]["digest"]:
+                out.append(f"{f}: changed since the panel sat")
+            elif rec["tree"] != log[f]["tree"] or rec["verdict"]["accepted"] != log[f]["accepted"]:
+                out.append(f"{f}: the log says something else about it")
+            out += review.problems_of(rec, f)
     return out
 
 
@@ -402,6 +421,8 @@ def replay_compare(run):
                     machine.revisit(r, e["node"], e["why"], e.get("goal"))
                 elif cmd == "target":
                     machine.adopt_target(r, canon.load(r.p(e["file"])))
+                elif cmd == "review":
+                    machine.record_review(r, canon.load(r.p(e["file"])))
                 elif cmd == "reopen":
                     machine.reopen(r, e["node"], e.get("goal"), e.get("veto"))
                 else:

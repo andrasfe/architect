@@ -25,6 +25,7 @@ boundary's observers; every published member of the original still published (dr
 aside); no overridable hook bypassed; and the target's goals measured on the tree itself, with
 dead code now a goal (0 removable dead methods).
 """
+import fnmatch
 import os
 import re
 import shutil
@@ -35,6 +36,7 @@ from architect import architecture, canon, concerns, coverage, hotspot, quality
 from architect.javatext import code_mask
 
 VERSION = "assemble-1"
+CODE = canon.sha256_file(__file__)[:12] + quality.CODE    # caches follow the code
 SRC = os.path.join("src", "main", "java")
 
 
@@ -468,6 +470,9 @@ def check_tree(run, d, target_file=None):
         if t.get("min_kill") is not None or t.get("min_oracle_kill") is not None:
             adq = adequacy.run(run, t.get("adequacy_sample", adequacy.LIMIT), t.get("differential_seeds", 0))
         problems = []
+        design = _design(run, d, classes, t) if t.get("design_check") else None
+        if design:
+            problems += design["problems"]
         if failing:
             problems.append(f"{len(failing)} root(s) fail on the tree")
         if cmp["status"] != "same":
@@ -529,9 +534,32 @@ def check_tree(run, d, target_file=None):
                                                                "uncaught")},
                 "adequacy": None if adq is None else {k: adq[k] for k in ("sampled", "viable", "counts", "kill_rate",
                                                                        "oracle_kill_rate", "survivors", "probe_killed")},
-                "unsupported": t.get("unsupported", {})}
+                "unsupported": t.get("unsupported", {}), **({"design": design} if design else {})}
     finally:
         shutil.rmtree(work, ignore_errors=True)
+
+
+def kept(d, t):
+    """The classes of a tree that its target leaves as they are on purpose (keep_old)."""
+    return {f[:-5].replace("/", ".") for f in tree_files(os.path.join(d, SRC)) if f.endswith(".java")
+            and any(fnmatch.fnmatchcase(f[:-5].replace("/", "."), p) for p in t.get("keep_old", []))}
+
+
+def _design(run, d, classes, t):
+    """§18 on the tree itself: what the analyzers find, and what the panel said of this code."""
+    from architect import analyzers, review
+    found = analyzers.without(analyzers.analyze(run.cache, os.path.join(d, SRC), classes), kept(d, t))
+    rec = review.current(run, canon.digest_obj(tree_files(os.path.join(d, SRC))))
+    v = rec["verdict"] if rec else None
+    left = [x for x in found if not v or x["key"] not in v["granted"]]
+    probs = [f"{len(left)} analyzer finding(s) neither fixed nor excepted by the panel: {[x['key'] for x in left[:5]]}"] if left else []
+    if v is None:
+        probs.append("no design panel has judged this code (`architect review`)")
+    elif not v["accepted"]:
+        probs.append(f"the design panel did not accept this code: {v['problems'][:5]}")
+    return {"findings": len(found), "excepted": len(found) - len(left), "rules": analyzers.rules(left),
+            "accepted": bool(v and v["accepted"]), "accepts": v["accepts"] if v else None,
+            "exceptions": {k: rec["exceptions"][k] for k in v["granted"]} if v else {}, "problems": probs}
 
 
 # ---------------------------------------------------------------- the tree's report
@@ -620,6 +648,16 @@ def _report_md(r, run_name):
         if a["survivors"]:
             L += ["", "* Survived both. Not shown equivalent: a claim that one is needs a case or an argument per mutant:", ""]
             L += [f"  * `{m['file']}:{m['line']}` `{m['from']}` -> `{m['to']}`: `{m['code']}`" for m in a["survivors"]]
+    ds = r.get("design")
+    if ds:
+        L += ["", "## Design", "",
+              f"* Outside analyzers (PMD, CPD, SpotBugs, Checkstyle): {ds['findings']} finding(s), {ds['excepted']} excepted "
+              "by the panel because the API or the behaviour forces them.",
+              "* Design panel: " + ("not held on this code." if ds["accepts"] is None else
+                                    f"{'accepted' if ds['accepted'] else 'not accepted'}; {ds['accepts']} of 3 reviewers "
+                                    "accept the design.")]
+        L += [f"  * left: {k}: {n}" for k, n in ds["rules"].items()]
+        L += [f"  * excepted: {k} ({why})" for k, why in sorted(ds["exceptions"].items())]
     if r["unsupported"]:
         L += ["", "## Not supported (declared in the target)", ""]
         L += [f"* {k}: {v}" for k, v in sorted(r["unsupported"].items())]

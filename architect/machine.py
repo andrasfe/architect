@@ -11,11 +11,12 @@ import os
 import re
 import shutil
 import subprocess
+import tempfile
 
-from architect import architecture, canon, concerns, gates, grades, hotspot, journal, jvm2lean, model, target
+from architect import architecture, canon, concerns, gates, grades, hotspot, journal, jvm2lean, model, review, target
 from architect.state import ROOT_NODE, Run
 
-EXIT = {"ok": 0, "done": 0, "await-proposal": 10, "improve": 10, "await-human": 11, "budget": 12, "plateau": 12,
+EXIT = {"ok": 0, "done": 0, "await-proposal": 10, "improve": 10, "review": 10, "await-human": 11, "budget": 12, "plateau": 12,
         "rejected": 20, "error": 1}
 
 
@@ -2160,15 +2161,13 @@ def _architecture(run, ins, tree, classes, g, split=None, node=None):
         if node is not None and vetoed(run, node) and start is not None:
             # the step that replaces vetoed code is measured against the start of the round, not
             # against the vetoed code whose numbers the review rejected (§17.13)
-            began = [dict(x, value=start[x["goal"]], met=x["budget"] is None or start[x["goal"]] <= x["budget"])
-                     for x in ga if x["goal"] in start]
+            began = _began(ga, start)
             bad = target.ratchet(began, ga, t.get("round_margin"), start, skip=target.ROUND_GOALS)
         else:
             bad = target.ratchet(gb, ga, t.get("round_margin"), start, skip=target.ROUND_GOALS)
         if start is not None and not any(v["status"] == "open" for v in tree["nodes"].values()):
             # this step closes an improvement round: no goal may end worse than it began
-            began = [dict(x, value=start[x["goal"]], met=x["budget"] is None or start[x["goal"]] <= x["budget"])
-                     for x in ga if x["goal"] in start]
+            began = _began(ga, start)
             bad += [f"{v} (against the start of the improvement round)" for v in target.ratchet(began, ga) if v not in bad]
         was = {x["goal"]: x["value"] for x in gb}
         g["target"] = {"status": "fail" if bad else "pass", "version": target.VERSION, "violations": bad,
@@ -2176,6 +2175,13 @@ def _architecture(run, ins, tree, classes, g, split=None, node=None):
                        "goals": {x["goal"]: [was.get(x["goal"]), x["value"], x["budget"]] for x in ga}}
         if bad:
             raise Rejected("target", bad)
+
+
+def _began(now, start):
+    """The goals as they were when the improvement round began, from their logged values (the
+    log has totals only, so analyzer findings are compared as one total, not per rule)."""
+    return [dict({k: v for k, v in x.items() if k not in ("rules", "found")}, value=start[x["goal"]],
+                 met=x["budget"] is None or start[x["goal"]] <= x["budget"]) for x in now if x["goal"] in start]
 
 
 def recompiled(run, ins):
@@ -2903,7 +2909,148 @@ def revisit(run, node, why, goal=None):
 # ================================================================ the target design (§17)
 
 def _goals(run, ins, tree, classes, t):
-    """The design goals of the run's target on one hybrid (target.py), cached by the hybrid's
+    """The design goals of the run's target on one hybrid (target.py); with `design_check`, what
+    the outside analyzers find on its clean tree is one of them (§18.1)."""
+    out = _measured_goals(run, ins, tree, classes, t)
+    if not t.get("design_check"):
+        return out
+    found = _findings(run, ins, tree, t)[1]
+    g = target.analyzer_goal(found, (), t["budgets"]["analyzer_findings"])
+    g["found"] = {}
+    for x in found:
+        g["found"].setdefault(f"{x['tool']}:{x['rule']}", []).append(x["key"])
+    return out + [g]
+
+
+def clean_tree(run, ins, tree, t):
+    """The clean standalone tree (assemble.py) of the hybrid `tree` describes: its directory in
+    the cache, with src/main/java and classes, and the digest of its sources. While nodes are
+    open it holds their adapters too."""
+    from architect import assemble
+    excluded = sorted((t or {}).get("drop_api", {}))
+    base = os.path.join(run.cache, "trees")
+    os.makedirs(base, exist_ok=True)
+    tmp = tempfile.mkdtemp(dir=base)
+    try:
+        assemble.export(run, tree, _plan(run, tree), ins["sources"], tmp)
+        key = canon.digest_obj({"code": assemble.CODE, "java": hotspot.java_version(), "excluded": excluded,
+                                "files": assemble.tree_files(tmp)})[:24]
+        d = os.path.join(base, key)
+        if not os.path.isdir(d):
+            assemble.prune(run.cache, tmp, excluded)
+            assemble.compile_tree(tmp, os.path.join(tmp, "classes"))
+            try:
+                os.rename(tmp, d)
+            except OSError:             # another process made it first
+                pass
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return d, canon.digest_obj(assemble.tree_files(os.path.join(d, assemble.SRC)))
+
+
+def _findings(run, ins, tree, t):
+    """(digest of the clean tree, the analyzers' findings on it). The adapters of open nodes are
+    scaffolding the next step replaces, and the target's keep_old classes stay as they are on
+    purpose: what is found in either does not count."""
+    from architect import analyzers, assemble
+    d, digest = clean_tree(run, ins, tree, t)
+    found = analyzers.analyze(run.cache, os.path.join(d, assemble.SRC), os.path.join(d, "classes"))
+    open_ = {architecture.top(c) for n in tree["nodes"].values() if n["status"] == "open" and n["impl"]["kind"] not in ("old", "leaf")
+             for c in n["impl"].get("classes", [])}
+    return digest, analyzers.without(found, open_ | assemble.kept(d, t))
+
+
+def _design_goals(run, ins, tree, t, gs):
+    """The goals `gs` as the panel's record on this very tree leaves them (§18.3): excepted
+    findings do not count, and goal design_panel holds what the panel left open. Returns
+    (goals, record or None)."""
+    if not t.get("design_check"):
+        return gs, None
+    digest, found = _findings(run, ins, tree, t)
+    rec = review.current(run, digest)
+    out = [g if g["goal"] != "analyzer_findings" else
+           target.analyzer_goal(found, set(rec["verdict"]["granted"]) if rec else (), g["budget"]) for g in gs]
+    if rec:
+        p = rec["verdict"]["problems"]
+        out += target.goals({"design_panel": (len(p), t["budgets"]["design_panel"], p)})
+    return out, rec
+
+
+REVIEWABLE = ("analyzer_findings", "design_panel")
+
+
+def hold_review(run, exceptions=None, model_name=None):
+    """`architect review` (§18.2): once every other goal is met, hold the panel on the clean
+    tree. `exceptions`: {finding key: why it cannot be fixed}, for every finding left."""
+    _not_in_worktree(run)
+    t, tree, ins, digest, found = _reviewable(run)
+    exceptions = exceptions or {}
+    if not isinstance(exceptions, dict) or not all(isinstance(v, str) and v.strip() for v in exceptions.values()):
+        raise Rejected("review", "exceptions: an object of finding key -> why it cannot be fixed under the fixed API "
+                                 "and behaviour (a reason may not be empty)")
+    keys = {x["key"] for x in found}
+    bad = [f"no such finding: {k}" for k in sorted(set(exceptions) - keys)] + \
+        [f"not fixed, and no exception asked for: {k}" for k in sorted(keys - set(exceptions))]
+    if bad:
+        raise Rejected("review", bad)
+    if len(exceptions) > review.MAX_EXCEPTIONS:
+        raise Rejected("review", f"{len(exceptions)} exceptions are more than a panel can check one by one (at most "
+                                 f"{review.MAX_EXCEPTIONS}): fix what can be fixed first")
+    from architect import assemble
+    d, _ = clean_tree(run, ins, tree, t)
+    try:
+        rec = review.hold(os.path.join(d, assemble.SRC), ins["sources"], found, exceptions, model_name, assemble.kept(d, t))
+    except review.ReviewError as e:
+        raise Rejected("review", str(e))
+    return record_review(run, dict(rec, tree=digest))
+
+
+def _reviewable(run):
+    t, _ = target.adopted(run)
+    if t is None or not t.get("design_check"):
+        raise Rejected("state", "a design review is part of a target with design_check: adopt one first (`architect target`)")
+    tree = run.tree()
+    open_ = sorted(n for n, v in tree["nodes"].items() if v["status"] == "open")
+    if open_:
+        raise Rejected("state", f"nodes {', '.join(open_)} are open: a panel judges a finished design")
+    ins = inputs(run)
+    gs = _goals(run, ins, tree, build(run, ins, tree)[0], t) + spec_goals(run, ins, t)[0]
+    unmet = [g["goal"] for g in gs if not g["met"] and g["goal"] not in REVIEWABLE]
+    if unmet:
+        raise Rejected("state", f"goals {', '.join(unmet)} are not met: a panel judges a design that meets every other goal")
+    digest, found = _findings(run, ins, tree, t)
+    if review.current(run, digest):
+        raise Rejected("review", "a panel has judged this code already: only new code gets a new panel")
+    return t, tree, ins, digest, found
+
+
+@_step
+def record_review(run, rec):
+    """Put a panel's record on file. Its tree must still be the run's, and its verdict must
+    follow from its answers."""
+    _, _, _, digest, _ = _reviewable(run)
+    if rec["tree"] != digest:
+        raise Rejected("review", "the code changed while the panel sat: its verdict is about another tree")
+    probs = review.problems_of(rec, "the record")
+    if probs:
+        raise Rejected("review", probs)
+    k = 1 + len(review.logged(run))
+    rel = f"reviews/V{k}.json"
+    if getattr(run, "replaying", False):
+        if canon.digest_obj(canon.load(run.p(rel))) != canon.digest_obj(rec):
+            raise Rejected("review", f"{rel} is not the record that was logged")
+    else:
+        os.makedirs(run.p("reviews"), exist_ok=True)
+        canon.dump(run.p(rel), rec)
+    v = rec["verdict"]
+    step = run.log({"cmd": "review", "file": rel, "digest": canon.digest_obj(rec)[:16], "tree": digest,
+                    "accepted": v["accepted"]})
+    return {"result": "reviewed", "file": rel, "step": step, "accepted": v["accepted"], "accepts": v["accepts"],
+            "problems": v["problems"], "granted": v["granted"], "refused": v["refused"]}
+
+
+def _measured_goals(run, ins, tree, classes, t):
+    """The goals computed from the hybrid's own code, cached by the hybrid's
     content (its class directory is named by what was compiled into it), the tree's shape and
     the target."""
     where = os.path.relpath(classes, run.cache) if classes.startswith(run.cache + os.sep) else \
@@ -2990,6 +3137,13 @@ def adopt_target(run, path):
     probs = target.validate(t_raw)
     if probs:
         raise Rejected("target", probs)
+    if not getattr(run, "replaying", False):
+        # good design is part of every new target (§18); only the run's own setup turns it off
+        off = run.config.get("design_check") is False
+        if t_raw.get("design_check") is False and not off:
+            raise Rejected("target", "design_check may not be turned off in a target; a run that is not about good "
+                                     "design says so in run.json before its harvest (\"design_check\": false)")
+        t_raw = dict(t_raw, design_check=not off)
     t = target.normalized(t_raw)
     # the target adopted before this one, from the log (in a replay the file this step adopts
     # is already in the directory)
@@ -3065,10 +3219,14 @@ def _target_decision(run):
     ins = inputs(run)
     tree = run.tree()
     classes = build(run, ins, tree)[0]
-    gs = _goals(run, ins, tree, classes, t) + spec_goals(run, ins, t)[0]
+    gs, rec = _design_goals(run, ins, tree, t, _goals(run, ins, tree, classes, t) + spec_goals(run, ins, t)[0])
     unmet = [g for g in gs if not g["met"]]
     gp = target.gap(gs)
     summary = {g["goal"]: [g["value"], g["budget"]] for g in gs}
+    if not unmet and t.get("design_check") and rec is None:
+        return {"action": "review", "why": f"every goal of {rel} that code can check is met; a panel of three reviewers "
+                                           "decides whether the design is good (§18.2)", "goals": summary,
+                "how": "`architect review` holds the panel: it starts the reviewers itself. Do not review your own code"}
     if not unmet:
         return {"action": "done", "why": f"every goal of the target design ({rel}) is met", "goals": summary}
     rounds = _rounds(run)
@@ -3082,6 +3240,13 @@ def _target_decision(run):
     else:
         why = None
     report = [{k: g[k] for k in ("goal", "value", "budget", "detail", "more")} for g in unmet]
+    askable = t.get("design_check") and rec is None and [g["goal"] for g in unmet] == ["analyzer_findings"]
+    ask = "`architect review --exceptions FILE` asks the panel to except findings that cannot be fixed without changing " \
+          "the API or the behaviour (`architect review --list FILE` writes the list to fill in); fix all others first"
+    if why and askable:
+        # out of rounds, but what is left may be excepted: the panel has not been asked yet
+        return {"action": "review", "why": f"{why}; only analyzer findings are left ({unmet[0]['over']})", "unmet": report,
+                "goals": summary, "gap": gp, "how": ask}
     if why:
         return {"action": "plateau", "why": f"{why}; {len(unmet)} goal(s) unmet (gap {gp})", "unmet": report,
                 "goals": summary, "gap": gp}
@@ -3091,7 +3256,9 @@ def _target_decision(run):
             "goals": summary, "gap": gp, "rounds_left": t["rounds"] - used, "leaves": leaves, "frozen": frozen,
             "how": "reopen a leaf (`architect reopen <node> --goal G`) to implement or split it again, or withdraw a "
                    "split (`architect revisit <node> --goal G --why TEXT`) to propose a better one; the step after it "
-                   "is held to gate target. A goal about the API or the specification needs a wave (`architect grow`)"}
+                   "is held to gate target. A goal about the API or the specification needs a wave (`architect grow`)"
+                   + (". " + ask[0].upper() + ask[1:] if askable else "")
+                   + (f". The panel's findings, line by line: {next(e['file'] for e in reversed(review.logged(run)) if e['tree'] == rec['tree'])}" if rec else "")}
 
 
 def _improvement_round(run, goal):
@@ -3195,6 +3362,8 @@ def audit(run):
     ms = target.measures(run.cache, ins["classes"], classes, tree, run.boundary()["entries"], recompiled(run, ins), t,
                          sources_of(run, ins, tree, classes)) if classes else None
     gs = design + spec
+    if design:
+        gs, _ = _design_goals(run, ins, tree, t, gs)
     # the trade-offs of the improvement rounds: every goal that moved since the first round
     # under this target began (a goal can pay for another inside its budget; this shows it)
     first = None

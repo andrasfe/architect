@@ -66,6 +66,11 @@ are tried against every check, and `min_tree_kill` is the share that must be cau
 `child_cases` (true) makes every split and leaf check the calls the glue really makes at its
 children against the children's contracts (gate child-cases).
 
+Good design (DESIGN.md §18): with `design_check`, on in every newly adopted target,
+  analyzer_findings  findings of the outside analyzers (analyzers.py) on the clean tree <= 0
+  design_panel       problems left open by the panel of three reviewers (review.py)     <= 0
+and no step may add a finding of any rule.
+
 What the driving agent decides is the design: the modules, which classes stay old on
 purpose, what may be dropped from the API, and budgets stricter than the defaults. Those
 are judgment; everything they are checked against is code.
@@ -81,7 +86,8 @@ DESIGN_GOALS = ("live_cc", "max_cc", "classes", "forwarders", "clone_groups", "l
                 "entries_costlier", "api_removed", "hooks_bypassed", "modules",
                 # §17.14: source measures of methods and the class graph
                 "npath_max", "cognitive_max", "cognitive", "longest_method", "class_deps", "propagation_cost",
-                "wmc_max", "rfc_max")
+                "wmc_max", "rfc_max",
+                "analyzer_findings")          # §18: only in a target with design_check
 STRUCTURE_GOALS = ("npath_max", "cognitive_max", "cognitive", "longest_method")
 GRAPH_GOALS = ("class_deps", "propagation_cost", "wmc_max", "rfc_max")
 # goals a split moves through on its way: it adds glue and child classes while the old code it
@@ -89,17 +95,18 @@ GRAPH_GOALS = ("class_deps", "propagation_cost", "wmc_max", "rfc_max")
 # leaves bring them down. Gate target holds them at the end of an improvement round (against
 # its start) and `done` holds them to their budgets; single steps are not held to them.
 ROUND_GOALS = ("cognitive", "class_deps", "propagation_cost", "rfc_max")
-GOALS = DESIGN_GOALS + ("api_unbound", "thin_entries", "free_heavy")
+GOALS = DESIGN_GOALS + ("api_unbound", "thin_entries", "free_heavy", "design_panel")
 DEFAULTS = {"live_cc": "original", "max_cc": "original", "classes": None, "forwarders": 0, "clone_groups": 0,
             "lcom4_over_1": "original", "old_live_cc": 0, "entries_costlier": 0, "api_removed": 0, "hooks_bypassed": 0,
-            "api_unbound": 0, "modules": 0, "thin_entries": 0, "free_heavy": 0,
+            "api_unbound": 0, "modules": 0, "thin_entries": 0, "free_heavy": 0, "analyzer_findings": 0, "design_panel": 0,
             **{k: "original" for k in STRUCTURE_GOALS + GRAPH_GOALS}}
 # goals whose budget may be "original": those the original program has a value for
 ORIGINAL_OK = ("live_cc", "max_cc", "classes", "forwarders", "clone_groups", "lcom4_over_1") + STRUCTURE_GOALS + GRAPH_GOALS
 KEYS = {"version", "_doc", "budgets", "entry_growth", "keep_old", "drop_api", "unbound", "modules",
         "min_nonfree", "max_free_share", "free_ok", "rounds", "tests", "unsupported", "min_kill", "min_oracle_kill",
         "adequacy_sample", "differential_seeds", "test_libs", "exempt", "round_margin", "negative_control",
-        "tree_mutants", "min_tree_kill", "min_line_coverage", "min_branch_coverage", "child_cases"}
+        "tree_mutants", "min_tree_kill", "min_line_coverage", "min_branch_coverage", "child_cases",
+        "design_check"}
 
 
 def _num(x):
@@ -167,8 +174,9 @@ def validate(t):
     if not isinstance(libs, list) or not all(isinstance(x, dict) and isinstance(x.get("url"), str) and
                                              isinstance(x.get("sha256"), str) and len(x["sha256"]) == 64 for x in libs):
         p.append("test_libs: a list of {url, sha256} (the original's test framework jars)")
-    if "child_cases" in t and not isinstance(t["child_cases"], bool):
-        p.append("child_cases: true or false")
+    for k in ("child_cases", "design_check"):
+        if k in t and not isinstance(t[k], bool):
+            p.append(f"{k}: true or false")
     for k in ("min_nonfree", "rounds", "adequacy_sample", "differential_seeds", "negative_control", "tree_mutants"):
         if k in t and not (isinstance(t[k], int) and not isinstance(t[k], bool) and t[k] >= 0):
             p.append(f"{k}: a whole number >= 0")
@@ -198,7 +206,9 @@ def normalized(t):
            "tests": {}, "unsupported": {}, "min_kill": None, "min_oracle_kill": None, "adequacy_sample": 150,
            "differential_seeds": 3, "test_libs": [], "exempt": {}, "round_margin": {}, "negative_control": 3,
            "tree_mutants": 0, "min_tree_kill": None, "min_line_coverage": None, "min_branch_coverage": None,
-           "child_cases": False}
+           "child_cases": False,
+           # off here only because targets adopted before §18 do not state it: adopting one states it
+           "design_check": False}
     for k, v in t.items():
         if k == "budgets":
             out["budgets"].update(v)
@@ -259,7 +269,8 @@ def looser(old, new, original, goals=GOALS, first=False):
                      ("min_tree_kill", lambda a, b: a is not None and (b is None or b < a)),
                      ("min_line_coverage", lambda a, b: a is not None and (b is None or b < a)),
                      ("min_branch_coverage", lambda a, b: a is not None and (b is None or b < a)),
-                     ("child_cases", lambda a, b: bool(a) and not b)):
+                     ("child_cases", lambda a, b: bool(a) and not b),
+                     ("design_check", lambda a, b: bool(a) and not b)):
         if worse(old.get(k), new.get(k)):
             out.append(f"{k}: {new[k]} is looser than {old[k]}")
     if old.get("modules") and new.get("modules") != old.get("modules"):
@@ -498,6 +509,19 @@ def goals(values):
     return out
 
 
+def analyzer_goal(findings, excepted, budget):
+    """Goal analyzer_findings (§18.1). `value` counts every finding, so that steps compare like
+    with like; those the panel excepted on this very tree (`excepted`: their keys) do not
+    count against the budget. `rules` is what `ratchet` holds a step to."""
+    from architect import analyzers
+    left = [x for x in findings if x["key"] not in excepted]
+    b = budget or 0
+    det = [f"{x['key']} (line {x['line']})" for x in left]
+    return {"goal": "analyzer_findings", "value": len(findings), "budget": budget, "met": len(left) <= b,
+            "over": max(len(left) - b, 0), "detail": det[:20], "more": max(len(det) - 20, 0),
+            "excepted": len(findings) - len(left), "rules": analyzers.rules(findings)}
+
+
 def gap(gs):
     """One number for how far a state is from its target: the sum over unmet goals of how far
     each is over its budget, relative to the budget (an absolute count when the budget is 0).
@@ -524,6 +548,13 @@ def ratchet(before, after, margin=None, start=None, skip=()):
     for g in after:
         x = b.get(g["goal"])
         if x is None or g["goal"] not in DESIGN_GOALS or g["goal"] in skip:
+            continue
+        if "rules" in g and "rules" in x:
+            # no step adds a finding of any rule, however many of another it removes (§18.1)
+            up = {r: (x["rules"].get(r, 0), n) for r, n in g["rules"].items() if n > x["rules"].get(r, 0)}
+            for r, (was, n) in sorted(up.items()):
+                names = [d for d in g.get("found", {}).get(r, []) if d not in x.get("found", {}).get(r, [])]
+                out.append(f"target: {g['goal']}: {r} rose from {was} to {n}" + (f": {'; '.join(names[:5])}" if names else ""))
             continue
         if x["met"] and not g["met"]:
             out.append(f"target: {g['goal']} was within its budget ({x['value']} <= {g['budget']}), now {g['value']}"

@@ -32,7 +32,7 @@ _NEW, _DONE = DIR + "-new", DIR + "-done"
 # what steps write. The agent's nodes/<id>/work/ is not state and is never touched, and the
 # inputs a person may edit between steps are covered only by the step that writes them (grow)
 STATE = ("roots.lock", "tree.lock", "grades.lock", "budget.json", "runlog.jsonl",
-         "hybrids", "lessons", "targets", "nodes")
+         "hybrids", "lessons", "targets", "reviews", "nodes")
 INPUTS = ("boundary.json", "harvest")
 
 

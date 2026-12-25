@@ -68,6 +68,8 @@ def _human_action(a):
         return "stopped: " + a["why"]
     if act == "done":
         return "done: " + a["why"]
+    if act == "review":
+        return f"next: a design review ({a['why']})\n  {a['how']}"
     if act == "budget":
         return f"stopped: the budget of {', '.join(a['nodes'])} is spent"
     if act in ("improve", "plateau"):
@@ -85,7 +87,7 @@ def _human_action(a):
 def cmd_next(run, args):
     a = machine.decide(run)
     code = machine.EXIT[{"work": "await-proposal"}.get(a["action"], a["action"]) if a["action"] in
-                        ("work", "await-human", "budget", "done", "error", "improve", "plateau") else "ok"]
+                        ("work", "await-human", "budget", "done", "error", "improve", "plateau", "review") else "ok"]
     return _out(args, a, _human_action(a), code)
 
 
@@ -299,6 +301,23 @@ def cmd_target(run, args):
     _commit(run, args, f"architect: adopt target {r['file']}")
     return _out(args, r, f"adopted {r['file']}" + (f" (the {r['inherited_roots']} roots approved before it are "
                                                      "not held to its spec goals)" if r["inherited_roots"] else ""), 0)
+
+
+def cmd_review(run, args):
+    """§18.2: the panel of three reviewers on the finished design."""
+    if args.list:
+        _, _, _, _, found = machine._reviewable(run)
+        canon.dump(args.list, {x["key"]: "" for x in found})
+        return _out(args, {"result": "listed", "file": args.list, "findings": found},
+                    f"wrote {args.list}: {len(found)} finding(s) left. Fix what can be fixed; for the rest state why the "
+                    "API or the behaviour rules a fix out, then `architect review --exceptions` it", 0)
+    r = machine.hold_review(run, canon.load(args.exceptions) if args.exceptions else {}, args.model)
+    _commit(run, args, f"architect: design review {r['file']} ({'accepted' if r['accepted'] else 'rejected'})")
+    ok = r["accepted"] and not r["refused"]
+    return _out(args, r, f"{'ACCEPTED' if r['accepted'] else 'NOT ACCEPTED'} by the panel ({r['accepts']} of {machine.review.PANEL} "
+                         f"reviewers accept the design); {r['file']}" + "".join(f"\n  {p}" for p in r["problems"])
+                + (f"\nexceptions granted: {len(r['granted'])}; refused: {len(r['refused'])}" if r["granted"] or r["refused"] else "")
+                + "".join(f"\n  refused, fix it: {k}" for k in r["refused"]), 0 if ok else 20)
 
 
 def cmd_reopen(run, args):
@@ -627,6 +646,11 @@ def main(argv=None):
     s.add_argument("--goal", help="§17.3: a round of improvement toward this unmet goal of the target (target's rounds)")
     s = sub.add_parser("target", help="§17.1: adopt a target design (modules, budgets, exceptions); only ever stricter")
     s.add_argument("file")
+    s = sub.add_parser("review", help="§18.2: hold the design panel on the finished tree: three fresh reviewers score it, "
+                                      "three more vote on blocking findings and exceptions (needs `claude` or $ARCHITECT_REVIEWER)")
+    s.add_argument("--exceptions", metavar="FILE", help="JSON: every analyzer finding left -> why it cannot be fixed")
+    s.add_argument("--list", metavar="FILE", help="only write that file's keys, to fill in")
+    s.add_argument("--model", help="the model the reviewers use (default: the reviewer's own)")
     s = sub.add_parser("reopen", help="§17.3: reopen a leaf for a round of improvement toward an unmet goal, or "
                                       "(--veto) because a design review rejected its code (§17.13)")
     s.add_argument("node")
@@ -727,7 +751,7 @@ def main(argv=None):
                 "check": cmd_check, "submit": cmd_submit, "explain": cmd_explain, "climb": cmd_climb, "run": cmd_run,
                 "revisit": cmd_revisit, "grow": cmd_grow, "scan": cmd_scan, "assign": cmd_assign,
                 "capabilities": cmd_capabilities, "metrics": cmd_metrics, "evidence": cmd_evidence,
-                "target": cmd_target, "reopen": cmd_reopen, "audit": cmd_audit,
+                "target": cmd_target, "reopen": cmd_reopen, "review": cmd_review, "audit": cmd_audit,
                 "candidates": cmd_candidates, "assemble": cmd_assemble, "check-tree": cmd_check_tree, "adequacy": cmd_adequacy, "children": cmd_children, "scaffold": cmd_scaffold, "report": cmd_report, "tests": cmd_tests}[args.cmd](run, args)
     except machine.Rejected as e:
         return _out(args, {"result": "rejected", "gate": e.gate, "explanation": e.detail}, f"REJECTED by {e.gate}: {_short(e.detail, 3000)}", 20)

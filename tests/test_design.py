@@ -1,0 +1,243 @@
+"""The design checks (DESIGN.md §18): the outside analyzers, the panel's rules, and both in a
+run. The reviewers are a script here: what is tested is what follows from their answers."""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from architect import analyzers, cli, hotspot, machine, review, target, verify
+from architect.state import Run
+from tests.test_example import SCRIPTED, demo, put_work, read, write
+
+CACHE = os.environ.get("ARCHITECT_CACHE") or os.path.join(tempfile.gettempdir(), "architect-test-cache")
+
+# a reviewer: answers from $FAKE_REVIEW, and notes what it was given
+FAKE = '''import json, os, sys
+text = sys.stdin.read()
+plan = json.load(open(os.environ["FAKE_REVIEW"]))
+vote = "Votes on a design review" in text
+with open(os.environ["FAKE_REVIEW"] + ".seen", "a") as f:
+    f.write(json.dumps({"vote": vote, "files": sorted(os.listdir(".")), "prompt": text}) + "\\n")
+code = next(os.path.join(d, f) for d, _, fs in sorted(os.walk("code")) for f in sorted(fs) if f.endswith(".java"))
+if vote:
+    print(json.dumps({"votes": [{"id": i["id"], "blocking": plan["blocking"], "forced": plan["forced"],
+                                 "why": "looked"} for i in json.load(open("items.json"))]}))
+else:
+    s = {c: {"score": plan["score"], "evidence": code + ":1"} for c in
+         ("cohesion", "coupling", "one_place", "encapsulation", "simplicity", "changeability")}
+    print(json.dumps({"scores": s, "findings": [{"severity": "MUST", "where": code + ":1", "problem": p, "forced": False}
+                                                for p in plan["must"]]}))
+'''
+
+
+def answer(score=5, must=(), findings=None):
+    return {"scores": {c: {"score": score, "evidence": "p/A.java:1"} for c in review.CRITERIA},
+            "findings": findings if findings is not None else
+            [{"severity": "MUST", "where": "p/A.java:1", "problem": m, "forced": False} for m in must]}
+
+
+class Panel(unittest.TestCase):
+    """review.judge and the checks of answers."""
+
+    def judge(self, scores, must=(), votes=(), exceptions=None):
+        rs = [answer(s, must if i == 0 else ()) for i, s in enumerate(scores)]
+        found = [{"key": k, "message": "m", "class": "p.A", "line": 1} for k in (exceptions or {})]
+        its = review.items(rs, exceptions or {}, found)
+        vs = [{i["id"]: {"blocking": b, "forced": f, "why": "w"} for i in its} for b, f in votes]
+        return review.judge(rs, its, vs)
+
+    def test_two_of_three_accept(self):
+        self.assertTrue(self.judge([5, 4, 3])["accepted"])
+        v = self.judge([5, 3, 3])
+        self.assertFalse(v["accepted"])
+        self.assertEqual(len(v["problems"]), len(review.CRITERIA))
+
+    def test_a_blocking_finding_needs_two_votes_to_stand_or_to_be_forced(self):
+        yes, no, forced = (True, False), (False, False), (True, True)
+        self.assertFalse(self.judge([5, 5, 5], ["x"], [yes, yes, no])["accepted"])
+        self.assertTrue(self.judge([5, 5, 5], ["x"], [yes, no, no])["accepted"])
+        self.assertFalse(self.judge([5, 5, 5], ["x"], [forced, yes, yes])["accepted"])
+        v = self.judge([5, 5, 5], ["x"], [forced, forced, yes])
+        self.assertTrue(v["accepted"])
+        self.assertEqual(v["excused"], ["M1"])
+
+    def test_an_exception_needs_two_votes(self):
+        ex = {"pmd:GodClass p.A: big": "the API is one class"}
+        self.assertEqual(self.judge([5] * 3, (), [(True, True), (True, True), (True, False)], ex)["granted"], list(ex))
+        self.assertEqual(self.judge([5] * 3, (), [(False, True), (False, False), (False, False)], ex)["refused"], list(ex))
+
+    def test_answers_are_checked(self):
+        code = {"p/A.java": 10}
+        review.check_review(answer(4, ["bad"]), code)
+        for a in ({}, answer(6), answer(True), dict(answer(), scores={}),
+                  answer(findings=[{"severity": "MUST", "where": "p/A.java:11", "problem": "x", "forced": False}]),
+                  answer(findings=[{"severity": "MUST", "where": "p/B.java:1", "problem": "x", "forced": False}])):
+            with self.assertRaises(review.ReviewError):
+                review.check_review(a, code)
+        v = {"id": "M1", "blocking": True, "forced": False, "why": "w"}
+        review.check_votes({"votes": [v]}, ["M1"])
+        for votes in ([], [v, v], [dict(v, id="M2")], [dict(v, why=" ")]):
+            with self.assertRaises(review.ReviewError):
+                review.check_votes({"votes": votes}, ["M1"])
+
+    def test_a_record_is_judged_again(self):
+        rs = [answer(5), answer(5), answer(2)]
+        rec = {"reviews": rs, "items": [], "votes": [], "exceptions": {}, "verdict": review.judge(rs, [], [])}
+        self.assertEqual(review.problems_of(rec, "V1"), [])
+        self.assertTrue(review.problems_of(dict(rec, reviews=[answer(5), answer(2), answer(2)]), "V1"))
+        self.assertTrue(review.problems_of(dict(rec, reviews=rs[:2]), "V1"))
+        self.assertTrue(review.problems_of(dict(rec, reviews=[answer(5, ["hidden"])] + rs[1:]), "V1"))   # never voted on
+
+
+class Analyzers(unittest.TestCase):
+    def test_every_tool_reports(self):
+        d = tempfile.mkdtemp(prefix="architect-analyzers-")
+        self.addCleanup(shutil.rmtree, d, True)
+        body = "".join(f"        if (a[{i}] > {i + 40}) {{ s += a[{i}] * {i + 3}; }}\n" for i in range(12))
+        os.makedirs(os.path.join(d, "src", "p"))
+        for c in "AB":
+            write(os.path.join(d, "src", "p", f"{c}.java"),
+                  f"package p;\n\npublic class {c} {{\n    public int[] data;\n    public String t;\n"
+                  "    public boolean same(String o) {\n        return t == o;\n    }\n"
+                  f"    public int sum(int[] a) {{\n        int s = 0;\n{body}        return s;\n    }}\n}}\n")
+        cls = os.path.join(d, "classes")
+        os.makedirs(cls)
+        srcs = [os.path.join(d, "src", "p", f"{c}.java") for c in "AB"]
+        subprocess.run(["javac", "--release", "8", "-Xlint:-options", "-g", "-d", cls] + srcs, check=True, capture_output=True)
+        found = analyzers.analyze(CACHE, os.path.join(d, "src"), cls)
+        rules = analyzers.rules(found)
+        for r in ("pmd:CyclomaticComplexity", "cpd:DuplicatedCode", "spotbugs:ES_COMPARING_PARAMETER_STRING_WITH_EQ",
+                  "checkstyle:MagicNumber"):
+            self.assertIn(r, rules)
+        self.assertFalse([r for r in rules if "Whitespace" in r or "LineLength" in r])        # layout is not design
+        x = next(x for x in found if x["rule"] == "CyclomaticComplexity")
+        self.assertEqual((x["class"], x["member"]), ("p.A", "sum"))
+        # the key survives code moving down, and scaffolding is left out
+        write(srcs[0], read(srcs[0]).replace("package p;", "package p;\n\n\n"))
+        self.assertEqual({y["key"] for y in analyzers.analyze(CACHE, os.path.join(d, "src"), cls)}, {y["key"] for y in found})
+        self.assertFalse([y for y in analyzers.without(found, {"p.B"}) if y["class"] == "p.B" or y["tool"] == "cpd"])
+        # code a tool cannot read is an error, never "no findings"
+        write(srcs[0], "package p; public class A { int }")
+        with self.assertRaises(hotspot.GateError):
+            analyzers.analyze(CACHE, os.path.join(d, "src"), cls)
+
+    def test_no_rule_may_rise(self):
+        def g(**n):
+            fs = [analyzers.finding("pmd", r, "p.A", "", i, r) for r, k in n.items() for i in range(k)]
+            return [target.analyzer_goal(fs, (), 0)]
+        self.assertEqual(target.ratchet(g(X=3, Y=1), g(X=1, Y=1)), [])
+        self.assertTrue(target.ratchet(g(X=3), g(X=1, Y=1)))              # fewer in all, but a new one
+        self.assertTrue(target.ratchet(machine._began(g(X=3), {"analyzer_findings": 2}), g(X=3)))   # against a round's start
+        fs = [analyzers.finding("pmd", "X", "p.A", "", 1, "m")]
+        self.assertTrue(target.analyzer_goal(fs, {fs[0]["key"]}, 0)["met"])
+
+
+class DesignInARun(unittest.TestCase):
+    """The finished demo run under a target with the design checks."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="architect-design-")
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        _, out = demo(self.tmp)
+        self.run_ = Run(out["final"]["dir"])
+        self.plan = os.path.join(self.tmp, "plan.json")
+        fake = os.path.join(self.tmp, "fake.py")
+        write(fake, FAKE)
+        old = {k: os.environ.get(k) for k in ("ARCHITECT_REVIEWER", "FAKE_REVIEW")}
+        self.addCleanup(lambda: [os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v) for k, v in old.items()])
+        os.environ["ARCHITECT_REVIEWER"] = f"{sys.executable} {fake}"
+        os.environ["FAKE_REVIEW"] = self.plan
+
+    def answers(self, **k):
+        write(self.plan, json.dumps(dict({"score": 5, "must": [], "blocking": True, "forced": True}, **k)))
+
+    def test_done_waits_for_analyzers_and_panel(self):
+        run = self.run_
+        with self.assertRaises(machine.Rejected) as e:                       # an agent may not opt out
+            machine.adopt_target(run, {"design_check": False})
+        self.assertIn("design_check", str(e.exception))
+        self.assertNotIn("analyzer_findings", [g["goal"] for g in machine.audit(run)["goals"]])     # no target yet
+        # the demo adds classes beside the library's own, which it keeps: only its own are judged
+        src = machine.inputs(run)["sources"]
+        machine.adopt_target(run, {"keep_old": sorted(os.path.relpath(os.path.join(d, f), src)[:-5].replace(os.sep, ".")
+                                                      for d, _, fs in os.walk(src) for f in fs if f.endswith(".java"))})
+        self.assertTrue(json.loads(read(run.p("targets", "T1.json")))["design_check"])
+        a = machine.decide(run)
+        names = [g["goal"] for g in a["unmet"]]
+        self.assertIn("analyzer_findings", names)
+        self.answers()
+        if names != ["analyzer_findings"]:
+            with self.assertRaises(machine.Rejected) as e:               # the panel sits last
+                machine.hold_review(run)
+            self.assertEqual(e.exception.gate, "state")
+        # the rest of the test is about the panel: let the other goals count as met
+        real = machine._measured_goals
+        machine._measured_goals = lambda *x: [dict(g, met=True, over=0) for g in real(*x)]
+        self.addCleanup(setattr, machine, "_measured_goals", real)
+        a = machine.decide(run)
+        self.assertEqual((a["action"], [g["goal"] for g in a["unmet"]]), ("improve", ["analyzer_findings"]))
+        self.assertIn("architect review", a["how"])
+        with self.assertRaises(machine.Rejected) as e:                       # findings neither fixed nor excepted
+            machine.hold_review(run)
+        self.assertIn("not fixed", str(e.exception))
+        lst = os.path.join(self.tmp, "exceptions.json")
+        self.assertEqual(cli.main(["--run", run.dir, "review", "--list", lst]), 0)
+        ex = json.loads(read(lst))
+        self.assertTrue(all("lang3.Matcher" in k or "lang3.Replacer" in k for k in ex), ex)
+        with self.assertRaises(machine.Rejected):                          # a reason may not be empty
+            machine.hold_review(run, ex)
+        ex = {k: "the frozen API forces it" for k in ex}
+        # rejected: a blocking finding stands
+        self.answers(must=["two rules in one class"], forced=False)
+        r = machine.hold_review(run, ex)
+        self.assertFalse(r["accepted"])
+        self.assertEqual(sorted(r["refused"]), sorted(ex))
+        a = machine.decide(run)
+        self.assertEqual((a["action"], [g["goal"] for g in a["unmet"]]), ("improve", ["analyzer_findings", "design_panel"]))
+        self.assertIn("reviews/V1.json", a["how"])
+        seen = [json.loads(l) for l in read(self.plan + ".seen").splitlines()]
+        self.assertEqual([s["files"] for s in seen], [["code"]] * 3 + [["code", "items.json", "original"]] * 3)
+        self.assertTrue(all("lang3/StringUtils.java" in s["prompt"] for s in seen if not s["vote"]))      # out of scope
+        self.assertFalse([s for s in seen if not s["vote"] and "the frozen API forces it" in s["prompt"]])
+        self.answers()
+        with self.assertRaises(machine.Rejected) as e:                       # no second opinion on the same code
+            machine.hold_review(run, ex)
+        self.assertIn("already", str(e.exception))
+        # a round toward the panel's goal; new code leaves the verdict behind
+        leaf = next(n for n, v in sorted(run.tree()["nodes"].items()) if v["status"] == "leaf")
+        self.assertEqual(leaf, "N1")
+        machine.reopen(run, leaf, "design_panel")
+        new = os.path.join(self.tmp, "N1-new")
+        shutil.copytree(os.path.join(SCRIPTED, "N1-implement"), new)
+        java = os.path.join(new, "CsMatcher.java")
+        good = read(java)
+        # code with a finding of a rule that had none is refused at the step
+        write(java, good.rstrip()[:-1] + "    static int loose;\n}\n")
+        put_work(run, leaf, new)
+        r = machine.submit(run, leaf, "implement")
+        self.assertEqual((r["result"], r["gate"]), ("rejected", "target"), r)
+        self.assertIn("analyzer_findings", str(r["explanation"]))
+        write(java, good.replace("{", "{ // same code, one more comment", 1))
+        put_work(run, leaf, new)
+        self.assertEqual(machine.submit(run, leaf, "implement")["result"], "leaf")
+        self.assertEqual([g["goal"] for g in machine.decide(run)["unmet"]], ["analyzer_findings"])
+        r = machine.hold_review(run, ex)
+        self.assertTrue(r["accepted"], r)
+        self.assertEqual(machine.decide(run)["action"], "done")
+        v = verify.verify(run, full=True)
+        self.assertTrue(v["ok"], (v["problems"], v["notes"]))
+        # a verdict is never written by hand
+        p = run.p("reviews", "V2.json")
+        rec = json.loads(read(p))
+        rec["reviews"][0]["scores"]["cohesion"]["score"] = 1
+        write(p, json.dumps(rec))
+        self.assertTrue(any("reviews/V2.json" in x for x in verify.verify(run)["problems"]))
+        shutil.copy(p, run.p("reviews", "V3.json"))
+        self.assertTrue(any("V3.json: not logged" in x for x in verify.verify(run)["problems"]))
+
+
+if __name__ == "__main__":
+    unittest.main()
