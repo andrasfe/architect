@@ -1594,6 +1594,13 @@ def _resolve(ix, owner, name, desc, field):
     return None
 
 
+def holds_nothing(ix, access, c):
+    """A class javac made up (synthetic) with no field and no method, such as the Outer$1 that
+    marks a private constructor for a nested class before Java 11. It has no behaviour that
+    could stay behind."""
+    return bool(access.get(c, 0) & 0x1000) and not ix[c]["fields"] and not ix[c]["methods"]
+
+
 def _in_place(run, ins, tree, nid, classes, owned, produced=()):
     """An in-place leaf (DESIGN.md §17.12): its sources replace whole classes of the original,
     which it may edit freely inside. What anything outside can see or rely on stays (each rule
@@ -1606,10 +1613,11 @@ def _in_place(run, ins, tree, nid, classes, owned, produced=()):
     own = set(owned)
     tops = {architecture.top(c) for c in owned}
     # 1. every original class of an owned file is replaced, so no stale nested class loads
-    stale = sorted(c for c in o_ix if architecture.top(c) in tops and c not in set(produced) | own)
+    o_acc, n_acc = target.quality.class_access(run.cache, ins["classes"]), target.quality.class_access(run.cache, classes)
+    stale = sorted(c for c in o_ix if architecture.top(c) in tops and c not in set(produced) | own
+                   and not holds_nothing(o_ix, o_acc, c))
     v += [f"{c}: a class of the original under an owned class, not produced by the leaf (the jar's copy would "
           "still load)" for c in stale]
-    o_acc, n_acc = target.quality.class_access(run.cache, ins["classes"]), target.quality.class_access(run.cache, classes)
     for c in owned:
         a, b = o_ix[c], h_ix.get(c)
         if b is None:

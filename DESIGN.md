@@ -2893,7 +2893,9 @@ package members. Gate **leaf-shape** holds it to everything that others can see:
   static-ness, no less visible, not newly final or abstract. No new abstract method is added.
 * The class keeps its superclass, interfaces, kind and class modifiers.
 * Every class of the original under an owned file is produced again, so no stale nested class
-  loads from the jar.
+  loads from the jar. The one exception is a class javac made up that has no field and no method,
+  such as the `Outer$1` that marks a private constructor before Java 11: it has no behaviour to go
+  stale, and asking for it would force a private constructor on the new code.
 * Constants other classes may have inlined keep their values. A Serializable class keeps its
   `serialVersionUID` and its non-transient fields.
 * Code outside the owned classes, old or new, resolves every member it uses the same way

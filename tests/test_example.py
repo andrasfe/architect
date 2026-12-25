@@ -1053,6 +1053,24 @@ class InPlaceLeaf(unittest.TestCase):
     """§17.12: an in-place leaf may change a class of the original inside, never what callers,
     subclasses and other nodes see."""
 
+    def test_only_an_empty_generated_class_may_stay_behind(self):
+        from architect import concerns, quality
+        d = tempfile.mkdtemp(prefix="architect-synthetic-")
+        self.addCleanup(shutil.rmtree, d, True)
+        # A$1 marks a private constructor; B$1 is a switch's table; C$1 is an anonymous class;
+        # D$Marker is empty but written by hand
+        write(os.path.join(d, "A.java"), "class A { static class N { private N() { } } Object n() { return new N(); } }")
+        write(os.path.join(d, "B.java"), "class B { int f(Thread.State s) { switch (s) { case NEW: return 1; default: return 2; } } }")
+        write(os.path.join(d, "C.java"), "class C { Runnable r() { return new Runnable() { public void run() { } }; } }")
+        write(os.path.join(d, "D.java"), "class D { interface Marker { } }")
+        out = os.path.join(d, "classes")
+        subprocess.run(["javac", "--release", "8", "-Xlint:-options", "-d", out] +
+                       [os.path.join(d, f"{c}.java") for c in "ABCD"], check=True, capture_output=True)
+        cache = os.path.join(d, "cache")
+        ix, acc = concerns.index(cache, out), quality.class_access(cache, out)
+        self.assertTrue({"A$1", "B$1", "C$1", "D$Marker"} <= set(ix), sorted(ix))
+        self.assertEqual([c for c in sorted(ix) if machine.holds_nothing(ix, acc, c)], ["A$1"])
+
     def test_in_place_rules(self):
         import re
         tmp = tempfile.mkdtemp(prefix="architect-inplace-")
