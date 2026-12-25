@@ -5,11 +5,12 @@ architect itself starts the reviewers, as fresh processes in an empty directory 
 the assembled tree. They see no project instructions, no run state, no reasoning of whoever wrote
 the code, and nobody but this module writes their prompt. Two rounds:
 
-  1. review: three reviewers score the code against suite/design-rubric.md, independently;
+  1. review: three reviewers score the code against suite/design-rubric.md, independently. Where the
+     target requires the tree to pass the original's test suite (`test_libs`), they get that suite, so
+     that they do not ask for what it rules out;
   2. vote: three fresh ones vote on every blocking (MUST) finding of round 1, and on every
      exception asked for: an analyzer finding said to be unfixable under the fixed API and
-     behaviour. They also get the original's sources, to tell what is forced, and its test suite
-     where the target requires that (`test_libs`): the tree must compile with it and pass it.
+     behaviour. They also get the original's sources, to tell what is forced, and that suite.
 
 What they answer is judgment; what follows from it is code (`judge`):
 
@@ -38,7 +39,7 @@ from architect import canon, hotspot
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RUBRIC = os.path.join(HERE, "suite", "design-rubric.md")
-VERSION = "review-2"
+VERSION = "review-3"
 PANEL, AGREE, PASS = 3, 2, 4
 CRITERIA = ("cohesion", "coupling", "one_place", "encapsulation", "simplicity", "changeability")
 MAX_EXCEPTIONS = 150            # a panel checks each one by hand
@@ -83,6 +84,13 @@ One more thing is fixed: the original's own test suite, in `original-tests/`. `c
 with it and pass it, unchanged. Some of its tests use members that are not published. A fix that would
 break one of them is not possible, so when no other fix is left, the problem is `forced`. Look the
 use up in the tests yourself, and name it in `why`; a claim that a test needs something is not proof.
+"""
+
+# the same fact for round 1, which is not told that there is an original
+REVIEW_SUITE_NOTE = """
+One more thing is fixed: the test suite in `tests/`. `code/` must compile with it and pass it,
+unchanged, so what it uses by name, published or not, cannot be renamed, moved or removed. Before you
+suggest any of these, look the name up in `tests/`. Do not judge the tests, or how much they cover.
 """
 
 
@@ -257,7 +265,14 @@ def hold(tree_dir, original, findings, exceptions, model=None, kept=(), tests=No
         raise ReviewError("the target keeps every class as it is: there is no design to judge")
     scope = "" if not names else "\nThese files are out of scope: read them if you need to, but do not judge them.\n\n" + \
         "".join(f"* `{f}`\n" for f in names)
-    r1 = _panel(lambda d: shutil.copytree(tree_dir, os.path.join(d, "code")), rubric + scope, REVIEW_SCHEMA,
+    left_out = "" if not tests or not excused else \
+        "\nThese tests are left out of it:\n\n" + "".join(f"* `{x}`\n" for x in sorted(excused))
+
+    def material(d):
+        shutil.copytree(tree_dir, os.path.join(d, "code"))
+        if tests:
+            shutil.copytree(tests, os.path.join(d, "tests"))
+    r1 = _panel(material, rubric + (REVIEW_SUITE_NOTE + left_out if tests else "") + scope, REVIEW_SCHEMA,
                 lambda a: check_review(a, code), model)
     reviews = [r for r, _ in r1]
     its = items(reviews, exceptions, findings)
@@ -269,8 +284,7 @@ def hold(tree_dir, original, findings, exceptions, model=None, kept=(), tests=No
         if tests:
             shutil.copytree(tests, os.path.join(d, "original-tests"))
         canon.dump(os.path.join(d, "items.json"), its)
-    vote = VOTE_PROMPT + (SUITE_NOTE if tests else "") + ("" if not tests or not excused else
-                                                          "\nThese tests are left out of it:\n\n" + "".join(f"* `{x}`\n" for x in sorted(excused)))
+    vote = VOTE_PROMPT + (SUITE_NOTE + left_out if tests else "")
     r2 = _panel(fill, vote, VOTE_SCHEMA, lambda a: check_votes(a, [i["id"] for i in its]), model) if its else []
     votes = [v for v, _ in r2]
     return {"version": VERSION, "rubric": canon.sha256_text(rubric)[:16], "out_of_scope": len(names), "suite": bool(tests), "reviewer": command(model)[1],

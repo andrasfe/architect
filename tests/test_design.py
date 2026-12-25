@@ -151,7 +151,7 @@ class DesignInARun(unittest.TestCase):
         os.environ["ARCHITECT_REVIEWER"] = f"{sys.executable} {fake}"
         os.environ["FAKE_REVIEW"] = self.plan
 
-    def test_voters_get_the_suite_the_tree_must_pass(self):
+    def test_the_panel_gets_the_suite_the_tree_must_pass(self):
         d = {k: os.path.join(self.tmp, k) for k in ("new", "old", "suite")}
         for k, v in d.items():
             os.makedirs(os.path.join(v, "p"))
@@ -163,8 +163,10 @@ class DesignInARun(unittest.TestCase):
         seen = [json.loads(l) for l in read(self.plan + ".seen").splitlines()]
         for s, (vote, suite) in zip(seen, [(False, True)] * 3 + [(True, True)] * 3 + [(False, False)] * 3 + [(True, False)] * 3):
             self.assertEqual(s["vote"], vote)
-            self.assertEqual("original-tests" in s["files"], vote and suite)          # round 1 does not know of it
-            self.assertEqual("original-tests/" in s["prompt"] and "p.BTest" in s["prompt"], vote and suite)
+            self.assertEqual("original-tests" in s["files"], vote and suite)
+            self.assertEqual("tests" in s["files"], suite and not vote)
+            self.assertEqual("p.BTest" in s["prompt"], suite)
+            self.assertFalse(not vote and "original" in s["prompt"])         # round 1 does not know of one
 
     def answers(self, **k):
         write(self.plan, json.dumps(dict({"score": 5, "must": [], "blocking": True, "forced": True}, **k)))

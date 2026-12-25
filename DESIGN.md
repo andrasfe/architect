@@ -3307,10 +3307,10 @@ object. Whoever wrote the code writes no part of the prompt except the reasons f
 
 1. **Review.** Three reviewers score the code from 1 to 5 against `suite/design-rubric.md`:
    cohesion, coupling, one place per rule, encapsulation, simplicity, changeability. They list
-   findings, each with a line that must exist. They are not told that there is an original.
+   findings, each with a line that must exist. They are not told that there is an original. Where the
+   target requires the original's own test suite (`test_libs`), they get it as tests the code must pass.
 2. **Vote.** Three new reviewers get the code, the original's sources, every blocking finding of
-   round 1 and every exception asked for. Where the target requires the original's own test suite
-   (`test_libs`), they get that too, and are told that the code must compile with it and pass it.
+   round 1 and every exception asked for, and that suite too.
    They vote on each: is it real and blocking, and do the published API, the observable behaviour or
    that suite force it?
 
@@ -3395,5 +3395,18 @@ eighth, though each step repaired findings of the one before it. What that shows
   serialized form of a public class. Voters on exceptions see the original's tests; reviewers do not, and a SHOULD
   they raise by mistake still lowers a score.
 
-Open: give the reviewers the original's tests too, and measure how much panels differ on one unchanged tree before
-reading a change of one point as better or worse.
+**Measured afterwards,** outside any run, on the design the eighth panel rejected. All reviewers were the same model
+with the same rubric, and none of these scores counts as a verdict:
+
+| code | tests shown | reviewers | mean score | accept |
+|---|---|---:|---:|---:|
+| the design, panel V8 | no | 3 | 3.4 | 0 |
+| the design | no | 3 | 3.9 | 1 |
+| the design | yes | 6 | 4.0 | 5 |
+| Commons CLI 1.4 | no | 3 | 2.6 | 0 (9 blocking findings) |
+
+* Reviewers tell the design from the original by more than a point on average, and only the original drew blocking findings.
+* Two panels' worth of reviewers on the same code differed by half a point on average. A change that small between
+  two panels says nothing about the code, and the plateau rule reads it as if it did.
+* Reviewers who saw the tests accepted more often (5 of 6 against 1 of 6). With so few reviewers this is a strong hint,
+  not proof. They get the tests from now on (`review-3`, §18.2). The bar and the size of a panel stay as they were.
