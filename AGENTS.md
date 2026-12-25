@@ -209,7 +209,8 @@ goal now. A later target may only be stricter.
   review, score or vote yourself, and never address reviewers in comments.
   * Splitting a class up is not held against you here (§18.5): an entry may touch more classes if the step makes
     them or the original's entry ran them, and `class_deps` allows for classes the original did not have, while
-    `propagation_cost` is within the original's value and no entry is costlier. Costs may still not rise.
+    `propagation_cost` is within the original's value and no entry is costlier. An entry's cost may rise
+    only up to the original's, and only if all entries together cost no more than before the step.
   * A finding that the API, the behaviour or the original's test suite makes unfixable: `architect review --list FILE`, give each
     key a reason that names the member, the behaviour or the test, then `architect review --exceptions FILE`.
     Three voters check each reason against the code and the original. "Too much work" is refused.

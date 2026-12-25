@@ -3366,7 +3366,12 @@ panels rejected it, and two of their demands could not be met under the rules as
 So under a target with `design_check`, where a panel judges whether a split pays:
 
 * An entry may touch more classes than before a step when each one more is a class the step makes, or one
-  the entry ran in the original (`architecture.coupled`). Its cost may still not rise.
+  the entry ran in the original (`architecture.coupled`).
+* An entry may cost more than before a step while it costs no more than in the original and all entries
+  together cost no more than before the step (`architecture.moved`). Panel after panel asked for the same
+  small repairs, such as one lookup shared by two methods, or a prefix test in place of a regular
+  expression. Each adds one method or one visible branch to an entry, and the old limit refused even one.
+  It also paid for the opposite: a regular expression or a stream hides a branch from the count.
 * An `"original"` budget of `class_deps` allows, on top of the original's number, the dependencies to and from
   classes the original did not have (`target.split_deps`). This holds only while `propagation_cost` is
   within the original's value and no entry is costlier. The classes the original had may not depend
@@ -3376,3 +3381,19 @@ So under a target with `design_check`, where a panel judges whether a split pays
 Other targets are held to the old limits. What this gives up: `propagation_cost` is a share, which small classes
 lower, and a dependency can be routed through a new class, where it is not counted. No number stops a
 design from being split too far any more. Only the panel does, by its scores for coupling and simplicity.
+
+**How the run ended.** It stopped at a plateau after eight panels, with every goal met except `design_panel`. No panel
+accepted a design, so the run delivers no finished tree. The number of reviewers who accepted was 0, 0, 0, 0, 1, 1, 0, 0.
+The gap (the problems a panel left open) was 2 after the sixth panel, 3 after the seventh and 5 after the
+eighth, though each step repaired findings of the one before it. What that shows about the panel:
+
+* **Its scores vary more than late repairs change them.** Most scores of the last four panels are 3 or 4, and 4 is the bar.
+  Panels also ask for opposite things: the sixth objected to a flag kept in a field as well as passed as a
+  parameter, and the seventh and eighth to the same flag passed only as a parameter.
+* **Reviewers ask for what they cannot know is forbidden.** Several panels called renaming `Util` free, but the
+  original's own `UtilTest` calls it. They also called renaming the field `shortOpts` free, but it is part of the
+  serialized form of a public class. Voters on exceptions see the original's tests; reviewers do not, and a SHOULD
+  they raise by mistake still lowers a score.
+
+Open: give the reviewers the original's tests too, and measure how much panels differ on one unchanged tree before
+reading a change of one point as better or worse.

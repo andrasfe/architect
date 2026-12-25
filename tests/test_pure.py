@@ -1563,6 +1563,18 @@ public class S1 {
         self.assertEqual(f(["A", "C$1", "Part"]), ["C"])
         self.assertEqual(f(["A", "B", "Part"], orig=("A", "B")), [])      # the original's entry ran it
 
+    def test_cost_may_move_but_not_grow(self):
+        from architect import architecture
+
+        def costs(**k):
+            return {e: {"cost": n} for e, n in k.items()}
+        orig = costs(f=9, g=9)
+        def f(before, after):
+            return architecture.moved(costs(**before), costs(**after), orig, "f")
+        self.assertTrue(f({"f": 5, "g": 7}, {"f": 6, "g": 6}))            # a shared helper: f pays, g gains
+        self.assertFalse(f({"f": 5, "g": 7}, {"f": 6, "g": 7}))           # the total grew
+        self.assertFalse(f({"f": 9, "g": 9}, {"f": 10, "g": 5}))          # costlier than the original
+
     def test_graph(self):
         from architect import structure
         g = structure.graph({"a": {"b"}, "b": {"c"}, "c": set()})
