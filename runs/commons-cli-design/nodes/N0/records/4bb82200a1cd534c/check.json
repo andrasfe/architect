@@ -1,0 +1,570 @@
+{
+  "digest": "f6a41c27ec4449a3295527ed6c82fb02c90079115cb4c66041d1050168ada870",
+  "gates": {
+    "architecture": {
+      "cost": [
+        2935,
+        2824
+      ],
+      "entries": 148,
+      "footprint": [
+        346,
+        342
+      ],
+      "refactored_first_here": 0,
+      "status": "pass",
+      "version": "architecture-1",
+      "violations": []
+    },
+    "concerns": {
+      "concerns": [
+        "env:system-properties",
+        "io:filesystem",
+        "io:stderr",
+        "io:stdout",
+        "network:java.net.URL.<init>",
+        "reflection:java.lang.Class.forName",
+        "reflection:java.lang.Class.newInstance",
+        "static:org.apache.commons.cli.OptionBuilder.next",
+        "static:org.apache.commons.cli.PatternOptionBuilder.TYPES"
+      ],
+      "network": [
+        "network:java.net.URL.<init>"
+      ],
+      "version": "concern-scan-3"
+    },
+    "contract": {
+      "hotspot": {
+        "per_entry": {},
+        "root": true,
+        "status": "pass",
+        "vacuous": []
+      },
+      "lean": {
+        "issues": [
+          1,
+          2,
+          6,
+          9,
+          10
+        ],
+        "missing": [
+          "lean",
+          "checkout",
+          "pinned_jdk",
+          "subject_commons_lang3",
+          "entry_by_name",
+          "entry_instance",
+          "string_observers",
+          "jdk_loop_lemmas"
+        ],
+        "status": "unavailable"
+      }
+    },
+    "end_to_end": {
+      "compare_with_original": {
+        "cases": 16908,
+        "differences": 0,
+        "examples": [],
+        "free": 500,
+        "status": "same",
+        "unencodable": []
+      },
+      "end_to_end_proof": {
+        "issues": [
+          1,
+          2,
+          6,
+          8
+        ],
+        "missing": [
+          "lean",
+          "checkout",
+          "pinned_jdk",
+          "subject_commons_lang3",
+          "entry_by_name",
+          "entry_instance",
+          "client_predicate"
+        ],
+        "status": "unavailable"
+      },
+      "model_differential": {
+        "issues": [
+          5
+        ],
+        "missing": [
+          "checkout",
+          "pinned_jdk",
+          "jvmrun",
+          "version_compare"
+        ],
+        "status": "unavailable"
+      },
+      "roots_on_hotspot": {
+        "R1": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 276,
+          "sample": {
+            "cases": 276,
+            "generator": "harvest/cases.json@7f864b5ee80d",
+            "satisfied_pre": 276,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R10": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 704,
+          "sample": {
+            "cases": 704,
+            "generator": "harvest/waves/W1/cases.json@43679a966dc6",
+            "satisfied_pre": 704,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R11": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 2112,
+          "sample": {
+            "cases": 2112,
+            "generator": "harvest/waves/W1/cases.json@43679a966dc6",
+            "satisfied_pre": 2112,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R12": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 1440,
+          "sample": {
+            "cases": 1440,
+            "generator": "harvest/waves/W1/cases.json@43679a966dc6",
+            "satisfied_pre": 1440,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R13": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 396,
+          "ok": 2046,
+          "sample": {
+            "cases": 2442,
+            "generator": "harvest/waves/W1/cases.json@43679a966dc6",
+            "satisfied_pre": 2442,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R14": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 12,
+          "sample": {
+            "cases": 12,
+            "generator": "harvest/waves/W1/cases.json@43679a966dc6",
+            "satisfied_pre": 12,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R15": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 2,
+          "ok": 64,
+          "sample": {
+            "cases": 66,
+            "generator": "harvest/waves/W1/cases.json@43679a966dc6",
+            "satisfied_pre": 66,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R16": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 15,
+          "sample": {
+            "cases": 15,
+            "generator": "harvest/waves/W1/cases.json@43679a966dc6",
+            "satisfied_pre": 15,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R17": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 528,
+          "sample": {
+            "cases": 528,
+            "generator": "harvest/waves/W2/cases.json@f60e2de3d4dd",
+            "satisfied_pre": 528,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R18": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 8,
+          "ok": 3912,
+          "sample": {
+            "cases": 3920,
+            "generator": "harvest/waves/W2/cases.json@f60e2de3d4dd",
+            "satisfied_pre": 3920,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R19": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 864,
+          "sample": {
+            "cases": 864,
+            "generator": "harvest/waves/W2/cases.json@f60e2de3d4dd",
+            "satisfied_pre": 864,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R2": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 16,
+          "ok": 866,
+          "sample": {
+            "cases": 882,
+            "generator": "harvest/cases.json@7f864b5ee80d",
+            "satisfied_pre": 882,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R20": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 928,
+          "sample": {
+            "cases": 928,
+            "generator": "harvest/waves/W2/cases.json@f60e2de3d4dd",
+            "satisfied_pre": 928,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R3": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 8,
+          "ok": 132,
+          "sample": {
+            "cases": 140,
+            "generator": "harvest/cases.json@7f864b5ee80d",
+            "satisfied_pre": 140,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R4": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 14,
+          "ok": 196,
+          "sample": {
+            "cases": 210,
+            "generator": "harvest/cases.json@7f864b5ee80d",
+            "satisfied_pre": 210,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R5": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 132,
+          "sample": {
+            "cases": 132,
+            "generator": "harvest/cases.json@7f864b5ee80d",
+            "satisfied_pre": 132,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R6": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 49,
+          "ok": 714,
+          "sample": {
+            "cases": 763,
+            "generator": "harvest/cases.json@7f864b5ee80d",
+            "satisfied_pre": 763,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R7": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 7,
+          "ok": 1085,
+          "sample": {
+            "cases": 1092,
+            "generator": "harvest/cases.json@7f864b5ee80d",
+            "satisfied_pre": 1092,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R8": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 169,
+          "sample": {
+            "cases": 169,
+            "generator": "harvest/cases.json@7f864b5ee80d",
+            "satisfied_pre": 169,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        },
+        "R9": {
+          "counterexamples": [],
+          "failures": 0,
+          "free": 0,
+          "ok": 213,
+          "sample": {
+            "cases": 213,
+            "generator": "harvest/cases.json@7f864b5ee80d",
+            "satisfied_pre": 213,
+            "seed": 20261208
+          },
+          "status": "pass",
+          "vacuous": 0
+        }
+      }
+    },
+    "leaf_shape": {
+      "owns": [
+        "org.apache.commons.cli.AlreadySelectedException",
+        "org.apache.commons.cli.AmbiguousOptionException",
+        "org.apache.commons.cli.BasicParser",
+        "org.apache.commons.cli.CommandLine",
+        "org.apache.commons.cli.CommandLine$Builder",
+        "org.apache.commons.cli.CommandLineParser",
+        "org.apache.commons.cli.DefaultParser",
+        "org.apache.commons.cli.GnuParser",
+        "org.apache.commons.cli.HelpFormatter",
+        "org.apache.commons.cli.HelpFormatter$OptionComparator",
+        "org.apache.commons.cli.MissingArgumentException",
+        "org.apache.commons.cli.MissingOptionException",
+        "org.apache.commons.cli.Option",
+        "org.apache.commons.cli.Option$Builder",
+        "org.apache.commons.cli.OptionBuilder",
+        "org.apache.commons.cli.OptionGroup",
+        "org.apache.commons.cli.OptionValidator",
+        "org.apache.commons.cli.Options",
+        "org.apache.commons.cli.ParseException",
+        "org.apache.commons.cli.Parser",
+        "org.apache.commons.cli.PatternOptionBuilder",
+        "org.apache.commons.cli.PosixParser",
+        "org.apache.commons.cli.UnrecognizedOptionException",
+        "org.apache.commons.cli.Util"
+      ],
+      "status": "pass",
+      "uses": {},
+      "violations": []
+    },
+    "target": {
+      "gap": [
+        68.0,
+        67.0
+      ],
+      "goals": {
+        "analyzer_findings": [
+          68,
+          67,
+          0
+        ],
+        "api_removed": [
+          0,
+          0,
+          0
+        ],
+        "api_unbound": [
+          0,
+          0,
+          0
+        ],
+        "class_deps": [
+          56,
+          55,
+          56
+        ],
+        "classes": [
+          23,
+          23,
+          null
+        ],
+        "clone_groups": [
+          0,
+          0,
+          0
+        ],
+        "cognitive": [
+          318,
+          294,
+          481
+        ],
+        "cognitive_max": [
+          10,
+          10,
+          32
+        ],
+        "entries_costlier": [
+          0,
+          0,
+          0
+        ],
+        "forwarders": [
+          0,
+          0,
+          0
+        ],
+        "hooks_bypassed": [
+          0,
+          0,
+          0
+        ],
+        "lcom4_over_1": [
+          7,
+          7,
+          7
+        ],
+        "live_cc": [
+          603,
+          588,
+          669
+        ],
+        "longest_method": [
+          19,
+          19,
+          36
+        ],
+        "max_cc": [
+          10,
+          10,
+          31
+        ],
+        "modules": [
+          0,
+          0,
+          0
+        ],
+        "npath_max": [
+          48,
+          48,
+          774
+        ],
+        "old_live_cc": [
+          0,
+          0,
+          0
+        ],
+        "propagation_cost": [
+          32.7,
+          32.7,
+          33.5
+        ],
+        "rfc_max": [
+          129,
+          130,
+          131
+        ],
+        "wmc_max": [
+          109,
+          116,
+          119
+        ]
+      },
+      "status": "pass",
+      "version": "target-3",
+      "violations": []
+    }
+  },
+  "hybrid_classes": {
+    "org.apache.commons.cli.AlreadySelectedException": "f6355031fadc1886f9e55c07eea9a39122655d983e9fae1918fcec4ef1a9e5f6",
+    "org.apache.commons.cli.AmbiguousOptionException": "1614a7187ccecd3067aee06d34f73ad80d0bf9f5078435bac595a51d5abfe21f",
+    "org.apache.commons.cli.BasicParser": "52e80810a80f360bb753138ee553311c9280f552d5038ed6e8fcc25d15aedeed",
+    "org.apache.commons.cli.CommandLine": "f354523d431d519c9a91247a32acf2d01aabd7788f6fdb693e36d2e7ec319a44",
+    "org.apache.commons.cli.CommandLine$Builder": "5364197db9f40b892eaeb05568d96ca2d85cc3a48701cda0b35785134d28dd51",
+    "org.apache.commons.cli.CommandLine$Defaults": "d51d6d0c8f7b6264b033dbf735626ad3d2890fd6db06029de2f4022216825342",
+    "org.apache.commons.cli.CommandLine$Defaults$Target": "357feab6f3b9ce785eed6cadd9ac154c4d791ac849fc2b7157fd433e7c91308d",
+    "org.apache.commons.cli.CommandLine$Match": "1541acb5d47d915ef37af7e4b01a5612805281bb559c753edf6b331696f1a825",
+    "org.apache.commons.cli.CommandLine$Token": "d349ae2362190b6fb8ee783fcbe9933e9a0a822947a6e0ea736626ddc8c68ec2",
+    "org.apache.commons.cli.CommandLineParser": "27f161007fb1cc9eb8d1a43bc8bd6b07557f7f70b4b9e43504db9bb2be24901f",
+    "org.apache.commons.cli.DefaultParser": "a195b014e432ebf7d2839ffe3d9f3aad629b192ced3617a9ec9e5a454bcea84d",
+    "org.apache.commons.cli.GnuParser": "a7f5ff602eff8fb61c0cbf94922fe1918c681848fed52611dc666fad65ca0de1",
+    "org.apache.commons.cli.HelpFormatter": "c6c9b9b255aded2afb77081357b8883bc28132381d5704519a803c532032bdbb",
+    "org.apache.commons.cli.HelpFormatter$OptionComparator": "7d7a2822b3062a9775cc5c0e65ddc194d222c7ab58eaf7003b98919ecfe0033b",
+    "org.apache.commons.cli.MissingArgumentException": "2fd1efeff7a52c15ebe953b7cb023459f009e9b29005817a38011347f33a93d2",
+    "org.apache.commons.cli.MissingOptionException": "49e8c11c49f8f6c7f4c39b47be492fba764d995c41dc04aab84e0da38c0ee1c8",
+    "org.apache.commons.cli.Option": "eb0cab5523ced01029519b8ed3c14a23a1dd3d21d2780753ac9e00286701ba86",
+    "org.apache.commons.cli.Option$Builder": "0b45e1022c90db3015eb5f27cc431294760771a64473cc356086929cf60c2d45",
+    "org.apache.commons.cli.OptionBuilder": "2b2536b880c76953ab867bd89995cfdade5d5ef28b96e97de6c036df6992f2ef",
+    "org.apache.commons.cli.OptionGroup": "dd8a242d7034c25f68a22388ba0eff135b739397292a33669d1f45985387a09c",
+    "org.apache.commons.cli.OptionSyntax": "4e4d509f2e716f16b7b9c2e2548cd6a611f9b3e0810e51bcde3b239a54154e85",
+    "org.apache.commons.cli.OptionValidator": "ae6e7ea3ecaa8a531e5bc20937536630f8e603b58a705fae31e2edd6663d882d",
+    "org.apache.commons.cli.Options": "830648f7738958a90a718f8914c560ed2177df816b3923c6a8b1a0f0aab5b387",
+    "org.apache.commons.cli.Options$Requirements": "e9bb9602068af5c68b857d7a1244dfb3b3a78ef67f66f94c718c1449151dd0ae",
+    "org.apache.commons.cli.ParseException": "740c97c00b0ab9748bfe4a9e8e817a3cdfba993e1ef72b3ff0eb223e54112eff",
+    "org.apache.commons.cli.Parser": "1d569c6adf6fd4b97ca19913cde4adb2a3d7013072cf34c40f722d2505bb0775",
+    "org.apache.commons.cli.PatternOptionBuilder": "3c401de9b534884c86fd74f07de02cf014f6284b1c223b27352812195c965835",
+    "org.apache.commons.cli.PosixParser": "e5dda4cd414a97a9f65c05526cc531a192bb96f8c7bbeaf8189e26e43fe69796",
+    "org.apache.commons.cli.PosixParser$Flattening": "8ef182a39367ba4fd81d5d7c450d0e901db4a98cd6c6ab9bc5559188c08223a0",
+    "org.apache.commons.cli.UnrecognizedOptionException": "f08ca816132b670dacde6a0a12ec15e068cc139e238787cc403a1bda0ba0ba5a",
+    "org.apache.commons.cli.Util": "4b35f4f9da73a05a179ae8e175d12f0671c0e82466755710b2e9eb7bfef0bd57"
+  },
+  "kind": "leaf",
+  "node": "N0",
+  "passed": true
+}

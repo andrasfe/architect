@@ -1,0 +1,21 @@
+{
+  "_doc": "The Commons CLI 1.4 system again (Apache-2.0, 22 classes), from the same boundary and roots as runs/commons-cli, whose one improvement round is used. This run is held to good design from its first step (DESIGN.md §18): the outside analyzers find nothing on the clean tree and a panel of three reviewers accepts it. All three waves of runs/commons-cli are part of its first harvest, with more cases for the entries that had fewer than five.",
+  "budget_per_node": 3,
+  "human_gate": "automatic",
+  "inputs": {
+    "jar": {
+      "sha256": "fd3c7c9545a9cdb2051d1f9155c4f76b1e4ac5a57304404a6eedb578ffba7328",
+      "url": "https://repo1.maven.org/maven2/commons-cli/commons-cli/1.4/commons-cli-1.4.jar"
+    },
+    "sources": {
+      "sha256": "59fd9d6ca09ade4f27bddd274fb842ea48fd92118a755d0a64cf60413cd1c3fc",
+      "url": "https://repo1.maven.org/maven2/commons-cli/commons-cli/1.4/commons-cli-1.4-sources.jar"
+    },
+    "test_sources": {
+      "sha256": "1c136be509d76b843a81d0bf38edc76f04e6ff3ffbf3872c9602e1e873255efa",
+      "url": "https://repo1.maven.org/maven2/commons-cli/commons-cli/1.4/commons-cli-1.4-test-sources.jar"
+    }
+  },
+  "jdk_version": "25.0.2",
+  "seed": 20261208
+}

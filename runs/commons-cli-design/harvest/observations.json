@@ -1,0 +1,48 @@
+{
+  "CommandLine (R13, R14)": {
+    "Builder": "pinned: returns itself, the item added last",
+    "getOptionObject's message on standard error": "free (unobservable channel)",
+    "queries": "pinned: every answer, except a value getter called with a hyphenated name (free)"
+  },
+  "HelpFormatter (R17-R20)": {
+    "a width below 2": "not admitted (the original wraps forever)",
+    "createPadding of a negative length": "free (the original throws NegativeArraySizeException)",
+    "exception message": "free (unobservable channel)",
+    "printHelp to System.out": "not in the boundary (standard output is not observed)",
+    "printed text": "pinned: what each print method writes, in terms of the rendered text and the usage line",
+    "rendered text": "pinned: renderWrappedText, renderOptions, findWrapPos, createPadding, rtrim exactly",
+    "settings": "pinned: each getter's value (defaults included); a setter sets its setting and no other"
+  },
+  "Option": {
+    "getId": "pinned where the key is non-empty; free for a null or empty key (the original throws)",
+    "getValuesList without values": "free between an empty list (the code) and null (its Javadoc)",
+    "hashCode": "free in value; pinned: equal options agree",
+    "setType(Object) with a non-Class": "free (the original throws ClassCastException)",
+    "toString": "pinned: the debugging form"
+  },
+  "OptionBuilder": {
+    "pending state": "pinned: each create leaves nothing pending, also when it throws"
+  },
+  "Options": {
+    "an option with neither name": "free (the original keys it under null)",
+    "getMatchingOptions(null)": "free"
+  },
+  "TypeHandler (R15, R16)": {
+    "conversions": "pinned: value or exception type as the Javadoc states",
+    "createValue with a type outside PatternOptionBuilder's": "free"
+  },
+  "_doc": "Observation completeness (DESIGN.md §7.2): per observation kind, whether a root statement pins it (pinned) or the refactoring may change it (free). Signed with roots.lock.",
+  "every entry": {
+    "exception message": "free (unobservable channel)",
+    "exception type": "pinned: IllegalArgumentException for names that break the rule and builders without a name, AlreadySelectedException, IndexOutOfBoundsException, UnsupportedOperationException where the statements say",
+    "frame": "pinned: every argument the statement does not change reads the same through the getters after the call (the oracle compares before and after)",
+    "objects": "pinned through the observers: an Option by its ten getters, an Options by its options, required list and toString, an OptionGroup by its options, selection and flag, a Builder by what it builds"
+  },
+  "parsers (R10-R12)": {
+    "Options after a parse": "free (the legacy parsers reset and fill the Options' own options' values; both kinds set group selections)",
+    "arguments array": "pinned unchanged",
+    "command line": "pinned: the options in order with their values and the left-over arguments in order, or the exact ParseException subclass",
+    "exception message": "free (unobservable channel)",
+    "flatten": "pinned: the tokens; BasicParser returns its argument array itself"
+  }
+}
