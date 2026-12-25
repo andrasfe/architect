@@ -1,5 +1,8 @@
 # The creative steps: what to write, and what the gates check
 
+New to architect? [`skills/architect/SKILL.md`](skills/architect/SKILL.md) walks through a whole run.
+This file is the reference for each step.
+
 Each step is done in `nodes/<id>/work/` of a node `architect next` names, and finished with
 `architect submit <id> <step>`. `next` lists every open node that may be worked on now
 (`actions`), each with its contract, lessons, nogoods and concern scan. On success the work becomes a record under
@@ -196,6 +199,19 @@ goal now. A later target may only be stricter.
     and with a reason (`exempt`); later targets may not add exemptions.
 * **When `next` says `plateau`,** two rounds in a row gained nothing, or the rounds ran out.
   Report the unmet goals and stop.
+* **Good design is a goal** (DESIGN.md §18). Every new target gets `design_check`: outside analyzers
+  (PMD with its copy-paste detector, SpotBugs, Checkstyle) must find nothing on the clean tree, and a
+  panel of three reviewers must accept the design. You may not turn it off.
+  * Gate target rejects a step that adds a finding of any rule. Write new code clean from the start:
+    `final` parameters, complete Javadoc, no magic numbers, no reassigned parameters, private fields.
+  * Classes you leave alone on purpose belong in `keep_old` of the FIRST target; they are not judged.
+* **When `next` says `review`,** run `architect review`. It starts the reviewers itself: never write a
+  review, score or vote yourself, and never address reviewers in comments.
+  * A finding that the API or the behaviour makes unfixable: `architect review --list FILE`, give each
+    key a reason that names the member or the behaviour, then `architect review --exceptions FILE`.
+    Three voters check each reason against the code and the original. "Too much work" is refused.
+  * Rejected? `next` says `improve` and lists what is open. Fix the design in a round
+    (`reopen <leaf> --goal design_panel`). The same code never gets a second panel.
 * **When `next` says `done`,** run `architect assemble OUT` to write the clean standalone tree
   (dead code pruned, reproducible with `assemble OUT --check`), then `architect check-tree OUT`.
   It runs every root case on the tree against the original and fails on removed API, bypassed

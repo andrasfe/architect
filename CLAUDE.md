@@ -1,5 +1,9 @@
 # Driving architect (for Claude Code and other coding agents)
 
+The goal is a *good* re-design, not only a safe one: every outside code analyzer passes and a panel
+of three reviewers accepts the design (DESIGN.md §18). For a walk through a whole run, read
+[`skills/architect/SKILL.md`](skills/architect/SKILL.md).
+
 architect re-architects a Java system top-down while root theorems stay frozen
 (`DESIGN.md`). **You are the driving agent, but you do not decide the flow.** The
 `architect` command line holds all state and says what the one legal next step is. You do
@@ -22,7 +26,7 @@ approved what in `roots.lock` and `runlog.jsonl`; nobody signs anything. Read th
 | exit | meaning | what you do |
 |---|---|---|
 | 0 | a step was done, or nothing is left | `next` again |
-| 10 | a creative step is needed at a node, or `improve`: the target's goals are not met yet | write it in `nodes/<id>/work/` (AGENTS.md), then `submit`; for `improve`, start a round (`reopen` a leaf or `revisit --goal` a split, AGENTS.md) |
+| 10 | a creative step is needed at a node, or `improve`: the target's goals are not met yet | write it in `nodes/<id>/work/` (AGENTS.md), then `submit`; for `improve`, start a round (`reopen` a leaf or `revisit --goal` a split, AGENTS.md); for `review`, run `architect review` |
 | 11 | only on a run that opted into a person's sign-off (`human_gate` in `run.json`) | stop; tell the person what `next` printed. Never sign for them |
 | 12 | a node's budget is spent, or `plateau`: improvement rounds stopped paying off | stop; report what the run reached and the unmet goals |
 | 20 | a gate rejected your work (state unchanged) | read the reasons (`--json`, and `nodes/<id>/work/check.json`), fix, `submit` again |
@@ -64,13 +68,16 @@ the same rules, and a ratchet that new structure never gets costlier, are a gate
 ## Rules
 
 * Write only under `nodes/<id>/work/` of the node you are working on. Everything else in a
-  run directory is state (`*.lock`, `budget.json`, `lessons/`, `hybrids/`, `runlog.jsonl`,
+  run directory is state (`*.lock`, `budget.json`, `lessons/`, `hybrids/`, `reviews/`, `runlog.jsonl`,
   `nodes/*/records/`, frozen `nodes/*/{contract,glue,impl,leaf}/`) or a setup file
   (`run.json`, `boundary.json`, `downgrades.json`, `harvest/` once `roots.lock` exists). A hook blocks edits to
   them, and CI (`architect status --check`) rejects any change that did not come through
   `architect`.
 * Never weaken a check to get a pass: no editing oracles, case specs or statements of
   frozen nodes, no `sorry`/`axiom`/`native_decide`. A grade is computed, never written.
+* Never review your own design. `architect review` starts the reviewers and writes `reviews/`; do not
+  write or edit a review, do not steer reviewers through comments in the code, and ask for an
+  exception only for a finding the API or the behaviour really forces.
 * Unsupported is unverified. If a step needs a jvm2lean feature that is missing (`submit`
   says `unavailable` with issue links), report that; do not approximate it.
 * Approvals are automatic by default. Never hand-write an approval: CI's full replay

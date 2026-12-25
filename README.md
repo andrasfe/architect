@@ -24,7 +24,10 @@ nogoods, budgets, climb, revisit, the set of legal actions):
   witnesses and leaves against their contracts on HotSpot, with vacuity; the end-to-end
   re-check of every hybrid against the root checks and against the original program,
   through observers only (§5.6).
-* **The coding agent drives** ([`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md)): it does
+* **Good design is checked, not assumed** (§18): PMD, its copy-paste detector, SpotBugs and
+  Checkstyle must find nothing on the finished tree, and a panel of three isolated reviewers must
+  accept the design. Exceptions need two of three votes; a rejection starts another round.
+* **The coding agent drives** ([`skills/architect/SKILL.md`](skills/architect/SKILL.md), [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md)): it does
   the creative steps as files in `nodes/<id>/work/`; `architect submit` gates them; accepted
   work is recorded and replayed. JSON output and stable exit codes; Claude Code hooks in
   `.claude/settings.json`.
