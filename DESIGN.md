@@ -3411,3 +3411,22 @@ with the same rubric, and none of these scores counts as a verdict:
   two panels says nothing about the code, and the plateau rule reads it as if it did.
 * Reviewers who saw the tests accepted more often (5 of 6 against 1 of 6). With so few reviewers this is a strong hint,
   not proof. They get the tests from now on (`review-3`, §18.2). The bar and the size of a panel stay as they were.
+
+**The next run was accepted.** `runs/commons-cli-design2` has the same boundary, roots and target, and starts from an
+improved version of that design. Three panels judged it, each a changed tree:
+
+| panel | reviewers accepting | what stayed open |
+|---|---:|---|
+| V1 | 1 of 3 | `simplicity`, 3 from two reviewers |
+| V2 | 1 of 3 | one 3 from each of two reviewers, for `encapsulation` and `simplicity` |
+| V3 | 3 of 3 | nothing; every score is 4 |
+
+No panel of this run raised a blocking finding, and each granted all 60 exceptions asked for. The tree is
+`refactored/commons-cli-design2`. What to keep in mind when citing it:
+
+* It was started after a plateau, knowing from the measurement above that it would probably be accepted. A new run is
+  a new set of rounds, so nothing but its record (`run.json` names the earlier run) stops a design from being
+  submitted until a panel says yes. Give the number of panels with every acceptance: here eleven, over two runs.
+* A 4 is the lowest score that accepts, and the third panel gave no 5. Its reviewers still left suggestions.
+* It is one library, and one the harness was developed on. How architect does on a library it has not seen, and whether
+  it does better than refactoring without it, is not measured.
