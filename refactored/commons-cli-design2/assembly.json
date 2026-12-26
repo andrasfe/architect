@@ -1,0 +1,47 @@
+{
+  "files": {
+    "new": 5,
+    "original": 1,
+    "replaced": 22,
+    "rewritten": 0
+  },
+  "hybrid": 3,
+  "removed": {
+    "classes": [],
+    "kept_dead": [],
+    "methods": []
+  },
+  "run": "commons-cli-design2",
+  "sources": {
+    "org/apache/commons/cli/AlreadySelectedException.java": "eb5debe75da08305289799f5aa83711e0478020cc04f14312153e48598c1f4eb",
+    "org/apache/commons/cli/AmbiguousOptionException.java": "15d6211c6082242abfa64cdd60e2051deb1e4cf058225162ad7ed00a36c36b82",
+    "org/apache/commons/cli/BasicParser.java": "c136b969ea6b74ab5a599d912b897a65d84ce1b0b6dae1e8cd870c0ac77b600e",
+    "org/apache/commons/cli/Cluster.java": "763b15443597ca3251150212298144fa42e586b7b7ffacda5c9ab2d7454c1b4a",
+    "org/apache/commons/cli/CommandLine.java": "391b5b6d5c5141265e5ba2edcc74195a3e9c5d4ec323947c1c1f34876cdcda0b",
+    "org/apache/commons/cli/CommandLineParser.java": "ae015caceb46e0612f254c4a79a8047219bfb614d9d4d782efb702517dcec5ce",
+    "org/apache/commons/cli/DefaultParser.java": "c33e39456b6ac1718c465cc08fdcdfd549813c50bf73e795df595714067e8fd0",
+    "org/apache/commons/cli/GnuParser.java": "37a33c3c73f00e39942de64a0c5c35fcca9d9ab77386724a531d3024abd86e41",
+    "org/apache/commons/cli/HelpFormatter.java": "0458a19a266b0bc990c2e379f5a86233608548aebc87b0de05788b47c86679f7",
+    "org/apache/commons/cli/Match.java": "137667257c1ef61a8e29f7264ced2478d2912c4c7ab535d190271317f45571d8",
+    "org/apache/commons/cli/MissingArgumentException.java": "18722e3eeb9fa2c1a37e984063b336b8d6907e52cd0870a34bee0748b1323af0",
+    "org/apache/commons/cli/MissingOptionException.java": "4aee7278ac0b5b07c34c95b31c2314095a3dc1912e70b030680f02954ca0e5db",
+    "org/apache/commons/cli/Option.java": "445a39fc15d15801aa960d6f07aa78e58427a1d15a5baf7f34a01c65f444d481",
+    "org/apache/commons/cli/OptionBuilder.java": "1a70e0ccf6992f898f63f7e630a0c37d2cb2f4dd5e9f48dbc453cb0ae7da7e20",
+    "org/apache/commons/cli/OptionGroup.java": "ee201091c376214a399350912fd6f9c40977dd3c1ab4681d8acc1ca3d4f01809",
+    "org/apache/commons/cli/OptionSyntax.java": "dc8d3da36d62a6499213c466ae3b7ddeb6cdec00057fa17a70ca8cd4d48f0813",
+    "org/apache/commons/cli/OptionValidator.java": "e485093d0f0893fc3457195dc87c8599fdb61ebec7f6bd5d97232792af926a7e",
+    "org/apache/commons/cli/Options.java": "0e40d767bbbf1cd757cf1ec4e4f72f59c90da04183f03fcf2e537377bfa4f4f2",
+    "org/apache/commons/cli/ParseException.java": "e6b8aa90e467ff8cb4211274a5d7a1ab3dd007726fd25578a7e8d848d13fe52d",
+    "org/apache/commons/cli/Parser.java": "5d9f595fff2ad32d612127912d827f4f25157a0aae0e0013e38b2ffff243978d",
+    "org/apache/commons/cli/PatternOptionBuilder.java": "e7a0e002ebd5a035652e9e59aa5916c3d7c27489047cfa0d1d88d9709a9de48c",
+    "org/apache/commons/cli/PendingOptions.java": "76a9c0262a980c4195de980d0f332897e0066b59bb9eb4fc268c7354506c0297",
+    "org/apache/commons/cli/PosixParser.java": "27b377a89ba6ad3501df221ea40ef8840ef7f1f8e0599239f0399f0070ff44b0",
+    "org/apache/commons/cli/Token.java": "cbbb5a5594d5269366049928877024d52ef803db817482394adef3fa44029c5c",
+    "org/apache/commons/cli/TypeHandler.java": "1c0449107df097561974fbdc4fe26289bcc0442c3782cf5ea7e6fab6ffc6ff98",
+    "org/apache/commons/cli/UnrecognizedOptionException.java": "740a71494b2f683c16879ad1fbae87f61d65dd084def303cc6429e8bfe2d6811",
+    "org/apache/commons/cli/Util.java": "d741be469c3006a14de9f229cc4e98f991afcdc9d97e7575428fffd1a325b3ff",
+    "org/apache/commons/cli/package-info.java": "e4de1c65d1147e2f23ee73aecd2cc4495aa3bb24303fd829b09d850e860ee278"
+  },
+  "target": "targets/T1.json",
+  "version": "assemble-1"
+}

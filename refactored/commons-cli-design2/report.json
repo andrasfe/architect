@@ -1,0 +1,738 @@
+{
+  "adequacy": {
+    "counts": {
+      "excluded": 0,
+      "killed-by-comparison": 26,
+      "killed-by-oracle": 107,
+      "killed-by-probe": 2,
+      "stillborn": 1,
+      "survived": 14
+    },
+    "kill_rate": 0.8926,
+    "oracle_kill_rate": 0.7181,
+    "probe_killed": [
+      {
+        "cases": 6791,
+        "code": "if (!token.startsWith(\"-\") || token.length() == 1)",
+        "column": 36,
+        "example": [
+          {
+            "args": [
+              "Xd:",
+              "Xp:o=a~o=b~o=c|n=1~o=1~o=t|l=t|n=1",
+              "[\"--t\", \"-\"]",
+              "Xr:a=true"
+            ],
+            "entry": "org.apache.commons.cli.DefaultParser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;Ljava/util/Properties;)Lorg/apache/commons/cli/CommandLine;",
+            "original": [
+              "Oorg.apache.commons.cli.CommandLine{Q0[],A2[Oorg.apache.commons.cli.Option{S0074,S0074,N,N,I1,Z0,Z0,C0000,Ojava.lang.Class{S006a006100760061002e006c0061006e0067002e0053007400720069006e0067},Q1[S002d]},Oorg.apache.commons.cli.Option{S0061,N,N,N,I-1,Z0,Z0,C0000,Ojava.lang.Class{S006a006100760061002e006c0061006e0067002e0053007400720069006e0067},Q0[]}]}",
+              "R",
+              "fresh"
+            ],
+            "tree": [
+              "org.apache.commons.cli.MissingArgumentException",
+              "T",
+              "-"
+            ]
+          }
+        ],
+        "file": "org/apache/commons/cli/DefaultParser.java",
+        "from": "||",
+        "line": 325,
+        "methods": [
+          "org.apache.commons.cli.DefaultParser.isLongOption(Ljava/lang/String;)Z"
+        ],
+        "status": "killed-by-probe",
+        "to": "&&"
+      },
+      {
+        "cases": 6791,
+        "code": "if (values.size() == numberOfArgs - 1)",
+        "column": 51,
+        "example": [
+          {
+            "args": [
+              "XG:",
+              "Xp:o=D|n=2|s=3d~o=P|n=-2~o=x|n=1",
+              "[\"-D\", \"' contains an illegal \", \"k=v\", \"-D\", \"a\"]"
+            ],
+            "entry": "org.apache.commons.cli.Parser.parse(Lorg/apache/commons/cli/Options;[Ljava/lang/String;)Lorg/apache/commons/cli/CommandLine;",
+            "original": [
+              "Oorg.apache.commons.cli.CommandLine{Q0[],A2[Oorg.apache.commons.cli.Option{S0044,N,N,N,I2,Z0,Z0,C003d,Ojava.lang.Class{S006a006100760061002e006c0061006e0067002e0053007400720069006e0067},Q2[S002700200063006f006e007400610069006e007300200061006e00200069006c006c006500670061006c0020,S006b003d0076]},Oorg.apache.commons.cli.Option{S0044,N,N,N,I2,Z0,Z0,C003d,Ojava.lang.Class{S006a006100760061002e006c0061006e0067002e0053007400720069006e0067},Q1[S0061]}]}",
+              "R",
+              "fresh"
+            ],
+            "tree": [
+              "Oorg.apache.commons.cli.CommandLine{Q1[S006b003d0076],A2[Oorg.apache.commons.cli.Option{S0044,N,N,N,I2,Z0,Z0,C003d,Ojava.lang.Class{S006a006100760061002e006c0061006e0067002e0053007400720069006e0067},Q2[S002700200063006f006e007400610069006e007300200061006e00200069006c006c006500670061006c0020,S006b]},Oorg.apache.commons.cli.Option{S0044,N,N,N,I2,Z0,Z0,C003d,Ojava.lang.Class{S006a006100760061002e006c0061006e0067002e0053007400720069006e0067},Q1[S0061]}]}",
+              "R",
+              "fresh"
+            ]
+          }
+        ],
+        "file": "org/apache/commons/cli/Option.java",
+        "from": "-",
+        "line": 475,
+        "methods": [
+          "org.apache.commons.cli.Option.processValue(Ljava/lang/String;)V"
+        ],
+        "status": "killed-by-probe",
+        "to": "+"
+      }
+    ],
+    "sampled": 150,
+    "survivors": [
+      {
+        "cases": 6791,
+        "code": "if (option == null || res == null)",
+        "column": 28,
+        "file": "org/apache/commons/cli/CommandLine.java",
+        "from": "||",
+        "line": 116,
+        "methods": [
+          "org.apache.commons.cli.CommandLine.getParsedOptionValue(Ljava/lang/String;)Ljava/lang/Object;"
+        ],
+        "probed": 1056,
+        "status": "survived",
+        "to": "&&"
+      },
+      {
+        "cases": 6791,
+        "code": "boolean selected = group != null && group.getSelected() != null;",
+        "column": 69,
+        "file": "org/apache/commons/cli/DefaultParser.java",
+        "from": "!=",
+        "line": 159,
+        "methods": [
+          "org.apache.commons.cli.DefaultParser.handleProperties(Ljava/util/Properties;)V"
+        ],
+        "probed": 1993,
+        "status": "survived",
+        "to": "=="
+      },
+      {
+        "cases": 6791,
+        "code": "if (opt.getValues() == null || opt.getValues().length == 0)",
+        "column": 75,
+        "file": "org/apache/commons/cli/DefaultParser.java",
+        "from": "==",
+        "line": 168,
+        "methods": [
+          "org.apache.commons.cli.DefaultParser.handleProperties(Ljava/util/Properties;)V"
+        ],
+        "probed": 1993,
+        "status": "survived",
+        "to": "!="
+      },
+      {
+        "cases": 6791,
+        "code": "return true;",
+        "column": 20,
+        "file": "org/apache/commons/cli/DefaultParser.java",
+        "from": "true",
+        "line": 341,
+        "methods": [
+          "org.apache.commons.cli.DefaultParser.isLongOption(Ljava/lang/String;)Z"
+        ],
+        "probed": 1993,
+        "status": "survived",
+        "to": "false"
+      },
+      {
+        "cases": 6240,
+        "code": "max = optBuf.length() > max ? optBuf.length() : max;",
+        "column": 35,
+        "file": "org/apache/commons/cli/HelpFormatter.java",
+        "from": ">",
+        "line": 844,
+        "methods": [
+          "org.apache.commons.cli.HelpFormatter.renderOptions(Ljava/lang/StringBuffer;ILorg/apache/commons/cli/Options;II)Ljava/lang/StringBuffer;"
+        ],
+        "probed": 3324,
+        "status": "survived",
+        "to": ">="
+      },
+      {
+        "cases": 6240,
+        "code": "if (text.length() > width && pos == nextLineTabStop - 1)",
+        "column": 31,
+        "file": "org/apache/commons/cli/HelpFormatter.java",
+        "from": ">",
+        "line": 924,
+        "methods": [
+          "org.apache.commons.cli.HelpFormatter.renderWrappedText(Ljava/lang/StringBuffer;IILjava/lang/String;)Ljava/lang/StringBuffer;"
+        ],
+        "probed": 14140,
+        "status": "survived",
+        "to": ">="
+      },
+      {
+        "cases": 3877,
+        "code": "this(opt, null, false, description);",
+        "column": 25,
+        "file": "org/apache/commons/cli/Option.java",
+        "from": "false",
+        "line": 113,
+        "methods": [
+          "org.apache.commons.cli.Option.<init>(Ljava/lang/String;Ljava/lang/String;)V",
+          "org.apache.commons.cli.Option.<init>(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)V"
+        ],
+        "probed": 1779,
+        "status": "survived",
+        "to": "true"
+      },
+      {
+        "cases": 3877,
+        "code": "return true;",
+        "column": 20,
+        "file": "org/apache/commons/cli/Option.java",
+        "from": "true",
+        "line": 637,
+        "methods": [
+          "org.apache.commons.cli.Option.equals(Ljava/lang/Object;)Z"
+        ],
+        "probed": 84,
+        "status": "survived",
+        "to": "false"
+      },
+      {
+        "cases": 3877,
+        "code": "result = 31 * result + (longOpt != null ? longOpt.hashCode() : 0);",
+        "column": 30,
+        "file": "org/apache/commons/cli/Option.java",
+        "from": "+",
+        "line": 664,
+        "methods": [
+          "org.apache.commons.cli.Option.hashCode()I"
+        ],
+        "probed": 0,
+        "status": "survived",
+        "to": "-"
+      },
+      {
+        "cases": 6791,
+        "code": "return (hasArg() || hasArgs() || hasOptionalArg()) && (numberOfArgs <= 0 || values.size() < numberOfArgs);",
+        "column": 77,
+        "file": "org/apache/commons/cli/Option.java",
+        "from": "<=",
+        "line": 730,
+        "methods": [
+          "org.apache.commons.cli.Option.acceptsArg()Z"
+        ],
+        "probed": 7975,
+        "status": "survived",
+        "to": "<"
+      },
+      {
+        "cases": 6791,
+        "code": "if (opt.getValues() == null || opt.getValues().length == 0)",
+        "column": 75,
+        "file": "org/apache/commons/cli/Parser.java",
+        "from": "==",
+        "line": 282,
+        "methods": [
+          "org.apache.commons.cli.Parser.processProperties(Ljava/util/Properties;)V"
+        ],
+        "probed": 5974,
+        "status": "survived",
+        "to": "!="
+      },
+      {
+        "cases": 6791,
+        "code": "if (length > 1 && str.startsWith(\"\\\"\") && str.endsWith(\"\\\"\") && str.substring(1, length - 1).indexOf('\"') == -1)",
+        "column": 97,
+        "file": "org/apache/commons/cli/Util.java",
+        "from": "-",
+        "line": 65,
+        "methods": [
+          "org.apache.commons.cli.Util.stripLeadingAndTrailingQuotes(Ljava/lang/String;)Ljava/lang/String;"
+        ],
+        "probed": 7975,
+        "status": "survived",
+        "to": "+"
+      },
+      {
+        "cases": 6791,
+        "code": "if (length > 1 && str.startsWith(\"\\\"\") && str.endsWith(\"\\\"\") && str.substring(1, length - 1).indexOf('\"') == -1)",
+        "column": 118,
+        "file": "org/apache/commons/cli/Util.java",
+        "from": "-",
+        "line": 65,
+        "methods": [
+          "org.apache.commons.cli.Util.stripLeadingAndTrailingQuotes(Ljava/lang/String;)Ljava/lang/String;"
+        ],
+        "probed": 7975,
+        "status": "survived",
+        "to": "+"
+      },
+      {
+        "cases": 6791,
+        "code": "str = str.substring(1, length - 1);",
+        "column": 43,
+        "file": "org/apache/commons/cli/Util.java",
+        "from": "-",
+        "line": 67,
+        "methods": [
+          "org.apache.commons.cli.Util.stripLeadingAndTrailingQuotes(Ljava/lang/String;)Ljava/lang/String;"
+        ],
+        "probed": 7975,
+        "status": "survived",
+        "to": "+"
+      }
+    ],
+    "viable": 149
+  },
+  "api_removed": [],
+  "compare_with_original": {
+    "cases": 16908,
+    "differences": 0,
+    "examples": [],
+    "free": 500,
+    "status": "same",
+    "unencodable": []
+  },
+  "coverage": {
+    "all": {
+      "branch_rate": 0.9734,
+      "branches": [
+        475,
+        488
+      ],
+      "line_rate": 0.9819,
+      "lines": [
+        977,
+        995
+      ],
+      "missed_lines": {
+        "org.apache.commons.cli.HelpFormatter": [
+          418,
+          419,
+          433,
+          434,
+          450,
+          451,
+          466,
+          467
+        ],
+        "org.apache.commons.cli.Option": [
+          441,
+          442,
+          626,
+          628
+        ],
+        "org.apache.commons.cli.OptionValidator": [
+          30,
+          31
+        ],
+        "org.apache.commons.cli.PatternOptionBuilder": [
+          56
+        ],
+        "org.apache.commons.cli.TypeHandler": [
+          35
+        ],
+        "org.apache.commons.cli.Util": [
+          41,
+          42
+        ]
+      }
+    },
+    "changed": {
+      "branch_rate": 0.9706,
+      "branches": [
+        429,
+        442
+      ],
+      "line_rate": 0.9941,
+      "lines": [
+        677,
+        681
+      ],
+      "missed_lines": {
+        "org.apache.commons.cli.Option": [
+          441,
+          442,
+          626,
+          628
+        ]
+      }
+    }
+  },
+  "dead": [],
+  "design": {
+    "accepted": true,
+    "accepts": 3,
+    "excepted": 63,
+    "exceptions": {
+      "checkstyle:HideUtilityClassConstructor org.apache.commons.cli.PatternOptionBuilder: Utility classes should not have a public or default constructor.": "PatternOptionBuilder has a public default constructor in 1.4. Hiding it breaks callers and subclasses that use it.",
+      "checkstyle:ParameterNumber org.apache.commons.cli.HelpFormatter: More than # parameters (found #).": "The two printHelp overloads with 8 and 9 parameters are public methods of 1.4; their parameter lists are the API.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'cmd' must be private and have accessor methods.": "cmd is a protected field of the published class DefaultParser in 1.4; subclasses read and set it, so it cannot become private.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'currentOption' must be private and have accessor methods.": "currentOption is a protected field of the published class DefaultParser in 1.4; subclasses read and set it, so it cannot become private.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'currentToken' must be private and have accessor methods.": "currentToken is a protected field of the published class DefaultParser in 1.4; subclasses read and set it, so it cannot become private.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'expectedOpts' must be private and have accessor methods.": "expectedOpts is a protected field of the published class DefaultParser in 1.4; subclasses read and set it, so it cannot become private.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'options' must be private and have accessor methods.": "options is a protected field of the published class DefaultParser in 1.4; subclasses read and set it, so it cannot become private.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'skipParsing' must be private and have accessor methods.": "skipParsing is a protected field of the published class DefaultParser in 1.4; subclasses read and set it, so it cannot become private.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'stopAtNonOption' must be private and have accessor methods.": "stopAtNonOption is a protected field of the published class DefaultParser in 1.4; subclasses read and set it, so it cannot become private.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultArgName' must be private and have accessor methods.": "defaultArgName is a public field of the published class HelpFormatter in 1.4; callers read and set it, so it cannot become private.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultDescPad' must be private and have accessor methods.": "defaultDescPad is a public field of the published class HelpFormatter in 1.4; callers read and set it, so it cannot become private.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultLeftPad' must be private and have accessor methods.": "defaultLeftPad is a public field of the published class HelpFormatter in 1.4; callers read and set it, so it cannot become private.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultLongOptPrefix' must be private and have accessor methods.": "defaultLongOptPrefix is a public field of the published class HelpFormatter in 1.4; callers read and set it, so it cannot become private.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultNewLine' must be private and have accessor methods.": "defaultNewLine is a public field of the published class HelpFormatter in 1.4; callers read and set it, so it cannot become private.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultOptPrefix' must be private and have accessor methods.": "defaultOptPrefix is a public field of the published class HelpFormatter in 1.4; callers read and set it, so it cannot become private.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultSyntaxPrefix' must be private and have accessor methods.": "defaultSyntaxPrefix is a public field of the published class HelpFormatter in 1.4; callers read and set it, so it cannot become private.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultWidth' must be private and have accessor methods.": "defaultWidth is a public field of the published class HelpFormatter in 1.4; callers read and set it, so it cannot become private.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'optionComparator' must be private and have accessor methods.": "optionComparator is a protected field of the published class HelpFormatter in 1.4; subclasses read and set it, so it cannot become private.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.Parser: Variable 'cmd' must be private and have accessor methods.": "cmd is a protected field of the published class Parser in 1.4; subclasses read and set it, so it cannot become private.",
+      "pmd:AvoidThrowingRawExceptionTypes org.apache.commons.cli.Option#addValueForProcessing: Avoid throwing raw exception type RuntimeException.": "This exception reaches callers of DefaultParser.parse, e.g. for -Da:b=c when D takes two values separated by ':'. 1.4 throws exactly java.lang.RuntimeException with this message; a subclass would be another class to a caller.",
+      "pmd:CloneMethodReturnTypeMustMatchClassName org.apache.commons.cli.Option#clone: The return type of the clone() method must be the class name when implements Cloneable": "public Object clone() is overridable in 1.4. If it returned Option, a subclass written against 1.4 with 'public Object clone()' would no longer compile, and an already compiled one would override only the bridge method, so the parsers would stop calling its clone.",
+      "pmd:CloseResource org.apache.commons.cli.HelpFormatter#printHelp: Ensure that resources like this PrintWriter object are closed after use": "The PrintWriter wraps System.out. Closing it would close System.out for the whole program; printHelp flushes it, as 1.4 does.",
+      "pmd:GodClass org.apache.commons.cli.Option: Possible God Class (WMC=#, ATFD=#, TCC=#%)": "The rule counts complexity, foreign data and cohesion. Option's published methods are getters and setters of nine independent properties and its values, which gives the complexity and the low cohesion by itself. Eight of the foreign accesses are the published nested Builder handing its settings to the new Option; a constructor with nine parameters would replace that finding by another.",
+      "pmd:InstantiableUtilityClass org.apache.commons.cli.PatternOptionBuilder: All members are static. Consider adding a private no-args constructor to prevent instantiation.": "PatternOptionBuilder has a public default constructor in 1.4. Hiding it breaks callers and subclasses that use it.",
+      "pmd:ReturnEmptyCollectionRatherThanNull org.apache.commons.cli.CommandLine#getOptionValues: Return an empty collection rather than null.": "The published Javadoc and 1.4's behaviour are null when there are no values, and callers test for null.",
+      "pmd:ReturnEmptyCollectionRatherThanNull org.apache.commons.cli.Option#getValues: Return an empty collection rather than null.": "The published Javadoc and 1.4's behaviour are null when there are no values, and callers test for null.",
+      "pmd:SystemPrintln org.apache.commons.cli.CommandLine#getOptionObject: Usage of System.out/err": "getOptionObject reports a value it cannot convert on System.err in 1.4 (its Javadoc says it is deprecated for that). Dropping or moving the message changes behaviour.",
+      "pmd:TooManyMethods org.apache.commons.cli.HelpFormatter: This class has too many methods, consider refactoring it.": "More than ten of its methods other than getters and setters are published in 1.4: eight printHelp, two printUsage, two printWrapped, printOptions and five protected steps that subclasses override.",
+      "pmd:TooManyMethods org.apache.commons.cli.Option#Option.Builder: This class has too many methods, consider refactoring it.": "The published builder has 14 methods in 1.4, one or two for each setting and build.",
+      "pmd:TooManyMethods org.apache.commons.cli.Option: This class has too many methods, consider refactoring it.": "More than ten of its methods other than getters and setters are published in 1.4: hasLongOpt, hasArg, hasArgs, hasArgName, hasOptionalArg, hasValueSeparator, addValue, toString, equals, hashCode, clone and two builder methods.",
+      "pmd:TooManyMethods org.apache.commons.cli.OptionBuilder: This class has too many methods, consider refactoring it.": "The deprecated published builder has 17 public static methods in 1.4 that the rule counts: three create, two hasArg, two hasArgs, hasOptionalArg, two hasOptionalArgs and seven with... methods.",
+      "pmd:TooManyMethods org.apache.commons.cli.Options: This class has too many methods, consider refactoring it.": "The rule allows ten methods whose names do not start with get, set or is. 1.4 publishes exactly ten: four addOption, addRequiredOption, addOptionGroup, hasOption, hasLongOption, hasShortOption and toString. An eleventh, helpOptions, is package-private, but 1.4's own test suite, in the same package, calls options.helpOptions() (OptionsTest, line 102), so without it, or under another name, that suite does not compile. These eleven alone already break the rule. forgetSelections and forgetValues are new and could go elsewhere, but the finding would stay.",
+      "pmd:UseConcurrentHashMap org.apache.commons.cli.OptionGroup: If you run in Java# or newer and have concurrent access, you should use the ConcurrentHashMap implementation": "The maps are LinkedHashMaps because the order of adding is visible in 1.4: in getOptions, getNames, toString, the options shown for a shortened name, and help without a comparator. ConcurrentHashMap has no such order and refuses the null key of an option without names. Neither class is documented as safe for several threads.",
+      "pmd:UseConcurrentHashMap org.apache.commons.cli.Options: If you run in Java# or newer and have concurrent access, you should use the ConcurrentHashMap implementation": "The maps are LinkedHashMaps because the order of adding is visible in 1.4: in getOptions, getNames, toString, the options shown for a shortened name, and help without a comparator. ConcurrentHashMap has no such order and refuses the null key of an option without names. Neither class is documented as safe for several threads.",
+      "spotbugs:DM_DEFAULT_ENCODING org.apache.commons.cli.HelpFormatter#printHelp: Found reliance on default encoding in org.apache.commons.cli.HelpFormatter.printHelp(int, String, String, Options, String, boolean): new java.io.PrintWriter(OutputStream)": "new PrintWriter(System.out) is what 1.4 does. Naming Charset.defaultCharset() instead does change the bytes: since Java 18 this constructor takes the charset of System.out itself. Measured on Java 25 with -Dstdout.encoding=ISO-8859-1, printing an e-acute: this code writes e9, the version that names the default charset writes c3a9. PrintStream.charset(), which could be named, exists only since Java 18, and the library is compiled for Java 8.",
+      "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.AlreadySelectedException#getOption: org.apache.commons.cli.AlreadySelectedException.getOption() may expose internal representation by returning AlreadySelectedException.option": "getOption returns the very object the exception was made with in 1.4; a caller compares it with == or changes it. A copy would be another object.",
+      "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.AlreadySelectedException#getOptionGroup: org.apache.commons.cli.AlreadySelectedException.getOptionGroup() may expose internal representation by returning AlreadySelectedException.group": "getOptionGroup returns the very object the exception was made with in 1.4; a caller compares it with == or changes it. A copy would be another object.",
+      "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.AmbiguousOptionException#getMatchingOptions: org.apache.commons.cli.AmbiguousOptionException.getMatchingOptions() may expose internal representation by returning AmbiguousOptionException.matchingOptions": "getMatchingOptions returns the very object the exception was made with in 1.4; a caller compares it with == or changes it. A copy would be another object.",
+      "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.CommandLine#Builder.build: org.apache.commons.cli.CommandLine$Builder.build() may expose internal representation by returning CommandLine$Builder.commandLine": "build returns the CommandLine that later calls of addArg and addOption on the same published builder still add to, as in 1.4.",
+      "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.CommandLine#getArgList: org.apache.commons.cli.CommandLine.getArgList() may expose internal representation by returning CommandLine.args": "getArgList returns the command line's own list in 1.4: a caller that changes it changes what getArgs returns. A copy or a read-only view would end that.",
+      "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.DefaultParser#parse: org.apache.commons.cli.DefaultParser.parse(Options, String[], Properties, boolean) may expose internal representation by returning DefaultParser.cmd": "cmd is a protected field in 1.4: a subclass that overrides a protected step, or runs code after super.parse, works on the very CommandLine that parse returns.",
+      "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.MissingArgumentException#getOption: org.apache.commons.cli.MissingArgumentException.getOption() may expose internal representation by returning MissingArgumentException.option": "getOption returns the very object the exception was made with in 1.4; a caller compares it with == or changes it. A copy would be another object.",
+      "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.MissingOptionException#getMissingOptions: org.apache.commons.cli.MissingOptionException.getMissingOptions() may expose internal representation by returning MissingOptionException.missingOptions": "getMissingOptions returns the very object the exception was made with in 1.4; a caller compares it with == or changes it. A copy would be another object.",
+      "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.Option#getValuesList: org.apache.commons.cli.Option.getValuesList() may expose internal representation by returning Option.values": "getValuesList returns the option's own list in 1.4: a caller that changes it changes what getValue and getValues return. A copy or a read-only view would end that.",
+      "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.Parser#parse: org.apache.commons.cli.Parser.parse(Options, String[], Properties, boolean) may expose internal representation by returning Parser.cmd": "cmd is a protected field in 1.4: a subclass that overrides a protected step, or runs code after super.parse, works on the very CommandLine that parse returns.",
+      "spotbugs:EI_EXPOSE_REP2 org.apache.commons.cli.AlreadySelectedException#<init>: new org.apache.commons.cli.AlreadySelectedException(OptionGroup, Option) may expose internal representation by storing an externally mutable object into AlreadySelectedException.group": "The published constructor of AlreadySelectedException keeps the very object it is given, and the published getter returns that object: a caller compares it with == or sees later changes to it. A copy would be another object.",
+      "spotbugs:EI_EXPOSE_REP2 org.apache.commons.cli.AlreadySelectedException#<init>: new org.apache.commons.cli.AlreadySelectedException(OptionGroup, Option) may expose internal representation by storing an externally mutable object into AlreadySelectedException.option": "The published constructor of AlreadySelectedException keeps the very object it is given, and the published getter returns that object: a caller compares it with == or sees later changes to it. A copy would be another object.",
+      "spotbugs:EI_EXPOSE_REP2 org.apache.commons.cli.AmbiguousOptionException#<init>: new org.apache.commons.cli.AmbiguousOptionException(String, Collection) may expose internal representation by storing an externally mutable object into AmbiguousOptionException.matchingOptions": "The published constructor of AmbiguousOptionException keeps the very object it is given, and the published getter returns that object: a caller compares it with == or sees later changes to it. A copy would be another object.",
+      "spotbugs:EI_EXPOSE_REP2 org.apache.commons.cli.MissingArgumentException#<init>: new org.apache.commons.cli.MissingArgumentException(Option) may expose internal representation by storing an externally mutable object into MissingArgumentException.option": "The published constructor of MissingArgumentException keeps the very object it is given, and the published getter returns that object: a caller compares it with == or sees later changes to it. A copy would be another object.",
+      "spotbugs:EI_EXPOSE_REP2 org.apache.commons.cli.MissingOptionException#<init>: new org.apache.commons.cli.MissingOptionException(List) may expose internal representation by storing an externally mutable object into MissingOptionException.missingOptions": "The published constructor of MissingOptionException keeps the very object it is given, and the published getter returns that object: a caller compares it with == or sees later changes to it. A copy would be another object.",
+      "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultArgName is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.": "defaultArgName is a public field of HelpFormatter in 1.4 and its published setter sets it. Callers use both, so it can be neither private nor final.",
+      "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultDescPad is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.": "defaultDescPad is a public field of HelpFormatter in 1.4 and its published setter sets it. Callers use both, so it can be neither private nor final.",
+      "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultLeftPad is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.": "defaultLeftPad is a public field of HelpFormatter in 1.4 and its published setter sets it. Callers use both, so it can be neither private nor final.",
+      "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultLongOptPrefix is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.": "defaultLongOptPrefix is a public field of HelpFormatter in 1.4 and its published setter sets it. Callers use both, so it can be neither private nor final.",
+      "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultNewLine is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.": "defaultNewLine is a public field of HelpFormatter in 1.4 and its published setter sets it. Callers use both, so it can be neither private nor final.",
+      "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultOptPrefix is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.": "defaultOptPrefix is a public field of HelpFormatter in 1.4 and its published setter sets it. Callers use both, so it can be neither private nor final.",
+      "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultSyntaxPrefix is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.": "defaultSyntaxPrefix is a public field of HelpFormatter in 1.4 and its published setter sets it. Callers use both, so it can be neither private nor final.",
+      "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultWidth is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.": "defaultWidth is a public field of HelpFormatter in 1.4 and its published setter sets it. Callers use both, so it can be neither private nor final.",
+      "spotbugs:UWF_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR org.apache.commons.cli.Parser#lambda$processProperties$0: Parser.cmd not initialized in constructor and dereferenced in org.apache.commons.cli.Parser.lambda$processProperties$#(PendingOptions, Option, String)": "The field is protected and null before the first parse in 1.4, which a subclass can see. parse sets it before any method here reads it. Setting it in a constructor would change what a subclass sees.",
+      "spotbugs:UWF_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR org.apache.commons.cli.Parser#processOption: Parser.cmd not initialized in constructor and dereferenced in org.apache.commons.cli.Parser.processOption(String, ListIterator)": "The field is protected and null before the first parse in 1.4, which a subclass can see. parse sets it before any method here reads it. Setting it in a constructor would change what a subclass sees."
+    },
+    "findings": 63,
+    "problems": [],
+    "rules": {}
+  },
+  "differential": {
+    "differences": 0,
+    "entries_reaching_changes": 86,
+    "examples": [],
+    "free": 1557,
+    "hangs": 0,
+    "not_run": 0,
+    "outside": 0,
+    "outside_examples": [],
+    "seeds": 3,
+    "status": "pass",
+    "variants": 36065
+  },
+  "failing": [],
+  "hooks_bypassed": [],
+  "measures": {
+    "original": {
+      "api": 253,
+      "class_deps": 56,
+      "classes": 22,
+      "clone_groups": 0,
+      "cloned_methods": 0,
+      "cognitive": 481,
+      "cognitive_max": 32,
+      "dead_classes": 0,
+      "dead_methods": 2,
+      "forwarders": 1,
+      "lcom4_max": 8,
+      "lcom4_over_1": 7,
+      "live_cc": 669,
+      "live_methods": 282,
+      "longest_method": 36,
+      "max_cc": 31,
+      "measured_methods": 266,
+      "nccd": 1.97,
+      "npath_max": 774,
+      "npath_over_200": 3,
+      "propagation_cost": 33.5,
+      "rfc_max": 131,
+      "wmc_max": 119
+    },
+    "tree": {
+      "api": 253,
+      "class_deps": 74,
+      "classes": 27,
+      "clone_groups": 0,
+      "cloned_methods": 0,
+      "cognitive": 269,
+      "cognitive_max": 10,
+      "dead_classes": 0,
+      "dead_methods": 3,
+      "forwarders": 0,
+      "lcom4_max": 5,
+      "lcom4_over_1": 7,
+      "live_cc": 573,
+      "live_methods": 319,
+      "longest_method": 20,
+      "max_cc": 10,
+      "measured_methods": 310,
+      "nccd": 2.14,
+      "npath_max": 48,
+      "npath_over_200": 0,
+      "propagation_cost": 31.6,
+      "rfc_max": 131,
+      "wmc_max": 110
+    }
+  },
+  "negative_control": {
+    "caught": 3,
+    "changed": 167,
+    "planted": 3,
+    "sites": 203,
+    "status": "pass",
+    "uncaught": [],
+    "unreached": 17
+  },
+  "problems": [],
+  "recorded": {
+    "perturbed": {
+      "cases": 2528,
+      "differences": 0,
+      "exact_ok": 1828,
+      "examples": [],
+      "free": 0,
+      "hangs": 0,
+      "not_replayable": 0,
+      "not_run": 0,
+      "ok": 2498,
+      "outside": 30,
+      "unjudged": 1828
+    },
+    "recorded": {
+      "calls": 5296,
+      "cases": 1848,
+      "differences": 0,
+      "dropped": {
+        "a step outside the published API": 3,
+        "object of unknown origin: java.io.PrintWriter": 20,
+        "object of unknown origin: java.lang.Class": 44,
+        "object of unknown origin: java.lang.StringBuffer": 15,
+        "object of unknown origin: org.apache.commons.cli.AlreadySelectedException": 4,
+        "object of unknown origin: org.apache.commons.cli.HelpFormatterTest$1": 2,
+        "object of unknown origin: org.apache.commons.cli.MissingArgumentException": 8,
+        "object of unknown origin: org.apache.commons.cli.Option": 7,
+        "object of unknown origin: org.apache.commons.cli.OptionTest$DefaultOption": 2,
+        "object of unknown origin: org.apache.commons.cli.OptionTest$TestOption": 11
+      },
+      "entries": 95,
+      "exact_ok": 1472,
+      "examples": [],
+      "free": 0,
+      "hangs": 0,
+      "not_replayable": 0,
+      "not_run": 0,
+      "ok": 1848,
+      "outside": 0,
+      "scripts": 1741,
+      "unjudged": 1472
+    },
+    "reuse": {
+      "cases": 1776,
+      "differences": 0,
+      "exact_ok": 1456,
+      "examples": [],
+      "free": 0,
+      "hangs": 0,
+      "not_replayable": 0,
+      "not_run": 0,
+      "ok": 1776,
+      "outside": 0,
+      "unjudged": 1456
+    },
+    "reuse_roots": {
+      "cases": 1310,
+      "differences": 0,
+      "exact_ok": 134,
+      "examples": [],
+      "free": 43,
+      "hangs": 0,
+      "not_replayable": 0,
+      "not_run": 0,
+      "ok": 1267,
+      "outside": 0,
+      "unjudged": 134
+    },
+    "status": "pass"
+  },
+  "result": "pass",
+  "roots": {
+    "R1": {
+      "cases": 276,
+      "pinned": 276,
+      "status": "pass"
+    },
+    "R10": {
+      "cases": 704,
+      "pinned": 704,
+      "status": "pass"
+    },
+    "R11": {
+      "cases": 2112,
+      "pinned": 2112,
+      "status": "pass"
+    },
+    "R12": {
+      "cases": 1440,
+      "pinned": 1440,
+      "status": "pass"
+    },
+    "R13": {
+      "cases": 2442,
+      "pinned": 2046,
+      "status": "pass"
+    },
+    "R14": {
+      "cases": 12,
+      "pinned": 12,
+      "status": "pass"
+    },
+    "R15": {
+      "cases": 66,
+      "pinned": 64,
+      "status": "pass"
+    },
+    "R16": {
+      "cases": 15,
+      "pinned": 15,
+      "status": "pass"
+    },
+    "R17": {
+      "cases": 528,
+      "pinned": 528,
+      "status": "pass"
+    },
+    "R18": {
+      "cases": 3920,
+      "pinned": 3912,
+      "status": "pass"
+    },
+    "R19": {
+      "cases": 864,
+      "pinned": 864,
+      "status": "pass"
+    },
+    "R2": {
+      "cases": 882,
+      "pinned": 866,
+      "status": "pass"
+    },
+    "R20": {
+      "cases": 928,
+      "pinned": 928,
+      "status": "pass"
+    },
+    "R3": {
+      "cases": 140,
+      "pinned": 132,
+      "status": "pass"
+    },
+    "R4": {
+      "cases": 210,
+      "pinned": 196,
+      "status": "pass"
+    },
+    "R5": {
+      "cases": 132,
+      "pinned": 132,
+      "status": "pass"
+    },
+    "R6": {
+      "cases": 763,
+      "pinned": 714,
+      "status": "pass"
+    },
+    "R7": {
+      "cases": 1092,
+      "pinned": 1085,
+      "status": "pass"
+    },
+    "R8": {
+      "cases": 169,
+      "pinned": 169,
+      "status": "pass"
+    },
+    "R9": {
+      "cases": 213,
+      "pinned": 213,
+      "status": "pass"
+    }
+  },
+  "suite": {
+    "broken": [],
+    "classes": 26,
+    "excused": [],
+    "failing_on_original": [],
+    "passing_on_original": 318,
+    "passing_on_tree": 318,
+    "problems": [],
+    "status": "pass",
+    "tests": 372,
+    "uncompiled": [],
+    "uncompiled_on_original": []
+  },
+  "target": "architect-target.json",
+  "tree_mutation": {
+    "by": {
+      "comparison": 6,
+      "recorded": 3,
+      "roots": 28,
+      "suite": 1
+    },
+    "killed": 38,
+    "mutants": 40,
+    "not_covered": 1,
+    "score": 0.95,
+    "sites": 206,
+    "status": "done",
+    "survivors": [
+      {
+        "code": "throw numberOfArgs == UNINITIALIZED ? new IllegalStateException(\"NO_ARGS_ALLOWED\")",
+        "file": "org/apache/commons/cli/Option.java",
+        "from": "==",
+        "killed_by": null,
+        "line": 441,
+        "not_covered": true,
+        "to": "!="
+      },
+      {
+        "code": "final String fill = column.length() < columnWidth ? createPadding(columnWidth - column.length()) : \"\";",
+        "file": "org/apache/commons/cli/HelpFormatter.java",
+        "from": "<",
+        "killed_by": null,
+        "line": 755,
+        "to": "<="
+      }
+    ]
+  },
+  "unsupported": {
+    "HelpFormatter width below 2": "1.4 loops forever on some texts",
+    "NullPointerException message text": "the JVM's helpful NPE text names different variables",
+    "Option getters overridden to throw, or to answer differently from one call to the next or from each other": "the rules ask a getter once where 1.4 asked several times",
+    "PosixParser.burstToken called by a subclass before any flatten": "1.4 throws NullPointerException",
+    "a second parse with the same PosixParser relying on the last option of the first": "1.4 keeps that option between parses by mistake",
+    "checked exceptions a hook throws without declaring them": "1.4's HelpFormatter silently drops an IOException thrown that way in the middle of a text",
+    "how often, and at which point of a parse or print step, overridable getters and Options queries are called": "call counts and moments changed where code was simplified; results and the order of the published steps did not",
+    "re-entrant parses from a hook": "1.4's parsers keep state in fields",
+    "tokens on which 1.4's DefaultParser crashes: -=value, and ---name for a long name that starts with a hyphen": "1.4 throws StringIndexOutOfBoundsException and NullPointerException; the tree treats them as unrecognized options"
+  }
+}

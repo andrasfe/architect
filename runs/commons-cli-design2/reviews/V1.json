@@ -1,0 +1,1985 @@
+{
+  "exceptions": {
+    "checkstyle:HideUtilityClassConstructor org.apache.commons.cli.PatternOptionBuilder: Utility classes should not have a public or default constructor.": "PatternOptionBuilder has a public default constructor in 1.4. Hiding it breaks callers and subclasses that use it.",
+    "checkstyle:ParameterNumber org.apache.commons.cli.HelpFormatter: More than # parameters (found #).": "The two printHelp overloads with 8 and 9 parameters are public methods of 1.4; their parameter lists are the API.",
+    "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'cmd' must be private and have accessor methods.": "cmd is a protected field of the published class DefaultParser in 1.4; subclasses read and set it, so it cannot become private.",
+    "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'currentOption' must be private and have accessor methods.": "currentOption is a protected field of the published class DefaultParser in 1.4; subclasses read and set it, so it cannot become private.",
+    "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'currentToken' must be private and have accessor methods.": "currentToken is a protected field of the published class DefaultParser in 1.4; subclasses read and set it, so it cannot become private.",
+    "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'expectedOpts' must be private and have accessor methods.": "expectedOpts is a protected field of the published class DefaultParser in 1.4; subclasses read and set it, so it cannot become private.",
+    "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'options' must be private and have accessor methods.": "options is a protected field of the published class DefaultParser in 1.4; subclasses read and set it, so it cannot become private.",
+    "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'skipParsing' must be private and have accessor methods.": "skipParsing is a protected field of the published class DefaultParser in 1.4; subclasses read and set it, so it cannot become private.",
+    "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'stopAtNonOption' must be private and have accessor methods.": "stopAtNonOption is a protected field of the published class DefaultParser in 1.4; subclasses read and set it, so it cannot become private.",
+    "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultArgName' must be private and have accessor methods.": "defaultArgName is a public field of the published class HelpFormatter in 1.4; callers read and set it, so it cannot become private.",
+    "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultDescPad' must be private and have accessor methods.": "defaultDescPad is a public field of the published class HelpFormatter in 1.4; callers read and set it, so it cannot become private.",
+    "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultLeftPad' must be private and have accessor methods.": "defaultLeftPad is a public field of the published class HelpFormatter in 1.4; callers read and set it, so it cannot become private.",
+    "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultLongOptPrefix' must be private and have accessor methods.": "defaultLongOptPrefix is a public field of the published class HelpFormatter in 1.4; callers read and set it, so it cannot become private.",
+    "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultNewLine' must be private and have accessor methods.": "defaultNewLine is a public field of the published class HelpFormatter in 1.4; callers read and set it, so it cannot become private.",
+    "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultOptPrefix' must be private and have accessor methods.": "defaultOptPrefix is a public field of the published class HelpFormatter in 1.4; callers read and set it, so it cannot become private.",
+    "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultSyntaxPrefix' must be private and have accessor methods.": "defaultSyntaxPrefix is a public field of the published class HelpFormatter in 1.4; callers read and set it, so it cannot become private.",
+    "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultWidth' must be private and have accessor methods.": "defaultWidth is a public field of the published class HelpFormatter in 1.4; callers read and set it, so it cannot become private.",
+    "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'optionComparator' must be private and have accessor methods.": "optionComparator is a protected field of the published class HelpFormatter in 1.4; subclasses read and set it, so it cannot become private.",
+    "checkstyle:VisibilityModifier org.apache.commons.cli.Parser: Variable 'cmd' must be private and have accessor methods.": "cmd is a protected field of the published class Parser in 1.4; subclasses read and set it, so it cannot become private.",
+    "pmd:AvoidThrowingRawExceptionTypes org.apache.commons.cli.Option#addValueForProcessing: Avoid throwing raw exception type RuntimeException.": "This exception reaches callers of DefaultParser.parse, e.g. for -Da:b=c when D takes two values separated by ':'. 1.4 throws exactly java.lang.RuntimeException with this message; a subclass would be another class to a caller.",
+    "pmd:CloneMethodReturnTypeMustMatchClassName org.apache.commons.cli.Option#clone: The return type of the clone() method must be the class name when implements Cloneable": "public Object clone() is overridable in 1.4. If it returned Option, a subclass written against 1.4 with 'public Object clone()' would no longer compile, and an already compiled one would override only the bridge method, so the parsers would stop calling its clone.",
+    "pmd:CloseResource org.apache.commons.cli.HelpFormatter#printHelp: Ensure that resources like this PrintWriter object are closed after use": "The PrintWriter wraps System.out. Closing it would close System.out for the whole program; printHelp flushes it, as 1.4 does.",
+    "pmd:GodClass org.apache.commons.cli.Option: Possible God Class (WMC=#, ATFD=#, TCC=#%)": "The rule counts complexity, foreign data and cohesion. Option's published methods are getters and setters of nine independent properties and its values, which gives the complexity and the low cohesion by itself. Eight of the foreign accesses are the published nested Builder handing its settings to the new Option; a constructor with nine parameters would replace that finding by another.",
+    "pmd:InstantiableUtilityClass org.apache.commons.cli.PatternOptionBuilder: All members are static. Consider adding a private no-args constructor to prevent instantiation.": "PatternOptionBuilder has a public default constructor in 1.4. Hiding it breaks callers and subclasses that use it.",
+    "pmd:ReturnEmptyCollectionRatherThanNull org.apache.commons.cli.CommandLine#getOptionValues: Return an empty collection rather than null.": "The published Javadoc and 1.4's behaviour are null when there are no values, and callers test for null.",
+    "pmd:ReturnEmptyCollectionRatherThanNull org.apache.commons.cli.Option#getValues: Return an empty collection rather than null.": "The published Javadoc and 1.4's behaviour are null when there are no values, and callers test for null.",
+    "pmd:SystemPrintln org.apache.commons.cli.CommandLine#getOptionObject: Usage of System.out/err": "getOptionObject reports a value it cannot convert on System.err in 1.4 (its Javadoc says it is deprecated for that). Dropping or moving the message changes behaviour.",
+    "pmd:TooManyMethods org.apache.commons.cli.HelpFormatter: This class has too many methods, consider refactoring it.": "More than ten of its methods other than getters and setters are published in 1.4: eight printHelp, two printUsage, two printWrapped, printOptions and five protected steps that subclasses override.",
+    "pmd:TooManyMethods org.apache.commons.cli.Option#Option.Builder: This class has too many methods, consider refactoring it.": "The published builder has 14 methods in 1.4, one or two for each setting and build.",
+    "pmd:TooManyMethods org.apache.commons.cli.Option: This class has too many methods, consider refactoring it.": "More than ten of its methods other than getters and setters are published in 1.4: hasLongOpt, hasArg, hasArgs, hasArgName, hasOptionalArg, hasValueSeparator, addValue, toString, equals, hashCode, clone and two builder methods.",
+    "pmd:TooManyMethods org.apache.commons.cli.OptionBuilder: This class has too many methods, consider refactoring it.": "The deprecated published builder has 17 public static methods in 1.4 that the rule counts: three create, two hasArg, two hasArgs, hasOptionalArg, two hasOptionalArgs and seven with... methods.",
+    "pmd:TooManyMethods org.apache.commons.cli.Options: This class has too many methods, consider refactoring it.": "The rule allows ten methods whose names do not start with get, set or is. 1.4 publishes exactly ten: four addOption, addRequiredOption, addOptionGroup, hasOption, hasLongOption, hasShortOption and toString. An eleventh, helpOptions, is package-private, but 1.4's own test suite, in the same package, calls options.helpOptions() (OptionsTest, line 102), so without it, or under another name, that suite does not compile. These eleven alone already break the rule. forgetSelections and forgetValues are new and could go elsewhere, but the finding would stay.",
+    "pmd:UseConcurrentHashMap org.apache.commons.cli.OptionGroup: If you run in Java# or newer and have concurrent access, you should use the ConcurrentHashMap implementation": "The maps are LinkedHashMaps because the order of adding is visible in 1.4: in getOptions, getNames, toString, the options shown for a shortened name, and help without a comparator. ConcurrentHashMap has no such order and refuses the null key of an option without names. Neither class is documented as safe for several threads.",
+    "pmd:UseConcurrentHashMap org.apache.commons.cli.Options: If you run in Java# or newer and have concurrent access, you should use the ConcurrentHashMap implementation": "The maps are LinkedHashMaps because the order of adding is visible in 1.4: in getOptions, getNames, toString, the options shown for a shortened name, and help without a comparator. ConcurrentHashMap has no such order and refuses the null key of an option without names. Neither class is documented as safe for several threads.",
+    "spotbugs:DM_DEFAULT_ENCODING org.apache.commons.cli.HelpFormatter#printHelp: Found reliance on default encoding in org.apache.commons.cli.HelpFormatter.printHelp(int, String, String, Options, String, boolean): new java.io.PrintWriter(OutputStream)": "new PrintWriter(System.out) is what 1.4 does. Naming Charset.defaultCharset() instead does change the bytes: since Java 18 this constructor takes the charset of System.out itself. Measured on Java 25 with -Dstdout.encoding=ISO-8859-1, printing an e-acute: this code writes e9, the version that names the default charset writes c3a9. PrintStream.charset(), which could be named, exists only since Java 18, and the library is compiled for Java 8.",
+    "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.AlreadySelectedException#getOption: org.apache.commons.cli.AlreadySelectedException.getOption() may expose internal representation by returning AlreadySelectedException.option": "getOption returns the very object the exception was made with in 1.4; a caller compares it with == or changes it. A copy would be another object.",
+    "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.AlreadySelectedException#getOptionGroup: org.apache.commons.cli.AlreadySelectedException.getOptionGroup() may expose internal representation by returning AlreadySelectedException.group": "getOptionGroup returns the very object the exception was made with in 1.4; a caller compares it with == or changes it. A copy would be another object.",
+    "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.AmbiguousOptionException#getMatchingOptions: org.apache.commons.cli.AmbiguousOptionException.getMatchingOptions() may expose internal representation by returning AmbiguousOptionException.matchingOptions": "getMatchingOptions returns the very object the exception was made with in 1.4; a caller compares it with == or changes it. A copy would be another object.",
+    "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.CommandLine#Builder.build: org.apache.commons.cli.CommandLine$Builder.build() may expose internal representation by returning CommandLine$Builder.commandLine": "build returns the CommandLine that later calls of addArg and addOption on the same published builder still add to, as in 1.4.",
+    "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.CommandLine#getArgList: org.apache.commons.cli.CommandLine.getArgList() may expose internal representation by returning CommandLine.args": "getArgList returns the command line's own list in 1.4: a caller that changes it changes what getArgs returns. A copy or a read-only view would end that.",
+    "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.DefaultParser#parse: org.apache.commons.cli.DefaultParser.parse(Options, String[], Properties, boolean) may expose internal representation by returning DefaultParser.cmd": "cmd is a protected field in 1.4: a subclass that overrides a protected step, or runs code after super.parse, works on the very CommandLine that parse returns.",
+    "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.MissingArgumentException#getOption: org.apache.commons.cli.MissingArgumentException.getOption() may expose internal representation by returning MissingArgumentException.option": "getOption returns the very object the exception was made with in 1.4; a caller compares it with == or changes it. A copy would be another object.",
+    "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.MissingOptionException#getMissingOptions: org.apache.commons.cli.MissingOptionException.getMissingOptions() may expose internal representation by returning MissingOptionException.missingOptions": "getMissingOptions returns the very object the exception was made with in 1.4; a caller compares it with == or changes it. A copy would be another object.",
+    "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.Option#getValuesList: org.apache.commons.cli.Option.getValuesList() may expose internal representation by returning Option.values": "getValuesList returns the option's own list in 1.4: a caller that changes it changes what getValue and getValues return. A copy or a read-only view would end that.",
+    "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.Parser#parse: org.apache.commons.cli.Parser.parse(Options, String[], Properties, boolean) may expose internal representation by returning Parser.cmd": "cmd is a protected field in 1.4: a subclass that overrides a protected step, or runs code after super.parse, works on the very CommandLine that parse returns.",
+    "spotbugs:EI_EXPOSE_REP2 org.apache.commons.cli.AlreadySelectedException#<init>: new org.apache.commons.cli.AlreadySelectedException(OptionGroup, Option) may expose internal representation by storing an externally mutable object into AlreadySelectedException.group": "The published constructor of AlreadySelectedException keeps the very object it is given, and the published getter returns that object: a caller compares it with == or sees later changes to it. A copy would be another object.",
+    "spotbugs:EI_EXPOSE_REP2 org.apache.commons.cli.AlreadySelectedException#<init>: new org.apache.commons.cli.AlreadySelectedException(OptionGroup, Option) may expose internal representation by storing an externally mutable object into AlreadySelectedException.option": "The published constructor of AlreadySelectedException keeps the very object it is given, and the published getter returns that object: a caller compares it with == or sees later changes to it. A copy would be another object.",
+    "spotbugs:EI_EXPOSE_REP2 org.apache.commons.cli.AmbiguousOptionException#<init>: new org.apache.commons.cli.AmbiguousOptionException(String, Collection) may expose internal representation by storing an externally mutable object into AmbiguousOptionException.matchingOptions": "The published constructor of AmbiguousOptionException keeps the very object it is given, and the published getter returns that object: a caller compares it with == or sees later changes to it. A copy would be another object.",
+    "spotbugs:EI_EXPOSE_REP2 org.apache.commons.cli.MissingArgumentException#<init>: new org.apache.commons.cli.MissingArgumentException(Option) may expose internal representation by storing an externally mutable object into MissingArgumentException.option": "The published constructor of MissingArgumentException keeps the very object it is given, and the published getter returns that object: a caller compares it with == or sees later changes to it. A copy would be another object.",
+    "spotbugs:EI_EXPOSE_REP2 org.apache.commons.cli.MissingOptionException#<init>: new org.apache.commons.cli.MissingOptionException(List) may expose internal representation by storing an externally mutable object into MissingOptionException.missingOptions": "The published constructor of MissingOptionException keeps the very object it is given, and the published getter returns that object: a caller compares it with == or sees later changes to it. A copy would be another object.",
+    "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultArgName is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.": "defaultArgName is a public field of HelpFormatter in 1.4 and its published setter sets it. Callers use both, so it can be neither private nor final.",
+    "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultDescPad is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.": "defaultDescPad is a public field of HelpFormatter in 1.4 and its published setter sets it. Callers use both, so it can be neither private nor final.",
+    "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultLeftPad is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.": "defaultLeftPad is a public field of HelpFormatter in 1.4 and its published setter sets it. Callers use both, so it can be neither private nor final.",
+    "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultLongOptPrefix is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.": "defaultLongOptPrefix is a public field of HelpFormatter in 1.4 and its published setter sets it. Callers use both, so it can be neither private nor final.",
+    "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultNewLine is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.": "defaultNewLine is a public field of HelpFormatter in 1.4 and its published setter sets it. Callers use both, so it can be neither private nor final.",
+    "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultOptPrefix is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.": "defaultOptPrefix is a public field of HelpFormatter in 1.4 and its published setter sets it. Callers use both, so it can be neither private nor final.",
+    "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultSyntaxPrefix is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.": "defaultSyntaxPrefix is a public field of HelpFormatter in 1.4 and its published setter sets it. Callers use both, so it can be neither private nor final.",
+    "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultWidth is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.": "defaultWidth is a public field of HelpFormatter in 1.4 and its published setter sets it. Callers use both, so it can be neither private nor final.",
+    "spotbugs:UWF_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR org.apache.commons.cli.Parser#lambda$processProperties$0: Parser.cmd not initialized in constructor and dereferenced in org.apache.commons.cli.Parser.lambda$processProperties$#(PendingOptions, Option, String)": "The field is protected and null before the first parse in 1.4, which a subclass can see. parse sets it before any method here reads it. Setting it in a constructor would change what a subclass sees.",
+    "spotbugs:UWF_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR org.apache.commons.cli.Parser#processOption: Parser.cmd not initialized in constructor and dereferenced in org.apache.commons.cli.Parser.processOption(String, ListIterator)": "The field is protected and null before the first parse in 1.4, which a subclass can see. parse sets it before any method here reads it. Setting it in a constructor would change what a subclass sees."
+  },
+  "items": [
+    {
+      "claim": "PatternOptionBuilder has a public default constructor in 1.4. Hiding it breaks callers and subclasses that use it.",
+      "id": "E1",
+      "key": "checkstyle:HideUtilityClassConstructor org.apache.commons.cli.PatternOptionBuilder: Utility classes should not have a public or default constructor.",
+      "kind": "exception asked for",
+      "messages": [
+        "Utility classes should not have a public or default constructor."
+      ],
+      "where": "org.apache.commons.cli.PatternOptionBuilder:56"
+    },
+    {
+      "claim": "The two printHelp overloads with 8 and 9 parameters are public methods of 1.4; their parameter lists are the API.",
+      "id": "E2",
+      "key": "checkstyle:ParameterNumber org.apache.commons.cli.HelpFormatter: More than # parameters (found #).",
+      "kind": "exception asked for",
+      "messages": [
+        "More than 7 parameters (found 8).",
+        "More than 7 parameters (found 9)."
+      ],
+      "where": "org.apache.commons.cli.HelpFormatter:508, org.apache.commons.cli.HelpFormatter:535"
+    },
+    {
+      "claim": "cmd is a protected field of the published class DefaultParser in 1.4; subclasses read and set it, so it cannot become private.",
+      "id": "E3",
+      "key": "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'cmd' must be private and have accessor methods.",
+      "kind": "exception asked for",
+      "messages": [
+        "Variable 'cmd' must be private and have accessor methods."
+      ],
+      "where": "org.apache.commons.cli.DefaultParser:33"
+    },
+    {
+      "claim": "currentOption is a protected field of the published class DefaultParser in 1.4; subclasses read and set it, so it cannot become private.",
+      "id": "E4",
+      "key": "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'currentOption' must be private and have accessor methods.",
+      "kind": "exception asked for",
+      "messages": [
+        "Variable 'currentOption' must be private and have accessor methods."
+      ],
+      "where": "org.apache.commons.cli.DefaultParser:49"
+    },
+    {
+      "claim": "currentToken is a protected field of the published class DefaultParser in 1.4; subclasses read and set it, so it cannot become private.",
+      "id": "E5",
+      "key": "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'currentToken' must be private and have accessor methods.",
+      "kind": "exception asked for",
+      "messages": [
+        "Variable 'currentToken' must be private and have accessor methods."
+      ],
+      "where": "org.apache.commons.cli.DefaultParser:46"
+    },
+    {
+      "claim": "expectedOpts is a protected field of the published class DefaultParser in 1.4; subclasses read and set it, so it cannot become private.",
+      "id": "E6",
+      "key": "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'expectedOpts' must be private and have accessor methods.",
+      "kind": "exception asked for",
+      "messages": [
+        "Variable 'expectedOpts' must be private and have accessor methods."
+      ],
+      "where": "org.apache.commons.cli.DefaultParser:55"
+    },
+    {
+      "claim": "options is a protected field of the published class DefaultParser in 1.4; subclasses read and set it, so it cannot become private.",
+      "id": "E7",
+      "key": "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'options' must be private and have accessor methods.",
+      "kind": "exception asked for",
+      "messages": [
+        "Variable 'options' must be private and have accessor methods."
+      ],
+      "where": "org.apache.commons.cli.DefaultParser:36"
+    },
+    {
+      "claim": "skipParsing is a protected field of the published class DefaultParser in 1.4; subclasses read and set it, so it cannot become private.",
+      "id": "E8",
+      "key": "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'skipParsing' must be private and have accessor methods.",
+      "kind": "exception asked for",
+      "messages": [
+        "Variable 'skipParsing' must be private and have accessor methods."
+      ],
+      "where": "org.apache.commons.cli.DefaultParser:52"
+    },
+    {
+      "claim": "stopAtNonOption is a protected field of the published class DefaultParser in 1.4; subclasses read and set it, so it cannot become private.",
+      "id": "E9",
+      "key": "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'stopAtNonOption' must be private and have accessor methods.",
+      "kind": "exception asked for",
+      "messages": [
+        "Variable 'stopAtNonOption' must be private and have accessor methods."
+      ],
+      "where": "org.apache.commons.cli.DefaultParser:43"
+    },
+    {
+      "claim": "defaultArgName is a public field of the published class HelpFormatter in 1.4; callers read and set it, so it cannot become private.",
+      "id": "E10",
+      "key": "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultArgName' must be private and have accessor methods.",
+      "kind": "exception asked for",
+      "messages": [
+        "Variable 'defaultArgName' must be private and have accessor methods."
+      ],
+      "where": "org.apache.commons.cli.HelpFormatter:173"
+    },
+    {
+      "claim": "defaultDescPad is a public field of the published class HelpFormatter in 1.4; callers read and set it, so it cannot become private.",
+      "id": "E11",
+      "key": "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultDescPad' must be private and have accessor methods.",
+      "kind": "exception asked for",
+      "messages": [
+        "Variable 'defaultDescPad' must be private and have accessor methods."
+      ],
+      "where": "org.apache.commons.cli.HelpFormatter:128"
+    },
+    {
+      "claim": "defaultLeftPad is a public field of the published class HelpFormatter in 1.4; callers read and set it, so it cannot become private.",
+      "id": "E12",
+      "key": "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultLeftPad' must be private and have accessor methods.",
+      "kind": "exception asked for",
+      "messages": [
+        "Variable 'defaultLeftPad' must be private and have accessor methods."
+      ],
+      "where": "org.apache.commons.cli.HelpFormatter:118"
+    },
+    {
+      "claim": "defaultLongOptPrefix is a public field of the published class HelpFormatter in 1.4; callers read and set it, so it cannot become private.",
+      "id": "E13",
+      "key": "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultLongOptPrefix' must be private and have accessor methods.",
+      "kind": "exception asked for",
+      "messages": [
+        "Variable 'defaultLongOptPrefix' must be private and have accessor methods."
+      ],
+      "where": "org.apache.commons.cli.HelpFormatter:164"
+    },
+    {
+      "claim": "defaultNewLine is a public field of the published class HelpFormatter in 1.4; callers read and set it, so it cannot become private.",
+      "id": "E14",
+      "key": "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultNewLine' must be private and have accessor methods.",
+      "kind": "exception asked for",
+      "messages": [
+        "Variable 'defaultNewLine' must be private and have accessor methods."
+      ],
+      "where": "org.apache.commons.cli.HelpFormatter:146"
+    },
+    {
+      "claim": "defaultOptPrefix is a public field of the published class HelpFormatter in 1.4; callers read and set it, so it cannot become private.",
+      "id": "E15",
+      "key": "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultOptPrefix' must be private and have accessor methods.",
+      "kind": "exception asked for",
+      "messages": [
+        "Variable 'defaultOptPrefix' must be private and have accessor methods."
+      ],
+      "where": "org.apache.commons.cli.HelpFormatter:155"
+    },
+    {
+      "claim": "defaultSyntaxPrefix is a public field of the published class HelpFormatter in 1.4; callers read and set it, so it cannot become private.",
+      "id": "E16",
+      "key": "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultSyntaxPrefix' must be private and have accessor methods.",
+      "kind": "exception asked for",
+      "messages": [
+        "Variable 'defaultSyntaxPrefix' must be private and have accessor methods."
+      ],
+      "where": "org.apache.commons.cli.HelpFormatter:137"
+    },
+    {
+      "claim": "defaultWidth is a public field of the published class HelpFormatter in 1.4; callers read and set it, so it cannot become private.",
+      "id": "E17",
+      "key": "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultWidth' must be private and have accessor methods.",
+      "kind": "exception asked for",
+      "messages": [
+        "Variable 'defaultWidth' must be private and have accessor methods."
+      ],
+      "where": "org.apache.commons.cli.HelpFormatter:109"
+    },
+    {
+      "claim": "optionComparator is a protected field of the published class HelpFormatter in 1.4; subclasses read and set it, so it cannot become private.",
+      "id": "E18",
+      "key": "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'optionComparator' must be private and have accessor methods.",
+      "kind": "exception asked for",
+      "messages": [
+        "Variable 'optionComparator' must be private and have accessor methods."
+      ],
+      "where": "org.apache.commons.cli.HelpFormatter:180"
+    },
+    {
+      "claim": "cmd is a protected field of the published class Parser in 1.4; subclasses read and set it, so it cannot become private.",
+      "id": "E19",
+      "key": "checkstyle:VisibilityModifier org.apache.commons.cli.Parser: Variable 'cmd' must be private and have accessor methods.",
+      "kind": "exception asked for",
+      "messages": [
+        "Variable 'cmd' must be private and have accessor methods."
+      ],
+      "where": "org.apache.commons.cli.Parser:36"
+    },
+    {
+      "claim": "This exception reaches callers of DefaultParser.parse, e.g. for -Da:b=c when D takes two values separated by ':'. 1.4 throws exactly java.lang.RuntimeException with this message; a subclass would be another class to a caller.",
+      "id": "E20",
+      "key": "pmd:AvoidThrowingRawExceptionTypes org.apache.commons.cli.Option#addValueForProcessing: Avoid throwing raw exception type RuntimeException.",
+      "kind": "exception asked for",
+      "messages": [
+        "Avoid throwing raw exception type RuntimeException."
+      ],
+      "where": "org.apache.commons.cli.Option:442"
+    },
+    {
+      "claim": "public Object clone() is overridable in 1.4. If it returned Option, a subclass written against 1.4 with 'public Object clone()' would no longer compile, and an already compiled one would override only the bridge method, so the parsers would stop calling its clone.",
+      "id": "E21",
+      "key": "pmd:CloneMethodReturnTypeMustMatchClassName org.apache.commons.cli.Option#clone: The return type of the clone() method must be the class name when implements Cloneable",
+      "kind": "exception asked for",
+      "messages": [
+        "The return type of the clone() method must be the class name when implements Cloneable"
+      ],
+      "where": "org.apache.commons.cli.Option:618"
+    },
+    {
+      "claim": "The PrintWriter wraps System.out. Closing it would close System.out for the whole program; printHelp flushes it, as 1.4 does.",
+      "id": "E22",
+      "key": "pmd:CloseResource org.apache.commons.cli.HelpFormatter#printHelp: Ensure that resources like this PrintWriter object are closed after use",
+      "kind": "exception asked for",
+      "messages": [
+        "Ensure that resources like this PrintWriter object are closed after use"
+      ],
+      "where": "org.apache.commons.cli.HelpFormatter:485"
+    },
+    {
+      "claim": "The rule counts complexity, foreign data and cohesion. Option's published methods are getters and setters of nine independent properties and its values, which gives the complexity and the low cohesion by itself. Eight of the foreign accesses are the published nested Builder handing its settings to the new Option; a constructor with nine parameters would replace that finding by another.",
+      "id": "E23",
+      "key": "pmd:GodClass org.apache.commons.cli.Option: Possible God Class (WMC=#, ATFD=#, TCC=#%)",
+      "kind": "exception asked for",
+      "messages": [
+        "Possible God Class (WMC=75, ATFD=16, TCC=11.498%)"
+      ],
+      "where": "org.apache.commons.cli.Option:43"
+    },
+    {
+      "claim": "PatternOptionBuilder has a public default constructor in 1.4. Hiding it breaks callers and subclasses that use it.",
+      "id": "E24",
+      "key": "pmd:InstantiableUtilityClass org.apache.commons.cli.PatternOptionBuilder: All members are static. Consider adding a private no-args constructor to prevent instantiation.",
+      "kind": "exception asked for",
+      "messages": [
+        "All members are static. Consider adding a private no-args constructor to prevent instantiation."
+      ],
+      "where": "org.apache.commons.cli.PatternOptionBuilder:56"
+    },
+    {
+      "claim": "The published Javadoc and 1.4's behaviour are null when there are no values, and callers test for null.",
+      "id": "E25",
+      "key": "pmd:ReturnEmptyCollectionRatherThanNull org.apache.commons.cli.CommandLine#getOptionValues: Return an empty collection rather than null.",
+      "kind": "exception asked for",
+      "messages": [
+        "Return an empty collection rather than null."
+      ],
+      "where": "org.apache.commons.cli.CommandLine:176"
+    },
+    {
+      "claim": "The published Javadoc and 1.4's behaviour are null when there are no values, and callers test for null.",
+      "id": "E26",
+      "key": "pmd:ReturnEmptyCollectionRatherThanNull org.apache.commons.cli.Option#getValues: Return an empty collection rather than null.",
+      "kind": "exception asked for",
+      "messages": [
+        "Return an empty collection rather than null."
+      ],
+      "where": "org.apache.commons.cli.Option:550"
+    },
+    {
+      "claim": "getOptionObject reports a value it cannot convert on System.err in 1.4 (its Javadoc says it is deprecated for that). Dropping or moving the message changes behaviour.",
+      "id": "E27",
+      "key": "pmd:SystemPrintln org.apache.commons.cli.CommandLine#getOptionObject: Usage of System.out/err",
+      "kind": "exception asked for",
+      "messages": [
+        "Usage of System.out/err"
+      ],
+      "where": "org.apache.commons.cli.CommandLine:99"
+    },
+    {
+      "claim": "More than ten of its methods other than getters and setters are published in 1.4: eight printHelp, two printUsage, two printWrapped, printOptions and five protected steps that subclasses override.",
+      "id": "E28",
+      "key": "pmd:TooManyMethods org.apache.commons.cli.HelpFormatter: This class has too many methods, consider refactoring it.",
+      "kind": "exception asked for",
+      "messages": [
+        "This class has too many methods, consider refactoring it."
+      ],
+      "where": "org.apache.commons.cli.HelpFormatter:72"
+    },
+    {
+      "claim": "The published builder has 14 methods in 1.4, one or two for each setting and build.",
+      "id": "E29",
+      "key": "pmd:TooManyMethods org.apache.commons.cli.Option#Option.Builder: This class has too many methods, consider refactoring it.",
+      "kind": "exception asked for",
+      "messages": [
+        "This class has too many methods, consider refactoring it."
+      ],
+      "where": "org.apache.commons.cli.Option:751"
+    },
+    {
+      "claim": "More than ten of its methods other than getters and setters are published in 1.4: hasLongOpt, hasArg, hasArgs, hasArgName, hasOptionalArg, hasValueSeparator, addValue, toString, equals, hashCode, clone and two builder methods.",
+      "id": "E30",
+      "key": "pmd:TooManyMethods org.apache.commons.cli.Option: This class has too many methods, consider refactoring it.",
+      "kind": "exception asked for",
+      "messages": [
+        "This class has too many methods, consider refactoring it."
+      ],
+      "where": "org.apache.commons.cli.Option:43"
+    },
+    {
+      "claim": "The deprecated published builder has 17 public static methods in 1.4 that the rule counts: three create, two hasArg, two hasArgs, hasOptionalArg, two hasOptionalArgs and seven with... methods.",
+      "id": "E31",
+      "key": "pmd:TooManyMethods org.apache.commons.cli.OptionBuilder: This class has too many methods, consider refactoring it.",
+      "kind": "exception asked for",
+      "messages": [
+        "This class has too many methods, consider refactoring it."
+      ],
+      "where": "org.apache.commons.cli.OptionBuilder:33"
+    },
+    {
+      "claim": "The rule allows ten methods whose names do not start with get, set or is. 1.4 publishes exactly ten: four addOption, addRequiredOption, addOptionGroup, hasOption, hasLongOption, hasShortOption and toString. An eleventh, helpOptions, is package-private, but 1.4's own test suite, in the same package, calls options.helpOptions() (OptionsTest, line 102), so without it, or under another name, that suite does not compile. These eleven alone already break the rule. forgetSelections and forgetValues are new and could go elsewhere, but the finding would stay.",
+      "id": "E32",
+      "key": "pmd:TooManyMethods org.apache.commons.cli.Options: This class has too many methods, consider refactoring it.",
+      "kind": "exception asked for",
+      "messages": [
+        "This class has too many methods, consider refactoring it."
+      ],
+      "where": "org.apache.commons.cli.Options:45"
+    },
+    {
+      "claim": "The maps are LinkedHashMaps because the order of adding is visible in 1.4: in getOptions, getNames, toString, the options shown for a shortened name, and help without a comparator. ConcurrentHashMap has no such order and refuses the null key of an option without names. Neither class is documented as safe for several threads.",
+      "id": "E33",
+      "key": "pmd:UseConcurrentHashMap org.apache.commons.cli.OptionGroup: If you run in Java# or newer and have concurrent access, you should use the ConcurrentHashMap implementation",
+      "kind": "exception asked for",
+      "messages": [
+        "If you run in Java5 or newer and have concurrent access, you should use the ConcurrentHashMap implementation"
+      ],
+      "where": "org.apache.commons.cli.OptionGroup:36"
+    },
+    {
+      "claim": "The maps are LinkedHashMaps because the order of adding is visible in 1.4: in getOptions, getNames, toString, the options shown for a shortened name, and help without a comparator. ConcurrentHashMap has no such order and refuses the null key of an option without names. Neither class is documented as safe for several threads.",
+      "id": "E34",
+      "key": "pmd:UseConcurrentHashMap org.apache.commons.cli.Options: If you run in Java# or newer and have concurrent access, you should use the ConcurrentHashMap implementation",
+      "kind": "exception asked for",
+      "messages": [
+        "If you run in Java5 or newer and have concurrent access, you should use the ConcurrentHashMap implementation"
+      ],
+      "where": "org.apache.commons.cli.Options:51, org.apache.commons.cli.Options:54, org.apache.commons.cli.Options:60"
+    },
+    {
+      "claim": "new PrintWriter(System.out) is what 1.4 does. Naming Charset.defaultCharset() instead does change the bytes: since Java 18 this constructor takes the charset of System.out itself. Measured on Java 25 with -Dstdout.encoding=ISO-8859-1, printing an e-acute: this code writes e9, the version that names the default charset writes c3a9. PrintStream.charset(), which could be named, exists only since Java 18, and the library is compiled for Java 8.",
+      "id": "E35",
+      "key": "spotbugs:DM_DEFAULT_ENCODING org.apache.commons.cli.HelpFormatter#printHelp: Found reliance on default encoding in org.apache.commons.cli.HelpFormatter.printHelp(int, String, String, Options, String, boolean): new java.io.PrintWriter(OutputStream)",
+      "kind": "exception asked for",
+      "messages": [
+        "Found reliance on default encoding in org.apache.commons.cli.HelpFormatter.printHelp(int, String, String, Options, String, boolean): new java.io.PrintWriter(OutputStream)"
+      ],
+      "where": "org.apache.commons.cli.HelpFormatter:485"
+    },
+    {
+      "claim": "getOption returns the very object the exception was made with in 1.4; a caller compares it with == or changes it. A copy would be another object.",
+      "id": "E36",
+      "key": "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.AlreadySelectedException#getOption: org.apache.commons.cli.AlreadySelectedException.getOption() may expose internal representation by returning AlreadySelectedException.option",
+      "kind": "exception asked for",
+      "messages": [
+        "org.apache.commons.cli.AlreadySelectedException.getOption() may expose internal representation by returning AlreadySelectedException.option"
+      ],
+      "where": "org.apache.commons.cli.AlreadySelectedException:83"
+    },
+    {
+      "claim": "getOptionGroup returns the very object the exception was made with in 1.4; a caller compares it with == or changes it. A copy would be another object.",
+      "id": "E37",
+      "key": "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.AlreadySelectedException#getOptionGroup: org.apache.commons.cli.AlreadySelectedException.getOptionGroup() may expose internal representation by returning AlreadySelectedException.group",
+      "kind": "exception asked for",
+      "messages": [
+        "org.apache.commons.cli.AlreadySelectedException.getOptionGroup() may expose internal representation by returning AlreadySelectedException.group"
+      ],
+      "where": "org.apache.commons.cli.AlreadySelectedException:72"
+    },
+    {
+      "claim": "getMatchingOptions returns the very object the exception was made with in 1.4; a caller compares it with == or changes it. A copy would be another object.",
+      "id": "E38",
+      "key": "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.AmbiguousOptionException#getMatchingOptions: org.apache.commons.cli.AmbiguousOptionException.getMatchingOptions() may expose internal representation by returning AmbiguousOptionException.matchingOptions",
+      "kind": "exception asked for",
+      "messages": [
+        "org.apache.commons.cli.AmbiguousOptionException.getMatchingOptions() may expose internal representation by returning AmbiguousOptionException.matchingOptions"
+      ],
+      "where": "org.apache.commons.cli.AmbiguousOptionException:55"
+    },
+    {
+      "claim": "build returns the CommandLine that later calls of addArg and addOption on the same published builder still add to, as in 1.4.",
+      "id": "E39",
+      "key": "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.CommandLine#Builder.build: org.apache.commons.cli.CommandLine$Builder.build() may expose internal representation by returning CommandLine$Builder.commandLine",
+      "kind": "exception asked for",
+      "messages": [
+        "org.apache.commons.cli.CommandLine$Builder.build() may expose internal representation by returning CommandLine$Builder.commandLine"
+      ],
+      "where": "org.apache.commons.cli.CommandLine:378"
+    },
+    {
+      "claim": "getArgList returns the command line's own list in 1.4: a caller that changes it changes what getArgs returns. A copy or a read-only view would end that.",
+      "id": "E40",
+      "key": "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.CommandLine#getArgList: org.apache.commons.cli.CommandLine.getArgList() may expose internal representation by returning CommandLine.args",
+      "kind": "exception asked for",
+      "messages": [
+        "org.apache.commons.cli.CommandLine.getArgList() may expose internal representation by returning CommandLine.args"
+      ],
+      "where": "org.apache.commons.cli.CommandLine:288"
+    },
+    {
+      "claim": "cmd is a protected field in 1.4: a subclass that overrides a protected step, or runs code after super.parse, works on the very CommandLine that parse returns.",
+      "id": "E41",
+      "key": "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.DefaultParser#parse: org.apache.commons.cli.DefaultParser.parse(Options, String[], Properties, boolean) may expose internal representation by returning DefaultParser.cmd",
+      "kind": "exception asked for",
+      "messages": [
+        "org.apache.commons.cli.DefaultParser.parse(Options, String[], Properties, boolean) may expose internal representation by returning DefaultParser.cmd"
+      ],
+      "where": "org.apache.commons.cli.DefaultParser:149"
+    },
+    {
+      "claim": "getOption returns the very object the exception was made with in 1.4; a caller compares it with == or changes it. A copy would be another object.",
+      "id": "E42",
+      "key": "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.MissingArgumentException#getOption: org.apache.commons.cli.MissingArgumentException.getOption() may expose internal representation by returning MissingArgumentException.option",
+      "kind": "exception asked for",
+      "messages": [
+        "org.apache.commons.cli.MissingArgumentException.getOption() may expose internal representation by returning MissingArgumentException.option"
+      ],
+      "where": "org.apache.commons.cli.MissingArgumentException:67"
+    },
+    {
+      "claim": "getMissingOptions returns the very object the exception was made with in 1.4; a caller compares it with == or changes it. A copy would be another object.",
+      "id": "E43",
+      "key": "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.MissingOptionException#getMissingOptions: org.apache.commons.cli.MissingOptionException.getMissingOptions() may expose internal representation by returning MissingOptionException.missingOptions",
+      "kind": "exception asked for",
+      "messages": [
+        "org.apache.commons.cli.MissingOptionException.getMissingOptions() may expose internal representation by returning MissingOptionException.missingOptions"
+      ],
+      "where": "org.apache.commons.cli.MissingOptionException:69"
+    },
+    {
+      "claim": "getValuesList returns the option's own list in 1.4: a caller that changes it changes what getValue and getValues return. A copy or a read-only view would end that.",
+      "id": "E44",
+      "key": "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.Option#getValuesList: org.apache.commons.cli.Option.getValuesList() may expose internal representation by returning Option.values",
+      "kind": "exception asked for",
+      "messages": [
+        "org.apache.commons.cli.Option.getValuesList() may expose internal representation by returning Option.values"
+      ],
+      "where": "org.apache.commons.cli.Option:560"
+    },
+    {
+      "claim": "cmd is a protected field in 1.4: a subclass that overrides a protected step, or runs code after super.parse, works on the very CommandLine that parse returns.",
+      "id": "E45",
+      "key": "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.Parser#parse: org.apache.commons.cli.Parser.parse(Options, String[], Properties, boolean) may expose internal representation by returning Parser.cmd",
+      "kind": "exception asked for",
+      "messages": [
+        "org.apache.commons.cli.Parser.parse(Options, String[], Properties, boolean) may expose internal representation by returning Parser.cmd"
+      ],
+      "where": "org.apache.commons.cli.Parser:199"
+    },
+    {
+      "claim": "The published constructor of AlreadySelectedException keeps the very object it is given, and the published getter returns that object: a caller compares it with == or sees later changes to it. A copy would be another object.",
+      "id": "E46",
+      "key": "spotbugs:EI_EXPOSE_REP2 org.apache.commons.cli.AlreadySelectedException#<init>: new org.apache.commons.cli.AlreadySelectedException(OptionGroup, Option) may expose internal representation by storing an externally mutable object into AlreadySelectedException.group",
+      "kind": "exception asked for",
+      "messages": [
+        "new org.apache.commons.cli.AlreadySelectedException(OptionGroup, Option) may expose internal representation by storing an externally mutable object into AlreadySelectedException.group"
+      ],
+      "where": "org.apache.commons.cli.AlreadySelectedException:60"
+    },
+    {
+      "claim": "The published constructor of AlreadySelectedException keeps the very object it is given, and the published getter returns that object: a caller compares it with == or sees later changes to it. A copy would be another object.",
+      "id": "E47",
+      "key": "spotbugs:EI_EXPOSE_REP2 org.apache.commons.cli.AlreadySelectedException#<init>: new org.apache.commons.cli.AlreadySelectedException(OptionGroup, Option) may expose internal representation by storing an externally mutable object into AlreadySelectedException.option",
+      "kind": "exception asked for",
+      "messages": [
+        "new org.apache.commons.cli.AlreadySelectedException(OptionGroup, Option) may expose internal representation by storing an externally mutable object into AlreadySelectedException.option"
+      ],
+      "where": "org.apache.commons.cli.AlreadySelectedException:61"
+    },
+    {
+      "claim": "The published constructor of AmbiguousOptionException keeps the very object it is given, and the published getter returns that object: a caller compares it with == or sees later changes to it. A copy would be another object.",
+      "id": "E48",
+      "key": "spotbugs:EI_EXPOSE_REP2 org.apache.commons.cli.AmbiguousOptionException#<init>: new org.apache.commons.cli.AmbiguousOptionException(String, Collection) may expose internal representation by storing an externally mutable object into AmbiguousOptionException.matchingOptions",
+      "kind": "exception asked for",
+      "messages": [
+        "new org.apache.commons.cli.AmbiguousOptionException(String, Collection) may expose internal representation by storing an externally mutable object into AmbiguousOptionException.matchingOptions"
+      ],
+      "where": "org.apache.commons.cli.AmbiguousOptionException:46"
+    },
+    {
+      "claim": "The published constructor of MissingArgumentException keeps the very object it is given, and the published getter returns that object: a caller compares it with == or sees later changes to it. A copy would be another object.",
+      "id": "E49",
+      "key": "spotbugs:EI_EXPOSE_REP2 org.apache.commons.cli.MissingArgumentException#<init>: new org.apache.commons.cli.MissingArgumentException(Option) may expose internal representation by storing an externally mutable object into MissingArgumentException.option",
+      "kind": "exception asked for",
+      "messages": [
+        "new org.apache.commons.cli.MissingArgumentException(Option) may expose internal representation by storing an externally mutable object into MissingArgumentException.option"
+      ],
+      "where": "org.apache.commons.cli.MissingArgumentException:55"
+    },
+    {
+      "claim": "The published constructor of MissingOptionException keeps the very object it is given, and the published getter returns that object: a caller compares it with == or sees later changes to it. A copy would be another object.",
+      "id": "E50",
+      "key": "spotbugs:EI_EXPOSE_REP2 org.apache.commons.cli.MissingOptionException#<init>: new org.apache.commons.cli.MissingOptionException(List) may expose internal representation by storing an externally mutable object into MissingOptionException.missingOptions",
+      "kind": "exception asked for",
+      "messages": [
+        "new org.apache.commons.cli.MissingOptionException(List) may expose internal representation by storing an externally mutable object into MissingOptionException.missingOptions"
+      ],
+      "where": "org.apache.commons.cli.MissingOptionException:57"
+    },
+    {
+      "claim": "defaultArgName is a public field of HelpFormatter in 1.4 and its published setter sets it. Callers use both, so it can be neither private nor final.",
+      "id": "E51",
+      "key": "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultArgName is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.",
+      "kind": "exception asked for",
+      "messages": [
+        "Primitive field org.apache.commons.cli.HelpFormatter.defaultArgName is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility."
+      ],
+      "where": "org.apache.commons.cli.HelpFormatter:172"
+    },
+    {
+      "claim": "defaultDescPad is a public field of HelpFormatter in 1.4 and its published setter sets it. Callers use both, so it can be neither private nor final.",
+      "id": "E52",
+      "key": "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultDescPad is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.",
+      "kind": "exception asked for",
+      "messages": [
+        "Primitive field org.apache.commons.cli.HelpFormatter.defaultDescPad is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility."
+      ],
+      "where": "org.apache.commons.cli.HelpFormatter:127"
+    },
+    {
+      "claim": "defaultLeftPad is a public field of HelpFormatter in 1.4 and its published setter sets it. Callers use both, so it can be neither private nor final.",
+      "id": "E53",
+      "key": "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultLeftPad is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.",
+      "kind": "exception asked for",
+      "messages": [
+        "Primitive field org.apache.commons.cli.HelpFormatter.defaultLeftPad is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility."
+      ],
+      "where": "org.apache.commons.cli.HelpFormatter:117"
+    },
+    {
+      "claim": "defaultLongOptPrefix is a public field of HelpFormatter in 1.4 and its published setter sets it. Callers use both, so it can be neither private nor final.",
+      "id": "E54",
+      "key": "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultLongOptPrefix is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.",
+      "kind": "exception asked for",
+      "messages": [
+        "Primitive field org.apache.commons.cli.HelpFormatter.defaultLongOptPrefix is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility."
+      ],
+      "where": "org.apache.commons.cli.HelpFormatter:163"
+    },
+    {
+      "claim": "defaultNewLine is a public field of HelpFormatter in 1.4 and its published setter sets it. Callers use both, so it can be neither private nor final.",
+      "id": "E55",
+      "key": "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultNewLine is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.",
+      "kind": "exception asked for",
+      "messages": [
+        "Primitive field org.apache.commons.cli.HelpFormatter.defaultNewLine is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility."
+      ],
+      "where": "org.apache.commons.cli.HelpFormatter:146"
+    },
+    {
+      "claim": "defaultOptPrefix is a public field of HelpFormatter in 1.4 and its published setter sets it. Callers use both, so it can be neither private nor final.",
+      "id": "E56",
+      "key": "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultOptPrefix is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.",
+      "kind": "exception asked for",
+      "messages": [
+        "Primitive field org.apache.commons.cli.HelpFormatter.defaultOptPrefix is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility."
+      ],
+      "where": "org.apache.commons.cli.HelpFormatter:154"
+    },
+    {
+      "claim": "defaultSyntaxPrefix is a public field of HelpFormatter in 1.4 and its published setter sets it. Callers use both, so it can be neither private nor final.",
+      "id": "E57",
+      "key": "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultSyntaxPrefix is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.",
+      "kind": "exception asked for",
+      "messages": [
+        "Primitive field org.apache.commons.cli.HelpFormatter.defaultSyntaxPrefix is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility."
+      ],
+      "where": "org.apache.commons.cli.HelpFormatter:136"
+    },
+    {
+      "claim": "defaultWidth is a public field of HelpFormatter in 1.4 and its published setter sets it. Callers use both, so it can be neither private nor final.",
+      "id": "E58",
+      "key": "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultWidth is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.",
+      "kind": "exception asked for",
+      "messages": [
+        "Primitive field org.apache.commons.cli.HelpFormatter.defaultWidth is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility."
+      ],
+      "where": "org.apache.commons.cli.HelpFormatter:108"
+    },
+    {
+      "claim": "The field is protected and null before the first parse in 1.4, which a subclass can see. parse sets it before any method here reads it. Setting it in a constructor would change what a subclass sees.",
+      "id": "E59",
+      "key": "spotbugs:UWF_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR org.apache.commons.cli.Parser#lambda$processProperties$0: Parser.cmd not initialized in constructor and dereferenced in org.apache.commons.cli.Parser.lambda$processProperties$#(PendingOptions, Option, String)",
+      "kind": "exception asked for",
+      "messages": [
+        "Parser.cmd not initialized in constructor and dereferenced in org.apache.commons.cli.Parser.lambda$processProperties$0(PendingOptions, Option, String)"
+      ],
+      "where": "org.apache.commons.cli.Parser:245"
+    },
+    {
+      "claim": "The field is protected and null before the first parse in 1.4, which a subclass can see. parse sets it before any method here reads it. Setting it in a constructor would change what a subclass sees.",
+      "id": "E60",
+      "key": "spotbugs:UWF_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR org.apache.commons.cli.Parser#processOption: Parser.cmd not initialized in constructor and dereferenced in org.apache.commons.cli.Parser.processOption(String, ListIterator)",
+      "kind": "exception asked for",
+      "messages": [
+        "Parser.cmd not initialized in constructor and dereferenced in org.apache.commons.cli.Parser.processOption(String, ListIterator)"
+      ],
+      "where": "org.apache.commons.cli.Parser:317"
+    }
+  ],
+  "models": {
+    "review": [
+      "claude-fable-5-2",
+      "claude-fable-5-2",
+      "claude-fable-5-2"
+    ],
+    "vote": [
+      "claude-fable-5-2",
+      "claude-fable-5-2",
+      "claude-fable-5-2"
+    ]
+  },
+  "out_of_scope": 1,
+  "reviewer": "claude",
+  "reviews": [
+    {
+      "findings": [
+        {
+          "forced": false,
+          "problem": "isValueNext() is documented as 'true if the last option takes one' but scans all options with anyMatch; it is correct only because the constructor loop (line 46) stops at the first option with an argument, and it is re-evaluated on every loop iteration. Ask the last option directly, or record the fact once in the constructor.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/Cluster.java:83"
+        },
+        {
+          "forced": false,
+          "problem": "'cluster.getTokens().isEmpty()' builds a list of strings just to ask whether any option matched; PosixParser.java:264 does the same. Cluster should offer a direct query (e.g. isEmpty()) instead of making callers go through a derived representation.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/DefaultParser.java:281"
+        },
+        {
+          "forced": false,
+          "problem": "The field 'shortOpts' holds every option by key, including long-only options under their long name, as its own comment admits. The name is misleading for a private field that can be renamed freely (e.g. optionsByKey).",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/Options.java:51"
+        },
+        {
+          "forced": false,
+          "problem": "setCurrentOption is a private method that only assigns the field, while the same class reads and tests currentOption directly (lines 199, 225, 287, 318). It adds indirection without hiding anything; assign the field.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/DefaultParser.java:233"
+        },
+        {
+          "forced": false,
+          "problem": "acceptsProperty() repeats the 'more than one value or unlimited' rule of hasArgs() (line 366), differing only in reading getArgs() rather than the field. Preserving behaviour for subclasses that override getArgs() forces two entry points, but the rule itself could be one private helper taking the count.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/Option.java:676"
+        },
+        {
+          "forced": false,
+          "problem": "addSingleHyphen reassigns a local 'token', tests options.hasOption twice (lines 203 and 214) and has an early return in the middle, so the three cases (exact name, shortened long name, burst) are hard to see. The 'stop' flag is also passed through every Flattening method although it is constant for one flatten call.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/PosixParser.java:200"
+        },
+        {
+          "forced": false,
+          "problem": "The message \"Unrecognized option: \" + token is built here and again at Parser.java:309. One package-private factory for this exception would keep the wording in one place.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/DefaultParser.java:248"
+        },
+        {
+          "forced": false,
+          "problem": "The pair 'rest = padding + ....trim(); pos = nextWrapPos(rest, width, indent)' is written before the loop and again inside it (lines 793-794). A loop shaped around a single 'next line' step would state it once.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/HelpFormatter.java:788"
+        },
+        {
+          "forced": false,
+          "problem": "renderOptions builds a 'columns' list in one loop and then walks it with a manual iterator in step with optList in a second loop. Iterating by index, or over small row objects, would remove the implicit pairing of two lists.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/HelpFormatter.java:731"
+        },
+        {
+          "forced": false,
+          "problem": "The constant code-to-type table is built in a ConcurrentHashMap and then wrapped unmodifiable; it is never written after class initialisation, so the concurrent map suggests a need that does not exist. A plain HashMap is the honest choice.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/PatternOptionBuilder.java:96"
+        },
+        {
+          "forced": true,
+          "problem": "getPending() creates a new PendingOptions on every call (three to four times per option), and Parser.java:221 does the same. It is the consequence of parse state living in protected fields and overridable accessors that subclasses may replace, so the helper cannot be held for the length of a parse.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/DefaultParser.java:158"
+        },
+        {
+          "forced": false,
+          "problem": "applyDefaults takes the whole CommandLine only to ask hasOption(name), and hands the differing step back through a one-off DefaultTarget callback whose two implementations (DefaultParser.java:140, Parser.java:238) differ in subtle ways (clone or not, when the default is added). The split between what the helper decides and what the callback decides is not obvious; returning the selected option/value pairs for the caller to loop over would be plainer.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/PendingOptions.java:113"
+        }
+      ],
+      "scores": {
+        "changeability": {
+          "evidence": "Likely changes stay local: a new token form goes in Token.java:85-108, a change to how help writes an option in OptionSyntax.java:64-145, a new pattern code in PatternOptionBuilder.java:97-105, a change to required/group rules in PendingOptions.java:73-102. Weak spots: the two near-identical value-count predicates (Option.java:368, 679) and the overlapping family hasArg/acceptsArg/canTakeValue/requiresArg (Option.java:285, 473, 665, 698) must be kept consistent by hand; the stop flag is threaded through five Flattening methods (PosixParser.java:146-261).",
+          "score": 4
+        },
+        "cohesion": {
+          "evidence": "Parsing is split into focused package-private classes: Token.java:27 (reading one token), Cluster.java:29 (bundled short options), Match.java:24, PendingOptions.java:32 (required/group/default bookkeeping), OptionSyntax.java:28 (how help writes one option). HelpFormatter.java:72 still holds settings, usage, table and text wrapping in one class, but its protected overridable hooks (HelpFormatter.java:775, 852, 897, 911) force that. Option.java:437-495 mixes declaration with per-parse values, also forced by the API.",
+          "score": 4
+        },
+        "coupling": {
+          "evidence": "Dependencies run one way: parsers -> Token/Cluster/PendingOptions -> Options/Option -> Util (DefaultParser.java:196, 270; Parser.java:223; PosixParser.java:263). No cycles among the helpers. Reservations: PendingOptions.java:113 takes a whole CommandLine only to call hasOption, and PendingOptions.java:38 mutates a list the parser owns (forced by the protected fields/accessors at DefaultParser.java:55 and Parser.java:70).",
+          "score": 4
+        },
+        "encapsulation": {
+          "evidence": "Helpers are package-private and final with private final state (Token.java:36-45, Match.java:27-30, OptionSyntax.java:31-40); Options keeps its maps private and final (Options.java:51-60). Reservations: Cluster exposes no 'matched nothing' query so callers build a token list to test emptiness (DefaultParser.java:281, PosixParser.java:264); PendingOptions is rebuilt on every call as a stateless view (DefaultParser.java:158-161, Parser.java:221-224), which the protected state forces; Option.java:558 and CommandLine.java:288 hand out their internal lists, forced by the public API.",
+          "score": 4
+        },
+        "one_place": {
+          "evidence": "Shared knowledge is mostly single-sourced: required/group bookkeeping and the properties filter in PendingOptions.java:73-131, cluster reading in Cluster.java:43 used by both DefaultParser.java:270 and PosixParser.java:263, hyphen constants in Util.java:31-37. Remaining repeats: the 'several values' rule at Option.java:368 and Option.java:679, the message \"Unrecognized option: \" at DefaultParser.java:248 and Parser.java:309, and the re-indent-and-wrap pair at HelpFormatter.java:788-789 and 793-794.",
+          "score": 4
+        },
+        "simplicity": {
+          "evidence": "Most methods are short and flat (DefaultParser.java:168-216, GnuParser.java:53-108, Token.java:85-108). Real reservations: Cluster.java:83-86 is documented as 'the last option takes one' but is an anyMatch over all options that is only right because of the constructor loop's stop condition at Cluster.java:46; Options.java:51 names the map of all options 'shortOpts'; DefaultParser.java:233-236 is a private setter that only assigns a field; PosixParser.java:200-223 reassigns 'token' and checks hasOption twice; HelpFormatter.java:721-738 walks two parallel lists with a hand-held iterator; PatternOptionBuilder.java:96 uses a ConcurrentHashMap for a constant table.",
+          "score": 3
+        }
+      }
+    },
+    {
+      "findings": [
+        {
+          "forced": false,
+          "problem": "The private map `shortOpts` holds every option by key, including options that have only a long name, as its own comment admits. The name is misleading at each use (`hasShortOption`, `helpOptions`, `forgetValues`); rename it to something like `optionsByKey`.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/Options.java:51"
+        },
+        {
+          "forced": false,
+          "problem": "`currentOption.addValueForProcessing(rest)` only works because the preceding `addOption(match)` loop happened to leave the cluster's last option as `currentOption`. That hidden temporal dependency between `Cluster.isValueNext()` and `Match.isValueSeparate()` should be made explicit, e.g. by taking the option from the cluster or from `addOption`'s return value.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/DefaultParser.java:287"
+        },
+        {
+          "forced": false,
+          "problem": "`cluster.getTokens().isEmpty()` builds a list of strings just to ask whether any option matched, and `PosixParser.java:264` does the same. Cluster should expose that query directly.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/DefaultParser.java:281"
+        },
+        {
+          "forced": false,
+          "problem": "`setCurrentOption` is a private setter that does nothing but assign the field, while the same class reads `currentOption` directly. It is needless indirection.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/DefaultParser.java:233"
+        },
+        {
+          "forced": false,
+          "problem": "`addSingleHyphen` has tangled flow: a reassigned local `token`, an early return from inside a nested `if`, and `options.hasOption` evaluated twice for the same question (lines 203 and 214). Resolve the option once and then branch on it.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/PosixParser.java:200"
+        },
+        {
+          "forced": false,
+          "problem": "The loop-exit condition mixes `||` and `&&` without parentheses across three unrelated reasons (null token, token is an option, option is full). Extract a named predicate or at least parenthesise it.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/Parser.java:281"
+        },
+        {
+          "forced": false,
+          "problem": "`acceptsProperty` restates the 'more than one or unlimited' rule already in `hasArgs` (line 368), differing only in reading `getArgs()` instead of the field. Put the rule in one private helper that takes the count.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/Option.java:676"
+        },
+        {
+          "forced": false,
+          "problem": "The `\"Unrecognized option: \" + token` message is assembled here and again at `DefaultParser.java:248`. A single package-private factory would keep the wording in one place.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/Parser.java:309"
+        },
+        {
+          "forced": false,
+          "problem": "`renderOptions` builds a `columns` list in one loop and then re-walks `optList` in a second loop with a manual iterator over `columns` to keep the two in step. Iterating by index, or pairing each column with its description, would remove the parallel-list bookkeeping.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/HelpFormatter.java:721"
+        },
+        {
+          "forced": false,
+          "problem": "A `ConcurrentHashMap` is filled once in a static initialiser and immediately wrapped as unmodifiable. The concurrency type suggests mutation that never happens; a plain `HashMap` says what is meant.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/PatternOptionBuilder.java:96"
+        },
+        {
+          "forced": false,
+          "problem": "`applyDefaults` and `isYes` put the properties-default policy (which values switch a flag on, the group-selected check) into a class whose stated job is tracking required options not yet given. It is a second reason to change and would sit better in its own small collaborator.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/PendingOptions.java:113"
+        },
+        {
+          "forced": true,
+          "problem": "The parser keeps a mutable `current` Flattening, seeded with a dummy `new Options()`, only so the protected `burstToken` can reach the flattening in progress. The hidden per-parse state and the inner/outer round trip exist solely because of that protected hook.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/PosixParser.java:34"
+        }
+      ],
+      "scores": {
+        "changeability": {
+          "evidence": "A new token form is a change in Token.java:85-108, a new help layout in OptionSyntax.java:64-116, a change to required/group rules in PendingOptions.java:73-102. Stop-at-non-option handling stays spread over Parser.java:181-194, GnuParser.java:59-71, PosixParser.java:244-252 and DefaultParser.java:244-252, largely inherent in the fixed two-pass flatten API.",
+          "score": 4
+        },
+        "cohesion": {
+          "evidence": "Token reading (Token.java:27), short-option clusters (Cluster.java:29), required/default bookkeeping (PendingOptions.java:32) and option rendering (OptionSyntax.java:28) each have their own class. Reservations: PendingOptions also owns the properties 'yes/true/1' rule (PendingOptions.java:113-154), and HelpFormatter still holds settings, wrapping and table layout (HelpFormatter.java:714-888), the latter kept there by its protected API.",
+          "score": 4
+        },
+        "coupling": {
+          "evidence": "Dependencies run parser -> Token/Cluster/Match/PendingOptions -> Options/Option -> Util, with no cycles among the helpers (DefaultParser.java:196-215, Parser.java:221-224). The PosixParser <-> Flattening round trip (PosixParser.java:108-111, 208) is forced by the protected burstToken. DefaultParser.java:287 depends on a side effect of addOption having set currentOption.",
+          "score": 4
+        },
+        "encapsulation": {
+          "evidence": "Helpers are package-private and final with private final state (Match.java:24-30, Token.java:36-45, Cluster.java:32-35). Reservations: Options.java:51 keeps all options in a field called shortOpts; Cluster offers no 'matched nothing' query, so callers build the token list to test emptiness (DefaultParser.java:281, PosixParser.java:264); PendingOptions mutates a list it does not own (PendingOptions.java:38, 77), which the protected parser fields force.",
+          "score": 4
+        },
+        "one_place": {
+          "evidence": "Cluster is shared by DefaultParser.java:270 and PosixParser.java:263; PendingOptions by both parser families; the hyphenated name by OptionSyntax.java:91 and OptionGroup.java:136. Leftovers: the 'several values' rule at Option.java:368 and Option.java:679, the 'Unrecognized option: ' message at Parser.java:309 and DefaultParser.java:248, and the name/values split at Token.java:58-59 and PosixParser.java:179-188.",
+          "score": 4
+        },
+        "simplicity": {
+          "evidence": "Most methods are short with straight flow (DefaultParser.java:168-216, Token.java:85-108, GnuParser.java:87-108). Reservations: PosixParser.java:200-223 reassigns the token and looks it up twice; Parser.java:281-282 has an unparenthesised mixed &&/|| condition; HelpFormatter.java:721-738 walks two parallel lists with an iterator; DefaultParser.java:233-236 is a private setter that only assigns a field.",
+          "score": 4
+        }
+      }
+    },
+    {
+      "findings": [
+        {
+          "forced": false,
+          "problem": "addSingleHyphen reassigns `token`, returns early from inside a nested if, and then re-tests hasOption; the final else branch is only reachable for a two-character non-option, which the code does not make visible. Split into explicit cases (exact name, shortened long name, cluster, unknown short).",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/PosixParser.java:200"
+        },
+        {
+          "forced": false,
+          "problem": "acceptsProperty repeats the 'more than one or UNLIMITED_VALUES' rule of hasArgs (line 368), differing only in reading getArgs() instead of the field. One private predicate taking the count would state the rule once and keep both sources.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/Option.java:676"
+        },
+        {
+          "forced": false,
+          "problem": "handleConcatenatedOptions calls cluster.getTokens().isEmpty(), building a list of strings only to ask whether any option matched, and at line 287 relies on currentOption having been set as a side effect of addOption, which holds only because Cluster.isValueNext and Match.isValueSeparate happen to agree. Cluster should expose 'matched nothing' directly and the value should go to an option obtained explicitly.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/DefaultParser.java:281"
+        },
+        {
+          "forced": false,
+          "problem": "isValueNext is documented as 'true if the last option takes one' but is implemented as anyMatch over all options. It is correct only through the constructor loop's invariant, which it is also used to terminate (line 46); test the last element or keep a flag.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/Cluster.java:83"
+        },
+        {
+          "forced": false,
+          "problem": "setCurrentOption is a private one-line setter for a field the class otherwise reads and writes directly, adding indirection without a guard. The call at line 145 inside the defaults callback has no effect on the rest of the parse.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/DefaultParser.java:233"
+        },
+        {
+          "forced": false,
+          "problem": "isOptionLike restates, with different rules, what makes a token an option alongside match() (lines 85-108). A new option form must be added in both places, and only a Javadoc note says they are meant to differ.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/Token.java:203"
+        },
+        {
+          "forced": false,
+          "problem": "The private map shortOpts holds every option by key, including options that only have a long name, as its own comment admits. The name misleads readers of hasShortOption (line 312) and helpOptions (line 215); rename it (e.g. optionsByKey).",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/Options.java:51"
+        },
+        {
+          "forced": false,
+          "problem": "The 'Unrecognized option: ' + token message and exception construction are written again in Parser.java:309. A single package-private factory would keep the wording in one place.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/DefaultParser.java:248"
+        },
+        {
+          "forced": false,
+          "problem": "renderOptions builds a `columns` list parallel to optList and then walks both with a separate iterator. Pairing each option with its column in one structure would remove the positional coupling; renderWrappedText likewise repeats its loop step at lines 788-789 and 793-794.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/HelpFormatter.java:721"
+        },
+        {
+          "forced": false,
+          "problem": "A ConcurrentHashMap is built in a static initializer and immediately wrapped as unmodifiable. Concurrency support is pointless for a constant table and suggests mutation that never happens; a plain map suffices.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/PatternOptionBuilder.java:96"
+        },
+        {
+          "forced": true,
+          "problem": "PendingOptions owns no state: it is re-created on every use (DefaultParser.java:158, Parser.java:221) as a view that mutates the parser's list and the Options' groups, and its two callers pass near-identical callbacks to applyDefaults. Subclass-visible state (protected expectedOpts, overridable getOptions/getRequiredOptions) and the differing default behaviour of the two parsers prevent it from owning the list.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/PendingOptions.java:46"
+        },
+        {
+          "forced": true,
+          "problem": "HelpFormatter combines formatter settings, usage/table layout and the word-wrapping algorithm in one class. The wrapping cannot move to a collaborator because renderWrappedText, findWrapPos, createPadding and rtrim are protected override points.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/HelpFormatter.java:775"
+        },
+        {
+          "forced": true,
+          "problem": "Option holds both the declaration and the values of one parse, so parsers must clone declared options (PendingOptions.java:61) and clear them between parses (Options.java:341). The public getValue/getValues/getValuesList and clone API fix this.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/Option.java:82"
+        },
+        {
+          "forced": true,
+          "problem": "The field is initialised with a throwaway Flattening over empty Options only so that the protected burstToken can be called outside flatten, and `stop` is threaded through every Flattening method instead of being its state. The protected burstToken(String, boolean) signature dictates both.",
+          "severity": "SHOULD",
+          "where": "org/apache/commons/cli/PosixParser.java:34"
+        }
+      ],
+      "scores": {
+        "changeability": {
+          "evidence": "A new token form is local to Token.java:85-108 (plus isOptionLike at Token.java:203); help layout of one option is local to OptionSyntax.java:64-145; required/group/default rules are local to PendingOptions.java:73-131; a new pattern code is one line at PatternOptionBuilder.java:96-105. Weak spots: the two default-applying lambdas at DefaultParser.java:140-146 and Parser.java:238-247 must be kept in step, and a change to the hyphen convention touches Util.java:54, Token.java:118 and Cluster.java:74.",
+          "score": 4
+        },
+        "cohesion": {
+          "evidence": "Parsing is split into focused package-private classes: Token.java:27 (reading one token), Cluster.java:29 (bundled short options), Match.java:24, PendingOptions.java:32 (required/group bookkeeping), OptionSyntax.java:28 (how help writes one option). Remaining mixes are forced by the published API: HelpFormatter.java:72 holds settings, layout and word wrapping behind protected hooks (HelpFormatter.java:775, 852); Option.java:82 keeps parse-time values next to the declaration.",
+          "score": 4
+        },
+        "coupling": {
+          "evidence": "Dependencies run one way: parsers -> Token/Cluster/PendingOptions -> Options/Option -> Util, and HelpFormatter -> OptionSyntax -> Option, with no cycles among the helpers. Reservations: PendingOptions.java:46 mutates a list owned by the parser and group state owned by Options (PendingOptions.java:87), which the protected fields at DefaultParser.java:55 and Parser.java:70 force; DefaultParser.java:287 depends on addOption having set currentOption as a side effect.",
+          "score": 4
+        },
+        "encapsulation": {
+          "evidence": "Helpers are package-private, final, and immutable or nearly so (Token.java:36-45, Match.java:27-30, OptionSyntax.java:31-40); Parser hides its fields behind accessors (Parser.java:39-42). Exposed internals are API-forced: Option.java:558 and CommandLine.java:286 return live lists, DefaultParser.java:33-55 has protected mutable parse state, HelpFormatter.java:109-173 has public fields. PosixParser.java:34 needs a dummy Flattening only because burstToken is protected.",
+          "score": 4
+        },
+        "one_place": {
+          "evidence": "Shared rules are mostly written once: Cluster is used by DefaultParser.java:270 and PosixParser.java:263, abbreviated-name lookup is in Options.java:235, defaults and required-option checks are in PendingOptions.java:113 and :96, OptionBuilder delegates to Option.Builder (OptionBuilder.java:321). Leftovers: the 'several values' rule at Option.java:368 and Option.java:679, the 'Unrecognized option: ' message at DefaultParser.java:248 and Parser.java:309, and two descriptions of what looks like an option in Token.java:85 and Token.java:203.",
+          "score": 4
+        },
+        "simplicity": {
+          "evidence": "Most methods are short and flat (DefaultParser.java:168-216, Token.java:85-108, GnuParser.java:53-78). Real reservations: tangled branch-and-reassign flow in PosixParser.java:200-223; a trivial private setter and a no-effect call at DefaultParser.java:233 and :145; DefaultParser.java:281 builds a token list just to test emptiness; Cluster.java:83-86 is documented as 'the last option' but implemented as anyMatch; Options.java:51 names the map of all options shortOpts; HelpFormatter.java:721-738 walks two parallel lists and :788-794 repeats the loop step.",
+          "score": 3
+        }
+      }
+    }
+  ],
+  "rubric": "1456f6792db93c4f",
+  "suite": true,
+  "tree": "0d84a0961dcd731f127c218d4d99d1db655c0d929cb124c9cc45575a642a4bc1",
+  "verdict": {
+    "accepted": false,
+    "accepts": 1,
+    "excused": [],
+    "granted": [
+      "checkstyle:HideUtilityClassConstructor org.apache.commons.cli.PatternOptionBuilder: Utility classes should not have a public or default constructor.",
+      "checkstyle:ParameterNumber org.apache.commons.cli.HelpFormatter: More than # parameters (found #).",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'cmd' must be private and have accessor methods.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'currentOption' must be private and have accessor methods.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'currentToken' must be private and have accessor methods.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'expectedOpts' must be private and have accessor methods.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'options' must be private and have accessor methods.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'skipParsing' must be private and have accessor methods.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.DefaultParser: Variable 'stopAtNonOption' must be private and have accessor methods.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultArgName' must be private and have accessor methods.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultDescPad' must be private and have accessor methods.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultLeftPad' must be private and have accessor methods.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultLongOptPrefix' must be private and have accessor methods.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultNewLine' must be private and have accessor methods.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultOptPrefix' must be private and have accessor methods.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultSyntaxPrefix' must be private and have accessor methods.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'defaultWidth' must be private and have accessor methods.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.HelpFormatter: Variable 'optionComparator' must be private and have accessor methods.",
+      "checkstyle:VisibilityModifier org.apache.commons.cli.Parser: Variable 'cmd' must be private and have accessor methods.",
+      "pmd:AvoidThrowingRawExceptionTypes org.apache.commons.cli.Option#addValueForProcessing: Avoid throwing raw exception type RuntimeException.",
+      "pmd:CloneMethodReturnTypeMustMatchClassName org.apache.commons.cli.Option#clone: The return type of the clone() method must be the class name when implements Cloneable",
+      "pmd:CloseResource org.apache.commons.cli.HelpFormatter#printHelp: Ensure that resources like this PrintWriter object are closed after use",
+      "pmd:GodClass org.apache.commons.cli.Option: Possible God Class (WMC=#, ATFD=#, TCC=#%)",
+      "pmd:InstantiableUtilityClass org.apache.commons.cli.PatternOptionBuilder: All members are static. Consider adding a private no-args constructor to prevent instantiation.",
+      "pmd:ReturnEmptyCollectionRatherThanNull org.apache.commons.cli.CommandLine#getOptionValues: Return an empty collection rather than null.",
+      "pmd:ReturnEmptyCollectionRatherThanNull org.apache.commons.cli.Option#getValues: Return an empty collection rather than null.",
+      "pmd:SystemPrintln org.apache.commons.cli.CommandLine#getOptionObject: Usage of System.out/err",
+      "pmd:TooManyMethods org.apache.commons.cli.HelpFormatter: This class has too many methods, consider refactoring it.",
+      "pmd:TooManyMethods org.apache.commons.cli.Option#Option.Builder: This class has too many methods, consider refactoring it.",
+      "pmd:TooManyMethods org.apache.commons.cli.Option: This class has too many methods, consider refactoring it.",
+      "pmd:TooManyMethods org.apache.commons.cli.OptionBuilder: This class has too many methods, consider refactoring it.",
+      "pmd:TooManyMethods org.apache.commons.cli.Options: This class has too many methods, consider refactoring it.",
+      "pmd:UseConcurrentHashMap org.apache.commons.cli.OptionGroup: If you run in Java# or newer and have concurrent access, you should use the ConcurrentHashMap implementation",
+      "pmd:UseConcurrentHashMap org.apache.commons.cli.Options: If you run in Java# or newer and have concurrent access, you should use the ConcurrentHashMap implementation",
+      "spotbugs:DM_DEFAULT_ENCODING org.apache.commons.cli.HelpFormatter#printHelp: Found reliance on default encoding in org.apache.commons.cli.HelpFormatter.printHelp(int, String, String, Options, String, boolean): new java.io.PrintWriter(OutputStream)",
+      "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.AlreadySelectedException#getOption: org.apache.commons.cli.AlreadySelectedException.getOption() may expose internal representation by returning AlreadySelectedException.option",
+      "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.AlreadySelectedException#getOptionGroup: org.apache.commons.cli.AlreadySelectedException.getOptionGroup() may expose internal representation by returning AlreadySelectedException.group",
+      "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.AmbiguousOptionException#getMatchingOptions: org.apache.commons.cli.AmbiguousOptionException.getMatchingOptions() may expose internal representation by returning AmbiguousOptionException.matchingOptions",
+      "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.CommandLine#Builder.build: org.apache.commons.cli.CommandLine$Builder.build() may expose internal representation by returning CommandLine$Builder.commandLine",
+      "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.CommandLine#getArgList: org.apache.commons.cli.CommandLine.getArgList() may expose internal representation by returning CommandLine.args",
+      "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.DefaultParser#parse: org.apache.commons.cli.DefaultParser.parse(Options, String[], Properties, boolean) may expose internal representation by returning DefaultParser.cmd",
+      "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.MissingArgumentException#getOption: org.apache.commons.cli.MissingArgumentException.getOption() may expose internal representation by returning MissingArgumentException.option",
+      "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.MissingOptionException#getMissingOptions: org.apache.commons.cli.MissingOptionException.getMissingOptions() may expose internal representation by returning MissingOptionException.missingOptions",
+      "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.Option#getValuesList: org.apache.commons.cli.Option.getValuesList() may expose internal representation by returning Option.values",
+      "spotbugs:EI_EXPOSE_REP org.apache.commons.cli.Parser#parse: org.apache.commons.cli.Parser.parse(Options, String[], Properties, boolean) may expose internal representation by returning Parser.cmd",
+      "spotbugs:EI_EXPOSE_REP2 org.apache.commons.cli.AlreadySelectedException#<init>: new org.apache.commons.cli.AlreadySelectedException(OptionGroup, Option) may expose internal representation by storing an externally mutable object into AlreadySelectedException.group",
+      "spotbugs:EI_EXPOSE_REP2 org.apache.commons.cli.AlreadySelectedException#<init>: new org.apache.commons.cli.AlreadySelectedException(OptionGroup, Option) may expose internal representation by storing an externally mutable object into AlreadySelectedException.option",
+      "spotbugs:EI_EXPOSE_REP2 org.apache.commons.cli.AmbiguousOptionException#<init>: new org.apache.commons.cli.AmbiguousOptionException(String, Collection) may expose internal representation by storing an externally mutable object into AmbiguousOptionException.matchingOptions",
+      "spotbugs:EI_EXPOSE_REP2 org.apache.commons.cli.MissingArgumentException#<init>: new org.apache.commons.cli.MissingArgumentException(Option) may expose internal representation by storing an externally mutable object into MissingArgumentException.option",
+      "spotbugs:EI_EXPOSE_REP2 org.apache.commons.cli.MissingOptionException#<init>: new org.apache.commons.cli.MissingOptionException(List) may expose internal representation by storing an externally mutable object into MissingOptionException.missingOptions",
+      "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultArgName is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.",
+      "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultDescPad is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.",
+      "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultLeftPad is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.",
+      "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultLongOptPrefix is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.",
+      "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultNewLine is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.",
+      "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultOptPrefix is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.",
+      "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultSyntaxPrefix is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.",
+      "spotbugs:PA_PUBLIC_PRIMITIVE_ATTRIBUTE org.apache.commons.cli.HelpFormatter: Primitive field org.apache.commons.cli.HelpFormatter.defaultWidth is public and set from inside the class, which makes it too exposed. Consider making it private to limit external accessibility.",
+      "spotbugs:UWF_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR org.apache.commons.cli.Parser#lambda$processProperties$0: Parser.cmd not initialized in constructor and dereferenced in org.apache.commons.cli.Parser.lambda$processProperties$#(PendingOptions, Option, String)",
+      "spotbugs:UWF_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR org.apache.commons.cli.Parser#processOption: Parser.cmd not initialized in constructor and dereferenced in org.apache.commons.cli.Parser.processOption(String, ListIterator)"
+    ],
+    "problems": [
+      "simplicity scored 3, 3 (needs 4): Most methods are short and flat (DefaultParser.java:168-216, GnuParser.java:53-108, Token.java:85-108). Real reservations: Cluster.java:83-86 is documented as 'the last option takes one' but is an anyMatch over all options that is only right because of the constructor loop's stop condition at Cluster.java:46; Options.java:51 names the map of all options 'shortOpts'; DefaultParser.java:233-236 is a private setter that only assigns a field; PosixParser.java:200-223 reassigns 'token' and checks hasOption twice; HelpFormatter.java:721-738 walks two parallel lists with a hand-held iterator; PatternOptionBuilder.java:96 uses a ConcurrentHashMap for a constant table."
+    ],
+    "refused": [],
+    "standing": []
+  },
+  "version": "review-3",
+  "votes": [
+    {
+      "E1": {
+        "blocking": true,
+        "forced": true,
+        "why": "original/PatternOptionBuilder.java:57 declares no constructor, so the implicit public one is published API; hiding it breaks `new PatternOptionBuilder()` and subclasses."
+      },
+      "E10": {
+        "blocking": true,
+        "forced": true,
+        "why": "`public String defaultArgName` is in original/HelpFormatter.java:178; a public mutable field is bad design but is published API."
+      },
+      "E11": {
+        "blocking": true,
+        "forced": true,
+        "why": "`public int defaultDescPad` is in original/HelpFormatter.java:133; published public field."
+      },
+      "E12": {
+        "blocking": true,
+        "forced": true,
+        "why": "`public int defaultLeftPad` is in original/HelpFormatter.java:123; published public field."
+      },
+      "E13": {
+        "blocking": true,
+        "forced": true,
+        "why": "`public String defaultLongOptPrefix` is in original/HelpFormatter.java:169; published public field."
+      },
+      "E14": {
+        "blocking": true,
+        "forced": true,
+        "why": "`public String defaultNewLine` is in original/HelpFormatter.java:151; published public field."
+      },
+      "E15": {
+        "blocking": true,
+        "forced": true,
+        "why": "`public String defaultOptPrefix` is in original/HelpFormatter.java:160; published public field."
+      },
+      "E16": {
+        "blocking": true,
+        "forced": true,
+        "why": "`public String defaultSyntaxPrefix` is in original/HelpFormatter.java:142; published public field."
+      },
+      "E17": {
+        "blocking": true,
+        "forced": true,
+        "why": "`public int defaultWidth` is in original/HelpFormatter.java:114; published public field."
+      },
+      "E18": {
+        "blocking": true,
+        "forced": true,
+        "why": "`protected Comparator<Option> optionComparator` is in original/HelpFormatter.java:185; subclasses can read and assign it, so it cannot be made private."
+      },
+      "E19": {
+        "blocking": true,
+        "forced": true,
+        "why": "`protected CommandLine cmd` is in original/Parser.java:37 on a public abstract class; published protected field."
+      },
+      "E2": {
+        "blocking": true,
+        "forced": true,
+        "why": "Both long printHelp overloads are public in the original HelpFormatter with the same parameter lists (code/HelpFormatter.java:508, 535); the signatures are the API."
+      },
+      "E20": {
+        "blocking": true,
+        "forced": true,
+        "why": "The original throws exactly `new RuntimeException(\"Cannot add value, list full.\")` (original/Option.java:508), and it reaches callers of parse through the -Dkey=value path (original/DefaultParser.java:562-563). Any other exception class at code/Option.java:442 is observable."
+      },
+      "E21": {
+        "blocking": true,
+        "forced": true,
+        "why": "`public Object clone()` is published and overridable (original/Option.java:681). A covariant `Option` return breaks source for subclasses declaring `Object clone()` and leaves compiled ones overriding only the bridge."
+      },
+      "E22": {
+        "blocking": false,
+        "forced": true,
+        "why": "False positive: the PrintWriter at code/HelpFormatter.java:485 wraps System.out and is flushed, as in the original (490-493). Closing it would close System.out, which is an observable change."
+      },
+      "E23": {
+        "blocking": false,
+        "forced": true,
+        "why": "Option is a property holder; the WMC and low cohesion come from its published accessors, and the Builder-to-Option hand-over (code/Option.java:994-1006) is foreign access whichever way it is written. It is a metric artefact of the fixed API, not a real god class."
+      },
+      "E24": {
+        "blocking": true,
+        "forced": true,
+        "why": "Same as E1: the implicit public constructor of PatternOptionBuilder is published in the original (line 57), so a private one changes the API."
+      },
+      "E25": {
+        "blocking": true,
+        "forced": true,
+        "why": "original/CommandLine.java:180 returns null when there are no values, and getOptionValue depends on it (code/CommandLine.java:148). Callers test for null, so an empty array is an observable change."
+      },
+      "E26": {
+        "blocking": true,
+        "forced": true,
+        "why": "original/Option.java:570 returns null when there are no values and the Javadoc says so. An empty array would change what callers observe."
+      },
+      "E27": {
+        "blocking": true,
+        "forced": true,
+        "why": "original/CommandLine.java:97 prints the same message to System.err and the method is deprecated for that reason. Removing or redirecting the output changes observable behaviour."
+      },
+      "E28": {
+        "blocking": true,
+        "forced": true,
+        "why": "The original HelpFormatter publishes 8 printHelp, 2 printUsage, 2 printWrapped, printOptions and 5 protected render/helper methods, which is over the limit of 10 before any private helper is counted."
+      },
+      "E29": {
+        "blocking": false,
+        "forced": true,
+        "why": "A builder with one method per setting is not a design problem. The public methods of Option.Builder are all in the original, so the count cannot drop."
+      },
+      "E3": {
+        "blocking": true,
+        "forced": true,
+        "why": "`protected CommandLine cmd` is in original/DefaultParser.java:34 on a non-final public class; making it private removes a published member."
+      },
+      "E30": {
+        "blocking": false,
+        "forced": true,
+        "why": "The published non-accessor methods of Option (hasX queries, addValue, toString, equals, hashCode, clone, two builder factories) already exceed 10; the count alone would not block a review."
+      },
+      "E31": {
+        "blocking": false,
+        "forced": true,
+        "why": "original/OptionBuilder.java:97-370 publishes 17 public static methods that are not get/set/is; they are the deprecated API and cannot be removed."
+      },
+      "E32": {
+        "blocking": false,
+        "forced": true,
+        "why": "There are ten published non-accessor methods, and package-private helpOptions() is called at original-tests/.../OptionsTest.java:102, so it must stay under that name. That makes eleven even if forgetValues and forgetSelections were moved out."
+      },
+      "E33": {
+        "blocking": false,
+        "forced": true,
+        "why": "Not a real problem: OptionGroup is not a concurrent class. Insertion order is observable through getNames, getOptions and toString (code/OptionGroup.java:62-75), and ConcurrentHashMap rejects the null key of a nameless option."
+      },
+      "E34": {
+        "blocking": false,
+        "forced": true,
+        "why": "Not a real problem: Options makes no thread-safety promise. Insertion order of shortOpts and longOpts is observable (getOptions, getMatchingOptions, toString), and a null key is accepted today (code/Options.java:83, 193) but would throw with ConcurrentHashMap."
+      },
+      "E35": {
+        "blocking": false,
+        "forced": true,
+        "why": "Help for the console should use the console's encoding, which is what `new PrintWriter(System.out)` does, as in original/HelpFormatter.java:490. Naming a charset changes the bytes written under some configurations."
+      },
+      "E36": {
+        "blocking": false,
+        "forced": true,
+        "why": "An exception reporting the offending Option should hand out that very object; original/AlreadySelectedException.java:85 returns it, and a copy would change identity."
+      },
+      "E37": {
+        "blocking": false,
+        "forced": true,
+        "why": "Same as E36 for the group: original/AlreadySelectedException.java:74 returns the stored OptionGroup, and a copy would be a different object with separate selected state."
+      },
+      "E38": {
+        "blocking": true,
+        "forced": true,
+        "why": "Returning the stored mutable collection is a real leak, but original/AmbiguousOptionException.java:57 does exactly that. A copy or read-only view changes identity and mutability for callers."
+      },
+      "E39": {
+        "blocking": true,
+        "forced": true,
+        "why": "original/CommandLine.java:422 returns the builder's single CommandLine, so repeated build() calls return the same instance and later adds show through. Building a copy would change that."
+      },
+      "E4": {
+        "blocking": true,
+        "forced": true,
+        "why": "`protected Option currentOption` is in original/DefaultParser.java:50; a published protected field cannot be made private."
+      },
+      "E40": {
+        "blocking": true,
+        "forced": true,
+        "why": "original/CommandLine.java:309 returns the live `args` list. A copy or unmodifiable view would stop caller changes reaching getArgs and make mutation throw."
+      },
+      "E41": {
+        "blocking": false,
+        "forced": true,
+        "why": "Returning the parse result is the method's purpose. It is flagged only because the result also sits in the published protected field `cmd` (original/DefaultParser.java:34, 132), which subclasses share."
+      },
+      "E42": {
+        "blocking": false,
+        "forced": true,
+        "why": "original/MissingArgumentException.java:69 returns the Option it was built with; reporting that same object is intended, and a copy changes identity."
+      },
+      "E43": {
+        "blocking": true,
+        "forced": true,
+        "why": "original/MissingOptionException.java:69 returns the stored raw List itself. A defensive copy or view would be right in new code but changes identity and mutability."
+      },
+      "E44": {
+        "blocking": true,
+        "forced": true,
+        "why": "original/Option.java:577-579 returns the live `values` list. Callers can mutate the option through it, and a copy or view would end that."
+      },
+      "E45": {
+        "blocking": false,
+        "forced": true,
+        "why": "Same as E41 for Parser: parse returns the object held in the published protected field `cmd` (original/Parser.java:37, 244). Returning anything else changes what subclasses and callers share."
+      },
+      "E46": {
+        "blocking": false,
+        "forced": true,
+        "why": "The public constructor stores the given OptionGroup and the getter returns it (original/AlreadySelectedException.java:62, 74). Keeping the reference is the intent, and a copy is observable."
+      },
+      "E47": {
+        "blocking": false,
+        "forced": true,
+        "why": "The public constructor stores the given Option and the getter returns it (original/AlreadySelectedException.java:63, 85). A copy is observable through == and later state."
+      },
+      "E48": {
+        "blocking": true,
+        "forced": true,
+        "why": "original/AmbiguousOptionException.java:48 stores the caller's collection without copying. A copy would be better in new code, but the caller can then no longer see identity or later changes through the getter."
+      },
+      "E49": {
+        "blocking": false,
+        "forced": true,
+        "why": "original/MissingArgumentException.java:57 stores the given Option and the getter returns it; referring to that object is the intent, and a copy is observable."
+      },
+      "E5": {
+        "blocking": true,
+        "forced": true,
+        "why": "`protected String currentToken` is in original/DefaultParser.java:47; a published protected field cannot be made private."
+      },
+      "E50": {
+        "blocking": true,
+        "forced": true,
+        "why": "original/MissingOptionException.java:57 stores the caller's List as is, through a public constructor. A defensive copy changes the identity and aliasing the getter exposes."
+      },
+      "E51": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultArgName is a public non-final field in the original (HelpFormatter.java:178) and is written by the published setArgName, so it can be neither private nor final."
+      },
+      "E52": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultDescPad is a public non-final field in the original (HelpFormatter.java:133), set by the published setDescPadding."
+      },
+      "E53": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultLeftPad is a public non-final field in the original (HelpFormatter.java:123), set by the published setLeftPadding."
+      },
+      "E54": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultLongOptPrefix is a public non-final field in the original (HelpFormatter.java:169), set by the published setLongOptPrefix."
+      },
+      "E55": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultNewLine is a public non-final field in the original (HelpFormatter.java:151), set by the published setNewLine."
+      },
+      "E56": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultOptPrefix is a public non-final field in the original (HelpFormatter.java:160), set by the published setOptPrefix."
+      },
+      "E57": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultSyntaxPrefix is a public non-final field in the original (HelpFormatter.java:142), set by the published setSyntaxPrefix."
+      },
+      "E58": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultWidth is a public non-final field in the original (HelpFormatter.java:114), set by the published setWidth."
+      },
+      "E59": {
+        "blocking": true,
+        "forced": true,
+        "why": "The protected processProperties dereferences `cmd` (code/Parser.java:238-245), which is null until parse runs. The field is published as protected and null before parse, so initialising or guarding it changes what a subclass sees."
+      },
+      "E6": {
+        "blocking": true,
+        "forced": true,
+        "why": "`protected List expectedOpts` is in original/DefaultParser.java:56; a published protected field cannot be made private."
+      },
+      "E60": {
+        "blocking": true,
+        "forced": true,
+        "why": "The protected processOption dereferences `cmd` (code/Parser.java:317), which is null until parse runs. As in E59, a constructor initialisation or a guard changes the published field's state or the exception a subclass gets."
+      },
+      "E7": {
+        "blocking": true,
+        "forced": true,
+        "why": "`protected Options options` is in original/DefaultParser.java:37; a published protected field cannot be made private."
+      },
+      "E8": {
+        "blocking": true,
+        "forced": true,
+        "why": "`protected boolean skipParsing` is in original/DefaultParser.java:53; a published protected field cannot be made private."
+      },
+      "E9": {
+        "blocking": true,
+        "forced": true,
+        "why": "`protected boolean stopAtNonOption` is in original/DefaultParser.java:44; a published protected field cannot be made private."
+      }
+    },
+    {
+      "E1": {
+        "blocking": true,
+        "forced": true,
+        "why": "original/PatternOptionBuilder.java declares no constructor, so 1.4 publishes an implicit public one; hiding it removes a published member that callers and subclasses can use."
+      },
+      "E10": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultArgName is a public non-final field at original/HelpFormatter.java:178; a public mutable field is a real defect but it is published API."
+      },
+      "E11": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultDescPad is a public non-final field at original/HelpFormatter.java:133; published API."
+      },
+      "E12": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultLeftPad is a public non-final field at original/HelpFormatter.java:123; published API."
+      },
+      "E13": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultLongOptPrefix is a public non-final field at original/HelpFormatter.java:169; published API."
+      },
+      "E14": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultNewLine is a public non-final field at original/HelpFormatter.java:151; published API."
+      },
+      "E15": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultOptPrefix is a public non-final field at original/HelpFormatter.java:160; published API."
+      },
+      "E16": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultSyntaxPrefix is a public non-final field at original/HelpFormatter.java:142; published API."
+      },
+      "E17": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultWidth is a public non-final field at original/HelpFormatter.java:114; published API."
+      },
+      "E18": {
+        "blocking": true,
+        "forced": true,
+        "why": "optionComparator is protected at original/HelpFormatter.java:185; subclasses can read and assign it, so it cannot become private."
+      },
+      "E19": {
+        "blocking": true,
+        "forced": true,
+        "why": "cmd is protected in the public abstract Parser at original/Parser.java:37; published to subclasses such as user-written parsers."
+      },
+      "E2": {
+        "blocking": true,
+        "forced": true,
+        "why": "Both overloads are public in 1.4 (original/HelpFormatter.java:513 and :540) with the same 8 and 9 parameters; the parameter lists are the published signature."
+      },
+      "E20": {
+        "blocking": true,
+        "forced": true,
+        "why": "1.4 throws exactly new RuntimeException(\"Cannot add value, list full.\") at original/Option.java:508 and it can escape parse; any other class changes what getClass() and an uncaught stack trace show."
+      },
+      "E21": {
+        "blocking": true,
+        "forced": true,
+        "why": "Option is non-final and clone() returns Object in 1.4; narrowing the return type changes the published signature and breaks source of subclasses that override it with Object."
+      },
+      "E22": {
+        "blocking": false,
+        "forced": true,
+        "why": "Not a real leak: the PrintWriter at code/HelpFormatter.java:485 wraps System.out and is flushed at :488; closing it would close System.out, which a caller would observe."
+      },
+      "E23": {
+        "blocking": false,
+        "forced": true,
+        "why": "Option is a property holder whose published getters, setters and 14-method nested Builder fix the complexity and cohesion numbers; I would not block on the metric, and found no API-preserving restructuring that clears it without gaming it."
+      },
+      "E24": {
+        "blocking": true,
+        "forced": true,
+        "why": "Same as E1: 1.4 has the implicit public constructor (no constructor declared in original/PatternOptionBuilder.java), so a private one removes published API."
+      },
+      "E25": {
+        "blocking": true,
+        "forced": true,
+        "why": "1.4 returns null when there are no values and documents it; code/CommandLine.java:148 and outside callers depend on the null, so an empty array would be an observable change."
+      },
+      "E26": {
+        "blocking": true,
+        "forced": true,
+        "why": "Option.getValues() is documented and implemented to return null when empty in 1.4; code/Parser.java:290 and outside callers test for null."
+      },
+      "E27": {
+        "blocking": true,
+        "forced": true,
+        "why": "A library writing to System.err is a real defect, but 1.4 prints this exact message at original/CommandLine.java:97 and returns null; removing or redirecting it changes observable output."
+      },
+      "E28": {
+        "blocking": true,
+        "forced": true,
+        "why": "The 8 public printHelp overloads, 2 printUsage, printOptions and 2 printWrapped are already 13 published non-accessor methods, above the limit of 10, so no internal refactoring clears it."
+      },
+      "E29": {
+        "blocking": false,
+        "forced": true,
+        "why": "All 14 methods of Option.Builder are public in 1.4 and none is an accessor by name; a fluent builder of this size is not something I would block."
+      },
+      "E3": {
+        "blocking": true,
+        "forced": true,
+        "why": "cmd is protected in the non-final public class at original/DefaultParser.java:34; making it private removes a published member."
+      },
+      "E30": {
+        "blocking": false,
+        "forced": true,
+        "why": "13 published non-accessor methods (six has*, addValue, toString, equals, hashCode, clone, two builder) exceed the limit by themselves; the count is an artifact of the API, not a blocker."
+      },
+      "E31": {
+        "blocking": false,
+        "forced": true,
+        "why": "All 17 counted static methods of the deprecated OptionBuilder are public in 1.4; the method count cannot drop without removing published API."
+      },
+      "E32": {
+        "blocking": false,
+        "forced": true,
+        "why": "Ten published non-accessor methods plus package-private helpOptions(), which original-tests/OptionsTest.java:102 calls by that name, make 11 > 10; moving forgetValues/forgetSelections would not clear it."
+      },
+      "E33": {
+        "blocking": false,
+        "forced": true,
+        "why": "Not a real problem: the class is not meant for concurrent use, and the LinkedHashMap at OptionGroup.java:36 (same in 1.4) gives the insertion order visible in getNames/getOptions/toString, which ConcurrentHashMap would lose."
+      },
+      "E34": {
+        "blocking": false,
+        "forced": true,
+        "why": "Not a real problem: Options is not documented thread-safe, and insertion order of these maps is visible through getOptions, toString, getMatchingOptions and help output; ConcurrentHashMap would change it and reject null keys."
+      },
+      "E35": {
+        "blocking": false,
+        "forced": true,
+        "why": "new PrintWriter(System.out) is what 1.4 does (original/HelpFormatter.java:490) and is the right encoding for console output; naming a charset, or printing through System.out directly, changes the bytes on some JVM/encoding combinations."
+      },
+      "E36": {
+        "blocking": false,
+        "forced": true,
+        "why": "An exception carrying the offending Option is normal and I would not block it; 1.4 returns the same instance (original/AlreadySelectedException.java:85), so a copy would be observable via == and mutation."
+      },
+      "E37": {
+        "blocking": false,
+        "forced": true,
+        "why": "Same as E36 for the group: 1.4 returns the stored OptionGroup itself (original/AlreadySelectedException.java:74); a copy changes identity."
+      },
+      "E38": {
+        "blocking": true,
+        "forced": true,
+        "why": "Returning the stored mutable collection is a real exposure, but 1.4 returns the very collection passed in (original/AmbiguousOptionException.java:48,57); a copy or read-only view is observable."
+      },
+      "E39": {
+        "blocking": true,
+        "forced": true,
+        "why": "A builder that hands out the instance it keeps mutating is a real flaw, but 1.4's build() returns the same commandLine field (original/CommandLine.java:422), so later addArg/addOption calls show up in it; a copy changes that."
+      },
+      "E4": {
+        "blocking": true,
+        "forced": true,
+        "why": "currentOption is protected at original/DefaultParser.java:50; subclasses can read and write it, so it cannot be hidden."
+      },
+      "E40": {
+        "blocking": true,
+        "forced": true,
+        "why": "Exposing the internal list is real, but 1.4 returns args itself (original/CommandLine.java:309); callers can mutate it and see the change in getArgs(), which a copy or unmodifiable view would break."
+      },
+      "E41": {
+        "blocking": false,
+        "forced": true,
+        "why": "The CommandLine is created per parse to be returned, so no real exposure; it must be read from the protected cmd field because subclasses overriding handleConcatenatedOptions may use or replace it, as in 1.4 (original/DefaultParser.java:132)."
+      },
+      "E42": {
+        "blocking": false,
+        "forced": true,
+        "why": "An exception referencing the Option that lacks its argument is fine; 1.4 returns the same instance (original/MissingArgumentException.java:69), so copying would be observable."
+      },
+      "E43": {
+        "blocking": true,
+        "forced": true,
+        "why": "Returning the stored raw mutable list is a real exposure, but 1.4 returns the very list given to the public constructor (original/MissingOptionException.java:57,69); a copy changes identity and mutability."
+      },
+      "E44": {
+        "blocking": true,
+        "forced": true,
+        "why": "Exposing the internal list is real, but 1.4 returns values itself (original/Option.java:579); mutations by callers are visible in getValue/getValues, which a copy or view would end."
+      },
+      "E45": {
+        "blocking": false,
+        "forced": true,
+        "why": "Same as E41 for Parser: the returned CommandLine is the per-parse result, and it has to be the protected cmd field that subclasses' processOption/processProperties overrides work on (original/Parser.java:244)."
+      },
+      "E46": {
+        "blocking": false,
+        "forced": true,
+        "why": "Storing the given OptionGroup in an exception is not something I would block; the public constructor keeps the same reference in 1.4 (original/AlreadySelectedException.java:62) and the getter returns it."
+      },
+      "E47": {
+        "blocking": false,
+        "forced": true,
+        "why": "Same as E46 for the Option (original/AlreadySelectedException.java:63): reference identity is observable through getOption()."
+      },
+      "E48": {
+        "blocking": true,
+        "forced": true,
+        "why": "Storing the caller's mutable collection without copying is a real flaw, but the public constructor does exactly that in 1.4 (original/AmbiguousOptionException.java:48) and the getter returns it, so a copy is observable."
+      },
+      "E49": {
+        "blocking": false,
+        "forced": true,
+        "why": "Storing the Option reference is fine for an exception; 1.4 keeps and returns the same instance (original/MissingArgumentException.java:57)."
+      },
+      "E5": {
+        "blocking": true,
+        "forced": true,
+        "why": "currentToken is protected at original/DefaultParser.java:47; it is published to subclasses."
+      },
+      "E50": {
+        "blocking": true,
+        "forced": true,
+        "why": "Storing the caller's list uncopied is a real flaw, but the public constructor does so in 1.4 (original/MissingOptionException.java:57) and getMissingOptions returns that list; a defensive copy changes identity and later-visible changes."
+      },
+      "E51": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultArgName is public and non-final in 1.4 (original/HelpFormatter.java:178) and setArgName assigns it (:361); both are published, so it can be neither private nor final."
+      },
+      "E52": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultDescPad is public in 1.4 (original/HelpFormatter.java:133) and set by setDescPadding (:237); published API."
+      },
+      "E53": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultLeftPad is public in 1.4 (original/HelpFormatter.java:123) and set by setLeftPadding (:217); published API."
+      },
+      "E54": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultLongOptPrefix is public in 1.4 (original/HelpFormatter.java:169) and set by setLongOptPrefix (:317); published API."
+      },
+      "E55": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultNewLine is public in 1.4 (original/HelpFormatter.java:151) and set by setNewLine (:277); published API."
+      },
+      "E56": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultOptPrefix is public in 1.4 (original/HelpFormatter.java:160) and set by setOptPrefix (:297); published API."
+      },
+      "E57": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultSyntaxPrefix is public in 1.4 (original/HelpFormatter.java:142) and set by setSyntaxPrefix (:257); published API."
+      },
+      "E58": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultWidth is public in 1.4 (original/HelpFormatter.java:114) and set by setWidth (:197); published API."
+      },
+      "E59": {
+        "blocking": true,
+        "forced": true,
+        "why": "Parse state in a protected field that is null until parse() is a real design flaw, but cmd is published (original/Parser.java:37) and protected processProperties must use it; initialising it in a constructor changes what a subclass sees before parse."
+      },
+      "E6": {
+        "blocking": true,
+        "forced": true,
+        "why": "expectedOpts is protected at original/DefaultParser.java:56; it is published to subclasses."
+      },
+      "E60": {
+        "blocking": true,
+        "forced": true,
+        "why": "Same as E59: protected processOption (code/Parser.java:317) has to dereference the published protected cmd field, which is null before the first parse in 1.4; any initialisation is visible to subclasses."
+      },
+      "E7": {
+        "blocking": true,
+        "forced": true,
+        "why": "options is protected at original/DefaultParser.java:37; it is published to subclasses."
+      },
+      "E8": {
+        "blocking": true,
+        "forced": true,
+        "why": "skipParsing is protected at original/DefaultParser.java:53; it is published to subclasses."
+      },
+      "E9": {
+        "blocking": true,
+        "forced": true,
+        "why": "stopAtNonOption is protected at original/DefaultParser.java:44; it is published to subclasses."
+      }
+    },
+    {
+      "E1": {
+        "blocking": true,
+        "forced": true,
+        "why": "original/PatternOptionBuilder.java:57 is a public non-final class with no declared constructor, so the implicit public constructor is published; hiding it breaks `new PatternOptionBuilder()` and subclasses."
+      },
+      "E10": {
+        "blocking": true,
+        "forced": true,
+        "why": "`public String defaultArgName` is in original/HelpFormatter.java:178; callers can read and write the field directly."
+      },
+      "E11": {
+        "blocking": true,
+        "forced": true,
+        "why": "`public int defaultDescPad` is in original/HelpFormatter.java:133; it is a published public field."
+      },
+      "E12": {
+        "blocking": true,
+        "forced": true,
+        "why": "`public int defaultLeftPad` is in original/HelpFormatter.java:123; it is a published public field."
+      },
+      "E13": {
+        "blocking": true,
+        "forced": true,
+        "why": "`public String defaultLongOptPrefix` is in original/HelpFormatter.java:169; it is a published public field."
+      },
+      "E14": {
+        "blocking": true,
+        "forced": true,
+        "why": "`public String defaultNewLine` is in original/HelpFormatter.java:151; it is a published public field."
+      },
+      "E15": {
+        "blocking": true,
+        "forced": true,
+        "why": "`public String defaultOptPrefix` is in original/HelpFormatter.java:160; it is a published public field."
+      },
+      "E16": {
+        "blocking": true,
+        "forced": true,
+        "why": "`public String defaultSyntaxPrefix` is in original/HelpFormatter.java:142; it is a published public field."
+      },
+      "E17": {
+        "blocking": true,
+        "forced": true,
+        "why": "`public int defaultWidth` is in original/HelpFormatter.java:114; it is a published public field."
+      },
+      "E18": {
+        "blocking": true,
+        "forced": true,
+        "why": "`protected Comparator<Option> optionComparator` is in original/HelpFormatter.java:185; it is a published protected field."
+      },
+      "E19": {
+        "blocking": true,
+        "forced": true,
+        "why": "`protected CommandLine cmd` is in original/Parser.java:37; Parser is the public base class for subclassing, so the field is published."
+      },
+      "E2": {
+        "blocking": true,
+        "forced": true,
+        "why": "Both long printHelp overloads are public in the original (HelpFormatter.java:508, :535 in code); their parameter lists are the published signatures and cannot be shortened."
+      },
+      "E20": {
+        "blocking": true,
+        "forced": true,
+        "why": "original/Option.java:508 throws exactly RuntimeException with this message and DefaultParser does not catch it (code path Match.java:73 -> Option.java:442), so the class a caller sees via getClass() is observable; no test pins it, but any subclass changes it."
+      },
+      "E21": {
+        "blocking": true,
+        "forced": true,
+        "why": "original/Option.java:681 declares `public Object clone()` on a non-final public class; a covariant return would break subclasses that override it with Object (source) or override only the bridge (binary)."
+      },
+      "E22": {
+        "blocking": false,
+        "forced": true,
+        "why": "Not a real defect: the writer at HelpFormatter.java:485 wraps System.out and is flushed at :488, as in the original (:490); closing it would close System.out, which a caller would observe."
+      },
+      "E23": {
+        "blocking": false,
+        "forced": true,
+        "why": "Option is a value class whose roughly 40 published accessors and constructors already give the high WMC and low cohesion, and the published Builder must transfer eight settings (Option.java:994-1006); not something to block, and no API-preserving reshaping gets it under the thresholds."
+      },
+      "E24": {
+        "blocking": true,
+        "forced": true,
+        "why": "Same as E1: the implicit public constructor of the public, non-final original/PatternOptionBuilder.java:57 is published, so a private constructor is an API break."
+      },
+      "E25": {
+        "blocking": true,
+        "forced": true,
+        "why": "original/CommandLine.java:180 returns null when there are no values, and original-tests ValuesTest.java:79-80 assert null from getOptionValues; an empty array would change behaviour."
+      },
+      "E26": {
+        "blocking": true,
+        "forced": true,
+        "why": "original/Option.java:570 returns null when there are no values and the Javadoc says so; code's own Parser.java:290 and callers test for null, so an empty array is an observable change."
+      },
+      "E27": {
+        "blocking": true,
+        "forced": true,
+        "why": "original/CommandLine.java:97 prints the same message to System.err and returns null; dropping or redirecting it changes observable output of a published method."
+      },
+      "E28": {
+        "blocking": false,
+        "forced": true,
+        "why": "The published API alone has 18 counted methods (8 printHelp, 2 printUsage, 2 printWrapped, printOptions, 5 protected helpers at original/HelpFormatter.java:791-1048), well over the limit of 10 whatever the private helpers do."
+      },
+      "E29": {
+        "blocking": false,
+        "forced": true,
+        "why": "Option.Builder publishes 14 fluent methods (Option.java:799-965), all present in 1.4; a builder of that size is not a design defect and none can be removed."
+      },
+      "E3": {
+        "blocking": true,
+        "forced": true,
+        "why": "`protected CommandLine cmd` is in original/DefaultParser.java:34; subclasses can read and assign it, so it cannot become private."
+      },
+      "E30": {
+        "blocking": false,
+        "forced": true,
+        "why": "Option publishes 13 methods not named get/set/is (six has*, addValue, toString, equals, hashCode, clone, two builder), so the limit is exceeded by the API alone."
+      },
+      "E31": {
+        "blocking": false,
+        "forced": true,
+        "why": "OptionBuilder's 17 counted public static methods are all in the original deprecated class; the count cannot go down without removing published members."
+      },
+      "E32": {
+        "blocking": false,
+        "forced": true,
+        "why": "Ten published non-accessor methods plus package-private helpOptions (Options.java:213) make eleven, and original-tests OptionsTest.java:102 calls options.helpOptions(), so it cannot be removed or renamed; moving forgetValues/forgetSelections out would not clear the finding."
+      },
+      "E33": {
+        "blocking": false,
+        "forced": true,
+        "why": "Not a real problem: the class is not documented as thread-safe, and the original uses LinkedHashMap (original/OptionGroup.java:37) whose insertion order shows in getOptions/getNames/toString; ConcurrentHashMap would change that."
+      },
+      "E34": {
+        "blocking": false,
+        "forced": true,
+        "why": "Not a real problem: original/Options.java:49-60 uses LinkedHashMap, and insertion order is visible in getOptions, toString, getMatchingOptions and help output; ConcurrentHashMap would change observable order."
+      },
+      "E35": {
+        "blocking": false,
+        "forced": true,
+        "why": "Writing help to System.out with the console's encoding is the intended behaviour and matches original/HelpFormatter.java:490; naming a charset would change the bytes on newer JVMs, and PrintStream.charset() is unavailable on Java 8. I did not re-run the Java 25 measurement."
+      },
+      "E36": {
+        "blocking": false,
+        "forced": true,
+        "why": "original/AlreadySelectedException.java:85 returns the stored Option itself; handing the caller the offending option is the point, and a copy would break identity."
+      },
+      "E37": {
+        "blocking": false,
+        "forced": true,
+        "why": "original/AlreadySelectedException.java:74 returns the stored OptionGroup itself; a copy would be a different object to a caller comparing or mutating it."
+      },
+      "E38": {
+        "blocking": true,
+        "forced": true,
+        "why": "original/AmbiguousOptionException.java:57 returns the very collection passed in; a copy or read-only view changes identity and mutability a caller can observe."
+      },
+      "E39": {
+        "blocking": true,
+        "forced": true,
+        "why": "original/CommandLine.java:422 returns the builder's single CommandLine, so later addArg/addOption on the builder still affect it; returning a copy would change that."
+      },
+      "E4": {
+        "blocking": true,
+        "forced": true,
+        "why": "`protected Option currentOption` is in original/DefaultParser.java:50; it is a published protected field."
+      },
+      "E40": {
+        "blocking": true,
+        "forced": true,
+        "why": "original/CommandLine.java:309 returns the internal `args` list; mutations through it show up in getArgs(), so a copy or unmodifiable view is an observable change."
+      },
+      "E41": {
+        "blocking": false,
+        "forced": true,
+        "why": "parse returns the CommandLine held in the published protected field `cmd` (original/DefaultParser.java:34, :132); subclasses work on that same instance, so it cannot be copied."
+      },
+      "E42": {
+        "blocking": false,
+        "forced": true,
+        "why": "original/MissingArgumentException.java:69 returns the stored Option itself; a copy would break identity for callers."
+      },
+      "E43": {
+        "blocking": true,
+        "forced": true,
+        "why": "original/MissingOptionException.java:69 returns the very list passed to the constructor; copying or wrapping it changes identity and mutability."
+      },
+      "E44": {
+        "blocking": true,
+        "forced": true,
+        "why": "original/Option.java:577 returns the internal `values` list; a caller mutating it changes getValue/getValues, so a copy or view alters behaviour."
+      },
+      "E45": {
+        "blocking": false,
+        "forced": true,
+        "why": "Parser.parse returns the published protected field `cmd` (original/Parser.java:37, :244); subclasses' protected steps operate on that same instance."
+      },
+      "E46": {
+        "blocking": false,
+        "forced": true,
+        "why": "The public constructor stores the given OptionGroup and getOptionGroup returns it unchanged in the original; copying on the way in would break identity and visibility of later changes."
+      },
+      "E47": {
+        "blocking": false,
+        "forced": true,
+        "why": "The public constructor stores the given Option and getOption returns it unchanged in the original; copying would break identity."
+      },
+      "E48": {
+        "blocking": true,
+        "forced": true,
+        "why": "The public constructor stores the caller's collection and getMatchingOptions returns it unchanged in the original (AmbiguousOptionException.java:46, :55 in code); a defensive copy changes identity and aliasing."
+      },
+      "E49": {
+        "blocking": false,
+        "forced": true,
+        "why": "The public constructor stores the given Option and getOption returns it unchanged in the original; copying would break identity."
+      },
+      "E5": {
+        "blocking": true,
+        "forced": true,
+        "why": "`protected String currentToken` is in original/DefaultParser.java:47; it is a published protected field."
+      },
+      "E50": {
+        "blocking": true,
+        "forced": true,
+        "why": "The public constructor stores the caller's list and getMissingOptions returns it unchanged in the original (MissingOptionException.java:57, :69 in code); a defensive copy changes identity and aliasing."
+      },
+      "E51": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultArgName is a public non-final field in original/HelpFormatter.java:178 and setArgName writes it; neither visibility nor mutability can change."
+      },
+      "E52": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultDescPad is a public non-final field in original/HelpFormatter.java:133 and setDescPadding writes it; it cannot be private or final."
+      },
+      "E53": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultLeftPad is a public non-final field in original/HelpFormatter.java:123 and setLeftPadding writes it; it cannot be private or final."
+      },
+      "E54": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultLongOptPrefix is a public non-final field in original/HelpFormatter.java:169 and setLongOptPrefix writes it; it cannot be private or final."
+      },
+      "E55": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultNewLine is a public non-final field in original/HelpFormatter.java:151 and setNewLine writes it; it cannot be private or final."
+      },
+      "E56": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultOptPrefix is a public non-final field in original/HelpFormatter.java:160 and setOptPrefix writes it; it cannot be private or final."
+      },
+      "E57": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultSyntaxPrefix is a public non-final field in original/HelpFormatter.java:142 and setSyntaxPrefix writes it; it cannot be private or final."
+      },
+      "E58": {
+        "blocking": true,
+        "forced": true,
+        "why": "defaultWidth is a public non-final field in original/HelpFormatter.java:114 and setWidth writes it; it cannot be private or final."
+      },
+      "E59": {
+        "blocking": false,
+        "forced": true,
+        "why": "parse assigns cmd (Parser.java:171) before processProperties runs in the normal flow; the field is published protected and null before the first parse in the original, so initialising it in a constructor changes what a subclass sees."
+      },
+      "E6": {
+        "blocking": true,
+        "forced": true,
+        "why": "`protected List expectedOpts` is in original/DefaultParser.java:56; it is a published protected field."
+      },
+      "E60": {
+        "blocking": false,
+        "forced": true,
+        "why": "Same field as E59: parse sets cmd before processOption (Parser.java:317) is reached; a subclass can observe the published protected field as null before parse, so constructor initialisation is a behaviour change."
+      },
+      "E7": {
+        "blocking": true,
+        "forced": true,
+        "why": "`protected Options options` is in original/DefaultParser.java:37; it is a published protected field."
+      },
+      "E8": {
+        "blocking": true,
+        "forced": true,
+        "why": "`protected boolean skipParsing` is in original/DefaultParser.java:53; it is a published protected field."
+      },
+      "E9": {
+        "blocking": true,
+        "forced": true,
+        "why": "`protected boolean stopAtNonOption` is in original/DefaultParser.java:44; it is a published protected field."
+      }
+    }
+  ]
+}
