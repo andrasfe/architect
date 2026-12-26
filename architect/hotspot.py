@@ -24,6 +24,10 @@ class GateError(Exception):
     """A gate could not run (as opposed to: it ran and said no)."""
 
 
+class InitError(GateError):
+    """The harness stopped because a class of the program under test failed to initialize."""
+
+
 def _run(cmd, cwd=None, timeout=1800):
     r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
     return r.returncode, r.stdout + _quiet(r.stderr)
@@ -750,7 +754,8 @@ def run_cases(cache, classpath, cases, oracle_class=None, tag="run", observers=(
         rc, log = _run(["java", "-Xss8m", "-XX:-OmitStackTraceInFastThrow"] + obs + ["-cp", cp, "architect.harness.Main",
                         cf, of + ".part", oracle_class or "-"])
         if rc not in (0, 3):
-            raise GateError("harness failed:\n" + log[-4000:])
+            init = re.search(r'^Exception in thread "main" java\.lang\.ExceptionInInitializerError\b', log, re.M)
+            raise (InitError if init else GateError)("harness failed:\n" + log[-4000:])
         os.replace(of + ".part", of)
     res = {}
     for line in canon.read_text(of).splitlines():
@@ -759,6 +764,16 @@ def run_cases(cache, classpath, cases, oracle_class=None, tag="run", observers=(
     for c in cases:       # after a call that did not terminate, the rest were not run
         res.setdefault(c[0], ("-", "-", "-", "FAIL:not run (an earlier case did not terminate)"))
     return res
+
+
+def run_mutant(cache, classpath, cases, *args, **kw):
+    """run_cases on a mutant of a program that runs these cases itself. A mutant whose class no
+    longer initializes stops the harness: then every case fails, which is what the mutant did.
+    Any other harness failure still raises."""
+    try:
+        return run_cases(cache, classpath, cases, *args, **kw)
+    except InitError:
+        return {c[0]: ("-", "-", "-", "FAIL:a class of the mutant does not initialize") for c in cases}
 
 
 def summarize(cases, results, seed, generator):

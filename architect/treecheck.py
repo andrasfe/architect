@@ -469,7 +469,7 @@ def negative_control(run, ins, odir, tree_dir, tree_classes, groups, tree_now, t
             gen[ocls, name.split("@")[0]] = mine
             if mine:
                 cases += mine
-                now.update(hotspot.run_cases(run.cache, [odir, mcls, tree_classes], mine, ocls, "neg", obs))
+                now.update(hotspot.run_mutant(run.cache, [odir, mcls, tree_classes], mine, ocls, "neg", obs))
         failing = []
         for rid, st in sorted(roots["statements"].items(), key=lambda kv: (len(kv[0]), kv[0])):
             cs = [c for c in gen.get((st.get("oracle_class", roots["oracle_class"]), machine.stmt_cases(st)), [])
@@ -814,7 +814,7 @@ def tree_mutation(run, ins, odir, tree_dir, tree_classes, groups, tree_now, tree
         now, cases = {}, []
         for ocls, cs, name in groups:
             cases += cs
-            now.update(hotspot.run_cases(run.cache, [odir] + cp, cs, ocls, "mut", obs))
+            now.update(hotspot.run_mutant(run.cache, [odir] + cp, cs, ocls, "mut", obs))
         failing = []
         gen = {(ocls, name.split("@")[0]): cs for ocls, cs, name in groups}
         for rid, st in sorted(roots["statements"].items(), key=lambda kv: (len(kv[0]), kv[0])):
@@ -833,8 +833,11 @@ def tree_mutation(run, ins, odir, tree_dir, tree_classes, groups, tree_now, tree
                 # against the tree's own outcomes, as the roots and the comparison are
                 if rec_base is None:
                     rec_base = outcomes(run, [odir, tree_classes], rec["_rows"], rec["_ocls"], rec["_scripts"], obs, "mut-rec")
-                now_r = outcomes(run, [odir] + cp, rec["_rows"], rec["_ocls"], rec["_scripts"], obs, "mut-rec")
-                if any(now_r[i] != v for i, v in rec_base.items()):
+                try:
+                    now_r = outcomes(run, [odir] + cp, rec["_rows"], rec["_ocls"], rec["_scripts"], obs, "mut-rec")
+                except hotspot.InitError:
+                    now_r = {}      # a class of the mutant does not initialize (hotspot.run_mutant)
+                if any(now_r.get(i) != v for i, v in rec_base.items()):
                     rec_["killed_by"] = "recorded"
             if not rec_["killed_by"] and ins.get("tests") and t.get("test_libs"):
                 libs = [hotspot.fetch(run.cache, x) for x in t["test_libs"]]

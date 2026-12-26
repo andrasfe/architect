@@ -154,7 +154,7 @@ def run(run_, limit=LIMIT, probe=0):
             gen[ocls, name.split("@")[0]] = mine
             if mine:
                 cases += mine
-                now.update(hotspot.run_cases(run_.cache, [odir, classes, ins["jar"]], mine, ocls, "mutant", obs))
+                now.update(hotspot.run_mutant(run_.cache, [odir, classes, ins["jar"]], mine, ocls, "mutant", obs))
         failing = []
         for rid, st in sorted(roots["statements"].items(), key=lambda kv: (len(kv[0]), kv[0])):
             cs = [c for c in gen.get((st.get("oracle_class", roots["oracle_class"]), machine.stmt_cases(st)), [])

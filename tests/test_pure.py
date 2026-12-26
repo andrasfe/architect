@@ -733,6 +733,33 @@ class DoubleAndArrayArguments(unittest.TestCase):
         self.assertEqual(res["c5"][1], "Q2[I2,I3]")             # a list by its elements
 
 
+class MutantThatDoesNotInitialize(unittest.TestCase):
+    def test_it_fails_its_cases_and_other_harness_failures_still_raise(self):
+        """A planted bug can stop a class from initializing, and with it the harness: the mutant
+        is caught, not the check broken. For any other program and failure the error stays."""
+        from architect import hotspot
+        cache = tempfile.mkdtemp(prefix="architect-init-")
+        self.addCleanup(shutil.rmtree, cache, True)
+        outs = []
+        for name, size in (("tree", "1"), ("mutant", "-1")):
+            src, out = os.path.join(cache, name, "A.java"), os.path.join(cache, name, "o")
+            os.makedirs(out)
+            _put(src, "package t; public class A { static final int[] X = new int[%s];"
+                      " public static int f(int i) { return i; } }" % size)
+            subprocess.run(["javac", "-d", out, src], check=True)
+            outs.append(out)
+        cases = [["c0", "t.A.f(I)I", "I3"]]
+        tree = hotspot.run_mutant(cache, outs[:1], cases)
+        self.assertEqual(tree, hotspot.run_cases(cache, outs[:1], cases))
+        now = hotspot.run_mutant(cache, outs[1:], cases)
+        self.assertEqual(hotspot.compare(cases, tree, now)["status"], "differ")
+        self.assertNotEqual(hotspot.summarize(cases, now, 1, "R1")["status"], "pass")
+        with self.assertRaises(hotspot.InitError):
+            hotspot.run_cases(cache, outs[1:], cases)
+        with self.assertRaises(hotspot.GateError):          # no such class: not something a mutant does
+            hotspot.run_mutant(cache, outs[:1], [["c0", "t.B.f(I)I", "I3"]])
+
+
 def _put(path, text):
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)

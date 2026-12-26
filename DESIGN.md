@@ -2810,7 +2810,8 @@ them with no judgment involved, and changes nothing in the run:
    as the original's baseline ran it (cases share static state in one JVM, and code reached
    through JDK callbacks or observers is invisible to the static closure). A mutant is *killed by the
    oracle* when some root statement fails, *killed by the comparison* when only the comparison
-   with the original (§5.6) sees it, and *survives* otherwise.
+   with the original (§5.6) sees it, and *survives* otherwise. A mutant whose class no longer
+   initializes fails every case it was run on; any other failure of the harness stops the check.
 
 The report gives the kill rate, the share killed by oracles alone (what the roots would catch
 without the original next to them), kills per root, and every survivor with its line. A survivor
