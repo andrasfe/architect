@@ -60,3 +60,8 @@ state, and "it did not finish" is reported as a result of its own.
 * The rubric and analyzers are the ones architect itself uses. The author without architect gets them as text, not as a gate.
 * Authors and reviewers are models of one family and may share tastes. No human judges.
 * After the authors finish, their logs are searched for reads outside their directories and for uses of later versions of the library. Any found are reported.
+
+## Changes after the start
+
+* 2026-12-28, minutes after both authors started and before either had delivered anything: `judge.py` checks the serialized form as promised
+  above, by its fields and by reading objects saved by the other version (`Fields.java`). The first commit compared only the version number.

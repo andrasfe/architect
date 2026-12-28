@@ -35,8 +35,17 @@ def api(name):
         if re.match(r"(public|protected) ", head):
             out |= {head} | {head.split(" {")[0] + " :: " + x.strip() for x in b.split("\n")[1:] if x.strip() not in ("", "}")}
     pub = [n for n in names if re.search(r"(?m)^(public|protected) .*\b" + re.escape(n) + r"\b[^;]*\{", text)]
-    out |= {x for n in pub for x in sh(["serialver", "-classpath", c, n]).stdout.splitlines() if "not Serializable" not in x}
+    out |= set(sh(["java", "-cp", J + "/f:" + c, "Fields", "fields"] + pub).stdout.splitlines())
     return out
+
+
+def saved(old, new):
+    """Whether each version reads what the other saved, as it reads its own."""
+    def run(n, *a): return sh(["java", "-cp", J + "/f:" + f"{OUT}/{n}/target/classes", "Fields"] + list(a))
+    for n in (old, new): run(n, "write", f"{OUT}/{n}/saved.bin")
+    want = run(old, "read", f"{OUT}/{old}/saved.bin").stdout
+    return {"reads what the original saved": bool(want) and run(new, "read", f"{OUT}/{old}/saved.bin").stdout == want,
+            "the original reads what it saved": bool(want) and run(old, "read", f"{OUT}/{new}/saved.bin").stdout == want}
 
 
 def heldout(name):
@@ -109,7 +118,7 @@ def pair(a, b, i):
 res = {n: build(n, s) for n, s in V}
 base = api(V[0][0])
 for n, _ in V:
-    res[n]["api"] = {"removed": sorted(base - api(n)), "added": sorted(api(n) - base)}; res[n]["heldout"] = heldout(n); res[n]["analyzers"] = analyzed(n)
+    res[n]["api"] = {"removed": sorted(base - api(n)), "added": sorted(api(n) - base)}; res[n]["saved"] = saved(V[0][0], n); res[n]["heldout"] = heldout(n); res[n]["analyzers"] = analyzed(n)
 canon.dump(OUT + "/mechanical.json", res); print(json.dumps({n: {k: v for k, v in r.items()} for n, r in res.items()}, indent=1)[:6000])
 if os.environ.get("REVIEWERS") != "no":
     jobs = [("score", n, i) for n, _ in V for i in range(SCORERS)] + [("pair", V[-2][0], V[-1][0], i) for i in range(PAIRS)]
