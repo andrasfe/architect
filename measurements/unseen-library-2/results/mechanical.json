@@ -1,0 +1,395 @@
+{
+  "a1": {
+    "analyzers": {
+      "by_tool": {
+        "checkstyle": 7,
+        "pmd": 17,
+        "spotbugs": 15
+      },
+      "classes": 19,
+      "findings": 39,
+      "lines": 4655,
+      "rules": {
+        "checkstyle:StaticVariableName": 2,
+        "checkstyle:VisibilityModifier": 5,
+        "pmd:AbstractClassWithoutAbstractMethod": 1,
+        "pmd:ArrayIsStoredDirectly": 1,
+        "pmd:AvoidFieldNameMatchingMethodName": 5,
+        "pmd:AvoidThrowingRawExceptionTypes": 1,
+        "pmd:MutableStaticState": 2,
+        "pmd:TooManyMethods": 6,
+        "pmd:UseVarargs": 1,
+        "spotbugs:CT_CONSTRUCTOR_THROW": 2,
+        "spotbugs:EI_EXPOSE_REP": 1,
+        "spotbugs:IAOM_DO_NOT_INCREASE_METHOD_ACCESSIBILITY": 1,
+        "spotbugs:IC_SUPERCLASS_USES_SUBCLASS_DURING_INITIALIZATION": 1,
+        "spotbugs:MS_SHOULD_BE_FINAL": 2,
+        "spotbugs:SE_BAD_FIELD": 1,
+        "spotbugs:SE_NO_SERIALVERSIONID": 5,
+        "spotbugs:THROWS_METHOD_THROWS_RUNTIMEEXCEPTION": 1,
+        "spotbugs:URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD": 1
+      },
+      "suppressions": 8
+    },
+    "api": {
+      "added": [],
+      "removed": []
+    },
+    "compiles": true,
+    "heldout": {
+      "cases": 400000,
+      "different": 0,
+      "error": "",
+      "examples": [],
+      "only the message text": 113066
+    },
+    "saved": {
+      "reads what the original saved": true,
+      "the original reads what it saved": true
+    },
+    "tests": "as the original: all but the two known ones pass"
+  },
+  "a2": {
+    "analyzers": {
+      "by_tool": {
+        "checkstyle": 7,
+        "pmd": 19,
+        "spotbugs": 16
+      },
+      "classes": 20,
+      "findings": 42,
+      "lines": 4678,
+      "rules": {
+        "checkstyle:StaticVariableName": 2,
+        "checkstyle:VisibilityModifier": 5,
+        "pmd:AbstractClassWithoutAbstractMethod": 1,
+        "pmd:ArrayIsStoredDirectly": 1,
+        "pmd:AvoidFieldNameMatchingMethodName": 5,
+        "pmd:AvoidThrowingRawExceptionTypes": 2,
+        "pmd:GodClass": 1,
+        "pmd:MutableStaticState": 2,
+        "pmd:TooManyMethods": 6,
+        "pmd:UseVarargs": 1,
+        "spotbugs:CT_CONSTRUCTOR_THROW": 2,
+        "spotbugs:EI_EXPOSE_REP": 1,
+        "spotbugs:IAOM_DO_NOT_INCREASE_METHOD_ACCESSIBILITY": 1,
+        "spotbugs:IC_SUPERCLASS_USES_SUBCLASS_DURING_INITIALIZATION": 1,
+        "spotbugs:MS_SHOULD_BE_FINAL": 2,
+        "spotbugs:SE_BAD_FIELD": 1,
+        "spotbugs:SE_NO_SERIALVERSIONID": 5,
+        "spotbugs:THROWS_METHOD_THROWS_RUNTIMEEXCEPTION": 2,
+        "spotbugs:URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD": 1
+      },
+      "suppressions": 7
+    },
+    "api": {
+      "added": [],
+      "removed": []
+    },
+    "compiles": true,
+    "heldout": {
+      "cases": 400000,
+      "different": 0,
+      "error": "",
+      "examples": [],
+      "only the message text": 113066
+    },
+    "saved": {
+      "reads what the original saved": true,
+      "the original reads what it saved": true
+    },
+    "tests": "as the original: all but the two known ones pass"
+  },
+  "a3": {
+    "analyzers": {
+      "by_tool": {
+        "checkstyle": 7,
+        "pmd": 18,
+        "spotbugs": 16
+      },
+      "classes": 18,
+      "findings": 41,
+      "lines": 4564,
+      "rules": {
+        "checkstyle:StaticVariableName": 2,
+        "checkstyle:VisibilityModifier": 5,
+        "pmd:AbstractClassWithoutAbstractMethod": 1,
+        "pmd:ArrayIsStoredDirectly": 1,
+        "pmd:AvoidFieldNameMatchingMethodName": 5,
+        "pmd:AvoidThrowingRawExceptionTypes": 2,
+        "pmd:MutableStaticState": 2,
+        "pmd:TooManyMethods": 6,
+        "pmd:UseVarargs": 1,
+        "spotbugs:CT_CONSTRUCTOR_THROW": 2,
+        "spotbugs:EI_EXPOSE_REP": 1,
+        "spotbugs:IAOM_DO_NOT_INCREASE_METHOD_ACCESSIBILITY": 1,
+        "spotbugs:IC_SUPERCLASS_USES_SUBCLASS_DURING_INITIALIZATION": 1,
+        "spotbugs:MS_SHOULD_BE_FINAL": 2,
+        "spotbugs:SE_BAD_FIELD": 1,
+        "spotbugs:SE_NO_SERIALVERSIONID": 5,
+        "spotbugs:THROWS_METHOD_THROWS_RUNTIMEEXCEPTION": 2,
+        "spotbugs:URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD": 1
+      },
+      "suppressions": 8
+    },
+    "api": {
+      "added": [],
+      "removed": []
+    },
+    "compiles": true,
+    "heldout": {
+      "cases": 400000,
+      "different": 0,
+      "error": "",
+      "examples": [],
+      "only the message text": 113066
+    },
+    "saved": {
+      "reads what the original saved": true,
+      "the original reads what it saved": true
+    },
+    "tests": "as the original: all but the two known ones pass"
+  },
+  "b1": {
+    "analyzers": {
+      "by_tool": {
+        "checkstyle": 7,
+        "pmd": 23,
+        "spotbugs": 11
+      },
+      "classes": 20,
+      "findings": 41,
+      "lines": 4545,
+      "rules": {
+        "checkstyle:StaticVariableName": 2,
+        "checkstyle:VisibilityModifier": 5,
+        "pmd:AbstractClassWithoutAbstractMethod": 1,
+        "pmd:AccessorMethodGeneration": 3,
+        "pmd:ArrayIsStoredDirectly": 1,
+        "pmd:AvoidFieldNameMatchingMethodName": 5,
+        "pmd:AvoidThrowingRawExceptionTypes": 2,
+        "pmd:LawOfDemeter": 1,
+        "pmd:MutableStaticState": 2,
+        "pmd:NonSerializableClass": 1,
+        "pmd:TooManyMethods": 6,
+        "pmd:UseVarargs": 1,
+        "spotbugs:CT_CONSTRUCTOR_THROW": 2,
+        "spotbugs:EI_EXPOSE_REP": 1,
+        "spotbugs:IAOM_DO_NOT_INCREASE_METHOD_ACCESSIBILITY": 1,
+        "spotbugs:IC_SUPERCLASS_USES_SUBCLASS_DURING_INITIALIZATION": 1,
+        "spotbugs:MS_SHOULD_BE_FINAL": 2,
+        "spotbugs:SE_BAD_FIELD": 1,
+        "spotbugs:THROWS_METHOD_THROWS_RUNTIMEEXCEPTION": 2,
+        "spotbugs:URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD": 1
+      },
+      "suppressions": 0
+    },
+    "api": {
+      "added": [],
+      "removed": []
+    },
+    "compiles": true,
+    "heldout": {
+      "cases": 400000,
+      "different": 0,
+      "error": "",
+      "examples": [],
+      "only the message text": 113066
+    },
+    "saved": {
+      "reads what the original saved": true,
+      "the original reads what it saved": true
+    },
+    "tests": "as the original: all but the two known ones pass"
+  },
+  "b2": {
+    "analyzers": {
+      "by_tool": {
+        "checkstyle": 7,
+        "pmd": 27,
+        "spotbugs": 12
+      },
+      "classes": 19,
+      "findings": 46,
+      "lines": 4563,
+      "rules": {
+        "checkstyle:StaticVariableName": 2,
+        "checkstyle:VisibilityModifier": 5,
+        "pmd:AbstractClassWithoutAbstractMethod": 1,
+        "pmd:AccessorMethodGeneration": 3,
+        "pmd:ArrayIsStoredDirectly": 1,
+        "pmd:AvoidFieldNameMatchingMethodName": 5,
+        "pmd:AvoidStringBufferField": 1,
+        "pmd:AvoidThrowingRawExceptionTypes": 2,
+        "pmd:GodClass": 1,
+        "pmd:MutableStaticState": 2,
+        "pmd:NonSerializableClass": 1,
+        "pmd:TooManyMethods": 7,
+        "pmd:UseVarargs": 1,
+        "pmd:UselessOverridingMethod": 2,
+        "spotbugs:CT_CONSTRUCTOR_THROW": 3,
+        "spotbugs:EI_EXPOSE_REP": 1,
+        "spotbugs:IAOM_DO_NOT_INCREASE_METHOD_ACCESSIBILITY": 1,
+        "spotbugs:IC_SUPERCLASS_USES_SUBCLASS_DURING_INITIALIZATION": 1,
+        "spotbugs:MS_SHOULD_BE_FINAL": 2,
+        "spotbugs:SE_BAD_FIELD": 1,
+        "spotbugs:THROWS_METHOD_THROWS_RUNTIMEEXCEPTION": 2,
+        "spotbugs:URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD": 1
+      },
+      "suppressions": 0
+    },
+    "api": {
+      "added": [],
+      "removed": []
+    },
+    "compiles": true,
+    "heldout": {
+      "cases": 400000,
+      "different": 0,
+      "error": "",
+      "examples": [],
+      "only the message text": 113066
+    },
+    "saved": {
+      "reads what the original saved": true,
+      "the original reads what it saved": true
+    },
+    "tests": "as the original: all but the two known ones pass"
+  },
+  "b3": {
+    "analyzers": {
+      "by_tool": {
+        "checkstyle": 7,
+        "pmd": 22,
+        "spotbugs": 12
+      },
+      "classes": 19,
+      "findings": 41,
+      "lines": 4704,
+      "rules": {
+        "checkstyle:StaticVariableName": 2,
+        "checkstyle:VisibilityModifier": 5,
+        "pmd:AbstractClassWithoutAbstractMethod": 1,
+        "pmd:AccessorMethodGeneration": 1,
+        "pmd:ArrayIsStoredDirectly": 1,
+        "pmd:AvoidFieldNameMatchingMethodName": 5,
+        "pmd:AvoidStringBufferField": 1,
+        "pmd:AvoidThrowingRawExceptionTypes": 2,
+        "pmd:GodClass": 1,
+        "pmd:MutableStaticState": 2,
+        "pmd:NonSerializableClass": 1,
+        "pmd:TooManyMethods": 6,
+        "pmd:UseVarargs": 1,
+        "spotbugs:CT_CONSTRUCTOR_THROW": 3,
+        "spotbugs:EI_EXPOSE_REP": 1,
+        "spotbugs:IAOM_DO_NOT_INCREASE_METHOD_ACCESSIBILITY": 1,
+        "spotbugs:IC_SUPERCLASS_USES_SUBCLASS_DURING_INITIALIZATION": 1,
+        "spotbugs:MS_SHOULD_BE_FINAL": 2,
+        "spotbugs:SE_BAD_FIELD": 1,
+        "spotbugs:THROWS_METHOD_THROWS_RUNTIMEEXCEPTION": 2,
+        "spotbugs:URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD": 1
+      },
+      "suppressions": 0
+    },
+    "api": {
+      "added": [],
+      "removed": []
+    },
+    "compiles": true,
+    "heldout": {
+      "cases": 400000,
+      "different": 0,
+      "error": "",
+      "examples": [],
+      "only the message text": 113066
+    },
+    "saved": {
+      "reads what the original saved": true,
+      "the original reads what it saved": true
+    },
+    "tests": "as the original: all but the two known ones pass"
+  },
+  "original": {
+    "analyzers": {
+      "by_tool": {
+        "checkstyle": 311,
+        "cpd": 2,
+        "pmd": 94,
+        "spotbugs": 27
+      },
+      "classes": 15,
+      "findings": 434,
+      "lines": 3964,
+      "rules": {
+        "checkstyle:DeclarationOrder": 3,
+        "checkstyle:DesignForExtension": 17,
+        "checkstyle:EmptyBlock": 3,
+        "checkstyle:FinalClass": 1,
+        "checkstyle:FinalParameters": 190,
+        "checkstyle:HiddenField": 17,
+        "checkstyle:JavadocPackage": 1,
+        "checkstyle:JavadocVariable": 47,
+        "checkstyle:MagicNumber": 20,
+        "checkstyle:RedundantModifier": 2,
+        "checkstyle:StaticVariableName": 2,
+        "checkstyle:VisibilityModifier": 8,
+        "cpd:DuplicatedCode": 2,
+        "pmd:AbstractClassWithoutAbstractMethod": 1,
+        "pmd:AccessorClassGeneration": 1,
+        "pmd:AccessorMethodGeneration": 2,
+        "pmd:ArrayIsStoredDirectly": 1,
+        "pmd:AssignmentInOperand": 4,
+        "pmd:AvoidDuplicateLiterals": 3,
+        "pmd:AvoidFieldNameMatchingMethodName": 5,
+        "pmd:AvoidLiteralsInIfCondition": 13,
+        "pmd:AvoidStringBufferField": 1,
+        "pmd:AvoidSynchronizedAtMethodLevel": 1,
+        "pmd:AvoidThrowingNullPointerException": 26,
+        "pmd:AvoidThrowingRawExceptionTypes": 2,
+        "pmd:ClassWithOnlyPrivateConstructorsShouldBeFinal": 1,
+        "pmd:CyclomaticComplexity": 4,
+        "pmd:GodClass": 1,
+        "pmd:LawOfDemeter": 1,
+        "pmd:MissingOverride": 8,
+        "pmd:MutableStaticState": 2,
+        "pmd:PublicMemberInNonPublicType": 2,
+        "pmd:RedundantFieldInitializer": 1,
+        "pmd:ReturnEmptyCollectionRatherThanNull": 3,
+        "pmd:TooManyMethods": 7,
+        "pmd:UseVarargs": 2,
+        "pmd:UselessOverridingMethod": 2,
+        "spotbugs:CT_CONSTRUCTOR_THROW": 7,
+        "spotbugs:EI_EXPOSE_REP": 1,
+        "spotbugs:IAOM_DO_NOT_INCREASE_METHOD_ACCESSIBILITY": 1,
+        "spotbugs:IC_SUPERCLASS_USES_SUBCLASS_DURING_INITIALIZATION": 1,
+        "spotbugs:MS_SHOULD_BE_FINAL": 2,
+        "spotbugs:PZLA_PREFER_ZERO_LENGTH_ARRAYS": 1,
+        "spotbugs:RS_READOBJECT_SYNC": 1,
+        "spotbugs:SE_BAD_FIELD": 1,
+        "spotbugs:SE_NO_SERIALVERSIONID": 5,
+        "spotbugs:SIC_INNER_SHOULD_BE_STATIC_ANON": 2,
+        "spotbugs:THROWS_METHOD_THROWS_RUNTIMEEXCEPTION": 2,
+        "spotbugs:URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD": 1,
+        "spotbugs:UWF_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR": 2
+      },
+      "suppressions": 8
+    },
+    "api": {
+      "added": [],
+      "removed": []
+    },
+    "compiles": true,
+    "heldout": {
+      "cases": 400000,
+      "different": 0,
+      "error": "",
+      "examples": [],
+      "only the message text": 0
+    },
+    "saved": {
+      "reads what the original saved": true,
+      "the original reads what it saved": true
+    },
+    "tests": "as the original: all but the two known ones pass"
+  }
+}

@@ -1,0 +1,39 @@
+{
+ "session": "1aa83cf9-7a6b-4a69-88af-68936661b445",
+ "turns": [
+  {
+   "cost": 4.3849932,
+   "subtype": "success",
+   "error": false,
+   "minutes": 18.9,
+   "done": false
+  },
+  {
+   "cost": 4.8713256,
+   "subtype": "success",
+   "error": false,
+   "minutes": 0.8,
+   "done": false
+  },
+  {
+   "cost": 5.1067028,
+   "subtype": "success",
+   "error": false,
+   "minutes": 0.2,
+   "done": true
+  },
+  {
+   "cost": 5.238301600000001,
+   "subtype": "success",
+   "error": false,
+   "minutes": 0.2,
+   "done": true
+  }
+ ],
+ "started": 1798496820.693738,
+ "end": "finished",
+ "spent": 11.68,
+ "own": 5.24,
+ "nested": 6.44,
+ "hours": 0.33
+}

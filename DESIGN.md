@@ -3472,5 +3472,19 @@ its author would have to fix or have excepted. A version of it that no longer pu
 
 * The cost of an entry still includes the decisions of static initialisers. That base hides small growth: six pointless decisions in `CSVFormat.getDelimiter()` passed the cost limit,
   and only the analyzers refused them. Edition 1 has the same blind spot.
-* The edition was written after seeing one trial, and checked on the same two designs. That it leads to better designs is not shown; that takes a trial on another library.
+* The edition was written after seeing one trial, and checked on the same two designs. That it leads to better designs is not shown. The trial made to find out (§18.8) came out against it.
 * `check-tree` could not finish on Commons CSV within its hour (§18.6). That was a separate fault, mended in §17.15 (a cap on the calls recorded of one test).
+
+### 18.8 A second trial, with the second edition: worse designs
+
+`measurements/unseen-library-2` holds a trial on minimal-json 0.9.5, three authors with architect and three without, protocol first. The versions made **without** architect won all 9 pairs
+with all 27 votes, and scored 3.90 against 3.75 on average. By the rule set beforehand, architect's designs were worse. They used 4 times as much. Behaviour was kept by all six.
+
+What the diagnosis found:
+
+* The gates refuse all three designs the reviewers preferred. Reasons are a declared `serialVersionUID` equal to the computed one (a fault), an entry without decisions that gets two, two published
+  methods wrongly said to be no longer called, and analyzer findings that were in the original too, but suppressed there.
+* That is the second trial in which counts that stand in for good design refused what reviewers prefer. Mending the refusals of the first (§18.7) left others of the same kind.
+* A panel that accepts 3 of 3 says less than it seems to: of six fresh reviewers, none accepted a1 and two accepted a3, both of which architect's own panel had accepted 3 of 3.
+
+What architect does show, in both trials, is that behaviour was kept, with a record that can be replayed. The versions made without it kept their behaviour as well.
