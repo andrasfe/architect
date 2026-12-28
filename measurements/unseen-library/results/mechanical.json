@@ -1,0 +1,172 @@
+{
+  "original": {
+    "analyzers": {
+      "by_tool": {
+        "checkstyle": 134,
+        "cpd": 1,
+        "pmd": 99,
+        "spotbugs": 5
+      },
+      "classes": 11,
+      "findings": 239,
+      "lines": 3885,
+      "rules": {
+        "checkstyle:AvoidStarImport": 1,
+        "checkstyle:DeclarationOrder": 26,
+        "checkstyle:FallThrough": 1,
+        "checkstyle:FinalParameters": 2,
+        "checkstyle:HiddenField": 42,
+        "checkstyle:HideUtilityClassConstructor": 1,
+        "checkstyle:JavadocMethod": 5,
+        "checkstyle:JavadocVariable": 41,
+        "checkstyle:MagicNumber": 8,
+        "checkstyle:ParameterNumber": 1,
+        "checkstyle:TodoComment": 3,
+        "checkstyle:VisibilityModifier": 3,
+        "cpd:DuplicatedCode": 1,
+        "pmd:AssignmentInOperand": 1,
+        "pmd:AvoidDeeplyNestedIfStmts": 7,
+        "pmd:AvoidDuplicateLiterals": 1,
+        "pmd:AvoidFieldNameMatchingMethodName": 2,
+        "pmd:AvoidFileStream": 1,
+        "pmd:AvoidInstantiatingObjectsInLoops": 1,
+        "pmd:AvoidReassigningLoopVariables": 1,
+        "pmd:AvoidReassigningParameters": 2,
+        "pmd:AvoidStringBufferField": 1,
+        "pmd:AvoidThrowingRawExceptionTypes": 1,
+        "pmd:AvoidUncheckedExceptionsInSignatures": 1,
+        "pmd:CognitiveComplexity": 7,
+        "pmd:ConsecutiveAppendsShouldReuse": 7,
+        "pmd:ConsecutiveLiteralAppends": 7,
+        "pmd:CyclomaticComplexity": 12,
+        "pmd:ExcessivePublicCount": 1,
+        "pmd:ExhaustiveSwitchHasDefault": 2,
+        "pmd:GodClass": 2,
+        "pmd:InefficientEmptyStringCheck": 1,
+        "pmd:InstantiableUtilityClass": 1,
+        "pmd:InsufficientStringBufferDeclaration": 1,
+        "pmd:LawOfDemeter": 18,
+        "pmd:MethodReturnsInternalArray": 1,
+        "pmd:NPathComplexity": 5,
+        "pmd:NcssCount": 1,
+        "pmd:NullAssignment": 2,
+        "pmd:OnDemandImport": 1,
+        "pmd:OptimizableToArrayCall": 1,
+        "pmd:PreserveStackTrace": 1,
+        "pmd:PublicMemberInNonPublicType": 2,
+        "pmd:ReturnEmptyCollectionRatherThanNull": 5,
+        "pmd:TooManyMethods": 1,
+        "pmd:UseVarargs": 1,
+        "spotbugs:PZLA_PREFER_ZERO_LENGTH_ARRAYS": 3,
+        "spotbugs:SF_SWITCH_FALLTHROUGH": 1,
+        "spotbugs:THROWS_METHOD_THROWS_RUNTIMEEXCEPTION": 1
+      },
+      "suppressions": 0
+    },
+    "api": {
+      "added": [],
+      "removed": []
+    },
+    "compiles": true,
+    "heldout": {
+      "cases": 400000,
+      "different": 0,
+      "error": "",
+      "examples": [],
+      "only the message text": 0
+    },
+    "saved": {
+      "reads what the original saved": true,
+      "the original reads what it saved": true
+    },
+    "tests": "OK (240 tests)"
+  },
+  "with": {
+    "analyzers": {
+      "by_tool": {
+        "checkstyle": 3,
+        "pmd": 10,
+        "spotbugs": 1
+      },
+      "classes": 21,
+      "findings": 14,
+      "lines": 4313,
+      "rules": {
+        "checkstyle:VisibilityModifier": 3,
+        "pmd:AvoidFieldNameMatchingMethodName": 1,
+        "pmd:AvoidFileStream": 1,
+        "pmd:AvoidStringBufferField": 1,
+        "pmd:AvoidThrowingRawExceptionTypes": 1,
+        "pmd:ExcessivePublicCount": 1,
+        "pmd:PublicMemberInNonPublicType": 2,
+        "pmd:ReturnEmptyCollectionRatherThanNull": 2,
+        "pmd:TooManyMethods": 1,
+        "spotbugs:THROWS_METHOD_THROWS_RUNTIMEEXCEPTION": 1
+      },
+      "suppressions": 0
+    },
+    "api": {
+      "added": [],
+      "removed": []
+    },
+    "compiles": true,
+    "heldout": {
+      "cases": 400000,
+      "different": 0,
+      "error": "",
+      "examples": [],
+      "only the message text": 0
+    },
+    "saved": {
+      "reads what the original saved": true,
+      "the original reads what it saved": true
+    },
+    "tests": "OK (240 tests)"
+  },
+  "without": {
+    "analyzers": {
+      "by_tool": {
+        "checkstyle": 3,
+        "pmd": 14,
+        "spotbugs": 1
+      },
+      "classes": 22,
+      "findings": 18,
+      "lines": 4584,
+      "rules": {
+        "checkstyle:VisibilityModifier": 3,
+        "pmd:AvoidCatchingGenericException": 2,
+        "pmd:AvoidFieldNameMatchingMethodName": 1,
+        "pmd:AvoidFileStream": 1,
+        "pmd:AvoidStringBufferField": 1,
+        "pmd:AvoidThrowingRawExceptionTypes": 1,
+        "pmd:ExcessivePublicCount": 1,
+        "pmd:GodClass": 1,
+        "pmd:LawOfDemeter": 1,
+        "pmd:NullAssignment": 1,
+        "pmd:ReturnEmptyCollectionRatherThanNull": 2,
+        "pmd:TooManyFields": 1,
+        "pmd:TooManyMethods": 1,
+        "spotbugs:THROWS_METHOD_THROWS_RUNTIMEEXCEPTION": 1
+      },
+      "suppressions": 0
+    },
+    "api": {
+      "added": [],
+      "removed": []
+    },
+    "compiles": true,
+    "heldout": {
+      "cases": 400000,
+      "different": 0,
+      "error": "",
+      "examples": [],
+      "only the message text": 36413
+    },
+    "saved": {
+      "reads what the original saved": true,
+      "the original reads what it saved": true
+    },
+    "tests": "OK (240 tests)"
+  }
+}

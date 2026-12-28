@@ -27,6 +27,7 @@ nogoods, budgets, climb, revisit, the set of legal actions):
 * **Good design is checked, not assumed** (§18): PMD, its copy-paste detector, SpotBugs and
   Checkstyle must find nothing on the finished tree, and a panel of three isolated reviewers must
   accept the design. Exceptions need two of three votes; a rejection starts another round.
+  In a [trial on a library it had not seen](measurements/unseen-library/REPORT.md) this did not lead to a better design than the same model reached without architect.
 * **The coding agent drives** ([`skills/architect/SKILL.md`](skills/architect/SKILL.md), [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md)): it does
   the creative steps as files in `nodes/<id>/work/`; `architect submit` gates them; accepted
   work is recorded and replayed. JSON output and stable exit codes; Claude Code hooks in

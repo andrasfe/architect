@@ -3430,3 +3430,15 @@ No panel of this run raised a blocking finding, and each granted all 60 exceptio
 * A 4 is the lowest score that accepts, and the third panel gave no 5. Its reviewers still left suggestions.
 * It is one library, and one the harness was developed on. How architect does on a library it has not seen, and whether
   it does better than refactoring without it, is not measured.
+
+### 18.6 A trial on a library architect had not seen: no better design
+
+`measurements/unseen-library` holds a trial whose protocol was committed first: the same model re-designed Commons CSV 1.4 with architect and
+without it, for the same goal and with the same rubric. Six blind reviewers per version scored both the same (3.69 and 3.67; the original 2.33). Side by side, all
+eight reviewers preferred the version made **without** architect. By the rule set beforehand no difference was shown; nothing in it supports the claim that architect leads
+to better designs. The run with architect cost 3.5 times as much and did not finish.
+
+One cause was found and measured. The entry cost (§16.10), which gates **architecture** and **target** hold a step to, adds up the whole complexity of every method an entry
+may run, static initialisers included. It charges a class's set-up to each of its getters, and counts 1 for every method without a decision. So it refused the immutable
+`CSVFormat` that the reviewers preferred, as 45% costlier than the original, although by decisions alone it is 40% simpler. Gate **leaf-shape** also refuses changes to package-private classes and
+to internal constants, which no user of the library can see. Until these two are corrected, a rejection by them is not evidence of a worse design.
