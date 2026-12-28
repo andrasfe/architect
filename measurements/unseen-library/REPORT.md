@@ -20,7 +20,7 @@ Nothing here supports the claim that architect leads to a better design than the
 | Published API and serialized form | - | same | same |
 | Held-out check: different results in 400,000 cases | - | 0 | 0 |
 | Held-out check: only the message text differs | - | 0 | 36,413 |
-| Cost in US dollars (author itself + sessions it started) | - | 43.29 (19.23 + 24.06) | 12.44 (7.30 + 5.14) |
+| Usage at API list prices, in US dollars, as Claude Code reports it; the runs used a subscription, so this was not billed (author itself + sessions it started) | - | 43.29 (19.23 + 24.06) | 12.44 (7.30 + 5.14) |
 | Hours | - | 2.19 | 0.44 |
 
 Mean score by criterion:
