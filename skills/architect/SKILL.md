@@ -61,6 +61,8 @@ The analyzers run on every step, and a step may not add a finding of any rule. S
 
 * `final` parameters, never reassigned; private fields; no magic numbers; complete Javadoc.
 * Short methods with one job; no deeply nested branches; no exceptions as control flow.
+* Keep what the original guarantees: `final` fields, immutability, checks in one constructor. Reviewers put these above
+  a smaller count, and small methods without a decision cost nothing in a new run (DESIGN.md §18.7).
 * No parameter that only repeats a field, and no `Supplier` or wrapper that serves a single caller.
 * Names that say everything the method does. One that also handles errors is not a "find".
 

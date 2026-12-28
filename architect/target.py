@@ -72,11 +72,22 @@ Good design (DESIGN.md §18): with `design_check`, on in every newly adopted tar
 and no step may add a finding of any rule. There an "original" budget of class_deps also allows the
 dependencies of classes split off (`split_deps`): the panel, not a count, judges whether a split pays.
 
+`rules` is which edition of the rules a target is held to (DESIGN.md §18.7). A new target with
+design_check gets 2, a run keeps the edition of its first target, and a target that states none has 1.
+Under 2:
+  live_cc and the cost of an entry count decisions (cyclomatic complexity minus 1 per method), so
+  code split into small methods without a decision is not "more complex"; an entry may cost
+  `entry_growth` more than in the original, rounded up to a whole decision;
+  lcom4_over_1, class_deps, propagation_cost, wmc_max and rfc_max have no budget unless the target
+  sets one: they are shown, and the panel judges cohesion and coupling;
+  an in-place leaf may change classes nobody outside it can see (machine.py, `_internal`).
+
 What the driving agent decides is the design: the modules, which classes stay old on
 purpose, what may be dropped from the API, and budgets stricter than the defaults. Those
 are judgment; everything they are checked against is code.
 """
 import fnmatch
+import math
 import os
 
 from architect import architecture, canon, concerns, quality
@@ -101,13 +112,15 @@ DEFAULTS = {"live_cc": "original", "max_cc": "original", "classes": None, "forwa
             "lcom4_over_1": "original", "old_live_cc": 0, "entries_costlier": 0, "api_removed": 0, "hooks_bypassed": 0,
             "api_unbound": 0, "modules": 0, "thin_entries": 0, "free_heavy": 0, "analyzer_findings": 0, "design_panel": 0,
             **{k: "original" for k in STRUCTURE_GOALS + GRAPH_GOALS}}
+RULES = 2                      # the edition a new target with design_check is held to (§18.7)
+JUDGED = ("lcom4_over_1",) + GRAPH_GOALS          # from edition 2 on the panel judges these: no budget by default
 # goals whose budget may be "original": those the original program has a value for
 ORIGINAL_OK = ("live_cc", "max_cc", "classes", "forwarders", "clone_groups", "lcom4_over_1") + STRUCTURE_GOALS + GRAPH_GOALS
 KEYS = {"version", "_doc", "budgets", "entry_growth", "keep_old", "drop_api", "unbound", "modules",
         "min_nonfree", "max_free_share", "free_ok", "rounds", "tests", "unsupported", "min_kill", "min_oracle_kill",
         "adequacy_sample", "differential_seeds", "test_libs", "exempt", "round_margin", "negative_control",
         "tree_mutants", "min_tree_kill", "min_line_coverage", "min_branch_coverage", "child_cases",
-        "design_check"}
+        "design_check", "rules"}
 
 
 def _num(x):
@@ -178,6 +191,8 @@ def validate(t):
     for k in ("child_cases", "design_check"):
         if k in t and not isinstance(t[k], bool):
             p.append(f"{k}: true or false")
+    if t.get("rules", 1) not in range(1, RULES + 1) or isinstance(t.get("rules"), bool):
+        p.append(f"rules: an edition from 1 to {RULES}")
     for k in ("min_nonfree", "rounds", "adequacy_sample", "differential_seeds", "negative_control", "tree_mutants"):
         if k in t and not (isinstance(t[k], int) and not isinstance(t[k], bool) and t[k] >= 0):
             p.append(f"{k}: a whole number >= 0")
@@ -209,7 +224,9 @@ def normalized(t):
            "tree_mutants": 0, "min_tree_kill": None, "min_line_coverage": None, "min_branch_coverage": None,
            "child_cases": False,
            # off here only because targets adopted before §18 do not state it: adopting one states it
-           "design_check": False}
+           "design_check": False, "rules": 1}
+    if t.get("rules", 1) >= 2:
+        out["budgets"].update({k: None for k in JUDGED})
     for k, v in t.items():
         if k == "budgets":
             out["budgets"].update(v)
@@ -271,7 +288,8 @@ def looser(old, new, original, goals=GOALS, first=False):
                      ("min_line_coverage", lambda a, b: a is not None and (b is None or b < a)),
                      ("min_branch_coverage", lambda a, b: a is not None and (b is None or b < a)),
                      ("child_cases", lambda a, b: bool(a) and not b),
-                     ("design_check", lambda a, b: bool(a) and not b)):
+                     ("design_check", lambda a, b: bool(a) and not b),
+                     ("rules", lambda a, b: a != b)):
         if worse(old.get(k), new.get(k)):
             out.append(f"{k}: {new[k]} is looser than {old[k]}")
     if old.get("modules") and new.get("modules") != old.get("modules"):
@@ -340,7 +358,7 @@ def measures(cache, orig_dir, hybrid_dir, tree, entries, recompile, t, sources=N
         nrows = structure.methods(structure.match(structure.measure(cache, nf, jar), set(n["live"])), set(n["live"]))
         st = {"orig": structure.summary(orows), "now": structure.summary(nrows, ex),
               "rows": [r for r in nrows if r[3] not in ex]}
-    per = _entry_costs(m, entries)
+    per = _entry_costs(m, entries, t.get("rules", 1) >= 2)
     keep = t.get("keep_old", [])
     alive = set(quality.live(m.ix, sorted(set(n["api_methods"]) - set(_expand(excluded, n["api_methods"])))))
     old_live = []
@@ -387,9 +405,16 @@ def _constant_insn(c, insn):
     return True
 
 
-def _entry_costs(m, entries):
+def _entry_costs(m, entries, decisions=False):
     """architecture.measure_entries with constant-only static initialisers costing nothing,
-    on both sides (the architecture gate's own ratchet still counts them)."""
+    on both sides (the architecture gate's own ratchet still counts them). `decisions`: as
+    architecture.entry_costs counts them, where such an initialiser costs nothing anyway."""
+    if decisions:
+        before = architecture.entry_costs(m.orig, m.cc_orig, entries, True)
+        after = architecture.entry_costs(m.ix, m.cc, entries, True)
+        return {e: {"original": {k: before[e][k] for k in ("cost", "footprint", "methods")},
+                    "now": {k: after[e][k] for k in ("cost", "footprint", "methods")}} for e in sorted(entries)}
+
     def free(ix, cc):
         out = dict(cc)
         for c in ix:
@@ -414,6 +439,18 @@ def _throwable(ix, c):
 
 def _expand(patterns, members):
     return [x for x in members if _match(x, patterns)]
+
+
+def live_cc(x, s, t):
+    """The live_cc of a measure `x` (its summary `s`) as target `t` counts it: edition 2 leaves out the 1
+    every method counts."""
+    return s["live_cc"] - (x["live_methods"] if t.get("rules", 1) >= 2 else 0)
+
+
+def cost_limit(cost, growth):
+    """What an entry may cost under edition 2: `growth` more than in the original, rounded up to a
+    whole decision (10% of three decisions is none at all). An entry without a decision gets none."""
+    return math.ceil(round(cost * (1 + growth), 6))
 
 
 def _modules(m, alive, mods):
@@ -448,8 +485,10 @@ def design_values(t, ms, boundary):
         v = b.get(k)
         return orig_value if v == "original" else v
     growth = t["entry_growth"]
+    decisions = t.get("rules", 1) >= 2
     costlier = sorted(e for e, v in ms["entries"].items()
-                      if v["now"]["cost"] > v["original"]["cost"] * (1 + growth))
+                      if v["now"]["cost"] > (cost_limit(v["original"]["cost"], growth) if decisions else
+                                             v["original"]["cost"] * (1 + growth)))
     removed = [x for x in quality.compare_api(o, n) if not _match(x, t.get("drop_api", {}))]
     ex = t.get("exempt", {})
     # exempt methods (a stated reason each, §17.13) are left out of the method-level goals of
@@ -460,7 +499,7 @@ def design_values(t, ms, boundary):
     fwd = [x for x in n["forwarders"] if x not in ex]
     groups = [g for g in ([x for x in g if x not in ex] for g in n["clones"]) if len(g) > 1]
     out = {
-        "live_cc": (sn["live_cc"], budget("live_cc", so["live_cc"]), []),
+        "live_cc": (live_cc(n, sn, t), budget("live_cc", live_cc(o, so, t)), []),
         # past its budget, max_cc's distance counts every method over it (summed excess), so
         # bringing down the second-worst method shows as progress (§17.13)
         "max_cc": (top[0], max_budget, [f"{m} ({c})" for c, m in ccs[:20]] if top[1] else [],

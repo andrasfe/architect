@@ -58,6 +58,10 @@ not "worse": an entry may touch more classes than before the step when each one 
 step itself makes or one the entry ran in the original. Neither is sharing a rule between two methods:
 an entry may cost more than before the step while it costs no more than in the original, and all
 entries together cost no more than before the step.
+
+A target of the second edition (target.py's `rules`, DESIGN.md §18.7) counts decisions instead: an entry
+costs the cyclomatic complexity of what it may run minus 1 per method. There an entry may cost more
+than before the step up to the target's limit for it (target.cost_limit of its cost in the original).
 """
 import json
 import os
@@ -523,16 +527,17 @@ def closure(ix, subs, starts, memo=None):
     return seen
 
 
-def entry_costs(ix, cc, entries):
+def entry_costs(ix, cc, entries, decisions=False):
     """{entry: {"cost", "footprint", "methods", "new"}}; "new" is whether the closure runs
-    any code the original does not have (set by the caller's model)."""
+    any code the original does not have (set by the caller's model). `decisions`: a method costs
+    its decisions, so one without any costs nothing."""
     subs, memo, out = _subtypes(ix), {}, {}
     for e in sorted(entries):
         ms = closure(ix, subs, [e], memo)
         cost = 0
         for mid in ms:
             c, sig = concerns.split_mid(mid)
-            cost += cc.get(c, {}).get(sig, [1, 0])[0]
+            cost += cc.get(c, {}).get(sig, [1, 0])[0] - (1 if decisions else 0)
         out[e] = {"cost": cost, "footprint": len({top(concerns.split_mid(x)[0]) for x in ms}),
                   "methods": len(ms), "_closure": ms}
     return out
@@ -617,13 +622,14 @@ def _shape(tree):
 
 
 def gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entries, exempt=(), recompile=None,
-         splitting=False):
+         splitting=False, limit=None):
     """The architecture gate of a step: the rules on the candidate hybrid, and the ratchet
     from the hybrid before the step to the candidate. Returns a result dict for check.json.
     Cached by everything it reads (hybrid directories are named by the digest of what was
     compiled into them), so the same step checked twice (a submit, then CI's replays) costs
     one computation. `splitting`: the run's target has design_check, so the footprint may grow
-    by classes split off, and cost may move between entries (module doc)."""
+    by classes split off, and cost may move between entries (module doc). `limit`: under a target of the second edition,
+    (its name, the function from an entry's decisions in the original to what it may cost)."""
     def dkey(d):
         if not d:
             return None
@@ -635,16 +641,19 @@ def gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entrie
                             "before": dkey(before_dir), "after": dkey(after_dir),
                             "bt": _shape(before_tree), "at": _shape(after_tree),
                             "entries": sorted(entries), "exempt": sorted(exempt),
-                            **({"splitting": 2} if splitting else {})})[:24]
+                            **({"splitting": 2} if splitting else {}),
+                            **({"limit": limit[0]} if limit else {})})[:24]
     p = os.path.join(cache, "architecture", VERSION, "gates", key + ".json")
     if os.path.exists(p):
         return canon.load(p)
-    out = _gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entries, exempt, recompile, splitting)
+    out = _gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entries, exempt, recompile, splitting,
+                limit[1] if limit else None)
     canon.dump(p, out)
     return out
 
 
-def _gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entries, exempt, recompile, splitting=False):
+def _gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entries, exempt, recompile, splitting=False,
+          limit=None):
     after = Model(cache, orig_dir, after_dir, after_tree, recompile)
     before = Model(cache, orig_dir, before_dir, before_tree, recompile)
     orig_pairs = _orig_pairs(cache, orig_dir, after.orig)
@@ -653,11 +662,11 @@ def _gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entri
     # so a violation here is this step's; report only what is new, stated once
     old = set(layering(before) + node_cycles(before) + package_cycles(before, orig_pairs))
     v = [x for x in v if x not in old]
-    b = entry_costs(before.ix, before.cc, entries)
-    a = entry_costs(after.ix, after.cc, entries)
+    b = entry_costs(before.ix, before.cc, entries, bool(limit))
+    a = entry_costs(after.ix, after.cc, entries, bool(limit))
     replaced = {mid for mid in _replaced(before, after) if top(concerns.split_mid(mid)[0]) not in set(exempt)}
     ratchet, first = [], 0
-    o = entry_costs(after.orig, after.cc_orig, entries) if splitting else {}
+    o = entry_costs(after.orig, after.cc_orig, entries, bool(limit)) if splitting or limit else {}
     for e in sorted(entries):
         if not refactored(before, b[e]["_closure"]):
             first += refactored(after, a[e]["_closure"])
@@ -669,7 +678,7 @@ def _gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entri
             if a[e][k] > b[e][k]:
                 if k == "footprint" and splitting and not coupled(b[e], a[e], o[e], before.ix):
                     continue
-                if k == "cost" and splitting and moved(b, a, o, e):
+                if k == "cost" and (a[e]["cost"] <= limit(o[e]["cost"]) if limit else splitting and moved(b, a, o, e)):
                     continue
                 ratchet.append(f"ratchet: {e}: {k} rose from {b[e][k]} to {a[e][k]}; this step replaces new code "
                                f"this entry ran ({', '.join(hit[:3])}), and new structure may not get worse")

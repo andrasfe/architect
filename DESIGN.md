@@ -3441,4 +3441,32 @@ to better designs. The run with architect cost 3.5 times as much and did not fin
 One cause was found and measured. The entry cost (§16.10), which gates **architecture** and **target** hold a step to, adds up the whole complexity of every method an entry
 may run, static initialisers included. It charges a class's set-up to each of its getters, and counts 1 for every method without a decision. So it refused the immutable
 `CSVFormat` that the reviewers preferred, as 45% costlier than the original, although by decisions alone it is 40% simpler. Gate **leaf-shape** also refuses changes to package-private classes and
-to internal constants, which no user of the library can see. Until these two are corrected, a rejection by them is not evidence of a worse design.
+to internal constants, which no user of the library can see. Under these rules, a rejection by them is not evidence of a worse design. §18.7 changes them for new runs.
+
+### 18.7 The second edition of the rules: count decisions, leave cohesion and coupling to the panel
+
+A design is good when the analyzers find nothing and the panel accepts it. The trial of §18.6 showed that architect's own counts could refuse a design before either
+was asked. A target states which edition of the rules it is held to (`rules`). A run's first target gets edition 2, the run keeps the edition it began with, and an
+agent cannot choose. Targets on record state none and stay under edition 1, so every published run replays as it did.
+
+What edition 2 changes, only for targets with `design_check`:
+
+* **Complexity counts decisions.** `live_cc` and the cost of an entry are cyclomatic complexity minus 1 per method. Splitting code into steps
+  without a decision costs nothing; a new `if` costs what it did.
+* **One limit for an entry's cost:** `entry_growth` (10%) more than in the original, rounded up to a whole decision, in gate **target** and gate **architecture** alike.
+  Before, a step also could not cost more than the step before it, so a cheap design accepted first shut out a better one.
+* **Cohesion and coupling are the panel's.** `lcom4_over_1`, `class_deps`, `propagation_cost`, `wmc_max` and `rfc_max` are shown and have no budget unless the target sets one.
+* **Internal classes may change.** An in-place leaf may change or drop a class of the original that no user can name, no class users can name inherits from, the boundary does not
+  mention, and no class outside the leaf's files uses (looked up in the bytecode and in the sources, since an inlined constant leaves no trace in bytecode). A saved form still has to stay.
+
+Unchanged: behaviour, API, hooks, clones, forwarders, the worst method, cognitive complexity, method length, analyzers and panel.
+
+Checked on the trial's two designs, in throwaway copies. The version made without architect passes everything but analyzer findings (17 against 14, five rules with new ones), which
+its author would have to fix or have excepted. A version of it that no longer publishes a method is refused, and in the tests an entry with ten new decisions is refused.
+
+**What this does not do.**
+
+* The cost of an entry still includes the decisions of static initialisers. That base hides small growth: six pointless decisions in `CSVFormat.getDelimiter()` passed the cost limit,
+  and only the analyzers refused them. Edition 1 has the same blind spot.
+* The edition was written after seeing one trial, and checked on the same two designs. That it leads to better designs is not shown; that takes a trial on another library.
+* `check-tree` could not finish on Commons CSV within its hour (§18.6). That is not changed here.

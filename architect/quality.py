@@ -96,18 +96,22 @@ def class_access(cache, classes_dir):
     return out
 
 
+def exported(c, access):
+    """Whether code outside the library can name class c: it and every enclosing class are public
+    (a nested class declared protected is public in its class file)."""
+    parts = c.split("$")
+    return all(access.get("$".join(parts[:i + 1]), 0) & 0x0001 for i in range(len(parts))) and \
+        not any(p[:1].isdigit() for p in parts[1:])
+
+
 def api(ix, access):
     """The published API: {"methods": {owner.sig}, "fields": {owner.name:desc}}. A member is
     published if its class and every enclosing class are public and it is public, or
     protected in a class that is not final (a subclass outside the package can use it).
     Synthetic and bridge members are compiler artefacts and not published."""
-    def exported(c):
-        parts = c.split("$")
-        return all(access.get("$".join(parts[:i + 1]), 0) & 0x0001 for i in range(len(parts))) and \
-            not any(p[:1].isdigit() for p in parts[1:])
     methods, fields = set(), set()
     for c, v in ix.items():
-        if not exported(c):
+        if not exported(c, access):
             continue
         final = bool(access.get(c, 0) & 0x0010)
         for sig, m in v["methods"].items():

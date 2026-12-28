@@ -1601,6 +1601,49 @@ def holds_nothing(ix, access, c):
     return bool(access.get(c, 0) & 0x1000) and not ix[c]["fields"] and not ix[c]["methods"]
 
 
+def _internal(run, ins, o_ix, o_acc, p_ix, tops):
+    """The original classes under the owned files that nobody outside those files can see, so an
+    in-place leaf may change or drop them (§18.7, for a target of the second edition):
+      * users of the library cannot name them, no class users can name inherits from them, and the
+        boundary does not mention them;
+      * no class outside the owned files names them, neither in its bytecode nor in the original's
+        sources (a constant that was inlined leaves no trace in bytecode).
+    What the library's own tests need of them is checked where the tests run (check-tree)."""
+    cand = {c for c in o_ix if architecture.top(c) in tops and not target.quality.exported(c, o_acc)}
+    for c in o_ix:
+        if target.quality.exported(c, o_acc):
+            cand -= set(concerns._supers(o_ix, c))
+    b = run.boundary()
+    named = " ".join(x for k in ("entries", "observers", "types", "exceptions") for x in b.get(k, []))
+    cand = {c for c in cand if not re.search(r"(?<![\w$.])" + re.escape(c) + r"(?![\w$])", named.replace("/", "."))
+            and not re.search(r"L" + re.escape(c) + r";", named.replace("/", "."))}
+    for c in p_ix:
+        if architecture.top(c) not in tops:
+            for used in architecture.class_refs(p_ix, c).values():
+                cand -= used
+    text = []
+    for dp, _, fs in os.walk(ins["sources"]):
+        for f in sorted(fs):
+            rel = os.path.relpath(os.path.join(dp, f), ins["sources"])
+            if f.endswith(".java") and rel[:-5].replace(os.sep, ".") not in tops:
+                text.append(canon.read_text(os.path.join(dp, f)))
+    words = set(re.findall(r"\w+", "\n".join(text)))
+    # an anonymous class has no name to use; the others go by their last name
+    return {c for c in cand if re.split(r"[.$]", c)[-1].isdigit() or re.split(r"[.$]", c)[-1] not in words}
+
+
+def _saved_form(ins, classes, o_ix, c, a, b):
+    """A Serializable class keeps its serialized form: objects saved before must still load."""
+    if "java.io.Serializable" not in concerns._supers(o_ix, c) + a["interfaces"]:
+        return []
+
+    def form(k):
+        return sorted((n, f[1]) for n, f in k["fields"].items() if "static" not in f[0] and "transient" not in f[0])
+    if form(a) != form(b) or _constants(ins["classes"], c).get("serialVersionUID") != _constants(classes, c).get("serialVersionUID"):
+        return [f"{c}: Serializable, and its serialized form changed (serialVersionUID or non-transient fields)"]
+    return []
+
+
 def _in_place(run, ins, tree, nid, classes, owned, produced=()):
     """An in-place leaf (DESIGN.md §17.12): its sources replace whole classes of the original,
     which it may edit freely inside. What anything outside can see or rely on stays (each rule
@@ -1614,7 +1657,9 @@ def _in_place(run, ins, tree, nid, classes, owned, produced=()):
     tops = {architecture.top(c) for c in owned}
     # 1. every original class of an owned file is replaced, so no stale nested class loads
     o_acc, n_acc = target.quality.class_access(run.cache, ins["classes"]), target.quality.class_access(run.cache, classes)
-    stale = sorted(c for c in o_ix if architecture.top(c) in tops and c not in set(produced) | own
+    t, _ = target.adopted(run)
+    internal = _internal(run, ins, o_ix, o_acc, p_ix, tops) if t and t.get("rules", 1) >= 2 else set()
+    stale = sorted(c for c in o_ix if architecture.top(c) in tops and c not in set(produced) | own | internal
                    and not holds_nothing(o_ix, o_acc, c))
     v += [f"{c}: a class of the original under an owned class, not produced by the leaf (the jar's copy would "
           "still load)" for c in stale]
@@ -1622,6 +1667,9 @@ def _in_place(run, ins, tree, nid, classes, owned, produced=()):
         a, b = o_ix[c], h_ix.get(c)
         if b is None:
             v.append(f"{c}: owned but not produced")
+            continue
+        if c in internal:
+            v += _saved_form(ins, classes, o_ix, c, a, b)
             continue
         if a["super"] != b["super"] or set(a["interfaces"]) - set(b["interfaces"]) or a["kind"] != b["kind"]:
             v.append(f"{c}: its supertypes or kind changed (an in-place leaf keeps the class's place in the type hierarchy)")
@@ -1650,12 +1698,7 @@ def _in_place(run, ins, tree, nid, classes, owned, produced=()):
         for name, val in sorted(oc.items()):
             if _vis(a["fields"].get(name, [[], ""])[0]) >= 1 and nc.get(name) != val:
                 v.append(f"{c}.{name}: a constant other classes may have inlined, now {nc.get(name)} (was {val})")
-        if "java.io.Serializable" in concerns._supers(o_ix, c) + a["interfaces"]:
-            def form(k):
-                return sorted((n, f[1]) for n, f in k["fields"].items()
-                              if "static" not in f[0] and "transient" not in f[0])
-            if form(a) != form(b) or oc.get("serialVersionUID") != nc.get("serialVersionUID"):
-                v.append(f"{c}: Serializable, and its serialized form changed (serialVersionUID or non-transient fields)")
+        v += _saved_form(ins, classes, o_ix, c, a, b)
     # 2. what code outside the owned classes uses still resolves, the same way
     for c, cv in sorted(p_ix.items()):
         if architecture.top(c) in tops:
@@ -2140,6 +2183,13 @@ def _child_cases(run, ins, tree, split, classes, g, kids, leaf=False):
                                        for k, v in r["children"].items() if v["status"] != "pass"})
 
 
+def _cost_limit(t):
+    """What the architecture gate lets an entry cost under a target of the second edition (§18.7), or None."""
+    if not t or t.get("rules", 1) < 2:
+        return None
+    return f"decisions+{t['entry_growth']}", lambda cost: target.cost_limit(cost, t["entry_growth"])
+
+
 def _architecture(run, ins, tree, classes, g, split=None, node=None):
     """The architecture rules on the candidate hybrid, and the ratchet from the hybrid before
     this step to it (architecture.py, DESIGN.md §16.10). Re-run on every record by replay.
@@ -2154,7 +2204,7 @@ def _architecture(run, ins, tree, classes, g, split=None, node=None):
         before_classes = build(run, ins, before)[0] if before and before["nodes"] else None
         g["architecture"] = architecture.gate(run.cache, ins["classes"], before_classes, before or {"nodes": {}},
                                               classes, tree, run.boundary()["entries"], exempt, recompiled(run, ins),
-                                              splitting=bool(t and t.get("design_check")))
+                                              splitting=bool(t and t.get("design_check")), limit=_cost_limit(t))
     except (hotspot.GateError, concerns.ScanError) as e:
         raise Rejected("architecture", str(e))
     if g["architecture"]["status"] != "pass":
@@ -3091,14 +3141,15 @@ def sources_of(run, ins, tree, classes):
     return sorted(orig.values()), sorted(now.values()), ins["jar"]
 
 
-def original_summary(run, ins):
+def original_summary(run, ins, t=None):
     """The original's values that "original" budgets stand for: quality's and the source
-    measures' (§17.14)."""
+    measures' (§17.14), as the target `t` counts them (§18.7)."""
     from architect import structure
     o, _, _ = target.quality.of_hybrid(run.cache, ins["classes"], None, {"nodes": {}}, recompiled(run, ins))
     of = sorted(structure.overlay(ins["sources"]).values())
     rows = structure.methods(structure.match(structure.measure(run.cache, of, ins["jar"]), set(o["live"])), set(o["live"]))
-    return o, {**target.quality.summary(o), **structure.summary(rows)}
+    s = target.quality.summary(o)
+    return o, {**s, **structure.summary(rows), "live_cc": target.live_cc(o, s, t or {})}
 
 
 def entry_counts(run, ins):
@@ -3154,18 +3205,24 @@ def adopt_target(run, path):
             raise Rejected("target", "design_check may not be turned off in a target; a run that is not about good "
                                      "design says so in run.json before its harvest (\"design_check\": false)")
         t_raw = dict(t_raw, design_check=not off)
+        # the edition of the rules (§18.7): the newest for a run's first target, then the run keeps it
+        t_raw.pop("rules", None)
+        first = next((e for e in run.log_entries() if e["cmd"] == "target"), None)
+        rules = canon.load(run.p(first["file"])).get("rules", 1) if first else target.RULES if not off else 1
+        if rules > 1:
+            t_raw["rules"] = rules
     t = target.normalized(t_raw)
     # the target adopted before this one, from the log (in a replay the file this step adopts
     # is already in the directory)
     prev = [e for e in run.log_entries() if e["cmd"] == "target"]
     old = target.normalized(canon.load(run.p(prev[-1]["file"]))) if prev else None
     ins = inputs(run)
-    orig, o_sum = original_summary(run, ins)
+    orig, o_sum = original_summary(run, ins, t)
     if old is not None:
         loose = target.looser(old, t, o_sum)
         inherited = sorted(_inherited_roots(run))
     else:
-        loose = target.looser(target.normalized({}), t, o_sum, first=True)
+        loose = target.looser(target.normalized({"rules": t["rules"]}), t, o_sum, first=True)
         inherited = sorted(run.roots()["statements"]) if progressed(run.tree()) else []
     if loose:
         raise Rejected("target", ["a target may only be stricter than the one before it, and the first one than "

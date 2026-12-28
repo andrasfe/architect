@@ -438,9 +438,10 @@ def check_tree(run, d, target_file=None):
         if target_file:
             raw = canon.load(target_file)
             probs = target.validate(raw)
-            new = target.normalized(raw)
-            _, osum = machine.original_summary(run, ins)
-            probs += target.looser(t, new, osum) if t else target.looser(target.normalized({}), new, osum, first=True)
+            # the run's edition of the rules, unless the file states one (§18.7)
+            new = target.normalized({"rules": t["rules"] if t else 1, **raw} if isinstance(raw, dict) else raw)
+            _, osum = machine.original_summary(run, ins, new)
+            probs += target.looser(t, new, osum) if t else target.looser(target.normalized({"rules": new["rules"]}), new, osum, first=True)
             if probs:
                 raise machine.Rejected("target", probs)
             t, rel = new, os.path.abspath(target_file)

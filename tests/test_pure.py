@@ -1249,6 +1249,83 @@ public class Leaf { public static int f(int x) { if (x == 5) return 10; if (x ==
         back = architecture.gate(self.cache, o, b, tree, a, tree, entries)
         self.assertEqual(back["status"], "pass")
 
+    def test_the_second_edition_counts_decisions_not_methods(self):
+        # §18.7: splitting a method into steps without a decision is not "costlier"; a new decision still is
+        from architect import architecture, target
+        def leaf(body):
+            return {"p.Api": """package p;
+public class Api {
+  public static int f(int x) { return Leaf.f(x); }
+  public static int g(int x) { return x; }
+}""", "p.Leaf": "package p;\npublic class Leaf { " + body + " }"}
+        one = leaf("public static int f(int x) { return x > 0 ? 2 * x : -x; }")
+        split = leaf("""public static int f(int x) { return x > 0 ? up(x) : down(x); }
+  private static int up(int x) { return two() * x; } private static int down(int x) { return minus(x); }
+  private static int two() { return 2; } private static int minus(int x) { return -x; }""")
+        worse = leaf("public static int f(int x) { " + " ".join(f"if (x == {i}) return {2 * i};" for i in range(5, 15)) +
+                     " return x > 0 ? 2 * x : -x; }")
+        tree = self._tree(N0=(None, [], ["p.Api"], [], ["p.Api.f(I)I", "p.Api.g(I)I"]),
+                          N1=("N0", None, [], ["p.Leaf"], ["p.Leaf.f(I)I"]))
+        o, a, b, c = (self._compile(os.path.join(self.d, n), s) for n, s in
+                      (("o", self.ORIG), ("a", one), ("b", split), ("c", worse)))
+        entries = ["p.Api.f(I)I", "p.Api.g(I)I"]
+        limit = ("decisions+0.1", lambda cost: target.cost_limit(cost, 0.1))
+
+        def gate(before, after, **k):
+            return architecture.gate(self.cache, o, before, tree, after, tree, entries, **k)
+        self.assertEqual(gate(a, b)["status"], "fail")                       # the first edition: five methods cost more than one
+        r = gate(a, b, limit=limit)
+        self.assertEqual((r["status"], r["cost"]), ("pass", [1, 1]))
+        r = gate(a, c, limit=limit)
+        self.assertEqual(r["status"], "fail")
+        self.assertTrue(any("p.Api.f(I)I: cost rose" in v for v in r["violations"]))
+
+    def test_the_second_edition_of_a_target(self):
+        from architect import target
+        self.assertEqual([target.cost_limit(c, 0.1) for c in (0, 1, 3, 10, 11, 20)], [0, 2, 4, 11, 13, 22])
+        one, two = target.normalized({"design_check": True}), target.normalized({"design_check": True, "rules": 2})
+        self.assertEqual(one["rules"], 1)                                    # targets on record keep their rules
+        self.assertEqual({k: one["budgets"][k] for k in target.JUDGED}, {k: "original" for k in target.JUDGED})
+        self.assertEqual({k for k in target.GOALS if one["budgets"][k] != two["budgets"][k]}, set(target.JUDGED))
+        self.assertEqual(target.normalized({"rules": 2, "budgets": {"rfc_max": 9}})["budgets"]["rfc_max"], 9)
+        self.assertTrue(target.validate({"rules": 3}) and target.validate({"rules": True}))
+        self.assertEqual(target.validate({"rules": 2}), [])
+        original = {k: 10 for k in target.ORIGINAL_OK}
+        self.assertTrue(target.looser(one, two, original))                   # a run keeps its edition
+        self.assertEqual(target.looser(two, two, original), [])
+        x, s = {"live_methods": 30}, {"live_cc": 100}
+        self.assertEqual((target.live_cc(x, s, one), target.live_cc(x, s, two)), (100, 70))
+
+    def test_what_nobody_outside_the_owned_files_sees_is_internal(self):
+        from architect import architecture, concerns, machine, quality
+        src = {"p.Api": """package p;
+public class Api extends Base {
+  static class Step { public int go() { return 1; } }
+  public static class Shown { public int go() { return 2; } }
+  public Runnable r() { return new Runnable() { public void run() { new Tokens(); } }; }
+  int c() { return Inlined.LIMIT; }
+}""", "p.Base": "package p;\nclass Base { public int inherited() { return 1; } }",
+               "p.Tokens": "package p;\nclass Tokens { public int next() { return 1; } }",
+               "p.Inlined": "package p;\nclass Inlined { static final int LIMIT = 7; }",
+               "p.Shared": "package p;\nclass Shared { public static int s() { return 1; } }",
+               "p.Seen": "package p;\nclass Seen { public int n; }",
+               "p.Other": "package p;\npublic class Other { public int f() { return Shared.s() + Inlined.LIMIT; } }"}
+        o = self._compile(os.path.join(self.d, "o"), src)
+        sources = os.path.join(self.d, "sources")
+        for c, text in src.items():
+            os.makedirs(os.path.join(sources, "p"), exist_ok=True)
+            with open(os.path.join(sources, c.replace(".", "/") + ".java"), "w") as f:
+                f.write(text)
+        ix, acc = concerns.index(self.cache, o), quality.class_access(self.cache, o)
+
+        class R:
+            def boundary(self):
+                return {"entries": ["p.Api.r()Ljava/lang/Runnable;"], "observers": ["p.Seen.n:I"], "types": ["p.Seen"]}
+        tops = {"p.Api", "p.Base", "p.Tokens", "p.Inlined", "p.Shared", "p.Seen"}
+        self.assertNotIn("Inlined", str(architecture.class_refs(ix, "p.Other")))         # inlined: only the source tells
+        # not Shown (public), Base (Api publishes what it inherits), Seen (the boundary), Shared and Inlined (Other uses them)
+        self.assertEqual(machine._internal(R(), {"sources": sources}, ix, acc, ix, tops), {"p.Api$Step", "p.Api$1", "p.Tokens"})
+
     def test_ratchet_lets_a_first_refactoring_of_a_shared_helper_through(self):
         from architect import architecture
         step1 = {"p.Api": """package p;

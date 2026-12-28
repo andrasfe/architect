@@ -81,6 +81,9 @@ That cost is the cyclomatic complexity of every method a published method may ru
 By decisions, the preferred design is 40% simpler than the original. The gate calls it 45% worse. So the gate did not only fail to help here: it steered the
 author away from the design all eight reviewers preferred. This is one author's path on one library; whether a corrected gate would lead to a better design is not shown.
 
+*Added after the trial:* runs started later follow corrected rules (DESIGN.md §18.7). Everything above is about commit 58a3e3b, without them. Because the correction was made
+after looking at Commons CSV, this library can no longer serve as an unseen one.
+
 ## Deviations and checks
 
 * `judge.py` was changed once after the start, as the protocol records: it checks the whole serialized form.

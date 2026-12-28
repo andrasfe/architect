@@ -181,7 +181,10 @@ class DesignInARun(unittest.TestCase):
         src = machine.inputs(run)["sources"]
         machine.adopt_target(run, {"keep_old": sorted(os.path.relpath(os.path.join(d, f), src)[:-5].replace(os.sep, ".")
                                                       for d, _, fs in os.walk(src) for f in fs if f.endswith(".java"))})
-        self.assertTrue(json.loads(read(run.p("targets", "T1.json")))["design_check"])
+        t1 = json.loads(read(run.p("targets", "T1.json")))
+        self.assertEqual((t1["design_check"], t1["rules"]), (True, target.RULES))
+        machine.adopt_target(run, dict(t1, rules=1))                         # an agent may not pick older rules
+        self.assertEqual(json.loads(read(run.p("targets", "T2.json")))["rules"], target.RULES)
         a = machine.decide(run)
         names = [g["goal"] for g in a["unmet"]]
         self.assertIn("analyzer_findings", names)
