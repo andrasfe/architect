@@ -21,12 +21,14 @@ import com.sun.jdi.Value;
 import com.sun.jdi.VirtualMachine;
 import com.sun.jdi.connect.Connector;
 import com.sun.jdi.connect.LaunchingConnector;
+import com.sun.jdi.event.BreakpointEvent;
 import com.sun.jdi.event.Event;
 import com.sun.jdi.event.EventSet;
 import com.sun.jdi.event.MethodEntryEvent;
 import com.sun.jdi.event.MethodExitEvent;
 import com.sun.jdi.event.VMDeathEvent;
 import com.sun.jdi.event.VMDisconnectEvent;
+import com.sun.jdi.request.BreakpointRequest;
 import com.sun.jdi.request.EventRequest;
 import com.sun.jdi.request.MethodEntryRequest;
 import com.sun.jdi.request.MethodExitRequest;
@@ -70,6 +72,9 @@ import java.util.TreeSet;
  *   owner  CLASS                     static fields of CLASS may hold objects passed (F encoding)
  *   oracle CLASS                     objects returned by CLASS.object(String) are named (K lines)
  *   mark   CLASS  NAME               entering CLASS.NAME writes a mark line (a test starts)
+ *   cap    N                         at most N calls are recorded between two marks. After that the
+ *                                    debugger lets go until the next mark, so a test that makes
+ *                                    a call 50,000 times runs at full speed instead of taking hours
  *
  * OUT, in the order things happened:
  *
@@ -78,6 +83,7 @@ import java.util.TreeSet;
  *   R TAB n TAB value                call n returned value ("-" for void; nothing for a throw)
  *   K TAB @id:class TAB K...         that object is what an oracle's object(name) returned
  *   M                                a mark
+ *   T                                the cap was reached: calls up to the next mark are missing
  *
  * An object is written @&lt;id&gt;:&lt;class&gt; (its identity, so a later call can be seen to use it;
  * a K line names an oracle's object), a static field's value F&lt;class&gt;#&lt;field&gt;,
@@ -91,6 +97,7 @@ public final class Record {
         Set<String> ctorAll = new HashSet<>(), every = new HashSet<>(), lib = new HashSet<>(), from = new HashSet<>(), classes = new TreeSet<>();
         List<String> owners = new ArrayList<>(), oracles = new ArrayList<>();
         Set<String> marks = new HashSet<>();
+        int cap = Integer.MAX_VALUE;
         try (BufferedReader in = new BufferedReader(new InputStreamReader(new FileInputStream(a[0]), StandardCharsets.UTF_8))) {
             String line;
             while ((line = in.readLine()) != null) {
@@ -107,6 +114,7 @@ public final class Record {
                     case "from": from.add(f[1]); break;
                     case "owner": owners.add(f[1]); break;
                     case "oracle": oracles.add(f[1]); classes.add(f[1]); break;
+                    case "cap": cap = Integer.parseInt(f[1]); break;
                     case "mark": marks.add(f[1] + "." + f[2]); classes.add(f[1]); break;
                     default: throw new IllegalArgumentException("spec: " + line);
                 }
@@ -123,33 +131,47 @@ public final class Record {
         VirtualMachine vm = lc.launch(args);
         Trace.drain(vm.process().getInputStream());
         Trace.drain(vm.process().getErrorStream());
+        List<EventRequest> watch = new ArrayList<>();
+        List<BreakpointRequest> next = new ArrayList<>();      // set while a capped test runs on
         for (String c : classes) {
             for (String pat : new String[] {c, c + "$*"}) {
                 MethodEntryRequest r = vm.eventRequestManager().createMethodEntryRequest();
                 r.addClassFilter(pat);
                 r.setSuspendPolicy(EventRequest.SUSPEND_EVENT_THREAD);
                 r.enable();
+                watch.add(r);
                 MethodExitRequest x = vm.eventRequestManager().createMethodExitRequest();
                 x.addClassFilter(pat);
                 x.setSuspendPolicy(EventRequest.SUSPEND_EVENT_THREAD);
                 x.enable();
+                watch.add(x);
             }
         }
         Map<ThreadReference, Deque<Frame>> stacks = new HashMap<>();
         Map<ThreadReference, String> pendingName = new HashMap<>();
-        int n = 0;
+        int n = 0, since = 0;           // recorded calls, and those since the last mark
         try (PrintWriter out = new PrintWriter(new OutputStreamWriter(new FileOutputStream(a[1]), StandardCharsets.UTF_8))) {
             loop:
             while (true) {
                 EventSet set = vm.eventQueue().remove();
                 for (Event e : set) {
                     if (e instanceof VMDeathEvent || e instanceof VMDisconnectEvent) break loop;
-                    if (e instanceof MethodEntryEvent me) {
+                    if (e instanceof BreakpointEvent) {        // the next test starts: watch again
+                        out.println("M");
+                        since = 0;
+                        stacks.clear();
+                        vm.eventRequestManager().deleteEventRequests(next);
+                        next.clear();
+                        for (EventRequest r : watch) r.enable();
+                    } else if (!next.isEmpty()) {
+                        continue;                              // sent before the debugger let go
+                    } else if (e instanceof MethodEntryEvent me) {
                         Method m = me.method();
                         String owner = m.declaringType().name();
                         ThreadReference th = me.thread();
                         if (marks.contains(owner + "." + m.name())) {
                             out.println("M");
+                            since = 0;
                             continue;
                         }
                         if (oracles.contains(owner) && m.name().equals("object") && m.signature().equals("(Ljava/lang/String;)Ljava/lang/Object;")) {
@@ -174,6 +196,13 @@ public final class Record {
                         // a stale frame that a throw left behind
                         st.push(new Frame(depth, entry == null ? -1 : n, m));
                         if (entry == null) continue;
+                        if (since >= cap && letGo(vm, marks, next)) {
+                            // no method event may stay on: one is enough to keep the JVM interpreting
+                            for (EventRequest r : watch) r.disable();
+                            out.println("T");
+                            continue;
+                        }
+                        since++;
                         StackFrame fr = th.frame(0);
                         StringBuilder b = new StringBuilder();
                         if (!m.isStatic()) b.append('\t').append(encode(vm, owners, fr.thisObject(), 0));
@@ -213,6 +242,25 @@ public final class Record {
             System.err.println("the recorded program exited with " + rc);
             System.exit(rc == 3 ? 3 : 2);
         }
+    }
+
+    /** Breakpoints on every mark method; false (nothing set) if one of their classes is not loaded yet. */
+    static boolean letGo(VirtualMachine vm, Set<String> marks, List<BreakpointRequest> next) {
+        List<Method> at = new ArrayList<>();
+        for (String k : marks) {
+            int before = at.size(), d = k.lastIndexOf('.');
+            for (ReferenceType t : vm.classesByName(k.substring(0, d))) {
+                for (Method m : t.methodsByName(k.substring(d + 1))) if (m.location() != null) at.add(m);
+            }
+            if (at.size() == before) return false;
+        }
+        for (Method m : at) {
+            BreakpointRequest b = vm.eventRequestManager().createBreakpointRequest(m.location());
+            b.setSuspendPolicy(EventRequest.SUSPEND_EVENT_THREAD);
+            b.enable();
+            next.add(b);
+        }
+        return !at.isEmpty();
     }
 
     static final Set<String> BOXES = Set.of("Integer", "Long", "Boolean", "Character", "Double", "Float", "Byte", "Short");

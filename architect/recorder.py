@@ -22,6 +22,7 @@ from architect import canon, hotspot
 VERSION = "recorder-1"
 MAX_STEPS = 300           # a longer script is dropped ("long")
 MAX_CASES = 20000
+MAX_PER_TEST = 1000       # calls recorded of one test; the rest of it runs without the debugger
 JDK = ("java.", "javax.", "jdk.", "sun.", "com.sun.")
 # JDK objects a test may build and pass (their calls from the test are recorded too)
 JDK_CALLS = (("java.util.Properties", "<init>*"),
@@ -285,7 +286,7 @@ def from_suite(run, ins, t, work, entries=None):
     spec += [["call", c, m] for c, m in JDK_CALLS]
     spec += [["lib", c] for c in sorted({c.split("$")[0] for c in ix})] + [["lib", p] for p in JDK]
     spec += [["owner", c] for c in sorted({concerns.split_mid(e)[0] for e in entries})]
-    spec += [["mark", "SuiteRunner", "started"]]
+    spec += [["mark", "SuiteRunner", "started"], ["cap", str(MAX_PER_TEST)]]
     lines = record(run.cache, spec, [runner, tdir, ins["tests"], ins["jar"]] + libs, "SuiteRunner", [lst, OUT])
     statics = {f"{c}.{m}" for c, v in ix.items() for m, x in v["methods"].items() if "static" in x["flags"]}
     # a step may call what the tree keeps: the original's public and protected members (gate
@@ -296,5 +297,6 @@ def from_suite(run, ins, t, work, entries=None):
     published |= {f"{c}.{m}" for c, m in JDK_CALLS if m != "<init>*"}
     published |= {f"{c}.<init>" for c, m in JDK_CALLS if m == "<init>*"}      # any constructor of these
     rows, scripts, dropped = cases(lines, set(entries) - dropped_api, statics, steps=published)
-    return {"rows": rows, "scripts": scripts, "dropped": dropped, "calls": sum(1 for x in lines if x.startswith("C\t"))}
+    return {"rows": rows, "scripts": scripts, "dropped": dropped, "calls": sum(1 for x in lines if x.startswith("C\t")),
+            "capped_tests": sum(1 for x in lines if x == "T")}
 

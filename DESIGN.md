@@ -3091,9 +3091,13 @@ non-public method, a dropped entry), is dropped and counted by reason. A script 
 recorded calls: a change the test made another way (a field written directly, a JDK call on a
 library object) is not replayed. So a case is the recorded call as far as recorded calls rebuild
 it, and it runs identically on both versions. Constructors are steps, never cases. The first
-20,000 cases are kept, and the rest are counted. Calls are logged in the order the debugger
+20,000 cases are kept, and the rest are counted. At most 1,000 calls are recorded of one test: then the debugger lets
+go until the next test starts, and the report says how many tests were cut. (Five tests of Commons CSV make 50,000 random
+rounds each. Stopping at every one of those calls did not finish within an hour; with the cap, recording takes two minutes.)
+Calls are logged in the order the debugger
 sees them. A suite that runs code on several threads at once can order them differently from
-run to run.
+run to run. A test that draws unseeded random numbers makes other calls every time (Commons CSV has such tests), so a
+report of such a library cannot be regenerated to the same bytes on another machine.
 
 **Recorded root cases (check-tree).** The original's suite runs on the original under the
 recorder (callers outside the library). Every distinct call at a boundary entry becomes a case,
@@ -3469,4 +3473,4 @@ its author would have to fix or have excepted. A version of it that no longer pu
 * The cost of an entry still includes the decisions of static initialisers. That base hides small growth: six pointless decisions in `CSVFormat.getDelimiter()` passed the cost limit,
   and only the analyzers refused them. Edition 1 has the same blind spot.
 * The edition was written after seeing one trial, and checked on the same two designs. That it leads to better designs is not shown; that takes a trial on another library.
-* `check-tree` could not finish on Commons CSV within its hour (§18.6). That is not changed here.
+* `check-tree` could not finish on Commons CSV within its hour (§18.6). That was a separate fault, mended in §17.15 (a cap on the calls recorded of one test).

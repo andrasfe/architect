@@ -689,7 +689,9 @@ def recorded(run, ins, odir, tree_classes, t, work, obs, groups=(), reach=None):
         bad += tot["differences"] + tot["not_run"]
     if rec is not None:
         out["recorded"].update({"calls": rec["calls"], "entries": len({r[0] for r in rows}), "dropped": rec["dropped"],
-                                "scripts": len(rec["scripts"])})
+                                "scripts": len(rec["scripts"]),
+                                # tests with more calls than are recorded of one test (recorder.MAX_PER_TEST)
+                                **({"capped_tests": rec["capped_tests"]} if rec["capped_tests"] else {})})
     out["status"] = "fail" if bad else "pass"
     # every case above, for coverage and for mutants of the tree (each with the oracle class
     # that provides its X objects, if any)

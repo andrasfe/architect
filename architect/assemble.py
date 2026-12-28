@@ -574,6 +574,7 @@ def _tally_text(x):
 
 def _report_md(r, run_name):
     """REPORT.md of a tree: every number in it comes from check-tree's result (§17.11)."""
+    from architect import recorder
     c, su, df, a = r["compare_with_original"], r["suite"], r["differential"], r["adequacy"]
     o, n = r["measures"]["original"], r["measures"]["tree"]
     L = [f"# Check report: {run_name}", "",
@@ -617,7 +618,9 @@ def _report_md(r, run_name):
         L.append(f"* Calls the original's tests make at the boundary, recorded and replayed: {rr['calls']} "
                  f"calls recorded; {rr['cases']} distinct cases on {rr['entries']} entries"
                  + (f" (calls left out: {drop}; " + ", ".join(f"{k} {v}" for k, v in rr["dropped"].items()) + ")"
-                    if drop else "") + "; " + _tally_text(rr) + ".")
+                    if drop else "") + "; " + _tally_text(rr) + "."
+                 + (f" {rr['capped_tests']} tests make more than {recorder.MAX_PER_TEST} calls: only the first "
+                    f"{recorder.MAX_PER_TEST} of each were recorded." if rr.get("capped_tests") else ""))
     for k, what in (("reuse", "The same recorded calls made a second time on the same objects"),
                     ("reuse_roots", "Root cases made twice on the same objects"),
                     ("perturbed", "Recorded calls with one value perturbed")):

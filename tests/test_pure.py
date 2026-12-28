@@ -1982,6 +1982,41 @@ class Recorded(unittest.TestCase):
         self.assertEqual(rows[0][1], f"Y{sid}.1[1]")
 
 
+class RecordingCap(unittest.TestCase):
+    """§17.15: a test that makes very many calls is recorded up to the cap, and the next test in full."""
+
+    def test_a_long_test_is_cut_and_the_next_one_is_not(self):
+        from architect import recorder
+        tmp = tempfile.mkdtemp(prefix="architect-cap-")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        src = {"L": "public class L { int n; public L() { } public int add(int x) { n = plus(n, x); return n; } "
+                    "private int plus(int a, int b) { return a + b; } }",
+               "T": """public class T {
+    static void started(String name) { }
+    public static void main(String[] a) {
+        started("short"); L s = new L(); s.add(1);
+        started("long"); L l = new L(); for (int i = 0; i < 50000; i++) { l.add(i); }
+        started("after"); L e = new L(); e.add(7); e.add(8);
+    }
+}"""}
+        for c, text in src.items():
+            with open(os.path.join(tmp, c + ".java"), "w") as f:
+                f.write(text)
+        subprocess.run(["javac", "-d", os.path.join(tmp, "classes")] + [os.path.join(tmp, c + ".java") for c in src], check=True)
+
+        def record(*more):
+            return recorder.record(tmp, [["call", "L", "*"], ["lib", "L"], ["mark", "T", "started"], *more],
+                                   [os.path.join(tmp, "classes")], "T", [], timeout=120)
+        lines = record(["cap", "10"])
+        tests = "\n".join(lines).split("M")[1:]
+        self.assertEqual([x.count("C\t") for x in tests], [2, 10, 3])
+        self.assertEqual(["T" in x.split("\n") for x in tests], [False, True, False])
+        self.assertIn("I8", tests[2])                                        # watched again, results included
+        self.assertIn("I15", tests[2])
+        rows, _, _ = recorder.cases(lines, {"L.add(I)I"})
+        self.assertEqual(len(rows), 1 + 9 + 2)
+
+
 class CoverageProbes(unittest.TestCase):
     def test_probes(self):
         from architect import coverage
