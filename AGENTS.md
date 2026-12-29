@@ -172,8 +172,8 @@ Unlisted budgets take their defaults: no worse than the original for `live_cc`, 
 unbound API, module violations, thin entries and free-heavy entries. `architect audit` shows each
 goal now. A later target may only be stricter.
 
-A new target is held to the third edition of the rules (`"rules": 3`, written for you; DESIGN.md §18.9). There the analyzers and
-the panel decide what good design is. architect's own counts (complexity, method length, forwarders, clones, entry costs, cohesion,
+A new target is held to the fourth edition of the rules (`"rules": 4`, written for you; DESIGN.md §18.9, §18.12). There the analyzers and
+the panel decide what good design is, and the original is the measure of the analyzers. architect's own counts (complexity, method length, forwarders, clones, entry costs, cohesion,
 coupling) are shown but hold you to nothing unless you set a budget: do not bend a design to lower one. Behaviour, the published API,
 the saved form, your `modules` and leftover old code are held as before. Give a `live_cc` budget in decisions, if you set one. A run
 started under older rules keeps them; notes below on what gate target refuses apply to a count only if it has a budget.
@@ -205,16 +205,19 @@ started under older rules keeps them; notes below on what gate target refuses ap
     and with a reason (`exempt`); later targets may not add exemptions.
 * **When `next` says `plateau`,** two rounds in a row gained nothing, or the rounds ran out.
   Report the unmet goals and stop.
-* **Good design is a goal** (DESIGN.md §18). Every new target gets `design_check`: outside analyzers
-  (PMD with its copy-paste detector, SpotBugs, Checkstyle) must find nothing on the clean tree, and a
+* **Good design is a goal** (DESIGN.md §18). Every new target gets `design_check`: no rule of an outside analyzer
+  (PMD with its copy-paste detector, SpotBugs, Checkstyle) may find more on the clean tree than it finds in the original, and a
   panel of three reviewers must accept the design. You may not turn it off.
-  * Under older editions gate target rejects a step that adds a finding of any rule; under the third a step may, but the
-    run is not done, and no panel sits, until it is fixed or argued. Write new code clean from the start:
+  * **The ground rules** (DESIGN.md §18.12). Behaviour, API and saved form come before any finding. What a rule finds beyond the
+    original is due: fix it, or have the panel except it for a reason that can be checked. What is within the original's count needs
+    nothing: fix it where the design gets better, never to lower a number. Never silence a tool: a suppression counts as a finding,
+    and a rename, wrapper or forwarder that only gets under a count is what the panel rejects. `architect audit` names the rules that are over.
+  * A step may add a finding (under editions 1 and 2 gate target rejects that), but the run is not done, and no panel sits, until
+    nothing is over. Write new code clean from the start:
     `final` parameters, complete Javadoc, no magic numbers, no reassigned parameters, private fields.
   * Classes you leave alone on purpose belong in `keep_old` of the FIRST target; they are not judged.
 * **Read the design feedback of every `check`** (DESIGN.md §18.10). `check` and `submit` print, also when a gate refuses the draft, which
-  analyzer findings are new, gone or moved since the step before, and where. A new finding does not refuse the step, but the run ends only when
-  it is fixed or excepted. Below that come **design pointers**: so far one, a class that
+  analyzer findings are new, gone or moved since the step before, and where. A new finding does not refuse the step; `architect audit` says what has to be gone before the run ends. Below that come **design pointers**: so far one, a class that
   was immutable in the original and is not any more. A pointer is a question. Answer it for yourself; if the code is right as it is, leave it. No goal
   counts pointers. A suppression hides a finding and fixes nothing.
 * **When `next` says `review`,** run `architect review`. It starts the reviewers itself: never write a
@@ -227,9 +230,11 @@ started under older rules keeps them; notes below on what gate target refuses ap
     them or the original's entry ran them, and `class_deps` allows for classes the original did not have, while
     `propagation_cost` is within the original's value and no entry is costlier. An entry's cost may rise
     only up to the original's, and only if all entries together cost no more than before the step.
-  * A finding that the API, the behaviour or the original's test suite makes unfixable: `architect review --list FILE`, give each
-    key a reason that names the member, the behaviour or the test, then `architect review --exceptions FILE`.
-    Three voters check each reason against the code and the original. "Too much work" is refused.
+  * A rule that finds more than in the original, where the API, the behaviour or the original's test suite rules a fix out:
+    `architect review --list FILE` writes the findings that may be the new ones. Give as many of them as are due a reason that names the
+    member, the behaviour or the test, delete the other keys, then `architect review --exceptions FILE`.
+    Three voters check each reason against the code and the original. "Too much work", "the tool is wrong" and "the design is better
+    this way" are refused. A finding within the original's count gets no exception, because it needs none.
   * Rejected? `next` says `improve` and lists what is open. Fix the design in a round
     (`reopen <leaf> --goal design_panel`). The same code never gets a second panel.
 * **When `next` says `done`,** run `architect assemble OUT` to write the clean standalone tree

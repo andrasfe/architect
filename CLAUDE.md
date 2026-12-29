@@ -1,8 +1,8 @@
 # Driving architect (for Claude Code and other coding agents)
 
-The goal is a *good* re-design, not only a safe one: every outside code analyzer passes and a panel
-of three reviewers accepts the design (DESIGN.md §18). For a walk through a whole run, read
-[`skills/architect/SKILL.md`](skills/architect/SKILL.md).
+The goal is a *good* re-design, not only a safe one: no rule of an outside code analyzer finds more than in
+the original, and a panel of three reviewers accepts the design (DESIGN.md §18, ground rules in §18.12). For a walk
+through a whole run, read [`skills/architect/SKILL.md`](skills/architect/SKILL.md).
 
 architect re-architects a Java system top-down while root theorems stay frozen
 (`DESIGN.md`). **You are the driving agent, but you do not decide the flow.** The
@@ -122,6 +122,9 @@ the same rules (and, in runs begun before the third edition of the rules, DESIGN
   revisit budget is charged. Use it only when you have a concrete cheaper alternative.
 
 ## Developing architect itself
+
+Before you change what architect checks, enforces or claims about design, read
+[`skills/architect-method/SKILL.md`](skills/architect-method/SKILL.md): who decides what, and what counts as evidence.
 
 `python3 -m unittest discover -s tests` runs the unit tests and the worked example end to end
 on HotSpot (about 30 s with a warm cache; it downloads the pinned commons-lang3 jars once).

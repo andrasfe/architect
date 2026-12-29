@@ -3281,6 +3281,9 @@ refactoring itself had added. So "good" has a definition that does not come from
 > A design is good when every code quality analyzer passes and a panel of three reviewers
 > decides that it meets design best practice.
 
+From the fourth edition of the rules on, "every analyzer passes" has a measure: no rule of an analyzer finds more than it finds in the
+original (§18.12). The owner's words: not all feedback of an analyzer has to be met literally, and what can be met depends on the system.
+
 A target with `design_check` holds a run to it. `architect target` puts it into every newly
 adopted target, and an agent may not turn it off. Only the run's setup can: `"design_check": false`
 in `run.json`, before the harvest. Targets adopted before this section stay as they were.
@@ -3546,4 +3549,74 @@ A measure can have one of four places:
 As its protocol had said, they are off: `UnusedMember` (+12 points, 95% interval -1 to +30), `RepeatedText` (-5, the wrong way; it also fails the planted defects) and `Forwarder` (+3). On the designs it was made from,
 `UnusedMember` had looked perfect: reviewers had named 6 of 6 hits. `LostImmutability` cannot be tested this way and stays shown, unconfirmed.
 
-**The outside analyzers are `due` by the definition of good design (§18), not by this evidence.** They do not meet it: `validation/REPORT.md` says how far they are from it. Changing that changes the definition, which is the owner's to do.
+**The outside analyzers are `due` by the definition of good design (§18), not by this evidence.** They do not meet it: `validation/REPORT.md` says how far they are from it. Changing that changes the definition, which is the owner's to do. The owner has since said that not every finding has to be met; from the fourth edition on only what a rule finds beyond the original is due (§18.12).
+
+### 18.12 Ground rules: how much of the analyzers' feedback must be met, and who decides (fourth edition)
+
+The owner asked two questions: what is a good balance, when a system cannot meet every finding, and who decides it, agents? They were put
+to a brainstorming of four peers on 29 December 2026 (who decides, and by what evidence; the rules themselves, with the data on record; an adversary;
+how to build it). What follows is what was settled. The owner can overrule any of it.
+
+**Who decides what.** Agents decide cases. They never decide the standard.
+
+| decision | kind | who |
+|---|---|---|
+| what good design means, what a rule demands by default, any change of these ground rules | a value | the owner |
+| a rule demands more, or less, than the default | a fact | a study whose hypothesis, sample, cut-off and consequence were pushed before its data (§18.11). There is none yet, so the default holds for every rule |
+| does the API, the behaviour or a test force this finding | a case | three voters, never the author (§18.3) |
+| does a rule find more than in the original, and is all of that fixed or excepted | arithmetic | architect |
+| the design itself | | its author, then the panel (§18.2) |
+
+**The rules.**
+
+1. **Behaviour first.** No finding and no reviewer is a reason to change the behaviour, the published API or the saved form. A defect of the
+   original is reported, not repaired: the roots are frozen.
+2. **The original is the measure.** For every rule of every analyzer, the re-design has at most as many findings as the original. What is over
+   is due: it is fixed, or the panel excepts it because the API, the behaviour or the original's tests force it.
+3. **What is within the original's count asks for nothing.** It is shown. Fix it where the design gets better, never to lower a number.
+4. **A tool is never silenced.** A mark that suppresses findings counts as a finding. No rename, wrapper, forwarder or nesting to get under a count.
+5. **When the judges disagree:** behaviour, API and tests first, then the panel, then an analyzer's rule. The author keeps the design that can be defended
+   and reports where they disagreed.
+6. **A reason must be one that can be checked.** "The fix would make the design worse" is not accepted yet: the eleven panels on record granted 679 of 683
+   exceptions, so nothing shows that voters refuse a reason that reads well.
+7. **What agents do is no evidence about a rule:** not how often they fix a finding, excuse it or grant an excuse. One model writes, reviews and votes. Evidence
+   comes from people who neither wrote the code nor saw the finding, or from a measured outcome. The unit is the library.
+8. **A rule changes what it demands only in a new edition that names a study registered beforehand,** never in a commit that changes how an open run ends.
+   A run keeps the edition it started with.
+9. **Every claim about design says what it rests on:** a confirmatory study, a look at data (exploratory), or judgment.
+10. **The owner gets one decision at a time,** with the numbers, the file they are in, and the strongest case against the recommendation.
+
+**How architect holds a run to rules 2 to 4** (`baseline.py`). A new target gets `"rules": 4`. Goal `analyzer_findings` then counts, per rule, how many more
+findings the clean tree has than the original, without the classes in `keep_old` on either side. `audit`, `next` and `review --list` name the rules that are
+over and the findings that may be the new ones; the panel is asked about those and about nothing else, and an exception for a finding within the original's count
+is refused as not needed. The count is per rule and not per class and member, because a pairing by name makes a renamed class look new (27 against 18 of 282
+findings on record) and lets pasted old code pass as old. Runs on record keep their edition and replay as before.
+
+**What this would have meant on the eight designs of the two trials** (exploratory: counted afterwards, on libraries that are used up):
+
+| | third edition | fourth |
+|---|---:|---:|
+| findings to fix or to argue before a panel | 282 | 8 |
+| designs with nothing due | 0 | 5 |
+| the six findings that repairs asked for by reviewers bring (§18.11) | due | all within the original's count |
+
+The eleven panels on record voted on 60 to 65 exceptions each, nearly all for findings the original has too.
+
+**What it gives up.** The analyzers no longer push a design beyond the original: the target and the panel have to. One finding of a rule can be traded for
+another of the same rule, and removing dead code makes room. By the bar of §18.11 the analyzers had not earned more: on 304 classes rated by experts their
+findings go with "hard to maintain" at -0.02, and reviewers named 2 of 282 as worth a fix.
+
+**Where the peers disagreed, and what was decided.**
+
+| proposal | from | decision |
+|---|---|---|
+| three groups of rules: must fix, must answer, advisory | the first draft | not adopted. Every sorting on offer used cut-offs chosen after the data; "must fix" belongs to a failing check, not to a rule |
+| nine PMD rules become advisory | an earlier peer | not adopted: no study behind it. All their findings on record are the original's own, so rule 2 covers them |
+| seven rules that experts' ratings support are due also where inherited | the rules' peer | not adopted yet: exploratory. They are the first candidates for a study |
+| a design reason as an excuse, judged by voters | the first draft | not until voters pass a check with planted reasons: refuse at least 80% of false ones, grant at least 80% of forced ones, on five libraries |
+| block on behaviour only until a study supports a rule | the adversary | not adopted: the owner's definition holds the analyzers in. "No worse than the original" is what is left of it without a study |
+| pair findings by class and member | two peers | per rule instead: see above |
+
+**Not shown.** That designs get better this way. That the reviewers judge as experts would: in §18.8 a design one panel accepted 3 of 3 was accepted by 0 of 6 new
+reviewers. Next: the check with planted reasons, and a trial with one arm that has the behaviour gates only, which needs the owner's word because it uses a
+weekly limit.
