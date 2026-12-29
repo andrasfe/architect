@@ -57,7 +57,9 @@ again. Never edit state, a frozen file, a check or a review.
 
 ## Writing code that passes both design checks
 
-The analyzers run on every step, and a step may not add a finding of any rule. So write new code clean:
+`architect check` prints what your draft changes for the analyzers since the step before, and a few design pointers (DESIGN.md §18.10).
+Read it each time. A new finding does not refuse a step in a new run, but the run ends only when each is fixed or excepted. A pointer is a
+question about the design, not an error: if the code is right as it is, leave it. Write new code clean:
 
 * `final` parameters, never reassigned; private fields; no magic numbers; complete Javadoc.
 * Short methods with one job; no deeply nested branches; no exceptions as control flow.

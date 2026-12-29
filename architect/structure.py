@@ -38,19 +38,21 @@ TOOL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "suite", "Struct
 _PKG = re.compile(r"^\s*package\s+([\w.]+)\s*;", re.M)
 
 
-def _tool(cache):
-    key = canon.digest_obj([VERSION, canon.sha256_file(TOOL), hotspot.java_version()])[:16]
-    d = os.path.join(cache, "structure-tool", key)
-    if not os.path.exists(os.path.join(d, "Structure.class")):
+def tool(cache, source=TOOL):
+    """The directory with the compiled one-file tool `source`, built once per JDK and content."""
+    name = os.path.basename(source)[:-5]
+    key = canon.digest_obj([VERSION, canon.sha256_file(source), hotspot.java_version()])[:16]
+    d = os.path.join(cache, f"{name.lower()}-tool", key)
+    if not os.path.exists(os.path.join(d, f"{name}.class")):
         tmp = f"{d}.part{os.getpid()}"
         os.makedirs(tmp, exist_ok=True)
-        r = subprocess.run(["javac", "-nowarn", "-d", tmp, TOOL], capture_output=True, text=True)
+        r = subprocess.run(["javac", "-nowarn", "-d", tmp, source], capture_output=True, text=True)
         if r.returncode:
-            raise hotspot.GateError("Structure.java does not compile:\n" + (r.stdout + r.stderr)[-2000:])
+            raise hotspot.GateError(f"{name}.java does not compile:\n" + (r.stdout + r.stderr)[-2000:])
         try:
             os.replace(tmp, d)
         except OSError:
-            if not os.path.exists(os.path.join(d, "Structure.class")):
+            if not os.path.exists(os.path.join(d, f"{name}.class")):
                 raise
     return d
 
@@ -90,7 +92,7 @@ def measure(cache, files, classpath):
     p = os.path.join(cache, "structure", key + ".json")
     if os.path.exists(p):
         return canon.load(p)
-    r = subprocess.run(["java", "-cp", _tool(cache), "Structure", classpath or ""], input="\n".join(files) + "\n",
+    r = subprocess.run(["java", "-cp", tool(cache), "Structure", classpath or ""], input="\n".join(files) + "\n",
                        capture_output=True, text=True)
     if r.returncode == 3:
         raise hotspot.GateError("the sources do not resolve against the classpath, so their members cannot be named "

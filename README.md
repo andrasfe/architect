@@ -29,6 +29,7 @@ nogoods, budgets, climb, revisit, the set of legal actions):
   accept the design. Exceptions need two of three votes; a rejection starts another round.
   **It has not been shown to lead to better designs.** In a [first trial](measurements/unseen-library/REPORT.md) on a library it had not seen, no difference was shown against the same model without
   architect. In a [second](measurements/unseen-library-2/REPORT.md), with three attempts each, the designs made with architect were worse: they lost all 9 side-by-side comparisons and took four times the usage. Behaviour was kept in every version.
+  What each design measure has been shown to see, and what not, is in [`validation/REPORT.md`](validation/REPORT.md).
 * **The coding agent drives** ([`skills/architect/SKILL.md`](skills/architect/SKILL.md), [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md)): it does
   the creative steps as files in `nodes/<id>/work/`; `architect submit` gates them; accepted
   work is recorded and replayed. JSON output and stable exit codes; Claude Code hooks in

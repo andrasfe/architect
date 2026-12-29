@@ -1,0 +1,197 @@
+"""Design feedback (DESIGN.md §18.10): what a step changes for the analyzers, and the design pointers."""
+import concurrent.futures
+import os
+import shutil
+import subprocess
+import tempfile
+import time
+import unittest
+import zipfile
+
+from architect import analyzers, canon, feedback, hotspot, pointers
+from tests.test_example import read, write
+
+CACHE = os.environ.get("ARCHITECT_CACHE") or os.path.join(tempfile.gettempdir(), "architect-test-cache")
+
+
+def f(rule, cls, member, line, message):
+    return analyzers.finding("pmd", rule, cls, member, line, message)
+
+
+class Delta(unittest.TestCase):
+    def test_new_gone_moved_kept(self):
+        old = {"p.A": "class A {\n    int first = compute(1);\n    int second;\n}", "p.C": "class C {\n}"}
+        new = {"p.B": "class B {\n\n    int first = compute(1);\n}", "p.C": "class C {\n}"}
+        before = [f("X", "p.A", "", 2, "bad"), f("Y", "p.A", "", 3, "gone soon"), f("Z", "p.C", "m", 1, "says 'm'")]
+        after = [f("X", "p.B", "", 3, "bad"), f("W", "p.B", "", 1, "never seen"), f("Z", "p.C", "m", 1, "says 'm'")]
+        d = feedback.delta(before, after, old, new)
+        self.assertEqual([x["rule"] for x in d["new"]], ["W"])
+        self.assertEqual([x["rule"] for x in d["gone"]], ["Y"])
+        self.assertEqual([(a["class"], b["class"]) for a, b in d["moved"]], [("p.A", "p.B")])     # the same line of code
+        self.assertEqual([x["rule"] for x in d["kept"]], ["Z"])
+
+    def test_every_finding_is_in_one_group(self):
+        src = {"p.A": "class A {\n}"}
+        one = f("X", "p.A", "", 1, "same key")
+        d = feedback.delta([one], [one, one, one], src, src)            # one key may stand for several findings
+        self.assertEqual({k: len(v) for k, v in d.items()}, {"new": 2, "moved": 0, "gone": 0, "kept": 1})
+        d = feedback.delta([one, one], [one], src, src)
+        self.assertEqual({k: len(v) for k, v in d.items()}, {"new": 0, "moved": 0, "gone": 1, "kept": 1})
+
+    def test_a_rename_is_not_a_new_problem_and_a_second_rule_is(self):
+        src = {"p.A": "x\n" * 9}
+        d = feedback.delta([f("X", "p.A", "", 1, "the method 'old' is long")], [f("X", "p.A", "", 5, "the method 'fresh' is long"),
+                                                                             f("Y", "p.A", "", 5, "the method 'fresh' is long")], src, src)
+        self.assertEqual(([x["rule"] for x in d["new"]], len(d["moved"])), (["Y"], 1))
+
+    def test_a_suppression_is_no_repair(self):
+        old = {"p.A": "class A { }"}
+        new = {"p.A": '@SuppressWarnings("PMD")\nclass A { int x; // NOPMD\n}', "p.B": "class B { }"}
+        self.assertEqual(feedback.suppressions(old, new), [["p.A", 0, 2]])
+        self.assertEqual(feedback.suppressions(new, old), [])
+        one = [f("X", "p.A", "", 1, "bad")]
+        same = feedback.compare([], [], old, new)
+        out = feedback.text({"analyzers": feedback.compare(one, [], old, new), "pointers": same, "suppressions": [["p.A", 0, 2]]})
+        self.assertIn("0 new, 1 gone", out)
+        self.assertIn("fixes none", out)
+
+    def test_the_text_is_short_and_says_so(self):
+        many = [f(f"R{i}", "p.A", "", i, "m") for i in range(feedback.GROUPS + 5)]
+        out = feedback.text({"analyzers": feedback.compare([], many, {}, {}), "pointers": feedback.compare([], [], {}, {}),
+                             "suppressions": []})
+        self.assertIn("5 more in 5 groups", out)
+        self.assertLess(len(out.splitlines()), feedback.GROUPS + 5)
+        self.assertEqual(feedback.text(None), "")
+        self.assertIn("no design feedback: why", feedback.text({"unavailable": "why"}))
+
+
+class SharedCache(unittest.TestCase):
+    def test_two_runs_unpacking_one_archive_both_get_all_of_it(self):
+        d = tempfile.mkdtemp(prefix="architect-cache-")
+        self.addCleanup(shutil.rmtree, d, True)
+        jar = os.path.join(d, "a.jar")
+        with zipfile.ZipFile(jar, "w") as z:
+            for i in range(400):
+                z.writestr(f"p/F{i}.java", "class F { }")
+        for k in range(5):
+            with concurrent.futures.ThreadPoolExecutor(6) as ex:
+                got = [len(os.listdir(os.path.join(x, "p"))) for x in ex.map(lambda _: hotspot.unpack(os.path.join(d, f"c{k}"), jar), range(6))]
+            self.assertEqual(got, [400] * 6)
+            self.assertEqual(len(os.listdir(os.path.join(d, f"c{k}", "unpacked"))), 1)          # nothing left behind
+
+
+    def test_one_result_is_made_once(self):
+        d = tempfile.mkdtemp(prefix="architect-cache-")
+        self.addCleanup(shutil.rmtree, d, True)
+        out, made = os.path.join(d, "result"), []
+
+        def make(i):
+            with canon.building(d, out):
+                if not os.path.exists(out):
+                    made.append(i)
+                    write(out + ".part", str(i))
+                    time.sleep(0.05)
+                    os.replace(out + ".part", out)
+            return read(out)
+        with concurrent.futures.ThreadPoolExecutor(8) as ex:
+            self.assertEqual(set(ex.map(make, range(8))), {str(made[0])})
+        self.assertEqual(len(made), 1)
+
+
+ORIGINAL = {"Box": """package p;
+/** Published. */
+public class Box {
+    private final int width;
+    private final String name;
+    static final String KEY = "the key";
+    public Box(int width, String name) { this.width = width; this.name = name; }
+    public int width() { return width; }
+    public String name() { return name == null ? KEY : name; }
+    void onlyTests() { }
+}
+""", "Loose": "package p;\npublic class Loose {\n    int n;\n    final int m = 2;\n    public int sum() { return n + m; }\n}\n"}
+TEST = "package p;\nclass BoxTest {\n    void t() { new Box(1, null).onlyTests(); }\n}\n"
+
+
+class Pointers(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="architect-pointers-")
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.original = self.tree("original", ORIGINAL)
+        self.tests = self.tree("tests", {"BoxTest": TEST})
+
+    def tree(self, name, files):
+        d = os.path.join(self.tmp, name)
+        os.makedirs(os.path.join(d, "p"))
+        for c, text in files.items():
+            write(os.path.join(d, "p", c + ".java"), text)
+        return d
+
+    def found(self, name, **changed):
+        d = self.tree(name, dict(ORIGINAL, **changed))
+        return [(x["rule"], x["class"], x["member"]) for x in pointers.find(CACHE, d, None, self.original, self.tests, every=True)]
+
+    def test_nothing_on_a_tree_without_the_problem(self):
+        self.assertEqual(self.found("same"), [])
+        # neutral edits: other layout and comments, another order, a private name
+        box = ORIGINAL["Box"].replace("    void onlyTests() { }\n", "").replace("    private final int width;", "    // a note\n    void onlyTests() { }\n\n    private final int width;")
+        self.assertEqual(self.found("neutral", Box=box.replace("String name;", "String title;").replace("this.name = name", "this.title = name")
+                                    .replace("name == null ? KEY : name", "title == null ? KEY : title")), [])
+
+    def test_a_field_that_is_no_longer_final(self):
+        self.assertEqual(self.found("mutable", Box=ORIGINAL["Box"].replace("private final int width", "private int width")),
+                         [("LostImmutability", "p.Box", "")])
+        self.assertEqual(self.found("was-mutable", Loose=ORIGINAL["Loose"].replace("final int m", "int m")), [])    # it never was immutable
+
+    def test_a_member_nobody_uses(self):
+        extra = ("    static final int SPARE = 3;\n    static int again(int i) { return i == 0 ? 0 : again(i - 1); }\n"
+                 "    int used() { return USED; }\n    private static final int USED = 4;\n    protected int hook() { return used(); }\n}\n")
+        self.assertEqual(self.found("unused", Box=ORIGINAL["Box"].rstrip()[:-1] + extra),
+                         [("UnusedMember", "p.Box", "SPARE"), ("UnusedMember", "p.Box", "again")])     # its own call is no use
+        self.assertIn(("UnusedMember", "p.Box", "onlyTests"),
+                      [(x["rule"], x["class"], x["member"]) for x in pointers.find(CACHE, self.original, every=True)])       # no tests given
+
+    def test_a_text_in_two_classes(self):
+        self.assertEqual(self.found("repeated", Loose=ORIGINAL["Loose"].replace("{ return", '{ String k = "the key", s = ", "; return')),
+                         [("RepeatedText", "p.Box", "")])
+
+    def test_a_method_that_only_passes_on(self):
+        d = self.tree("forwarder", dict(ORIGINAL, Loose=ORIGINAL["Loose"].replace(
+            "{ return n + m; }", "{ return step(3); }\n    static int step(int i) { return real(i); }\n    static int real(int i) { return i * i + 1; }\n"
+            "    int way(int i) { return real(i); }\n    static class Sub extends Loose { @Override int way(int i) { return i; } }\n"
+            "    public int go(Loose l) { return l.way(1) + new Sub().way(2); }")))        # way(): a subclass acts differently
+        cls = os.path.join(self.tmp, "classes")
+        os.makedirs(cls)
+        subprocess.run(["javac", "--release", "8", "-Xlint:-options", "-d", cls] + pointers.java_files(d), check=True, capture_output=True)
+        self.assertEqual([(x["rule"], x["class"], x["member"], x["line"]) for x in pointers.find(CACHE, d, cls, None, self.tests, every=True)
+                          if x["rule"] == "Forwarder"], [("Forwarder", "p.Loose", "step", 6)])
+
+    def test_members_of_anonymous_and_overriding_classes(self):
+        box = ORIGINAL["Box"].rstrip()[:-1] + ("    Runnable r() { return new Runnable() { int n; @Override public void run() { n++; } }; }\n"
+                                               "    static class In implements Runnable { public void run() { } }\n"
+                                               "    public Object o() { r(); return new In(); }\n}\n")
+        self.assertEqual(self.found("nested", Box=box), [])
+
+    def test_code_that_does_not_resolve_is_an_error(self):
+        with self.assertRaises(hotspot.GateError):
+            pointers.find(CACHE, self.tree("broken", {"A": "package p;\nclass A { Missing m; }\n"}))
+
+    def test_partial_facts_name_the_files_they_do_not_understand(self):
+        d = self.tree("partial", dict(ORIGINAL, A="package p;\nclass A extends Gone { Missing m; int n() { return 1; } }\n"))
+        r = pointers.facts(CACHE, pointers.java_files(d), partial=True)
+        self.assertEqual([os.path.basename(x) for x in r["unread"]], ["A.java"])
+        self.assertIn("p.Box#width()", [m["name"] for m in r["members"]])
+
+    def test_a_rule_may_be_switched_off(self):
+        d = self.tree("off", dict(ORIGINAL, Loose=ORIGINAL["Loose"].replace("{ return", '{ String k = "the key"; return')))
+        old = dict(pointers.STATUS)
+        self.addCleanup(pointers.STATUS.update, old)
+        pointers.STATUS["RepeatedText"] = "shown"
+        self.assertEqual(len(pointers.find(CACHE, d, None, self.original, self.tests)), 1)
+        pointers.STATUS["RepeatedText"] = "off"
+        self.assertEqual(pointers.find(CACHE, d, None, self.original, self.tests), [])
+        self.assertEqual(len(pointers.find(CACHE, d, None, self.original, self.tests, every=True)), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

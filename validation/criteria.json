@@ -1,0 +1,17 @@
+{
+ "fixed": "The thresholds were fixed in a pilot before its results were read. The claims of LostImmutability, UnusedMember and RepeatedText were fixed before their plants were run. Those of Forwarder and of the outside analyzers were written after the pilot had shown how they do, so their result is a repetition, not a test.",
+ "claims": {
+  "LostImmutability": ["D_loosened"],
+  "UnusedMember": ["D_leftover"],
+  "RepeatedText": ["D_retyped"],
+  "Forwarder": ["D_forwarder", "D_middleman"],
+  "pmd": ["D_exposed", "D_inlined", "D_duplicate"],
+  "cpd": ["D_duplicate"],
+  "spotbugs": ["D_exposed"],
+  "checkstyle": ["D_exposed", "D_magic"],
+  "findings": ["D_exposed", "D_magic", "D_inlined", "D_duplicate"]
+ },
+ "sees": 0.8,
+ "inverted": 0.1,
+ "neutral": 0.05
+}

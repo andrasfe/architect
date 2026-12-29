@@ -8,7 +8,7 @@ import sys
 import tempfile
 import unittest
 
-from architect import analyzers, cli, hotspot, machine, review, target, verify
+from architect import analyzers, cli, hotspot, machine, pointers, review, target, verify
 from architect.state import Run
 from tests.test_example import SCRIPTED, demo, put_work, read, write
 
@@ -237,7 +237,18 @@ class DesignInARun(unittest.TestCase):
         # code with a new finding may be a step on the way (edition 3, §18.9), but no panel sits before it is fixed or argued
         write(java, good.rstrip()[:-1] + "    static int loose;\n}\n")
         put_work(run, leaf, new)
-        self.assertEqual(machine.submit(run, leaf, "implement")["result"], "leaf")
+        plain = machine.check(run, leaf, run.p("nodes", leaf, "work"))        # what a replay runs: gates only
+        self.assertNotIn("feedback", plain)
+        status = dict(pointers.STATUS)
+        self.addCleanup(pointers.STATUS.update, status)
+        pointers.STATUS["UnusedMember"] = "shown"                             # whatever its standing is today
+        r = machine.submit(run, leaf, "implement")
+        self.assertEqual(r["result"], "leaf")
+        fb = r["feedback"]                                                    # beside the gates, and it names the place
+        self.assertIn("lang3.CsMatcher", " ".join(x["key"] for x in fb["analyzers"]["new"]))
+        self.assertIn(("UnusedMember", "loose"), [(x["rule"], x["member"]) for x in fb["pointers"]["new"]])
+        self.assertIn("loose", " ".join(x["key"] for x in machine.audit(run)["pointers"]))
+        pointers.STATUS.update(status)
         left = next(g for g in machine.decide(run)["unmet"] if g["goal"] == "analyzer_findings")
         self.assertGreater(left["value"], len(ex))
         with self.assertRaises(machine.Rejected) as e:
@@ -246,7 +257,12 @@ class DesignInARun(unittest.TestCase):
         machine.reopen(run, leaf, "analyzer_findings")
         write(java, good.replace("{", "{ // same code, one more comment", 1))
         put_work(run, leaf, new)
-        self.assertEqual(machine.submit(run, leaf, "implement")["result"], "leaf")
+        real_find = pointers.find                                             # feedback that fails refuses nothing
+        pointers.find = lambda *a, **k: (_ for _ in ()).throw(hotspot.GateError("no compiler here"))
+        self.addCleanup(setattr, pointers, "find", real_find)
+        r = machine.submit(run, leaf, "implement")
+        pointers.find = real_find
+        self.assertEqual((r["result"], r["feedback"]["unavailable"]), ("leaf", "no compiler here"))
         self.assertEqual([g["goal"] for g in machine.decide(run)["unmet"]], ["analyzer_findings"])
         r = machine.hold_review(run, ex)
         self.assertTrue(r["accepted"], r)

@@ -42,7 +42,23 @@ jobs:
       - name: unit tests and the worked example end to end on HotSpot
         env:
           ARCHITECT_CACHE: ${{ github.workspace }}/.cache-architect
-        run: python3 -m unittest tests.test_pure tests.test_journal tests.test_design tests.test_example -v
+        run: python3 -m unittest tests.test_pure tests.test_journal tests.test_design tests.test_feedback tests.test_study tests.test_example -v
+
+  measures:                      # planted defects and neutral edits (DESIGN.md §18.11)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: every design pointer sees what it claims and leaves neutral edits alone
+        run: python3 validation/validate.py --all --jobs 4
+      - name: the published result of study 1 follows from its data
+        run: python3 validation/study1/study.py analyse && git diff --exit-code -- validation/study1/results.json
 
   model:
     runs-on: ubuntu-latest

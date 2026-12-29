@@ -212,6 +212,11 @@ started under older rules keeps them; notes below on what gate target refuses ap
     run is not done, and no panel sits, until it is fixed or argued. Write new code clean from the start:
     `final` parameters, complete Javadoc, no magic numbers, no reassigned parameters, private fields.
   * Classes you leave alone on purpose belong in `keep_old` of the FIRST target; they are not judged.
+* **Read the design feedback of every `check`** (DESIGN.md §18.10). `check` and `submit` print, also when a gate refuses the draft, which
+  analyzer findings are new, gone or moved since the step before, and where. A new finding does not refuse the step, but the run ends only when
+  it is fixed or excepted. Below that come **design pointers**: so far one, a class that
+  was immutable in the original and is not any more. A pointer is a question. Answer it for yourself; if the code is right as it is, leave it. No goal
+  counts pointers. A suppression hides a finding and fixes nothing.
 * **When `next` says `review`,** run `architect review`. It starts the reviewers itself: never write a
   review, score or vote yourself, and never address reviewers in comments.
   * An in-place leaf may change or drop classes that neither users nor code outside its files can see (§18.7). The original's

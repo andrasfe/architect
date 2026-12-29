@@ -1,0 +1,887 @@
+{
+  "designs": [
+    "cli_design2",
+    "csv_with",
+    "csv_without",
+    "json_a1",
+    "json_a2",
+    "json_a3",
+    "json_b1",
+    "json_b2",
+    "json_b3"
+  ],
+  "edits": 340,
+  "measures": {
+    "Forwarder": {
+      "inverted": [],
+      "misses": [],
+      "neutral": [
+        0,
+        63
+      ],
+      "pass": true,
+      "per_kind": {
+        "D_duplicate": [
+          0,
+          0,
+          26
+        ],
+        "D_exposed": [
+          0,
+          0,
+          27
+        ],
+        "D_forwarder": [
+          27,
+          0,
+          27
+        ],
+        "D_inlined": [
+          0,
+          0,
+          22
+        ],
+        "D_leftover": [
+          0,
+          0,
+          27
+        ],
+        "D_loosened": [
+          0,
+          0,
+          27
+        ],
+        "D_magic": [
+          0,
+          0,
+          25
+        ],
+        "D_middleman": [
+          26,
+          0,
+          26
+        ],
+        "D_misplaced": [
+          0,
+          0,
+          17
+        ],
+        "D_nested": [
+          0,
+          0,
+          26
+        ],
+        "D_retyped": [
+          0,
+          0,
+          27
+        ],
+        "N_reformat": [
+          0,
+          0,
+          9
+        ],
+        "N_rename_class": [
+          0,
+          0,
+          27
+        ],
+        "N_rename_locals": [
+          0,
+          0,
+          9
+        ],
+        "N_rename_private": [
+          0,
+          0,
+          9
+        ],
+        "N_reorder": [
+          0,
+          0,
+          9
+        ]
+      },
+      "sees": [
+        "D_forwarder",
+        "D_middleman"
+      ]
+    },
+    "LostImmutability": {
+      "inverted": [],
+      "misses": [],
+      "neutral": [
+        0,
+        63
+      ],
+      "pass": true,
+      "per_kind": {
+        "D_duplicate": [
+          0,
+          0,
+          26
+        ],
+        "D_exposed": [
+          16,
+          0,
+          27
+        ],
+        "D_forwarder": [
+          0,
+          0,
+          27
+        ],
+        "D_inlined": [
+          0,
+          0,
+          22
+        ],
+        "D_leftover": [
+          0,
+          0,
+          27
+        ],
+        "D_loosened": [
+          27,
+          0,
+          27
+        ],
+        "D_magic": [
+          0,
+          0,
+          25
+        ],
+        "D_middleman": [
+          0,
+          0,
+          26
+        ],
+        "D_misplaced": [
+          0,
+          0,
+          17
+        ],
+        "D_nested": [
+          0,
+          0,
+          26
+        ],
+        "D_retyped": [
+          0,
+          0,
+          27
+        ],
+        "N_reformat": [
+          0,
+          0,
+          9
+        ],
+        "N_rename_class": [
+          0,
+          0,
+          27
+        ],
+        "N_rename_locals": [
+          0,
+          0,
+          9
+        ],
+        "N_rename_private": [
+          0,
+          0,
+          9
+        ],
+        "N_reorder": [
+          0,
+          0,
+          9
+        ]
+      },
+      "sees": [
+        "D_loosened"
+      ]
+    },
+    "RepeatedText": {
+      "inverted": [],
+      "misses": [
+        "D_retyped"
+      ],
+      "neutral": [
+        4,
+        63
+      ],
+      "pass": false,
+      "per_kind": {
+        "D_duplicate": [
+          0,
+          0,
+          26
+        ],
+        "D_exposed": [
+          0,
+          0,
+          27
+        ],
+        "D_forwarder": [
+          0,
+          0,
+          27
+        ],
+        "D_inlined": [
+          0,
+          0,
+          22
+        ],
+        "D_leftover": [
+          0,
+          0,
+          27
+        ],
+        "D_loosened": [
+          0,
+          0,
+          27
+        ],
+        "D_magic": [
+          0,
+          0,
+          25
+        ],
+        "D_middleman": [
+          0,
+          0,
+          26
+        ],
+        "D_misplaced": [
+          1,
+          0,
+          17
+        ],
+        "D_nested": [
+          1,
+          0,
+          26
+        ],
+        "D_retyped": [
+          21,
+          0,
+          27
+        ],
+        "N_reformat": [
+          0,
+          0,
+          9
+        ],
+        "N_rename_class": [
+          4,
+          0,
+          27
+        ],
+        "N_rename_locals": [
+          0,
+          0,
+          9
+        ],
+        "N_rename_private": [
+          0,
+          0,
+          9
+        ],
+        "N_reorder": [
+          0,
+          0,
+          9
+        ]
+      },
+      "sees": []
+    },
+    "UnusedMember": {
+      "inverted": [],
+      "misses": [],
+      "neutral": [
+        0,
+        63
+      ],
+      "pass": true,
+      "per_kind": {
+        "D_duplicate": [
+          0,
+          0,
+          26
+        ],
+        "D_exposed": [
+          0,
+          0,
+          27
+        ],
+        "D_forwarder": [
+          0,
+          0,
+          27
+        ],
+        "D_inlined": [
+          0,
+          0,
+          22
+        ],
+        "D_leftover": [
+          27,
+          0,
+          27
+        ],
+        "D_loosened": [
+          0,
+          0,
+          27
+        ],
+        "D_magic": [
+          0,
+          0,
+          25
+        ],
+        "D_middleman": [
+          0,
+          0,
+          26
+        ],
+        "D_misplaced": [
+          0,
+          0,
+          17
+        ],
+        "D_nested": [
+          0,
+          0,
+          26
+        ],
+        "D_retyped": [
+          0,
+          0,
+          27
+        ],
+        "N_reformat": [
+          0,
+          0,
+          9
+        ],
+        "N_rename_class": [
+          0,
+          0,
+          27
+        ],
+        "N_rename_locals": [
+          0,
+          0,
+          9
+        ],
+        "N_rename_private": [
+          0,
+          0,
+          9
+        ],
+        "N_reorder": [
+          0,
+          0,
+          9
+        ]
+      },
+      "sees": [
+        "D_leftover"
+      ]
+    },
+    "checkstyle": {
+      "inverted": [],
+      "misses": [
+        "D_magic"
+      ],
+      "neutral": [
+        1,
+        63
+      ],
+      "pass": false,
+      "per_kind": {
+        "D_duplicate": [
+          0,
+          0,
+          26
+        ],
+        "D_exposed": [
+          27,
+          0,
+          27
+        ],
+        "D_forwarder": [
+          0,
+          0,
+          27
+        ],
+        "D_inlined": [
+          0,
+          0,
+          22
+        ],
+        "D_leftover": [
+          27,
+          0,
+          27
+        ],
+        "D_loosened": [
+          0,
+          0,
+          27
+        ],
+        "D_magic": [
+          4,
+          0,
+          25
+        ],
+        "D_middleman": [
+          1,
+          0,
+          26
+        ],
+        "D_misplaced": [
+          7,
+          0,
+          17
+        ],
+        "D_nested": [
+          3,
+          0,
+          26
+        ],
+        "D_retyped": [
+          27,
+          0,
+          27
+        ],
+        "N_reformat": [
+          0,
+          0,
+          9
+        ],
+        "N_rename_class": [
+          0,
+          0,
+          27
+        ],
+        "N_rename_locals": [
+          1,
+          0,
+          9
+        ],
+        "N_rename_private": [
+          0,
+          0,
+          9
+        ],
+        "N_reorder": [
+          0,
+          0,
+          9
+        ]
+      },
+      "sees": [
+        "D_exposed"
+      ]
+    },
+    "cpd": {
+      "inverted": [],
+      "misses": [
+        "D_duplicate"
+      ],
+      "neutral": [
+        1,
+        63
+      ],
+      "pass": false,
+      "per_kind": {
+        "D_duplicate": [
+          14,
+          0,
+          26
+        ],
+        "D_exposed": [
+          0,
+          0,
+          27
+        ],
+        "D_forwarder": [
+          0,
+          0,
+          27
+        ],
+        "D_inlined": [
+          0,
+          0,
+          22
+        ],
+        "D_leftover": [
+          0,
+          0,
+          27
+        ],
+        "D_loosened": [
+          0,
+          0,
+          27
+        ],
+        "D_magic": [
+          0,
+          0,
+          25
+        ],
+        "D_middleman": [
+          0,
+          0,
+          26
+        ],
+        "D_misplaced": [
+          0,
+          0,
+          17
+        ],
+        "D_nested": [
+          0,
+          0,
+          26
+        ],
+        "D_retyped": [
+          0,
+          0,
+          27
+        ],
+        "N_reformat": [
+          0,
+          0,
+          9
+        ],
+        "N_rename_class": [
+          0,
+          0,
+          27
+        ],
+        "N_rename_locals": [
+          0,
+          0,
+          9
+        ],
+        "N_rename_private": [
+          0,
+          0,
+          9
+        ],
+        "N_reorder": [
+          1,
+          0,
+          9
+        ]
+      },
+      "sees": []
+    },
+    "findings": {
+      "inverted": [
+        "D_middleman"
+      ],
+      "misses": [
+        "D_magic",
+        "D_inlined"
+      ],
+      "neutral": [
+        6,
+        63
+      ],
+      "pass": false,
+      "per_kind": {
+        "D_duplicate": [
+          21,
+          0,
+          26
+        ],
+        "D_exposed": [
+          27,
+          0,
+          27
+        ],
+        "D_forwarder": [
+          10,
+          0,
+          27
+        ],
+        "D_inlined": [
+          6,
+          0,
+          22
+        ],
+        "D_leftover": [
+          27,
+          0,
+          27
+        ],
+        "D_loosened": [
+          22,
+          0,
+          27
+        ],
+        "D_magic": [
+          8,
+          0,
+          25
+        ],
+        "D_middleman": [
+          1,
+          4,
+          26
+        ],
+        "D_misplaced": [
+          10,
+          0,
+          17
+        ],
+        "D_nested": [
+          3,
+          0,
+          26
+        ],
+        "D_retyped": [
+          27,
+          0,
+          27
+        ],
+        "N_reformat": [
+          0,
+          0,
+          9
+        ],
+        "N_rename_class": [
+          4,
+          0,
+          27
+        ],
+        "N_rename_locals": [
+          1,
+          0,
+          9
+        ],
+        "N_rename_private": [
+          0,
+          0,
+          9
+        ],
+        "N_reorder": [
+          1,
+          0,
+          9
+        ]
+      },
+      "sees": [
+        "D_exposed",
+        "D_duplicate"
+      ]
+    },
+    "pmd": {
+      "inverted": [],
+      "misses": [
+        "D_exposed",
+        "D_inlined",
+        "D_duplicate"
+      ],
+      "neutral": [
+        1,
+        63
+      ],
+      "pass": false,
+      "per_kind": {
+        "D_duplicate": [
+          12,
+          0,
+          26
+        ],
+        "D_exposed": [
+          2,
+          0,
+          27
+        ],
+        "D_forwarder": [
+          10,
+          0,
+          27
+        ],
+        "D_inlined": [
+          6,
+          0,
+          22
+        ],
+        "D_leftover": [
+          0,
+          0,
+          27
+        ],
+        "D_loosened": [
+          22,
+          0,
+          27
+        ],
+        "D_magic": [
+          4,
+          0,
+          25
+        ],
+        "D_middleman": [
+          0,
+          0,
+          26
+        ],
+        "D_misplaced": [
+          4,
+          0,
+          17
+        ],
+        "D_nested": [
+          0,
+          0,
+          26
+        ],
+        "D_retyped": [
+          27,
+          0,
+          27
+        ],
+        "N_reformat": [
+          0,
+          0,
+          9
+        ],
+        "N_rename_class": [
+          1,
+          0,
+          27
+        ],
+        "N_rename_locals": [
+          0,
+          0,
+          9
+        ],
+        "N_rename_private": [
+          0,
+          0,
+          9
+        ],
+        "N_reorder": [
+          0,
+          0,
+          9
+        ]
+      },
+      "sees": []
+    },
+    "spotbugs": {
+      "inverted": [
+        "D_middleman"
+      ],
+      "misses": [
+        "D_exposed"
+      ],
+      "neutral": [
+        3,
+        63
+      ],
+      "pass": false,
+      "per_kind": {
+        "D_duplicate": [
+          1,
+          0,
+          26
+        ],
+        "D_exposed": [
+          0,
+          0,
+          27
+        ],
+        "D_forwarder": [
+          0,
+          0,
+          27
+        ],
+        "D_inlined": [
+          0,
+          0,
+          22
+        ],
+        "D_leftover": [
+          0,
+          0,
+          27
+        ],
+        "D_loosened": [
+          0,
+          0,
+          27
+        ],
+        "D_magic": [
+          0,
+          0,
+          25
+        ],
+        "D_middleman": [
+          0,
+          4,
+          26
+        ],
+        "D_misplaced": [
+          0,
+          0,
+          17
+        ],
+        "D_nested": [
+          0,
+          0,
+          26
+        ],
+        "D_retyped": [
+          0,
+          0,
+          27
+        ],
+        "N_reformat": [
+          0,
+          0,
+          9
+        ],
+        "N_rename_class": [
+          3,
+          0,
+          27
+        ],
+        "N_rename_locals": [
+          0,
+          0,
+          9
+        ],
+        "N_rename_private": [
+          0,
+          0,
+          9
+        ],
+        "N_reorder": [
+          0,
+          0,
+          9
+        ]
+      },
+      "sees": []
+    }
+  },
+  "thresholds": {
+    "inverted": 0.1,
+    "neutral": 0.05,
+    "sees": 0.8
+  },
+  "versions": {
+    "checkstyle": "checkstyle-14.5.0-all.jar",
+    "feedback": "feedback-1",
+    "pmd": "pmd-dist-7.30.0-bin.zip",
+    "pointers": "pointers-1",
+    "spotbugs": "spotbugs-4.10.5.zip"
+  }
+}

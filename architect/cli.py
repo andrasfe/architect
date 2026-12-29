@@ -160,9 +160,15 @@ def cmd_approve(run, args):
 
 def cmd_check(run, args):
     d = os.path.abspath(args.dir) if args.dir else run.p("nodes", args.node, "work")
-    c = machine.check(run, args.node, d)
+    c = machine.check(run, args.node, d, advise=True)
     human = "PASS: all gates" if c["passed"] else f"REJECTED by {c['rejected_by']}: {_short(c['explanation'], 3000)}"
-    return _out(args, c, human, 0 if c["passed"] else 20)
+    return _out(args, c, human + _feedback(c), 0 if c["passed"] else 20)
+
+
+def _feedback(r):
+    from architect import feedback
+    s = feedback.text(r.get("feedback"))
+    return "\n" + s if s else ""
 
 
 def cmd_submit(run, args):
@@ -171,11 +177,11 @@ def cmd_submit(run, args):
     r = machine.submit(run, args.node, args.step, author=args.author)
     if r["result"] in ("frozen", "leaf"):
         _commit(run, args, f"architect: {args.step} {args.node} accepted ({r['result']}, hybrid {r['hybrid']})")
-        return _out(args, r, f"accepted: {r['result']} at {r['node']}; hybrid {r['hybrid']}\n" + _human_action(machine.decide(run)), 0)
+        return _out(args, r, f"accepted: {r['result']} at {r['node']}; hybrid {r['hybrid']}" + _feedback(r) + "\n" + _human_action(machine.decide(run)), 0)
     if r["result"] == "unavailable":
         return _out(args, r, f"{args.step}: unavailable here: {r['why']}\n  " + "\n  ".join(r["issues"]), 20)
     hint = f"\n`architect explain {args.node}` locates the contract the failure points to" if r.get("gate") == "end-to-end" else ""
-    return _out(args, r, f"REJECTED by {r.get('gate')}: {_short(r.get('explanation'), 3000)}\n(state unchanged; see nodes/{args.node}/work/check.json){hint}", 20)
+    return _out(args, r, f"REJECTED by {r.get('gate')}: {_short(r.get('explanation'), 3000)}\n(state unchanged; see nodes/{args.node}/work/check.json){hint}{_feedback(r)}", 20)
 
 
 def cmd_explain(run, args):
@@ -350,6 +356,10 @@ def cmd_audit(run, args):
         if not g["met"] and g["detail"]:
             lines += ["", f"{g['goal']}:"] + [f"- {x}" for x in g["detail"][:10]] + \
                 ([f"- ... and {g['more']} more"] if g["more"] else [])
+    if a["pointers"]:
+        lines += ["", f"design pointers ({len(a['pointers'])}; questions, no goal counts them):"] + \
+            [f"- {x['key']} (line {x['line']})" for x in a["pointers"][:20]] + \
+            ([f"- ... and {len(a['pointers']) - 20} more"] if len(a["pointers"]) > 20 else [])
     md = "\n".join(lines) + "\n"
     if args.markdown:
         with open(args.markdown, "a", encoding="utf-8") as f:

@@ -3507,3 +3507,43 @@ published class made final, a wrong `serialVersionUID`, or a wrong `JsonArray.si
 
 **What this does not show.** That architect now leads to better designs. The rules were changed after looking at two libraries, neither of which can serve as unseen again. An obstacle is gone; whether anything in the
 harness helps a design, beyond giving the author the same rubric and analyzers, is open, and takes another trial.
+
+### 18.10 Design feedback at every step
+
+Until now the names of the analyzers' findings reached the agent only when no node was open any more. In the two design runs on record the first leaf removed nearly all findings that were ever removed (587 to 73 and to
+63), and nothing told the agent what a later draft added. `check` and `submit` now say, beside the gates, what a draft changes (`feedback.py`), also when a gate refuses the draft:
+
+* **New, gone, moved, kept.** Findings are paired by key, then by the line of code they are at, then by class and member. So a renamed or moved problem is neither fixed nor new. Kept ones are counted, with how many the original had.
+* **Suppressions.** A class with more of them than before is named: they hide findings and fix none.
+* **Design pointers** (`pointers.py`): places where a reviewer is likely to ask a question. One is shown: a class whose fields were all final in the original and are not any more. No outside analyzer reports
+  it, and it was the reason all side-by-side votes gave against architect's design in the first trial. Three others were built, tested and switched off (§18.11).
+
+What it may not do is as much a part of it. **Feedback refuses nothing**: two trials showed what counts do as gates (§18.6, §18.8). It is no goal and no grade, a replay does not compute it, and no reviewer is shown it, so that a panel's
+agreement stays evidence. Where it cannot be computed, `check` says so and goes on.
+
+### 18.11 What a measure must show before it may do more
+
+`validation/` holds the evidence and the means to repeat it. The rules it follows:
+
+* **First the hypothesis, then the data.** What a measure claims, the sample, the controls, the analysis and what follows from each outcome are pushed before the data is collected.
+* **New data.** A measure is never confirmed on the code it was made from. Commons CSV, Commons CLI and minimal-json are used up.
+* **Controls.** Every study has one that must show an effect and one that must not. If either fails, nothing is concluded.
+* **The library is the unit.** Many hits or votes about one library are one observation. Sample sizes come from a power calculation.
+* **Every result is published,** and what was found by looking around is called exploratory.
+
+A measure can have one of four places:
+
+| place | effect | what it takes |
+|---|---|---|
+| off | measured only | |
+| shown | the agent reads it | the same result every time, sees at least 80% of the planted defects it claims, reacts to at most 5% of the neutral edits, and no confirmatory study speaks against it. Until one speaks for it, it is called unconfirmed |
+| due | each hit is fixed or excepted before `done` | also: is better under no planted defect, and on libraries nobody has looked at it never speaks against the design blind reviewers prefer (five of five libraries for a measure named beforehand) |
+| refuses a step | | none may: a step on the way to a better design can look worse |
+
+`pointers.STATUS` says where each pointer stands. CI plants the defects again on every push and fails when a pointer that is shown misses what it claims, reacts to neutral edits, or changes its verdict.
+
+**Study 1** ([result](validation/study1/REPORT.md)) asked of 90 libraries: is code a pointer points at later removed by its maintainers more often than comparable code? Both controls held, and **no pointer was supported**.
+As its protocol had said, they are off: `UnusedMember` (+12 points, 95% interval -1 to +30), `RepeatedText` (-5, the wrong way; it also fails the planted defects) and `Forwarder` (+3). On the designs it was made from,
+`UnusedMember` had looked perfect: reviewers had named 6 of 6 hits. `LostImmutability` cannot be tested this way and stays shown, unconfirmed.
+
+**The outside analyzers are `due` by the definition of good design (§18), not by this evidence.** They do not meet it: `validation/REPORT.md` says how far they are from it. Changing that changes the definition, which is the owner's to do.

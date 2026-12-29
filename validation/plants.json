@@ -1,0 +1,509 @@
+{
+ "cli_design2": {
+  "D_duplicate": [
+   "org.apache.commons.cli.PosixParser.addOptionOrStop(java.lang.String)",
+   "org.apache.commons.cli.Token.matchProperty(java.lang.String)",
+   "org.apache.commons.cli.OptionSyntax.argument(org.apache.commons.cli.Option,java.lang.String,java.lang.String)"
+  ],
+  "D_exposed": [
+   "org.apache.commons.cli.PosixParser",
+   "org.apache.commons.cli.MissingArgumentException",
+   "org.apache.commons.cli.OptionGroup"
+  ],
+  "D_forwarder": [
+   "org.apache.commons.cli.PosixParser.addLongName(java.lang.String)",
+   "org.apache.commons.cli.PatternOptionBuilder.createOption(char,java.lang.String)",
+   "org.apache.commons.cli.MissingOptionException.createMessage(java.util.List<?>)"
+  ],
+  "D_inlined": [
+   "org.apache.commons.cli.Token.matchWithoutEquals(java.lang.String)",
+   "org.apache.commons.cli.HelpFormatter.renderWrappedTextBlock(java.lang.StringBuffer,int,int,java.lang.String)",
+   "org.apache.commons.cli.Option.addSeparated(java.lang.String)"
+  ],
+  "D_magic": [
+   "org.apache.commons.cli.Util.HYPHEN",
+   "org.apache.commons.cli.PatternOptionBuilder.NO_NAME",
+   "org.apache.commons.cli.PatternOptionBuilder.REQUIRED"
+  ],
+  "D_middleman": [
+   "OptionValidator",
+   "TypeHandler",
+   "Util"
+  ],
+  "D_misplaced": [
+   "PatternOptionBuilder.createOption(char,java.lang.String)->TypeHandler",
+   "PatternOptionBuilder.addNamed(org.apache.commons.cli.Options,char,java.lang.StringBuilder)->TypeHandler",
+   "AmbiguousOptionException.createMessage(java.lang.String,java.util.Collection<java.lang.String>)->Options"
+  ],
+  "D_nested": [
+   "Cluster into PosixParser",
+   "Match into DefaultParser",
+   "Token into DefaultParser"
+  ],
+  "N_reformat": [
+   "all"
+  ],
+  "N_rename_class": [
+   "org.apache.commons.cli.Cluster",
+   "org.apache.commons.cli.Match",
+   "org.apache.commons.cli.PendingOptions"
+  ],
+  "N_rename_locals": [
+   "all"
+  ],
+  "N_rename_private": [
+   "all"
+  ],
+  "N_reorder": [
+   "all"
+  ]
+ },
+ "csv_with": {
+  "D_duplicate": [
+   "org.apache.commons.csv.ValueReader.endsValue(org.apache.commons.csv.Token,int)",
+   "org.apache.commons.csv.CSVParser.readRecord(java.util.Map<java.lang.String,java.lang.Integer>,long)"
+  ],
+  "D_exposed": [
+   "org.apache.commons.csv.CSVPrinter",
+   "org.apache.commons.csv.CSVFormat.Predefined",
+   "org.apache.commons.csv.CSVRecord"
+  ],
+  "D_forwarder": [
+   "org.apache.commons.csv.ValueReader.skipWhitespace(int)",
+   "org.apache.commons.csv.RecordWriter.trim(java.lang.CharSequence)",
+   "org.apache.commons.csv.ValueReader.endsValue(org.apache.commons.csv.Token,int)"
+  ],
+  "D_inlined": [
+   "org.apache.commons.csv.ValueEncoder.writeQuoted(java.lang.CharSequence)",
+   "org.apache.commons.csv.ValueEncoder.writeEscaped(java.lang.CharSequence)",
+   "org.apache.commons.csv.ValueReader.readQuoted(org.apache.commons.csv.Token)"
+  ],
+  "D_magic": [
+   "org.apache.commons.csv.Constants.BACKSLASH",
+   "org.apache.commons.csv.EscapeSequences.CONTROLS",
+   "org.apache.commons.csv.EscapeSequences.LETTERS"
+  ],
+  "D_middleman": [
+   "HeaderNames",
+   "HeaderIndex",
+   "LineBreaks"
+  ],
+  "D_misplaced": [
+   "FormatRules.requireDifferent(java.lang.Character,java.lang.Character,java.lang.String)->CSVFormat",
+   "FormatRules.requireNoLineBreak(java.lang.Character,java.lang.String)->CSVFormat",
+   "FormatRules.requireDistinct(java.lang.String...)->CSVFormat"
+  ],
+  "D_nested": [
+   "FormatRules into CSVFormat",
+   "LineBreaks into FormatRules",
+   "SpecialCharacters into Lexer"
+  ],
+  "N_reformat": [
+   "all"
+  ],
+  "N_rename_class": [
+   "org.apache.commons.csv.LineBreaks",
+   "org.apache.commons.csv.EscapeSequences",
+   "org.apache.commons.csv.RecordWriter"
+  ],
+  "N_rename_locals": [
+   "all"
+  ],
+  "N_rename_private": [
+   "all"
+  ],
+  "N_reorder": [
+   "all"
+  ]
+ },
+ "csv_without": {
+  "D_duplicate": [
+   "org.apache.commons.csv.Lexer.parseEscapeSequence(org.apache.commons.csv.Token,char)",
+   "org.apache.commons.csv.RecordWriter.toText(java.lang.Object)",
+   "org.apache.commons.csv.CSVParser.readContent()"
+  ],
+  "D_exposed": [
+   "org.apache.commons.csv.CSVRecord",
+   "org.apache.commons.csv.CSVFormat",
+   "org.apache.commons.csv.FormatSettings"
+  ],
+  "D_forwarder": [
+   "org.apache.commons.csv.QuotingEncoder.isAmbiguous(java.lang.CharSequence,boolean)",
+   "org.apache.commons.csv.QuotingEncoder.writeQuoted(java.lang.CharSequence,java.lang.Appendable)",
+   "org.apache.commons.csv.Assertions.notNull(java.lang.Object,java.lang.String)"
+  ],
+  "D_inlined": [
+   "org.apache.commons.csv.QuotingEncoder.writeQuoted(java.lang.CharSequence,java.lang.Appendable)",
+   "org.apache.commons.csv.Lexer.parseComment(org.apache.commons.csv.Token)",
+   "org.apache.commons.csv.CSVParser.addValue(org.apache.commons.csv.RecordContent)"
+  ],
+  "D_magic": [
+   "org.apache.commons.csv.ControlCharacters.LETTERS"
+  ],
+  "D_middleman": [
+   "Assertions",
+   "ControlCharacters",
+   "HeaderArrays"
+  ],
+  "D_misplaced": [
+   "ControlCharacters.translate(char,java.lang.String,java.lang.String)->ExtendedBufferedReader",
+   "CSVFormat.appendIfIgnored(java.lang.StringBuilder,java.lang.String,boolean)->EscapingEncoder",
+   "FormatSettings.requireDifferent(java.lang.String,java.lang.Character,java.lang.String,java.lang.Character)->CSVFormat"
+  ],
+  "D_nested": [
+   "RecordContent into CSVParser",
+   "RecordIterator into CSVParser",
+   "RecordWriter into CSVFormat"
+  ],
+  "N_reformat": [
+   "all"
+  ],
+  "N_rename_class": [
+   "org.apache.commons.csv.RecordWriter",
+   "org.apache.commons.csv.SpecialCharacters",
+   "org.apache.commons.csv.FormatSettings"
+  ],
+  "N_rename_locals": [
+   "all"
+  ],
+  "N_rename_private": [
+   "all"
+  ],
+  "N_reorder": [
+   "all"
+  ]
+ },
+ "json_a1": {
+  "D_duplicate": [
+   "com.eclipsesource.json.JsonParser.beginNested()",
+   "com.eclipsesource.json.JsonObject.createIndex(java.util.List<java.lang.String>)",
+   "com.eclipsesource.json.JsonInput.perform(com.eclipsesource.json.JsonInput.StringAction)"
+  ],
+  "D_exposed": [
+   "com.eclipsesource.json.Json.DefaultHandler",
+   "com.eclipsesource.json.ParseException",
+   "com.eclipsesource.json.JsonParser"
+  ],
+  "D_forwarder": [
+   "com.eclipsesource.json.JsonParser.beginNested()",
+   "com.eclipsesource.json.JsonObject.createIndex(java.util.List<java.lang.String>)",
+   "com.eclipsesource.json.JsonInput.perform(com.eclipsesource.json.JsonInput.StringAction)"
+  ],
+  "D_inlined": [
+   "com.eclipsesource.json.JsonParser.readMember(java.lang.Object)",
+   "com.eclipsesource.json.JsonScanner.readEscape()",
+   "com.eclipsesource.json.JsonInput.refill()"
+  ],
+  "D_magic": [
+   "com.eclipsesource.json.StringEscapes.FIRST_PLAIN_CHARACTER",
+   "com.eclipsesource.json.Json.POINT_ZERO",
+   "com.eclipsesource.json.JsonScanner.HEX_RADIX"
+  ],
+  "D_middleman": [
+   "StringEscapes",
+   "JsonValue",
+   "Json"
+  ],
+  "D_misplaced": [
+   "JsonWriter.escape(char)->JsonObject",
+   "JsonWriter.escape(char)->JsonArray",
+   "JsonWriter.escape(char)->JsonLiteral"
+  ],
+  "D_nested": [
+   "JsonLiteral into JsonValue",
+   "StringEscapes into JsonInput",
+   "JsonInput into JsonScanner"
+  ],
+  "N_reformat": [
+   "all"
+  ],
+  "N_rename_class": [
+   "com.eclipsesource.json.JsonLiteral",
+   "com.eclipsesource.json.StringEscapes",
+   "com.eclipsesource.json.JsonInput"
+  ],
+  "N_rename_locals": [
+   "all"
+  ],
+  "N_rename_private": [
+   "all"
+  ],
+  "N_reorder": [
+   "all"
+  ]
+ },
+ "json_a2": {
+  "D_duplicate": [
+   "com.eclipsesource.json.DocumentParser.parseNested(com.eclipsesource.json.DocumentParser.Part,char)",
+   "com.eclipsesource.json.StringEscaper.write(java.lang.String,java.io.Writer)",
+   "com.eclipsesource.json.JsonObject.forNames(java.util.List<java.lang.String>)"
+  ],
+  "D_exposed": [
+   "com.eclipsesource.json.WritingBuffer",
+   "com.eclipsesource.json.JsonParser",
+   "com.eclipsesource.json.JsonNumber"
+  ],
+  "D_forwarder": [
+   "com.eclipsesource.json.DocumentParser.parseArray()",
+   "com.eclipsesource.json.Tokenizer.readHexCode()",
+   "com.eclipsesource.json.DocumentParser.parseMember(O)"
+  ],
+  "D_inlined": [
+   "com.eclipsesource.json.Tokenizer.readHexCode()"
+  ],
+  "D_magic": [
+   "com.eclipsesource.json.JsonValue.NOT_A_NUMBER",
+   "com.eclipsesource.json.JsonObject.NAME_IS_NULL",
+   "com.eclipsesource.json.TextInput.END_OF_TEXT"
+  ],
+  "D_middleman": [
+   "PrettyPrint",
+   "Json",
+   "StringEscaper"
+  ],
+  "D_misplaced": [
+   "StringEscaper.escape(char)->JsonWriter"
+  ],
+  "D_nested": [
+   "Tokenizer into DocumentParser",
+   "TextInput into Tokenizer",
+   "JsonLiteral into Json"
+  ],
+  "N_reformat": [
+   "all"
+  ],
+  "N_rename_class": [
+   "com.eclipsesource.json.TextInput",
+   "com.eclipsesource.json.DocumentParser",
+   "com.eclipsesource.json.JsonLiteral"
+  ],
+  "N_rename_locals": [
+   "all"
+  ],
+  "N_rename_private": [
+   "all"
+  ],
+  "N_reorder": [
+   "all"
+  ]
+ },
+ "json_a3": {
+  "D_duplicate": [
+   "com.eclipsesource.json.JsonParser.startNesting()",
+   "com.eclipsesource.json.JsonObject.createIndex(java.util.List<java.lang.String>)",
+   "com.eclipsesource.json.JsonParser.endNesting(char)"
+  ],
+  "D_exposed": [
+   "com.eclipsesource.json.ParseException",
+   "com.eclipsesource.json.JsonArray.ElementIterator",
+   "com.eclipsesource.json.JsonObject"
+  ],
+  "D_forwarder": [
+   "com.eclipsesource.json.JsonParser.readMember(java.lang.Object)",
+   "com.eclipsesource.json.JsonParser.readValue()",
+   "com.eclipsesource.json.TokenReader.unescape()"
+  ],
+  "D_inlined": [
+   "com.eclipsesource.json.JsonInput.fillBuffer()",
+   "com.eclipsesource.json.TokenReader.readEscape()",
+   "com.eclipsesource.json.TokenReader.readCharacterCode()"
+  ],
+  "D_magic": [
+   "com.eclipsesource.json.JsonWriter.UNICODE_ESCAPE",
+   "com.eclipsesource.json.TokenReader.CODE_RADIX",
+   "com.eclipsesource.json.JsonInput.END"
+  ],
+  "D_middleman": [
+   "Json",
+   "PrettyPrint"
+  ],
+  "D_misplaced": [
+   "JsonWriter.unicodeEscape(char)->JsonLiteral",
+   "JsonWriter.unicodeEscape(char)->PrettyPrint",
+   "JsonWriter.escapeSequence(char)->JsonString"
+  ],
+  "D_nested": [
+   "JsonInput into JsonParser",
+   "JsonLiteral into Json"
+  ],
+  "N_reformat": [
+   "all"
+  ],
+  "N_rename_class": [
+   "com.eclipsesource.json.JsonLiteral",
+   "com.eclipsesource.json.TokenReader",
+   "com.eclipsesource.json.JsonInput"
+  ],
+  "N_rename_locals": [
+   "all"
+  ],
+  "N_rename_private": [
+   "all"
+  ],
+  "N_reorder": [
+   "all"
+  ]
+ },
+ "json_b1": {
+  "D_duplicate": [
+   "com.eclipsesource.json.JsonScanner.readDigits()",
+   "com.eclipsesource.json.DocumentParser.enterNested()",
+   "com.eclipsesource.json.DocumentParser.readValue()"
+  ],
+  "D_exposed": [
+   "com.eclipsesource.json.JsonLiteral",
+   "com.eclipsesource.json.JsonScanner",
+   "com.eclipsesource.json.DocumentParser"
+  ],
+  "D_forwarder": [
+   "com.eclipsesource.json.DocumentParser.readBoolean(boolean)",
+   "com.eclipsesource.json.JsonScanner.readEscapedCharacter()",
+   "com.eclipsesource.json.DocumentParser.readArray()"
+  ],
+  "D_inlined": [
+   "com.eclipsesource.json.CharacterInput.readChunk()",
+   "com.eclipsesource.json.DocumentParser.readMember(O)",
+   "com.eclipsesource.json.JsonScanner.readUnicodeCharacter()"
+  ],
+  "D_magic": [
+   "com.eclipsesource.json.JsonObject.NOT_FOUND",
+   "com.eclipsesource.json.Json.NOT_FINITE",
+   "com.eclipsesource.json.JsonObject.SIZE"
+  ],
+  "D_middleman": [
+   "StringEscaper",
+   "Json",
+   "PrettyPrint"
+  ],
+  "D_misplaced": [
+   "StringEscaper.escapeSequenceFor(char)->JsonWriter"
+  ],
+  "D_nested": [
+   "JsonScanner into DocumentParser",
+   "StringEscaper into JsonWriter",
+   "DocumentParser into JsonParser"
+  ],
+  "N_reformat": [
+   "all"
+  ],
+  "N_rename_class": [
+   "com.eclipsesource.json.CharacterInput",
+   "com.eclipsesource.json.JsonScanner",
+   "com.eclipsesource.json.JsonLiteral"
+  ],
+  "N_rename_locals": [
+   "all"
+  ],
+  "N_rename_private": [
+   "all"
+  ],
+  "N_reorder": [
+   "all"
+  ]
+ },
+ "json_b2": {
+  "D_duplicate": [
+   "com.eclipsesource.json.JsonParser.continueOrClose(char)",
+   "com.eclipsesource.json.JsonParser.close(char)",
+   "com.eclipsesource.json.JsonParser.open(char)"
+  ],
+  "D_exposed": [
+   "com.eclipsesource.json.JsonWriter",
+   "com.eclipsesource.json.JsonNumber",
+   "com.eclipsesource.json.PrettyPrint.IndentingWriter"
+  ],
+  "D_forwarder": [
+   "com.eclipsesource.json.JsonObject.append(java.lang.String,com.eclipsesource.json.JsonValue)",
+   "com.eclipsesource.json.JsonParser.<A>readArray(com.eclipsesource.json.JsonHandler<A,?>)",
+   "com.eclipsesource.json.PrettyPrint.writeNewLine()"
+  ],
+  "D_inlined": [
+   "com.eclipsesource.json.JsonScanner.readEscapeSequence()"
+  ],
+  "D_magic": [
+   "com.eclipsesource.json.JsonEscape.CODES",
+   "com.eclipsesource.json.JsonInput.NOT_CAPTURING",
+   "com.eclipsesource.json.JsonObject.NOT_FOUND"
+  ],
+  "D_middleman": [
+   "PrettyPrint",
+   "JsonEscape",
+   "JsonValue"
+  ],
+  "D_nested": [
+   "JsonEscape into JsonWriter",
+   "JsonScanner into JsonParser",
+   "JsonInput into JsonScanner"
+  ],
+  "N_reformat": [
+   "all"
+  ],
+  "N_rename_class": [
+   "com.eclipsesource.json.JsonInput",
+   "com.eclipsesource.json.JsonLiteral",
+   "com.eclipsesource.json.JsonEscape"
+  ],
+  "N_rename_locals": [
+   "all"
+  ],
+  "N_rename_private": [
+   "all"
+  ],
+  "N_reorder": [
+   "all"
+  ]
+ },
+ "json_b3": {
+  "D_duplicate": [
+   "com.eclipsesource.json.JsonObject.of(java.util.List<java.lang.String>)",
+   "com.eclipsesource.json.JsonNumber.fromDecimal(double,java.lang.String)",
+   "com.eclipsesource.json.JsonParser.readOpeningBracket()"
+  ],
+  "D_exposed": [
+   "com.eclipsesource.json.JsonLiteral",
+   "com.eclipsesource.json.JsonString",
+   "com.eclipsesource.json.JsonWriter"
+  ],
+  "D_forwarder": [
+   "com.eclipsesource.json.JsonInput.fillBuffer()",
+   "com.eclipsesource.json.JsonParser.<O>readMember(com.eclipsesource.json.JsonHandler<?,O>,O)",
+   "com.eclipsesource.json.StringEscapes.unescape(int)"
+  ],
+  "D_inlined": [
+   "com.eclipsesource.json.JsonScanner.readUnicodeDigits()",
+   "com.eclipsesource.json.JsonInput.fillBuffer()"
+  ],
+  "D_magic": [
+   "com.eclipsesource.json.StringEscapes.ESCAPED_CHARACTERS",
+   "com.eclipsesource.json.JsonValue.A_NUMBER",
+   "com.eclipsesource.json.JsonParser.DEFAULT_BUFFER_SIZE"
+  ],
+  "D_middleman": [
+   "StringEscapes",
+   "JsonNumber",
+   "Json"
+  ],
+  "D_nested": [
+   "JsonInput into JsonScanner",
+   "JsonLiteral into JsonParser",
+   "JsonInput into JsonParser"
+  ],
+  "N_reformat": [
+   "all"
+  ],
+  "N_rename_class": [
+   "com.eclipsesource.json.JsonInput",
+   "com.eclipsesource.json.JsonLiteral",
+   "com.eclipsesource.json.StringEscapes"
+  ],
+  "N_rename_locals": [
+   "all"
+  ],
+  "N_rename_private": [
+   "all"
+  ],
+  "N_reorder": [
+   "all"
+  ]
+ }
+}

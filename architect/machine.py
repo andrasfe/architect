@@ -2035,10 +2035,12 @@ def _contract_mentions(run, ins, tree, nid):
     return gates.mentions(run.dir, _contract_files(c), allowed, gates.subject_class_names(ins["classes"]))
 
 
-def check(run, node, d, step=None):
+def check(run, node, d, step=None, advise=False):
     """The gates for the work in directory `d` at `node` (§5.2–5.4, §5.6, §5.7, §14.6). Pure
-    with respect to the state: it changes no state file. Returns a result dict."""
+    with respect to the state: it changes no state file. Returns a result dict. With `advise`
+    it also says, beside the gates, what the draft changes for the analyzers (§18.10)."""
     ins = inputs(run)
+    draft = {}
     res = {"node": node, "digest": dir_digest(d), "gates": {}}
     try:
         p, d, rel = _load_proposal(run, d)
@@ -2057,9 +2059,9 @@ def check(run, node, d, step=None):
             if res["split_digest"] in nogoods(run, node):
                 raise Rejected("lessons", "this split (by content, whatever its child ids) was withdrawn at this "
                                           "contract before: it is a nogood (§14.5)")
-            _check_split(run, ins, node, p, rel, res)
+            _check_split(run, ins, node, p, rel, res, draft)
         elif p["kind"] == "leaf":
-            _check_leaf(run, ins, node, p, rel, res)
+            _check_leaf(run, ins, node, p, rel, res, draft)
         else:
             raise Rejected("syntax", f"unknown proposal kind {p['kind']}")
         res["passed"] = True
@@ -2071,7 +2073,34 @@ def check(run, node, d, step=None):
         res["passed"] = False
         res["rejected_by"] = "build"
         res["explanation"] = str(e)
+    if advise and "tree" in draft:
+        fb = design_feedback(run, ins, draft["tree"])
+        if fb:
+            res["feedback"] = fb
     return res
+
+
+def design_feedback(run, ins, tree):
+    """What the draft `tree` changes for the analyzers and the design pointers, against the step before
+    (feedback.py, §18.10), or None without `design_check`. It never rejects: what cannot be measured is said."""
+    from architect import analyzers, assemble, feedback, pointers
+    t, _ = target.adopted(run)
+    if t is None or not t.get("design_check"):
+        return None
+
+    def look(of):
+        src = os.path.join(clean_tree(run, ins, of, t)[0], assemble.SRC)
+        return _findings(run, ins, of, t)[1], _pointers(run, ins, of, t), feedback.sources(src)
+    try:
+        found, points, src = look(tree)
+        was, was_points, was_src = look(run.tree())
+        orig = analyzers.analyze(run.cache, ins["sources"], ins["classes"])
+        orig_points = pointers.find(run.cache, ins["sources"], ins["classes"], None, ins["tests"], ins["jar"])
+    except (hotspot.GateError, concerns.ScanError) as e:
+        return {"version": feedback.VERSION, "unavailable": str(e)[-1500:]}
+    return {"version": feedback.VERSION, "analyzers": feedback.compare(was, found, was_src, src, orig),
+            "pointers": feedback.compare(was_points, points, was_src, src, orig_points),
+            "suppressions": feedback.suppressions(was_src, src)}
 
 
 def _split_lessons(run, tree, node, owns):
@@ -2090,7 +2119,7 @@ def _split_lessons(run, tree, node, owns):
                     raise Rejected("lessons", f"lesson at {anc}: {l['members']} must be in one child, the split puts them in {owners}")
 
 
-def _check_split(run, ins, node, p, rel, res):
+def _check_split(run, ins, node, p, rel, res, draft):
     g = res["gates"]
     tree = _candidate_tree(run, node, p, rel)
     # lessons: structured constraints recorded at this node or an ancestor (§14.5)
@@ -2130,6 +2159,7 @@ def _check_split(run, ins, node, p, rel, res):
         classes, hashes = build(run, ins, tree)
     except hotspot.GateError as e:
         raise Rejected("build", str(e))
+    draft["tree"] = tree
     g["glue"] = _glue_gate(run, ins, tree, node, classes)
     if g["glue"]["status"] != "pass":
         raise Rejected("glue", g["glue"]["violations"])
@@ -2301,13 +2331,14 @@ def _leaf_tree(run, node, p, rel):
     return tree
 
 
-def _check_leaf(run, ins, node, p, rel, res):
+def _check_leaf(run, ins, node, p, rel, res, draft):
     g = res["gates"]
     tree = _leaf_tree(run, node, p, rel)
     try:
         classes, hashes = build(run, ins, tree)
     except hotspot.GateError as e:
         raise Rejected("build", str(e))
+    draft["tree"] = tree
     g["leaf_shape"] = _leaf_gate(run, ins, tree, node, classes)
     if g["leaf_shape"]["status"] != "pass":
         raise Rejected("leaf-shape", g["leaf_shape"]["violations"])
@@ -2579,10 +2610,11 @@ def submit(run, node, step, author=None):
     for f in os.listdir(work):          # a submit killed while it wrote check.json leaves this; it is not work
         if f.startswith(".check.json.") and f.endswith(".tmp"):
             os.remove(os.path.join(work, f))
-    c = check(run, node, work, step)
+    c = check(run, node, work, step, advise=True)
     canon.dump(os.path.join(work, "check.json"), c)
     if not c["passed"]:
-        return {"result": "rejected", "node": node, "step": step, "gate": c["rejected_by"], "explanation": c["explanation"]}
+        return {"result": "rejected", "node": node, "step": step, "gate": c["rejected_by"], "explanation": c["explanation"],
+                **({"feedback": c["feedback"]} if "feedback" in c else {})}
     key = record_key(run, node, step)
     rec = run.p("nodes", node, "records", key)
     try:
@@ -2596,7 +2628,7 @@ def submit(run, node, step, author=None):
     except Rejected as e:
         return {"result": "rejected", "node": node, "step": step, "gate": e.gate, "explanation": e.detail}
     shutil.rmtree(work)
-    return r
+    return dict(r, feedback=c["feedback"]) if "feedback" in c else r
 
 
 def apply(run, node, rec, c):
@@ -3032,9 +3064,15 @@ def _findings(run, ins, tree, t):
     from architect import analyzers, assemble
     d, digest = clean_tree(run, ins, tree, t)
     found = analyzers.analyze(run.cache, os.path.join(d, assemble.SRC), os.path.join(d, "classes"))
+    return digest, analyzers.without(found, _not_judged(tree, d, t))
+
+
+def _not_judged(tree, d, t):
+    """The classes of the clean tree in `d` whose findings do not count: see _findings."""
+    from architect import assemble
     open_ = {architecture.top(c) for n in tree["nodes"].values() if n["status"] == "open" and n["impl"]["kind"] not in ("old", "leaf")
              for c in n["impl"].get("classes", [])}
-    return digest, analyzers.without(found, open_ | assemble.kept(d, t))
+    return open_ | assemble.kept(d, t)
 
 
 def _design_goals(run, ins, tree, t, gs):
@@ -3466,7 +3504,16 @@ def audit(run):
             "spec_covers": len(covered), "boundary_entries": len(run.boundary()["entries"]),
             "measures": {"original": {**target.quality.summary(ms["orig"]), **(ms["structure"] or {}).get("orig", {})},
                          "now": {**target.quality.summary(ms["now"]), **(ms["structure"] or {}).get("now", {})}}
-            if ms else None}
+            if ms else None,
+            "pointers": _pointers(run, ins, tree, t) if classes and t.get("design_check") else []}
+
+
+def _pointers(run, ins, tree, t):
+    """The design pointers (pointers.py) on the clean tree of `tree`."""
+    from architect import analyzers, assemble, pointers
+    d = clean_tree(run, ins, tree, t)[0]
+    return analyzers.without(pointers.find(run.cache, os.path.join(d, assemble.SRC), os.path.join(d, "classes"), ins["sources"], ins["tests"],
+                                           original_classpath=ins["jar"]), _not_judged(tree, d, t))
 
 
 # ================================================================ run
