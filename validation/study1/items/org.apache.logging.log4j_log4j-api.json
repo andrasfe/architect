@@ -1,0 +1,8 @@
+{
+  "left_out": "21 of 143 source files of 2.26.1 do not resolve against its published dependencies",
+  "library": "org.apache.logging.log4j:log4j-api",
+  "versions": [
+    "2.10.0",
+    "2.26.1"
+  ]
+}

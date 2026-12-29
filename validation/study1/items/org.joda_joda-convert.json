@@ -1,0 +1,8 @@
+{
+  "left_out": "3 of 29 source files of 1.9 do not resolve against its published dependencies",
+  "library": "org.joda:joda-convert",
+  "versions": [
+    "1.9",
+    "3.0.1"
+  ]
+}

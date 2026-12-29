@@ -1,0 +1,8 @@
+{
+  "left_out": "22 of 168 source files of 2.1.10 do not resolve against its published dependencies",
+  "library": "it.unimi.dsi:dsiutils",
+  "versions": [
+    "2.1.10",
+    "2.7.5"
+  ]
+}

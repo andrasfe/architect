@@ -1,0 +1,8 @@
+{
+  "left_out": "19 of 168 source files of 1.3 do not resolve against its published dependencies",
+  "library": "commons-jxpath:commons-jxpath",
+  "versions": [
+    "1.3",
+    "1.4.0"
+  ]
+}

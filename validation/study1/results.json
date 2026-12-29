@@ -1,0 +1,1261 @@
+{
+  "controls": {
+    "negative": true,
+    "positive": true
+  },
+  "decision": {
+    "Forwarder": "not supported",
+    "RepeatedText": "not supported",
+    "UnusedMember": "not supported"
+  },
+  "left_out": {
+    "com.esotericsoftware:reflectasm": "3 of 5 source files of 1.11.9 do not resolve against its published dependencies",
+    "com.github.ben-manes.caffeine:caffeine": "30 of 43 source files of 2.3.4 do not resolve against its published dependencies",
+    "com.googlecode.json-simple:json-simple": "no two releases with source jars",
+    "com.zaxxer:HikariCP": "4 of 29 source files of 2.2.4 do not resolve against its published dependencies",
+    "commons-chain:commons-chain": "19 of 55 source files of 1.1 do not resolve against its published dependencies",
+    "commons-fileupload:commons-fileupload": "7 of 33 source files of 1.3 do not resolve against its published dependencies",
+    "commons-jxpath:commons-jxpath": "19 of 168 source files of 1.3 do not resolve against its published dependencies",
+    "info.picocli:picocli": "3 of 5 source files of 3.2.0 do not resolve against its published dependencies",
+    "it.unimi.dsi:dsiutils": "22 of 168 source files of 2.1.10 do not resolve against its published dependencies",
+    "joda-time:joda-time": "24 of 166 source files of 2.8.2 do not resolve against its published dependencies",
+    "net.bytebuddy:byte-buddy-agent": "1 of 2 source files of 1.5.2 do not resolve against its published dependencies",
+    "org.apache.commons:commons-imaging": "no two releases with source jars",
+    "org.apache.logging.log4j:log4j-api": "21 of 143 source files of 2.26.1 do not resolve against its published dependencies",
+    "org.assertj:assertj-core": "a tool failed: GateError: javap failed on <cache>/unpacked/af1208bf1d891f0d/org/assertj/core/internal/cglib/asm/$MethodWriter.class: class org.assertj.core.internal.cglib.asm.$M",
+    "org.eclipse.jgit:org.eclipse.jgit": "no two releases with source jars",
+    "org.hdrhistogram:HdrHistogram": "3 of 23 source files of 2.0.1 do not resolve against its published dependencies",
+    "org.ini4j:ini4j": "no two releases with source jars",
+    "org.javassist:javassist": "no two releases with source jars",
+    "org.joda:joda-convert": "3 of 29 source files of 1.9 do not resolve against its published dependencies",
+    "org.joda:joda-money": "3 of 23 source files of 0.12 do not resolve against its published dependencies",
+    "org.jsoup:jsoup": "56 of 91 source files of 1.24.1 do not resolve against its published dependencies",
+    "org.threeten:threeten-extra": "40 of 62 source files of 1.11.0 do not resolve against its published dependencies"
+  },
+  "measured": 68,
+  "negative_control": {
+    "Forwarder": 0.009,
+    "RepeatedText": 0.055,
+    "UnusedMember": 0.039
+  },
+  "sample": 90,
+  "tests": {
+    "Deprecated": {
+      "against": 16,
+      "difference": 17.4,
+      "expected_from_controls": 3.7,
+      "hits": 541,
+      "in_favour": 12,
+      "interval": [
+        7.3,
+        29.2
+      ],
+      "libraries": 42,
+      "outcome_of_hits": 21.8,
+      "p": 0.0004999500049995,
+      "per_library": {
+        "ch.qos.logback:logback-core": [
+          1.0,
+          0.073,
+          3
+        ],
+        "com.fasterxml.jackson.core:jackson-core": [
+          0.273,
+          0.037,
+          11
+        ],
+        "com.google.code.gson:gson": [
+          0.0,
+          0.007,
+          1
+        ],
+        "com.googlecode.lanterna:lanterna": [
+          1.0,
+          0.425,
+          1
+        ],
+        "com.lmax:disruptor": [
+          1.0,
+          0.047,
+          1
+        ],
+        "com.opencsv:opencsv": [
+          1.0,
+          0.06,
+          10
+        ],
+        "com.thoughtworks.xstream:xstream": [
+          0.5,
+          0.062,
+          18
+        ],
+        "commons-beanutils:commons-beanutils": [
+          0.0,
+          0.0,
+          2
+        ],
+        "commons-codec:commons-codec": [
+          0.0,
+          0.011,
+          16
+        ],
+        "commons-dbutils:commons-dbutils": [
+          0.0,
+          0.0,
+          1
+        ],
+        "commons-digester:commons-digester": [
+          0.0,
+          0.0,
+          5
+        ],
+        "commons-io:commons-io": [
+          0.0,
+          0.0,
+          9
+        ],
+        "commons-net:commons-net": [
+          0.0,
+          0.001,
+          29
+        ],
+        "commons-validator:commons-validator": [
+          0.0,
+          0.0,
+          7
+        ],
+        "io.vavr:vavr": [
+          0.182,
+          0.0,
+          22
+        ],
+        "junit:junit": [
+          0.0,
+          0.042,
+          1
+        ],
+        "org.antlr:antlr4-runtime": [
+          0.588,
+          0.057,
+          17
+        ],
+        "org.apache.commons:commons-collections4": [
+          0.0,
+          0.0,
+          10
+        ],
+        "org.apache.commons:commons-compress": [
+          0.0,
+          0.031,
+          10
+        ],
+        "org.apache.commons:commons-configuration2": [
+          0.0,
+          0.0,
+          3
+        ],
+        "org.apache.commons:commons-crypto": [
+          0.0,
+          0.0,
+          1
+        ],
+        "org.apache.commons:commons-dbcp2": [
+          0.0,
+          0.115,
+          1
+        ],
+        "org.apache.commons:commons-email": [
+          0.0,
+          0.0,
+          46
+        ],
+        "org.apache.commons:commons-jexl3": [
+          0.0,
+          0.014,
+          16
+        ],
+        "org.apache.commons:commons-rng-core": [
+          0.0,
+          0.0,
+          2
+        ],
+        "org.apache.commons:commons-text": [
+          0.0,
+          0.0,
+          2
+        ],
+        "org.apache.commons:commons-vfs2": [
+          0.0,
+          0.0,
+          6
+        ],
+        "org.apache.httpcomponents:httpclient": [
+          0.0,
+          0.006,
+          34
+        ],
+        "org.apache.httpcomponents:httpcore": [
+          0.0,
+          0.002,
+          24
+        ],
+        "org.apache.lucene:lucene-core": [
+          0.939,
+          0.202,
+          66
+        ],
+        "org.apache.pdfbox:fontbox": [
+          0.0,
+          0.142,
+          1
+        ],
+        "org.apache.velocity:velocity-engine-core": [
+          0.0,
+          0.0,
+          45
+        ],
+        "org.codehaus.jettison:jettison": [
+          0.0,
+          0.014,
+          1
+        ],
+        "org.dom4j:dom4j": [
+          0.0,
+          0.001,
+          3
+        ],
+        "org.freemarker:freemarker": [
+          0.0,
+          0.007,
+          65
+        ],
+        "org.hamcrest:hamcrest": [
+          0.0,
+          0.0,
+          13
+        ],
+        "org.jdom:jdom2": [
+          0.0,
+          0.0,
+          11
+        ],
+        "org.jgrapht:jgrapht-core": [
+          0.75,
+          0.071,
+          4
+        ],
+        "org.mockito:mockito-core": [
+          0.769,
+          0.03,
+          13
+        ],
+        "org.objenesis:objenesis": [
+          0.0,
+          0.071,
+          1
+        ],
+        "org.quartz-scheduler:quartz": [
+          0.25,
+          0.014,
+          8
+        ],
+        "org.slf4j:slf4j-api": [
+          0.0,
+          0.026,
+          1
+        ]
+      },
+      "tied": 14
+    },
+    "Forwarder": {
+      "against": 1,
+      "difference": 2.8,
+      "expected_from_controls": 3.2,
+      "hits": 67,
+      "in_favour": 4,
+      "interval": [
+        0.2,
+        6.0
+      ],
+      "libraries": 20,
+      "outcome_of_hits": 6.0,
+      "p": 0.0625,
+      "p_holm": 0.17998200179982002,
+      "per_library": {
+        "ch.qos.logback:logback-core": [
+          0.0,
+          0.0,
+          3
+        ],
+        "com.esotericsoftware:kryo": [
+          0.0,
+          0.0,
+          2
+        ],
+        "com.thoughtworks.xstream:xstream": [
+          0.25,
+          0.2,
+          4
+        ],
+        "com.univocity:univocity-parsers": [
+          0.0,
+          0.0,
+          1
+        ],
+        "commons-collections:commons-collections": [
+          0.0,
+          0.0,
+          1
+        ],
+        "io.vavr:vavr": [
+          0.0,
+          0.0,
+          12
+        ],
+        "org.apache.commons:commons-collections4": [
+          0.0,
+          0.071,
+          1
+        ],
+        "org.apache.commons:commons-configuration2": [
+          0.111,
+          0.0,
+          9
+        ],
+        "org.apache.commons:commons-vfs2": [
+          0.0,
+          0.0,
+          1
+        ],
+        "org.apache.httpcomponents:httpclient": [
+          0.0,
+          0.0,
+          1
+        ],
+        "org.apache.lucene:lucene-core": [
+          0.333,
+          0.174,
+          3
+        ],
+        "org.apache.velocity:velocity-engine-core": [
+          0.0,
+          0.0,
+          1
+        ],
+        "org.commonmark:commonmark": [
+          0.0,
+          0.0,
+          2
+        ],
+        "org.freemarker:freemarker": [
+          0.0,
+          0.0,
+          11
+        ],
+        "org.jgrapht:jgrapht-core": [
+          0.0,
+          0.0,
+          1
+        ],
+        "org.jline:jline-reader": [
+          0.0,
+          0.0,
+          5
+        ],
+        "org.mockito:mockito-core": [
+          0.25,
+          0.188,
+          4
+        ],
+        "org.quartz-scheduler:quartz": [
+          0.0,
+          0.0,
+          1
+        ],
+        "org.threeten:threetenbp": [
+          0.0,
+          0.0,
+          3
+        ],
+        "org.yaml:snakeyaml": [
+          0.0,
+          0.0,
+          1
+        ]
+      },
+      "tied": 15
+    },
+    "PrivateUnused": {
+      "against": 3,
+      "difference": 26.4,
+      "expected_from_controls": 23.6,
+      "hits": 36,
+      "in_favour": 9,
+      "interval": [
+        4.7,
+        52.9
+      ],
+      "libraries": 15,
+      "outcome_of_hits": 50.0,
+      "p": 0.018310546875,
+      "per_library": {
+        "args4j:args4j": [
+          1.0,
+          0.143,
+          1
+        ],
+        "ch.qos.logback:logback-core": [
+          1.0,
+          0.2,
+          4
+        ],
+        "com.esotericsoftware:kryo": [
+          0.0,
+          0.0,
+          2
+        ],
+        "com.github.spullara.mustache.java:compiler": [
+          1.0,
+          0.0,
+          1
+        ],
+        "commons-beanutils:commons-beanutils": [
+          1.0,
+          0.471,
+          2
+        ],
+        "commons-collections:commons-collections": [
+          1.0,
+          0.028,
+          1
+        ],
+        "commons-net:commons-net": [
+          1.0,
+          0.333,
+          1
+        ],
+        "jline:jline": [
+          1.0,
+          1.0,
+          3
+        ],
+        "org.apache.commons:commons-vfs2": [
+          1.0,
+          0.113,
+          1
+        ],
+        "org.apache.lucene:lucene-core": [
+          0.75,
+          0.187,
+          4
+        ],
+        "org.apache.velocity:velocity-engine-core": [
+          0.0,
+          0.179,
+          4
+        ],
+        "org.dom4j:dom4j": [
+          0.0,
+          0.0,
+          2
+        ],
+        "org.freemarker:freemarker": [
+          0.0,
+          0.138,
+          4
+        ],
+        "org.mockito:mockito-core": [
+          0.0,
+          0.264,
+          4
+        ],
+        "org.quartz-scheduler:quartz": [
+          0.5,
+          0.034,
+          2
+        ]
+      },
+      "tied": 3
+    },
+    "RepeatedText": {
+      "against": 25,
+      "difference": -5.1,
+      "expected_from_controls": 24.7,
+      "hits": 1939,
+      "in_favour": 18,
+      "interval": [
+        -9.9,
+        -0.6
+      ],
+      "libraries": 54,
+      "outcome_of_hits": 20.9,
+      "p": 0.981001899810019,
+      "p_holm": 0.981001899810019,
+      "per_library": {
+        "ch.qos.logback:logback-core": [
+          0.132,
+          0.191,
+          38
+        ],
+        "com.esotericsoftware:kryo": [
+          0.0,
+          0.014,
+          25
+        ],
+        "com.fasterxml.jackson.core:jackson-annotations": [
+          0.0,
+          0.5,
+          1
+        ],
+        "com.fasterxml.jackson.core:jackson-core": [
+          0.333,
+          0.246,
+          69
+        ],
+        "com.github.spullara.mustache.java:compiler": [
+          0.667,
+          0.5,
+          3
+        ],
+        "com.google.code.gson:gson": [
+          0.0,
+          0.5,
+          5
+        ],
+        "com.opencsv:opencsv": [
+          0.333,
+          0.562,
+          6
+        ],
+        "com.squareup:javapoet": [
+          0.286,
+          0.265,
+          7
+        ],
+        "com.thoughtworks.xstream:xstream": [
+          0.49,
+          0.673,
+          49
+        ],
+        "com.univocity:univocity-parsers": [
+          0.211,
+          0.5,
+          19
+        ],
+        "commons-beanutils:commons-beanutils": [
+          0.522,
+          0.347,
+          23
+        ],
+        "commons-codec:commons-codec": [
+          0.017,
+          0.0,
+          115
+        ],
+        "commons-collections:commons-collections": [
+          0.125,
+          0.203,
+          8
+        ],
+        "commons-digester:commons-digester": [
+          0.0,
+          0.014,
+          11
+        ],
+        "commons-io:commons-io": [
+          0.75,
+          0.869,
+          28
+        ],
+        "commons-net:commons-net": [
+          0.182,
+          0.523,
+          22
+        ],
+        "commons-pool:commons-pool": [
+          0.0,
+          0.0,
+          10
+        ],
+        "commons-validator:commons-validator": [
+          0.0,
+          0.5,
+          3
+        ],
+        "io.dropwizard.metrics:metrics-core": [
+          0.0,
+          0.0,
+          8
+        ],
+        "io.vavr:vavr": [
+          0.028,
+          0.112,
+          71
+        ],
+        "jline:jline": [
+          1.0,
+          1.0,
+          3
+        ],
+        "junit:junit": [
+          0.0,
+          0.0,
+          6
+        ],
+        "org.antlr:ST4": [
+          0.012,
+          0.0,
+          84
+        ],
+        "org.antlr:antlr-runtime": [
+          0.045,
+          0.0,
+          22
+        ],
+        "org.antlr:antlr4-runtime": [
+          0.12,
+          0.013,
+          25
+        ],
+        "org.apache.commons:commons-collections4": [
+          0.511,
+          0.299,
+          47
+        ],
+        "org.apache.commons:commons-compress": [
+          0.2,
+          0.372,
+          45
+        ],
+        "org.apache.commons:commons-configuration2": [
+          0.556,
+          0.544,
+          36
+        ],
+        "org.apache.commons:commons-crypto": [
+          0.3,
+          0.16,
+          20
+        ],
+        "org.apache.commons:commons-dbcp2": [
+          0.412,
+          0.527,
+          51
+        ],
+        "org.apache.commons:commons-email": [
+          0.5,
+          0.343,
+          6
+        ],
+        "org.apache.commons:commons-jexl3": [
+          0.033,
+          0.415,
+          30
+        ],
+        "org.apache.commons:commons-pool2": [
+          0.226,
+          0.634,
+          31
+        ],
+        "org.apache.commons:commons-text": [
+          0.053,
+          0.0,
+          19
+        ],
+        "org.apache.commons:commons-vfs2": [
+          0.231,
+          0.05,
+          13
+        ],
+        "org.apache.httpcomponents:httpclient": [
+          0.398,
+          0.47,
+          118
+        ],
+        "org.apache.httpcomponents:httpcore": [
+          0.472,
+          0.633,
+          72
+        ],
+        "org.apache.lucene:lucene-core": [
+          0.308,
+          0.342,
+          159
+        ],
+        "org.apache.pdfbox:fontbox": [
+          0.5,
+          0.714,
+          42
+        ],
+        "org.apache.velocity:velocity-engine-core": [
+          0.0,
+          0.032,
+          53
+        ],
+        "org.codehaus.jettison:jettison": [
+          0.0,
+          0.0,
+          10
+        ],
+        "org.commonmark:commonmark": [
+          0.0,
+          0.0,
+          3
+        ],
+        "org.dom4j:dom4j": [
+          0.0,
+          0.0,
+          31
+        ],
+        "org.freemarker:freemarker": [
+          0.08,
+          0.016,
+          238
+        ],
+        "org.hamcrest:hamcrest": [
+          0.0,
+          0.0,
+          11
+        ],
+        "org.jdom:jdom2": [
+          0.036,
+          0.0,
+          28
+        ],
+        "org.jgrapht:jgrapht-core": [
+          0.037,
+          0.37,
+          27
+        ],
+        "org.jline:jline-reader": [
+          0.0,
+          0.0,
+          8
+        ],
+        "org.mockito:mockito-core": [
+          0.286,
+          0.055,
+          14
+        ],
+        "org.ow2.asm:asm": [
+          0.0,
+          0.0,
+          1
+        ],
+        "org.quartz-scheduler:quartz": [
+          0.218,
+          0.276,
+          78
+        ],
+        "org.slf4j:slf4j-api": [
+          0.5,
+          0.5,
+          2
+        ],
+        "org.threeten:threetenbp": [
+          0.014,
+          0.029,
+          70
+        ],
+        "org.yaml:snakeyaml": [
+          0.2,
+          0.109,
+          15
+        ]
+      },
+      "tied": 11
+    },
+    "UnusedMember": {
+      "against": 12,
+      "difference": 12.2,
+      "expected_from_controls": 8.4,
+      "hits": 373,
+      "in_favour": 10,
+      "interval": [
+        -0.6,
+        30.2
+      ],
+      "libraries": 40,
+      "outcome_of_hits": 20.1,
+      "p": 0.059994000599940006,
+      "p_holm": 0.17998200179982002,
+      "per_library": {
+        "ch.qos.logback:logback-core": [
+          0.12,
+          0.194,
+          25
+        ],
+        "com.esotericsoftware:kryo": [
+          0.0,
+          0.0,
+          4
+        ],
+        "com.fasterxml.jackson.core:jackson-core": [
+          0.0,
+          0.455,
+          1
+        ],
+        "com.google.code.gson:gson": [
+          1.0,
+          0.154,
+          3
+        ],
+        "com.lmax:disruptor": [
+          1.0,
+          0.004,
+          29
+        ],
+        "com.thoughtworks.xstream:xstream": [
+          1.0,
+          0.0,
+          1
+        ],
+        "com.univocity:univocity-parsers": [
+          0.0,
+          0.0,
+          1
+        ],
+        "commons-beanutils:commons-beanutils": [
+          1.0,
+          1.0,
+          1
+        ],
+        "commons-digester:commons-digester": [
+          0.0,
+          0.0,
+          3
+        ],
+        "commons-net:commons-net": [
+          0.5,
+          0.652,
+          4
+        ],
+        "commons-pool:commons-pool": [
+          0.0,
+          0.0,
+          3
+        ],
+        "commons-validator:commons-validator": [
+          0.0,
+          0.0,
+          1
+        ],
+        "io.dropwizard.metrics:metrics-core": [
+          0.0,
+          0.0,
+          1
+        ],
+        "net.lingala.zip4j:zip4j": [
+          0.0,
+          0.034,
+          1
+        ],
+        "net.sf.jopt-simple:jopt-simple": [
+          1.0,
+          0.25,
+          1
+        ],
+        "org.antlr:ST4": [
+          0.0,
+          0.0,
+          1
+        ],
+        "org.apache.commons:commons-collections4": [
+          0.0,
+          0.009,
+          2
+        ],
+        "org.apache.commons:commons-compress": [
+          0.111,
+          0.09,
+          27
+        ],
+        "org.apache.commons:commons-configuration2": [
+          0.0,
+          0.0,
+          3
+        ],
+        "org.apache.commons:commons-crypto": [
+          0.286,
+          0.0,
+          7
+        ],
+        "org.apache.commons:commons-dbcp2": [
+          0.0,
+          0.125,
+          13
+        ],
+        "org.apache.commons:commons-jexl3": [
+          0.0,
+          0.017,
+          9
+        ],
+        "org.apache.commons:commons-text": [
+          0.0,
+          0.125,
+          2
+        ],
+        "org.apache.commons:commons-vfs2": [
+          0.286,
+          0.486,
+          7
+        ],
+        "org.apache.httpcomponents:httpclient": [
+          0.188,
+          0.015,
+          16
+        ],
+        "org.apache.httpcomponents:httpcore": [
+          0.0,
+          0.0,
+          1
+        ],
+        "org.apache.lucene:lucene-core": [
+          0.386,
+          0.19,
+          57
+        ],
+        "org.apache.pdfbox:fontbox": [
+          0.333,
+          0.2,
+          3
+        ],
+        "org.apache.velocity:velocity-engine-core": [
+          0.0,
+          0.0,
+          2
+        ],
+        "org.commonmark:commonmark": [
+          0.0,
+          0.0,
+          1
+        ],
+        "org.dom4j:dom4j": [
+          0.0,
+          0.0,
+          6
+        ],
+        "org.freemarker:freemarker": [
+          0.0,
+          0.006,
+          105
+        ],
+        "org.jgrapht:jgrapht-core": [
+          0.0,
+          0.0,
+          2
+        ],
+        "org.jline:jline-reader": [
+          0.0,
+          0.0,
+          2
+        ],
+        "org.mockito:mockito-core": [
+          0.0,
+          0.132,
+          4
+        ],
+        "org.pcollections:pcollections": [
+          0.0,
+          0.0,
+          1
+        ],
+        "org.quartz-scheduler:quartz": [
+          0.0,
+          0.0,
+          3
+        ],
+        "org.slf4j:slf4j-api": [
+          0.5,
+          0.262,
+          4
+        ],
+        "org.threeten:threetenbp": [
+          0.0,
+          0.0,
+          15
+        ],
+        "org.yaml:snakeyaml": [
+          0.0,
+          0.033,
+          1
+        ]
+      },
+      "tied": 18
+    }
+  },
+  "versions": {
+    "args4j:args4j": [
+      "2.0.14",
+      "2.37"
+    ],
+    "ch.qos.logback:logback-core": [
+      "1.1.0",
+      "1.6.10"
+    ],
+    "com.beust:jcommander": [
+      "1.15",
+      "1.82"
+    ],
+    "com.esotericsoftware:kryo": [
+      "5.0.0",
+      "5.7.1"
+    ],
+    "com.fasterxml.jackson.core:jackson-annotations": [
+      "2.7.3",
+      "2.23"
+    ],
+    "com.fasterxml.jackson.core:jackson-core": [
+      "2.7.8",
+      "2.23.1"
+    ],
+    "com.github.mifmif:generex": [
+      "0.0.3",
+      "1.0.2"
+    ],
+    "com.github.spullara.mustache.java:compiler": [
+      "0.8.3",
+      "0.9.14"
+    ],
+    "com.google.code.gson:gson": [
+      "2.3",
+      "2.15.0"
+    ],
+    "com.googlecode.lanterna:lanterna": [
+      "2.1.3",
+      "3.1.5"
+    ],
+    "com.jayway.jsonpath:json-path": [
+      "0.9.0",
+      "3.0.0"
+    ],
+    "com.lmax:disruptor": [
+      "3.3.1",
+      "4.0.0"
+    ],
+    "com.opencsv:opencsv": [
+      "4.2",
+      "5.12.0"
+    ],
+    "com.squareup:javapoet": [
+      "1.5.1",
+      "1.13.0"
+    ],
+    "com.thoughtworks.xstream:xstream": [
+      "1.3.1",
+      "1.4.21"
+    ],
+    "com.univocity:univocity-parsers": [
+      "2.0.1",
+      "2.9.1"
+    ],
+    "commons-beanutils:commons-beanutils": [
+      "1.6.1",
+      "1.11.0"
+    ],
+    "commons-codec:commons-codec": [
+      "1.10",
+      "1.23.0"
+    ],
+    "commons-collections:commons-collections": [
+      "2.1",
+      "3.2.2"
+    ],
+    "commons-dbutils:commons-dbutils": [
+      "1.3",
+      "1.8.1"
+    ],
+    "commons-digester:commons-digester": [
+      "1.5",
+      "2.1"
+    ],
+    "commons-io:commons-io": [
+      "2.2",
+      "2.22.0"
+    ],
+    "commons-net:commons-net": [
+      "3.0",
+      "3.13.0"
+    ],
+    "commons-pool:commons-pool": [
+      "1.4",
+      "1.6"
+    ],
+    "commons-validator:commons-validator": [
+      "1.2.0",
+      "1.11.0"
+    ],
+    "io.dropwizard.metrics:metrics-core": [
+      "4.1.11",
+      "4.2.40"
+    ],
+    "io.vavr:vavr": [
+      "0.10.1",
+      "1.1.0"
+    ],
+    "jline:jline": [
+      "1.0",
+      "2.14.6"
+    ],
+    "junit:junit": [
+      "4.3",
+      "4.13.2"
+    ],
+    "net.lingala.zip4j:zip4j": [
+      "2.1.3",
+      "2.12.0"
+    ],
+    "net.sf.jopt-simple:jopt-simple": [
+      "3.3",
+      "5.0.4"
+    ],
+    "org.antlr:ST4": [
+      "4.0.8",
+      "4.3.4"
+    ],
+    "org.antlr:antlr-runtime": [
+      "3.1.2",
+      "3.5.3"
+    ],
+    "org.antlr:antlr4-runtime": [
+      "4.5.3",
+      "4.13.2"
+    ],
+    "org.apache.commons:commons-collections4": [
+      "4.2",
+      "4.6.0"
+    ],
+    "org.apache.commons:commons-compress": [
+      "1.9",
+      "1.28.0"
+    ],
+    "org.apache.commons:commons-configuration2": [
+      "2.5",
+      "2.15.1"
+    ],
+    "org.apache.commons:commons-crypto": [
+      "1.1.0",
+      "1.2.0"
+    ],
+    "org.apache.commons:commons-dbcp2": [
+      "2.3.0",
+      "2.14.0"
+    ],
+    "org.apache.commons:commons-email": [
+      "1.3.1",
+      "1.6.0"
+    ],
+    "org.apache.commons:commons-exec": [
+      "1.2",
+      "1.6.0"
+    ],
+    "org.apache.commons:commons-jexl3": [
+      "3.3",
+      "3.7.1"
+    ],
+    "org.apache.commons:commons-pool2": [
+      "2.4.3",
+      "2.13.1"
+    ],
+    "org.apache.commons:commons-rng-core": [
+      "1.2",
+      "1.7"
+    ],
+    "org.apache.commons:commons-text": [
+      "1.5",
+      "1.15.0"
+    ],
+    "org.apache.commons:commons-vfs2": [
+      "2.4",
+      "2.10.0"
+    ],
+    "org.apache.httpcomponents:httpclient": [
+      "4.2.5",
+      "4.5.14"
+    ],
+    "org.apache.httpcomponents:httpcore": [
+      "4.2.4",
+      "4.4.16"
+    ],
+    "org.apache.lucene:lucene-core": [
+      "5.2.1",
+      "10.6.1"
+    ],
+    "org.apache.pdfbox:fontbox": [
+      "1.8.15",
+      "3.0.8"
+    ],
+    "org.apache.velocity:velocity-engine-core": [
+      "2.2",
+      "2.5"
+    ],
+    "org.codehaus.jettison:jettison": [
+      "1.3.4",
+      "1.5.8"
+    ],
+    "org.commonmark:commonmark": [
+      "0.21.0",
+      "0.33.0"
+    ],
+    "org.dom4j:dom4j": [
+      "2.0.3",
+      "2.2.0"
+    ],
+    "org.freemarker:freemarker": [
+      "2.3.30",
+      "2.3.35"
+    ],
+    "org.hamcrest:hamcrest": [
+      "2.2",
+      "3.0"
+    ],
+    "org.jdom:jdom2": [
+      "2.0.4",
+      "2.0.6.1"
+    ],
+    "org.jgrapht:jgrapht-core": [
+      "1.0.1",
+      "1.5.3"
+    ],
+    "org.jline:jline-reader": [
+      "3.22.0",
+      "4.7.1"
+    ],
+    "org.mapdb:mapdb": [
+      "0.9.12",
+      "3.1.0"
+    ],
+    "org.mockito:mockito-core": [
+      "2.5.6",
+      "5.25.0"
+    ],
+    "org.objenesis:objenesis": [
+      "2.2",
+      "3.6"
+    ],
+    "org.ow2.asm:asm": [
+      "6.1.1",
+      "9.11.1"
+    ],
+    "org.pcollections:pcollections": [
+      "3.0.4",
+      "5.0.0"
+    ],
+    "org.quartz-scheduler:quartz": [
+      "2.0.1",
+      "2.5.2"
+    ],
+    "org.slf4j:slf4j-api": [
+      "1.7.2",
+      "2.0.20"
+    ],
+    "org.threeten:threetenbp": [
+      "1.3.5",
+      "1.7.5"
+    ],
+    "org.yaml:snakeyaml": [
+      "1.16",
+      "2.7"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "left_out": "24 of 166 source files of 2.8.2 do not resolve against its published dependencies",
+  "library": "joda-time:joda-time",
+  "versions": [
+    "2.8.2",
+    "2.15.2"
+  ]
+}

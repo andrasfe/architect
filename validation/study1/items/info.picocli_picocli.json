@@ -1,0 +1,8 @@
+{
+  "left_out": "3 of 5 source files of 3.2.0 do not resolve against its published dependencies",
+  "library": "info.picocli:picocli",
+  "versions": [
+    "3.2.0",
+    "4.7.7"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "left_out": "56 of 91 source files of 1.24.1 do not resolve against its published dependencies",
+  "library": "org.jsoup:jsoup",
+  "versions": [
+    "1.7.3",
+    "1.24.1"
+  ]
+}

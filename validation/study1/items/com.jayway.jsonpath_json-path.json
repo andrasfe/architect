@@ -1,0 +1,469 @@
+{
+  "items": {
+    "Deprecated": [
+      [
+        false,
+        "METHOD True True",
+        false
+      ],
+      [
+        false,
+        "METHOD True True",
+        false
+      ],
+      [
+        false,
+        "METHOD False True",
+        false
+      ],
+      [
+        false,
+        "METHOD False True",
+        true
+      ],
+      [
+        false,
+        "METHOD False True",
+        false
+      ],
+      [
+        false,
+        "METHOD False True",
+        true
+      ],
+      [
+        false,
+        "METHOD False True",
+        false
+      ],
+      [
+        false,
+        "METHOD False True",
+        false
+      ],
+      [
+        false,
+        "METHOD False True",
+        false
+      ],
+      [
+        false,
+        "METHOD False True",
+        false
+      ],
+      [
+        false,
+        "METHOD False True",
+        false
+      ],
+      [
+        false,
+        "METHOD False True",
+        true
+      ],
+      [
+        false,
+        "METHOD False True",
+        false
+      ],
+      [
+        false,
+        "METHOD False True",
+        false
+      ],
+      [
+        false,
+        "METHOD False False",
+        true
+      ],
+      [
+        false,
+        "METHOD False True",
+        false
+      ],
+      [
+        false,
+        "METHOD False True",
+        false
+      ],
+      [
+        false,
+        "METHOD False True",
+        false
+      ],
+      [
+        false,
+        "METHOD False True",
+        false
+      ],
+      [
+        false,
+        "METHOD False True",
+        false
+      ],
+      [
+        false,
+        "METHOD False True",
+        false
+      ],
+      [
+        false,
+        "METHOD False False",
+        false
+      ],
+      [
+        false,
+        "METHOD False True",
+        false
+      ],
+      [
+        false,
+        "METHOD False True",
+        false
+      ],
+      [
+        false,
+        "METHOD False True",
+        false
+      ],
+      [
+        false,
+        "METHOD False True",
+        false
+      ],
+      [
+        false,
+        "METHOD False False",
+        true
+      ],
+      [
+        false,
+        "METHOD False True",
+        false
+      ],
+      [
+        false,
+        "METHOD False True",
+        false
+      ],
+      [
+        false,
+        "METHOD True True",
+        false
+      ],
+      [
+        false,
+        "METHOD False True",
+        true
+      ],
+      [
+        false,
+        "METHOD False True",
+        true
+      ],
+      [
+        false,
+        "METHOD False True",
+        true
+      ],
+      [
+        false,
+        "METHOD True True",
+        false
+      ],
+      [
+        false,
+        "METHOD True True",
+        false
+      ],
+      [
+        false,
+        "METHOD False True",
+        true
+      ],
+      [
+        false,
+        "METHOD False True",
+        false
+      ],
+      [
+        false,
+        "METHOD False False",
+        true
+      ],
+      [
+        false,
+        "METHOD False True",
+        false
+      ],
+      [
+        false,
+        "METHOD True True",
+        false
+      ],
+      [
+        false,
+        "METHOD True True",
+        false
+      ],
+      [
+        false,
+        "METHOD True True",
+        false
+      ],
+      [
+        false,
+        "METHOD False True",
+        false
+      ],
+      [
+        false,
+        "METHOD False True",
+        false
+      ],
+      [
+        false,
+        "METHOD False True",
+        false
+      ],
+      [
+        false,
+        "METHOD True True",
+        false
+      ],
+      [
+        false,
+        "METHOD True True",
+        true
+      ],
+      [
+        false,
+        "METHOD True True",
+        false
+      ],
+      [
+        false,
+        "METHOD True True",
+        true
+      ],
+      [
+        false,
+        "METHOD True True",
+        true
+      ],
+      [
+        false,
+        "METHOD True False",
+        false
+      ],
+      [
+        false,
+        "METHOD True True",
+        false
+      ],
+      [
+        false,
+        "METHOD True True",
+        false
+      ],
+      [
+        false,
+        "METHOD True True",
+        false
+      ],
+      [
+        false,
+        "METHOD True True",
+        false
+      ],
+      [
+        false,
+        "METHOD True True",
+        true
+      ],
+      [
+        false,
+        "METHOD True True",
+        true
+      ],
+      [
+        false,
+        "METHOD True True",
+        true
+      ],
+      [
+        false,
+        "METHOD True True",
+        true
+      ],
+      [
+        false,
+        "METHOD True True",
+        false
+      ]
+    ],
+    "Forwarder": [
+      [
+        false,
+        "True True",
+        true
+      ]
+    ],
+    "PrivateUnused": [
+      [
+        false,
+        "FIELD False",
+        false
+      ],
+      [
+        false,
+        "FIELD False",
+        true
+      ],
+      [
+        false,
+        "FIELD False",
+        false
+      ],
+      [
+        false,
+        "FIELD False",
+        true
+      ],
+      [
+        false,
+        "FIELD True",
+        true
+      ],
+      [
+        false,
+        "METHOD False",
+        true
+      ],
+      [
+        false,
+        "FIELD False",
+        true
+      ],
+      [
+        false,
+        "FIELD False",
+        false
+      ],
+      [
+        false,
+        "FIELD False",
+        true
+      ],
+      [
+        false,
+        "FIELD False",
+        true
+      ],
+      [
+        false,
+        "METHOD True",
+        true
+      ],
+      [
+        false,
+        "METHOD True",
+        true
+      ],
+      [
+        false,
+        "FIELD True",
+        true
+      ],
+      [
+        false,
+        "FIELD True",
+        true
+      ],
+      [
+        false,
+        "FIELD False",
+        true
+      ],
+      [
+        false,
+        "FIELD False",
+        true
+      ],
+      [
+        false,
+        "FIELD True",
+        false
+      ],
+      [
+        false,
+        "FIELD True",
+        false
+      ],
+      [
+        false,
+        "METHOD True",
+        false
+      ],
+      [
+        false,
+        "METHOD True",
+        true
+      ]
+    ],
+    "RepeatedText": [
+      [
+        false,
+        "3",
+        true
+      ],
+      [
+        false,
+        "3",
+        false
+      ],
+      [
+        false,
+        "2",
+        false
+      ],
+      [
+        false,
+        "2",
+        true
+      ]
+    ],
+    "UnusedMember": [
+      [
+        false,
+        "METHOD False",
+        true
+      ],
+      [
+        false,
+        "METHOD False",
+        false
+      ],
+      [
+        false,
+        "METHOD False",
+        true
+      ],
+      [
+        false,
+        "METHOD False",
+        true
+      ],
+      [
+        false,
+        "METHOD True",
+        false
+      ]
+    ]
+  },
+  "library": "com.jayway.jsonpath:json-path",
+  "versions": [
+    "0.9.0",
+    "3.0.0"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "left_out": "3 of 23 source files of 2.0.1 do not resolve against its published dependencies",
+  "library": "org.hdrhistogram:HdrHistogram",
+  "versions": [
+    "2.0.1",
+    "2.2.2"
+  ]
+}

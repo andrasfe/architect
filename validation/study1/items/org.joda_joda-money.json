@@ -1,0 +1,8 @@
+{
+  "left_out": "3 of 23 source files of 0.12 do not resolve against its published dependencies",
+  "library": "org.joda:joda-money",
+  "versions": [
+    "0.12",
+    "2.0.3"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "left_out": "30 of 43 source files of 2.3.4 do not resolve against its published dependencies",
+  "library": "com.github.ben-manes.caffeine:caffeine",
+  "versions": [
+    "2.3.4",
+    "3.3.1"
+  ]
+}
