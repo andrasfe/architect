@@ -1,0 +1,22 @@
+[
+ "commons-beanutils:commons-beanutils", "commons-codec:commons-codec", "commons-collections:commons-collections", "commons-io:commons-io",
+ "commons-net:commons-net", "commons-validator:commons-validator", "commons-fileupload:commons-fileupload", "commons-dbutils:commons-dbutils",
+ "commons-digester:commons-digester", "commons-jxpath:commons-jxpath", "commons-chain:commons-chain", "commons-pool:commons-pool",
+ "org.apache.commons:commons-collections4", "org.apache.commons:commons-compress", "org.apache.commons:commons-configuration2",
+ "org.apache.commons:commons-dbcp2", "org.apache.commons:commons-email", "org.apache.commons:commons-exec", "org.apache.commons:commons-jexl3",
+ "org.apache.commons:commons-pool2", "org.apache.commons:commons-text", "org.apache.commons:commons-vfs2", "org.apache.commons:commons-crypto",
+ "org.apache.commons:commons-rng-core", "org.apache.commons:commons-imaging",
+ "com.google.code.gson:gson", "joda-time:joda-time", "org.joda:joda-money", "org.joda:joda-convert", "org.jsoup:jsoup",
+ "com.fasterxml.jackson.core:jackson-core", "com.fasterxml.jackson.core:jackson-annotations", "org.yaml:snakeyaml", "com.opencsv:opencsv",
+ "info.picocli:picocli", "com.beust:jcommander", "args4j:args4j", "org.hamcrest:hamcrest", "org.mockito:mockito-core", "org.assertj:assertj-core",
+ "junit:junit", "org.slf4j:slf4j-api", "ch.qos.logback:logback-core", "org.hdrhistogram:HdrHistogram", "com.lmax:disruptor",
+ "org.javassist:javassist", "org.objenesis:objenesis", "net.sf.jopt-simple:jopt-simple", "net.lingala.zip4j:zip4j", "org.jdom:jdom2",
+ "org.dom4j:dom4j", "org.commonmark:commonmark", "com.univocity:univocity-parsers", "org.threeten:threeten-extra", "org.threeten:threetenbp",
+ "io.vavr:vavr", "com.squareup:javapoet", "org.antlr:ST4", "org.antlr:antlr-runtime", "org.antlr:antlr4-runtime", "io.dropwizard.metrics:metrics-core",
+ "com.thoughtworks.xstream:xstream", "org.codehaus.jettison:jettison", "com.jayway.jsonpath:json-path", "com.googlecode.json-simple:json-simple",
+ "org.quartz-scheduler:quartz", "org.freemarker:freemarker", "org.apache.velocity:velocity-engine-core", "com.zaxxer:HikariCP", "org.jgrapht:jgrapht-core",
+ "org.ow2.asm:asm", "net.bytebuddy:byte-buddy-agent", "org.eclipse.jgit:org.eclipse.jgit", "com.github.ben-manes.caffeine:caffeine", "org.apache.httpcomponents:httpcore",
+ "org.apache.httpcomponents:httpclient", "org.apache.lucene:lucene-core", "org.apache.logging.log4j:log4j-api", "org.ini4j:ini4j", "com.github.mifmif:generex",
+ "org.mapdb:mapdb", "com.github.spullara.mustache.java:compiler", "org.pcollections:pcollections", "it.unimi.dsi:dsiutils", "org.apache.pdfbox:fontbox",
+ "com.esotericsoftware:kryo", "com.esotericsoftware:reflectasm", "com.googlecode.lanterna:lanterna", "jline:jline", "org.jline:jline-reader"
+]
