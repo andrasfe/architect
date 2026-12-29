@@ -576,9 +576,11 @@ def _design(run, d, classes, t):
         probs.append("no design panel has judged this code (`architect review`)")
     elif not v["accepted"]:
         probs.append(f"the design panel did not accept this code: {v['problems'][:5]}")
-    return {"findings": len(found), "excepted": excepted, "rules": analyzers.rules(left), "within_original": within,
-            "accepted": bool(v and v["accepted"]), "accepts": v["accepts"] if v else None,
-            "exceptions": {k: rec["exceptions"][k] for k in v["granted"]} if v else {}, "problems": probs}
+    out = {"findings": len(found), "excepted": excepted, "rules": analyzers.rules(left),
+           "accepted": bool(v and v["accepted"]), "accepts": v["accepts"] if v else None,
+           "exceptions": {k: rec["exceptions"][k] for k in v["granted"]} if v else {}, "problems": probs}
+    # only where it is measured: the report of a run under an older edition stays as it is on file
+    return dict(out, within_original=within) if measured else out
 
 
 # ---------------------------------------------------------------- the tree's report

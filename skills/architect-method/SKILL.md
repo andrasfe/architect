@@ -58,6 +58,8 @@ If one fails, it is weakening a check to get a pass, which `CLAUDE.md` forbids.
 ## Before you push
 
 * `python3 -m unittest discover -s tests`, and the replay of every run in `runs/`.
+* For every tree in `refactored/` with a target: `python3 -m architect --run runs/<name> report refactored/<name> --target
+  refactored/<name>/architect-target.json --check`. A report on file must not change because the code did.
 * `python3 validation/validate.py --all`: every check that is shown still sees what it claims.
 * `python3 validation/study1/study.py analyse` changes no file.
 * The documents say what was not shown, next to what was.

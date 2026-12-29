@@ -215,6 +215,12 @@ class DesignInARun(unittest.TestCase):
         self.assertEqual(sorted(json.loads(read(lst))), sorted(ex))
         self.assertTrue(machine.hold_review(run, ex)["accepted"])
         self.assertEqual(machine.decide(run)["action"], "done")                # with the original's findings still there
+        # a tree's report says how much is within the original, and the report of an older edition keeps its form
+        tree = machine.clean_tree(run, ins, run.tree(), t)[0]
+        now, before = (assemble._design(run, tree, os.path.join(tree, "classes"), x) for x in (t, dict(t, rules=3)))
+        self.assertEqual((now["within_original"], now["problems"]), (per[cls], []))
+        self.assertEqual(sorted(before), ["accepted", "accepts", "excepted", "exceptions", "findings", "problems", "rules"])
+        self.assertEqual(sorted(set(now) - set(before)), ["within_original"])
         v = verify.verify(run, full=True)
         self.assertTrue(v["ok"], (v["problems"], v["notes"]))
 
