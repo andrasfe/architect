@@ -87,16 +87,17 @@ def _compile(cache, jar, rel, text):
     key = canon.digest_obj([VERSION, canon.sha256_file(jar), rel, text, hotspot.java_version()])[:20]
     d = os.path.join(cache, "adequacy", key)
     done = os.path.join(d, ".result")
-    if not os.path.exists(done):
-        src = os.path.join(d, "src", rel)
-        os.makedirs(os.path.dirname(src), exist_ok=True)
-        with open(src, "w", encoding="utf-8", newline="\n") as f:
-            f.write(text)
-        r = subprocess.run(["javac", "-nowarn", "-g", "-encoding", "UTF-8", "--release", "8", "-Xlint:-options",
-                            "-cp", jar, "-d", os.path.join(d, "classes"), src], capture_output=True, text=True)
-        with open(done, "w") as f:
-            f.write("ok" if r.returncode == 0 else "stillborn")
-    return os.path.join(d, "classes") if canon.read_text(done) == "ok" else None
+    with canon.building(cache, d):          # two runs that share a cache: the second waits and reads the first one's result
+        if not os.path.exists(done):
+            src = os.path.join(d, "src", rel)
+            os.makedirs(os.path.dirname(src), exist_ok=True)
+            with open(src, "w", encoding="utf-8", newline="\n") as f:
+                f.write(text)
+            r = subprocess.run(["javac", "-nowarn", "-g", "-encoding", "UTF-8", "--release", "8", "-Xlint:-options",
+                                "-cp", jar, "-d", os.path.join(d, "classes"), src], capture_output=True, text=True)
+            with open(done, "w") as f:
+                f.write("ok" if r.returncode == 0 else "stillborn")
+        return os.path.join(d, "classes") if canon.read_text(done) == "ok" else None
 
 
 def run(run_, limit=LIMIT, probe=0):
