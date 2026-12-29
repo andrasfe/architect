@@ -274,7 +274,7 @@ def _case_keys(prog, out, cases_tsv, expected):
     """{case id: key} for the cases HotSpot ran: what the model's verdict on the case depends
     on (the case, HotSpot's outcome, and the class files of the program it loaded)."""
     rows = {}
-    for line in canon.read_text(cases_tsv).splitlines():
+    for line in canon.read_lines(cases_tsv):
         f = line.split("\t")
         rows[f[0]] = f[1:]
     sha = {}

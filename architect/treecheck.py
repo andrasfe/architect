@@ -122,7 +122,7 @@ def _run_suite(cache, cp, classes, work):
         rc, log = "timeout", "the suite did not finish within an hour"
     res = {}
     if os.path.exists(out):
-        for line in canon.read_text(out).splitlines():
+        for line in canon.read_lines(out):
             v, c, m, x = (line.split("\t") + ["-"] * 4)[:4]
             res[f"{c}#{m}"] = v if v != "FAIL" else f"FAIL:{x}"
     seen = {k.split("#")[0] for k in res}

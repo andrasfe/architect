@@ -67,3 +67,12 @@ def normalized_text(path) -> str:
 def read_text(path) -> str:
     with open(path, encoding="utf-8") as f:
         return f.read()
+
+
+def read_lines(path) -> list:
+    """The lines of a file the Java harness wrote: they end at a newline and nowhere else.
+    str.splitlines also cuts at U+2028, U+0085, a form feed and others, which the text of a
+    case or of an oracle's reason may hold; reading with universal newlines cuts at a \\r."""
+    with open(path, encoding="utf-8", newline="\n") as f:
+        text = f.read()
+    return text.removesuffix("\n").split("\n") if text else []

@@ -73,7 +73,7 @@ def record(cache, spec, classpath, main, args, timeout=3600):
         if r.returncode:
             raise hotspot.GateError("recorder failed:\n" + hotspot._quiet(r.stdout + r.stderr)[-3000:])
         os.replace(out + ".part", out)
-    return canon.read_text(out).splitlines()
+    return canon.read_lines(out)
 
 
 def _elems(tok):

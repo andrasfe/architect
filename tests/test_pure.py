@@ -1785,6 +1785,67 @@ class A {
         self.assertIn("Other.java", left)
         self.assertIn("int m()", open(os.path.join(out, assemble.SRC, "p", "S.java")).read())
 
+    def test_helper_of_a_kept_method_is_not_removable(self):
+        """write(int) is dead only because the JDK alone calls it: it stays, and so does its private helper."""
+        import subprocess
+        import tempfile
+        from architect import assemble, concerns
+        d = tempfile.mkdtemp()
+        self.addCleanup(lambda: __import__("shutil").rmtree(d, ignore_errors=True))
+        with open(os.path.join(d, "W.java"), "w") as f:
+            f.write("class W { public void write(int c) { room(); } private void room() { } private void idle() { deep(); } private void deep() { } }")
+        subprocess.run(["javac", "--release", "8", "-Xlint:-options", "-d", d + "/c", d + "/W.java"], check=True, capture_output=True)
+        ix = concerns.index(d + "/cache", d + "/c")
+        dead = ["W.deep()V", "W.idle()V", "W.room()V", "W.write(I)V"]
+        self.assertEqual(assemble._removable_dead(ix, dead), ["W.deep()V", "W.idle()V"])
+
+
+class HarnessLines(unittest.TestCase):
+    def test_only_a_newline_ends_a_line(self):
+        """A text may hold what str.splitlines cuts at (the trial on minimal-json: U+2028 in a reason)."""
+        import tempfile
+        from architect import canon
+        d = tempfile.mkdtemp()
+        self.addCleanup(lambda: __import__("shutil").rmtree(d, ignore_errors=True))
+        p = os.path.join(d, "out.tsv")
+        rows = ["1\tR\ta\u2028b\x85c\rd\x0ce", "2\tR\tx", ""]
+        for text, want in (("\n".join(rows) + "\n", rows), ("", []), ("one", ["one"])):
+            with open(p, "w", encoding="utf-8", newline="") as f:
+                f.write(text)
+            self.assertEqual(canon.read_lines(p), want)
+
+
+class SavedForm(unittest.TestCase):
+    def test_declared_and_computed_ids(self):
+        """A class may declare the id it always had; a wrong or drifting one is refused."""
+        import subprocess
+        import tempfile
+        from architect import concerns, machine
+        d = tempfile.mkdtemp()
+        self.addCleanup(lambda: __import__("shutil").rmtree(d, ignore_errors=True))
+
+        def build(name, body):
+            os.makedirs(os.path.join(d, name))
+            with open(os.path.join(d, name, "S.java"), "w") as f:
+                f.write("public class S implements java.io.Serializable { int x; " + body + " }")
+            out = os.path.join(d, name, "c")
+            subprocess.run(["javac", "--release", "8", "-Xlint:-options", "-d", out, os.path.join(d, name, "S.java")],
+                           check=True, capture_output=True)
+            return out
+        orig = build("orig", "")
+        uid = machine._serial_id([orig], "S")
+        ins = {"classes": orig, "jar": orig}
+        a = concerns.index(d + "/cache", orig)
+
+        def problems(name, body):
+            c = build(name, body)
+            return machine._saved_form(ins, c, a, "S", a["S"], concerns.index(d + "/cache", c)["S"])
+        self.assertEqual(problems("same", "private void helper() { }"), [])
+        self.assertEqual(problems("declared", f"private static final long serialVersionUID = {uid}L; public void more() {{ }}"), [])
+        self.assertTrue(problems("wrong", "private static final long serialVersionUID = 1L;"))
+        self.assertTrue(problems("drift", "public void more() { }"))
+        self.assertTrue(problems("field", f"private static final long serialVersionUID = {uid}L; int y;"))
+
 
 class MutationSites(unittest.TestCase):
     """adequacy.sites: operators in code only, on the given lines."""

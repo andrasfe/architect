@@ -244,7 +244,7 @@ def _verify(run, out, classes, gs, odirs, ins, work, summary, target_file=None):
     if p.returncode:
         raise machine.Rejected("tests", ["the generated tests fail on the tree:\n" + p.stdout[-2000:] + p.stderr[-1000:]])
     got = {}
-    for line in canon.read_text(got_file).splitlines():
+    for line in canon.read_lines(got_file):
         f = line.split("\t")
         got[f[0], f[1]] = tuple(f[2:6])
     obs = machine.observers(run)

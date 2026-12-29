@@ -150,7 +150,7 @@ def run(cache, pr, classpath, main, args, props=()):
             raise hotspot.GateError("coverage failed:\n" + hotspot._quiet(r.stdout + r.stderr)[-3000:])
         os.replace(out + ".part", out)
     lines, taken = set(), set()
-    for line in canon.read_text(out).splitlines():
+    for line in canon.read_lines(out):
         f = line.split("\t")
         if f[0] == "L":
             lines.add((f[1], int(f[2])))

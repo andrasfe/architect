@@ -652,7 +652,7 @@ def scripts_file(cache, cases, extra=None):
     """The harness's scripts file for these cases: the registered scripts they name, then the
     lines of `extra` (a scripts file of recorded calls, §17.15); None if neither."""
     named = script_ids(cases)
-    have = {x.split("\t", 1)[0] for x in canon.read_text(extra).splitlines() if x} if extra else set()
+    have = {x.split("\t", 1)[0] for x in canon.read_lines(extra) if x} if extra else set()
     unknown = [i for i in named if i not in SCRIPTS and i not in have]
     if unknown:
         # a case would fail to build on every version alike and pass unnoticed: never run it so
@@ -662,7 +662,7 @@ def scripts_file(cache, cases, extra=None):
         return extra
     lines = [("\t".join([i, str(j)] + list(step))) for i in ids for j, step in enumerate(SCRIPTS[i])]
     if extra:
-        lines += [x for x in canon.read_text(extra).splitlines() if x]
+        lines += [x for x in canon.read_lines(extra) if x]
     text = "".join(x + "\n" for x in lines)
     path = os.path.join(cache, "scripts", canon.digest_obj(text)[:20] + ".tsv")
     if not os.path.exists(path):
@@ -758,7 +758,7 @@ def run_cases(cache, classpath, cases, oracle_class=None, tag="run", observers=(
             raise (InitError if init else GateError)("harness failed:\n" + log[-4000:])
         os.replace(of + ".part", of)
     res = {}
-    for line in canon.read_text(of).splitlines():
+    for line in canon.read_lines(of):
         f = line.rstrip("\n").split("\t")
         res[f[0]] = tuple(f[1:5])
     for c in cases:       # after a call that did not terminate, the rest were not run
@@ -866,7 +866,7 @@ def trace(cache, classpath, case, targets, oracle_class=None):
                             ("it did not terminate" if len(ran) >= 2 else "the harness stopped on it") + ")")
         os.replace(of + ".part", of)
     calls = []
-    for line in canon.read_text(of).splitlines():
+    for line in canon.read_lines(of):
         f = line.split("\t")
         calls.append({"index": int(f[0]), "parent": int(f[1]), "node": f[2], "role": f[3], "entry": f[4], "args": f[5:]})
     return calls

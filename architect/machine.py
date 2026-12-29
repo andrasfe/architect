@@ -1632,15 +1632,30 @@ def _internal(run, ins, o_ix, o_acc, p_ix, tops):
     return {c for c in cand if re.split(r"[.$]", c)[-1].isdigit() or re.split(r"[.$]", c)[-1] not in words}
 
 
+def _serial_id(path, c):
+    """The serialVersionUID the JVM gives class c on this class path, declared or computed; None if
+    the class does not load."""
+    r = subprocess.run(["serialver", "-classpath", os.pathsep.join(path), c], capture_output=True, text=True)
+    m = re.search(r"serialVersionUID = (-?\d+)L;", r.stdout)
+    return m and m.group(1)
+
+
 def _saved_form(ins, classes, o_ix, c, a, b):
-    """A Serializable class keeps its serialized form: objects saved before must still load."""
+    """A Serializable class keeps its serialized form: objects saved before must still load. A class
+    may start to declare its serialVersionUID if the id stays what it was; one that declares none
+    must not have its computed id drift, which a new member or another compiler can cause."""
     if "java.io.Serializable" not in concerns._supers(o_ix, c) + a["interfaces"]:
         return []
 
     def form(k):
         return sorted((n, f[1]) for n, f in k["fields"].items() if "static" not in f[0] and "transient" not in f[0])
-    if form(a) != form(b) or _constants(ins["classes"], c).get("serialVersionUID") != _constants(classes, c).get("serialVersionUID"):
-        return [f"{c}: Serializable, and its serialized form changed (serialVersionUID or non-transient fields)"]
+    if form(a) != form(b):
+        return [f"{c}: Serializable, and its serialized form changed (non-transient fields)"]
+    ids = [_constants(d, c).get("serialVersionUID") for d in (ins["classes"], classes)]
+    if a["kind"] != "interface" and (None in ids or ids[0] != ids[1]):      # undeclared: computed from the class's members
+        was, now = _serial_id([ins["jar"]], c), _serial_id([classes, ins["jar"]], c)
+        if was is None or was != now:
+            return [f"{c}: Serializable, and its serialized form changed (serialVersionUID {now}, was {was})"]
     return []
 
 

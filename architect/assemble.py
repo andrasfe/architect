@@ -248,6 +248,14 @@ def _removable(ix, mid):
                    for d, v in ix.items() if d != c)
 
 
+def _removable_dead(ix, dead):
+    """The dead methods that can go. One that a dead method which stays calls (the private helper of
+    a public write(int) that only the JDK would call) has to stay with it."""
+    can = [x for x in dead if _removable(ix, x)]
+    stays = sorted(set(dead) - set(can))
+    return sorted(set(can) - architecture.closure(ix, architecture._subtypes(ix), stays)) if can and stays else can
+
+
 def _apply(edits, out, work, removed):
     """Apply a round's edits; if the tree no longer compiles, undo them and apply them one file
     at a time, keeping each only if the tree still compiles (removals are an optimisation: a
@@ -289,7 +297,7 @@ def prune(cache, out, excluded=(), rounds=10):
         for _ in range(rounds):
             classes = compile_tree(out, os.path.join(work, "classes"))
             ix, ms, acc = _measure(cache, classes, excluded)
-            dead = [x for x in ms["dead_methods"] if _removable(ix, x)]
+            dead = _removable_dead(ix, ms["dead_methods"])
             by_class = {}
             for mid in dead:
                 by_class.setdefault(concerns.split_mid(mid)[0], []).append(mid)
@@ -452,7 +460,7 @@ def check_tree(run, d, target_file=None):
         orig_ix = concerns.index(run.cache, ins["classes"])
         removed_api = quality.compare_api(o, ms, excluded)
         hooks = quality.bypassed_hooks(orig_ix, ix, o["api_methods"], quality.class_access(run.cache, ins["classes"]))
-        dead = [x for x in ms["dead_methods"] if _removable(ix, x)]
+        dead = _removable_dead(ix, ms["dead_methods"])
         from architect import adequacy, treecheck
         suite = treecheck.suite(run, ins, classes, t, work)
         reach = treecheck.changed_entries(run, ins, classes, sorted({c[1] for _, cs, _ in groups for c in cs}
