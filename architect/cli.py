@@ -76,7 +76,7 @@ def _human_action(a):
         lines = [("next: improve the design toward its target" if act == "improve" else "stopped at a plateau")
                  + f" ({a['why']})"]
         for g in a["unmet"]:
-            lines.append(f"  {g['goal']}: {g['value']} (budget {g['budget']})" +
+            lines.append((f"  {g['goal']}: {_over_original(g)}" if "over_rules" in g else f"  {g['goal']}: {g['value']} (budget {g['budget']})") +
                          (f"  e.g. {', '.join(map(str, g['detail'][:3]))}" if g["detail"] else ""))
         if act == "improve":
             lines.append(f"  {a['how']}")
@@ -163,6 +163,14 @@ def cmd_check(run, args):
     c = machine.check(run, args.node, d, advise=True)
     human = "PASS: all gates" if c["passed"] else f"REJECTED by {c['rejected_by']}: {_short(c['explanation'], 3000)}"
     return _out(args, c, human + _feedback(c), 0 if c["passed"] else 20)
+
+
+def _over_original(g):
+    """Goal analyzer_findings under the fourth edition (§18.12), in words."""
+    over = ", ".join(f"{r} {now} (the original: {was})" for r, (now, was) in g["over_rules"].items())
+    return (f"{sum(now - was for now, was in g['over_rules'].values())} more than in the original: {over}" if over
+            else "no rule finds more than in the original") + \
+        f"; {g['as_in_original']} finding(s) within what the original has need nothing, fix one where the design gets better"
 
 
 def _feedback(r):
@@ -312,11 +320,17 @@ def cmd_target(run, args):
 def cmd_review(run, args):
     """§18.2: the panel of three reviewers on the finished design."""
     if args.list:
-        _, _, _, _, found = machine._reviewable(run)
+        found, due, base = machine.review_list(run)
         canon.dump(args.list, {x["key"]: "" for x in found})
-        return _out(args, {"result": "listed", "file": args.list, "findings": found},
-                    f"wrote {args.list}: {len(found)} finding(s) left. Fix what can be fixed; for the rest state why the "
-                    "API, the behaviour or the original's tests rule a fix out, then `architect review --exceptions` it", 0)
+        how = "Fix what can be fixed; for the rest state why the API, the behaviour or the original's tests rule a fix out, " \
+              "then `architect review --exceptions` it"
+        if base is None:
+            return _out(args, {"result": "listed", "file": args.list, "findings": found}, f"wrote {args.list}: {len(found)} finding(s) left. {how}", 0)
+        over = ", ".join(f"{r} +{n}" for r, n in base["over_rules"].items())
+        return _out(args, dict(base, result="listed", file=args.list, findings=found, due=due),
+                    f"wrote {args.list}: {due} finding(s) due, because a rule finds more than in the original ({over or 'none'}); the file "
+                    f"names the {len(found)} that may be the new ones. {base['as_in_original']} more are within what the original has: "
+                    f"they need nothing, fix one where the design gets better. {how}", 0)
     r = machine.hold_review(run, canon.load(args.exceptions) if args.exceptions else {}, args.model)
     _commit(run, args, f"architect: design review {r['file']} ({'accepted' if r['accepted'] else 'rejected'})")
     ok = r["accepted"] and not r["refused"]
@@ -343,6 +357,7 @@ def cmd_audit(run, args):
     for g in a["goals"]:
         lines.append(f"| {g['goal']} | {g['value']} | {'-' if g['budget'] is None else g['budget']} | "
                      f"{'met' if g['met'] else 'UNMET'} |")
+    lines += [x for g in a["goals"] if "over_rules" in g for x in ("", f"analyzer_findings: {_over_original(g)}")]
     if a["measures"]:
         o, n = a["measures"]["original"], a["measures"]["now"]
         lines += ["", "| measure | original | now |", "|---|---:|---:|"]

@@ -1295,7 +1295,8 @@ public class Api {
         self.assertEqual((target.unheld(two), target.unheld(three)), ((), ("analyzer_findings",)))
         self.assertEqual(target.normalized({"rules": 3, "budgets": {"max_cc": 9}})["budgets"]["max_cc"], 9)
         self.assertEqual(target.normalized({"rules": 2, "budgets": {"rfc_max": 9}})["budgets"]["rfc_max"], 9)
-        self.assertTrue(target.validate({"rules": 4}) and target.validate({"rules": True}))
+        self.assertTrue(target.validate({"rules": target.RULES + 1}) and target.validate({"rules": True}))
+        self.assertEqual(target.normalized({"design_check": True, "rules": 4})["budgets"]["max_cc"], None)     # §18.12 keeps §18.9
         self.assertEqual(target.validate({"rules": 2}), [])
         original = {k: 10 for k in target.ORIGINAL_OK}
         self.assertTrue(target.looser(one, two, original))                   # a run keeps its edition

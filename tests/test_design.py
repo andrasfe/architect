@@ -8,7 +8,7 @@ import sys
 import tempfile
 import unittest
 
-from architect import analyzers, cli, hotspot, machine, pointers, review, target, verify
+from architect import analyzers, assemble, baseline, cli, hotspot, machine, pointers, review, target, verify
 from architect.state import Run
 from tests.test_example import SCRIPTED, demo, put_work, read, write
 
@@ -170,6 +170,53 @@ class DesignInARun(unittest.TestCase):
 
     def answers(self, **k):
         write(self.plan, json.dumps(dict({"score": 5, "must": [], "blocking": True, "forced": True}, **k)))
+
+    def test_the_original_is_the_measure(self):
+        """DESIGN.md §18.12: what a rule finds in the original needs nothing; what it finds beyond that is due."""
+        run = self.run_
+        ins = machine.inputs(run)
+        src = ins["sources"]
+        every = sorted(os.path.relpath(os.path.join(d, f), src)[:-5].replace(os.sep, ".") for d, _, fs in os.walk(src) for f in fs if f.endswith(".java"))
+        machine.adopt_target(run, {"keep_old": every})
+
+        def goal():
+            return next(g for g in machine.audit(run)["goals"] if g["goal"] == "analyzer_findings")
+
+        def beyond(g):
+            return {r: now - was for r, (now, was) in g["over_rules"].items()}
+        new = goal()                                                          # only the demo's own classes are judged: all of it is new
+        self.assertEqual((new["as_in_original"], new["met"], sum(beyond(new).values())), (0, False, new["over"]))
+        # judge one class of the original too
+        t = target.adopted(run)[0]
+        per = {}
+        for x in baseline.of(run.cache, src, ins["classes"]):
+            per[x["class"]] = per.get(x["class"], 0) + 1
+        tree = machine.clean_tree(run, ins, run.tree(), t)[0]
+        cls = min((c for c in assemble.kept(tree, t) if c in per and "StringUtils" not in c), key=lambda c: (per[c], c))
+        machine.adopt_target(run, {"keep_old": [c for c in every if c != cls]})
+        both = goal()
+        self.assertEqual((both["as_in_original"], beyond(both), both["value"]), (per[cls], beyond(new), new["value"] + per[cls]))
+        # the panel is asked about what is over, and about nothing else
+        real = machine._measured_goals
+        machine._measured_goals = lambda *x: [dict(g, met=True, over=0) for g in real(*x)]
+        self.addCleanup(setattr, machine, "_measured_goals", real)
+        self.answers()
+        found, due, base = machine.review_list(run)
+        self.assertEqual((due, base["as_in_original"], [x for x in found if x["class"] == cls]), (both["over"], per[cls], []))
+        t = target.adopted(run)[0]
+        old = next(x["key"] for x in machine._findings(run, ins, run.tree(), t)[1] if x["class"] == cls)
+        ex = {x["key"]: "the frozen API forces it" for x in found}
+        for asked, why in ((dict(ex, **{old: "the original has it"}), "needs no exception"), ({}, "more than in the original")):
+            with self.assertRaises(machine.Rejected) as e:
+                machine.hold_review(run, asked)
+            self.assertIn(why, str(e.exception))
+        lst = os.path.join(self.tmp, "exceptions.json")
+        self.assertEqual(cli.main(["--run", run.dir, "review", "--list", lst]), 0)
+        self.assertEqual(sorted(json.loads(read(lst))), sorted(ex))
+        self.assertTrue(machine.hold_review(run, ex)["accepted"])
+        self.assertEqual(machine.decide(run)["action"], "done")                # with the original's findings still there
+        v = verify.verify(run, full=True)
+        self.assertTrue(v["ok"], (v["problems"], v["notes"]))
 
     def test_done_waits_for_analyzers_and_panel(self):
         run = self.run_

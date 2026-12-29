@@ -8,7 +8,7 @@ import time
 import unittest
 import zipfile
 
-from architect import analyzers, canon, feedback, hotspot, pointers
+from architect import analyzers, baseline, canon, feedback, hotspot, pointers, target
 from tests.test_example import read, write
 
 CACHE = os.environ.get("ARCHITECT_CACHE") or os.path.join(tempfile.gettempdir(), "architect-test-cache")
@@ -96,6 +96,47 @@ class SharedCache(unittest.TestCase):
         with concurrent.futures.ThreadPoolExecutor(8) as ex:
             self.assertEqual(set(ex.map(make, range(8))), {str(made[0])})
         self.assertEqual(len(made), 1)
+
+
+class Baseline(unittest.TestCase):
+    """DESIGN.md §18.12: no rule finds more than in the original."""
+
+    @staticmethod
+    def f(rule, cls, member="m", message="too long"):
+        return analyzers.finding("pmd", rule, cls, member, 1, message)
+
+    def test_a_rule_is_over_only_when_it_finds_more(self):
+        f = self.f
+        original = [f("Long", "p.A"), f("Long", "p.B"), f("God", "p.A", "")]
+        moved = [f("Long", "p.New"), f("Long", "p.B")]                        # a new name is neither free nor new
+        self.assertEqual(baseline.over(moved, original), ({}, []))
+        more, added = baseline.over(moved + [f("Long", "p.C"), f("Deep", "p.B")], original)
+        self.assertEqual(more, {"pmd:Deep": 1, "pmd:Long": 1})
+        self.assertEqual(sorted(x["class"] for x in added), ["p.B", "p.C", "p.New"])     # which of the three is the new one, the author says
+        twice = [f("Long", "p.A"), f("Long", "p.A"), f("Long", "p.B")]        # one key, more often than before
+        self.assertEqual(baseline.over(twice, original)[0], {"pmd:Long": 1})
+        self.assertEqual(len(baseline.over(twice, original)[1]), 1)
+
+    def test_the_goal_counts_what_is_over(self):
+        f = self.f
+        original = [f("Long", "p.A"), f("God", "p.A", "")]
+        now = [f("Long", "p.A"), f("Long", "p.C"), f("God", "p.A", "")]
+        old = target.analyzer_goal(now, (), 0)
+        self.assertEqual((old["met"], old["over"], "over_rules" in old), (False, 3, False))      # editions 1 to 3: every finding
+        g = target.analyzer_goal(now, (), 0, original)
+        self.assertEqual((g["met"], g["over"], g["value"], g["as_in_original"], g["over_rules"]), (False, 1, 3, 2, {"pmd:Long": [2, 1]}))
+        self.assertEqual(len(g["detail"]), 1)
+        g = target.analyzer_goal(now, {now[1]["key"]}, 0, original)            # the panel excepted the new one
+        self.assertEqual((g["met"], g["over"], g["excepted"], g["as_in_original"]), (True, 0, 1, 2))
+        self.assertTrue(target.analyzer_goal(original[:1], (), 0, original)["met"])
+
+    def test_a_mark_that_silences_an_analyzer_is_a_finding(self):
+        src = {"p.A": 'class A {\n  @SuppressWarnings("PMD.GodClass") int a; // NOPMD\n  @SuppressWarnings("unchecked") int b;\n}\n',
+               "p.B": "// CHECKSTYLE:OFF\n@edu.umd.cs.findbugs.annotations.SuppressFBWarnings(\"X\") class B { }\n"}
+        got = baseline.marks(src)
+        self.assertEqual([(x["class"], x["line"]) for x in got], [("p.A", 2), ("p.A", 2), ("p.B", 1), ("p.B", 2)])
+        self.assertEqual({(x["tool"], x["rule"]) for x in got}, {("architect", "Suppression")})
+        self.assertEqual(baseline.over(got, got[:3])[0], {"architect:Suppression": 1})     # hiding a finding is no way under the count
 
 
 ORIGINAL = {"Box": """package p;

@@ -556,17 +556,27 @@ def kept(d, t):
 
 def _design(run, d, classes, t):
     """§18 on the tree itself: what the analyzers find, and what the panel said of this code."""
-    from architect import analyzers, review
-    found = analyzers.without(analyzers.analyze(run.cache, os.path.join(d, SRC), classes), kept(d, t))
+    from architect import analyzers, baseline, feedback, machine, review
+    found = analyzers.analyze(run.cache, os.path.join(d, SRC), classes)
+    measured = t.get("rules", 1) >= baseline.EDITION        # against the original, rule by rule (§18.12)
+    if measured:
+        found = found + baseline.marks(feedback.sources(os.path.join(d, SRC)))
+    found = analyzers.without(found, kept(d, t))
     rec = review.current(run, canon.digest_obj(tree_files(os.path.join(d, SRC))))
     v = rec["verdict"] if rec else None
     left = [x for x in found if not v or x["key"] not in v["granted"]]
-    probs = [f"{len(left)} analyzer finding(s) neither fixed nor excepted by the panel: {[x['key'] for x in left[:5]]}"] if left else []
+    excepted, within = len(found) - len(left), None
+    if measured:
+        more, left = baseline.over(left, machine._original(run, machine.inputs(run), t))
+        within = len(found) - excepted - sum(more.values())
+        probs = [f"{r} finds {n} more than in the original, neither fixed nor excepted by the panel" for r, n in sorted(more.items())]
+    else:
+        probs = [f"{len(left)} analyzer finding(s) neither fixed nor excepted by the panel: {[x['key'] for x in left[:5]]}"] if left else []
     if v is None:
         probs.append("no design panel has judged this code (`architect review`)")
     elif not v["accepted"]:
         probs.append(f"the design panel did not accept this code: {v['problems'][:5]}")
-    return {"findings": len(found), "excepted": len(found) - len(left), "rules": analyzers.rules(left),
+    return {"findings": len(found), "excepted": excepted, "rules": analyzers.rules(left), "within_original": within,
             "accepted": bool(v and v["accepted"]), "accepts": v["accepts"] if v else None,
             "exceptions": {k: rec["exceptions"][k] for k in v["granted"]} if v else {}, "problems": probs}
 
@@ -664,7 +674,9 @@ def _report_md(r, run_name):
     if ds:
         L += ["", "## Design", "",
               f"* Outside analyzers (PMD, CPD, SpotBugs, Checkstyle): {ds['findings']} finding(s), {ds['excepted']} excepted "
-              "by the panel because the API or the behaviour forces them.",
+              "by the panel because the API or the behaviour forces them."
+              + (f" {ds['within_original']} are within what each rule finds in the original, which is the measure (DESIGN.md §18.12): "
+                 "they were not required to go." if ds.get("within_original") is not None else ""),
               "* Design panel: " + ("not held on this code." if ds["accepts"] is None else
                                     f"{'accepted' if ds['accepted'] else 'not accepted'}; {ds['accepts']} of 3 reviewers "
                                     "accept the design.")]

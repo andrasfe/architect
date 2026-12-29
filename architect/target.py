@@ -117,7 +117,7 @@ DEFAULTS = {"live_cc": "original", "max_cc": "original", "classes": None, "forwa
             "lcom4_over_1": "original", "old_live_cc": 0, "entries_costlier": 0, "api_removed": 0, "hooks_bypassed": 0,
             "api_unbound": 0, "modules": 0, "thin_entries": 0, "free_heavy": 0, "analyzer_findings": 0, "design_panel": 0,
             **{k: "original" for k in STRUCTURE_GOALS + GRAPH_GOALS}}
-RULES = 3                      # the edition a new target with design_check is held to (§18.7, §18.9)
+RULES = 4                      # the edition a new target with design_check is held to (§18.7, §18.9, §18.12)
 JUDGED = ("lcom4_over_1",) + GRAPH_GOALS          # from edition 2 on the panel judges these: no budget by default
 # from edition 3 on no count of architect's own stands for good design: the analyzers and the panel decide
 COUNTS = JUDGED + ("live_cc", "max_cc", "forwarders", "clone_groups", "entries_costlier") + STRUCTURE_GOALS
@@ -580,17 +580,26 @@ def goals(values):
     return out
 
 
-def analyzer_goal(findings, excepted, budget):
+def analyzer_goal(findings, excepted, budget, original=None):
     """Goal analyzer_findings (§18.1). `value` counts every finding, so that steps compare like
     with like; those the panel excepted on this very tree (`excepted`: their keys) do not
-    count against the budget. `rules` is what `ratchet` holds a step to."""
-    from architect import analyzers
+    count against the budget. `rules` is what `ratchet` holds a step to.
+
+    `original`: the findings on the original, from the fourth edition on (§18.12). Then what counts against the
+    budget is how many more findings each rule has than in the original, and `detail` names the ones that may be new."""
+    from architect import analyzers, baseline
     left = [x for x in findings if x["key"] not in excepted]
     b = budget or 0
-    det = [f"{x['key']} (line {x['line']})" for x in left]
-    return {"goal": "analyzer_findings", "value": len(findings), "budget": budget, "met": len(left) <= b,
-            "over": max(len(left) - b, 0), "detail": det[:20], "more": max(len(det) - 20, 0),
-            "excepted": len(findings) - len(left), "rules": analyzers.rules(findings)}
+    more, due = ({}, left) if original is None else baseline.over(left, original)
+    n = len(left) if original is None else sum(more.values())
+    det = [f"{x['key']} (line {x['line']})" for x in due]
+    out = {"goal": "analyzer_findings", "value": len(findings), "budget": budget, "met": n <= b,
+           "over": max(n - b, 0), "detail": det[:20], "more": max(len(det) - 20, 0),
+           "excepted": len(findings) - len(left), "rules": analyzers.rules(findings)}
+    if original is not None:
+        was = analyzers.rules(original)
+        out.update(as_in_original=len(left) - n, over_rules={r: [k + was.get(r, 0), was.get(r, 0)] for r, k in sorted(more.items())})
+    return out
 
 
 def gap(gs):
@@ -602,7 +611,8 @@ def gap(gs):
 
 def unheld(t):
     """Goals no single step is held to under target `t`, beside ROUND_GOALS. From edition 3 on a step may
-    trade one analyzer finding for a better design; the run is done only when none is left."""
+    trade one analyzer finding for a better design; the run is done only when none is left (from edition 4 on: when
+    no rule finds more than in the original, §18.12)."""
     return ("analyzer_findings",) if t.get("rules", 1) >= 3 else ()
 
 

@@ -3024,7 +3024,7 @@ def _goals(run, ins, tree, classes, t):
     if not t.get("design_check"):
         return out
     found = _findings(run, ins, tree, t)[1]
-    g = target.analyzer_goal(found, (), t["budgets"]["analyzer_findings"])
+    g = target.analyzer_goal(found, (), t["budgets"]["analyzer_findings"], _original(run, ins, t))
     g["found"] = {}
     for x in found:
         g["found"].setdefault(f"{x['tool']}:{x['rule']}", []).append(x["key"])
@@ -3061,10 +3061,21 @@ def _findings(run, ins, tree, t):
     """(digest of the clean tree, the analyzers' findings on it). The adapters of open nodes are
     scaffolding the next step replaces, and the target's keep_old classes stay as they are on
     purpose: what is found in either does not count."""
-    from architect import analyzers, assemble
+    from architect import analyzers, assemble, baseline, feedback
     d, digest = clean_tree(run, ins, tree, t)
     found = analyzers.analyze(run.cache, os.path.join(d, assemble.SRC), os.path.join(d, "classes"))
+    if t.get("rules", 1) >= baseline.EDITION:           # a mark that silences an analyzer counts as a finding (§18.12)
+        found = found + baseline.marks(feedback.sources(os.path.join(d, assemble.SRC)))
     return digest, analyzers.without(found, _not_judged(tree, d, t))
+
+
+def _original(run, ins, t):
+    """What counts on the original, which from the fourth edition on is the measure of the re-design (§18.12);
+    None under an older edition, where every finding counts."""
+    from architect import baseline
+    if t.get("rules", 1) < baseline.EDITION:
+        return None
+    return baseline.of(run.cache, ins["sources"], ins["classes"], t.get("keep_old", []))
 
 
 def _not_judged(tree, d, t):
@@ -3084,7 +3095,7 @@ def _design_goals(run, ins, tree, t, gs):
     digest, found = _findings(run, ins, tree, t)
     rec = review.current(run, digest)
     out = [g if g["goal"] != "analyzer_findings" else
-           target.analyzer_goal(found, set(rec["verdict"]["granted"]) if rec else (), g["budget"]) for g in gs]
+           target.analyzer_goal(found, set(rec["verdict"]["granted"]) if rec else (), g["budget"], _original(run, ins, t)) for g in gs]
     if rec:
         p = rec["verdict"]["problems"]
         out += target.goals({"design_panel": (len(p), t["budgets"]["design_panel"], p)})
@@ -3104,8 +3115,17 @@ def hold_review(run, exceptions=None, model_name=None):
         raise Rejected("review", "exceptions: an object of finding key -> why it cannot be fixed under the fixed API, "
                                  "behaviour and test suite (a reason may not be empty)")
     keys = {x["key"] for x in found}
-    bad = [f"no such finding: {k}" for k in sorted(set(exceptions) - keys)] + \
-        [f"not fixed, and no exception asked for: {k}" for k in sorted(keys - set(exceptions))]
+    bad = [f"no such finding: {k}" for k in sorted(set(exceptions) - keys)]
+    original = _original(run, ins, t)
+    if original is None:
+        bad += [f"not fixed, and no exception asked for: {k}" for k in sorted(keys - set(exceptions))]
+    else:
+        # only what a rule finds beyond the original is due (§18.12): nothing else needs, or gets, an exception
+        from architect import baseline
+        due = {x["key"] for x in baseline.over(found, original)[1]}
+        bad += [f"needs no exception, its rule finds no more than in the original: {k}" for k in sorted(set(exceptions) & keys - due)]
+        left = baseline.over([x for x in found if x["key"] not in exceptions], original)[0]
+        bad += [f"not fixed, and no exception asked for: {r} finds {n} more than in the original" for r, n in sorted(left.items())]
     if bad:
         raise Rejected("review", bad)
     if len(exceptions) > review.MAX_EXCEPTIONS:
@@ -3138,6 +3158,18 @@ def _reviewable(run):
     if review.current(run, digest):
         raise Rejected("review", "a panel has judged this code already: only new code gets a new panel")
     return t, tree, ins, digest, found
+
+
+def review_list(run):
+    """The findings `architect review --list` writes for the author to fix or to argue: every one left, or from the
+    fourth edition on those of the rules that find more than in the original (§18.12), with how many are due."""
+    t, _, ins, _, found = _reviewable(run)
+    original = _original(run, ins, t)
+    if original is None:
+        return found, len(found), None
+    from architect import baseline
+    more, added = baseline.over(found, original)
+    return added, sum(more.values()), {"as_in_original": len(found) - sum(more.values()), "over_rules": more}
 
 
 @_step
@@ -3362,7 +3394,7 @@ def _target_decision(run):
         why = f"the target's {t['rounds']} improvement rounds are used"
     else:
         why = None
-    report = [{k: g[k] for k in ("goal", "value", "budget", "detail", "more")} for g in unmet]
+    report = [{k: g[k] for k in ("goal", "value", "budget", "detail", "more", "over_rules", "as_in_original") if k in g} for g in unmet]
     askable = t.get("design_check") and rec is None and [g["goal"] for g in unmet] == ["analyzer_findings"]
     ask = "`architect review --exceptions FILE` asks the panel to except findings that cannot be fixed without changing " \
           "the API, the behaviour or the original's tests (`architect review --list FILE` writes the list to fill in); fix all others first"

@@ -121,7 +121,7 @@ def text(fb):
                f"{a['from_the_original']} of them as in the original")
     out += _lines(a["new"])
     if a["new"]:
-        out.append("  A new finding does not refuse the step. The run ends only when each is fixed or excepted by the panel.")
+        out.append("  A new finding does not refuse the step. `architect audit` says what has to be gone before the run ends.")
     for cls, was, now in fb["suppressions"]:
         out.append(f"  {cls} suppresses warnings in {now} place(s), {was} before: that hides findings, it fixes none")
     if p["now"] or p["gone"]:
