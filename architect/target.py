@@ -73,7 +73,7 @@ and no step may add a finding of any rule. There an "original" budget of class_d
 dependencies of classes split off (`split_deps`): the panel, not a count, judges whether a split pays.
 
 `rules` is which edition of the rules a target is held to (DESIGN.md §18.7). A new target with
-design_check gets 2, a run keeps the edition of its first target, and a target that states none has 1.
+design_check gets 3, a run keeps the edition of its first target, and a target that states none has 1.
 Under 2:
   live_cc and the cost of an entry count decisions (cyclomatic complexity minus 1 per method), so
   code split into small methods without a decision is not "more complex"; an entry may cost
@@ -81,6 +81,11 @@ Under 2:
   lcom4_over_1, class_deps, propagation_cost, wmc_max and rfc_max have no budget unless the target
   sets one: they are shown, and the panel judges cohesion and coupling;
   an in-place leaf may change classes nobody outside it can see (machine.py, `_internal`).
+Under 3 (DESIGN.md §18.9) the outside analyzers and the panel alone decide what good design is:
+  architect's own counts (COUNTS) are shown and have no budget unless the target sets one;
+  the entry cost and footprint ratchet of gate architecture is off unless the target budgets
+  entries_costlier; a step may add an analyzer finding, `done` still allows none that is not excepted;
+  a constructor needs no reason under `unbound`; toString, hashCode and equals are no hooks.
 
 What the driving agent decides is the design: the modules, which classes stay old on
 purpose, what may be dropped from the API, and budgets stricter than the defaults. Those
@@ -112,8 +117,12 @@ DEFAULTS = {"live_cc": "original", "max_cc": "original", "classes": None, "forwa
             "lcom4_over_1": "original", "old_live_cc": 0, "entries_costlier": 0, "api_removed": 0, "hooks_bypassed": 0,
             "api_unbound": 0, "modules": 0, "thin_entries": 0, "free_heavy": 0, "analyzer_findings": 0, "design_panel": 0,
             **{k: "original" for k in STRUCTURE_GOALS + GRAPH_GOALS}}
-RULES = 2                      # the edition a new target with design_check is held to (§18.7)
+RULES = 3                      # the edition a new target with design_check is held to (§18.7, §18.9)
 JUDGED = ("lcom4_over_1",) + GRAPH_GOALS          # from edition 2 on the panel judges these: no budget by default
+# from edition 3 on no count of architect's own stands for good design: the analyzers and the panel decide
+COUNTS = JUDGED + ("live_cc", "max_cc", "forwarders", "clone_groups", "entries_costlier") + STRUCTURE_GOALS
+# java.lang.Object's overridable methods: the JDK calls them too (string concatenation, collections)
+OBJECT_METHODS = ("toString()Ljava/lang/String;", "hashCode()I", "equals(Ljava/lang/Object;)Z")
 # goals whose budget may be "original": those the original program has a value for
 ORIGINAL_OK = ("live_cc", "max_cc", "classes", "forwarders", "clone_groups", "lcom4_over_1") + STRUCTURE_GOALS + GRAPH_GOALS
 KEYS = {"version", "_doc", "budgets", "entry_growth", "keep_old", "drop_api", "unbound", "modules",
@@ -226,7 +235,7 @@ def normalized(t):
            # off here only because targets adopted before §18 do not state it: adopting one states it
            "design_check": False, "rules": 1}
     if t.get("rules", 1) >= 2:
-        out["budgets"].update({k: None for k in JUDGED})
+        out["budgets"].update({k: None for k in (COUNTS if t["rules"] >= 3 else JUDGED)})
     for k, v in t.items():
         if k == "budgets":
             out["budgets"].update(v)
@@ -514,6 +523,10 @@ def design_values(t, ms, boundary):
         "hooks_bypassed": (len(n.get("bypassed_hooks", [])), budget("hooks_bypassed", None), n.get("bypassed_hooks", [])),
         "modules": (len(ms["modules"]), budget("modules", None), ms["modules"]),
     }
+    if t.get("rules", 1) >= 3:
+        # a call the JDK makes leaves no trace in the bytecode, so its absence says nothing (§18.9)
+        hooks = [x for x in n.get("bypassed_hooks", []) if concerns.split_mid(x)[1] not in OBJECT_METHODS]
+        out["hooks_bypassed"] = (len(hooks), budget("hooks_bypassed", None), hooks)
     st = ms.get("structure")
     if st is not None:
         rows = st["rows"]
@@ -533,7 +546,9 @@ def design_values(t, ms, boundary):
         out["rfc_max"] = (n["rfc_max"][0], budget("rfc_max", o["rfc_max"][0]), [n["rfc_max"][1]] if n["rfc_max"][1] else [])
     bound = set(boundary.get("entries", [])) | set(boundary.get("observers", []))
     unbound = sorted(x for x in o["api_methods"] + o["api_fields"] if x not in bound
-                     and not _match(x, t.get("unbound", {})) and not _match(x, t.get("drop_api", {})))
+                     and not _match(x, t.get("unbound", {})) and not _match(x, t.get("drop_api", {}))
+                     # the harness calls methods only: no entry can bind a constructor (§18.9)
+                     and not (t.get("rules", 1) >= 3 and ".<init>(" in x))
     out["api_unbound"] = (len(unbound), budget("api_unbound", None), unbound)
     return out
 
@@ -583,6 +598,12 @@ def gap(gs):
     each is over its budget, relative to the budget (an absolute count when the budget is 0).
     For max_cc "how far" is the summed excess of every method over the budget."""
     return round(sum(g["over"] / max(g["budget"] or 0, 1) for g in gs if not g["met"]), 6)
+
+
+def unheld(t):
+    """Goals no single step is held to under target `t`, beside ROUND_GOALS. From edition 3 on a step may
+    trade one analyzer finding for a better design; the run is done only when none is left."""
+    return ("analyzer_findings",) if t.get("rules", 1) >= 3 else ()
 
 
 def ratchet(before, after, margin=None, start=None, skip=()):

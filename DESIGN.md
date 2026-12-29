@@ -3488,3 +3488,22 @@ What the diagnosis found:
 * A panel that accepts 3 of 3 says less than it seems to: of six fresh reviewers, none accepted a1 and two accepted a3, both of which architect's own panel had accepted 3 of 3.
 
 What architect does show, in both trials, is that behaviour was kept, with a record that can be replayed. The versions made without it kept their behaviour as well.
+
+### 18.9 The third edition of the rules: the analyzers and the panel decide
+
+Good design is defined as: the outside analyzers find nothing and the panel accepts. Two trials showed that architect's own counts refuse designs that reviewers prefer. So a run's
+first target now gets edition 3, and its counts no longer stand for good design. Runs on record keep their edition and replay as they did. For targets with `design_check`:
+
+* **Counts are shown, not enforced.** `live_cc`, `max_cc`, `forwarders`, `clone_groups`, `entries_costlier`, `npath_max`, `cognitive_max`, `cognitive` and `longest_method` join those §18.7 released: no budget unless
+  the target sets one. The ratchet on an entry's cost and footprint in gate **architecture** is off unless the target budgets `entries_costlier`. PMD and its copy-paste detector still judge complexity and clones.
+* **A step may add an analyzer finding.** `done` still allows none that the panel has not excepted, and no panel sits before each is fixed or argued. Before, removing a suppression counted as adding what it hid.
+* **`toString`, `hashCode` and `equals` are no hooks.** The JDK calls them too, which bytecode does not show.
+* **Constructors need no reason under `unbound`.** The harness calls methods only, so no entry could bind one; a forgotten reason kept one author of §18.8 from ever reaching the panel.
+
+Unchanged: behaviour, published API, saved form, other hooks, no old code left behind, the target's own modules, analyzers and panel at the end.
+
+Checked on the designs of §18.8 in throwaway copies: the three the reviewers preferred, which edition 2 refuses, pass every gate of a first step. The same design is refused with a published method hidden, a
+published class made final, a wrong `serialVersionUID`, or a wrong `JsonArray.size()`. That last one is refused only where the run's cases reach it: wrong above 4 elements was seen, wrong above 6 was not.
+
+**What this does not show.** That architect now leads to better designs. The rules were changed after looking at two libraries, neither of which can serve as unseen again. An obstacle is gone; whether anything in the
+harness helps a design, beyond giving the author the same rubric and analyzers, is open, and takes another trial.

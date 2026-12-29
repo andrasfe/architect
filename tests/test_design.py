@@ -234,12 +234,16 @@ class DesignInARun(unittest.TestCase):
         shutil.copytree(os.path.join(SCRIPTED, "N1-implement"), new)
         java = os.path.join(new, "CsMatcher.java")
         good = read(java)
-        # code with a finding of a rule that had none is refused at the step
+        # code with a new finding may be a step on the way (edition 3, §18.9), but no panel sits before it is fixed or argued
         write(java, good.rstrip()[:-1] + "    static int loose;\n}\n")
         put_work(run, leaf, new)
-        r = machine.submit(run, leaf, "implement")
-        self.assertEqual((r["result"], r["gate"]), ("rejected", "target"), r)
-        self.assertIn("analyzer_findings", str(r["explanation"]))
+        self.assertEqual(machine.submit(run, leaf, "implement")["result"], "leaf")
+        left = next(g for g in machine.decide(run)["unmet"] if g["goal"] == "analyzer_findings")
+        self.assertGreater(left["value"], len(ex))
+        with self.assertRaises(machine.Rejected) as e:
+            machine.hold_review(run, ex)
+        self.assertIn("not fixed", str(e.exception))
+        machine.reopen(run, leaf, "analyzer_findings")
         write(java, good.replace("{", "{ // same code, one more comment", 1))
         put_work(run, leaf, new)
         self.assertEqual(machine.submit(run, leaf, "implement")["result"], "leaf")

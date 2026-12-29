@@ -72,6 +72,9 @@ So an author with architect could not have handed in any of these designs. The c
 This shows that the gates shut out designs the reviewers prefer. It does not show that they caused the differences reviewers named: no refusal of a location supplier or of a single
 escape class was found. a1 and a3 report small changes given up because of a gate. Time spent on architect's procedure instead of on the design is another possible cause, and was not measured.
 
+*Added after the trial:* the id fault is mended, and runs started later follow other rules (DESIGN.md §18.9), under which all three designs pass a first step. Everything above is about commit
+90b93c9. Because of that change, this library can no longer serve as an unseen one.
+
 ## Deviations and limits of this trial
 
 * **Three refusals from outside architect.** The sessions ran with Claude Code's auto mode, which blocked one step of each author with architect: a1 and a2 wanted to set their run aside and

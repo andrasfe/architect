@@ -1279,6 +1279,7 @@ public class Api {
         r = gate(a, c, limit=limit)
         self.assertEqual(r["status"], "fail")
         self.assertTrue(any("p.Api.f(I)I: cost rose" in v for v in r["violations"]))
+        self.assertEqual(gate(a, c, limit=("panel", None))["status"], "pass")          # the third edition: the panel judges it
 
     def test_the_second_edition_of_a_target(self):
         from architect import target
@@ -1287,8 +1288,14 @@ public class Api {
         self.assertEqual(one["rules"], 1)                                    # targets on record keep their rules
         self.assertEqual({k: one["budgets"][k] for k in target.JUDGED}, {k: "original" for k in target.JUDGED})
         self.assertEqual({k for k in target.GOALS if one["budgets"][k] != two["budgets"][k]}, set(target.JUDGED))
+        three = target.normalized({"design_check": True, "rules": 3})       # §18.9: behaviour, API, modules, analyzers, panel
+        self.assertEqual({k for k in target.GOALS if three["budgets"][k] is not None},
+                         {"old_live_cc", "api_removed", "hooks_bypassed", "modules", "analyzer_findings", "api_unbound",
+                          "thin_entries", "free_heavy", "design_panel"})
+        self.assertEqual((target.unheld(two), target.unheld(three)), ((), ("analyzer_findings",)))
+        self.assertEqual(target.normalized({"rules": 3, "budgets": {"max_cc": 9}})["budgets"]["max_cc"], 9)
         self.assertEqual(target.normalized({"rules": 2, "budgets": {"rfc_max": 9}})["budgets"]["rfc_max"], 9)
-        self.assertTrue(target.validate({"rules": 3}) and target.validate({"rules": True}))
+        self.assertTrue(target.validate({"rules": 4}) and target.validate({"rules": True}))
         self.assertEqual(target.validate({"rules": 2}), [])
         original = {k: 10 for k in target.ORIGINAL_OK}
         self.assertTrue(target.looser(one, two, original))                   # a run keeps its edition

@@ -62,7 +62,7 @@ it writes a whole wave whose root's cases are the calls the original's tests mak
 `architect status` shows the tree and grades; `architect capabilities` shows which jvm2lean
 features this machine and pin have. `architect metrics` reports the architecture rules and the
 CK metrics of the current hybrid against the original (CI attaches it to every pull request);
-the same rules, and a ratchet that new structure never gets costlier, are a gate of every
+the same rules (and, in runs begun before the third edition of the rules, DESIGN.md §18.9, a ratchet that new structure never gets costlier) are a gate of every
 `submit` (AGENTS.md, gate **architecture**).
 
 ## Rules

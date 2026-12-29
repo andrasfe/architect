@@ -62,6 +62,7 @@ entries together cost no more than before the step.
 A target of the second edition (target.py's `rules`, DESIGN.md §18.7) counts decisions instead: an entry
 costs the cyclomatic complexity of what it may run minus 1 per method. There an entry may cost more
 than before the step up to the target's limit for it (target.cost_limit of its cost in the original).
+Under the third (§18.9) there is no ratchet unless the target budgets `entries_costlier`.
 """
 import json
 import os
@@ -629,7 +630,7 @@ def gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entrie
     compiled into them), so the same step checked twice (a submit, then CI's replays) costs
     one computation. `splitting`: the run's target has design_check, so the footprint may grow
     by classes split off, and cost may move between entries (module doc). `limit`: under a target of the second edition,
-    (its name, the function from an entry's decisions in the original to what it may cost)."""
+    (its name, the function from an entry's decisions in the original to what it may cost); no function: no ratchet (§18.9)."""
     def dkey(d):
         if not d:
             return None
@@ -647,13 +648,13 @@ def gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entrie
     if os.path.exists(p):
         return canon.load(p)
     out = _gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entries, exempt, recompile, splitting,
-                limit[1] if limit else None)
+                limit[1] if limit else None, ratcheted=not limit or limit[1] is not None)
     canon.dump(p, out)
     return out
 
 
 def _gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entries, exempt, recompile, splitting=False,
-          limit=None):
+          limit=None, ratcheted=True):
     after = Model(cache, orig_dir, after_dir, after_tree, recompile)
     before = Model(cache, orig_dir, before_dir, before_tree, recompile)
     orig_pairs = _orig_pairs(cache, orig_dir, after.orig)
@@ -672,7 +673,7 @@ def _gate(cache, orig_dir, before_dir, before_tree, after_dir, after_tree, entri
             first += refactored(after, a[e]["_closure"])
             continue
         hit = sorted(mid for mid in b[e]["_closure"] if mid in replaced)
-        if not hit:
+        if not hit or not ratcheted:
             continue                   # this step replaces none of the new code the entry ran
         for k in ("cost", "footprint"):
             if a[e][k] > b[e][k]:

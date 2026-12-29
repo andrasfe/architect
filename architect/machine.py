@@ -2202,6 +2202,8 @@ def _cost_limit(t):
     """What the architecture gate lets an entry cost under a target of the second edition (§18.7), or None."""
     if not t or t.get("rules", 1) < 2:
         return None
+    if t["rules"] >= 3 and t["budgets"].get("entries_costlier") is None:
+        return "panel", None               # no ratchet: the panel judges what an entry costs (§18.9)
     return f"decisions+{t['entry_growth']}", lambda cost: target.cost_limit(cost, t["entry_growth"])
 
 
@@ -2236,13 +2238,14 @@ def _architecture(run, ins, tree, classes, g, split=None, node=None):
             # the step that replaces vetoed code is measured against the start of the round, not
             # against the vetoed code whose numbers the review rejected (§17.13)
             began = _began(ga, start)
-            bad = target.ratchet(began, ga, t.get("round_margin"), start, skip=target.ROUND_GOALS)
+            bad = target.ratchet(began, ga, t.get("round_margin"), start, skip=target.ROUND_GOALS + target.unheld(t))
         else:
-            bad = target.ratchet(gb, ga, t.get("round_margin"), start, skip=target.ROUND_GOALS)
+            bad = target.ratchet(gb, ga, t.get("round_margin"), start, skip=target.ROUND_GOALS + target.unheld(t))
         if start is not None and not any(v["status"] == "open" for v in tree["nodes"].values()):
             # this step closes an improvement round: no goal may end worse than it began
             began = _began(ga, start)
-            bad += [f"{v} (against the start of the improvement round)" for v in target.ratchet(began, ga) if v not in bad]
+            bad += [f"{v} (against the start of the improvement round)" for v in target.ratchet(began, ga, skip=target.unheld(t))
+                    if v not in bad]
         was = {x["goal"]: x["value"] for x in gb}
         g["target"] = {"status": "fail" if bad else "pass", "version": target.VERSION, "violations": bad,
                        "gap": [target.gap(gb), target.gap(ga)],

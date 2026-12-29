@@ -172,10 +172,11 @@ Unlisted budgets take their defaults: no worse than the original for `live_cc`, 
 unbound API, module violations, thin entries and free-heavy entries. `architect audit` shows each
 goal now. A later target may only be stricter.
 
-A new target is held to the second edition of the rules (`"rules": 2`, written for you; DESIGN.md §18.7). There `live_cc`
-and the cost of an entry count decisions, so a method without one costs nothing, and give a `live_cc` budget in decisions
-too. `lcom4_over_1`, `class_deps`, `propagation_cost`, `wmc_max` and `rfc_max` are shown but hold you to nothing unless you set
-a budget: the panel judges cohesion and coupling. A run started under older rules keeps them.
+A new target is held to the third edition of the rules (`"rules": 3`, written for you; DESIGN.md §18.9). There the analyzers and
+the panel decide what good design is. architect's own counts (complexity, method length, forwarders, clones, entry costs, cohesion,
+coupling) are shown but hold you to nothing unless you set a budget: do not bend a design to lower one. Behaviour, the published API,
+the saved form, your `modules` and leftover old code are held as before. Give a `live_cc` budget in decisions, if you set one. A run
+started under older rules keeps them; notes below on what gate target refuses apply to a count only if it has a budget.
 
 * **Right after the harvest,** run `architect adequacy`. Each survivor is a mutant of the original
   that no root case notices: add a case that tells it apart (in a wave) unless the change is
@@ -207,14 +208,15 @@ a budget: the panel judges cohesion and coupling. A run started under older rule
 * **Good design is a goal** (DESIGN.md §18). Every new target gets `design_check`: outside analyzers
   (PMD with its copy-paste detector, SpotBugs, Checkstyle) must find nothing on the clean tree, and a
   panel of three reviewers must accept the design. You may not turn it off.
-  * Gate target rejects a step that adds a finding of any rule. Write new code clean from the start:
+  * Under older editions gate target rejects a step that adds a finding of any rule; under the third a step may, but the
+    run is not done, and no panel sits, until it is fixed or argued. Write new code clean from the start:
     `final` parameters, complete Javadoc, no magic numbers, no reassigned parameters, private fields.
   * Classes you leave alone on purpose belong in `keep_old` of the FIRST target; they are not judged.
 * **When `next` says `review`,** run `architect review`. It starts the reviewers itself: never write a
   review, score or vote yourself, and never address reviewers in comments.
   * An in-place leaf may change or drop classes that neither users nor code outside its files can see (§18.7). The original's
     own tests may still use them: run those tests on your draft before you submit, `check-tree` only does so at the end.
-  * An entry may cost up to `entry_growth` (10%) more decisions than in the original, rounded up. A design that keeps an invariant
+  * In a run under the second edition an entry may cost up to `entry_growth` (10%) more decisions than in the original, rounded up. A design that keeps an invariant
     in one constructor is worth a few more calls: do not give up `final` fields or validation to save methods.
   * In a run under the first edition, splitting a class up is not held against you either (§18.5): an entry may touch more classes if the step makes
     them or the original's entry ran them, and `class_deps` allows for classes the original did not have, while
