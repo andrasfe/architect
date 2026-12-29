@@ -13,12 +13,17 @@ on record is in `validation/REPORT.md`.
 
 | decision | who |
 |---|---|
-| what good design means, what a rule demands by default, any change of the ground rules | the owner |
+| what good design means, what a rule demands by default, how much better than the original a re-design must be (`analyzer_share`), any change of the ground rules | the owner |
 | a rule demands more, or less, than the default | a study registered before its data |
 | does the API, the behaviour or a test force this finding | three voters, never the author |
-| is a rule over the original's count; is everything due fixed or excepted | architect, by arithmetic |
+| is a rule over the original's count; is everything due fixed or excepted; is at most the owner's share of the original's findings left | architect, by arithmetic |
 
 You may propose anything. You decide none of the first two rows, and you never present one of them as done.
+
+The owner has decided twice so far (`DESIGN.md` §18.12, §18.13): not every finding has to be met, and a re-design has to be much better
+than the original. Hence the fifth edition: no rule finds more than in the original, and at most a quarter of the original's findings
+is left. Both are the owner's decisions, not findings; the quarter is the number proposed for "much better", the owner's to confirm
+or change. Do not cite them as evidence that fewer findings mean a better design.
 
 ## Ground rules
 
@@ -33,7 +38,9 @@ You may propose anything. You decide none of the first two rows, and you never p
 4. **Count libraries.** Many findings or votes about one library are one observation. Take the sample size from a power calculation
    and state what the study will probably miss.
 5. **Never change a rule's weight by hand.** A check gets more or less power only in a new edition of the rules (`target.RULES`)
-   that names the study behind it, and never in a commit that changes how an open or recorded run ends. Runs keep their edition.
+   that names what it rests on: the owner's decision for what every rule demands by default, a study for a single rule. Never in
+   a commit that changes how an open or recorded run ends. Runs keep their edition. The owner's number (`baseline.SHARE`, a run's
+   `analyzer_share`) changes only on the owner's word: if a system cannot reach the share, report what is left and what forces it, and ask.
 6. **A check earns its place** (`DESIGN.md` §18.11): off, shown, due. Shown takes the same result every time, 80% of the planted
    defects it claims and at most 5% of the neutral edits (`validation/validate.py`). Nothing refuses a step for a design count.
 7. **Publish every result,** also the ones against your own work, and apply the consequence the protocol named. Do not look for a

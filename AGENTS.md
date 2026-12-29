@@ -172,8 +172,9 @@ Unlisted budgets take their defaults: no worse than the original for `live_cc`, 
 unbound API, module violations, thin entries and free-heavy entries. `architect audit` shows each
 goal now. A later target may only be stricter.
 
-A new target is held to the fourth edition of the rules (`"rules": 4`, written for you; DESIGN.md §18.9, §18.12). There the analyzers and
-the panel decide what good design is, and the original is the measure of the analyzers. architect's own counts (complexity, method length, forwarders, clones, entry costs, cohesion,
+A new target is held to the fifth edition of the rules (`"rules": 5` and `"analyzer_share"`, written for you; DESIGN.md §18.9, §18.12, §18.13).
+There the analyzers and the panel decide what good design is, the original is the measure of the analyzers, and the re-design has to be much better
+than it. architect's own counts (complexity, method length, forwarders, clones, entry costs, cohesion,
 coupling) are shown but hold you to nothing unless you set a budget: do not bend a design to lower one. Behaviour, the published API,
 the saved form, your `modules` and leftover old code are held as before. Give a `live_cc` budget in decisions, if you set one. A run
 started under older rules keeps them; notes below on what gate target refuses apply to a count only if it has a budget.
@@ -206,12 +207,15 @@ started under older rules keeps them; notes below on what gate target refuses ap
 * **When `next` says `plateau`,** two rounds in a row gained nothing, or the rounds ran out.
   Report the unmet goals and stop.
 * **Good design is a goal** (DESIGN.md §18). Every new target gets `design_check`: no rule of an outside analyzer
-  (PMD with its copy-paste detector, SpotBugs, Checkstyle) may find more on the clean tree than it finds in the original, and a
-  panel of three reviewers must accept the design. You may not turn it off.
-  * **The ground rules** (DESIGN.md §18.12). Behaviour, API and saved form come before any finding. What a rule finds beyond the
-    original is due: fix it, or have the panel except it for a reason that can be checked. What is within the original's count needs
-    nothing: fix it where the design gets better, never to lower a number. Never silence a tool: a suppression counts as a finding,
-    and a rename, wrapper or forwarder that only gets under a count is what the panel rejects. `architect audit` names the rules that are over.
+  (PMD with its copy-paste detector, SpotBugs, Checkstyle) may find more on the clean tree than it finds in the original, at most a
+  quarter of the original's findings may be left, and a panel of three reviewers must accept the design. You may not turn it off.
+  * **The ground rules** (DESIGN.md §18.12, §18.13). Behaviour, API and saved form come before any finding. What a rule finds beyond the
+    original is due (goal `analyzer_findings`): fix it, or have the panel except it for a reason that can be checked. Of the findings
+    the original has, at most a quarter is left (goal `analyzer_share`): fix the others in the code. Which ones go is your design
+    decision; no exception lowers the count. Never silence a tool: a suppression counts as a finding, and a rename, wrapper or forwarder
+    that only gets under a count is what the panel rejects. `architect audit` names the rules that are over and those with the most left.
+  * **The share is the owner's number.** `"analyzer_share"` in your target may be smaller than the run's, never larger. If the system
+    cannot reach it, stop and report what is left and why: only the owner states another share, in `run.json` before the harvest.
   * A step may add a finding (under editions 1 and 2 gate target rejects that), but the run is not done, and no panel sits, until
     nothing is over. Write new code clean from the start:
     `final` parameters, complete Javadoc, no magic numbers, no reassigned parameters, private fields.

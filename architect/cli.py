@@ -76,7 +76,8 @@ def _human_action(a):
         lines = [("next: improve the design toward its target" if act == "improve" else "stopped at a plateau")
                  + f" ({a['why']})"]
         for g in a["unmet"]:
-            lines.append((f"  {g['goal']}: {_over_original(g)}" if "over_rules" in g else f"  {g['goal']}: {g['value']} (budget {g['budget']})") +
+            lines.append((f"  {g['goal']}: {_over_original(g)}" if "over_rules" in g else f"  {g['goal']}: {_share(g)}" if "share" in g
+                          else f"  {g['goal']}: {g['value']} (budget {g['budget']})") +
                          (f"  e.g. {', '.join(map(str, g['detail'][:3]))}" if g["detail"] else ""))
         if act == "improve":
             lines.append(f"  {a['how']}")
@@ -170,7 +171,15 @@ def _over_original(g):
     over = ", ".join(f"{r} {now} (the original: {was})" for r, (now, was) in g["over_rules"].items())
     return (f"{sum(now - was for now, was in g['over_rules'].values())} more than in the original: {over}" if over
             else "no rule finds more than in the original") + \
-        f"; {g['as_in_original']} finding(s) within what the original has need nothing, fix one where the design gets better"
+        f"; {g['as_in_original']} finding(s) within what the original has need no exception"
+
+
+def _share(g):
+    """Goal analyzer_share (§18.13), in words."""
+    return (f"{g['value']} of the {g['original']} finding(s) the analyzers have on the original are left (counted per rule), "
+            f"and at most {g['budget']} may be: a share of {g['share']:g}. " + ("That is met" if g["met"] else
+            f"{g['over']} more have to go: fix them in the code. No exception of the panel lowers this count, and a mark "
+            "that silences an analyzer is a finding itself"))
 
 
 def _feedback(r):
@@ -330,7 +339,7 @@ def cmd_review(run, args):
         return _out(args, dict(base, result="listed", file=args.list, findings=found, due=due),
                     f"wrote {args.list}: {due} finding(s) due, because a rule finds more than in the original ({over or 'none'}); the file "
                     f"names the {len(found)} that may be the new ones. {base['as_in_original']} more are within what the original has: "
-                    f"they need nothing, fix one where the design gets better. {how}", 0)
+                    f"they need no exception. {how}", 0)
     r = machine.hold_review(run, canon.load(args.exceptions) if args.exceptions else {}, args.model)
     _commit(run, args, f"architect: design review {r['file']} ({'accepted' if r['accepted'] else 'rejected'})")
     ok = r["accepted"] and not r["refused"]
@@ -358,6 +367,7 @@ def cmd_audit(run, args):
         lines.append(f"| {g['goal']} | {g['value']} | {'-' if g['budget'] is None else g['budget']} | "
                      f"{'met' if g['met'] else 'UNMET'} |")
     lines += [x for g in a["goals"] if "over_rules" in g for x in ("", f"analyzer_findings: {_over_original(g)}")]
+    lines += [x for g in a["goals"] if "share" in g for x in ("", f"analyzer_share: {_share(g)}")]
     if a["measures"]:
         o, n = a["measures"]["original"], a["measures"]["now"]
         lines += ["", "| measure | original | now |", "|---|---:|---:|"]

@@ -80,6 +80,22 @@ class SharedCache(unittest.TestCase):
             self.assertEqual(len(os.listdir(os.path.join(d, f"c{k}", "unpacked"))), 1)          # nothing left behind
 
 
+    def test_a_mutant_is_compiled_once(self):
+        """Two tree checks side by side took each other's unfinished mutants for ones that do not compile."""
+        from architect import adequacy
+        d = tempfile.mkdtemp(prefix="architect-cache-")
+        self.addCleanup(shutil.rmtree, d, True)
+        jar = os.path.join(d, "empty.jar")
+        with zipfile.ZipFile(jar, "w") as z:
+            z.writestr("META-INF/MANIFEST.MF", "Manifest-Version: 1.0\n")
+        real, calls = adequacy.subprocess.run, []
+        self.addCleanup(setattr, adequacy.subprocess, "run", real)
+        adequacy.subprocess.run = lambda *a, **k: (calls.append(1) if "-d" in a[0] else None, time.sleep(0.05), real(*a, **k))[2]
+        with concurrent.futures.ThreadPoolExecutor(8) as ex:
+            got = list(ex.map(lambda _: adequacy._compile(d, jar, "p/A.java", "package p;\nclass A { int f() { return 1; } }\n"), range(8)))
+        self.assertEqual((len(calls), len(set(got))), (1, 1))
+        self.assertTrue(os.path.exists(os.path.join(got[0], "p", "A.class")))
+
     def test_one_result_is_made_once(self):
         d = tempfile.mkdtemp(prefix="architect-cache-")
         self.addCleanup(shutil.rmtree, d, True)
@@ -129,6 +145,31 @@ class Baseline(unittest.TestCase):
         g = target.analyzer_goal(now, {now[1]["key"]}, 0, original)            # the panel excepted the new one
         self.assertEqual((g["met"], g["over"], g["excepted"], g["as_in_original"]), (True, 0, 1, 2))
         self.assertTrue(target.analyzer_goal(original[:1], (), 0, original)["met"])
+
+    def test_a_share_of_the_originals_findings_at_most_is_left(self):
+        """DESIGN.md §18.13: much better than the original."""
+        f = self.f
+        original = [f("Long", "p.A"), f("Long", "p.B"), f("Long", "p.C"), f("Long", "p.D"), f("God", "p.A", ""), f("Deep", "p.A")]
+        self.assertEqual([baseline.allowed(original, s) for s in (1, 0.5, 0.25, 0.1)], [6, 3, 2, 1])     # rounded up
+        self.assertEqual(baseline.allowed([], 0.25), 0)
+        now = [f("Long", "p.New"), f("Long", "p.B"), f("God", "p.A", ""), f("Fresh", "p.New"), f("Deep", "p.A"), f("Deep", "p.B")]
+        self.assertEqual(baseline.left(now, original), {"pmd:Long": 2, "pmd:God": 1, "pmd:Deep": 1})     # a new name is not a new finding
+        g = target.share_goal(now, original, 0.25)
+        self.assertEqual((g["goal"], g["value"], g["budget"], g["met"], g["over"], g["original"], g["share"]),
+                         ("analyzer_share", 4, 2, False, 2, 6, 0.25))
+        self.assertEqual(g["detail"][0], "pmd:Long: 2 of the original's 4")
+        self.assertTrue(target.share_goal(now, original, 0.75)["met"])
+        # what a rule finds beyond the original belongs to analyzer_findings: there it is fixed or excepted
+        self.assertEqual(target.analyzer_goal(now, (), 0, original)["over_rules"], {"pmd:Deep": [2, 1], "pmd:Fresh": [1, 0]})
+        self.assertTrue(target.share_goal([f("Fresh", "p.New")] * 9, original, 0.25)["met"])
+        self.assertEqual(target.gap([g]), 1.0)
+        # the share is a number above 0 and up to 1, and a later target may only lower it
+        self.assertEqual([bool(target.validate({"analyzer_share": v})) for v in (0.25, 1, None, 0, 1.5, True, "0.25")],
+                         [False, False, False, True, True, True, True])
+        norm = lambda **k: target.normalized(dict({"rules": 5}, **k))
+        self.assertTrue(any("analyzer_share" in x for x in target.looser(norm(analyzer_share=0.25), norm(analyzer_share=0.5), {})))
+        self.assertTrue(any("analyzer_share" in x for x in target.looser(norm(analyzer_share=0.25), norm(), {})))
+        self.assertFalse([x for x in target.looser(norm(analyzer_share=0.25), norm(analyzer_share=0.1), {}) if "analyzer_share" in x])
 
     def test_a_mark_that_silences_an_analyzer_is_a_finding(self):
         src = {"p.A": 'class A {\n  @SuppressWarnings("PMD.GodClass") int a; // NOPMD\n  @SuppressWarnings("unchecked") int b;\n}\n',

@@ -3028,7 +3028,10 @@ def _goals(run, ins, tree, classes, t):
     g["found"] = {}
     for x in found:
         g["found"].setdefault(f"{x['tool']}:{x['rule']}", []).append(x["key"])
-    return out + [g]
+    if t.get("analyzer_share") is None:
+        return out + [g]
+    # much better than the original (§18.13): of its findings a share at most is left, excepted or not
+    return out + [g, target.share_goal(found, _original(run, ins, t), t["analyzer_share"])]
 
 
 def clean_tree(run, ins, tree, t):
@@ -3299,6 +3302,24 @@ def adopt_target(run, path):
         rules = canon.load(run.p(first["file"])).get("rules", 1) if first else target.RULES if not off else 1
         if rules > 1:
             t_raw["rules"] = rules
+        # how much better than the original the re-design must be (§18.13) is the owner's number: run.json's, or the
+        # default. A target may ask for more, never for less
+        from architect import baseline
+        if rules >= baseline.SHARE_EDITION:
+            share = run.config.get("analyzer_share", baseline.SHARE)
+            if share is None or target.share_problems(share):
+                raise Rejected("target", "run.json: analyzer_share: a share above 0 and up to 1")
+            own = t_raw.get("analyzer_share")
+            if own is not None and own > share:
+                raise Rejected("target", f"analyzer_share: {own} is looser than the run's {share}: how much of the original's "
+                                         "findings may be left is the owner's decision. A run whose system cannot reach it "
+                                         "says so in run.json before its harvest (\"analyzer_share\")")
+            last = [e for e in run.log_entries() if e["cmd"] == "target"]
+            before = canon.load(run.p(last[-1]["file"])).get("analyzer_share") if last else None
+            t_raw["analyzer_share"] = own if own is not None else share if before is None else min(share, before)
+        elif t_raw.get("analyzer_share") is not None and rules < baseline.EDITION:
+            raise Rejected("target", "analyzer_share: a share of the original's findings needs the original as the measure, "
+                                     f"which the fourth edition of the rules brought; this run is held to edition {rules}")
     t = target.normalized(t_raw)
     # the target adopted before this one, from the log (in a replay the file this step adopts
     # is already in the directory)
@@ -3394,7 +3415,7 @@ def _target_decision(run):
         why = f"the target's {t['rounds']} improvement rounds are used"
     else:
         why = None
-    report = [{k: g[k] for k in ("goal", "value", "budget", "detail", "more", "over_rules", "as_in_original") if k in g} for g in unmet]
+    report = [{k: g[k] for k in ("goal", "value", "budget", "detail", "more", "over_rules", "as_in_original", "original", "share") if k in g} for g in unmet]
     askable = t.get("design_check") and rec is None and [g["goal"] for g in unmet] == ["analyzer_findings"]
     ask = "`architect review --exceptions FILE` asks the panel to except findings that cannot be fixed without changing " \
           "the API, the behaviour or the original's tests (`architect review --list FILE` writes the list to fill in); fix all others first"

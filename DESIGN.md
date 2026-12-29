@@ -3284,6 +3284,9 @@ refactoring itself had added. So "good" has a definition that does not come from
 From the fourth edition of the rules on, "every analyzer passes" has a measure: no rule of an analyzer finds more than it finds in the
 original (§18.12). The owner's words: not all feedback of an analyzer has to be met literally, and what can be met depends on the system.
 
+From the fifth edition on, the re-design also has to be much better than the original: of the findings the analyzers have on the original,
+at most a quarter is left (§18.13). The owner's words: legacy Java code we migrate is supposed to be much better after the re-design.
+
 A target with `design_check` holds a run to it. `architect target` puts it into every newly
 adopted target, and an agent may not turn it off. Only the run's setup can: `"design_check": false`
 in `run.json`, before the harvest. Targets adopted before this section stay as they were.
@@ -3549,13 +3552,15 @@ A measure can have one of four places:
 As its protocol had said, they are off: `UnusedMember` (+12 points, 95% interval -1 to +30), `RepeatedText` (-5, the wrong way; it also fails the planted defects) and `Forwarder` (+3). On the designs it was made from,
 `UnusedMember` had looked perfect: reviewers had named 6 of 6 hits. `LostImmutability` cannot be tested this way and stays shown, unconfirmed.
 
-**The outside analyzers are `due` by the definition of good design (§18), not by this evidence.** They do not meet it: `validation/REPORT.md` says how far they are from it. Changing that changes the definition, which is the owner's to do. The owner has since said that not every finding has to be met; from the fourth edition on only what a rule finds beyond the original is due (§18.12).
+**The outside analyzers are `due` by the definition of good design (§18), not by this evidence.** They do not meet it: `validation/REPORT.md` says how far they are from it. Changing that changes the definition, which is the owner's to do. The owner has since said that not every finding has to be met; from the fourth edition on only what a rule finds beyond the original is due (§18.12). The owner has also said that a re-design has to be much better than the original; from the fifth edition on a quarter of the original's findings at most is left (§18.13).
 
 ### 18.12 Ground rules: how much of the analyzers' feedback must be met, and who decides (fourth edition)
 
 The owner asked two questions: what is a good balance, when a system cannot meet every finding, and who decides it, agents? They were put
 to a brainstorming of four peers on 29 December 2026 (who decides, and by what evidence; the rules themselves, with the data on record; an adversary;
 how to build it). What follows is what was settled. The owner can overrule any of it.
+
+The owner has since overruled one part: "no worse than the original" is not enough. §18.13 says what replaced rule 3 and how rule 8 reads now.
 
 **Who decides what.** Agents decide cases. They never decide the standard.
 
@@ -3586,7 +3591,7 @@ how to build it). What follows is what was settled. The owner can overrule any o
 9. **Every claim about design says what it rests on:** a confirmatory study, a look at data (exploratory), or judgment.
 10. **The owner gets one decision at a time,** with the numbers, the file they are in, and the strongest case against the recommendation.
 
-**How architect holds a run to rules 2 to 4** (`baseline.py`). A new target gets `"rules": 4`. Goal `analyzer_findings` then counts, per rule, how many more
+**How architect holds a run to rules 2 to 4** (`baseline.py`). A new target got `"rules": 4` (since §18.13: 5). Goal `analyzer_findings` then counts, per rule, how many more
 findings the clean tree has than the original, without the classes in `keep_old` on either side. `audit`, `next` and `review --list` name the rules that are
 over and the findings that may be the new ones; the panel is asked about those and about nothing else, and an exception for a finding within the original's count
 is refused as not needed. The count is per rule and not per class and member, because a pairing by name makes a renamed class look new (27 against 18 of 282
@@ -3620,3 +3625,71 @@ findings go with "hard to maintain" at -0.02, and reviewers named 2 of 282 as wo
 **Not shown.** That designs get better this way. That the reviewers judge as experts would: in §18.8 a design one panel accepted 3 of 3 was accepted by 0 of 6 new
 reviewers. Next: the check with planted reasons, and a trial with one arm that has the behaviour gates only, which needs the owner's word because it uses a
 weekly limit.
+
+### 18.13 Much better than the original (fifth edition)
+
+Asked whether "no worse than the original, rule by rule" is the right reading of the definition, the owner answered on 29 December 2026: stricter;
+legacy Java code that is migrated is supposed to be much better after the re-design. What good design means is the owner's to decide (§18.12, first
+row of the table), so this is a decision and not a finding, and everything below that rests on it is labelled so.
+
+**The rule.** It joins the ten of §18.12 and replaces the third:
+
+* **2a. Much better.** Of the findings the analyzers have on the original, at most a share is left in the re-design: **a quarter**, until the owner
+  names another number, or another share for one system. What is left is counted per rule, like everything else: what the rule finds now, up to what it finds in the
+  original. The sum over the rules may be at most the share of the original's total, rounded up.
+* **3. What is left within that share asks for nothing.** It is shown. Which findings go is the author's design decision; that enough go is not.
+* **8, as it reads now.** What every rule demands by default changes only by the owner's decision, in a new edition that names it. A single rule
+  demands more or less than the default only in a new edition that names a study registered beforehand. Neither changes how an open run ends.
+
+Rules 1, 2 and 4 to 7, 9 and 10 stand. What a rule finds beyond the original (rule 2) is still fixed or excepted by the panel.
+
+**Who sets the share.** The owner, and nobody else.
+
+| | who | where |
+|---|---|---|
+| that a re-design has to be much better than the original | the owner's decision of 29 December 2026 | this section |
+| the default number for it: a quarter | proposed here for the owner's "much better"; the owner's to confirm or to change | `baseline.SHARE` |
+| another share for one system, because of what that system can meet | the owner | `"analyzer_share"` in the run's `run.json`, before the harvest |
+| a smaller share than the run's | the author of the design | `"analyzer_share"` in the target |
+| a larger share than the run's | nobody | `architect target` refuses it |
+| what counts as left | architect, by arithmetic | goal `analyzer_share` |
+
+No vote of the panel moves this count. The panel is asked only about what a rule finds beyond the original, so a finding within the original's
+count can get no exception, and an excepted finding is counted like any other. A mark that silences an analyzer is a finding (rule 4), on both sides.
+
+**How architect holds a run to it.** A new target gets `"rules": 5` and `"analyzer_share"`. Goal `analyzer_share` is the number of the
+original's findings left on the clean tree, without the classes in `keep_old` on either side, against the share of the original's total. As with
+`analyzer_findings`, no single step is held to it; the run is done, and a panel sits, only once it is met. `audit` and `next` name the rules with the
+most left, and a tree's report states the original's count, what is left and what may be. Runs on record keep their edition and replay as before.
+
+**What this would have meant on the eight designs of the two trials** (exploratory: counted afterwards, on libraries that are used up; the designs were
+made while every finding was due, §18.9):
+
+| design | the original has | left | share left | may be left at a quarter |
+|---|---:|---:|---:|---:|
+| Commons CSV, with architect | 239 | 14 | 5.9% | 60 |
+| Commons CSV, without | 239 | 15 | 6.3% | 60 |
+| minimal-json, with architect, three attempts | 434 | 39, 42, 41 | 9.0% to 9.7% | 109 |
+| minimal-json, without, three attempts | 434 | 39, 44, 40 | 9.0% to 10.1% | 109 |
+
+All eight meet a quarter. Under the fourth edition a design that kept all 239 or all 434 would have met the analyzers' goal as well.
+
+**Why a quarter and not a tenth** (judgment). All eight designs would have met a tenth too, one of them with nothing to spare (44 left where 44 may
+be). But they are two small libraries, and they were made under rules where all that was left had to be argued before a panel that granted 679 of 683
+exceptions. A quarter leaves room for what a system's published API forces without a vote. The owner can set any other number.
+
+**The strongest case against it.**
+
+* A count of findings has not been shown to measure design. On 304 classes rated by experts the analyzers' findings go with "hard to maintain" at -0.02,
+  and reviewers named 2 of 282 findings as worth a fix (§18.11, §18.12).
+* Cheap findings pay like costly ones. Of the 434 findings on minimal-json, 190 are one Checkstyle rule about `final` parameters and 47 another about
+  comments on fields. There these two do not reach a quarter (325 have to go); in another system they might.
+* While every finding was due, the designs made with architect were judged no better and then worse than the same model's without it (§18.6, §18.8).
+  Pressure on a count has not given a better design yet.
+* The share rests on two libraries. A system whose published API forces most of its findings will not reach it; then the owner states another share.
+
+**What it does not change.** The panel still judges whether the design meets best practice, not whether it is much better than the original. Asking
+reviewers to compare the two is a new kind of judgment, and nothing shows yet that they would make it as people would.
+
+**Not shown.** That a design with a quarter of the findings is a better design, or a much better one. The decision makes the analyzers demand an
+improvement; whether that improvement is one of design is what a study would have to show, with experts' ratings or with what later changes cost.

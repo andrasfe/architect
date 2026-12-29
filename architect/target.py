@@ -73,7 +73,7 @@ and no step may add a finding of any rule. There an "original" budget of class_d
 dependencies of classes split off (`split_deps`): the panel, not a count, judges whether a split pays.
 
 `rules` is which edition of the rules a target is held to (DESIGN.md §18.7). A new target with
-design_check gets 3, a run keeps the edition of its first target, and a target that states none has 1.
+design_check gets the newest (RULES), a run keeps the edition of its first target, and a target that states none has 1.
 Under 2:
   live_cc and the cost of an entry count decisions (cyclomatic complexity minus 1 per method), so
   code split into small methods without a decision is not "more complex"; an entry may cost
@@ -86,6 +86,14 @@ Under 3 (DESIGN.md §18.9) the outside analyzers and the panel alone decide what
   the entry cost and footprint ratchet of gate architecture is off unless the target budgets
   entries_costlier; a step may add an analyzer finding, `done` still allows none that is not excepted;
   a constructor needs no reason under `unbound`; toString, hashCode and equals are no hooks.
+
+Under 4 (DESIGN.md §18.12) the original is the measure of the analyzers: analyzer_findings counts, per rule, how
+  many more findings the clean tree has than the original; only those are fixed or excepted.
+Under 5 (DESIGN.md §18.13) the re-design has to be much better than the original as well:
+  analyzer_share     the original's analyzer findings that are left on the clean tree <= `analyzer_share` of them
+  `analyzer_share` is 0.25 unless the run's run.json states another; a target may only state a smaller one. Left is,
+  per rule, what it finds now up to what it finds in the original, excepted or not; no single step is held to it,
+  `done` is.
 
 What the driving agent decides is the design: the modules, which classes stay old on
 purpose, what may be dropped from the API, and budgets stricter than the defaults. Those
@@ -117,7 +125,7 @@ DEFAULTS = {"live_cc": "original", "max_cc": "original", "classes": None, "forwa
             "lcom4_over_1": "original", "old_live_cc": 0, "entries_costlier": 0, "api_removed": 0, "hooks_bypassed": 0,
             "api_unbound": 0, "modules": 0, "thin_entries": 0, "free_heavy": 0, "analyzer_findings": 0, "design_panel": 0,
             **{k: "original" for k in STRUCTURE_GOALS + GRAPH_GOALS}}
-RULES = 4                      # the edition a new target with design_check is held to (§18.7, §18.9, §18.12)
+RULES = 5                      # the edition a new target with design_check is held to (§18.7, §18.9, §18.12, §18.13)
 JUDGED = ("lcom4_over_1",) + GRAPH_GOALS          # from edition 2 on the panel judges these: no budget by default
 # from edition 3 on no count of architect's own stands for good design: the analyzers and the panel decide
 COUNTS = JUDGED + ("live_cc", "max_cc", "forwarders", "clone_groups", "entries_costlier") + STRUCTURE_GOALS
@@ -129,7 +137,7 @@ KEYS = {"version", "_doc", "budgets", "entry_growth", "keep_old", "drop_api", "u
         "min_nonfree", "max_free_share", "free_ok", "rounds", "tests", "unsupported", "min_kill", "min_oracle_kill",
         "adequacy_sample", "differential_seeds", "test_libs", "exempt", "round_margin", "negative_control",
         "tree_mutants", "min_tree_kill", "min_line_coverage", "min_branch_coverage", "child_cases",
-        "design_check", "rules"}
+        "design_check", "rules", "analyzer_share"}
 
 
 def _num(x):
@@ -202,10 +210,16 @@ def validate(t):
             p.append(f"{k}: true or false")
     if t.get("rules", 1) not in range(1, RULES + 1) or isinstance(t.get("rules"), bool):
         p.append(f"rules: an edition from 1 to {RULES}")
+    p += share_problems(t.get("analyzer_share"))
     for k in ("min_nonfree", "rounds", "adequacy_sample", "differential_seeds", "negative_control", "tree_mutants"):
         if k in t and not (isinstance(t[k], int) and not isinstance(t[k], bool) and t[k] >= 0):
             p.append(f"{k}: a whole number >= 0")
     return p
+
+
+def share_problems(v):
+    """Problems with a value of `analyzer_share` (a list; empty when it is one, or None)."""
+    return [] if v is None or (_num(v) and 0 < v <= 1) else ["analyzer_share: a share above 0 and up to 1, or null"]
 
 
 def _cyclic(g):
@@ -233,7 +247,9 @@ def normalized(t):
            "tree_mutants": 0, "min_tree_kill": None, "min_line_coverage": None, "min_branch_coverage": None,
            "child_cases": False,
            # off here only because targets adopted before §18 do not state it: adopting one states it
-           "design_check": False, "rules": 1}
+           "design_check": False, "rules": 1,
+           # the share of the original's analyzer findings that may be left (§18.13): stated by a target of edition 5
+           "analyzer_share": None}
     if t.get("rules", 1) >= 2:
         out["budgets"].update({k: None for k in (COUNTS if t["rules"] >= 3 else JUDGED)})
     for k, v in t.items():
@@ -298,6 +314,7 @@ def looser(old, new, original, goals=GOALS, first=False):
                      ("min_branch_coverage", lambda a, b: a is not None and (b is None or b < a)),
                      ("child_cases", lambda a, b: bool(a) and not b),
                      ("design_check", lambda a, b: bool(a) and not b),
+                     ("analyzer_share", lambda a, b: a is not None and (b is None or b > a)),
                      ("rules", lambda a, b: a != b)):
         if worse(old.get(k), new.get(k)):
             out.append(f"{k}: {new[k]} is looser than {old[k]}")
@@ -600,6 +617,19 @@ def analyzer_goal(findings, excepted, budget, original=None):
         was = analyzers.rules(original)
         out.update(as_in_original=len(left) - n, over_rules={r: [k + was.get(r, 0), was.get(r, 0)] for r, k in sorted(more.items())})
     return out
+
+
+def share_goal(findings, original, share):
+    """Goal analyzer_share (§18.13): of the findings the original has, at most `share` may be left on the clean
+    tree. Per rule, what is left is what it finds now, up to what it finds in the original (what it finds beyond that
+    is goal analyzer_findings). Excepted or not, a finding counts, so no vote lowers this. `detail` names the rules
+    with the most left."""
+    from architect import analyzers, baseline
+    kept, was, cap = baseline.left(findings, original), analyzers.rules(original), baseline.allowed(original, share)
+    det = [f"{r}: {k} of the original's {was[r]}" for r, k in sorted(kept.items(), key=lambda kv: (-kv[1], kv[0])) if k]
+    n = sum(kept.values())
+    return {"goal": "analyzer_share", "value": n, "budget": cap, "met": n <= cap, "over": max(n - cap, 0),
+            "detail": det[:20], "more": max(len(det) - 20, 0), "original": len(original), "share": share}
 
 
 def gap(gs):

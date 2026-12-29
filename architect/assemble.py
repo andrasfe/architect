@@ -572,6 +572,12 @@ def _design(run, d, classes, t):
         probs = [f"{r} finds {n} more than in the original, neither fixed nor excepted by the panel" for r, n in sorted(more.items())]
     else:
         probs = [f"{len(left)} analyzer finding(s) neither fixed nor excepted by the panel: {[x['key'] for x in left[:5]]}"] if left else []
+    share = t.get("analyzer_share") if measured else None
+    if share is not None:               # much better than the original (§18.13): excepted findings count too
+        original = machine._original(run, machine.inputs(run), t)
+        kept_, cap = sum(baseline.left(found, original).values()), baseline.allowed(original, share)
+        if kept_ > cap:
+            probs.append(f"{kept_} of the original's {len(original)} analyzer finding(s) are left, more than the {cap} that may be (a share of {share:g})")
     if v is None:
         probs.append("no design panel has judged this code (`architect review`)")
     elif not v["accepted"]:
@@ -580,7 +586,8 @@ def _design(run, d, classes, t):
            "accepted": bool(v and v["accepted"]), "accepts": v["accepts"] if v else None,
            "exceptions": {k: rec["exceptions"][k] for k in v["granted"]} if v else {}, "problems": probs}
     # only where it is measured: the report of a run under an older edition stays as it is on file
-    return dict(out, within_original=within) if measured else out
+    out = dict(out, within_original=within) if measured else out
+    return dict(out, original=len(original), left_of_original=kept_, allowed=cap, share=share) if share is not None else out
 
 
 # ---------------------------------------------------------------- the tree's report
@@ -678,7 +685,10 @@ def _report_md(r, run_name):
               f"* Outside analyzers (PMD, CPD, SpotBugs, Checkstyle): {ds['findings']} finding(s), {ds['excepted']} excepted "
               "by the panel because the API or the behaviour forces them."
               + (f" {ds['within_original']} are within what each rule finds in the original, which is the measure (DESIGN.md §18.12): "
-                 "they were not required to go." if ds.get("within_original") is not None else ""),
+                 + ("no exception was needed for them." if ds.get("share") is not None else "they were not required to go.")
+                 if ds.get("within_original") is not None else "")
+              + (f" Of the {ds['original']} the original has, {ds['left_of_original']} are left; at most {ds['allowed']} may be, a share of "
+                 f"{ds['share']:g} (DESIGN.md §18.13)." if ds.get("share") is not None else ""),
               "* Design panel: " + ("not held on this code." if ds["accepts"] is None else
                                     f"{'accepted' if ds['accepted'] else 'not accepted'}; {ds['accepts']} of 3 reviewers "
                                     "accept the design.")]

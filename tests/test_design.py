@@ -1,5 +1,7 @@
 """The design checks (DESIGN.md §18): the outside analyzers, the panel's rules, and both in a
 run. The reviewers are a script here: what is tested is what follows from their answers."""
+import contextlib
+import io
 import json
 import os
 import shutil
@@ -174,13 +176,15 @@ class DesignInARun(unittest.TestCase):
     def test_the_original_is_the_measure(self):
         """DESIGN.md §18.12: what a rule finds in the original needs nothing; what it finds beyond that is due."""
         run = self.run_
+        self.addCleanup(setattr, baseline, "SHARE", baseline.SHARE)
+        baseline.SHARE = 1                        # as if the owner let all of the original's findings stay (§18.13)
         ins = machine.inputs(run)
         src = ins["sources"]
         every = sorted(os.path.relpath(os.path.join(d, f), src)[:-5].replace(os.sep, ".") for d, _, fs in os.walk(src) for f in fs if f.endswith(".java"))
         machine.adopt_target(run, {"keep_old": every})
 
-        def goal():
-            return next(g for g in machine.audit(run)["goals"] if g["goal"] == "analyzer_findings")
+        def goal(name="analyzer_findings"):
+            return next(g for g in machine.audit(run)["goals"] if g["goal"] == name)
 
         def beyond(g):
             return {r: now - was for r, (now, was) in g["over_rules"].items()}
@@ -196,6 +200,8 @@ class DesignInARun(unittest.TestCase):
         machine.adopt_target(run, {"keep_old": [c for c in every if c != cls]})
         both = goal()
         self.assertEqual((both["as_in_original"], beyond(both), both["value"]), (per[cls], beyond(new), new["value"] + per[cls]))
+        share = goal("analyzer_share")
+        self.assertEqual((share["value"], share["budget"], share["met"]), (per[cls], per[cls], True))
         # the panel is asked about what is over, and about nothing else
         real = machine._measured_goals
         machine._measured_goals = lambda *x: [dict(g, met=True, over=0) for g in real(*x)]
@@ -220,7 +226,78 @@ class DesignInARun(unittest.TestCase):
         now, before = (assemble._design(run, tree, os.path.join(tree, "classes"), x) for x in (t, dict(t, rules=3)))
         self.assertEqual((now["within_original"], now["problems"]), (per[cls], []))
         self.assertEqual(sorted(before), ["accepted", "accepts", "excepted", "exceptions", "findings", "problems", "rules"])
-        self.assertEqual(sorted(set(now) - set(before)), ["within_original"])
+        self.assertEqual(sorted(set(now) - set(before)), ["allowed", "left_of_original", "original", "share", "within_original"])
+        self.assertEqual(sorted(set(assemble._design(run, tree, os.path.join(tree, "classes"), dict(t, analyzer_share=None))) - set(before)),
+                         ["within_original"])                                  # the fourth edition's report keeps its form too
+        v = verify.verify(run, full=True)
+        self.assertTrue(v["ok"], (v["problems"], v["notes"]))
+
+    def test_much_better_than_the_original(self):
+        """DESIGN.md §18.13: of the findings the original has a share at most is left, and no agent and no panel sets that share."""
+        run = self.run_
+        ins = machine.inputs(run)
+        src = ins["sources"]
+        every = sorted(os.path.relpath(os.path.join(d, f), src)[:-5].replace(os.sep, ".") for d, _, fs in os.walk(src) for f in fs if f.endswith(".java"))
+        machine.adopt_target(run, {"keep_old": every})
+        t1 = json.loads(read(run.p("targets", "T1.json")))
+        self.assertEqual((t1["rules"], t1["analyzer_share"]), (target.RULES, baseline.SHARE))      # stated by architect, not by the agent
+
+        def goal():
+            return next(g for g in machine.audit(run)["goals"] if g["goal"] == "analyzer_share")
+        self.assertEqual((goal()["value"], goal()["budget"], goal()["met"]), (0, 0, True))       # nothing of the original is judged yet
+        # judge the class of the original the analyzers find the most in: the tree has it unchanged
+        t = target.adopted(run)[0]
+        per = {}
+        for x in baseline.of(run.cache, src, ins["classes"]):
+            per[x["class"]] = per.get(x["class"], 0) + 1
+        tree = machine.clean_tree(run, ins, run.tree(), t)[0]
+        cls = max((c for c in assemble.kept(tree, t) if c in per and "StringUtils" not in c), key=lambda c: (per[c], c))
+        self.assertGreater(per[cls], 4)
+        rest = [c for c in every if c != cls]
+        for looser in (0.5, 1):                                               # how much better is the owner's number
+            with self.assertRaises(machine.Rejected) as e:
+                machine.adopt_target(run, {"keep_old": rest, "analyzer_share": looser})
+            self.assertIn("owner", str(e.exception))
+        machine.adopt_target(run, {"keep_old": rest})
+        g = goal()
+        cap = -(-per[cls] // 4)
+        self.assertEqual((g["value"], g["budget"], g["original"], g["share"], g["met"], g["over"]), (per[cls], cap, per[cls], 0.25, False, per[cls] - cap))
+        with self.assertRaises(machine.Rejected) as e:                        # run.json is part of what the roots were approved with
+            run.config["analyzer_share"] = 1
+            machine.adopt_target(run, {"keep_old": rest})
+        self.assertIn("run.json changed after approval", str(e.exception))
+        del run.config["analyzer_share"]
+        self.addCleanup(setattr, baseline, "SHARE", baseline.SHARE)
+        baseline.SHARE = 1                                                    # a later, larger default loosens no run that has a target
+        with self.assertRaises(machine.Rejected) as e:
+            machine.adopt_target(run, {"keep_old": rest, "analyzer_share": 0.5})
+        self.assertIn("looser", str(e.exception))
+        machine.adopt_target(run, {"keep_old": rest})
+        self.assertEqual(goal()["budget"], cap)
+        machine.adopt_target(run, {"keep_old": rest, "analyzer_share": 0.1})  # a target may ask for more
+        self.assertEqual((goal()["budget"], goal()["share"]), (-(-per[cls] // 10), 0.1))
+        # no panel sits while more of the original's findings are left than may be, and no exception lowers the count
+        real = machine._measured_goals
+        machine._measured_goals = lambda *x: [dict(g, met=True, over=0) for g in real(*x)]
+        self.addCleanup(setattr, machine, "_measured_goals", real)
+        a = machine.decide(run)
+        self.assertEqual((a["action"], [g["goal"] for g in a["unmet"]]), ("improve", ["analyzer_findings", "analyzer_share"]))
+        self.assertEqual(next(g for g in a["unmet"] if g["goal"] == "analyzer_share")["original"], per[cls])
+        self.answers()
+        with self.assertRaises(machine.Rejected) as e:
+            machine.hold_review(run, {})
+        self.assertEqual(e.exception.gate, "state")
+        self.assertIn("analyzer_share", str(e.exception))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            cli.main(["--run", run.dir, "audit"])
+        self.assertIn(f"analyzer_share: {per[cls]} of the {per[cls]} finding(s)", out.getvalue())
+        self.assertIn("No exception of the panel lowers this count", out.getvalue())
+        t = target.adopted(run)[0]
+        tree = machine.clean_tree(run, ins, run.tree(), t)[0]
+        ds = assemble._design(run, tree, os.path.join(tree, "classes"), t)
+        self.assertEqual((ds["original"], ds["left_of_original"], ds["allowed"], ds["share"]), (per[cls], per[cls], -(-per[cls] // 10), 0.1))
+        self.assertTrue(any("more than the" in p for p in ds["problems"]), ds["problems"])
         v = verify.verify(run, full=True)
         self.assertTrue(v["ok"], (v["problems"], v["notes"]))
 

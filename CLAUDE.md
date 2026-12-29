@@ -1,7 +1,8 @@
 # Driving architect (for Claude Code and other coding agents)
 
-The goal is a *good* re-design, not only a safe one: no rule of an outside code analyzer finds more than in
-the original, and a panel of three reviewers accepts the design (DESIGN.md §18, ground rules in §18.12). For a walk
+The goal is a *good* re-design, not only a safe one, and one that is much better than the original: no rule of an outside
+code analyzer finds more than in the original, at most a quarter of the original's findings is left, and a panel of three
+reviewers accepts the design (DESIGN.md §18, ground rules in §18.12 and §18.13). For a walk
 through a whole run, read [`skills/architect/SKILL.md`](skills/architect/SKILL.md).
 
 architect re-architects a Java system top-down while root theorems stay frozen

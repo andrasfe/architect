@@ -1,6 +1,6 @@
 ---
 name: architect
-description: Re-design a legacy Java system with architect so that checks show its behaviour stays the same and the new design is good, meaning no code quality analyzer finds more than in the original and a panel of three reviewers accepts it. Use when asked to re-architect, restructure or modernise Java code with this repository, to start or continue an architect run, or to judge a finished run's design.
+description: Re-design a legacy Java system with architect so that checks show its behaviour stays the same and the new design is good and much better than the original, meaning no code quality analyzer finds more than in the original, at most a quarter of the original's findings is left, and a panel of three reviewers accepts it. Use when asked to re-architect, restructure or modernise Java code with this repository, to start or continue an architect run, or to judge a finished run's design.
 ---
 
 # Re-designing a Java system with architect
@@ -13,8 +13,9 @@ file works for any coding agent that can run commands and edit files.
 
 1. **Same behaviour**: every root check, the original's own tests and the recorded calls agree with the
    original.
-2. **Good design**: no rule of PMD, its copy-paste detector, SpotBugs or Checkstyle finds more than it finds in
-   the original, and at least two of three independent reviewers accept the design with no blocking problem left open.
+2. **Good design, much better than the original**: no rule of PMD, its copy-paste detector, SpotBugs or Checkstyle finds
+   more than it finds in the original, at most a quarter of the original's findings is left, and at least two of three
+   independent reviewers accept the design with no blocking problem left open.
 
 Before you start, read `CLAUDE.md` (the rules and exit codes) and keep `AGENTS.md` open (the exact
 files each step needs). `DESIGN.md` explains why; §17 and §18 cover targets and good design.
@@ -57,28 +58,33 @@ again. Never edit state, a frozen file, a check or a review.
 
 ## Ground rules for what the analyzers and the reviewers say
 
-You decide the design. You do not decide the standard: the owner does, and architect holds you to it (DESIGN.md §18.12).
+You decide the design. You do not decide the standard: the owner does, and architect holds you to it (DESIGN.md §18.12, §18.13).
 
 1. **Behaviour first.** Never change the behaviour, the published API or the saved form to satisfy an analyzer or a reviewer.
    If the original has a defect, report it; do not repair it.
 2. **The original is the measure.** `architect audit` names every rule that finds more than in the original. That much is due:
    fix it, or ask for an exception whose reason names the published member, the behaviour or the test that rules a fix out.
-3. **The rest asks for nothing.** Findings within the original's count are shown. Fix one where the design gets better, never to
-   lower a number: a split in arbitrary halves or branches hidden in a table pass a tool and fail the panel.
+3. **Much better than the original.** Of the findings the original has, at most a quarter may be left (goal `analyzer_share`;
+   `architect audit` names the rules with the most left). Fix the others in the code. Which ones go is your design decision, so
+   start where the design gains: a split in arbitrary halves or branches hidden in a table pass a tool and fail the panel. No
+   exception lowers this count, and what is left within the quarter asks for nothing. The share is the owner's number: your
+   target may state a smaller `analyzer_share`, never a larger one. If the system cannot reach it, stop and report what is left,
+   rule by rule, and what forces it. Only the owner states another share (`run.json`).
 4. **Never silence a tool.** No `@SuppressWarnings`, `NOPMD` or the like: each counts as a finding. No rename, wrapper, forwarder
    or nested class that only gets under a count.
 5. **When they disagree,** behaviour, API and tests come first, then the reviewers, then an analyzer's rule. Keep the design you
    can defend, and say in your report where they disagreed.
 6. **Never judge your own reason.** Three voters do. "The tool is wrong", "it is much work" and "the design is better this way"
    are refused; a refused reason means fix it.
-7. **Report what you left.** Per rule: how many findings you fixed, how many were excepted, how many the original's count covers.
+7. **Report what you left.** Per rule: how many findings the original has, how many you fixed, how many were excepted, how many are left.
    Say of each claim about the design whether a check showed it or you judge it so.
 8. **Bring the owner one decision at a time,** with the numbers, the file they are in, and the best case against your advice.
 
 ## Writing code that passes both design checks
 
 `architect check` prints what your draft changes for the analyzers since the step before, and a few design pointers (DESIGN.md §18.10).
-Read it each time. A new finding does not refuse a step in a new run, but the run ends only when no rule finds more than in the original.
+Read it each time. A new finding does not refuse a step in a new run, but the run ends only when no rule finds more than in the original
+and at most a quarter of the original's findings is left.
 A pointer is a question about the design, not an error: if the code is right as it is, leave it. Write new code clean:
 
 * `final` parameters, never reassigned; private fields; no magic numbers; complete Javadoc.

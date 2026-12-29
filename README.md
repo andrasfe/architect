@@ -25,9 +25,9 @@ nogoods, budgets, climb, revisit, the set of legal actions):
   re-check of every hybrid against the root checks and against the original program,
   through observers only (§5.6).
 * **Good design is checked, not assumed** (§18): no rule of PMD, its copy-paste detector, SpotBugs or
-  Checkstyle may find more on the finished tree than in the original, and a panel of three isolated reviewers must
-  accept the design. Exceptions need two of three votes; a rejection starts another round. Who decides what a rule
-  demands, and by what evidence, is in the ground rules (§18.12).
+  Checkstyle may find more on the finished tree than in the original, at most a quarter of the original's findings may be
+  left (the owner's number, §18.13), and a panel of three isolated reviewers must accept the design. Exceptions need two of
+  three votes; a rejection starts another round. Who decides what a rule demands, and by what evidence, is in the ground rules (§18.12).
   **It has not been shown to lead to better designs.** In a [first trial](measurements/unseen-library/REPORT.md) on a library it had not seen, no difference was shown against the same model without
   architect. In a [second](measurements/unseen-library-2/REPORT.md), with three attempts each, the designs made with architect were worse: they lost all 9 side-by-side comparisons and took four times the usage. Behaviour was kept in every version.
   What each design measure has been shown to see, and what not, is in [`validation/REPORT.md`](validation/REPORT.md).
