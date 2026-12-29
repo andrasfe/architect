@@ -132,23 +132,24 @@ def run(cache, pr, classpath, main, args, props=()):
     d = os.path.join(cache, "coverage", key)
     out = os.path.join(d, "hits.tsv")
     args = [os.path.join(d, "program-out") if x == recorder.OUT else x for x in args]
-    if not os.path.exists(out):
-        os.makedirs(d, exist_ok=True)
-        sf = os.path.join(d, "spec.tsv")
-        with open(sf, "w", encoding="utf-8", newline="\n") as f:
-            f.write("\n".join("\t".join(x) for x in spec) + "\n")
-        try:
-            r = subprocess.run(["java"] + [f"-D{k}={v}" for k, v in props] +
-                               ["-cp", harness, "architect.harness.Cover", sf, out + ".part",
-                                os.pathsep.join([harness] + list(classpath)), main] + list(args),
-                               capture_output=True, text=True, timeout=7200)
-        except subprocess.TimeoutExpired:
-            raise hotspot.GateError("coverage run did not finish within two hours")
-        if r.returncode == 3:
-            raise hotspot.GateError("coverage run stopped: a case did not terminate")
-        if r.returncode:
-            raise hotspot.GateError("coverage failed:\n" + hotspot._quiet(r.stdout + r.stderr)[-3000:])
-        os.replace(out + ".part", out)
+    with canon.building(cache, out):
+        if not os.path.exists(out):
+            os.makedirs(d, exist_ok=True)
+            sf = os.path.join(d, "spec.tsv")
+            with open(sf, "w", encoding="utf-8", newline="\n") as f:
+                f.write("\n".join("\t".join(x) for x in spec) + "\n")
+            try:
+                r = subprocess.run(["java"] + [f"-D{k}={v}" for k, v in props] +
+                                   ["-cp", harness, "architect.harness.Cover", sf, out + ".part",
+                                    os.pathsep.join([harness] + list(classpath)), main] + list(args),
+                                   capture_output=True, text=True, timeout=7200)
+            except subprocess.TimeoutExpired:
+                raise hotspot.GateError("coverage run did not finish within two hours")
+            if r.returncode == 3:
+                raise hotspot.GateError("coverage run stopped: a case did not terminate")
+            if r.returncode:
+                raise hotspot.GateError("coverage failed:\n" + hotspot._quiet(r.stdout + r.stderr)[-3000:])
+            os.replace(out + ".part", out)
     lines, taken = set(), set()
     for line in canon.read_lines(out):
         f = line.split("\t")

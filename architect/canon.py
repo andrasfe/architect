@@ -3,6 +3,8 @@
 Every state file is written by `dump` (sorted keys, two-space indent, trailing newline, no
 timestamps), so two runs from the same state write byte-identical files (DESIGN.md §16.2).
 """
+import contextlib
+import fcntl
 import hashlib
 import json
 import os
@@ -10,6 +12,18 @@ import os
 
 def dumps(obj) -> str:
     return json.dumps(obj, sort_keys=True, indent=2, ensure_ascii=False) + "\n"
+
+
+@contextlib.contextmanager
+def building(cache, path):
+    """Hold while `path` in `cache` is looked for and, when it is missing, made. Runs that share a cache (subagents at
+    sibling nodes, tests side by side) would otherwise write into each other's half-made files. The lock is the
+    system's: it goes when its holder ends, however it ends."""
+    d = os.path.join(cache, "locks")
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, sha256_text(os.path.abspath(path))[:24]), "w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
 
 
 def dump(path, obj):

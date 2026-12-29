@@ -57,22 +57,23 @@ def record(cache, spec, classpath, main, args, timeout=3600):
     d = os.path.join(cache, "recorded", key)
     args = [os.path.join(d, "program-out") if x == OUT else x for x in args]
     out = os.path.join(d, "calls.tsv")
-    if not os.path.exists(out):
-        os.makedirs(d, exist_ok=True)
-        sf = os.path.join(d, "spec.tsv")
-        with open(sf, "w", encoding="utf-8", newline="\n") as f:
-            f.write("\n".join("\t".join(x) for x in spec) + "\n")
-        try:
-            r = subprocess.run(["java", "-cp", harness, "architect.harness.Record", sf, out + ".part",
-                                os.pathsep.join([harness] + list(classpath)), main] + list(args),
-                               capture_output=True, text=True, timeout=timeout)
-        except subprocess.TimeoutExpired:
-            raise hotspot.GateError(f"recording did not finish within {timeout} s")
-        if r.returncode == 3:
-            raise hotspot.GateError("recording stopped: a recorded case did not terminate")
-        if r.returncode:
-            raise hotspot.GateError("recorder failed:\n" + hotspot._quiet(r.stdout + r.stderr)[-3000:])
-        os.replace(out + ".part", out)
+    with canon.building(cache, out):
+        if not os.path.exists(out):
+            os.makedirs(d, exist_ok=True)
+            sf = os.path.join(d, "spec.tsv")
+            with open(sf, "w", encoding="utf-8", newline="\n") as f:
+                f.write("\n".join("\t".join(x) for x in spec) + "\n")
+            try:
+                r = subprocess.run(["java", "-cp", harness, "architect.harness.Record", sf, out + ".part",
+                                    os.pathsep.join([harness] + list(classpath)), main] + list(args),
+                                   capture_output=True, text=True, timeout=timeout)
+            except subprocess.TimeoutExpired:
+                raise hotspot.GateError(f"recording did not finish within {timeout} s")
+            if r.returncode == 3:
+                raise hotspot.GateError("recording stopped: a recorded case did not terminate")
+            if r.returncode:
+                raise hotspot.GateError("recorder failed:\n" + hotspot._quiet(r.stdout + r.stderr)[-3000:])
+            os.replace(out + ".part", out)
     return canon.read_lines(out)
 
 

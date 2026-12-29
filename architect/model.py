@@ -82,16 +82,17 @@ def _driver(cache, root):
     tools = os.path.join(root, "out", "tools")
     key = canon.digest_obj([canon.sha256_file(DRIVER_SRC), jvm2lean.pin()["commit"], where()["jdk"]])[:20]
     out = os.path.join(cache, "model", "driver", key)
-    if not os.path.isdir(out):
-        work = out + ".part"
-        shutil.rmtree(work, ignore_errors=True)
-        os.makedirs(work)
-        r = subprocess.run([jdk_bin("javac"), "-nowarn", "-proc:none", "-cp", tools, "-d", work, DRIVER_SRC],
-                           capture_output=True, text=True, env=_env())
-        if r.returncode:
+    with canon.building(cache, out):
+        if not os.path.isdir(out):
+            work = out + ".part"
             shutil.rmtree(work, ignore_errors=True)
-            raise InfraError("the model runner does not compile against the pinned jvm2lean:\n" + (r.stdout + r.stderr)[-3000:])
-        os.replace(work, out)
+            os.makedirs(work)
+            r = subprocess.run([jdk_bin("javac"), "-nowarn", "-proc:none", "-cp", tools, "-d", work, DRIVER_SRC],
+                               capture_output=True, text=True, env=_env())
+            if r.returncode:
+                shutil.rmtree(work, ignore_errors=True)
+                raise InfraError("the model runner does not compile against the pinned jvm2lean:\n" + (r.stdout + r.stderr)[-3000:])
+            os.replace(work, out)
     return out
 
 
@@ -109,21 +110,22 @@ def _maker(cache, oracle_dir, oracle_class):
     harness = hotspot.compile_harness(cache)
     key = canon.digest_obj([src, oracle_dir, harness])[:20]
     out = os.path.join(cache, "model", "maker", key)
-    if not os.path.isdir(out):
-        work = out + ".part"
-        shutil.rmtree(work, ignore_errors=True)
-        os.makedirs(os.path.join(work, "src", "architect", "model"))
-        f = os.path.join(work, "src", "architect", "model", name + ".java")
-        with open(f, "w", encoding="utf-8") as fh:
-            fh.write(src)
-        os.makedirs(os.path.join(work, "classes"))
-        r = subprocess.run([jdk_bin("javac"), "-nowarn", "--release", "8", "-Xlint:-options", "-cp",
-                            os.pathsep.join([oracle_dir, harness]), "-d", os.path.join(work, "classes"), f],
-                           capture_output=True, text=True, env=_env())
-        if r.returncode:
+    with canon.building(cache, out):
+        if not os.path.isdir(out):
+            work = out + ".part"
             shutil.rmtree(work, ignore_errors=True)
-            raise hotspot.GateError("object maker does not compile:\n" + (r.stdout + r.stderr)[-3000:])
-        os.replace(work, out)
+            os.makedirs(os.path.join(work, "src", "architect", "model"))
+            f = os.path.join(work, "src", "architect", "model", name + ".java")
+            with open(f, "w", encoding="utf-8") as fh:
+                fh.write(src)
+            os.makedirs(os.path.join(work, "classes"))
+            r = subprocess.run([jdk_bin("javac"), "-nowarn", "--release", "8", "-Xlint:-options", "-cp",
+                                os.pathsep.join([oracle_dir, harness]), "-d", os.path.join(work, "classes"), f],
+                               capture_output=True, text=True, env=_env())
+            if r.returncode:
+                shutil.rmtree(work, ignore_errors=True)
+                raise hotspot.GateError("object maker does not compile:\n" + (r.stdout + r.stderr)[-3000:])
+            os.replace(work, out)
     return os.path.join(out, "classes"), "architect.model." + name
 
 

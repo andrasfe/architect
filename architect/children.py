@@ -65,10 +65,11 @@ def record(run, ins, tree, node, classes, only=None):
         d = os.path.join(run.cache, "children-input", canon.digest_obj([VERSION, cs])[:20])
         os.makedirs(d, exist_ok=True)
         cf = os.path.join(d, "cases.tsv")
-        if not os.path.exists(cf):
-            with open(cf + ".part", "w", encoding="utf-8", newline="\n") as f:
-                f.write("".join("\t".join(c) + "\n" for c in cs))
-            os.replace(cf + ".part", cf)
+        with canon.building(run.cache, cf):
+            if not os.path.exists(cf):
+                with open(cf + ".part", "w", encoding="utf-8", newline="\n") as f:
+                    f.write("".join("\t".join(c) + "\n" for c in cs))
+                os.replace(cf + ".part", cf)
         lines += ["M"] + recorder.record(run.cache, spec, [odir, classes, ins["jar"]], "architect.harness.Main",
                                          [cf, recorder.OUT, ocls])
     statics = {f"{c}.{m}" for c, v in ix.items() for m, x in v["methods"].items() if "static" in x["flags"]}

@@ -10,6 +10,7 @@ import struct
 import re
 import shutil
 import subprocess
+import tempfile
 import time
 import urllib.request
 import zipfile
@@ -72,7 +73,9 @@ def fetch(cache, item):
     path = os.path.join(cache, "inputs", item["sha256"][:16], os.path.basename(item["url"]))
     if not os.path.exists(path):
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        tmp = path + ".part"
+        # a name of its own: two runs that share a cache would write into each other's file
+        fd, tmp = tempfile.mkstemp(prefix=os.path.basename(path) + ".part", dir=os.path.dirname(path))
+        os.close(fd)
         urls = [item["url"]]
         if item["url"].startswith("https://repo1.maven.org/maven2/"):
             # the same bytes from Maven Central's mirror (repo1 rate-limits some networks); the
@@ -86,6 +89,7 @@ def fetch(cache, item):
                 break
             except OSError as e:
                 if attempt == 4:
+                    os.remove(tmp)
                     raise
                 time.sleep(_retry_delay(e, attempt))
         os.replace(tmp, path)
@@ -98,11 +102,17 @@ def fetch(cache, item):
 def unpack(cache, jar):
     d = os.path.join(cache, "unpacked", canon.sha256_file(jar)[:16])
     if not os.path.isdir(d):
-        tmp = d + ".part"
-        shutil.rmtree(tmp, ignore_errors=True)
-        with zipfile.ZipFile(jar) as z:
-            z.extractall(tmp)
-        os.replace(tmp, d)
+        os.makedirs(os.path.dirname(d), exist_ok=True)
+        tmp = tempfile.mkdtemp(prefix=os.path.basename(d) + ".part", dir=os.path.dirname(d))      # never shared: see fetch
+        try:
+            with zipfile.ZipFile(jar) as z:
+                z.extractall(tmp)
+            os.rename(tmp, d)
+        except OSError:
+            if not os.path.isdir(d):        # else another process unpacked it first
+                raise
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
     return d
 
 
@@ -112,13 +122,14 @@ def compile_harness(cache):
     out = os.path.join(cache, "harness")
     srcs = sorted(os.path.join(dp, f) for dp, _, fs in os.walk(HARNESS_SRC) for f in fs if f.endswith(".java"))
     stamp = canon.digest_obj([canon.sha256_file(s) for s in srcs] + [java_version()])
-    if canon.load(os.path.join(out, ".stamp.json"), {}).get("digest") != stamp:
-        shutil.rmtree(out, ignore_errors=True)
-        os.makedirs(out)
-        rc, log = _run(["javac", "-nowarn", "-encoding", "UTF-8", "-d", out] + srcs)
-        if rc:
-            raise GateError("harness does not compile:\n" + log)
-        canon.dump(os.path.join(out, ".stamp.json"), {"digest": stamp})
+    with canon.building(cache, out):
+        if canon.load(os.path.join(out, ".stamp.json"), {}).get("digest") != stamp:
+            shutil.rmtree(out, ignore_errors=True)
+            os.makedirs(out)
+            rc, log = _run(["javac", "-nowarn", "-encoding", "UTF-8", "-d", out] + srcs)
+            if rc:
+                raise GateError("harness does not compile:\n" + log)
+            canon.dump(os.path.join(out, ".stamp.json"), {"digest": stamp})
     return out
 
 
@@ -170,31 +181,32 @@ def compile_hybrid(cache, base_jar, sources_dir, plan):
     key = canon.digest_obj(ins)[:20]
     out = os.path.join(cache, "hybrids", key)
     classes = os.path.join(out, "classes")
-    if not os.path.isdir(classes):
-        work = f"{out}.part{os.getpid()}"      # one per process: concurrent builds never share it
-        shutil.rmtree(work, ignore_errors=True)
-        os.makedirs(os.path.join(work, "classes"))
-        srcs = list(plan["sources"])
-        for cls, methods in sorted(plan["rewrites"].items()):
-            with open(srcs_of[cls], encoding="utf-8") as f:
-                text = rewrite_methods(f.read(), methods)
-            dst = os.path.join(work, "src", cls.replace(".", "/") + ".java")
-            os.makedirs(os.path.dirname(dst), exist_ok=True)
-            with open(dst, "w", encoding="utf-8") as f:
-                f.write(text)
-            srcs.append(dst)
-        if srcs:
-            rc, log = _run(["javac", "-nowarn", "-encoding", "UTF-8", "--release", "8", "-Xlint:-options",
-                            "-cp", base_jar, "-d", os.path.join(work, "classes")] + sorted(srcs))
-            if rc:
-                shutil.rmtree(work, ignore_errors=True)
-                raise GateError("hybrid does not compile:\n" + log[-4000:])
-        try:
-            os.replace(work, out)
-        except OSError:
-            if not os.path.isdir(classes):
-                raise
-            shutil.rmtree(work, ignore_errors=True)    # another process finished the same build first
+    with canon.building(cache, classes):
+        if not os.path.isdir(classes):
+            work = f"{out}.part{os.getpid()}"      # one per process: concurrent builds never share it
+            shutil.rmtree(work, ignore_errors=True)
+            os.makedirs(os.path.join(work, "classes"))
+            srcs = list(plan["sources"])
+            for cls, methods in sorted(plan["rewrites"].items()):
+                with open(srcs_of[cls], encoding="utf-8") as f:
+                    text = rewrite_methods(f.read(), methods)
+                dst = os.path.join(work, "src", cls.replace(".", "/") + ".java")
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                with open(dst, "w", encoding="utf-8") as f:
+                    f.write(text)
+                srcs.append(dst)
+            if srcs:
+                rc, log = _run(["javac", "-nowarn", "-encoding", "UTF-8", "--release", "8", "-Xlint:-options",
+                                "-cp", base_jar, "-d", os.path.join(work, "classes")] + sorted(srcs))
+                if rc:
+                    shutil.rmtree(work, ignore_errors=True)
+                    raise GateError("hybrid does not compile:\n" + log[-4000:])
+            try:
+                os.replace(work, out)
+            except OSError:
+                if not os.path.isdir(classes):
+                    raise
+                shutil.rmtree(work, ignore_errors=True)    # another process finished the same build first
     hashes = {}
     for dp, _, fs in os.walk(classes):
         for f in fs:
@@ -210,16 +222,17 @@ def compile_oracles(cache, oracle_srcs, classpath):
     classpath = [compile_harness(cache)] + list(classpath)
     key = canon.digest_obj([canon.sha256_file(s) for s in oracle_srcs] + classpath)[:20]
     out = os.path.join(cache, "oracles", key)
-    if not os.path.isdir(out):
-        work = out + ".part"
-        shutil.rmtree(work, ignore_errors=True)
-        os.makedirs(work)
-        rc, log = _run(["javac", "-nowarn", "-encoding", "UTF-8", "-cp", os.pathsep.join(classpath), "-d", work]
-                       + sorted(oracle_srcs))
-        if rc:
+    with canon.building(cache, out):
+        if not os.path.isdir(out):
+            work = out + ".part"
             shutil.rmtree(work, ignore_errors=True)
-            raise GateError("oracle does not compile:\n" + log[-4000:])
-        os.replace(work, out)
+            os.makedirs(work)
+            rc, log = _run(["javac", "-nowarn", "-encoding", "UTF-8", "-cp", os.pathsep.join(classpath), "-d", work]
+                           + sorted(oracle_srcs))
+            if rc:
+                shutil.rmtree(work, ignore_errors=True)
+                raise GateError("oracle does not compile:\n" + log[-4000:])
+            os.replace(work, out)
     return out
 
 
@@ -543,16 +556,17 @@ def compile_alone(cache, base_jar, classpath, sources):
     produce, so a gate can see every class a node really adds, inner classes included."""
     key = canon.digest_obj([canon.sha256_file(s) for s in sorted(sources)] + list(classpath) + [java_version()])[:20]
     out = os.path.join(cache, "alone", key)
-    if not os.path.isdir(out):
-        work = out + ".part"
-        shutil.rmtree(work, ignore_errors=True)
-        os.makedirs(work)
-        rc, log = _run(["javac", "-nowarn", "-encoding", "UTF-8", "--release", "8", "-Xlint:-options",
-                        "-cp", os.pathsep.join(list(classpath) + [base_jar]), "-d", work] + sorted(sources))
-        if rc:
+    with canon.building(cache, out):
+        if not os.path.isdir(out):
+            work = out + ".part"
             shutil.rmtree(work, ignore_errors=True)
-            raise GateError("does not compile on its own:\n" + log[-4000:])
-        os.replace(work, out)
+            os.makedirs(work)
+            rc, log = _run(["javac", "-nowarn", "-encoding", "UTF-8", "--release", "8", "-Xlint:-options",
+                            "-cp", os.pathsep.join(list(classpath) + [base_jar]), "-d", work] + sorted(sources))
+            if rc:
+                shutil.rmtree(work, ignore_errors=True)
+                raise GateError("does not compile on its own:\n" + log[-4000:])
+            os.replace(work, out)
     names = []
     for dp, _, fs in os.walk(out):
         for f in fs:
@@ -665,11 +679,12 @@ def scripts_file(cache, cases, extra=None):
         lines += [x for x in canon.read_lines(extra) if x]
     text = "".join(x + "\n" for x in lines)
     path = os.path.join(cache, "scripts", canon.digest_obj(text)[:20] + ".tsv")
-    if not os.path.exists(path):
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path + ".part", "w", encoding="utf-8", newline="\n") as f:
-            f.write(text)
-        os.replace(path + ".part", path)
+    with canon.building(cache, path):
+        if not os.path.exists(path):
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path + ".part", "w", encoding="utf-8", newline="\n") as f:
+                f.write(text)
+            os.replace(path + ".part", path)
     return path
 
 
@@ -738,25 +753,26 @@ def run_cases(cache, classpath, cases, oracle_class=None, tag="run", observers=(
     d = os.path.join(cache, "runs", f"{tag}-{key}")
     os.makedirs(d, exist_ok=True)
     cf, of = os.path.join(d, "cases.tsv"), os.path.join(d, "out.tsv")
-    if not os.path.exists(of):
-        with open(cf, "w", encoding="utf-8") as f:
-            for c in cases:
-                f.write("\t".join(c) + "\n")
-        cp = os.pathsep.join([harness] + classpath)
-        obs = []
-        if observers:
-            obf = os.path.join(d, "observers.txt")
-            with open(obf, "w", encoding="utf-8") as f:
-                f.write("\n".join(observers) + "\n")
-            obs = [f"-Darchitect.observers={obf}"]
-        if scripts:
-            obs.append(f"-Darchitect.scripts={scripts}")
-        rc, log = _run(["java", "-Xss8m", "-XX:-OmitStackTraceInFastThrow"] + obs + ["-cp", cp, "architect.harness.Main",
-                        cf, of + ".part", oracle_class or "-"])
-        if rc not in (0, 3):
-            init = re.search(r'^Exception in thread "main" java\.lang\.ExceptionInInitializerError\b', log, re.M)
-            raise (InitError if init else GateError)("harness failed:\n" + log[-4000:])
-        os.replace(of + ".part", of)
+    with canon.building(cache, of):
+        if not os.path.exists(of):
+            with open(cf, "w", encoding="utf-8") as f:
+                for c in cases:
+                    f.write("\t".join(c) + "\n")
+            cp = os.pathsep.join([harness] + classpath)
+            obs = []
+            if observers:
+                obf = os.path.join(d, "observers.txt")
+                with open(obf, "w", encoding="utf-8") as f:
+                    f.write("\n".join(observers) + "\n")
+                obs = [f"-Darchitect.observers={obf}"]
+            if scripts:
+                obs.append(f"-Darchitect.scripts={scripts}")
+            rc, log = _run(["java", "-Xss8m", "-XX:-OmitStackTraceInFastThrow"] + obs + ["-cp", cp, "architect.harness.Main",
+                            cf, of + ".part", oracle_class or "-"])
+            if rc not in (0, 3):
+                init = re.search(r'^Exception in thread "main" java\.lang\.ExceptionInInitializerError\b', log, re.M)
+                raise (InitError if init else GateError)("harness failed:\n" + log[-4000:])
+            os.replace(of + ".part", of)
     res = {}
     for line in canon.read_lines(of):
         f = line.rstrip("\n").split("\t")
@@ -844,27 +860,28 @@ def trace(cache, classpath, case, targets, oracle_class=None):
     d = os.path.join(cache, "traces", key)
     os.makedirs(d, exist_ok=True)
     of = os.path.join(d, "calls.tsv")
-    if not os.path.exists(of):
-        cf, tf = os.path.join(d, "case.tsv"), os.path.join(d, "targets.tsv")
-        with open(cf, "w", encoding="utf-8") as f:
-            f.write("\t".join(case) + "\n")
-        with open(tf, "w", encoding="utf-8") as f:
-            for t in targets:
-                f.write("\t".join(t) + "\n")
-        cp = os.pathsep.join([harness] + list(classpath))
-        try:
-            sf = scripts_file(cache, [case])
-            rc, log = _run(["java"] + ([f"-Darchitect.scripts={sf}"] if sf else []) + ["-cp", harness, "architect.harness.Trace", cf, tf, of + ".part", cp]
-                           + ([oracle_class] if oracle_class else []), timeout=TRACE_TIMEOUT_S + 60)
-        except subprocess.TimeoutExpired:
-            raise GateError(f"the traced call did not finish within {TRACE_TIMEOUT_S} s")
-        if rc:
-            raise GateError("tracer failed:\n" + log[-4000:])
-        ran = canon.read_text(of + ".part.run").split("\t") if os.path.exists(of + ".part.run") else []
-        if len(ran) < 2 or ran[1] == "D":       # a trace is kept only if the call ran to its end
-            raise GateError("the traced call did not run to its end (" +
-                            ("it did not terminate" if len(ran) >= 2 else "the harness stopped on it") + ")")
-        os.replace(of + ".part", of)
+    with canon.building(cache, of):
+        if not os.path.exists(of):
+            cf, tf = os.path.join(d, "case.tsv"), os.path.join(d, "targets.tsv")
+            with open(cf, "w", encoding="utf-8") as f:
+                f.write("\t".join(case) + "\n")
+            with open(tf, "w", encoding="utf-8") as f:
+                for t in targets:
+                    f.write("\t".join(t) + "\n")
+            cp = os.pathsep.join([harness] + list(classpath))
+            try:
+                sf = scripts_file(cache, [case])
+                rc, log = _run(["java"] + ([f"-Darchitect.scripts={sf}"] if sf else []) + ["-cp", harness, "architect.harness.Trace", cf, tf, of + ".part", cp]
+                               + ([oracle_class] if oracle_class else []), timeout=TRACE_TIMEOUT_S + 60)
+            except subprocess.TimeoutExpired:
+                raise GateError(f"the traced call did not finish within {TRACE_TIMEOUT_S} s")
+            if rc:
+                raise GateError("tracer failed:\n" + log[-4000:])
+            ran = canon.read_text(of + ".part.run").split("\t") if os.path.exists(of + ".part.run") else []
+            if len(ran) < 2 or ran[1] == "D":       # a trace is kept only if the call ran to its end
+                raise GateError("the traced call did not run to its end (" +
+                                ("it did not terminate" if len(ran) >= 2 else "the harness stopped on it") + ")")
+            os.replace(of + ".part", of)
     calls = []
     for line in canon.read_lines(of):
         f = line.split("\t")
