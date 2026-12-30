@@ -1,0 +1,64 @@
+{
+ "library": "commons-cli",
+ "original": "1.4",
+ "later": "1.9.0",
+ "tasks": [
+  {
+   "id": "partial-matching",
+   "issue": "CLI-217",
+   "since": "1.5.0",
+   "about": "DefaultParser",
+   "test": "PartialMatchingTest",
+   "task": "`DefaultParser` accepts an unambiguous beginning of a long option: `--out` is taken for `--output`. Some programs do not want that. Add a public constructor `DefaultParser(boolean allowPartialMatching)`. With `false`, a long option is only recognised by its full name, with or without `=value` behind it, and a shortened one is treated like any other unknown option. With `true`, and with the constructor without arguments, everything stays as it is."
+  },
+  {
+   "id": "ask-by-option",
+   "issue": "CLI-271",
+   "since": "1.5.0",
+   "about": "CommandLine",
+   "test": "AskByOptionTest",
+   "task": "A program that keeps its `Option` objects has to pass their names to `CommandLine`. Let it pass the `Option` itself. Add public overloads that take an `Option` where a name is taken today: `hasOption(Option)`, `getOptionValue(Option)`, `getOptionValue(Option, String defaultValue)`, `getOptionValues(Option)`, `getOptionProperties(Option)` and `getParsedOptionValue(Option)`. Each gives what the method with the option's name gives, also for an option that was not on the command line or is `null`."
+  },
+  {
+   "id": "keep-quotes",
+   "issue": "CLI-254",
+   "since": "1.5.0",
+   "about": "DefaultParser",
+   "test": "KeepQuotesTest",
+   "task": "`DefaultParser` removes a pair of double quotes around an option's value in some ways of writing it and keeps it in others: `-o \"x\"` loses them, `-o=\"x\"` does not. Let the program decide. Add a public static method `DefaultParser.builder()` that returns a public static nested class `DefaultParser.Builder` with `setStripLeadingAndTrailingQuotes(Boolean)`, which returns the builder, and `build()`, which returns the parser. With `false` no value ever loses its quotes, with `true` every value loses one pair however it is written, and when it is not set, or `null`, everything stays as it is."
+  },
+  {
+   "id": "add-all-options",
+   "issue": "CLI-324",
+   "since": "1.7.0",
+   "about": "Options",
+   "test": "AddAllOptionsTest",
+   "task": "Programs share sets of options. Add a public method `Options addOptions(Options options)` to `Options` that adds everything the given object holds, its options and its option groups, and returns the object it was called on. An option from a group is still in its group afterwards, and a required group is still required. If an option with the same key is there already, it throws an `IllegalArgumentException`."
+  },
+  {
+   "id": "deprecated-options",
+   "issue": "CLI-329",
+   "since": "1.7.0",
+   "about": "Option, DefaultParser, CommandLine",
+   "test": "DeprecatedOptionsTest",
+   "task": "A program wants to say that one of its options is deprecated and to learn when a user still uses it. Add `deprecated()` to `Option.Builder` (it returns the builder) and `boolean isDeprecated()` to `Option`. Add a public static method `DefaultParser.builder()` that returns a public static nested class `DefaultParser.Builder` with `setDeprecatedHandler(java.util.function.Consumer<Option>)`, which returns the builder, and `build()`, which returns the parser. When the program asks the `CommandLine` such a parser made about a deprecated option that was on the command line, with `hasOption`, `getOptionValue` or `getOptionValues`, by its short or its long name, the handler gets that option. It is not called for options that are not deprecated or were not used. Without a handler, one line that contains the option's name is printed to `System.out` instead. The library is now compiled for Java 8."
+  },
+  {
+   "id": "all-properties",
+   "issue": "CLI-325",
+   "since": "1.7.0",
+   "about": "CommandLine",
+   "test": "AllPropertiesTest",
+   "task": "`CommandLine.getOptionProperties(String)` reads only the first key and value of each time an option is written. With an option that takes any number of arguments and has a value separator, `-D a=1 b=2 c=3` gives only `a`. Make it return all of them. A last key without a value gets `true`, as a single key does today."
+  },
+  {
+   "id": "blank-header",
+   "issue": "CLI-287",
+   "since": "1.5.0",
+   "about": "HelpFormatter",
+   "test": "BlankHeaderTest",
+   "task": "`HelpFormatter.printHelp` leaves out a header or footer that holds only white space, so a program cannot put an empty line before or after the options. Print such a header or footer. One that is `null` or the empty string is still left out."
+  }
+ ],
+ "later_sha256": "d551046d6abf01a6cd27cacb607b320daa90ade1b7a6e96ea98d142b18d9170e"
+}

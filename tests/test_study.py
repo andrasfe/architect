@@ -1,10 +1,17 @@
-"""The statistics of validation/study1 on made-up data whose answer is known."""
+"""The statistics of validation/study1 and measurements/change-cost on made-up data whose answer is known."""
+import contextlib
+import io
+import json
 import os
 import random
+import shutil
 import sys
+import tempfile
 import unittest
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "validation", "study1"))
+for _d in (("validation", "study1"), ("measurements", "change-cost")):
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), *_d))
+import change_cost  # noqa: E402
 import study  # noqa: E402
 
 
@@ -67,6 +74,46 @@ class Statistics(unittest.TestCase):
         self.assertEqual(study.pair(vs, lambda v: v != "2.0"), ("1.2", "1.10"))
         with self.assertRaises(study.LeftOut):
             study.pair(vs, lambda v: v == "1.9")
+
+
+class ChangeCost(unittest.TestCase):
+    """measurements/change-cost: the material holds without any agent, and the table follows from the results."""
+
+    @staticmethod
+    def results(**ratio):
+        rnd, out = random.Random(5), []
+        for v in change_cost.VERSIONS:
+            for i, t in enumerate(change_cost.TASKS):
+                for r in range(3):
+                    cost = (0.2 + 0.1 * i) * ratio.get(v, 1) * rnd.uniform(0.95, 1.05)
+                    out.append({"version": v, "task": t, "rep": r, "solved": True, "cost": cost, "output_tokens": 1000 * cost, "turns": 5,
+                                "minutes": 1, "main_files": 1, "main_lines": 10})
+        return out
+
+    def analyse(self, rows):
+        with tempfile.NamedTemporaryFile("w", suffix=".jsonl") as f:
+            f.write("".join(json.dumps(r) + "\n" for r in rows))
+            f.flush()
+            return change_cost.analyse(f.name)
+
+    def test_what_follows_is_what_the_protocol_says(self):
+        a = self.analyse(self.results(scrambled=1.6, architect=0.7))
+        c = a["compared"]["architect / original"]["cost"]
+        self.assertAlmostEqual(c["ratio"], 0.7, delta=0.05)
+        self.assertEqual((c["tasks"], c["p"]), (7, round(2 / 2 ** 7, 4)))
+        self.assertIn("costs less in the re-design", a["decision"])
+        self.assertIn("costs more in the re-design", self.analyse(self.results(scrambled=1.6, architect=1.5))["decision"])
+        # a control the measure does not see leaves nothing to say, however good the re-design looks
+        self.assertIn("nothing follows", self.analyse(self.results(scrambled=0.6, architect=0.7))["decision"])
+        self.assertEqual(self.analyse(self.results(scrambled=1.6)[:-3])["decision"], "incomplete")
+
+    def test_the_material_holds(self):
+        d = tempfile.mkdtemp(prefix="architect-change-cost-")
+        self.addCleanup(shutil.rmtree, d, True)
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            change_cost.prepare(d)
+            ok = change_cost.check(d)
+        self.assertTrue(ok, out.getvalue())
 
 
 if __name__ == "__main__":
