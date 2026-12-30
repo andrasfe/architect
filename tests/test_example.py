@@ -10,7 +10,7 @@ import sys
 import tempfile
 import unittest
 
-from architect import canon, cli, explain, hotspot, machine, verify
+from architect import canon, cli, explain, hotspot, machine, plans, verify
 from architect.state import Run
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -89,6 +89,22 @@ def without_cases(path, sig):
 def git(d, *a):
     return subprocess.run(["git", "-C", d, "-c", "user.name=t", "-c", "user.email=t@example.invalid",
                            "-c", "commit.gpgsign=false", *a], check=True, capture_output=True, text=True).stdout
+
+
+def some_plans(**chosen):
+    """Three plans; the scripted judge of test_design puts `big`, which gets `chosen` too, first."""
+    idea = "The original keeps the rule in two places and mixes reading with writing, so " + "each change touches both " * 4
+    return {n: dict({"idea": idea, "classes": {f"p.{n}{i}": "does one thing" for i in range(k)}}, **(chosen if n == "big" else {}))
+            for n, k in (("small", 1), ("mid", 2), ("big", 3))}
+
+
+def compared(ps, orders):
+    """A record of a comparison with these orders."""
+    changes = {"changes": [{"id": "X1", "change": "c", "why": "w"}]}
+    judges = [{"letters": plans.letters(ps, i), "order": o, "why": "w", "plans": {n: {"strongest": "s", "weakest": "w", "touches": {"X1": []}} for n in ps}}
+              for i, o in enumerate(orders)]
+    return {"version": plans.VERSION, "changes": machine.canon.digest_obj(changes)[:16], "plans": ps, "judges": judges, "models": ["m"] * 3,
+            "choice": plans.choose(sorted(ps), orders)}, changes
 
 
 class Example(unittest.TestCase):
@@ -499,6 +515,12 @@ class TargetDesign(unittest.TestCase):
             machine.adopt_target(run, bad)
         t1 = os.path.join(self.tmp, "t1.json")
         write(t1, json.dumps({"_doc": "a budget no design can meet", "budgets": {"live_cc": 0}, "rounds": 4}))
+        with self.assertRaises(machine.Rejected) as x:     # a design is chosen among several first (§18.14)
+            machine.adopt_target(run, t1)
+        self.assertIn("no design is chosen yet", str(x.exception))
+        rec, changes = compared(some_plans(), [["big", "mid", "small"]] * 3)
+        machine.record_changes(run, changes)
+        machine.record_plans(run, rec)
         r = machine.adopt_target(run, t1)
         self.assertEqual(r["file"], "targets/T1.json")
         a = machine.decide(run)

@@ -45,8 +45,9 @@ raises grades in place; it never lowers one. Set it up with `scripts/setup-jvm2l
 while you iterate. `architect scan <node>` lists the concerns in the old code under a node
 (shared state, reflection, effects, network) that a split has to account for.
 `architect explain <node>` locates the contract an end-to-end failure points to.
+`architect plans` compares three to five designs on paper right after the harvest and chooses one (DESIGN.md §18.14, AGENTS.md).
 `architect target FILE` adopts the run's target design (modules, budgets; DESIGN.md §17): write
-one right after the harvest. From then on gate **target** holds every step to it, and the run is
+one for the chosen plan. From then on gate **target** holds every step to it, and the run is
 done only when its goals are met. `architect audit` shows every goal; `architect candidates <node>`
 computes what a split of a node is chosen from (entry clusters, shared code and state, clones).
 Once `done`, `architect assemble OUT` writes the clean standalone tree and `architect check-tree OUT`
@@ -69,7 +70,7 @@ the same rules (and, in runs begun before the third edition of the rules, DESIGN
 ## Rules
 
 * Write only under `nodes/<id>/work/` of the node you are working on. Everything else in a
-  run directory is state (`*.lock`, `budget.json`, `lessons/`, `hybrids/`, `reviews/`, `runlog.jsonl`,
+  run directory is state (`*.lock`, `budget.json`, `lessons/`, `hybrids/`, `plans/`, `reviews/`, `runlog.jsonl`,
   `nodes/*/records/`, frozen `nodes/*/{contract,glue,impl,leaf}/`) or a setup file
   (`run.json`, `boundary.json`, `downgrades.json`, `harvest/` once `roots.lock` exists). A hook blocks edits to
   them, and CI (`architect status --check`) rejects any change that did not come through

@@ -149,10 +149,32 @@ Start a wave with `architect scaffold DIR --classes C1,C2 --name W<n> --root <ne
 <next E>`. It writes the entries, types, exceptions, Javadoc evidence and root skeletons; you
 write the statements, oracle and cases (hints per entry in `scaffold.json`).
 
+## plans: choose the design before you build it (`architect plans`, DESIGN.md §18.14)
+
+A run's first target needs a design that was chosen among several. Right after the harvest:
+
+1. `architect plans` puts likely later changes on file (the owner's from `run.json`, or six that a fresh reader of the original writes).
+2. Write three to five plans, one JSON file each, outside the run directory:
+
+```json
+{
+  "idea": "what is wrong with the original's design and how this one cures it (20 words or more)",
+  "classes": {"org.x.Token": "reads one token against the options", "org.x.Help": "lays out help text"},
+  "modules": {"parse": {"classes": ["org.x.*Parser", "org.x.Token"]}},
+  "keep_old": ["org.x.OptionBuilder"]
+}
+```
+
+   `classes` names every class that is new or gets another job, with that job. `modules` and `keep_old` are optional and read as in the target. Make the plans really different: another place for the knowledge that is
+   written twice, another cut of the class with too many jobs, or no new layer at all. If you can start subagents, let each write one from the original alone, without seeing the others.
+3. `architect plans A.json B.json C.json` starts three fresh judges, who see letters instead of names, and chooses one by majority.
+4. Build that one whole. The target takes its `modules` and `keep_old` (leave them out and they are filled in). Do not merge in parts of the others. Read what the judges name as its weakest point.
+
+The same plans are never judged twice. If the chosen one cannot be built, add a new plan and compare all of them again, before you adopt a target. `architect audit` shows which of the plan's classes the code has; no goal counts it.
+
 ## target: the design the run must reach (`architect target FILE`, DESIGN.md §17)
 
-Write it once, right after the harvest, before the first split. It is where the design is
-decided. Everything in it is then checked by code.
+Write it once, after the plans, before the first split. It states the chosen design. Everything in it is then checked by code.
 
 ```json
 {
@@ -172,7 +194,7 @@ Unlisted budgets take their defaults: no worse than the original for `live_cc`, 
 unbound API, module violations, thin entries and free-heavy entries. `architect audit` shows each
 goal now. A later target may only be stricter.
 
-A new target is held to the fifth edition of the rules (`"rules": 5` and `"analyzer_share"`, written for you; DESIGN.md §18.9, §18.12, §18.13).
+A new target is held to the sixth edition of the rules (`"rules": 6` and `"analyzer_share"`, written for you; DESIGN.md §18.9, §18.12 to §18.14).
 There the analyzers and the panel decide what good design is, the original is the measure of the analyzers, and the re-design has to be much better
 than it. architect's own counts (complexity, method length, forwarders, clones, entry costs, cohesion,
 coupling) are shown but hold you to nothing unless you set a budget: do not bend a design to lower one. Behaviour, the published API,

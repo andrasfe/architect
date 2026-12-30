@@ -3187,12 +3187,7 @@ def record_review(run, rec):
         raise Rejected("review", probs)
     k = 1 + len(review.logged(run))
     rel = f"reviews/V{k}.json"
-    if getattr(run, "replaying", False):
-        if canon.digest_obj(canon.load(run.p(rel))) != canon.digest_obj(rec):
-            raise Rejected("review", f"{rel} is not the record that was logged")
-    else:
-        os.makedirs(run.p("reviews"), exist_ok=True)
-        canon.dump(run.p(rel), rec)
+    _put_record(run, rel, rec, "review")
     v = rec["verdict"]
     step = run.log({"cmd": "review", "file": rel, "digest": canon.digest_obj(rec)[:16], "tree": digest,
                     "accepted": v["accepted"]})
@@ -3275,6 +3270,119 @@ def spec_goals(run, ins, t, entries=None):
     return target.goals(target.spec_values(t, counts, _target_entries(run) if entries is None else entries)), counts
 
 
+def _may_plan(run):
+    """Plans are compared between the approval of the roots and the first target (§18.14)."""
+    _not_in_worktree(run)
+    ok, w = roots_approved(run)
+    if not ok:
+        raise Rejected("state", w)
+    if run.config.get("design_check") is False:
+        raise Rejected("state", "this run is not about good design (run.json: design_check): it needs no plans")
+    if any(e["cmd"] == "target" for e in run.log_entries()):
+        raise Rejected("state", "a target is adopted: the design was chosen before it")
+
+
+def ask_changes(run, model_name=None):
+    """`architect plans` without files (§18.14): put the likely later changes on file, once, before any plan is compared."""
+    from architect import plans
+    _may_plan(run)
+    if plans.changes_of(run):
+        raise Rejected("plans", f"{plans.FILE} is on file: the changes are fixed before the plans")
+    try:
+        return record_changes(run, plans.ask_changes(inputs(run)["sources"], run.config.get("changes"), model_name))
+    except review.ReviewError as e:
+        raise Rejected("plans", str(e))
+
+
+@_step
+def record_changes(run, rec):
+    from architect import plans
+    _may_plan(run)
+    if plans.changes_of(run):
+        raise Rejected("plans", f"{plans.FILE} is on file: the changes are fixed before the plans")
+    _put_record(run, plans.FILE, rec, "plans")
+    step = run.log({"cmd": "changes", "file": plans.FILE, "digest": canon.digest_obj(rec)[:16]})
+    return {"result": "changes", "file": plans.FILE, "step": step, "changes": rec["changes"]}
+
+
+def compare_plans(run, paths, model_name=None):
+    """`architect plans FILE...` (§18.14): three fresh judges put the plans in order; one is chosen."""
+    from architect import plans
+    _may_plan(run)
+    changes = plans.changes_of(run)
+    if changes is None:
+        raise Rejected("plans", "put the likely changes on file first: `architect plans` without files")
+    try:
+        ps = plans.load(paths)
+        _new_choice(run, ps)
+        ins = inputs(run)
+        rec = plans.compare(ins["sources"], changes, ps, ins["tests"], model_name)
+    except review.ReviewError as e:
+        raise Rejected("plans", str(e))
+    return record_plans(run, rec)
+
+
+def _new_choice(run, ps):
+    """A comparison may be repeated only with every plan of the one before and at least one more: the same
+    plans are not judged again until the answer pleases, and none that was compared drops out."""
+    from architect import plans
+    probs = plans.problems_of_set(ps)
+    if probs:
+        raise Rejected("plans", probs)
+    before = plans.logged(run)
+    if before:
+        old = {canon.digest_obj(p) for p in canon.load(run.p(before[-1]["file"]))["plans"].values()}
+        new = {canon.digest_obj(p) for p in ps.values()}
+        if not old < new:
+            raise Rejected("plans", f"{before[-1]['file']} chose among other plans: compare again only with all of them, "
+                                    "unchanged, and at least one new one")
+
+
+@_step
+def record_plans(run, rec):
+    """Put a comparison on file. Its choice must follow from its judges' orders."""
+    from architect import plans
+    _may_plan(run)
+    probs = plans.problems_of(rec, plans.changes_of(run), "the record")
+    if probs:
+        raise Rejected("plans", probs)
+    _new_choice(run, rec["plans"])
+    rel = f"plans/C{1 + len(plans.logged(run))}.json"
+    _put_record(run, rel, rec, "plans")
+    step = run.log({"cmd": "plans", "file": rel, "digest": canon.digest_obj(rec)[:16], "chosen": rec["choice"]["chosen"]})
+    return {"result": "compared", "file": rel, "step": step, **rec["choice"],
+            "judges": [{"order": j["order"], "why": j["why"]} for j in rec["judges"]],
+            "weakest": [j["plans"][rec["choice"]["chosen"]]["weakest"] for j in rec["judges"]]}
+
+
+def _put_record(run, rel, rec, gate):
+    """Write a record that later steps rest on; in a replay it is there already and must be the same."""
+    if getattr(run, "replaying", False):
+        if canon.digest_obj(canon.load(run.p(rel))) != canon.digest_obj(rec):
+            raise Rejected(gate, f"{rel} is not the record that was logged")
+    else:
+        os.makedirs(os.path.dirname(run.p(rel)), exist_ok=True)
+        canon.dump(run.p(rel), rec)
+
+
+def _planned(run, t_raw):
+    """From the sixth edition on (§18.14) a run's first target is that of the plan that was chosen: its modules and the
+    classes it leaves alone. What the target does not state is filled in."""
+    from architect import plans
+    if t_raw.get("rules", 1) < plans.EDITION or any(e["cmd"] == "target" for e in run.log_entries()):
+        return
+    got = plans.chosen(run)
+    if got is None:
+        raise Rejected("target", f"no design is chosen yet: write {plans.MIN} to {plans.MAX} plans that differ and compare them with "
+                                 "`architect plans` before the first target (AGENTS.md, \"plans\")")
+    name, plan, rel = got
+    for k, none in (("modules", {}), ("keep_old", [])):
+        want = plan.get(k, none)
+        if t_raw.setdefault(k, want) != want:
+            raise Rejected("target", f"{k}: not those of plan {name}, which {rel} chose. A plan is built whole and never merged with "
+                                     "another; if it cannot be built, add a plan and compare again")
+
+
 @_step
 def adopt_target(run, path):
     """`architect target FILE` (§17.1): check a target design, fill in its defaults, and adopt
@@ -3320,6 +3428,7 @@ def adopt_target(run, path):
         elif t_raw.get("analyzer_share") is not None and rules < baseline.EDITION:
             raise Rejected("target", "analyzer_share: a share of the original's findings needs the original as the measure, "
                                      f"which the fourth edition of the rules brought; this run is held to edition {rules}")
+    _planned(run, t_raw)
     t = target.normalized(t_raw)
     # the target adopted before this one, from the log (in a replay the file this step adopts
     # is already in the directory)
@@ -3558,7 +3667,20 @@ def audit(run):
             "measures": {"original": {**target.quality.summary(ms["orig"]), **(ms["structure"] or {}).get("orig", {})},
                          "now": {**target.quality.summary(ms["now"]), **(ms["structure"] or {}).get("now", {})}}
             if ms else None,
+            "plan": _plan_kept(run, ins, tree, t) if classes else None,
             "pointers": _pointers(run, ins, tree, t) if classes and t.get("design_check") else []}
+
+
+def _plan_kept(run, ins, tree, t):
+    """Which classes of the chosen plan the code has (§18.14): shown, held to nothing."""
+    from architect import assemble, plans
+    got = plans.chosen(run)
+    if got is None or not t.get("design_check"):
+        return None
+    src = os.path.join(clean_tree(run, ins, tree, t)[0], assemble.SRC)
+    have = {os.path.relpath(os.path.join(d, f), src)[:-5].replace(os.sep, ".") for d, _, fs in os.walk(src) for f in fs if f.endswith(".java")}
+    names = sorted(got[1]["classes"])
+    return {"plan": got[0], "file": got[2], "classes": len(names), "missing": [n for n in names if n not in have]}
 
 
 def _pointers(run, ins, tree, t):

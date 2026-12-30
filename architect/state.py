@@ -11,6 +11,7 @@
     nodes/<id>/       frozen contract, glue, implementation, proposals and their check results
     hybrids/<k>.json  the class set of hybrid k and the result of every gate on it
     targets/T<k>.json the target designs adopted, in order (target.py; only ever stricter)
+    plans/            likely changes, and the plans compared before the first target (plans.py)
     reviews/V<k>.json what the design panels answered, in order (review.py)
     runlog.jsonl      append-only log of every step
     .cache/           downloads and build products (not committed; reproducible)

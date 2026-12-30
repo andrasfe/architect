@@ -94,6 +94,8 @@ Under 5 (DESIGN.md §18.13) the re-design has to be much better than the origina
   `analyzer_share` is 0.25 unless the run's run.json states another; a target may only state a smaller one. Left is,
   per rule, what it finds now up to what it finds in the original, excepted or not; no single step is held to it,
   `done` is.
+Under 6 (DESIGN.md §18.14) the design is chosen before it is built: a first target states the `modules` and `keep_old`
+  of the plan that three judges preferred among several (plans.py).
 
 What the driving agent decides is the design: the modules, which classes stay old on
 purpose, what may be dropped from the API, and budgets stricter than the defaults. Those
@@ -125,7 +127,7 @@ DEFAULTS = {"live_cc": "original", "max_cc": "original", "classes": None, "forwa
             "lcom4_over_1": "original", "old_live_cc": 0, "entries_costlier": 0, "api_removed": 0, "hooks_bypassed": 0,
             "api_unbound": 0, "modules": 0, "thin_entries": 0, "free_heavy": 0, "analyzer_findings": 0, "design_panel": 0,
             **{k: "original" for k in STRUCTURE_GOALS + GRAPH_GOALS}}
-RULES = 5                      # the edition a new target with design_check is held to (§18.7, §18.9, §18.12, §18.13)
+RULES = 6                      # the edition a new target with design_check is held to (§18.7, §18.9, §18.12 to §18.14)
 JUDGED = ("lcom4_over_1",) + GRAPH_GOALS          # from edition 2 on the panel judges these: no budget by default
 # from edition 3 on no count of architect's own stands for good design: the analyzers and the panel decide
 COUNTS = JUDGED + ("live_cc", "max_cc", "forwarders", "clone_groups", "entries_costlier") + STRUCTURE_GOALS

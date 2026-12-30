@@ -47,7 +47,8 @@ def _human_action(a):
             if len(a.get("open", [])) > 1 else ""
         return (f"next: a creative step at {a['node']} (legal now: {', '.join(a['open'])}).\n"
                 f"  write {a['workdir']}proposal.json and its files, then `architect submit {a['node']} propose` "
-                f"(a split) or `architect submit {a['node']} implement` (a leaf). See AGENTS.md." + par)
+                f"(a split) or `architect submit {a['node']} implement` (a leaf). See AGENTS.md." + par
+                + (f"\n  first: {a['first']}" if "first" in a else ""))
     if act == "await-human":
         return f"waiting for a human: {a['why']}\n  {a['how']}"
     if act == "replay":
@@ -87,6 +88,9 @@ def _human_action(a):
 
 def cmd_next(run, args):
     a = machine.decide(run)
+    if a["action"] == "work" and run.config.get("design_check") is not False and not any(
+            e["cmd"] in ("target", "freeze", "leaf") for e in run.log_entries()):
+        a["first"] = "no design is chosen yet: compare plans (`architect plans`), then adopt the target (AGENTS.md)"
     code = machine.EXIT[{"work": "await-proposal"}.get(a["action"], a["action"]) if a["action"] in
                         ("work", "await-human", "budget", "done", "error", "improve", "plateau", "review") else "ok"]
     return _out(args, a, _human_action(a), code)
@@ -326,6 +330,21 @@ def cmd_target(run, args):
                                                      "not held to its spec goals)" if r["inherited_roots"] else ""), 0)
 
 
+def cmd_plans(run, args):
+    """§18.14: the likely changes (no files), or the comparison of several plans; one is chosen."""
+    if not args.files:
+        r = machine.ask_changes(run, args.model)
+        _commit(run, args, "architect: likely changes")
+        return _out(args, r, f"wrote {r['file']}: a design is judged by what these would touch" +
+                    "".join(f"\n  {c['id']}: {c['change']}" for c in r["changes"]), 0)
+    r = machine.compare_plans(run, [os.path.abspath(f) for f in args.files], args.model)
+    _commit(run, args, f"architect: plan {r['chosen']} chosen")
+    return _out(args, r, f"chosen: {r['chosen']} ({'all' if r['unanimous'] else 'not all'} {len(r['judges'])} judges put it first); {r['file']}" +
+                "".join(f"\n  {' > '.join(j['order'])}: {j['why']}" for j in r["judges"]) +
+                "\nits weakest point, by each judge:" + "".join(f"\n  {w}" for w in r["weakest"]) +
+                "\nBuild it whole: the first target takes its modules and keep_old from it.", 0)
+
+
 def cmd_review(run, args):
     """§18.2: the panel of three reviewers on the finished design."""
     if args.list:
@@ -381,6 +400,9 @@ def cmd_audit(run, args):
         if not g["met"] and g["detail"]:
             lines += ["", f"{g['goal']}:"] + [f"- {x}" for x in g["detail"][:10]] + \
                 ([f"- ... and {g['more']} more"] if g["more"] else [])
+    if a["plan"]:
+        lines += ["", f"plan {a['plan']['plan']} ({a['plan']['file']}): the code has {a['plan']['classes'] - len(a['plan']['missing'])} of its "
+                      f"{a['plan']['classes']} classes" + (f"; not {', '.join(a['plan']['missing'][:10])}" if a["plan"]["missing"] else "")]
     if a["pointers"]:
         lines += ["", f"design pointers ({len(a['pointers'])}; questions, no goal counts them):"] + \
             [f"- {x['key']} (line {x['line']})" for x in a["pointers"][:20]] + \
@@ -681,6 +703,10 @@ def main(argv=None):
     s.add_argument("--goal", help="§17.3: a round of improvement toward this unmet goal of the target (target's rounds)")
     s = sub.add_parser("target", help="§17.1: adopt a target design (modules, budgets, exceptions); only ever stricter")
     s.add_argument("file")
+    s = sub.add_parser("plans", help="§18.14: before the first target: without files, put the likely later changes on file; with "
+                                     "3 to 5 plan files, let three fresh judges choose one (needs `claude` or $ARCHITECT_REVIEWER)")
+    s.add_argument("files", nargs="*", metavar="PLAN.json")
+    s.add_argument("--model", help="the model the judges use (default: the reviewer's own)")
     s = sub.add_parser("review", help="§18.2: hold the design panel on the finished tree: three fresh reviewers score it, "
                                       "three more vote on blocking findings and exceptions (needs `claude` or $ARCHITECT_REVIEWER)")
     s.add_argument("--exceptions", metavar="FILE", help="JSON: every analyzer finding left -> why it cannot be fixed")
@@ -786,7 +812,7 @@ def main(argv=None):
                 "check": cmd_check, "submit": cmd_submit, "explain": cmd_explain, "climb": cmd_climb, "run": cmd_run,
                 "revisit": cmd_revisit, "grow": cmd_grow, "scan": cmd_scan, "assign": cmd_assign,
                 "capabilities": cmd_capabilities, "metrics": cmd_metrics, "evidence": cmd_evidence,
-                "target": cmd_target, "reopen": cmd_reopen, "review": cmd_review, "audit": cmd_audit,
+                "target": cmd_target, "plans": cmd_plans, "reopen": cmd_reopen, "review": cmd_review, "audit": cmd_audit,
                 "candidates": cmd_candidates, "assemble": cmd_assemble, "check-tree": cmd_check_tree, "adequacy": cmd_adequacy, "children": cmd_children, "scaffold": cmd_scaffold, "report": cmd_report, "tests": cmd_tests}[args.cmd](run, args)
     except machine.Rejected as e:
         return _out(args, {"result": "rejected", "gate": e.gate, "explanation": e.detail}, f"REJECTED by {e.gate}: {_short(e.detail, 3000)}", 20)

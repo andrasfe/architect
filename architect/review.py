@@ -187,23 +187,26 @@ def check_votes(a, ids):
         raise ReviewError(f"not a vote: {type(e).__name__} {e}")
 
 
+def seat(fill, prompt, schema, check, model):
+    """One fresh reviewer in its own directory, filled by `fill`: (what `check` makes of the answer, model name)."""
+    why = None
+    for _ in range(TRIES):
+        d = tempfile.mkdtemp(prefix="review-")
+        try:
+            fill(d)
+            a, name = _ask(d, prompt, schema, model)
+            return check(a), name
+        except ReviewError as e:
+            why = e
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+    raise ReviewError(f"no usable answer after {TRIES} tries: {why}")
+
+
 def _panel(fill, prompt, schema, check, model):
     """PANEL fresh reviewers side by side, each in its own directory filled by `fill`."""
-    def one(_):
-        why = None
-        for _ in range(TRIES):
-            d = tempfile.mkdtemp(prefix="review-")
-            try:
-                fill(d)
-                a, name = _ask(d, prompt, schema, model)
-                return check(a), name
-            except ReviewError as e:
-                why = e
-            finally:
-                shutil.rmtree(d, ignore_errors=True)
-        raise ReviewError(f"no usable answer after {TRIES} tries: {why}")
     with concurrent.futures.ThreadPoolExecutor(PANEL) as ex:
-        return list(ex.map(one, range(PANEL)))
+        return list(ex.map(lambda _: seat(fill, prompt, schema, check, model), range(PANEL)))
 
 
 # ---------------------------------------------------------------- the panel

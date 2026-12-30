@@ -22,7 +22,7 @@ import shutil
 import subprocess
 import tempfile
 
-from architect import canon, gates, grades, journal, jvm2lean, machine, review
+from architect import canon, gates, grades, journal, jvm2lean, machine, plans, review
 from architect.state import Run
 
 STATE = ("roots.lock", "tree.lock", "grades.lock", "budget.json", "runlog.jsonl")
@@ -246,7 +246,7 @@ def verify(run, base=None, full=False):
             problems.append(f"{k}: grade {gl['obligations'][k]['grade']} does not follow from its recorded gates ({g})")
     problems += _network_marks(run, tree, gl)
     problems += gates.forbid(sorted({run.p(x) for x in lean}), run.dir)["violations"]
-    problems += _targets(run) + _reviews(run)
+    problems += _targets(run) + _plans(run) + _reviews(run)
     k = tree.get("hybrid", 0)
     if run.hybrid(k) is None:
         problems.append(f"tree.lock names hybrid {k}, but hybrids/{k}.json is missing")
@@ -272,6 +272,26 @@ def _targets(run):
     out += [f"{f}: adopted, but missing" for f in sorted(logged) if f not in have]
     out += [f"{f}: changed since it was adopted; a new target is adopted as a new file, and only if stricter"
             for f in have if f in logged and canon.digest_obj(canon.load(run.p(f)))[:16] != logged[f]]
+    return out
+
+
+def _plans(run):
+    """The likely changes and every comparison of plans were logged by `architect plans`, are as they were, and
+    the choice follows from the judges' orders (§18.14)."""
+    log = {e["file"]: e for e in run.log_entries() if e["cmd"] in ("changes", "plans")}
+    d = run.p("plans")
+    have = sorted(f"plans/{f}" for f in os.listdir(d)) if os.path.isdir(d) else []
+    out = [f"{f}: not logged by `architect plans` (a comparison is never written by hand)" for f in have if f not in log]
+    out += [f"{f}: logged, but missing" for f in sorted(log) if f not in have]
+    changes = canon.load(run.p(plans.FILE)) if plans.FILE in have else None
+    for f in have:
+        if f in log:
+            rec = canon.load(run.p(f))
+            if canon.digest_obj(rec)[:16] != log[f]["digest"]:
+                out.append(f"{f}: changed since it was put on file")
+            if f != plans.FILE:
+                bad = plans.problems_of(rec, changes, f)
+                out += bad or ([] if rec["choice"]["chosen"] == log[f]["chosen"] else [f"{f}: the log says something else about it"])
     return out
 
 
@@ -421,6 +441,10 @@ def replay_compare(run):
                     machine.revisit(r, e["node"], e["why"], e.get("goal"))
                 elif cmd == "target":
                     machine.adopt_target(r, canon.load(r.p(e["file"])))
+                elif cmd == "changes":
+                    machine.record_changes(r, canon.load(r.p(e["file"])))
+                elif cmd == "plans":
+                    machine.record_plans(r, canon.load(r.p(e["file"])))
                 elif cmd == "review":
                     machine.record_review(r, canon.load(r.p(e["file"])))
                 elif cmd == "reopen":

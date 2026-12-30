@@ -3287,6 +3287,8 @@ original (§18.12). The owner's words: not all feedback of an analyzer has to be
 From the fifth edition on, the re-design also has to be much better than the original: of the findings the analyzers have on the original,
 at most a quarter is left (§18.13). The owner's words: legacy Java code we migrate is supposed to be much better after the re-design.
 
+From the sixth edition on, the design is chosen among several before any code is written (§18.14).
+
 A target with `design_check` holds a run to it. `architect target` puts it into every newly
 adopted target, and an agent may not turn it off. Only the run's setup can: `"design_check": false`
 in `run.json`, before the harvest. Targets adopted before this section stay as they were.
@@ -3693,3 +3695,45 @@ reviewers to compare the two is a new kind of judgment, and nothing shows yet th
 
 **Not shown.** That a design with a quarter of the findings is a better design, or a much better one. The decision makes the analyzers demand an
 improvement; whether that improvement is one of design is what a study would have to show, with experts' ratings or with what later changes cost.
+
+### 18.14 Several plans before any code, and what a later change costs (sixth edition)
+
+The owner asked for papers on other automated ways to design and for a comparison with architect, and on 29 December 2026 decided on two of three proposals: compare
+several plans before writing code, and measure what a later change costs. The third, reviewers from another family of models, was declined: **all reviewers and judges stay on
+Claude, and no code goes to another provider.**
+
+**Why** (from papers, most of them recent and not peer reviewed; none tested architect). Search-based re-design looks at many alternatives where architect worked out one
+([NSGA-III](https://arxiv.org/abs/2005.06510)). Agents that planned first chose what people had chosen more often, 14.1% against 7.7%, and 19.4% with the best of several plans picked by someone who knew the answer
+([CodeTaste](https://arxiv.org/abs/2603.04177)). Merging several designs into one did worst of twelve ways to work together ([topologies](https://arxiv.org/abs/2606.01490), judged by models only). And both of architect's own trials
+(§18.6, §18.8) polished one design to the end.
+
+**Several plans** (`plans.py`, `architect plans`). Between the approval of the roots and the first target:
+
+1. **Likely changes are put on file first,** so that no plan can pick the changes it is good at. The owner lists them in `run.json` (`"changes"`, 3 to 12 sentences, before the harvest). Without a list, one fresh reader who sees
+   only the original writes six.
+2. **The author writes three to five plans:** the idea, every class that is new or gets another job, with that job, and, where the plan has them, `modules` and `keep_old`. Two plans with the same classes are one plan.
+3. **Three fresh judges** read the original, its tests, the changes and all plans. Plans carry letters, in another order for each judge. A judge first says what each change would touch in each plan, then puts the plans in order.
+4. **Arithmetic chooses:** the plan that a majority places above the most others. What the plans would touch is on record but does not count: one class that does everything is touched by every change exactly once.
+5. **The plan is built whole.** The first target takes its `modules` and `keep_old`; others are refused. Its classes are shown by `architect audit` (which of them the code has) and held to nothing, because a design may
+   learn on the way. That is the lesson of §18.7 to §18.9.
+
+The same plans are never judged twice. If the chosen one cannot be built, compare again with all of them and at least one new one, until a target is adopted. A record is checked like a panel's (§18.4): that it is whole, was
+logged, and that its choice follows from its orders. A new target gets `"rules": 6`. Runs on record keep their edition and replay as before.
+
+**What a later change costs** (`measurements/change-cost`). The same change goes to the same kind of agent in the old and in the new design; what it uses, whether it solves the change, and what it touches is measured. That is an outcome and
+not an opinion, which §18.12, rule 7, asks for. The changes are ones the library's maintainers really made later, and each hidden test passes on their release. A version that is certainly harder to work in is the control: if the measure
+does not see that one, it says nothing. The pilot on Commons CLI is in `PROTOCOL.md` there, written before its data. **It has not been run yet.**
+
+**The strongest case against it.**
+
+* The judges are the same model as the author, and picking a plan is a judgment nobody has checked against people's. A majority of three copies may only show their taste. What limits the harm: they pick among the author's own plans,
+  and the finished design has to pass everything it had to pass before.
+* An author can write one plan and two weak ones. Nothing here notices, except a reader of the record.
+* Work before the first target is not refused, now as before; `next` only says that no design is chosen yet. The run cannot adopt a target, and so cannot be held to a good design, without the comparison.
+* It costs four sessions before any code, on top of a run that already used 3.5 to 4 times what an author without architect did.
+
+**Tried once,** to see that it runs: three plans for Commons CLI 1.4, one of them made bad on purpose (every long class cut into two halves). It took a minute; all three judges put the bad one last and
+agreed on the first. The plans came from the agent that wrote this section, and the bad one was easy to see, so this validates nothing. It did show a weakness: the likely changes the reader wrote are close to
+what the library's later releases really brought, which the model has probably seen.
+
+**Not shown.** That the chosen plan is the best of them, or that designs get better this way. The change-cost measure could show it: build two plans of one system, and see in which one later changes cost less.

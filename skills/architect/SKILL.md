@@ -40,15 +40,16 @@ again. Never edit state, a frozen file, a check or a review.
 1. **Pin the behaviour.** Describe the system's published API and what it must do, then `run` harvests it on
    the original. `architect adequacy` shows changes to the original that your checks would miss: add
    cases for them.
-2. **Decide the design, before the first split.** Write the target (AGENTS.md, "target"): the modules and who may
-   use whom, the classes you will not touch (`keep_old`), and budgets. Start from real problems:
+2. **Choose the design, before the first split.** Start from real problems:
    * rules or knowledge written in more than one place;
    * classes with several reasons to change;
    * state that leaks between calls;
    * long methods with nested branches.
 
-   For each, note where the fix belongs. Compare at least two designs on paper and keep the one in which the
-   likely next changes touch the fewest places.
+   Run `architect plans` to put likely later changes on file. Write three to five plans that really differ (AGENTS.md, "plans"), and
+   let `architect plans A.json B.json C.json` choose: three fresh judges order them, and a majority decides. Never write a weak plan
+   to help another win, never judge them yourself, and never merge two. Then write the target for the chosen plan (AGENTS.md,
+   "target"): the modules and who may use whom, the classes you will not touch (`keep_old`), and budgets.
 3. **Split and implement** what `next` offers. `architect candidates <node>` computes what belongs together.
    Prefer a leaf that edits the original classes in place when an extraction would only add a layer.
 4. **Improve** while `next` says `improve`: one round toward one unmet goal.

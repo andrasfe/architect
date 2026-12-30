@@ -10,15 +10,26 @@ import sys
 import tempfile
 import unittest
 
-from architect import analyzers, assemble, baseline, cli, hotspot, machine, pointers, review, target, verify
+from architect import analyzers, assemble, baseline, cli, hotspot, machine, plans, pointers, review, target, verify
 from architect.state import Run
-from tests.test_example import SCRIPTED, demo, put_work, read, write
+from tests.test_example import SCRIPTED, compared, demo, put_work, read, some_plans, write
 
 CACHE = os.environ.get("ARCHITECT_CACHE") or os.path.join(tempfile.gettempdir(), "architect-test-cache")
 
 # a reviewer: answers from $FAKE_REVIEW, and notes what it was given
 FAKE = '''import json, os, sys
 text = sys.stdin.read()
+if "What will be asked of this library next?" in text:
+    assert os.listdir(".") == ["original"]
+    print(json.dumps({"changes": [{"change": f"read format {i}", "why": "asked for"} for i in range(6)]}))
+    sys.exit()
+if "Which of these designs should be built?" in text:
+    ps = {f[0]: json.load(open("plans/" + f)) for f in sorted(os.listdir("plans"))}
+    ids = [c["id"] for c in json.load(open("changes.json"))]
+    best = sorted(ps, key=lambda x: (-len(ps[x]["classes"]), x))
+    print(json.dumps({"order": best, "why": "it has the most classes", "plans": [{"plan": x, "strongest": "s", "weakest": "w", "touches":
+          [{"change": i, "classes": sorted(ps[x]["classes"])[:1]} for i in ids]} for x in ps]}))
+    sys.exit()
 plan = json.load(open(os.environ["FAKE_REVIEW"]))
 vote = "Votes on a design review" in text
 with open(os.environ["FAKE_REVIEW"] + ".seen", "a") as f:
@@ -92,6 +103,55 @@ class Panel(unittest.TestCase):
         self.assertTrue(review.problems_of(dict(rec, reviews=[answer(5), answer(2), answer(2)]), "V1"))
         self.assertTrue(review.problems_of(dict(rec, reviews=rs[:2]), "V1"))
         self.assertTrue(review.problems_of(dict(rec, reviews=[answer(5, ["hidden"])] + rs[1:]), "V1"))   # never voted on
+
+
+class Plans(unittest.TestCase):
+    """plans.py: what may be compared, and what follows from the judges' orders (DESIGN.md §18.14)."""
+
+    def test_the_choice_follows_from_the_orders(self):
+        c = plans.choose(["a", "b", "c"], [["a", "b", "c"], ["a", "c", "b"], ["c", "b", "a"]])
+        self.assertEqual((c["chosen"], c["wins"], c["unanimous"]), ("a", {"a": 2, "b": 0, "c": 1}, False))
+        # a plan that is second for everybody beats one that is first for one judge only
+        c = plans.choose(["a", "b", "c", "d"], [["a", "b", "c", "d"], ["c", "b", "d", "a"], ["d", "b", "a", "c"]])
+        self.assertEqual(c["chosen"], "b")
+        c = plans.choose(["a", "b", "c"], [["a", "b", "c"], ["b", "c", "a"], ["c", "a", "b"]])     # a circle: still the same plan every time
+        self.assertEqual((c["chosen"], set(c["wins"].values())), ("a", {1}))
+
+    def test_what_may_be_compared(self):
+        ps = some_plans()
+        self.assertEqual(plans.problems_of_set(ps), [])
+        self.assertTrue(plans.problems_of_set({k: ps[k] for k in ("big", "mid")}))
+        self.assertTrue(plans.problems_of_set(dict(ps, copy=dict(ps["big"], idea=ps["big"]["idea"] + " again"))))      # one design twice
+        for bad in ({"idea": "short"}, {"classes": {}}, {"classes": {"p.A": " "}}, {"modules": {"m": {"classes": []}}}, {"score": 5}, {"keep_old": "p.A"}):
+            self.assertTrue(plans.problems_of_set(dict(ps, mid=dict(ps["mid"], **bad))), bad)
+
+    def test_every_judge_gets_another_order(self):
+        got = [plans.letters(["x", "y", "z"], j) for j in range(3)]
+        self.assertEqual([[g[a] for g in got] for a in "ABC"], [["x", "y", "z"], ["y", "z", "x"], ["z", "x", "y"]])
+
+    def test_a_judges_answer_is_checked(self):
+        by = {"A": "x", "B": "y"}
+        p = [{"plan": l, "strongest": "s", "weakest": "w", "touches": [{"change": "X1", "classes": ["p.A"]}]} for l in "AB"]
+        ok = {"plans": p, "order": ["B", "A"], "why": "w"}
+        self.assertEqual(plans.check_judge(ok, by, ["X1"])["order"], ["y", "x"])
+        for bad in ({"order": ["B"]}, {"order": ["B", "B"]}, {"plans": p[:1]}, {"why": ""}, {"plans": [p[0], dict(p[1], touches=[])]}):
+            with self.assertRaises(review.ReviewError):
+                plans.check_judge(dict(ok, **bad), by, ["X1"])
+
+    def test_a_record_is_judged_again(self):
+        ps = some_plans()
+        rec, changes = compared(ps, [["big", "mid", "small"]] * 3)
+        self.assertEqual(plans.problems_of(rec, changes, "C1"), [])
+        self.assertTrue(plans.problems_of(dict(rec, choice=dict(rec["choice"], chosen="small")), changes, "C1"))
+        self.assertTrue(plans.problems_of(dict(rec, judges=rec["judges"][:2]), changes, "C1"))
+        self.assertTrue(plans.problems_of(rec, {"changes": []}, "C1"))                                     # other changes than those on file
+        self.assertTrue(plans.problems_of(dict(rec, judges=rec["judges"][::-1]), changes, "C1"))           # not the letters each was due
+
+    def test_the_owners_changes(self):
+        self.assertEqual([c["id"] for c in plans.ask_changes("/nowhere", ["a", "b", "c"])["changes"]], ["X1", "X2", "X3"])
+        for bad in (["a"], "abc", ["a", "b", " "]):
+            with self.assertRaises(review.ReviewError):
+                plans.ask_changes("/nowhere", bad)
 
 
 class Analyzers(unittest.TestCase):
@@ -170,6 +230,61 @@ class DesignInARun(unittest.TestCase):
             self.assertEqual("p.BTest" in s["prompt"], suite)
             self.assertFalse(not vote and "original" in s["prompt"])         # round 1 does not know of one
 
+    def adopt(self, t):
+        """The run's first target, after a comparison of plans that chose its keep_old."""
+        run = self.run_
+        machine.ask_changes(run)
+        paths = []
+        for n, p in some_plans(keep_old=t["keep_old"]).items():
+            paths.append(os.path.join(self.tmp, n + ".json"))
+            write(paths[-1], json.dumps(p))
+        machine.compare_plans(run, paths)
+        return machine.adopt_target(run, t)
+
+    def test_a_design_is_chosen_among_several_before_the_first_target(self):
+        """DESIGN.md §18.14."""
+        run = self.run_
+        refused = lambda why, f, *a: self.assertIn(why, self.refusal(f, *a))
+        refused("no design is chosen yet", machine.adopt_target, {})
+        ps = some_plans(keep_old=["org.*"], modules={"all": {"classes": ["*"]}})
+        files = {}
+        for n, p in ps.items():
+            files[n] = os.path.join(self.tmp, n + ".json")
+            write(files[n], json.dumps(p))
+        refused("likely changes on file first", machine.compare_plans, list(files.values()))
+        self.assertEqual(cli.main(["--run", run.dir, "plans"]), 0)
+        refused("changes are fixed before", machine.ask_changes)
+        refused("compare 3 to 5", machine.compare_plans, [files["big"], files["mid"]])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(cli.main(["--run", run.dir, "plans"] + list(files.values())), 0)
+        self.assertIn("chosen: big (all 3 judges put it first)", out.getvalue())
+        refused("chose among other plans", machine.compare_plans, list(files.values()))        # the same plans get no second answer
+        refused("not those of plan big", machine.adopt_target, {"keep_old": []})                # built whole, not merged
+        files["more"] = os.path.join(self.tmp, "more.json")
+        write(files["more"], json.dumps(dict(ps["big"], classes={f"q.C{i}": "one job" for i in range(4)}, keep_old=["org.apache.*"])))
+        machine.compare_plans(run, list(files.values()))                                        # one more plan, all the others still in
+        self.assertEqual(plans.chosen(run)[0], "more")
+        machine.adopt_target(run, {})                                                           # filled in from the plan
+        t = json.loads(read(run.p("targets", "T1.json")))
+        self.assertEqual((t["rules"], t["keep_old"], t["modules"]), (target.RULES, ["org.apache.*"], {"all": {"classes": ["*"]}}))
+        refused("a target is adopted", machine.compare_plans, list(files.values()))
+        shown = machine.audit(run)["plan"]
+        self.assertEqual((shown["plan"], shown["classes"], len(shown["missing"])), ("more", 4, 4))     # shown, held to nothing
+        v = verify.verify(run, full=True)
+        self.assertTrue(v["ok"], (v["problems"], v["notes"]))
+        rec = json.loads(read(run.p("plans", "C2.json")))
+        rec["choice"]["chosen"] = "small"
+        write(run.p("plans", "C2.json"), json.dumps(rec))
+        self.assertTrue([p for p in verify.verify(run)["problems"] if "C2.json" in p])
+
+    def refusal(self, f, *a):
+        try:
+            f(self.run_, *a)
+        except machine.Rejected as e:
+            return f"{e}"
+        return "not refused"
+
     def answers(self, **k):
         write(self.plan, json.dumps(dict({"score": 5, "must": [], "blocking": True, "forced": True}, **k)))
 
@@ -181,7 +296,7 @@ class DesignInARun(unittest.TestCase):
         ins = machine.inputs(run)
         src = ins["sources"]
         every = sorted(os.path.relpath(os.path.join(d, f), src)[:-5].replace(os.sep, ".") for d, _, fs in os.walk(src) for f in fs if f.endswith(".java"))
-        machine.adopt_target(run, {"keep_old": every})
+        self.adopt({"keep_old": every})
 
         def goal(name="analyzer_findings"):
             return next(g for g in machine.audit(run)["goals"] if g["goal"] == name)
@@ -238,7 +353,7 @@ class DesignInARun(unittest.TestCase):
         ins = machine.inputs(run)
         src = ins["sources"]
         every = sorted(os.path.relpath(os.path.join(d, f), src)[:-5].replace(os.sep, ".") for d, _, fs in os.walk(src) for f in fs if f.endswith(".java"))
-        machine.adopt_target(run, {"keep_old": every})
+        self.adopt({"keep_old": every})
         t1 = json.loads(read(run.p("targets", "T1.json")))
         self.assertEqual((t1["rules"], t1["analyzer_share"]), (target.RULES, baseline.SHARE))      # stated by architect, not by the agent
 
@@ -309,7 +424,7 @@ class DesignInARun(unittest.TestCase):
         self.assertNotIn("analyzer_findings", [g["goal"] for g in machine.audit(run)["goals"]])     # no target yet
         # the demo adds classes beside the library's own, which it keeps: only its own are judged
         src = machine.inputs(run)["sources"]
-        machine.adopt_target(run, {"keep_old": sorted(os.path.relpath(os.path.join(d, f), src)[:-5].replace(os.sep, ".")
+        self.adopt({"keep_old": sorted(os.path.relpath(os.path.join(d, f), src)[:-5].replace(os.sep, ".")
                                                       for d, _, fs in os.walk(src) for f in fs if f.endswith(".java"))})
         t1 = json.loads(read(run.p("targets", "T1.json")))
         self.assertEqual((t1["design_check"], t1["rules"]), (True, target.RULES))
