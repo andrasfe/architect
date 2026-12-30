@@ -3722,7 +3722,10 @@ logged, and that its choice follows from its orders. A new target gets `"rules":
 
 **What a later change costs** (`measurements/change-cost`). The same change goes to the same kind of agent in the old and in the new design; what it uses, whether it solves the change, and what it touches is measured. That is an outcome and
 not an opinion, which §18.12, rule 7, asks for. The changes are ones the library's maintainers really made later, and each hidden test passes on their release. A version that is certainly harder to work in is the control: if the measure
-does not see that one, it says nothing. The pilot on Commons CLI is in `PROTOCOL.md` there, written before its data. **It has not been run yet.**
+does not see that one, it says nothing. The pilot on Commons CLI is in `PROTOCOL.md` there, written before its data.
+
+**The measure failed its control** (63 sessions, `REPORT.md` there). The control cost less than the original, 0.82 times, and not more: without comments it is half as long, and an agent pays for what it reads. So nothing follows about the
+re-design, which cost 1.12 times the original, within chance. The measure is not to be used before one with a better control and larger changes has seen what it has to see.
 
 **The strongest case against it.**
 
@@ -3736,4 +3739,4 @@ does not see that one, it says nothing. The pilot on Commons CLI is in `PROTOCOL
 agreed on the first. The plans came from the agent that wrote this section, and the bad one was easy to see, so this validates nothing. It did show a weakness: the likely changes the reader wrote are close to
 what the library's later releases really brought, which the model has probably seen.
 
-**Not shown.** That the chosen plan is the best of them, or that designs get better this way. The change-cost measure could show it: build two plans of one system, and see in which one later changes cost less.
+**Not shown.** That the chosen plan is the best of them, or that designs get better this way. A change-cost measure that passes its control could show it: build two plans of one system, and see in which one later changes cost less.

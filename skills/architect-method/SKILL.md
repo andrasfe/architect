@@ -25,7 +25,7 @@ than the original. Hence the fifth edition: no rule finds more than in the origi
 is left. These are the owner's decisions, not findings; the quarter is the number proposed for "much better", the owner's to confirm
 or change. Do not cite them as evidence that fewer findings mean a better design.
 The third decision (`DESIGN.md` §18.14, sixth edition): a design is chosen among several plans before any code, and what a later change costs is
-measured. Reviewers from another family of models were declined: do not send code to another provider.
+to be measured (no measure of it works yet). Reviewers from another family of models were declined: do not send code to another provider.
 
 ## Ground rules
 
@@ -36,7 +36,7 @@ measured. Reviewers from another family of models were declined: do not send cod
    looked at is used up; `DESIGN.md` §18.11 lists them.
 3. **Agents' behaviour is no evidence.** How often an agent fixes a finding, excuses it or grants an excuse says nothing about the rule:
    one model writes, reviews and votes. Evidence is what people did or judged who neither wrote the code nor saw the finding, or an
-   outcome you can measure, such as what a later change costs (`measurements/change-cost`). Agents' opinions may only suggest what to test.
+   outcome you can measure, such as what a later change costs (the pilot in `measurements/change-cost` failed its control: do not use it as it is). Agents' opinions may only suggest what to test.
 4. **Count libraries.** Many findings or votes about one library are one observation. Take the sample size from a power calculation
    and state what the study will probably miss.
 5. **Never change a rule's weight by hand.** A check gets more or less power only in a new edition of the rules (`target.RULES`)
@@ -51,7 +51,8 @@ measured. Reviewers from another family of models were declined: do not send cod
 9. **Reviewers are not people.** They are one model. Do not let their agreement stand for independent opinions, never show them
    counts or feedback, and do not let them judge a new kind of reason before a check with planted reasons shows they refuse false ones.
 10. **One decision at a time for the owner:** the numbers, the file they are in, your advice, and the strongest case against it.
-    If a trial uses the owner's usage limit, ask first.
+    A trial on the owner's subscription needs no question (their word, 29 December 2026); say afterwards
+    what it used. Never use an API key or paid overage.
 
 ## Is it a re-sorting on evidence, or a weakened check?
 

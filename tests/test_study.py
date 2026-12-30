@@ -107,6 +107,10 @@ class ChangeCost(unittest.TestCase):
         self.assertIn("nothing follows", self.analyse(self.results(scrambled=0.6, architect=0.7))["decision"])
         self.assertEqual(self.analyse(self.results(scrambled=1.6)[:-3])["decision"], "incomplete")
 
+    def test_the_published_result_follows_from_its_data(self):
+        with open(os.path.join(change_cost.HERE, "results.json"), encoding="utf-8") as f:
+            self.assertEqual(change_cost.analyse(os.path.join(change_cost.HERE, "results.jsonl")), json.load(f))
+
     def test_the_material_holds(self):
         d = tempfile.mkdtemp(prefix="architect-change-cost-")
         self.addCleanup(shutil.rmtree, d, True)

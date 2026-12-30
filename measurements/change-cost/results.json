@@ -1,0 +1,158 @@
+{
+ "sessions": 63,
+ "versions": {
+  "original": {
+   "sessions": 21,
+   "solved": 20,
+   "cost": 0.39,
+   "output_tokens": 7130.38,
+   "turns": 6.57,
+   "minutes": 1.09,
+   "main_files": 1.43,
+   "main_lines": 79.43
+  },
+  "architect": {
+   "sessions": 21,
+   "solved": 19,
+   "cost": 0.44,
+   "output_tokens": 8380.57,
+   "turns": 7.71,
+   "minutes": 1.27,
+   "main_files": 1.86,
+   "main_lines": 80.29
+  },
+  "scrambled": {
+   "sessions": 21,
+   "solved": 21,
+   "cost": 0.31,
+   "output_tokens": 6465.71,
+   "turns": 5.24,
+   "minutes": 1.0,
+   "main_files": 1.38,
+   "main_lines": 67.81
+  }
+ },
+ "compared": {
+  "architect / original": {
+   "cost": {
+    "tasks": 7,
+    "ratio": 1.123,
+    "p": 0.2031,
+    "per_task": {
+     "partial-matching": 1.5,
+     "ask-by-option": 1.0,
+     "keep-quotes": 1.33,
+     "add-all-options": 1.24,
+     "deprecated-options": 0.94,
+     "all-properties": 1.05,
+     "blank-header": 0.93
+    }
+   },
+   "output_tokens": {
+    "tasks": 7,
+    "ratio": 1.165,
+    "p": 0.1406,
+    "per_task": {
+     "partial-matching": 1.59,
+     "ask-by-option": 0.95,
+     "keep-quotes": 1.4,
+     "add-all-options": 1.33,
+     "deprecated-options": 1.02,
+     "all-properties": 0.95,
+     "blank-header": 1.07
+    }
+   },
+   "main_lines": {
+    "tasks": 7,
+    "ratio": 0.978,
+    "p": 0.7812,
+    "per_task": {
+     "partial-matching": 1.28,
+     "ask-by-option": 1.18,
+     "keep-quotes": 1.07,
+     "add-all-options": 1.01,
+     "deprecated-options": 0.85,
+     "all-properties": 0.72,
+     "blank-header": 0.86
+    }
+   },
+   "main_files": {
+    "tasks": 7,
+    "ratio": 1.267,
+    "p": 0.25,
+    "per_task": {
+     "partial-matching": 2.0,
+     "ask-by-option": 1.0,
+     "keep-quotes": 2.38,
+     "add-all-options": 1.0,
+     "deprecated-options": 1.1,
+     "all-properties": 1.0,
+     "blank-header": 1.0
+    }
+   }
+  },
+  "scrambled / original": {
+   "cost": {
+    "tasks": 7,
+    "ratio": 0.816,
+    "p": 0.0156,
+    "per_task": {
+     "partial-matching": 0.86,
+     "ask-by-option": 0.84,
+     "keep-quotes": 0.78,
+     "add-all-options": 0.94,
+     "deprecated-options": 0.71,
+     "all-properties": 0.8,
+     "blank-header": 0.8
+    }
+   },
+   "output_tokens": {
+    "tasks": 7,
+    "ratio": 0.921,
+    "p": 0.0625,
+    "per_task": {
+     "partial-matching": 0.96,
+     "ask-by-option": 0.98,
+     "keep-quotes": 0.79,
+     "add-all-options": 0.9,
+     "deprecated-options": 0.88,
+     "all-properties": 0.9,
+     "blank-header": 1.05
+    }
+   },
+   "main_lines": {
+    "tasks": 7,
+    "ratio": 0.929,
+    "p": 0.2812,
+    "per_task": {
+     "partial-matching": 0.92,
+     "ask-by-option": 0.92,
+     "keep-quotes": 0.82,
+     "add-all-options": 0.83,
+     "deprecated-options": 0.79,
+     "all-properties": 1.01,
+     "blank-header": 1.3
+    }
+   },
+   "main_files": {
+    "tasks": 7,
+    "ratio": 0.968,
+    "p": 1.0,
+    "per_task": {
+     "partial-matching": 1.0,
+     "ask-by-option": 1.0,
+     "keep-quotes": 0.79,
+     "add-all-options": 1.0,
+     "deprecated-options": 1.0,
+     "all-properties": 1.0,
+     "blank-header": 1.0
+    }
+   }
+  }
+ },
+ "decision": "the measure did not see the control: nothing follows about the re-design",
+ "same_again": {
+  "pairs": 63,
+  "typical_ratio": 1.1
+ }
+}
