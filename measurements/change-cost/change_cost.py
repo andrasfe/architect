@@ -9,11 +9,13 @@
 A session is one fresh Claude Code agent that gets one version and one change, and works until it stops by itself. It runs on the subscription only
 (guard.py). What it did is measured afterwards: do the library's tests and the hidden test pass, what did it use, what did it touch.
 """
-import argparse, concurrent.futures, difflib, hashlib, json, math, os, random, re, shutil, signal, subprocess, sys, time, urllib.request, zipfile
+import argparse, concurrent.futures, difflib, hashlib, json, math, os, random, re, shutil, signal, subprocess, sys, time, zipfile
 HERE = os.path.dirname(os.path.realpath(__file__))
 sys.path.insert(0, HERE)
 import guard
 REPO = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, REPO)
+from architect import hotspot  # noqa: E402
 SET = os.path.join(HERE, "commons-cli")
 SPEC = json.load(open(os.path.join(SET, "tasks.json")))
 TASKS = {t["id"]: t for t in SPEC["tasks"]}
@@ -56,19 +58,14 @@ You are done when the change works. Nobody answers questions.
 """
 
 
+def downloads(work):
+    """Where the jars are kept: architect's cache if one is set (CI keeps it between runs), else inside WORK."""
+    return os.path.abspath(os.environ.get("ARCHITECT_CACHE") or os.path.join(work, "dl"))
+
+
 def fetch(work, name):
     path, sha = JARS[name]
-    p = os.path.join(work, "dl", os.path.basename(path))
-    if not os.path.exists(p):
-        os.makedirs(os.path.dirname(p), exist_ok=True)
-        q = urllib.request.Request(M + path, headers={"User-Agent": "architect-study"})
-        with urllib.request.urlopen(q, timeout=60) as r, open(p + ".part", "wb") as f:
-            shutil.copyfileobj(r, f)
-        os.replace(p + ".part", p)
-    got = hashlib.sha256(open(p, "rb").read()).hexdigest()
-    if got != sha:
-        sys.exit(f"{name}: sha256 {got}, expected {sha}")
-    return p
+    return hotspot.fetch(downloads(work), {"url": M + path, "sha256": sha})
 
 
 def java_of(jar, dst):
@@ -173,7 +170,7 @@ def session(work, version, task, rep, model, stop):
     shutil.rmtree(d, ignore_errors=True)
     shutil.copytree(base, d, ignore=shutil.ignore_patterns("target"))
     os.makedirs(os.path.dirname(log), exist_ok=True)
-    deny = [f"{t}(/{p}/**)" for t in ("Read", "Edit") for p in ("~/architect", "~/.claude", "~/.m2", HERE, os.path.join(work, "versions"), os.path.join(work, "dl"), os.path.join(work, "log"))]
+    deny = [f"{t}(/{p}/**)" for t in ("Read", "Edit") for p in ("~/architect", "~/.claude", "~/.m2", HERE, os.path.join(work, "versions"), downloads(work), os.path.join(work, "log"))]
     env = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDECODE", "CLAUDE_CODE_", "ARCHITECT_"))}
     argv = ["claude", "-p", "--safe-mode", "--strict-mcp-config", "--model", model, "--permission-mode", "auto", "--permission-prompts", "none", "--no-session-persistence",
             "--tools", "Bash,Read,Edit,Write,Glob,Grep", "--settings", json.dumps({"permissions": {"deny": deny}}), "--max-budget-usd", str(CAP),
