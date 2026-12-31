@@ -163,6 +163,10 @@ class ChangeCost2(unittest.TestCase):
         a = self.analyse(self.results(1.5)[:-1])
         self.assertEqual((a["decision"], a["control_seen"]), ("incomplete", False))
 
+    def test_the_published_result_follows_from_its_data(self):
+        with open(os.path.join(change_cost2.HERE, "results.json"), encoding="utf-8") as f:
+            self.assertEqual(change_cost2.analyse(os.path.join(change_cost2.HERE, "results.jsonl")), json.load(f))
+
     def test_every_place_has_its_test(self):
         for t, x in change_cost2.TASKS.items():
             with open(os.path.join(change_cost2.SET, x["test"] + ".java"), encoding="utf-8") as f:

@@ -43,3 +43,5 @@ By the protocol the measure is changed or dropped. It is **not to be used** as i
 2. changes large enough that finding every place matters more than reading a file once;
 3. what a change misses as a second measure: did it reach every place it had to;
 4. a protocol of its own, pushed first, and new sessions. These data are used up.
+
+That was done: [`../change-cost-2`](../change-cost-2/REPORT.md). It did not see its control either, and the measure is dropped.

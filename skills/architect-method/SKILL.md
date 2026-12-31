@@ -25,7 +25,7 @@ than the original. Hence the fifth edition: no rule finds more than in the origi
 is left. These are the owner's decisions, not findings; the quarter is the number proposed for "much better", the owner's to confirm
 or change. Do not cite them as evidence that fewer findings mean a better design.
 The third decision (`DESIGN.md` §18.14, sixth edition): a design is chosen among several plans before any code, and what a later change costs is
-to be measured (no measure of it works yet). Reviewers from another family of models were declined: do not send code to another provider.
+to be measured (tried twice; neither try saw its control, and the measure is dropped). Reviewers from another family of models were declined: do not send code to another provider.
 
 ## Ground rules
 
@@ -36,7 +36,7 @@ to be measured (no measure of it works yet). Reviewers from another family of mo
    looked at is used up; `DESIGN.md` §18.11 lists them.
 3. **Agents' behaviour is no evidence.** How often an agent fixes a finding, excuses it or grants an excuse says nothing about the rule:
    one model writes, reviews and votes. Evidence is what people did or judged who neither wrote the code nor saw the finding, or an
-   outcome you can measure, such as what a later change costs (the pilot in `measurements/change-cost` failed its control: do not use it as it is). Agents' opinions may only suggest what to test.
+   outcome you can measure, such as defects or changes in the history of real projects. What a later change costs an agent is no such outcome on a library it can read as a whole: heavy copying did not show (`measurements/change-cost-2`). Agents' opinions may only suggest what to test.
 4. **Count libraries.** Many findings or votes about one library are one observation. Take the sample size from a power calculation
    and state what the study will probably miss.
 5. **Never change a rule's weight by hand.** A check gets more or less power only in a new edition of the rules (`target.RULES`)

@@ -1,0 +1,85 @@
+{
+ "cases": 48,
+ "stages": {
+  "1": {
+   "complete": true,
+   "original": {
+    "cases": 24,
+    "complete": 24,
+    "complete_at_once": 24,
+    "places": 183,
+    "missed_first": 0,
+    "cost": 0.79,
+    "first_cost": 0.79,
+    "turns": 11.75,
+    "minutes": 2.22,
+    "main_files": 3.92,
+    "main_lines": 165.04
+   },
+   "copied": {
+    "cases": 24,
+    "complete": 24,
+    "complete_at_once": 24,
+    "places": 183,
+    "missed_first": 0,
+    "cost": 0.84,
+    "first_cost": 0.84,
+    "turns": 12.33,
+    "minutes": 2.31,
+    "main_files": 4.29,
+    "main_lines": 183.79
+   },
+   "cost": {
+    "tasks": 8,
+    "p": 0.1484,
+    "ratio": 1.085,
+    "per_task": {
+     "group-max-selected": 1.28,
+     "conversion-cause": 1.31,
+     "option-aliases": 0.97,
+     "help-ansi-codes": 1.02,
+     "strict-queries": 1.08,
+     "max-occurrences": 0.9,
+     "frozen-options": 1.02,
+     "hidden-options": 1.18
+    }
+   },
+   "first_cost": {
+    "tasks": 8,
+    "p": 0.1484,
+    "ratio": 1.085,
+    "per_task": {
+     "group-max-selected": 1.28,
+     "conversion-cause": 1.31,
+     "option-aliases": 0.97,
+     "help-ansi-codes": 1.02,
+     "strict-queries": 1.08,
+     "max-occurrences": 0.9,
+     "frozen-options": 1.02,
+     "hidden-options": 1.18
+    }
+   },
+   "missed": {
+    "tasks": 8,
+    "p": 1.0,
+    "difference": 0.0,
+    "per_task": {
+     "group-max-selected": 0.0,
+     "conversion-cause": 0.0,
+     "option-aliases": 0.0,
+     "help-ansi-codes": 0.0,
+     "strict-queries": 0.0,
+     "max-occurrences": 0.0,
+     "frozen-options": 0.0,
+     "hidden-options": 0.0
+    }
+   }
+  }
+ },
+ "same_again": {
+  "pairs": 48,
+  "typical_ratio": 1.071
+ },
+ "control_seen": false,
+ "decision": "the measure did not see the control: nothing follows about the re-design, and the measure is dropped"
+}

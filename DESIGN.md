@@ -3725,7 +3725,12 @@ not an opinion, which §18.12, rule 7, asks for. The changes are ones the librar
 does not see that one, it says nothing. The pilot on Commons CLI is in `PROTOCOL.md` there, written before its data.
 
 **The measure failed its control** (63 sessions, `REPORT.md` there). The control cost less than the original, 0.82 times, and not more: without comments it is half as long, and an agent pays for what it reads. So nothing follows about the
-re-design, which cost 1.12 times the original, within chance. The measure is not to be used before one with a better control and larger changes has seen what it has to see.
+re-design, which cost 1.12 times the original, within chance. A second try had to see its control first, with larger changes.
+
+**The second try failed too, and the measure is dropped** (`measurements/change-cost-2`, 48 cases). Eight changes, each to one rule that shows in several operations, proposed by an agent that saw only the published API. The control was the original
+with those rules copied out by hand, at 1.05 times the length. The measure was the cost until the change holds everywhere: what an agent missed came back as a report to another one. Heavy copying cost 1.085 times the original
+(95% interval 0.97 to 1.21, p = 0.15), and **no agent missed one of 366 tested places.** The re-design was therefore not measured. An agent that can read a whole library finds every copy. So on a library of this size the cost of a later
+change is no evidence for a design, architect's or another's. Whether it is on a system too large to read at once is open.
 
 **The strongest case against it.**
 
