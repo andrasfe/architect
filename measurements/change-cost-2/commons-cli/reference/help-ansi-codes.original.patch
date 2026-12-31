@@ -1,0 +1,470 @@
+--- a/src/main/java/org/apache/commons/cli/HelpFormatter.java
++++ b/src/main/java/org/apache/commons/cli/HelpFormatter.java
+@@ -29,6 +29,8 @@
+ import java.util.Comparator;
+ import java.util.Iterator;
+ import java.util.List;
++import java.util.regex.Matcher;
++import java.util.regex.Pattern;
+ 
+ /**
+  * A formatter of help messages for command line options.
+@@ -102,6 +104,15 @@
+     /** default name for an argument */
+     public static final String DEFAULT_ARG_NAME = "arg";
+ 
++    /** an ANSI colour code */
++    private static final Pattern ANSI_CODE = Pattern.compile("\\x1B\\[[0-9;]*m");
++
++    /** a line separator split by ANSI colour codes */
++    private static final Pattern SPLIT_LINE_SEPARATOR = Pattern.compile("\r((?:" + ANSI_CODE + ")+)\n");
++
++    /** a line separator followed by nothing but ANSI colour codes */
++    private static final Pattern LAST_LINE_SEPARATOR = Pattern.compile("(\r\n|\r|\n)((?:" + ANSI_CODE + ")+)\\z");
++
+     // -------------------------------------------------------------- Attributes
+ 
+     /**
+@@ -182,11 +193,14 @@
+      * 
+      * Defaults to case-insensitive alphabetical sorting by option key
+      */
+-    protected Comparator<Option> optionComparator = new OptionComparator();
++    protected Comparator<Option> optionComparator = new OptionComparator(false);
+ 
+     /** The separator displayed between the long option and its value. */
+     private String longOptSeparator = DEFAULT_LONG_OPT_SEPARATOR;
+ 
++    /** Whether ANSI colour codes take up no room in the output. */
++    private boolean ignoreAnsiCodes;
++
+     /**
+      * Sets the 'width'.
+      *
+@@ -372,6 +386,41 @@
+     }
+ 
+     /**
++     * Sets whether ANSI colour codes are ignored when the help is laid out.
++     * A colour code is the escape character <code>&#92;u001B</code>, followed by
++     * <code>[</code>, any number of digits and semicolons, and <code>m</code>.
++     * If <code>true</code>, colour codes are printed but take up no room: the
++     * text is wrapped, aligned and, by the default comparator, sorted as if it
++     * did not contain them. If <code>false</code>, which is the default, they
++     * count as visible characters.
++     *
++     * @param ignore whether colour codes are to be ignored
++     * @since 1.4
++     */
++    public void setIgnoreAnsiCodes(boolean ignore)
++    {
++        this.ignoreAnsiCodes = ignore;
++
++        if (optionComparator instanceof OptionComparator)
++        {
++            optionComparator = new OptionComparator(ignore);
++        }
++    }
++
++    /**
++     * Returns whether ANSI colour codes are ignored when the help is laid out.
++     *
++     * @return <code>true</code> if colour codes take up no room,
++     * <code>false</code> if they count as visible characters
++     * @see #setIgnoreAnsiCodes(boolean)
++     * @since 1.4
++     */
++    public boolean isIgnoreAnsiCodes()
++    {
++        return ignoreAnsiCodes;
++    }
++
++    /**
+      * Comparator used to sort the options when they output in help text.
+      * Defaults to case-insensitive alphabetical sorting by option key.
+      *
+@@ -541,7 +590,7 @@
+                           String header, Options options, int leftPad,
+                           int descPad, String footer, boolean autoUsage)
+     {
+-        if (cmdLineSyntax == null || cmdLineSyntax.length() == 0)
++        if (cmdLineSyntax == null || visibleLength(cmdLineSyntax) == 0)
+         {
+             throw new IllegalArgumentException("cmdLineSyntax not provided");
+         }
+@@ -555,17 +604,36 @@
+             printUsage(pw, width, cmdLineSyntax);
+         }
+ 
+-        if (header != null && header.trim().length() > 0)
+-        {
+-            printWrapped(pw, width, header);
+-        }
++        printBanner(pw, width, header);
+ 
+         printOptions(pw, width, options, leftPad, descPad);
+ 
+-        if (footer != null && footer.trim().length() > 0)
++        printBanner(pw, width, footer);
++    }
++
++    /**
++     * Print the header or the footer of the help, unless it is blank. Of a
++     * blank one only the ignored colour codes are printed, without a new line.
++     *
++     * @param pw the writer to which the help will be written
++     * @param width the number of characters to be displayed on each line
++     * @param banner the text to print, may be null
++     */
++    private void printBanner(PrintWriter pw, int width, String banner)
++    {
++        if (banner == null)
+         {
+-            printWrapped(pw, width, footer);
++            return;
+         }
++
++        if (visibleText(banner).trim().length() > 0)
++        {
++            printWrapped(pw, width, banner);
++        }
++        else
++        {
++            pw.print(ignoredCodes(banner));
++        }
+     }
+ 
+     /**
+@@ -630,7 +698,8 @@
+ 
+ 
+         // call printWrapped
+-        printWrapped(pw, width, buff.toString().indexOf(' ') + 1, buff.toString());
++        String usage = buff.toString();
++        printWrapped(pw, width, toVisiblePos(usage, usage.indexOf(' ') + 1), usage);
+     }
+ 
+     /**
+@@ -695,11 +764,16 @@
+         }
+         
+         // if the Option has a value and a non blank argname
+-        if (option.hasArg() && (option.getArgName() == null || option.getArgName().length() != 0))
++        if (option.hasArg() && (option.getArgName() == null || visibleLength(option.getArgName()) != 0))
+         {
+             buff.append(option.getOpt() == null ? longOptSeparator : " ");
+             buff.append("<").append(option.getArgName() != null ? option.getArgName() : getArgName()).append(">");
+         }
++        else if (option.hasArg())
++        {
++            // a blank argname may still have ignored colour codes
++            buff.append(option.getArgName());
++        }
+         
+         // if the Option is not a required option
+         if (!required)
+@@ -720,7 +794,8 @@
+     {
+         int argPos = cmdLineSyntax.indexOf(' ') + 1;
+ 
+-        printWrapped(pw, width, getSyntaxPrefix().length() + argPos, getSyntaxPrefix() + cmdLineSyntax);
++        String usage = getSyntaxPrefix() + cmdLineSyntax;
++        printWrapped(pw, width, toVisiblePos(usage, getSyntaxPrefix().length() + argPos), usage);
+     }
+ 
+     /**
+@@ -828,10 +903,10 @@
+             if (option.hasArg())
+             {
+                 String argName = option.getArgName();
+-                if (argName != null && argName.length() == 0)
++                if (argName != null && visibleLength(argName) == 0)
+                 {
+-                    // if the option has a blank argname
+-                    optBuf.append(' ');
++                    // if the option has a blank argname, which may still have ignored colour codes
++                    optBuf.append(' ').append(argName);
+                 }
+                 else
+                 {
+@@ -841,7 +916,7 @@
+             }
+ 
+             prefixList.add(optBuf);
+-            max = optBuf.length() > max ? optBuf.length() : max;
++            max = Math.max(visibleLength(optBuf), max);
+         }
+ 
+         int x = 0;
+@@ -851,9 +926,10 @@
+             Option option = it.next();
+             StringBuilder optBuf = new StringBuilder(prefixList.get(x++).toString());
+ 
+-            if (optBuf.length() < max)
++            int length = visibleLength(optBuf);
++            if (length < max)
+             {
+-                optBuf.append(createPadding(max - optBuf.length()));
++                optBuf.append(createPadding(max - length));
+             }
+ 
+             optBuf.append(dpad);
+@@ -911,7 +987,7 @@
+ 
+         while (true)
+         {
+-            text = padding + text.substring(pos).trim();
++            text = padding + trim(text.substring(pos));
+             pos = findWrapPos(text, width, 0);
+ 
+             if (pos == -1)
+@@ -921,9 +997,9 @@
+                 return sb;
+             }
+ 
+-            if (text.length() > width && pos == nextLineTabStop - 1)
++            if (visibleLength(text) > width && toVisiblePos(text, pos) == nextLineTabStop - 1)
+             {
+-                pos = width;
++                pos = toTextPos(text, width);
+             }
+ 
+             sb.append(rtrim(text.substring(0, pos))).append(getNewLine());
+@@ -941,6 +1017,13 @@
+      */
+     private Appendable renderWrappedTextBlock(StringBuffer sb, int width, int nextLineTabStop, String text)
+     {
++        if (ignoreAnsiCodes)
++        {
++            // move the codes which would make for an additional line in front of the line separator
++            text = SPLIT_LINE_SEPARATOR.matcher(text).replaceAll("$1\r\n");
++            text = LAST_LINE_SEPARATOR.matcher(text).replaceAll("$2$1");
++        }
++
+         try
+         {
+             BufferedReader in = new BufferedReader(new StringReader(text));
+@@ -983,6 +1066,24 @@
+      */
+     protected int findWrapPos(String text, int width, int startPos)
+     {
++        int pos = findVisibleWrapPos(visibleText(text), width, toVisiblePos(text, startPos));
++
++        return pos == -1 ? -1 : toTextPos(text, pos);
++    }
++
++    /**
++     * Finds the next text wrap position like {@link #findWrapPos}, in a text
++     * in which every character takes up room.
++     *
++     * @param text The text being searched for the wrap position
++     * @param width width of the wrapped text
++     * @param startPos position from which to start the lookup whitespace
++     * character
++     * @return position on which the text must be wrapped or -1 if the wrap
++     * position is at the end of the text
++     */
++    private int findVisibleWrapPos(String text, int width, int startPos)
++    {
+         // the line ends before the max wrap pos or a new line char found
+         int pos = text.indexOf('\n', startPos);
+         if (pos != -1 && pos <= width)
+@@ -1039,7 +1140,8 @@
+     }
+ 
+     /**
+-     * Remove the trailing whitespace from the specified String.
++     * Remove the trailing whitespace from the specified String. Ignored
++     * colour codes within the whitespace are kept.
+      *
+      * @param s The String to remove the trailing padding from.
+      *
+@@ -1052,18 +1154,144 @@
+             return s;
+         }
+ 
+-        int pos = s.length();
++        String visible = visibleText(s);
++        int pos = visible.length();
+ 
+-        while (pos > 0 && Character.isWhitespace(s.charAt(pos - 1)))
++        while (pos > 0 && Character.isWhitespace(visible.charAt(pos - 1)))
+         {
+             --pos;
+         }
+ 
+-        return s.substring(0, pos);
++        return visibleSubstring(s, 0, pos);
+     }
+ 
+     // ------------------------------------------------------ Package protected
+     // ---------------------------------------------------------------- Private
++
++    /**
++     * Remove the leading and trailing whitespace like {@link String#trim()},
++     * but keep the ignored colour codes within it.
++     *
++     * @param s The String to trim.
++     * @return The trimmed String
++     */
++    private String trim(String s)
++    {
++        String visible = visibleText(s);
++        String trimmed = visible.trim();
++        int start = visible.indexOf(trimmed);
++
++        return visibleSubstring(s, start, start + trimmed.length());
++    }
++
++    /**
++     * Return the part of the text between two visible positions, together
++     * with all ignored colour codes before and after it.
++     *
++     * @param text The text to take the part from.
++     * @param start The visible position of the start, inclusive.
++     * @param end The visible position of the end, exclusive.
++     * @return The part of the text and all ignored colour codes
++     */
++    private String visibleSubstring(String text, int start, int end)
++    {
++        int from = toTextPos(text, start);
++        int to = toTextPos(text, end);
++
++        return ignoredCodes(text.substring(0, from)) + text.substring(from, to) + ignoredCodes(text.substring(to));
++    }
++
++    /**
++     * Return the text without the ignored colour codes.
++     *
++     * @param text The text, possibly with colour codes.
++     * @return The characters which take up room
++     */
++    private String visibleText(CharSequence text)
++    {
++        return ignoreAnsiCodes ? ANSI_CODE.matcher(text).replaceAll("") : text.toString();
++    }
++
++    /**
++     * Return the number of characters which take up room.
++     *
++     * @param text The text, possibly with colour codes.
++     * @return The length of the text without the ignored colour codes
++     */
++    private int visibleLength(CharSequence text)
++    {
++        return visibleText(text).length();
++    }
++
++    /**
++     * Return the ignored colour codes of the text.
++     *
++     * @param text The text, possibly with colour codes.
++     * @return The ignored colour codes in their order, without the rest of the text
++     */
++    private String ignoredCodes(String text)
++    {
++        StringBuilder codes = new StringBuilder();
++
++        if (ignoreAnsiCodes)
++        {
++            Matcher matcher = ANSI_CODE.matcher(text);
++            while (matcher.find())
++            {
++                codes.append(matcher.group());
++            }
++        }
++
++        return codes.toString();
++    }
++
++    /**
++     * Convert a position in the text to the position in its visible text.
++     *
++     * @param text The text, possibly with colour codes.
++     * @param pos The position in the text.
++     * @return The position not counting the ignored colour codes before it
++     */
++    private int toVisiblePos(String text, int pos)
++    {
++        int visiblePos = pos;
++
++        if (ignoreAnsiCodes)
++        {
++            Matcher matcher = ANSI_CODE.matcher(text);
++            while (matcher.find() && matcher.start() < pos)
++            {
++                visiblePos -= Math.min(matcher.end(), pos) - matcher.start();
++            }
++        }
++
++        return visiblePos;
++    }
++
++    /**
++     * Convert a position in the visible text to the position in the text,
++     * which is after any ignored colour codes at this place.
++     *
++     * @param text The text, possibly with colour codes.
++     * @param visiblePos The position not counting the ignored colour codes.
++     * @return The position in the text
++     */
++    private int toTextPos(String text, int visiblePos)
++    {
++        int pos = visiblePos;
++
++        if (ignoreAnsiCodes)
++        {
++            Matcher matcher = ANSI_CODE.matcher(text);
++            while (matcher.find() && matcher.start() <= pos)
++            {
++                pos += matcher.end() - matcher.start();
++            }
++        }
++
++        return pos;
++    }
++
+     // ---------------------------------------------------------- Inner classes
+     /**
+      * This class implements the <code>Comparator</code> interface
+@@ -1074,7 +1302,20 @@
+         /** The serial version UID. */
+         private static final long serialVersionUID = 5305467873966684014L;
+ 
++        /** Whether ANSI colour codes in the keys are ignored. */
++        private final boolean ignoreAnsiCodes;
++
+         /**
++         * Creates a comparator.
++         *
++         * @param ignoreAnsiCodes whether ANSI colour codes in the keys are ignored
++         */
++        OptionComparator(boolean ignoreAnsiCodes)
++        {
++            this.ignoreAnsiCodes = ignoreAnsiCodes;
++        }
++
++        /**
+          * Compares its two arguments for order. Returns a negative
+          * integer, zero, or a positive integer as the first argument
+          * is less than, equal to, or greater than the second.
+@@ -1087,7 +1328,18 @@
+          */
+         public int compare(Option opt1, Option opt2)
+         {
+-            return opt1.getKey().compareToIgnoreCase(opt2.getKey());
++            return sortKey(opt1).compareToIgnoreCase(sortKey(opt2));
++        }
++
++        /**
++         * Returns the text by which an Option is sorted.
++         *
++         * @param opt The Option to be sorted.
++         * @return the key of the Option, without the ignored colour codes
++         */
++        private String sortKey(Option opt)
++        {
++            return ignoreAnsiCodes ? ANSI_CODE.matcher(opt.getKey()).replaceAll("") : opt.getKey();
+         }
+     }
+ 

@@ -1,0 +1,341 @@
+--- a/src/main/java/org/apache/commons/cli/CommandLine.java
++++ b/src/main/java/org/apache/commons/cli/CommandLine.java
+@@ -67,7 +67,7 @@
+         opt = Util.stripLeadingHyphens(opt);
+         for (Option option : options)
+         {
+-            if (opt.equals(option.getOpt()) || opt.equals(option.getLongOpt()))
++            if (option.hasName(opt))
+             {
+                 return true;
+             }
+@@ -87,7 +87,7 @@
+         boolean found = false;
+         for (int i = 0; i < options.size() && !found; i++)
+         {
+-            found = name.equals(options.get(i).getLongOpt()) || name.equals(options.get(i).getOpt());
++            found = options.get(i).hasName(name);
+         }
+         return found;
+     }
+@@ -108,7 +108,15 @@
+         }
+         catch (ParseException pe)
+         {
+-            System.err.println("Exception found converting " + opt + " to desired type: " + pe.getMessage());
++            String name = opt;
++            for (Option option : options)
++            {
++                if (option.getAliases().contains(opt))
++                {
++                    name = option.getLongOpt();
++                }
++            }
++            System.err.println("Exception found converting " + name + " to desired type: " + pe.getMessage());
+             return null;
+         }
+     }
+@@ -129,11 +137,11 @@
+         List<String> given = new ArrayList<String>();
+         for (Option candidate : options)
+         {
+-            if (opt.equals(candidate.getOpt()) || opt.equals(candidate.getLongOpt()))
++            if (candidate.hasName(opt))
+             {
+                 given.addAll(candidate.getValuesList());
+             }
+-            if (option == null && (name.equals(candidate.getLongOpt()) || name.equals(candidate.getOpt())))
++            if (option == null && candidate.hasName(name))
+             {
+                 option = candidate;
+             }
+@@ -188,7 +196,7 @@
+ 
+         for (Option option : options)
+         {
+-            if (opt.equals(option.getOpt()) || opt.equals(option.getLongOpt()))
++            if (option.hasName(opt))
+             {
+                 found.addAll(option.getValuesList());
+             }
+@@ -210,7 +218,7 @@
+         List<String> values = new ArrayList<String>();
+         for (Option option : options)
+         {
+-            if ((name.equals(option.getLongOpt()) || name.equals(option.getOpt())) && values.isEmpty())
++            if (option.hasName(name) && values.isEmpty())
+             {
+                 values = option.getValuesList();
+             }
+@@ -231,7 +239,7 @@
+ 
+         for (Option option : options)
+         {
+-            if (opt.equals(option.getOpt()) || opt.equals(option.getLongOpt()))
++            if (option.hasName(opt))
+             {
+                 values.addAll(option.getValuesList());
+             }
+@@ -254,7 +262,7 @@
+         for (Iterator<Option> it = options.iterator(); it.hasNext();)
+         {
+             Option o = it.next();
+-            if (key.equals(o.getLongOpt()) || key.equals(o.getOpt()))
++            if (o.hasName(key))
+             {
+                 all.addAll(o.getValuesList());
+             }
+@@ -277,7 +285,7 @@
+         for (int i = options.size() - 1; i >= 0; i--)
+         {
+             Option option = options.get(i);
+-            if ((opt.equals(option.getLongOpt()) || opt.equals(option.getOpt())) && !option.getValuesList().isEmpty())
++            if (option.hasName(opt) && !option.getValuesList().isEmpty())
+             {
+                 answer = option.getValuesList().get(0);
+             }
+@@ -319,7 +327,7 @@
+ 
+         for (Option option : options)
+         {
+-            if (opt.equals(option.getOpt()) || opt.equals(option.getLongOpt()))
++            if (option.hasName(opt))
+             {
+                 List<String> values = option.getValuesList();
+                 if (values.size() >= 2)
+--- a/src/main/java/org/apache/commons/cli/Option.java
++++ b/src/main/java/org/apache/commons/cli/Option.java
+@@ -19,6 +19,8 @@
+ 
+ import java.io.Serializable;
+ import java.util.ArrayList;
++import java.util.Arrays;
++import java.util.Collections;
+ import java.util.List;
+ 
+ /**
+@@ -56,6 +58,9 @@
+     /** the long representation of the option */
+     private String longOpt;
+ 
++    /** the further long names of the option, null if it was not built with a {@link Builder} */
++    private List<String> aliases;
++
+     /** the name of the argument for this option */
+     private String argName;
+ 
+@@ -90,6 +95,7 @@
+         this.argName = builder.argName;
+         this.description = builder.description;
+         this.longOpt = builder.longOpt;
++        this.aliases = builder.aliases;
+         this.numberOfArgs = builder.numberOfArgs;
+         this.opt = builder.opt;
+         this.optionalArg = builder.optionalArg;
+@@ -252,6 +258,30 @@
+     }
+ 
+     /**
++     * Retrieve the aliases of this Option, the further long names
++     * which are accepted in place of its long name.
++     *
++     * @return read-only List of the aliases in the order given, or an empty list if there are none
++     * @see Builder#aliases(String...)
++     * @since 1.5
++     */
++    public List<String> getAliases()
++    {
++        return aliases == null ? Collections.<String>emptyList() : aliases;
++    }
++
++    /**
++     * Tells if the specified name is the short name, the long name or an alias of this Option.
++     *
++     * @param name the name to look for, without leading hyphens
++     * @return true if this Option has the name
++     */
++    boolean hasName(String name)
++    {
++        return name.equals(getOpt()) || name.equals(getLongOpt()) || getAliases().contains(name);
++    }
++
++    /**
+      * Sets whether this Option can have an optional argument.
+      *
+      * @param optionalArg specifies whether the Option can have
+@@ -763,6 +793,9 @@
+         /** the long representation of the option */
+         private String longOpt;
+ 
++        /** the further long names of the option */
++        private List<String> aliases = Collections.emptyList();
++
+         /** the name of the argument for this option */
+         private String argName;
+ 
+@@ -829,6 +862,24 @@
+             this.longOpt = longOpt;
+             return this;
+         }
++
++        /**
++         * Sets the aliases of the Option, further long names which are
++         * accepted wherever its long name is. They should not be names
++         * of other options.
++         * <p>
++         * The Option is still reported by its long name only, for example
++         * in the help or in the message of an exception.
++         *
++         * @param aliases the aliases of the Option, replacing those set before
++         * @return this builder, to allow method chaining
++         * @since 1.5
++         */
++        public Builder aliases(final String... aliases)
++        {
++            this.aliases = Collections.unmodifiableList(new ArrayList<String>(Arrays.asList(aliases)));
++            return this;
++        }
+         
+         /** 
+          * Sets the number of argument values the Option can take.
+@@ -964,13 +1015,18 @@
+          * Constructs an Option with the values declared by this {@link Builder}.
+          * 
+          * @return the new {@link Option}
+-         * @throws IllegalArgumentException if neither {@code opt} or {@code longOpt} has been set
++         * @throws IllegalArgumentException if neither {@code opt} or {@code longOpt} has been set,
++         * or if there are aliases but no {@code longOpt}
+          */
+         public Option build()
+         {
+             if (opt == null && longOpt == null)
+             {
+                 throw new IllegalArgumentException("Either opt or longOpt must be specified");
++            }
++            if (longOpt == null && !aliases.isEmpty())
++            {
++                throw new IllegalArgumentException("longOpt must be specified for an option with aliases");
+             }
+             return new Option(this);
+         }
+--- a/src/main/java/org/apache/commons/cli/Options.java
++++ b/src/main/java/org/apache/commons/cli/Options.java
+@@ -280,19 +280,19 @@
+             return shortOpts.get(opt);
+         }
+ 
+-        return longOpts.get(opt);
++        return longOpts.get(resolveAlias(opt));
+     }
+ 
+     /**
+-     * Returns the options with a long name starting with the name specified.
++     * Returns the options with a long name or an alias starting with the name specified.
+      * 
+      * @param opt the partial name of the option
+-     * @return the options matching the partial name specified, or an empty list if none matches
++     * @return the long names of the options matching the partial name specified, or an empty list if none matches
+      * @since 1.3
+      */
+     public List<String> getMatchingOptions(String opt)
+     {
+-        opt = Util.stripLeadingHyphens(opt);
++        opt = resolveAlias(Util.stripLeadingHyphens(opt));
+         
+         List<String> matchingOpts = new ArrayList<String>();
+ 
+@@ -302,11 +302,11 @@
+             return Collections.singletonList(opt);
+         }
+ 
+-        for (String longOpt : longOpts.keySet())
++        for (Map.Entry<String, Option> entry : longOpts.entrySet())
+         {
+-            if (longOpt.startsWith(opt))
++            if (entry.getKey().startsWith(opt) || hasAliasStartingWith(entry.getValue(), opt))
+             {
+-                matchingOpts.add(longOpt);
++                matchingOpts.add(entry.getKey());
+             }
+         }
+         
+@@ -314,6 +314,44 @@
+     }
+ 
+     /**
++     * Tells if one of the aliases of the option starts with the prefix specified.
++     */
++    private static boolean hasAliasStartingWith(Option option, String prefix)
++    {
++        for (String alias : option.getAliases())
++        {
++            if (alias.startsWith(prefix))
++            {
++                return true;
++            }
++        }
++        return false;
++    }
++
++    /**
++     * Returns the long name of the option with the alias specified. As with long
++     * names, the option added last wins if several options have the same alias.
++     *
++     * @param name the name to resolve, without leading hyphens
++     * @return the long name of the option, or the name itself if it is a long name or not an alias
++     */
++    private String resolveAlias(String name)
++    {
++        String resolved = name;
++        if (!longOpts.containsKey(name))
++        {
++            for (Map.Entry<String, Option> entry : longOpts.entrySet())
++            {
++                if (entry.getValue().getAliases().contains(name))
++                {
++                    resolved = entry.getKey();
++                }
++            }
++        }
++        return resolved;
++    }
++
++    /**
+      * Returns whether the named {@link Option} is a member of this {@link Options}.
+      *
+      * @param opt short or long name of the {@link Option}
+@@ -323,13 +361,13 @@
+     {
+         opt = Util.stripLeadingHyphens(opt);
+ 
+-        return shortOpts.containsKey(opt) || longOpts.containsKey(opt);
++        return shortOpts.containsKey(opt) || longOpts.containsKey(resolveAlias(opt));
+     }
+ 
+     /**
+      * Returns whether the named {@link Option} is a member of this {@link Options}.
+      *
+-     * @param opt long name of the {@link Option}
++     * @param opt long name or alias of the {@link Option}
+      * @return true if the named {@link Option} is a member of this {@link Options}
+      * @since 1.3
+      */
+@@ -337,7 +375,7 @@
+     {
+         opt = Util.stripLeadingHyphens(opt);
+ 
+-        return longOpts.containsKey(opt);
++        return longOpts.containsKey(resolveAlias(opt));
+     }
+ 
+     /**
+@@ -351,7 +389,8 @@
+     {
+         opt = Util.stripLeadingHyphens(opt);
+ 
+-        return shortOpts.containsKey(opt);
++        // an option without a short name is registered by its long name
++        return shortOpts.containsKey(opt) || shortOpts.containsKey(resolveAlias(opt));
+     }
+ 
+     /**

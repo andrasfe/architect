@@ -1,0 +1,493 @@
+--- a/src/main/java/org/apache/commons/cli/Option.java
++++ b/src/main/java/org/apache/commons/cli/Option.java
+@@ -33,6 +33,8 @@
+  * <p>
+  * <b>Note:</b> once an {@link Option} has been added to an instance
+  * of {@link Options}, it's required flag may not be changed anymore.
++ * Once that instance is {@link Options#freeze() frozen}, none of the
++ * setters may be called anymore.
+  *
+  * @see org.apache.commons.cli.Options
+  * @see org.apache.commons.cli.CommandLine
+@@ -80,6 +82,9 @@
+     /** the character that is the value separator */
+     private char valuesep;
+ 
++    /** specifies whether this option belongs to a frozen set of options */
++    private boolean frozen;
++
+     /**
+      * Private constructor used by the nested Builder class.
+      * 
+@@ -212,11 +217,13 @@
+      * input type is supposed to be a {@link Class} object. 
+      *
+      * @param type the type of this Option
++     * @throws IllegalStateException if this Option belongs to a frozen {@link Options}
+      * @deprecated since 1.3, use {@link #setType(Class)} instead
+      */
+     @Deprecated
+     public void setType(Object type)
+     {
++        checkNotFrozen();
+         this.type = (Class<?>) type;
+     }
+ 
+@@ -224,10 +231,12 @@
+      * Sets the type of this Option.
+      *
+      * @param type the type of this Option
++     * @throws IllegalStateException if this Option belongs to a frozen {@link Options}
+      * @since 1.3
+      */
+     public void setType(Class<?> type)
+     {
++        checkNotFrozen();
+         this.type = type;
+     }
+ 
+@@ -245,9 +254,11 @@
+      * Sets the long name of this Option.
+      *
+      * @param longOpt the long name of this Option
++     * @throws IllegalStateException if this Option belongs to a frozen {@link Options}
+      */
+     public void setLongOpt(String longOpt)
+     {
++        checkNotFrozen();
+         this.longOpt = longOpt;
+     }
+ 
+@@ -256,9 +267,11 @@
+      *
+      * @param optionalArg specifies whether the Option can have
+      * an optional argument.
++     * @throws IllegalStateException if this Option belongs to a frozen {@link Options}
+      */
+     public void setOptionalArg(boolean optionalArg)
+     {
++        checkNotFrozen();
+         this.optionalArg = optionalArg;
+     }
+ 
+@@ -304,10 +317,12 @@
+      * Sets the self-documenting description of this Option
+      *
+      * @param description The description of this option
++     * @throws IllegalStateException if this Option belongs to a frozen {@link Options}
+      * @since 1.1
+      */
+     public void setDescription(String description)
+     {
++        checkNotFrozen();
+         this.description = description;
+     }
+ 
+@@ -325,9 +340,11 @@
+      * Sets whether this Option is mandatory.
+      *
+      * @param required specifies whether this Option is mandatory
++     * @throws IllegalStateException if this Option belongs to a frozen {@link Options}
+      */
+     public void setRequired(boolean required)
+     {
++        checkNotFrozen();
+         this.required = required;
+     }
+ 
+@@ -335,9 +352,11 @@
+      * Sets the display name for the argument value.
+      *
+      * @param argName the display name for the argument value.
++     * @throws IllegalStateException if this Option belongs to a frozen {@link Options}
+      */
+     public void setArgName(String argName)
+     {
++        checkNotFrozen();
+         this.argName = argName;
+     }
+ 
+@@ -375,9 +394,11 @@
+      * Sets the number of argument values this Option can take.
+      *
+      * @param num the number of argument values
++     * @throws IllegalStateException if this Option belongs to a frozen {@link Options}
+      */
+     public void setArgs(int num)
+     {
++        checkNotFrozen();
+         this.numberOfArgs = num;
+     }
+ 
+@@ -386,9 +407,11 @@
+      * was a Java property, the value separator would be '='.
+      *
+      * @param sep The value separator.
++     * @throws IllegalStateException if this Option belongs to a frozen {@link Options}
+      */
+     public void setValueSeparator(char sep)
+     {
++        checkNotFrozen();
+         this.valuesep = sep;
+     }
+ 
+@@ -636,6 +659,9 @@
+      * After calling this method, it is very likely you will want to call 
+      * clearValues(). 
+      *
++     * The clone belongs to no {@link Options}, so it can be changed even if
++     * this Option belongs to a frozen one.
++     *
+      * @return a clone of this Option instance
+      * @throws RuntimeException if a {@link CloneNotSupportedException} has been thrown
+      * by {@code super.clone()}
+@@ -647,6 +673,7 @@
+         {
+             Option option = (Option) super.clone();
+             option.values = new ArrayList<String>(values);
++            option.frozen = false;
+             return option;
+         }
+         catch (CloneNotSupportedException cnse)
+@@ -664,6 +691,28 @@
+     void clearValues()
+     {
+         values.clear();
++    }
++
++    /**
++     * Closes the definition of this Option against changes. The values found
++     * by a parse are not part of the definition.
++     */
++    void freeze()
++    {
++        frozen = true;
++    }
++
++    /**
++     * Ensures that the definition of this Option may be changed.
++     *
++     * @throws IllegalStateException if this Option belongs to a frozen {@link Options}
++     */
++    void checkNotFrozen()
++    {
++        if (frozen)
++        {
++            throw new IllegalStateException("The option '" + getKey() + "' belongs to a frozen set of options");
++        }
+     }
+ 
+     /**
+--- a/src/main/java/org/apache/commons/cli/OptionGroup.java
++++ b/src/main/java/org/apache/commons/cli/OptionGroup.java
+@@ -19,12 +19,16 @@
+ 
+ import java.io.Serializable;
+ import java.util.Collection;
++import java.util.Collections;
+ import java.util.Iterator;
+ import java.util.LinkedHashMap;
+ import java.util.Map;
+ 
+ /**
+  * A group of mutually exclusive options.
++ * <p>
++ * Once a group belongs to a {@link Options#freeze() frozen} {@link Options},
++ * only its selected option may be changed.
+  *
+  * @version $Id: OptionGroup.java 1749596 2016-06-21 20:27:06Z britter $
+  */
+@@ -34,7 +38,7 @@
+     private static final long serialVersionUID = 1L;
+     
+     /** hold the options */
+-    private final Map<String, Option> optionMap = new LinkedHashMap<String, Option>();
++    private Map<String, Option> optionMap = new LinkedHashMap<String, Option>();
+ 
+     /** the name of the selected option */
+     private String selected;
+@@ -42,14 +46,20 @@
+     /** specified whether this group is required */
+     private boolean required;
+ 
++    /** specifies whether this group belongs to a frozen set of options */
++    private boolean frozen;
++
+     /**
+      * Add the specified <code>Option</code> to this group.
+      *
+      * @param option the option to add to this group
+      * @return this option group with the option added
++     * @throws IllegalStateException if this group belongs to a frozen {@link Options}
+      */
+     public OptionGroup addOption(Option option)
+     {
++        checkNotFrozen();
++
+         // key   - option name
+         // value - the option
+         optionMap.put(option.getKey(), option);
+@@ -59,7 +69,8 @@
+ 
+     /**
+      * @return the names of the options in this group as a 
+-     * <code>Collection</code>
++     * <code>Collection</code>, read-only if this group belongs to a frozen
++     * {@link Options}
+      */
+     public Collection<String> getNames()
+     {
+@@ -68,7 +79,8 @@
+     }
+ 
+     /**
+-     * @return the options in this group as a <code>Collection</code>
++     * @return the options in this group as a <code>Collection</code>,
++     * read-only if this group belongs to a frozen {@link Options}
+      */
+     public Collection<Option> getOptions()
+     {
+@@ -115,9 +127,11 @@
+ 
+     /**
+      * @param required specifies if this group is required
++     * @throws IllegalStateException if this group belongs to a frozen {@link Options}
+      */
+     public void setRequired(boolean required)
+     {
++        checkNotFrozen();
+         this.required = required;
+     }
+ 
+@@ -129,6 +143,40 @@
+     public boolean isRequired()
+     {
+         return required;
++    }
++
++    /**
++     * Closes the definition of this group and of its options against changes.
++     * The selected option is not part of the definition.
++     */
++    void freeze()
++    {
++        if (frozen)
++        {
++            return;
++        }
++
++        for (Option option : optionMap.values())
++        {
++            option.freeze();
++        }
++
++        // copied, as the collections handed out so far write through to the old map
++        optionMap = Collections.unmodifiableMap(new LinkedHashMap<String, Option>(optionMap));
++        frozen = true;
++    }
++
++    /**
++     * Ensures that the definition of this group may be changed.
++     *
++     * @throws IllegalStateException if this group belongs to a frozen {@link Options}
++     */
++    private void checkNotFrozen()
++    {
++        if (frozen)
++        {
++            throw new IllegalStateException("The option group " + this + " belongs to a frozen set of options");
++        }
+     }
+ 
+     /**
+--- a/src/main/java/org/apache/commons/cli/Options.java
++++ b/src/main/java/org/apache/commons/cli/Options.java
+@@ -35,6 +35,9 @@
+  * It may flexibly parse long and short options, with or without
+  * values.  Additionally, it may parse only a portion of a commandline,
+  * allowing for flexible multi-stage parsing.
++ * <p>
++ * Once all options are declared, the set can be closed against changes
++ * with {@link #freeze()}.
+  *
+  * @see org.apache.commons.cli.CommandLine
+  *
+@@ -59,14 +62,29 @@
+     /** a map of the option groups */
+     private final Map<String, OptionGroup> optionGroups = new LinkedHashMap<String, OptionGroup>();
+ 
++    /** specifies whether the definition of this set is closed against changes */
++    private boolean frozen;
++
+     /**
+      * Add the specified option group.
+      *
+      * @param group the OptionGroup that is to be added
+      * @return the resulting Options instance
++     * @throws IllegalStateException if this set is frozen, or if a required
++     * option of the group belongs to another set that is frozen
+      */
+     public Options addOptionGroup(OptionGroup group)
+     {
++        checkNotFrozen();
++        for (Option option : group.getOptions())
++        {
++            // checked up front, so that a failure leaves nothing half added
++            if (option.isRequired())
++            {
++                option.checkNotFrozen();
++            }
++        }
++
+         if (group.isRequired())
+         {
+             requiredOpts.add(group);
+@@ -77,7 +95,10 @@
+             // an Option cannot be required if it is in an
+             // OptionGroup, either the group is required or
+             // nothing is required
+-            option.setRequired(false);
++            if (option.isRequired())
++            {
++                option.setRequired(false);
++            }
+ 
+             if (option.hasLongOpt())
+             {
+@@ -111,10 +132,12 @@
+      * @param opt Short single-character name of the option.
+      * @param description Self-documenting description
+      * @return the resulting Options instance
++     * @throws IllegalStateException if this set is frozen
+      * @since 1.3
+      */
+     public Options addOption(String opt, String description)
+     {
++        checkNotFrozen();
+         shortOpts.put(opt, new Option(opt, description));
+         return this;
+     }
+@@ -130,9 +153,11 @@
+      * @param hasArg flag signally if an argument is required after this option
+      * @param description Self-documenting description
+      * @return the resulting Options instance
++     * @throws IllegalStateException if this set is frozen
+      */
+     public Options addOption(String opt, boolean hasArg, String description)
+     {
++        checkNotFrozen();
+         Option option = new Option(opt, hasArg, description);
+         shortOpts.put(opt, option);
+         return this;
+@@ -150,9 +175,11 @@
+      * @param hasArg flag signally if an argument is required after this option
+      * @param description Self-documenting description
+      * @return the resulting Options instance
++     * @throws IllegalStateException if this set is frozen
+      */
+     public Options addOption(String opt, String longOpt, boolean hasArg, String description)
+     {
++        checkNotFrozen();
+         Option option = new Option(opt, longOpt, hasArg, description);
+         if (longOpt != null)
+         {
+@@ -182,10 +209,12 @@
+      * @param hasArg flag signally if an argument is required after this option
+      * @param description Self-documenting description
+      * @return the resulting Options instance
++     * @throws IllegalStateException if this set is frozen
+      * @since 1.4
+      */
+     public Options addRequiredOption(String opt, String longOpt, boolean hasArg, String description)
+     {
++        checkNotFrozen();
+         Option option = new Option(opt, longOpt, hasArg, description);
+         option.setRequired(true);
+ 
+@@ -205,9 +234,11 @@
+      *
+      * @param opt the option that is to be added
+      * @return the resulting Options instance
++     * @throws IllegalStateException if this set is frozen
+      */
+     public Options addOption(Option opt)
+     {
++        checkNotFrozen();
+         String key = opt.getKey();
+ 
+         // add it to the long option list
+@@ -363,6 +394,74 @@
+     public OptionGroup getOptionGroup(Option opt)
+     {
+         return optionGroups.get(opt.getKey());
++    }
++
++    /**
++     * Closes this set against changes. From now on its definition is final:
++     * any call that adds an option or a group to this set, or that sets or
++     * adds anything on one of its options or groups, throws an
++     * {@link IllegalStateException} and changes nothing.
++     * <p>
++     * What a parse finds out, such as the selected option of a group, is not
++     * part of the definition, so a frozen set can still be parsed against any
++     * number of times. A copy made with {@link Option#clone()} belongs to no
++     * set and can be changed. Freezing a frozen set has no effect.
++     * </p>
++     *
++     * @return this Options instance
++     * @since 1.4
++     */
++    public Options freeze()
++    {
++        // an option replaced under its short name may still be found by its long name
++        for (Option option : shortOpts.values())
++        {
++            option.freeze();
++        }
++        for (Option option : longOpts.values())
++        {
++            option.freeze();
++        }
++
++        // a required group without options is only found in the required options
++        for (OptionGroup group : optionGroups.values())
++        {
++            group.freeze();
++        }
++        for (Object required : requiredOpts)
++        {
++            if (required instanceof OptionGroup)
++            {
++                ((OptionGroup) required).freeze();
++            }
++        }
++
++        frozen = true;
++        return this;
++    }
++
++    /**
++     * Returns whether this set is closed against changes.
++     *
++     * @return true if {@link #freeze()} has been called on this set
++     * @since 1.4
++     */
++    public boolean isFrozen()
++    {
++        return frozen;
++    }
++
++    /**
++     * Ensures that the definition of this set may be changed.
++     *
++     * @throws IllegalStateException if this set is frozen
++     */
++    private void checkNotFrozen()
++    {
++        if (frozen)
++        {
++            throw new IllegalStateException("The set of options is frozen");
++        }
+     }
+ 
+     /**

@@ -1,0 +1,1549 @@
+--- a/src/main/java/org/apache/commons/cli/CommandLine.java
++++ b/src/main/java/org/apache/commons/cli/CommandLine.java
+@@ -64,7 +64,15 @@
+      */
+     public boolean hasOption(String opt)
+     {
+-        return options.contains(resolveOption(opt));
++        opt = Util.stripLeadingHyphens(opt);
++        for (Option option : options)
++        {
++            if (opt.equals(option.getOpt()) || opt.equals(option.getLongOpt()))
++            {
++                return true;
++            }
++        }
++        return false;
+     }
+ 
+     /** 
+@@ -75,7 +83,13 @@
+      */
+     public boolean hasOption(char opt)
+     {
+-        return hasOption(String.valueOf(opt));
++        String name = Util.stripLeadingHyphens(String.valueOf(opt));
++        boolean found = false;
++        for (int i = 0; i < options.size() && !found; i++)
++        {
++            found = name.equals(options.get(i).getLongOpt()) || name.equals(options.get(i).getOpt());
++        }
++        return found;
+     }
+ 
+     /**
+@@ -110,14 +124,43 @@
+      */
+     public Object getParsedOptionValue(String opt) throws ParseException
+     {
+-        String res = getOptionValue(opt);
+-        Option option = resolveOption(opt);
+-        
++        String name = Util.stripLeadingHyphens(opt);
++        Option option = null;
++        List<String> given = new ArrayList<String>();
++        for (Option candidate : options)
++        {
++            if (opt.equals(candidate.getOpt()) || opt.equals(candidate.getLongOpt()))
++            {
++                given.addAll(candidate.getValuesList());
++            }
++            if (option == null && (name.equals(candidate.getLongOpt()) || name.equals(candidate.getOpt())))
++            {
++                option = candidate;
++            }
++        }
++        String res = given.isEmpty() ? null : given.get(0);
++
+         if (option == null || res == null)
+         {
+             return null;
+         }
+         
++        if (option.getType() == PatternOptionBuilder.NUMBER_VALUE)
++        {
++            try
++            {
++                if (res.indexOf('.') == -1)
++                {
++                    return Long.valueOf(res);
++                }
++                return Double.valueOf(res);
++            }
++            catch (NumberFormatException nfe)
++            {
++                throw new ParseException(nfe.getMessage());
++            }
++        }
++
+         return TypeHandler.createValue(res, option.getType());
+     }
+ 
+@@ -141,9 +184,17 @@
+      */
+     public String getOptionValue(String opt)
+     {
+-        String[] values = getOptionValues(opt);
++        List<String> found = new ArrayList<String>();
+ 
+-        return (values == null) ? null : values[0];
++        for (Option option : options)
++        {
++            if (opt.equals(option.getOpt()) || opt.equals(option.getLongOpt()))
++            {
++                found.addAll(option.getValuesList());
++            }
++        }
++
++        return found.isEmpty() ? null : found.get(0);
+     }
+ 
+     /** 
+@@ -155,7 +206,16 @@
+      */
+     public String getOptionValue(char opt)
+     {
+-        return getOptionValue(String.valueOf(opt));
++        String name = String.valueOf(opt);
++        List<String> values = new ArrayList<String>();
++        for (Option option : options)
++        {
++            if ((name.equals(option.getLongOpt()) || name.equals(option.getOpt())) && values.isEmpty())
++            {
++                values = option.getValuesList();
++            }
++        }
++        return values.isEmpty() ? null : values.get(0);
+     }
+ 
+     /** 
+@@ -180,31 +240,6 @@
+         return values.isEmpty() ? null : values.toArray(new String[values.size()]);
+     }
+ 
+-    /**
+-     * Retrieves the option object given the long or short option as a String
+-     * 
+-     * @param opt short or long name of the option
+-     * @return Canonicalized option
+-     */
+-    private Option resolveOption(String opt)
+-    {
+-        opt = Util.stripLeadingHyphens(opt);
+-        for (Option option : options)
+-        {
+-            if (opt.equals(option.getOpt()))
+-            {
+-                return option;
+-            }
+-
+-            if (opt.equals(option.getLongOpt()))
+-            {
+-                return option;
+-            }
+-
+-        }
+-        return null;
+-    }
+-
+     /** 
+      * Retrieves the array of values, if any, of an option.
+      *
+@@ -214,7 +249,17 @@
+      */
+     public String[] getOptionValues(char opt)
+     {
+-        return getOptionValues(String.valueOf(opt));
++        String key = String.valueOf(opt);
++        List<String> all = new ArrayList<String>();
++        for (Iterator<Option> it = options.iterator(); it.hasNext();)
++        {
++            Option o = it.next();
++            if (key.equals(o.getLongOpt()) || key.equals(o.getOpt()))
++            {
++                all.addAll(o.getValuesList());
++            }
++        }
++        return all.size() > 0 ? all.toArray(new String[all.size()]) : null;
+     }
+ 
+     /** 
+@@ -228,7 +273,15 @@
+      */
+     public String getOptionValue(String opt, String defaultValue)
+     {
+-        String answer = getOptionValue(opt);
++        String answer = null;
++        for (int i = options.size() - 1; i >= 0; i--)
++        {
++            Option option = options.get(i);
++            if ((opt.equals(option.getLongOpt()) || opt.equals(option.getOpt())) && !option.getValuesList().isEmpty())
++            {
++                answer = option.getValuesList().get(0);
++            }
++        }
+ 
+         return (answer != null) ? answer : defaultValue;
+     }
+--- a/src/main/java/org/apache/commons/cli/DefaultParser.java
++++ b/src/main/java/org/apache/commons/cli/DefaultParser.java
+@@ -127,7 +127,11 @@
+         // add the default options
+         handleProperties(properties);
+ 
+-        checkRequiredOptions();
++        // if there are required options that have not been processed
++        if (!expectedOpts.isEmpty())
++        {
++            throw new MissingOptionException(expectedOpts);
++        }
+ 
+         return cmd;
+     }
+@@ -178,29 +182,26 @@
+                     continue;
+                 }
+ 
+-                handleOption(opt);
++                Option added = (Option) opt.clone();
++                if (opt.isRequired())
++                {
++                    expectedOpts.remove(added.getKey());
++                }
++                if (group != null)
++                {
++                    if (group.isRequired())
++                    {
++                        expectedOpts.remove(group);
++                    }
++                    group.setSelected(added);
++                }
++                cmd.addOption(added);
+                 currentOption = null;
+             }
+         }
+     }
+ 
+     /**
+-     * Throws a {@link MissingOptionException} if all of the required options
+-     * are not present.
+-     *
+-     * @throws MissingOptionException if any of the required Options
+-     * are not present.
+-     */
+-    private void checkRequiredOptions() throws MissingOptionException
+-    {
+-        // if there are required options that have not been processed
+-        if (!expectedOpts.isEmpty())
+-        {
+-            throw new MissingOptionException(expectedOpts);
+-        }
+-    }
+-
+-    /**
+      * Throw a {@link MissingArgumentException} if the current option
+      * didn't receive the number of arguments expected.
+      */
+@@ -230,13 +231,21 @@
+         {
+             skipParsing = true;
+         }
+-        else if (currentOption != null && currentOption.acceptsArg() && isArgument(token))
++        else if (currentOption != null && currentOption.acceptsArg()
++                && (!(isLongOption(token) || isShortOption(token)) || isNegativeNumber(token)))
+         {
+             currentOption.addValueForProcessing(Util.stripLeadingAndTrailingQuotes(token));
+         }
+         else if (token.startsWith("--"))
+         {
+-            handleLongOption(token);
++            if (token.indexOf('=') == -1)
++            {
++                handleLongOptionWithoutEqual(token);
++            }
++            else
++            {
++                handleLongOptionWithEqual(token);
++            }
+         }
+         else if (token.startsWith("-") && !"-".equals(token))
+         {
+@@ -254,16 +263,6 @@
+     }
+ 
+     /**
+-     * Returns true is the token is a valid argument.
+-     *
+-     * @param token
+-     */
+-    private boolean isArgument(String token)
+-    {
+-        return !isOption(token) || isNegativeNumber(token);
+-    }
+-
+-    /**
+      * Check if the token is a negative number.
+      *
+      * @param token
+@@ -282,16 +281,6 @@
+     }
+ 
+     /**
+-     * Tells if the token looks like an option.
+-     *
+-     * @param token
+-     */
+-    private boolean isOption(String token)
+-    {
+-        return isLongOption(token) || isShortOption(token);
+-    }
+-
+-    /**
+      * Tells if the token looks like a short option.
+      * 
+      * @param token
+@@ -335,10 +324,16 @@
+             // long or partial long options (--L, -L, --L=V, -L=V, --l, --l=V)
+             return true;
+         }
+-        else if (getLongPrefix(token) != null && !token.startsWith("--"))
++        else if (!token.startsWith("--"))
+         {
+             // -LV
+-            return true;
++            for (int i = token.length() - 2; i > 2; i--)
++            {
++                if (options.hasLongOption(token.substring(1, i)))
++                {
++                    return true;
++                }
++            }
+         }
+ 
+         return false;
+@@ -371,28 +366,6 @@
+      * Handles the following tokens:
+      *
+      * --L
+-     * --L=V
+-     * --L V
+-     * --l
+-     *
+-     * @param token the command line token to handle
+-     */
+-    private void handleLongOption(String token) throws ParseException
+-    {
+-        if (token.indexOf('=') == -1)
+-        {
+-            handleLongOptionWithoutEqual(token);
+-        }
+-        else
+-        {
+-            handleLongOptionWithEqual(token);
+-        }
+-    }
+-
+-    /**
+-     * Handles the following tokens:
+-     *
+-     * --L
+      * -L
+      * --l
+      * -l
+@@ -412,7 +385,30 @@
+         }
+         else
+         {
+-            handleOption(options.getOption(matchingOpts.get(0)));
++            checkRequiredArgs();
++
++            Option option = (Option) options.getOption(matchingOpts.get(0)).clone();
++            if (option.isRequired())
++            {
++                expectedOpts.remove(option.getKey());
++            }
++
++            OptionGroup group = options.getOptionGroup(option);
++            if (group != null)
++            {
++                if (group.isRequired())
++                {
++                    expectedOpts.remove(group);
++                }
++                if (group.getSelected() != null && !group.getSelected().equals(option.getKey()))
++                {
++                    throw new AlreadySelectedException(group, option);
++                }
++                group.setSelected(option);
++            }
++
++            cmd.addOption(option);
++            currentOption = option.hasArg() ? option : null;
+         }
+     }
+ 
+@@ -447,16 +443,41 @@
+         {
+             Option option = options.getOption(matchingOpts.get(0));
+ 
+-            if (option.acceptsArg())
++            if (!option.acceptsArg())
+             {
+-                handleOption(option);
+-                currentOption.addValueForProcessing(value);
+-                currentOption = null;
++                handleUnknownToken(currentToken);
++                return;
+             }
+-            else
++
++            checkRequiredArgs();
++            option = (Option) option.clone();
++
++            OptionGroup group = options.getOptionGroup(option);
++            if (option.isRequired())
+             {
+-                handleUnknownToken(currentToken);
++                expectedOpts.remove(option.getKey());
+             }
++            if (group != null)
++            {
++                if (group.isRequired())
++                {
++                    expectedOpts.remove(group);
++                }
++                String chosen = group.getSelected();
++                if (chosen == null || chosen.equals(option.getKey()))
++                {
++                    group.setSelected(option);
++                }
++                else
++                {
++                    throw new AlreadySelectedException(group, option);
++                }
++            }
++            cmd.addOption(option);
++
++            currentOption = option.hasArg() ? option : null;
++            currentOption.addValueForProcessing(value);
++            currentOption = null;
+         }
+     }
+ 
+@@ -512,7 +533,14 @@
+             else
+             {
+                 // look for a long prefix (-Xmx512m)
+-                String opt = getLongPrefix(t);
++                String opt = null;
++                for (int i = t.length() - 2; i > 1 && opt == null; i--)
++                {
++                    if (options.hasLongOption(t.substring(0, i)))
++                    {
++                        opt = t.substring(0, i);
++                    }
++                }
+ 
+                 if (opt != null && options.getOption(opt).acceptsArg())
+                 {
+@@ -572,30 +600,6 @@
+     }
+ 
+     /**
+-     * Search for a prefix that is the long name of an option (-Xmx512m)
+-     *
+-     * @param token
+-     */
+-    private String getLongPrefix(String token)
+-    {
+-        String t = Util.stripLeadingHyphens(token);
+-
+-        int i;
+-        String opt = null;
+-        for (i = t.length() - 2; i > 1; i--)
+-        {
+-            String prefix = t.substring(0, i);
+-            if (options.hasLongOption(prefix))
+-            {
+-                opt = prefix;
+-                break;
+-            }
+-        }
+-        
+-        return opt;
+-    }
+-
+-    /**
+      * Check if the specified token is a Java-like property (-Dkey=value).
+      */
+     private boolean isJavaProperty(String token)
+@@ -613,37 +617,15 @@
+ 
+         option = (Option) option.clone();
+ 
+-        updateRequiredOptions(option);
+-
+-        cmd.addOption(option);
+-
+-        if (option.hasArg())
+-        {
+-            currentOption = option;
+-        }
+-        else
+-        {
+-            currentOption = null;
+-        }
+-    }
+-
+-    /**
+-     * Removes the option or its group from the list of expected elements.
+-     *
+-     * @param option
+-     */
+-    private void updateRequiredOptions(Option option) throws AlreadySelectedException
+-    {
+         if (option.isRequired())
+         {
+             expectedOpts.remove(option.getKey());
+         }
+ 
+         // if the option is in an OptionGroup make that option the selected option of the group
+-        if (options.getOptionGroup(option) != null)
++        OptionGroup group = options.getOptionGroup(option);
++        if (group != null)
+         {
+-            OptionGroup group = options.getOptionGroup(option);
+-
+             if (group.isRequired())
+             {
+                 expectedOpts.remove(group);
+@@ -651,6 +633,17 @@
+ 
+             group.setSelected(option);
+         }
++
++        cmd.addOption(option);
++
++        if (option.hasArg())
++        {
++            currentOption = option;
++        }
++        else
++        {
++            currentOption = null;
++        }
+     }
+ 
+     /**
+@@ -688,7 +681,32 @@
+ 
+             if (options.hasOption(ch))
+             {
+-                handleOption(options.getOption(ch));
++                checkRequiredArgs();
++
++                Option opt = (Option) options.getOption(ch).clone();
++                if (opt.isRequired())
++                {
++                    expectedOpts.remove(opt.getKey());
++                }
++
++                OptionGroup optGroup = options.getOptionGroup(opt);
++                if (optGroup != null)
++                {
++                    if (optGroup.isRequired())
++                    {
++                        expectedOpts.remove(optGroup);
++                    }
++
++                    String selected = optGroup.getSelected();
++                    if (selected != null && !selected.equals(opt.getKey()))
++                    {
++                        throw new AlreadySelectedException(optGroup, opt);
++                    }
++                    optGroup.setSelected(opt);
++                }
++
++                cmd.addOption(opt);
++                currentOption = opt.hasArg() ? opt : null;
+ 
+                 if (currentOption != null && token.length() != i + 1)
+                 {
+--- a/src/main/java/org/apache/commons/cli/HelpFormatter.java
++++ b/src/main/java/org/apache/commons/cli/HelpFormatter.java
+@@ -27,8 +27,10 @@
+ import java.util.Collection;
+ import java.util.Collections;
+ import java.util.Comparator;
++import java.util.IdentityHashMap;
+ import java.util.Iterator;
+ import java.util.List;
++import java.util.Map;
+ 
+ /**
+  * A formatter of help messages for command line options.
+@@ -514,7 +516,21 @@
+                           String header, Options options, int leftPad, 
+                           int descPad, String footer)
+     {
+-        printHelp(pw, width, cmdLineSyntax, header, options, leftPad, descPad, footer, false);
++        if (cmdLineSyntax == null || cmdLineSyntax.length() == 0)
++        {
++            throw new IllegalArgumentException("cmdLineSyntax not provided");
++        }
++
++        printUsage(pw, width, cmdLineSyntax);
++        if (header != null && !header.trim().isEmpty())
++        {
++            printWrapped(pw, width, header);
++        }
++        printOptions(pw, width, options, leftPad, descPad);
++        if (footer != null && !footer.trim().isEmpty())
++        {
++            printWrapped(pw, width, footer);
++        }
+     }
+ 
+ 
+@@ -548,7 +564,48 @@
+ 
+         if (autoUsage)
+         {
+-            printUsage(pw, width, cmdLineSyntax, options);
++            StringBuffer usage = new StringBuffer(getSyntaxPrefix()).append(cmdLineSyntax).append(" ");
++            List<OptionGroup> groups = new ArrayList<OptionGroup>();
++
++            List<Option> optList = new ArrayList<Option>(options.getOptions());
++            if (getOptionComparator() != null)
++            {
++                Collections.sort(optList, getOptionComparator());
++            }
++            for (Iterator<Option> it = optList.iterator(); it.hasNext();)
++            {
++                Option option = it.next();
++                OptionGroup group = options.getOptionGroup(option);
++
++                if (group == null)
++                {
++                    appendOption(usage, option, option.isRequired());
++                }
++                else if (!groups.contains(group))
++                {
++                    groups.add(group);
++
++                    List<Option> members = new ArrayList<Option>(group.getOptions());
++                    if (getOptionComparator() != null)
++                    {
++                        Collections.sort(members, getOptionComparator());
++                    }
++                    usage.append(group.isRequired() ? "" : "[");
++                    for (Iterator<Option> iter = members.iterator(); iter.hasNext();)
++                    {
++                        appendOption(usage, iter.next(), true);
++                        usage.append(iter.hasNext() ? " | " : "");
++                    }
++                    usage.append(group.isRequired() ? "" : "]");
++                }
++
++                if (it.hasNext())
++                {
++                    usage.append(" ");
++                }
++            }
++
++            printWrapped(pw, width, usage.indexOf(" ") + 1, usage.toString());
+         }
+         else
+         {
+@@ -560,7 +617,7 @@
+             printWrapped(pw, width, header);
+         }
+ 
+-        printOptions(pw, width, options, leftPad, descPad);
++        pw.println(renderOptions(new StringBuffer(), width, options, leftPad, descPad).toString());
+ 
+         if (footer != null && footer.trim().length() > 0)
+         {
+@@ -609,7 +666,21 @@
+ 
+ 
+                     // add the usage clause
+-                    appendOptionGroup(buff, group);
++                    buff.append(group.isRequired() ? "" : "[");
++                    List<Option> groupOpts = new ArrayList<Option>(group.getOptions());
++                    if (getOptionComparator() != null)
++                    {
++                        Collections.sort(groupOpts, getOptionComparator());
++                    }
++                    for (Iterator<Option> opts = groupOpts.iterator(); opts.hasNext();)
++                    {
++                        appendOption(buff, opts.next(), true);
++                        if (opts.hasNext())
++                        {
++                            buff.append(" | ");
++                        }
++                    }
++                    buff.append(group.isRequired() ? "" : "]");
+                 }
+ 
+                 // otherwise the option was displayed in the group
+@@ -634,44 +705,6 @@
+     }
+ 
+     /**
+-     * Appends the usage clause for an OptionGroup to a StringBuffer.  
+-     * The clause is wrapped in square brackets if the group is required.
+-     * The display of the options is handled by appendOption
+-     * @param buff the StringBuffer to append to
+-     * @param group the group to append
+-     * @see #appendOption(StringBuffer,Option,boolean)
+-     */
+-    private void appendOptionGroup(StringBuffer buff, OptionGroup group)
+-    {
+-        if (!group.isRequired())
+-        {
+-            buff.append("[");
+-        }
+-
+-        List<Option> optList = new ArrayList<Option>(group.getOptions());
+-        if (getOptionComparator() != null)
+-        {
+-            Collections.sort(optList, getOptionComparator());
+-        }
+-        // for each option in the OptionGroup
+-        for (Iterator<Option> it = optList.iterator(); it.hasNext();)
+-        {
+-            // whether the option is required or not is handled at group level
+-            appendOption(buff, it.next(), true);
+-
+-            if (it.hasNext())
+-            {
+-                buff.append(" | ");
+-            }
+-        }
+-
+-        if (!group.isRequired())
+-        {
+-            buff.append("]");
+-        }
+-    }
+-
+-    /**
+      * Appends the usage clause for an Option to a StringBuffer.  
+      *
+      * @param buff the StringBuffer to append to
+@@ -738,10 +771,83 @@
+     public void printOptions(PrintWriter pw, int width, Options options, 
+                              int leftPad, int descPad)
+     {
+-        StringBuffer sb = new StringBuffer();
++        String indent = createPadding(leftPad);
++        String gap = createPadding(descPad);
+ 
+-        renderOptions(sb, width, options, leftPad, descPad);
+-        pw.println(sb.toString());
++        int column = 0;
++        Map<Option, String> labels = new IdentityHashMap<Option, String>();
++        for (Option opt : options.getOptions())
++        {
++            String label = opt.getOpt() != null ? getOptPrefix() + opt.getOpt() : "   ";
++            if (opt.getOpt() == null || opt.hasLongOpt())
++            {
++                label += (opt.getOpt() != null ? "," : "") + getLongOptPrefix() + opt.getLongOpt();
++            }
++            if (opt.hasArg() && "".equals(opt.getArgName()))
++            {
++                label += " ";
++            }
++            else if (opt.hasArg())
++            {
++                label += (opt.hasLongOpt() ? longOptSeparator : " ") + "<"
++                        + (opt.getArgName() == null ? getArgName() : opt.getArgName()) + ">";
++            }
++            labels.put(opt, indent + label);
++            column = Math.max(column, indent.length() + label.length());
++        }
++
++        List<Option> sorted = new ArrayList<Option>(options.getOptions());
++        if (getOptionComparator() != null)
++        {
++            Collections.sort(sorted, getOptionComparator());
++        }
++
++        StringBuilder out = new StringBuilder();
++        String newLine = "";
++        for (Option opt : sorted)
++        {
++            StringBuilder row = new StringBuilder(labels.get(opt));
++            while (row.length() < column)
++            {
++                row.append(' ');
++            }
++            row.append(gap).append(opt.getDescription() != null ? opt.getDescription() : "");
++            out.append(newLine);
++            newLine = getNewLine();
++
++            String line = row.toString();
++            boolean wrapped = false;
++            while (true)
++            {
++                int end = line.indexOf('\n');
++                end = end == -1 || end > width ? line.indexOf('\t') : end;
++                if (end != -1 && end <= width)
++                {
++                    end++;
++                }
++                else if (line.length() <= width || width == -1)
++                {
++                    break;
++                }
++                else
++                {
++                    end = width;
++                    while (end > 0 && " \n\r".indexOf(line.charAt(end)) == -1)
++                    {
++                        end--;
++                    }
++                    end = end > 0 ? end : width;
++                }
++
++                int tab = column + descPad < width ? column + descPad : 1;
++                end = wrapped && line.length() > width && end == tab - 1 ? width : end;
++                out.append(rtrim(line.substring(0, end))).append(newLine);
++                line = createPadding(tab) + line.substring(end).trim();
++                wrapped = true;
++            }
++            out.append(wrapped ? line : rtrim(line));
++        }
++        pw.println(out.toString());
+     }
+ 
+     /**
+@@ -753,7 +859,41 @@
+      */
+     public void printWrapped(PrintWriter pw, int width, String text)
+     {
+-        printWrapped(pw, width, 0, text);
++        StringBuilder out = new StringBuilder();
++        BufferedReader reader = new BufferedReader(new StringReader(text));
++        try
++        {
++            String line = reader.readLine();
++            boolean wrapped = false;
++            while (line != null)
++            {
++                int cut = line.indexOf('\t') + 1;
++                if (cut == 0 || cut - 1 > width)
++                {
++                    cut = line.lastIndexOf(' ', width);
++                    cut = line.length() <= width ? -1 : cut > 0 ? cut : width;
++                }
++
++                if (cut != -1)
++                {
++                    out.append(rtrim(line.substring(0, cut))).append(getNewLine());
++                    line = (width > 0 ? "" : " ") + line.substring(cut).trim();
++                    wrapped = true;
++                }
++                else
++                {
++                    out.append(wrapped ? line : rtrim(line));
++                    line = reader.readLine();
++                    out.append(line != null ? getNewLine() : "");
++                    wrapped = false;
++                }
++            }
++        }
++        catch (IOException e) //NOPMD
++        {
++            // cannot happen
++        }
++        pw.println(out.toString());
+     }
+ 
+     /**
+@@ -768,7 +908,61 @@
+     {
+         StringBuffer sb = new StringBuffer(text.length());
+ 
+-        renderWrappedTextBlock(sb, width, nextLineTabStop, text);
++        try
++        {
++            BufferedReader in = new BufferedReader(new StringReader(text));
++            String line;
++            boolean firstLine = true;
++            while ((line = in.readLine()) != null)
++            {
++                sb.append(firstLine ? "" : getNewLine());
++                firstLine = false;
++
++                String padding = null;
++                while (true)
++                {
++                    int pos = line.indexOf('\t');
++                    if (pos != -1 && pos <= width)
++                    {
++                        pos++;
++                    }
++                    else if (line.length() > width)
++                    {
++                        // chop at the width if there is no space before it
++                        pos = line.lastIndexOf(' ', width);
++                        pos = pos > 0 ? pos : width;
++                    }
++                    else
++                    {
++                        pos = -1;
++                    }
++
++                    if (pos == -1)
++                    {
++                        sb.append(padding == null ? rtrim(line) : line);
++                        break;
++                    }
++                    if (padding != null && line.length() > width && pos == nextLineTabStop - 1)
++                    {
++                        pos = width;
++                    }
++                    sb.append(rtrim(line.substring(0, pos))).append(getNewLine());
++
++                    if (padding == null)
++                    {
++                        // stops infinite loop happening
++                        nextLineTabStop = nextLineTabStop < width ? nextLineTabStop : 1;
++                        padding = createPadding(nextLineTabStop);
++                    }
++                    line = padding + line.substring(pos).trim();
++                }
++            }
++        }
++        catch (IOException e) //NOPMD
++        {
++            // cannot happen
++        }
++
+         pw.println(sb.toString());
+     }
+ 
+@@ -798,17 +992,10 @@
+         // the longest opt string this list will be then used to 
+         // sort options ascending
+         int max = 0;
+-        List<StringBuffer> prefixList = new ArrayList<StringBuffer>();
++        Map<Option, StringBuffer> prefixes = new IdentityHashMap<Option, StringBuffer>();
+ 
+-        List<Option> optList = options.helpOptions();
+-
+-        if (getOptionComparator() != null)
++        for (Option option : options.getOptions())
+         {
+-            Collections.sort(optList, getOptionComparator());
+-        }
+-
+-        for (Option option : optList)
+-        {
+             StringBuffer optBuf = new StringBuffer();
+ 
+             if (option.getOpt() == null)
+@@ -840,16 +1027,21 @@
+                 }
+             }
+ 
+-            prefixList.add(optBuf);
++            prefixes.put(option, optBuf);
+             max = optBuf.length() > max ? optBuf.length() : max;
+         }
+ 
+-        int x = 0;
++        List<Option> optList = new ArrayList<Option>(options.getOptions());
+ 
++        if (getOptionComparator() != null)
++        {
++            Collections.sort(optList, getOptionComparator());
++        }
++
+         for (Iterator<Option> it = optList.iterator(); it.hasNext();)
+         {
+             Option option = it.next();
+-            StringBuilder optBuf = new StringBuilder(prefixList.get(x++).toString());
++            StringBuilder optBuf = new StringBuilder(prefixes.get(option).toString());
+ 
+             if (optBuf.length() < max)
+             {
+@@ -928,43 +1120,6 @@
+ 
+             sb.append(rtrim(text.substring(0, pos))).append(getNewLine());
+         }
+-    }
+-
+-    /**
+-     * Render the specified text width a maximum width. This method differs
+-     * from renderWrappedText by not removing leading spaces after a new line.
+-     *
+-     * @param sb The StringBuffer to place the rendered text into.
+-     * @param width The number of characters to display per line
+-     * @param nextLineTabStop The position on the next line for the first tab.
+-     * @param text The text to be rendered.
+-     */
+-    private Appendable renderWrappedTextBlock(StringBuffer sb, int width, int nextLineTabStop, String text)
+-    {
+-        try
+-        {
+-            BufferedReader in = new BufferedReader(new StringReader(text));
+-            String line;
+-            boolean firstLine = true;
+-            while ((line = in.readLine()) != null)
+-            {
+-                if (!firstLine)
+-                {
+-                    sb.append(getNewLine());
+-                }
+-                else
+-                {
+-                    firstLine = false;
+-                }
+-                renderWrappedText(sb, width, nextLineTabStop, line);
+-            }
+-        }
+-        catch (IOException e) //NOPMD
+-        {
+-            // cannot happen
+-        }
+-
+-        return sb;
+     }
+ 
+     /**
+--- a/src/main/java/org/apache/commons/cli/Option.java
++++ b/src/main/java/org/apache/commons/cli/Option.java
+@@ -217,7 +217,7 @@
+     @Deprecated
+     public void setType(Object type)
+     {
+-        setType((Class<?>) type);
++        this.type = (Class<?>) type;
+     }
+ 
+     /**
+@@ -443,22 +443,7 @@
+         {
+             throw new RuntimeException("NO_ARGS_ALLOWED");
+         }
+-        processValue(value);
+-    }
+ 
+-    /**
+-     * Processes the value.  If this Option has a value separator
+-     * the value will have to be parsed into individual tokens.  When
+-     * n-1 tokens have been processed and there are more value separators
+-     * in the value, parsing is ceased and the remaining characters are
+-     * added as a single token.
+-     *
+-     * @param value The String to be processed.
+-     *
+-     * @since 1.0.1
+-     */
+-    private void processValue(String value)
+-    {
+         // this Option has a separator character
+         if (hasValueSeparator())
+         {
+@@ -478,7 +463,11 @@
+                 }
+ 
+                 // store
+-                add(value.substring(0, index));
++                if (!acceptsArg())
++                {
++                    throw new RuntimeException("Cannot add value, list full.");
++                }
++                values.add(value.substring(0, index));
+ 
+                 // parse
+                 value = value.substring(index + 1);
+@@ -489,26 +478,10 @@
+         }
+ 
+         // store the actual value or the last value that has been parsed
+-        add(value);
+-    }
+-
+-    /**
+-     * Add the value to this Option.  If the number of arguments
+-     * is greater than zero and there is enough space in the list then
+-     * add the value.  Otherwise, throw a runtime exception.
+-     *
+-     * @param value The value to be added to this Option
+-     *
+-     * @since 1.0.1
+-     */
+-    private void add(String value)
+-    {
+         if (!acceptsArg())
+         {
+             throw new RuntimeException("Cannot add value, list full.");
+         }
+-
+-        // store value
+         values.add(value);
+     }
+ 
+@@ -521,7 +494,7 @@
+      */
+     public String getValue()
+     {
+-        return hasNoValues() ? null : values.get(0);
++        return values.isEmpty() ? null : values.get(0);
+     }
+ 
+     /**
+@@ -538,7 +511,7 @@
+      */
+     public String getValue(int index) throws IndexOutOfBoundsException
+     {
+-        return hasNoValues() ? null : values.get(index);
++        return values.isEmpty() ? null : values.get(index);
+     }
+ 
+     /**
+@@ -567,7 +540,7 @@
+      */
+     public String[] getValues()
+     {
+-        return hasNoValues() ? null : values.toArray(new String[values.size()]);
++        return values.isEmpty() ? null : values.toArray(new String[values.size()]);
+     }
+ 
+     /**
+@@ -617,16 +590,6 @@
+         buf.append(" ]");
+ 
+         return buf.toString();
+-    }
+-
+-    /**
+-     * Returns whether this Option has any values.
+-     *
+-     * @return whether this Option has any values.
+-     */
+-    private boolean hasNoValues()
+-    {
+-        return values.isEmpty();
+     }
+ 
+     @Override
+--- a/src/main/java/org/apache/commons/cli/OptionValidator.java
++++ b/src/main/java/org/apache/commons/cli/OptionValidator.java
+@@ -55,7 +55,7 @@
+         {
+             char ch = opt.charAt(0);
+ 
+-            if (!isValidOpt(ch))
++            if (!Character.isJavaIdentifierPart(ch) && ch != '?' && ch != '@')
+             {
+                 throw new IllegalArgumentException("Illegal option name '" + ch + "'");
+             }
+@@ -66,34 +66,12 @@
+         {
+             for (char ch : opt.toCharArray())
+             {
+-                if (!isValidChar(ch))
++                if (!Character.isJavaIdentifierPart(ch))
+                 {
+                     throw new IllegalArgumentException("The option '" + opt + "' contains an illegal "
+                                                        + "character : '" + ch + "'");
+                 }
+             }
+         }
+-    }
+-
+-    /**
+-     * Returns whether the specified character is a valid Option.
+-     *
+-     * @param c the option to validate
+-     * @return true if <code>c</code> is a letter, '?' or '@', otherwise false.
+-     */
+-    private static boolean isValidOpt(char c)
+-    {
+-        return isValidChar(c) || c == '?' || c == '@';
+-    }
+-
+-    /**
+-     * Returns whether the specified character is a valid character.
+-     *
+-     * @param c the character to validate
+-     * @return true if <code>c</code> is a letter.
+-     */
+-    private static boolean isValidChar(char c)
+-    {
+-        return Character.isJavaIdentifierPart(c);
+     }
+ }
+--- a/src/main/java/org/apache/commons/cli/Options.java
++++ b/src/main/java/org/apache/commons/cli/Options.java
+@@ -78,8 +78,13 @@
+             // OptionGroup, either the group is required or
+             // nothing is required
+             option.setRequired(false);
+-            addOption(option);
+ 
++            if (option.hasLongOpt())
++            {
++                longOpts.put(option.getLongOpt(), option);
++            }
++            shortOpts.put(option.getKey(), option);
++
+             optionGroups.put(option.getKey(), group);
+         }
+ 
+@@ -110,7 +115,7 @@
+      */
+     public Options addOption(String opt, String description)
+     {
+-        addOption(opt, null, false, description);
++        shortOpts.put(opt, new Option(opt, description));
+         return this;
+     }
+ 
+@@ -128,7 +133,8 @@
+      */
+     public Options addOption(String opt, boolean hasArg, String description)
+     {
+-        addOption(opt, null, hasArg, description);
++        Option option = new Option(opt, hasArg, description);
++        shortOpts.put(opt, option);
+         return this;
+     }
+ 
+@@ -147,7 +153,12 @@
+      */
+     public Options addOption(String opt, String longOpt, boolean hasArg, String description)
+     {
+-        addOption(new Option(opt, longOpt, hasArg, description));
++        Option option = new Option(opt, longOpt, hasArg, description);
++        if (longOpt != null)
++        {
++            longOpts.put(longOpt, option);
++        }
++        shortOpts.put(opt != null ? opt : longOpt, option);
+         return this;
+     }
+ 
+@@ -177,7 +188,15 @@
+     {
+         Option option = new Option(opt, longOpt, hasArg, description);
+         option.setRequired(true);
+-        addOption(option);
++
++        String name = option.getKey();
++        if (option.hasLongOpt())
++        {
++            longOpts.put(longOpt, option);
++        }
++        requiredOpts.remove(name);
++        requiredOpts.add(name);
++        shortOpts.put(name, option);
+         return this;
+     }
+ 
+@@ -219,7 +238,7 @@
+      */
+     public Collection<Option> getOptions()
+     {
+-        return Collections.unmodifiableCollection(helpOptions());
++        return Collections.unmodifiableCollection(new ArrayList<Option>(shortOpts.values()));
+     }
+ 
+     /**
+--- a/src/main/java/org/apache/commons/cli/Parser.java
++++ b/src/main/java/org/apache/commons/cli/Parser.java
+@@ -146,7 +146,7 @@
+             throws ParseException
+     {
+         // clear out the data in options in case it's been used before (CLI-71)
+-        for (Option opt : options.helpOptions())
++        for (Option opt : options.getOptions())
+         {
+             opt.clearValues();
+         }
+@@ -301,7 +301,19 @@
+                 }
+ 
+                 cmd.addOption(opt);
+-                updateRequiredOptions(opt);
++
++                if (opt.isRequired())
++                {
++                    getRequiredOptions().remove(opt.getKey());
++                }
++                if (group != null)
++                {
++                    if (group.isRequired())
++                    {
++                        getRequiredOptions().remove(group);
++                    }
++                    group.setSelected(opt);
++                }
+             }
+         }
+     }
+@@ -387,44 +399,33 @@
+         Option opt = (Option) getOptions().getOption(arg).clone();
+         
+         // update the required options and groups
+-        updateRequiredOptions(opt);
+-        
+-        // if the option takes an argument value
+-        if (opt.hasArg())
+-        {
+-            processArgs(opt, iter);
+-        }
+-        
+-        // set the option on the command line
+-        cmd.addOption(opt);
+-    }
+-
+-    /**
+-     * Removes the option or its group from the list of expected elements.
+-     * 
+-     * @param opt
+-     */
+-    private void updateRequiredOptions(Option opt) throws ParseException
+-    {
+-        // if the option is a required option remove the option from
+-        // the requiredOptions list
+         if (opt.isRequired())
+         {
+             getRequiredOptions().remove(opt.getKey());
+         }
+ 
+-        // if the option is in an OptionGroup make that option the selected
+-        // option of the group
+-        if (getOptions().getOptionGroup(opt) != null)
++        OptionGroup group = getOptions().getOptionGroup(opt);
++        if (group != null)
+         {
+-            OptionGroup group = getOptions().getOptionGroup(opt);
+-
+             if (group.isRequired())
+             {
+                 getRequiredOptions().remove(group);
+             }
+ 
++            if (group.getSelected() != null && !group.getSelected().equals(opt.getKey()))
++            {
++                throw new AlreadySelectedException(group, opt);
++            }
+             group.setSelected(opt);
+         }
++        
++        // if the option takes an argument value
++        if (opt.hasArg())
++        {
++            processArgs(opt, iter);
++        }
++        
++        // set the option on the command line
++        cmd.addOption(opt);
+     }
+ }
+--- a/src/main/java/org/apache/commons/cli/PosixParser.java
++++ b/src/main/java/org/apache/commons/cli/PosixParser.java
+@@ -45,17 +45,6 @@
+     private Options options;
+ 
+     /**
+-     * Resets the members to their original state i.e. remove
+-     * all of <code>tokens</code> entries and set <code>eatTheRest</code>
+-     * to false.
+-     */
+-    private void init()
+-    {
+-        eatTheRest = false;
+-        tokens.clear();
+-    }
+-
+-    /**
+      * <p>An implementation of {@link Parser}'s abstract
+      * {@link Parser#flatten(Options,String[],boolean) flatten} method.</p>
+      *
+@@ -95,7 +84,8 @@
+     @Override
+     protected String[] flatten(Options options, String[] arguments, boolean stopAtNonOption) throws ParseException
+     {
+-        init();
++        eatTheRest = false;
++        tokens.clear();
+         this.options = options;
+ 
+         // an iterator for the command line tokens
+@@ -145,7 +135,15 @@
+             {
+                 if (token.length() == 2 || options.hasOption(token))
+                 {
+-                    processOptionToken(token, stopAtNonOption);
++                    if (options.hasOption(token))
++                    {
++                        currentOption = options.getOption(token);
++                    }
++                    else if (stopAtNonOption)
++                    {
++                        eatTheRest = true;
++                    }
++                    tokens.add(token);
+                 }
+                 else if (!options.getMatchingOptions(token).isEmpty())
+                 {
+@@ -155,7 +153,16 @@
+                         throw new AmbiguousOptionException(token, matchingOpts);
+                     }
+                     Option opt = options.getOption(matchingOpts.get(0));
+-                    processOptionToken("-" + opt.getLongOpt(), stopAtNonOption);
++                    String name = "-" + opt.getLongOpt();
++                    if (!options.hasOption(name))
++                    {
++                        eatTheRest = stopAtNonOption;
++                    }
++                    else
++                    {
++                        currentOption = options.getOption(name);
++                    }
++                    tokens.add(name);
+                 }
+                 // requires bursting
+                 else
+@@ -168,26 +175,13 @@
+                 processNonOptionToken(token, stopAtNonOption);
+             }
+ 
+-            gobble(iter);
+-        }
+-
+-        return tokens.toArray(new String[tokens.size()]);
+-    }
+-
+-    /**
+-     * Adds the remaining tokens to the processed tokens list.
+-     *
+-     * @param iter An iterator over the remaining tokens
+-     */
+-    private void gobble(Iterator<String> iter)
+-    {
+-        if (eatTheRest)
+-        {
+-            while (iter.hasNext())
++            while (eatTheRest && iter.hasNext())
+             {
+                 tokens.add(iter.next());
+             }
+         }
++
++        return tokens.toArray(new String[tokens.size()]);
+     }
+ 
+     /**
+@@ -206,33 +200,6 @@
+         }
+ 
+         tokens.add(value);
+-    }
+-
+-    /**
+-     * <p>If an {@link Option} exists for <code>token</code> then
+-     * add the token to the processed list.</p>
+-     *
+-     * <p>If an {@link Option} does not exist and <code>stopAtNonOption</code>
+-     * is set then add the remaining tokens to the processed tokens list
+-     * directly.</p>
+-     *
+-     * @param token The current option token
+-     * @param stopAtNonOption Specifies whether flattening should halt
+-     * at the first non option.
+-     */
+-    private void processOptionToken(String token, boolean stopAtNonOption)
+-    {
+-        if (stopAtNonOption && !options.hasOption(token))
+-        {
+-            eatTheRest = true;
+-        }
+-
+-        if (options.hasOption(token))
+-        {
+-            currentOption = options.getOption(token);
+-        }
+-
+-        tokens.add(token);
+     }
+ 
+     /**
+--- a/src/main/java/org/apache/commons/cli/TypeHandler.java
++++ b/src/main/java/org/apache/commons/cli/TypeHandler.java
+@@ -67,11 +67,34 @@
+         }
+         else if (PatternOptionBuilder.OBJECT_VALUE == clazz)
+         {
+-            return createObject(str);
++            Class<?> type;
++            try
++            {
++                type = Class.forName(str);
++            }
++            catch (ClassNotFoundException ex)
++            {
++                throw new ParseException("Unable to find the class: " + str);
++            }
++            try
++            {
++                return type.newInstance();
++            }
++            catch (Exception ex)
++            {
++                throw new ParseException(ex.getClass().getName() + "; Unable to create an instance of: " + str);
++            }
+         }
+         else if (PatternOptionBuilder.NUMBER_VALUE == clazz)
+         {
+-            return createNumber(str);
++            try
++            {
++                return str.indexOf('.') != -1 ? (Object) Double.valueOf(str) : Long.valueOf(str);
++            }
++            catch (NumberFormatException e)
++            {
++                throw new ParseException(e.getMessage());
++            }
+         }
+         else if (PatternOptionBuilder.DATE_VALUE == clazz)
+         {
+@@ -79,7 +102,14 @@
+         }
+         else if (PatternOptionBuilder.CLASS_VALUE == clazz)
+         {
+-            return createClass(str);
++            try
++            {
++                return Class.forName(str);
++            }
++            catch (ClassNotFoundException cnfe)
++            {
++                throw new ParseException("Unable to find the class: " + str);
++            }
+         }
+         else if (PatternOptionBuilder.FILE_VALUE == clazz)
+         {
+@@ -95,7 +125,14 @@
+         }
+         else if (PatternOptionBuilder.URL_VALUE == clazz)
+         {
+-            return createURL(str);
++            try
++            {
++                return new URL(str);
++            }
++            catch (MalformedURLException mue)
++            {
++                throw new ParseException("Unable to parse the URL: " + str);
++            }
+         }
+         else
+         {

@@ -1,0 +1,220 @@
+--- a/src/main/java/org/apache/commons/cli/CommandLine.java
++++ b/src/main/java/org/apache/commons/cli/CommandLine.java
+@@ -20,6 +20,7 @@
+ import java.io.Serializable;
+ import java.util.ArrayList;
+ import java.util.Collection;
++import java.util.Collections;
+ import java.util.Iterator;
+ import java.util.LinkedList;
+ import java.util.List;
+@@ -402,6 +403,22 @@
+     protected void addOption(Option opt)
+     {
+         options.add(opt);
++    }
++
++    /**
++     * Checks that the specified option may be given once more, in addition
++     * to its occurrences already on the command line.
++     *
++     * @param opt the option about to be processed
++     * @throws TooManyOccurrencesException if the option has already been given
++     * as often as it may be
++     */
++    void checkMaxOccurrences(Option opt) throws TooManyOccurrencesException
++    {
++        if (opt.getMaxOccurrences() > 0 && Collections.frequency(options, opt) >= opt.getMaxOccurrences())
++        {
++            throw new TooManyOccurrencesException(opt);
++        }
+     }
+ 
+     /**
+--- a/src/main/java/org/apache/commons/cli/DefaultParser.java
++++ b/src/main/java/org/apache/commons/cli/DefaultParser.java
+@@ -407,6 +407,7 @@
+                 group.setSelected(option);
+             }
+ 
++            cmd.checkMaxOccurrences(option);
+             cmd.addOption(option);
+             currentOption = option.hasArg() ? option : null;
+         }
+@@ -473,6 +474,7 @@
+                     throw new AlreadySelectedException(group, option);
+                 }
+             }
++            cmd.checkMaxOccurrences(option);
+             cmd.addOption(option);
+ 
+             currentOption = option.hasArg() ? option : null;
+@@ -634,6 +636,7 @@
+             group.setSelected(option);
+         }
+ 
++        cmd.checkMaxOccurrences(option);
+         cmd.addOption(option);
+ 
+         if (option.hasArg())
+@@ -705,6 +708,7 @@
+                     optGroup.setSelected(opt);
+                 }
+ 
++                cmd.checkMaxOccurrences(opt);
+                 cmd.addOption(opt);
+                 currentOption = opt.hasArg() ? opt : null;
+ 
+--- a/src/main/java/org/apache/commons/cli/Option.java
++++ b/src/main/java/org/apache/commons/cli/Option.java
+@@ -80,6 +80,9 @@
+     /** the character that is the value separator */
+     private char valuesep;
+ 
++    /** the number of times this option may be given, 0 if there is no limit */
++    private int maxOccurrences;
++
+     /**
+      * Private constructor used by the nested Builder class.
+      * 
+@@ -90,6 +93,7 @@
+         this.argName = builder.argName;
+         this.description = builder.description;
+         this.longOpt = builder.longOpt;
++        this.maxOccurrences = builder.maxOccurrences;
+         this.numberOfArgs = builder.numberOfArgs;
+         this.opt = builder.opt;
+         this.optionalArg = builder.optionalArg;
+@@ -433,6 +437,18 @@
+     }
+ 
+     /**
++     * Returns how often this Option may be given in the arguments of one parse.
++     *
++     * @return the maximum number of occurrences, 0 if there is no limit
++     * @see Builder#maxOccurrences(int)
++     * @since 1.4
++     */
++    public int getMaxOccurrences()
++    {
++        return maxOccurrences;
++    }
++
++    /**
+      * Adds the specified value to this Option.
+      * 
+      * @param value is a/the value of this Option
+@@ -781,6 +797,9 @@
+         /** the character that is the value separator */
+         private char valuesep;
+ 
++        /** the number of times this option may be given, 0 if there is no limit */
++        private int maxOccurrences;
++
+         /**
+          * Constructs a new <code>Builder</code> with the minimum
+          * required parameters for an <code>Option</code> instance.
+@@ -830,6 +849,30 @@
+             return this;
+         }
+         
++        /**
++         * Sets how often the Option may be given in the arguments of one parse.
++         * Parsing fails with a {@link TooManyOccurrencesException} if it is
++         * given more often.
++         * <p>
++         * Every use of the Option counts as one, whether its short or its long
++         * name is used and however many values follow it. Properties passed to
++         * the parser do not count.
++         *
++         * @param max the maximum number of occurrences, 0 (the default) for no limit
++         * @return this builder, to allow method chaining
++         * @throws IllegalArgumentException if {@code max} is negative
++         * @since 1.4
++         */
++        public Builder maxOccurrences(final int max)
++        {
++            if (max < 0)
++            {
++                throw new IllegalArgumentException("The maximum number of occurrences must not be negative: " + max);
++            }
++            this.maxOccurrences = max;
++            return this;
++        }
++
+         /** 
+          * Sets the number of argument values the Option can take.
+          *
+--- a/src/main/java/org/apache/commons/cli/Parser.java
++++ b/src/main/java/org/apache/commons/cli/Parser.java
+@@ -418,6 +418,8 @@
+             }
+             group.setSelected(opt);
+         }
++
++        cmd.checkMaxOccurrences(opt);
+         
+         // if the option takes an argument value
+         if (opt.hasArg())
+--- a/src/main/java/org/apache/commons/cli/TooManyOccurrencesException.java
++++ b/src/main/java/org/apache/commons/cli/TooManyOccurrencesException.java
+@@ -0,0 +1,59 @@
++/**
++ * Licensed to the Apache Software Foundation (ASF) under one or more
++ * contributor license agreements.  See the NOTICE file distributed with
++ * this work for additional information regarding copyright ownership.
++ * The ASF licenses this file to You under the Apache License, Version 2.0
++ * (the "License"); you may not use this file except in compliance with
++ * the License.  You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++package org.apache.commons.cli;
++
++/**
++ * Thrown when an option is given more often than
++ * its maximum number of occurrences allows.
++ *
++ * @see Option.Builder#maxOccurrences(int)
++ * @since 1.4
++ */
++public class TooManyOccurrencesException extends ParseException
++{
++    /**
++     * This exception {@code serialVersionUID}.
++     */
++    private static final long serialVersionUID = 1L;
++
++    /** The option given too often */
++    private final Option option;
++
++    /**
++     * Construct a new <code>TooManyOccurrencesException</code>
++     * for the specified option.
++     *
++     * @param option the option given too often
++     */
++    public TooManyOccurrencesException(Option option)
++    {
++        super("Too many occurrences of option: " + option.getKey()
++                + " (maximum: " + option.getMaxOccurrences() + ")");
++        this.option = option;
++    }
++
++    /**
++     * Returns the option that was given too often.
++     *
++     * @return the related option
++     */
++    public Option getOption()
++    {
++        return option;
++    }
++}

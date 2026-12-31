@@ -4,14 +4,16 @@ import io
 import json
 import os
 import random
+import re
 import shutil
 import sys
 import tempfile
 import unittest
 
-for _d in (("validation", "study1"), ("measurements", "change-cost")):
+for _d in (("validation", "study1"), ("measurements", "change-cost"), ("measurements", "change-cost-2")):
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), *_d))
 import change_cost  # noqa: E402
+import change_cost2  # noqa: E402
 import study  # noqa: E402
 
 
@@ -117,6 +119,63 @@ class ChangeCost(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()) as out:
             change_cost.prepare(d)
             ok = change_cost.check(d)
+        self.assertTrue(ok, out.getvalue())
+
+
+class ChangeCost2(unittest.TestCase):
+    """measurements/change-cost-2: the cost until a change is complete."""
+
+    @staticmethod
+    def results(control=1.5, architect=None, missed=0):
+        rnd, out = random.Random(7), []
+        for stage, vs in change_cost2.STAGES.items():
+            for v in vs if stage == 1 or architect else ():
+                for i, (t, x) in enumerate(change_cost2.TASKS.items()):
+                    for r in range(change_cost2.REPS):
+                        cost = (0.4 + 0.1 * i) * {"original": 1, "copied": control, "architect": architect}[v] * rnd.uniform(0.9, 1.1)
+                        m = missed if v == "copied" else 0
+                        out.append({"stage": stage, "version": v, "task": t, "rep": r, "complete": True, "agents": 1 + bool(m), "cost": cost, "first_cost": cost, "turns": 5, "minutes": 1,
+                                    "places": len(x["places"]), "missed_first": m, "main_files": 1, "main_lines": 10})
+        return out
+
+    def analyse(self, rows):
+        with tempfile.NamedTemporaryFile("w", suffix=".jsonl") as f:
+            f.write("".join(json.dumps(r) + "\n" for r in rows))
+            f.flush()
+            return change_cost2.analyse(f.name)
+
+    def test_what_follows_is_what_the_protocol_says(self):
+        a = self.analyse(self.results(1.5, 0.7, missed=1))
+        self.assertIn("costs less in the re-design", a["decision"])
+        c = a["stages"]["2"]["cost"]
+        self.assertAlmostEqual(c["ratio"], 0.7, delta=0.06)
+        self.assertEqual((c["tasks"], c["p"]), (8, round(2 / 2 ** 8, 4)))
+        self.assertGreater(a["stages"]["1"]["missed"]["difference"], 0)
+        self.assertEqual(a["stages"]["2"]["missed"]["difference"], 0)
+        self.assertIn("costs more in the re-design", self.analyse(self.results(1.5, 1.4))["decision"])
+        self.assertIn("no difference shown", self.analyse(self.results(1.5, 1))["decision"])
+        self.assertIn("not measured yet", self.analyse(self.results(1.5))["decision"])
+        # places missed in the control do not rescue a cost that does not show it, and no re-design is judged then
+        for rows in (self.results(0.7, missed=2), self.results(1.0, 0.7)):
+            a = self.analyse(rows)
+            self.assertFalse(a["control_seen"])
+            self.assertIn("nothing follows", a["decision"])
+        a = self.analyse(self.results(1.5)[:-1])
+        self.assertEqual((a["decision"], a["control_seen"]), ("incomplete", False))
+
+    def test_every_place_has_its_test(self):
+        for t, x in change_cost2.TASKS.items():
+            with open(os.path.join(change_cost2.SET, x["test"] + ".java"), encoding="utf-8") as f:
+                names = re.findall(r"@Test\b[^{}]*?public void (\w+)", f.read())
+            self.assertEqual(sorted(names), sorted(p["name"] for p in x["places"]), t)
+            self.assertGreaterEqual(len(names), 4)
+
+    def test_the_material_holds(self):
+        d = tempfile.mkdtemp(prefix="architect-change-cost-")
+        self.addCleanup(shutil.rmtree, d, True)
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            change_cost2.prepare(d)
+            ok = change_cost2.check(d)
         self.assertTrue(ok, out.getvalue())
 
 

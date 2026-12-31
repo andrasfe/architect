@@ -1,0 +1,758 @@
+--- a/src/main/java/org/apache/commons/cli/AlreadySelectedException.java
++++ b/src/main/java/org/apache/commons/cli/AlreadySelectedException.java
+@@ -49,7 +49,8 @@
+ 
+     /**
+      * Construct a new <code>AlreadySelectedException</code>
+-     * for the specified option group.
++     * for the specified option group. The message names hidden options
++     * only the way the user typed them.
+      *
+      * @param group  the option group already selected
+      * @param option the option that triggered the exception
+@@ -57,8 +58,7 @@
+      */
+     public AlreadySelectedException(OptionGroup group, Option option)
+     {
+-        this("The option '" + option.getKey() + "' was specified but an option from this group "
+-                + "has already been selected: '" + group.getSelected() + "'");
++        this(createMessage(group, option));
+         this.group = group;
+         this.option = option;
+     }
+@@ -83,5 +83,20 @@
+     public Option getOption()
+     {
+         return option;
++    }
++
++    /**
++     * Build the exception message for the specified option group.
++     *
++     * @param group  the option group already selected
++     * @param option the option that triggered the exception
++     */
++    private static String createMessage(OptionGroup group, Option option)
++    {
++        String name = option.getDisplayName();
++        String selected = group.getSelectedDisplayName();
++
++        return "The option " + (name == null ? "" : "'" + name + "' ") + "was specified but an option from this group "
++                + "has already been selected" + (selected == null ? "" : ": '" + selected + "'");
+     }
+ }
+--- a/src/main/java/org/apache/commons/cli/AmbiguousOptionException.java
++++ b/src/main/java/org/apache/commons/cli/AmbiguousOptionException.java
+@@ -17,6 +17,7 @@
+ 
+ package org.apache.commons.cli;
+ 
++import java.util.ArrayList;
+ import java.util.Collection;
+ import java.util.Iterator;
+ 
+@@ -44,7 +45,20 @@
+      */
+     public AmbiguousOptionException(String option, Collection<String> matchingOptions)
+     {
+-        super(createMessage(option, matchingOptions), option);
++        this(option, matchingOptions, new Options());
++    }
++
++    /**
++     * Constructs a new AmbiguousOptionException. The message leaves out the
++     * matching options that are hidden.
++     *
++     * @param option          the partial option name
++     * @param matchingOptions the options matching the name
++     * @param options         the options the matching ones are part of
++     */
++    AmbiguousOptionException(String option, Collection<String> matchingOptions, Options options)
++    {
++        super(createMessage(option, matchingOptions, options), option);
+         this.matchingOptions = matchingOptions;
+     }
+ 
+@@ -62,15 +76,33 @@
+      * 
+      * @param option
+      * @param matchingOptions
++     * @param options
+      * @return
+      */
+-    private static String createMessage(String option, Collection<String> matchingOptions)
++    private static String createMessage(String option, Collection<String> matchingOptions, Options options)
+     {
++        Collection<String> visible = new ArrayList<String>();
++        for (String matchingOption : matchingOptions)
++        {
++            if (!options.isHidden(matchingOption))
++            {
++                visible.add(matchingOption);
++            }
++        }
++
+         StringBuilder buf = new StringBuilder("Ambiguous option: '");
+         buf.append(option);
+-        buf.append("'  (could be: ");
++        buf.append("'");
+ 
+-        Iterator<String> it = matchingOptions.iterator();
++        if (visible.isEmpty() && !matchingOptions.isEmpty())
++        {
++            // only hidden options match
++            return buf.toString();
++        }
++
++        buf.append("  (could be: ");
++
++        Iterator<String> it = visible.iterator();
+         while (it.hasNext())
+         {
+             buf.append("'");
+--- a/src/main/java/org/apache/commons/cli/CommandLine.java
++++ b/src/main/java/org/apache/commons/cli/CommandLine.java
+@@ -94,7 +94,10 @@
+         }
+         catch (ParseException pe)
+         {
+-            System.err.println("Exception found converting " + opt + " to desired type: " + pe.getMessage());
++            Option option = resolveOption(opt);
++            String name = option != null && option.isHidden() ? option.getDisplayName() : opt;
++            System.err.println("Exception found converting " + (name == null ? "an option" : name)
++                    + " to desired type: " + pe.getMessage());
+             return null;
+         }
+     }
+--- a/src/main/java/org/apache/commons/cli/DefaultParser.java
++++ b/src/main/java/org/apache/commons/cli/DefaultParser.java
+@@ -178,7 +178,7 @@
+                     continue;
+                 }
+ 
+-                handleOption(opt);
++                handleOption(opt, null);
+                 currentOption = null;
+             }
+         }
+@@ -196,7 +196,7 @@
+         // if there are required options that have not been processed
+         if (!expectedOpts.isEmpty())
+         {
+-            throw new MissingOptionException(expectedOpts);
++            throw new MissingOptionException(expectedOpts, options);
+         }
+     }
+ 
+@@ -408,11 +408,11 @@
+         }
+         else if (matchingOpts.size() > 1)
+         {
+-            throw new AmbiguousOptionException(token, matchingOpts);
++            throw new AmbiguousOptionException(token, matchingOpts, options);
+         }
+         else
+         {
+-            handleOption(options.getOption(matchingOpts.get(0)));
++            handleOption(options.getOption(matchingOpts.get(0)), Util.stripLeadingHyphens(token));
+         }
+     }
+ 
+@@ -441,7 +441,7 @@
+         }
+         else if (matchingOpts.size() > 1)
+         {
+-            throw new AmbiguousOptionException(opt, matchingOpts);
++            throw new AmbiguousOptionException(opt, matchingOpts, options);
+         }
+         else
+         {
+@@ -449,7 +449,7 @@
+ 
+             if (option.acceptsArg())
+             {
+-                handleOption(option);
++                handleOption(option, Util.stripLeadingHyphens(opt));
+                 currentOption.addValueForProcessing(value);
+                 currentOption = null;
+             }
+@@ -490,7 +490,7 @@
+             // -S
+             if (options.hasShortOption(t))
+             {
+-                handleOption(options.getOption(t));
++                handleOption(options.getOption(t), t);
+             }
+             else
+             {
+@@ -502,7 +502,7 @@
+             // no equal sign found (-xxx)
+             if (options.hasShortOption(t))
+             {
+-                handleOption(options.getOption(t));
++                handleOption(options.getOption(t), t);
+             }
+             else if (!options.getMatchingOptions(t).isEmpty())
+             {
+@@ -516,14 +516,14 @@
+ 
+                 if (opt != null && options.getOption(opt).acceptsArg())
+                 {
+-                    handleOption(options.getOption(opt));
++                    handleOption(options.getOption(opt), opt);
+                     currentOption.addValueForProcessing(t.substring(opt.length()));
+                     currentOption = null;
+                 }
+                 else if (isJavaProperty(t))
+                 {
+                     // -SV1 (-Dflag)
+-                    handleOption(options.getOption(t.substring(0, 1)));
++                    handleOption(options.getOption(t.substring(0, 1)), t.substring(0, 1));
+                     currentOption.addValueForProcessing(t.substring(1));
+                     currentOption = null;
+                 }
+@@ -546,7 +546,7 @@
+                 Option option = options.getOption(opt);
+                 if (option != null && option.acceptsArg())
+                 {
+-                    handleOption(option);
++                    handleOption(option, opt);
+                     currentOption.addValueForProcessing(value);
+                     currentOption = null;
+                 }
+@@ -558,7 +558,7 @@
+             else if (isJavaProperty(opt))
+             {
+                 // -SV1=V2 (-Dkey=value)
+-                handleOption(options.getOption(opt.substring(0, 1)));
++                handleOption(options.getOption(opt.substring(0, 1)), opt.substring(0, 1));
+                 currentOption.addValueForProcessing(opt.substring(1));
+                 currentOption.addValueForProcessing(value);
+                 currentOption = null;
+@@ -606,12 +606,19 @@
+         return option != null && (option.getArgs() >= 2 || option.getArgs() == Option.UNLIMITED_VALUES);
+     }
+ 
+-    private void handleOption(Option option) throws ParseException
++    /**
++     * Adds the option to the command line.
++     *
++     * @param option
++     * @param typedName the name the user typed for the option, or null if it comes from the properties
++     */
++    private void handleOption(Option option, String typedName) throws ParseException
+     {
+         // check the previous option before handling the next one
+         checkRequiredArgs();
+ 
+         option = (Option) option.clone();
++        option.setTypedName(typedName);
+ 
+         updateRequiredOptions(option);
+ 
+@@ -688,7 +695,7 @@
+ 
+             if (options.hasOption(ch))
+             {
+-                handleOption(options.getOption(ch));
++                handleOption(options.getOption(ch), ch);
+ 
+                 if (currentOption != null && token.length() != i + 1)
+                 {
+--- a/src/main/java/org/apache/commons/cli/HelpFormatter.java
++++ b/src/main/java/org/apache/commons/cli/HelpFormatter.java
+@@ -584,7 +584,7 @@
+         // create a list for processed option groups
+         Collection<OptionGroup> processedGroups = new ArrayList<OptionGroup>();
+ 
+-        List<Option> optList = new ArrayList<Option>(options.getOptions());
++        List<Option> optList = Util.visibleOptions(options.getOptions());
+         if (getOptionComparator() != null)
+         {
+             Collections.sort(optList, getOptionComparator());
+@@ -648,7 +648,7 @@
+             buff.append("[");
+         }
+ 
+-        List<Option> optList = new ArrayList<Option>(group.getOptions());
++        List<Option> optList = Util.visibleOptions(group.getOptions());
+         if (getOptionComparator() != null)
+         {
+             Collections.sort(optList, getOptionComparator());
+@@ -800,7 +800,7 @@
+         int max = 0;
+         List<StringBuffer> prefixList = new ArrayList<StringBuffer>();
+ 
+-        List<Option> optList = options.helpOptions();
++        List<Option> optList = Util.visibleOptions(options.helpOptions());
+ 
+         if (getOptionComparator() != null)
+         {
+--- a/src/main/java/org/apache/commons/cli/MissingArgumentException.java
++++ b/src/main/java/org/apache/commons/cli/MissingArgumentException.java
+@@ -46,14 +46,15 @@
+ 
+     /**
+      * Construct a new <code>MissingArgumentException</code>
+-     * with the specified detail message.
++     * for the specified option. The message names a hidden option
++     * only the way the user typed it.
+      *
+      * @param option the option requiring an argument
+      * @since 1.2
+      */
+     public MissingArgumentException(Option option)
+     {
+-        this("Missing argument for option: " + option.getKey());
++        this(createMessage(option));
+         this.option = option;
+     }
+ 
+@@ -67,5 +68,17 @@
+     public Option getOption()
+     {
+         return option;
++    }
++
++    /**
++     * Build the exception message for the specified option.
++     *
++     * @param option the option requiring an argument
++     */
++    private static String createMessage(Option option)
++    {
++        String name = option.getDisplayName();
++
++        return "Missing argument for option" + (name == null ? "" : ": " + name);
+     }
+ }
+--- a/src/main/java/org/apache/commons/cli/MissingOptionException.java
++++ b/src/main/java/org/apache/commons/cli/MissingOptionException.java
+@@ -17,6 +17,7 @@
+ 
+ package org.apache.commons.cli;
+ 
++import java.util.ArrayList;
+ import java.util.List;
+ import java.util.Iterator;
+ 
+@@ -53,7 +54,20 @@
+      */
+     public MissingOptionException(List missingOptions)
+     {
+-        this(createMessage(missingOptions));
++        this(missingOptions, new Options());
++    }
++
++    /**
++     * Constructs a new <code>MissingSelectedException</code> with the
++     * specified list of missing options. The message leaves out the
++     * hidden ones.
++     *
++     * @param missingOptions the list of missing options and groups
++     * @param options the options the missing ones are part of
++     */
++    MissingOptionException(List missingOptions, Options options)
++    {
++        this(createMessage(missingOptions, options));
+         this.missingOptions = missingOptions;
+     }
+ 
+@@ -73,15 +87,39 @@
+      * Build the exception message from the specified list of options.
+      *
+      * @param missingOptions the list of missing options and groups
++     * @param options the options the missing ones are part of
+      * @since 1.2
+      */
+-    private static String createMessage(List<?> missingOptions)
++    private static String createMessage(List<?> missingOptions, Options options)
+     {
++        List<Object> visible = new ArrayList<Object>();
++        for (Object missing : missingOptions)
++        {
++            if (missing instanceof OptionGroup)
++            {
++                String text = ((OptionGroup) missing).getDisplayText();
++                if (text != null)
++                {
++                    visible.add(text);
++                }
++            }
++            else if (!(missing instanceof String && options.isHidden((String) missing)))
++            {
++                visible.add(missing);
++            }
++        }
++
++        if (visible.isEmpty() && !missingOptions.isEmpty())
++        {
++            // only hidden options are missing
++            return "Missing required option";
++        }
++
+         StringBuilder buf = new StringBuilder("Missing required option");
+-        buf.append(missingOptions.size() == 1 ? "" : "s");
++        buf.append(visible.size() == 1 ? "" : "s");
+         buf.append(": ");
+ 
+-        Iterator<?> it = missingOptions.iterator();
++        Iterator<?> it = visible.iterator();
+         while (it.hasNext())
+         {
+             buf.append(it.next());
+--- a/src/main/java/org/apache/commons/cli/Option.java
++++ b/src/main/java/org/apache/commons/cli/Option.java
+@@ -80,6 +80,12 @@
+     /** the character that is the value separator */
+     private char valuesep;
+ 
++    /** specifies whether this option is left out of the texts written for users */
++    private boolean hidden;
++
++    /** the name, possibly partial, the user typed for this option, or null if the user didn't type it */
++    private String typedName;
++
+     /**
+      * Private constructor used by the nested Builder class.
+      * 
+@@ -89,6 +95,7 @@
+     {
+         this.argName = builder.argName;
+         this.description = builder.description;
++        this.hidden = builder.hidden;
+         this.longOpt = builder.longOpt;
+         this.numberOfArgs = builder.numberOfArgs;
+         this.opt = builder.opt;
+@@ -332,6 +339,41 @@
+     }
+ 
+     /**
++     * Query to see if this Option is hidden, i.e. left out of the texts
++     * written for users.
++     *
++     * @return boolean flag indicating whether this Option is hidden
++     * @see Builder#hidden()
++     * @since 1.5
++     */
++    public boolean isHidden()
++    {
++        return hidden;
++    }
++
++    /**
++     * Sets the name the user typed for this Option.
++     *
++     * @param typedName the name as typed, possibly partial, without the leading
++     * hyphens, or null if the user didn't type it
++     */
++    void setTypedName(String typedName)
++    {
++        this.typedName = typedName;
++    }
++
++    /**
++     * Returns the name for this Option in the messages written for users. A
++     * hidden option is only ever called what the user typed.
++     *
++     * @return the name to display, or null if this Option must not be named
++     */
++    String getDisplayName()
++    {
++        return hidden ? typedName : getKey();
++    }
++
++    /**
+      * Sets the display name for the argument value.
+      *
+      * @param argName the display name for the argument value.
+@@ -818,6 +860,9 @@
+         /** the character that is the value separator */
+         private char valuesep;
+ 
++        /** specifies whether this option is left out of the texts written for users */
++        private boolean hidden;
++
+         /**
+          * Constructs a new <code>Builder</code> with the minimum
+          * required parameters for an <code>Option</code> instance.
+@@ -914,6 +959,23 @@
+             return this;
+         }
+         
++        /**
++         * Marks this Option as hidden.
++         * <p>
++         * A hidden option is parsed and queried like any other option, but it
++         * is left out of the help and usage texts, and the messages of
++         * exceptions only name it the way the user typed it. Methods that
++         * return options or their names still include it.
++         *
++         * @return this builder, to allow method chaining
++         * @since 1.5
++         */
++        public Builder hidden()
++        {
++            this.hidden = true;
++            return this;
++        }
++
+         /**
+          * Sets the type of the Option.
+          *
+--- a/src/main/java/org/apache/commons/cli/OptionGroup.java
++++ b/src/main/java/org/apache/commons/cli/OptionGroup.java
+@@ -39,6 +39,9 @@
+     /** the name of the selected option */
+     private String selected;
+ 
++    /** the name of the selected option in messages, null if it must not be named */
++    private String selectedDisplayName;
++
+     /** specified whether this group is required */
+     private boolean required;
+ 
+@@ -89,6 +92,7 @@
+         {
+             // reset the option previously selected
+             selected = null;
++            selectedDisplayName = null;
+             return;
+         }
+         
+@@ -98,6 +102,7 @@
+         if (selected == null || selected.equals(option.getKey()))
+         {
+             selected = option.getKey();
++            selectedDisplayName = option.getDisplayName();
+         }
+         else
+         {
+@@ -114,6 +119,16 @@
+     }
+ 
+     /**
++     * Returns the name for the selected option in the messages written for users.
++     *
++     * @return the name to display, or null if there is none
++     */
++    String getSelectedDisplayName()
++    {
++        return selectedDisplayName;
++    }
++
++    /**
+      * @param required specifies if this group is required
+      */
+     public void setRequired(boolean required)
+@@ -139,9 +154,31 @@
+     @Override
+     public String toString()
+     {
++        return toString(getOptions());
++    }
++
++    /**
++     * Returns the description of this group in the messages written for users,
++     * which leaves out the hidden options.
++     *
++     * @return the text to display, or null if all the options are hidden
++     */
++    String getDisplayText()
++    {
++        Collection<Option> visible = Util.visibleOptions(getOptions());
++        if (visible.size() == getOptions().size())
++        {
++            return toString();
++        }
++
++        return visible.isEmpty() ? null : toString(visible);
++    }
++
++    private static String toString(Collection<Option> options)
++    {
+         StringBuilder buff = new StringBuilder();
+         
+-        Iterator<Option> iter = getOptions().iterator();
++        Iterator<Option> iter = options.iterator();
+ 
+         buff.append("[");
+ 
+--- a/src/main/java/org/apache/commons/cli/Options.java
++++ b/src/main/java/org/apache/commons/cli/Options.java
+@@ -265,6 +265,19 @@
+     }
+ 
+     /**
++     * Returns whether the name specified belongs to a hidden {@link Option}.
++     *
++     * @param opt short or long name of the {@link Option}
++     * @return true if the named {@link Option} is a member of this {@link Options} and hidden
++     */
++    boolean isHidden(String opt)
++    {
++        Option option = getOption(opt);
++
++        return option != null && option.isHidden();
++    }
++
++    /**
+      * Returns the options with a long name starting with the name specified.
+      * 
+      * @param opt the partial name of the option
+--- a/src/main/java/org/apache/commons/cli/Parser.java
++++ b/src/main/java/org/apache/commons/cli/Parser.java
+@@ -317,7 +317,7 @@
+         // if there are required options that have not been processed
+         if (!getRequiredOptions().isEmpty())
+         {
+-            throw new MissingOptionException(getRequiredOptions());
++            throw new MissingOptionException(getRequiredOptions(), getOptions());
+         }
+     }
+ 
+@@ -385,6 +385,7 @@
+ 
+         // get the option represented by arg
+         Option opt = (Option) getOptions().getOption(arg).clone();
++        opt.setTypedName(getTypedName(arg));
+         
+         // update the required options and groups
+         updateRequiredOptions(opt);
+@@ -397,6 +398,17 @@
+         
+         // set the option on the command line
+         cmd.addOption(opt);
++    }
++
++    /**
++     * Returns the name the user typed for the option in a flattened token.
++     *
++     * @param token the flattened token
++     * @return the name as typed, without the leading hyphens
++     */
++    String getTypedName(String token)
++    {
++        return Util.stripLeadingHyphens(token);
+     }
+ 
+     /**
+--- a/src/main/java/org/apache/commons/cli/PosixParser.java
++++ b/src/main/java/org/apache/commons/cli/PosixParser.java
+@@ -19,8 +19,10 @@
+ 
+ import java.util.ArrayList;
+ import java.util.Arrays;
++import java.util.HashMap;
+ import java.util.Iterator;
+ import java.util.List;
++import java.util.Map;
+ 
+ /**
+  * The class PosixParser provides an implementation of the
+@@ -35,6 +37,9 @@
+     /** holder for flattened tokens */
+     private final List<String> tokens = new ArrayList<String>();
+ 
++    /** the names the user typed, by the flattened token with the complete long name */
++    private final Map<String, String> typedNames = new HashMap<String, String>();
++
+     /** specifies if bursting should continue */
+     private boolean eatTheRest;
+ 
+@@ -46,15 +51,24 @@
+ 
+     /**
+      * Resets the members to their original state i.e. remove
+-     * all of <code>tokens</code> entries and set <code>eatTheRest</code>
+-     * to false.
++     * all of <code>tokens</code> and <code>typedNames</code> entries and
++     * set <code>eatTheRest</code> to false.
+      */
+     private void init()
+     {
+         eatTheRest = false;
+         tokens.clear();
++        typedNames.clear();
+     }
+ 
++    @Override
++    String getTypedName(String token)
++    {
++        String typedName = typedNames.get(token);
++
++        return typedName != null ? typedName : super.getTypedName(token);
++    }
++
+     /**
+      * <p>An implementation of {@link Parser}'s abstract
+      * {@link Parser#flatten(Options,String[],boolean) flatten} method.</p>
+@@ -127,13 +141,14 @@
+                 }
+                 else if (matchingOpts.size() > 1)
+                 {
+-                    throw new AmbiguousOptionException(opt, matchingOpts);
++                    throw new AmbiguousOptionException(opt, matchingOpts, options);
+                 }
+                 else
+                 {
+                     currentOption = options.getOption(matchingOpts.get(0));
+                     
+                     tokens.add("--" + currentOption.getLongOpt());
++                    typedNames.put("--" + currentOption.getLongOpt(), Util.stripLeadingHyphens(opt));
+                     if (pos != -1)
+                     {
+                         tokens.add(token.substring(pos + 1));
+@@ -152,10 +167,11 @@
+                     List<String> matchingOpts = options.getMatchingOptions(token);
+                     if (matchingOpts.size() > 1)
+                     {
+-                        throw new AmbiguousOptionException(token, matchingOpts);
++                        throw new AmbiguousOptionException(token, matchingOpts, options);
+                     }
+                     Option opt = options.getOption(matchingOpts.get(0));
+                     processOptionToken("-" + opt.getLongOpt(), stopAtNonOption);
++                    typedNames.put("-" + opt.getLongOpt(), Util.stripLeadingHyphens(token));
+                 }
+                 // requires bursting
+                 else
+--- a/src/main/java/org/apache/commons/cli/Util.java
++++ b/src/main/java/org/apache/commons/cli/Util.java
+@@ -17,6 +17,10 @@
+ 
+ package org.apache.commons.cli;
+ 
++import java.util.ArrayList;
++import java.util.Collection;
++import java.util.List;
++
+ /**
+  * Contains useful helper methods for classes within this package.
+  *
+@@ -68,5 +72,26 @@
+         }
+         
+         return str;
++    }
++
++    /**
++     * Returns the options that are not hidden, in the same order.
++     *
++     * @param options The options to filter.
++     *
++     * @return a new list of the visible options.
++     */
++    static List<Option> visibleOptions(Collection<Option> options)
++    {
++        List<Option> visible = new ArrayList<Option>();
++        for (Option option : options)
++        {
++            if (!option.isHidden())
++            {
++                visible.add(option);
++            }
++        }
++
++        return visible;
+     }
+ }

@@ -1,0 +1,306 @@
+{
+ "library": "commons-cli",
+ "original": "1.4",
+ "tasks": [
+  {
+   "id": "group-max-selected",
+   "test": "GroupMaxSelectedTest",
+   "task": "Let an option group allow more than one of its options. Add to `OptionGroup`:\n\n- `public void setMaxSelected(int max)`, which throws `IllegalArgumentException` if `max` is less than 1\n- `public int getMaxSelected()`, which returns 1 unless something else was set\n- `public Collection<String> getSelectedNames()`, which returns the names of the selected options in the order of their selection, each in the form that `getSelected()` uses, and an empty collection if nothing is selected\n\nAs long as fewer than `max` different options of the group are selected, the group treats a further option just as a group with no selection treats its first one today. Once `max` are selected, it treats any other option as a group with a selection does today. Selecting an option that is already selected changes nothing. `getSelected()` returns the first selected option, a required group is still satisfied by one option, and every parse starts with nothing selected. Help and usage text do not change.",
+   "places": [
+    {
+     "name": "twoMembersAccepted",
+     "what": "With a maximum of 2 on a group of -a, -b and -c, DefaultParser parses `-a -b` without an exception and hasOption is true for both a and b."
+    },
+    {
+     "name": "oneTooMany",
+     "what": "With a maximum of 2, DefaultParser on `-a -b -c` throws AlreadySelectedException whose getOptionGroup() is the group and whose getOption() is the option c."
+    },
+    {
+     "name": "repeatedMember",
+     "what": "With a maximum of 2, DefaultParser parses `-a -b -a` without an exception, because the second -a is no further selection."
+    },
+    {
+     "name": "legacyParser",
+     "what": "With a maximum of 2, GnuParser parses `-a -b` without an exception and throws AlreadySelectedException on `-a -b -c`."
+    },
+    {
+     "name": "directSelection",
+     "what": "Calling setSelected on a group with a maximum of 2 for option b and then for option a succeeds, after which getSelectedNames() holds b, a in this order and getSelected() returns b."
+    },
+    {
+     "name": "propertiesFillTheGroup",
+     "what": "With a maximum of 2, DefaultParser given the arguments `-a` and a Properties object with b=true returns a command line on which hasOption is true for both a and b."
+    },
+    {
+     "name": "requiredGroupNeedsOne",
+     "what": "A required group with a maximum of 2 is satisfied by `-a` alone, so the parse throws no MissingOptionException."
+    },
+    {
+     "name": "secondParseStartsEmpty",
+     "what": "After `-a -b` was parsed with a maximum of 2, parsing `-c` against the same Options object succeeds and getSelectedNames() then holds only c."
+    }
+   ]
+  },
+  {
+   "id": "conversion-cause",
+   "test": "ConversionCauseTest",
+   "task": "When a value cannot be converted, the `ParseException` tells what failed but loses the reason. Add the constructor `public ParseException(String message, Throwable cause)`, and keep this rule: if the library throws a `ParseException` because a value could not be turned into the wanted type, and an exception from the Java class library is the reason, then `getCause()` returns that original exception itself, not a wrapper around it. Exception types and messages stay as they are.",
+   "places": [
+    {
+     "name": "malformedNumber",
+     "what": "TypeHandler.createNumber(\"12x\") throws a ParseException whose getCause() is a NumberFormatException."
+    },
+    {
+     "name": "unknownClass",
+     "what": "TypeHandler.createClass with the name of a class that does not exist throws a ParseException whose getCause() is a ClassNotFoundException."
+    },
+    {
+     "name": "objectOfUnknownClass",
+     "what": "TypeHandler.createObject with the name of a class that does not exist throws a ParseException whose getCause() is a ClassNotFoundException."
+    },
+    {
+     "name": "objectOfAbstractClass",
+     "what": "TypeHandler.createObject(\"java.lang.Number\"), a class that exists but is abstract, throws a ParseException whose getCause() is an InstantiationException."
+    },
+    {
+     "name": "malformedUrl",
+     "what": "TypeHandler.createURL(\"no-protocol\") throws a ParseException whose getCause() is a MalformedURLException."
+    },
+    {
+     "name": "valueFromCommandLine",
+     "what": "For an option of type Number that was given the value `12x`, CommandLine.getParsedOptionValue throws a ParseException whose getCause() is a NumberFormatException."
+    }
+   ]
+  },
+  {
+   "id": "option-aliases",
+   "test": "OptionAliasesTest",
+   "task": "Let an option have further long names. Add:\n\n- `public Option.Builder aliases(String... aliases)` to `Option.Builder`, which returns the builder\n- `public List<String> getAliases()` to `Option`, which returns the aliases in the order given, or an empty list\n\nWherever the long name of the option is accepted, an alias is accepted too and has the same effect. The library itself always speaks of the option by its long name: names it returns and text it prints never contain an alias. The names of one option do not compete with each other, so a partial name that fits several names of the same option and no other option is not ambiguous. `build()` throws `IllegalArgumentException` if an option has aliases but no long name.",
+   "places": [
+    {
+     "name": "separateValue",
+     "what": "For an option with the long name color and the alias colour, DefaultParser on `--colour red` gives a command line on which getOptionValue(\"color\") is red."
+    },
+    {
+     "name": "valueAfterEquals",
+     "what": "DefaultParser on `--colour=red` gives a command line on which getOptionValue(\"color\") is red."
+    },
+    {
+     "name": "partialAlias",
+     "what": "DefaultParser on `--colou red`, which is the start of the alias only, gives a command line on which getOptionValue(\"color\") is red."
+    },
+    {
+     "name": "partialNameOfBoth",
+     "what": "DefaultParser on `--colo red`, which is the start of both the long name and the alias, sets the option and throws no AmbiguousOptionException."
+    },
+    {
+     "name": "matchingOptions",
+     "what": "Options.getMatchingOptions(\"colou\") returns a list with the single entry color."
+    },
+    {
+     "name": "commandLineQuery",
+     "what": "After `--color red` was parsed, hasOption(\"colour\") is true and getOptionValue(\"colour\") is red."
+    },
+    {
+     "name": "optionsLookup",
+     "what": "Options.hasLongOption(\"colour\") is true and Options.getOption(\"colour\") returns the option whose long name is color."
+    },
+    {
+     "name": "legacyParser",
+     "what": "GnuParser on `--colour red` gives a command line on which getOptionValue(\"color\") is red."
+    }
+   ]
+  },
+  {
+   "id": "help-ansi-codes",
+   "test": "HelpAnsiCodesTest",
+   "task": "Coloured help comes out badly wrapped and misaligned, because colour codes are counted as visible characters. Add to `HelpFormatter`:\n\n- `public void setIgnoreAnsiCodes(boolean ignore)`\n- `public boolean isIgnoreAnsiCodes()`, `false` by default\n\nA colour code is the escape character `\\u001B`, then `[`, then any number of digits and semicolons, then `m`. While the setting is on, colour codes take up no room in anything the formatter prints: if all colour codes are removed from the output, what remains is exactly the output for the same input without colour codes. The codes themselves are all printed, whole and in their order.",
+   "places": [
+    {
+     "name": "descriptionWrap",
+     "what": "printOptions for an option with a long description in which some words are coloured gives, once the codes are removed, the same lines as for the plain description."
+    },
+    {
+     "name": "headerWrap",
+     "what": "printHelp with a header longer than the width in which some words are coloured gives, once the codes are removed, the same output as with the plain header."
+    },
+    {
+     "name": "footerWrap",
+     "what": "printHelp with a footer longer than the width in which some words are coloured gives, once the codes are removed, the same output as with the plain footer."
+    },
+    {
+     "name": "syntaxWrap",
+     "what": "printUsage(PrintWriter, int, String) with a syntax text longer than the width and partly coloured gives, once the codes are removed, the same output as with the plain text."
+    },
+    {
+     "name": "columnAlignment",
+     "what": "printOptions for two options of which one has a coloured argument name gives, once the codes are removed, the same output as with the plain argument name, so both descriptions start in the same column."
+    },
+    {
+     "name": "generatedUsageWrap",
+     "what": "printUsage(PrintWriter, int, String, Options) for options with coloured argument names that need more than one line gives, once the codes are removed, the same output as with the plain argument names."
+    },
+    {
+     "name": "wordLongerThanLine",
+     "what": "printWrapped with a single coloured word longer than the width gives, once the codes are removed, the same pieces as for the plain word, and every code is still in one piece in the output."
+    }
+   ]
+  },
+  {
+   "id": "strict-queries",
+   "test": "StrictQueriesTest",
+   "task": "A typing error in the program, such as `getOptionValue(\"ouput\")`, goes unnoticed today, as it looks like an option the user did not give. Add to `DefaultParser`:\n\n- `public void setStrictQueries(boolean strict)`\n- `public boolean isStrictQueries()`, `false` by default\n\nA command line parsed while this is on does not answer questions about an option that the `Options` it was parsed with do not define. It throws an `IllegalArgumentException` whose message contains the name that was asked for. Questions about a defined option are answered as today, whether the user gave the option or not.",
+   "places": [
+    {
+     "name": "presence",
+     "what": "On a strictly parsed command line, hasOption with an undefined name throws IllegalArgumentException with that name in its message, and does not return false."
+    },
+    {
+     "name": "singleValue",
+     "what": "On a strictly parsed command line, getOptionValue(String) with an undefined name throws IllegalArgumentException and does not return null."
+    },
+    {
+     "name": "valueWithCallDefault",
+     "what": "On a strictly parsed command line, getOptionValue(\"ouput\", \"x\") for an undefined name throws IllegalArgumentException and does not return x."
+    },
+    {
+     "name": "allValues",
+     "what": "On a strictly parsed command line, getOptionValues with an undefined name throws IllegalArgumentException and does not return null."
+    },
+    {
+     "name": "convertedValue",
+     "what": "On a strictly parsed command line, getParsedOptionValue with an undefined name throws IllegalArgumentException and does not return null."
+    },
+    {
+     "name": "propertiesOfOption",
+     "what": "On a strictly parsed command line, getOptionProperties with an undefined name throws IllegalArgumentException and does not return an empty Properties object."
+    },
+    {
+     "name": "definedButNotGiven",
+     "what": "For an option that is defined with a short and a long name but was not given, hasOption returns false and getOptionValue returns null under either name, without an exception."
+    },
+    {
+     "name": "groupMemberNotGiven",
+     "what": "For an option that is defined only as a member of an option group and was not given, hasOption returns false without an exception."
+    }
+   ]
+  },
+  {
+   "id": "max-occurrences",
+   "test": "MaxOccurrencesTest",
+   "task": "Let an option limit how often it may be given. Add:\n\n- `public Option.Builder maxOccurrences(int max)` to `Option.Builder`, which returns the builder; 0, the default, means no limit, and a negative number throws `IllegalArgumentException`\n- `public int getMaxOccurrences()` to `Option`\n- the class `public class TooManyOccurrencesException extends ParseException` with the constructor `public TooManyOccurrencesException(Option option)` and the method `public Option getOption()`, which returns the option given too often\n\nIf the arguments of one parse give an option more often than its limit, the parse throws this exception. Every use of the option counts as one, in whatever way the option is written and however many values follow it. Something that the parser does not take as an option is no use of it, and entries in a `Properties` object passed to `parse` do not count.",
+   "places": [
+    {
+     "name": "shortAndLongName",
+     "what": "For an option f/file with a limit of 1, DefaultParser on `-f a --file b` throws TooManyOccurrencesException whose getOption() has the short name f."
+    },
+    {
+     "name": "concatenatedShortNames",
+     "what": "For an option v without argument and a limit of 2, DefaultParser accepts `-vv` and throws TooManyOccurrencesException on `-vvv`."
+    },
+    {
+     "name": "partialLongName",
+     "what": "For an option f/file with a limit of 1 and no other option, DefaultParser on `--fil a --file b` throws TooManyOccurrencesException."
+    },
+    {
+     "name": "legacyParser",
+     "what": "For an option f/file with a limit of 1, GnuParser on `-f a --file b` throws TooManyOccurrencesException."
+    },
+    {
+     "name": "stopAtNonOption",
+     "what": "For an option f/file with a limit of 1, DefaultParser.parse with stopAtNonOption set to true throws TooManyOccurrencesException on `-f a -f b`."
+    },
+    {
+     "name": "severalValuesOneUse",
+     "what": "For an option f with unlimited values and a limit of 1, DefaultParser accepts `-f a b c` and getOptionValues(\"f\") returns all three values."
+    },
+    {
+     "name": "afterDoubleDash",
+     "what": "For an option f with a limit of 1, DefaultParser accepts `-f a -- -f` and the last `-f` is in getArgs()."
+    },
+    {
+     "name": "secondParse",
+     "what": "For an option f with a limit of 1, parsing `-f a` twice against the same Options object succeeds both times."
+    }
+   ]
+  },
+  {
+   "id": "frozen-options",
+   "test": "FrozenOptionsTest",
+   "task": "Let a program close a set of options against changes. Add to `Options`:\n\n- `public Options freeze()`, which returns the same object\n- `public boolean isFrozen()`\n\nOnce a set is frozen, its definition is final. The definition is everything the program has declared: which options and groups there are, and all that was set on each of them. Any call that sets or adds a part of this definition throws `IllegalStateException` and changes nothing. What a parse finds out, such as the selected option of a group, is not part of the definition, so a frozen set can be read, printed and parsed against as often as one likes, with the same results as before. A copy made with `Option.clone()` belongs to no set and can be changed.",
+   "places": [
+    {
+     "name": "addOptionObject",
+     "what": "addOption(Option) on a frozen set throws IllegalStateException, and hasOption for the new name stays false."
+    },
+    {
+     "name": "addRequiredByNames",
+     "what": "addRequiredOption(String, String, boolean, String) on a frozen set throws IllegalStateException, and getRequiredOptions() is the same as before."
+    },
+    {
+     "name": "addGroup",
+     "what": "addOptionGroup on a frozen set throws IllegalStateException, and none of the options in the group is in the set."
+    },
+    {
+     "name": "changeOption",
+     "what": "setDescription on an option obtained with getOption from a frozen set throws IllegalStateException, and getDescription() returns the old text."
+    },
+    {
+     "name": "changeOptionInGroup",
+     "what": "setLongOpt on an option that came into a frozen set as a member of a group throws IllegalStateException, and getLongOpt() returns the old name."
+    },
+    {
+     "name": "addToGroup",
+     "what": "OptionGroup.addOption on a group that belongs to a frozen set throws IllegalStateException, and getOptions() of the group is the same as before."
+    },
+    {
+     "name": "changeGroup",
+     "what": "OptionGroup.setRequired(true) on an optional group that belongs to a frozen set throws IllegalStateException, and isRequired() stays false."
+    },
+    {
+     "name": "parseWithGroup",
+     "what": "DefaultParser parses `-a` and then `-b`, two members of one group, in two calls against the same frozen set, and each command line has the option that was given."
+    }
+   ]
+  },
+  {
+   "id": "hidden-options",
+   "test": "HiddenOptionsTest",
+   "task": "Let a program have options that are not made public. Add:\n\n- `public Option.Builder hidden()` to `Option.Builder`, which returns the builder\n- `public boolean isHidden()` to `Option`, `false` by default\n\nA hidden option is parsed and queried like any other option, and errors in its use are still errors. But no text that the library writes for people to read contains a name or the description of a hidden option, unless the user has typed that name in full. Help and usage text look exactly as if the hidden option had not been defined. Methods that return options or names of options to the program still include it. The results of `toString()` are for debugging and do not change.",
+   "places": [
+    {
+     "name": "optionsTable",
+     "what": "printOptions for a visible and a hidden option prints the same as for a set with the visible option only."
+    },
+    {
+     "name": "descriptionColumn",
+     "what": "If the hidden option has a much longer long name than the visible ones, printOptions starts the descriptions in the same column as for a set without the hidden option."
+    },
+    {
+     "name": "usageLine",
+     "what": "printUsage(PrintWriter, int, String, Options) for a visible and a hidden option prints the same as for a set with the visible option only."
+    },
+    {
+     "name": "usageOfMixedGroup",
+     "what": "printUsage for a group with two visible options and a hidden one prints the same as for a group with the two visible options only."
+    },
+    {
+     "name": "usageOfHiddenGroup",
+     "what": "printUsage for a set that has one visible option and a group with only hidden options prints the same as for a set without the group, so no empty brackets remain."
+    },
+    {
+     "name": "missingRequiredOption",
+     "what": "If a hidden option is required and not given, the parse throws MissingOptionException whose getMissingOptions() contains the name of the option but whose getMessage() does not."
+    },
+    {
+     "name": "missingRequiredGroup",
+     "what": "If nothing is given from a required group with one visible and one hidden option, the message of the MissingOptionException contains neither the name nor the description of the hidden option."
+    },
+    {
+     "name": "ambiguousPartialName",
+     "what": "If a partial long name fits a visible and a hidden option, DefaultParser throws AmbiguousOptionException whose getMatchingOptions() contains the long name of the hidden option but whose getMessage() does not."
+    }
+   ]
+  }
+ ]
+}

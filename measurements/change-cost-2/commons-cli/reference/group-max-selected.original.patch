@@ -1,0 +1,239 @@
+--- a/src/main/java/org/apache/commons/cli/AlreadySelectedException.java
++++ b/src/main/java/org/apache/commons/cli/AlreadySelectedException.java
+@@ -18,8 +18,10 @@
+ package org.apache.commons.cli;
+ 
+ /**
+- * Thrown when more than one option in an option group
+- * has been provided.
++ * Thrown when more options in an option group have been provided
++ * than the group allows, which is one by default.
++ *
++ * @see OptionGroup#setMaxSelected(int)
+  *
+  * @version $Id: AlreadySelectedException.java 1443102 2013-02-06 18:12:16Z tn $
+  */
+--- a/src/main/java/org/apache/commons/cli/DefaultParser.java
++++ b/src/main/java/org/apache/commons/cli/DefaultParser.java
+@@ -154,11 +154,11 @@
+                 throw new UnrecognizedOptionException("Default option wasn't defined", option);
+             }
+ 
+-            // if the option is part of a group, check if another option of the group has been selected
++            // if the option is part of a group, check if the group allows no further option to be selected
+             OptionGroup group = options.getOptionGroup(opt);
+-            boolean selected = group != null && group.getSelected() != null;
++            boolean full = group != null && group.getSelectedNames().size() >= group.getMaxSelected();
+ 
+-            if (!cmd.hasOption(option) && !selected)
++            if (!cmd.hasOption(option) && !full)
+             {
+                 // get the value from the properties
+                 String value = properties.getProperty(option);
+@@ -639,7 +639,7 @@
+             expectedOpts.remove(option.getKey());
+         }
+ 
+-        // if the option is in an OptionGroup make that option the selected option of the group
++        // if the option is in an OptionGroup make that option a selected option of the group
+         if (options.getOptionGroup(option) != null)
+         {
+             OptionGroup group = options.getOptionGroup(option);
+--- a/src/main/java/org/apache/commons/cli/OptionGroup.java
++++ b/src/main/java/org/apache/commons/cli/OptionGroup.java
+@@ -17,14 +17,19 @@
+ 
+ package org.apache.commons.cli;
+ 
++import java.io.IOException;
++import java.io.ObjectInputStream;
+ import java.io.Serializable;
++import java.util.ArrayList;
+ import java.util.Collection;
+ import java.util.Iterator;
+ import java.util.LinkedHashMap;
++import java.util.List;
+ import java.util.Map;
+ 
+ /**
+- * A group of mutually exclusive options.
++ * A group of mutually exclusive options. By default only one option of the
++ * group can be selected, {@link #setMaxSelected(int)} allows more of them.
+  *
+  * @version $Id: OptionGroup.java 1749596 2016-06-21 20:27:06Z britter $
+  */
+@@ -36,9 +41,15 @@
+     /** hold the options */
+     private final Map<String, Option> optionMap = new LinkedHashMap<String, Option>();
+ 
+-    /** the name of the selected option */
++    /** the name of the first selected option */
+     private String selected;
+ 
++    /** the names of all selected options, in the order of their selection */
++    private List<String> selectedNames = new ArrayList<String>();
++
++    /** the maximum number of options that can be selected */
++    private int maxSelected = 1;
++
+     /** specified whether this group is required */
+     private boolean required;
+ 
+@@ -77,36 +88,46 @@
+     }
+ 
+     /**
+-     * Set the selected option of this group to <code>name</code>.
++     * Select the specified option of this group. Selecting an option that is
++     * already selected changes nothing.
+      *
+-     * @param option the option that is selected
+-     * @throws AlreadySelectedException if an option from this group has 
+-     * already been selected.
++     * @param option the option that is selected, or <code>null</code> to
++     * reset the selection of this group
++     * @throws AlreadySelectedException if the maximum number of other options
++     * from this group has already been selected.
++     * @see #setMaxSelected(int)
+      */
+     public void setSelected(Option option) throws AlreadySelectedException
+     {
+         if (option == null)
+         {
+-            // reset the option previously selected
++            // reset the options previously selected
+             selected = null;
++            selectedNames.clear();
+             return;
+         }
+         
+-        // if no option has already been selected or the 
+-        // same option is being reselected then set the
+-        // selected member variable
+-        if (selected == null || selected.equals(option.getKey()))
++        // nothing to do if the same option is being reselected
++        if (selectedNames.contains(option.getKey()))
+         {
+-            selected = option.getKey();
++            return;
+         }
+-        else
++
++        if (selectedNames.size() >= maxSelected)
+         {
+             throw new AlreadySelectedException(this, option);
+         }
++
++        if (selectedNames.isEmpty())
++        {
++            selected = option.getKey();
++        }
++        selectedNames.add(option.getKey());
+     }
+ 
+     /**
+-     * @return the selected option name
++     * @return the name of the first selected option, or <code>null</code>
++     * if no option is selected
+      */
+     public String getSelected()
+     {
+@@ -114,6 +135,45 @@
+     }
+ 
+     /**
++     * Returns the names of all selected options, each in the form used by
++     * {@link #getSelected()}.
++     *
++     * @return a copy of the names in the order of their selection, empty if
++     * no option is selected
++     */
++    public Collection<String> getSelectedNames()
++    {
++        return new ArrayList<String>(selectedNames);
++    }
++
++    /**
++     * Sets how many different options of this group can be selected. Options
++     * that are already selected stay selected.
++     *
++     * @param max the maximum number of selected options, at least 1
++     * @throws IllegalArgumentException if <code>max</code> is less than 1
++     */
++    public void setMaxSelected(int max)
++    {
++        if (max < 1)
++        {
++            throw new IllegalArgumentException("The maximum number of selected options must be at least 1: " + max);
++        }
++
++        maxSelected = max;
++    }
++
++    /**
++     * Returns how many different options of this group can be selected.
++     *
++     * @return the maximum number of selected options, 1 by default
++     */
++    public int getMaxSelected()
++    {
++        return maxSelected;
++    }
++
++    /**
+      * @param required specifies if this group is required
+      */
+     public void setRequired(boolean required)
+@@ -175,5 +235,26 @@
+         buff.append("]");
+ 
+         return buff.toString();
++    }
++
++    /**
++     * Reads a group, including one that was serialized when a group had
++     * at most one selected option and no maximum.
++     *
++     * @param in the stream to read from
++     */
++    private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException
++    {
++        in.defaultReadObject();
++
++        if (selectedNames == null)
++        {
++            maxSelected = 1;
++            selectedNames = new ArrayList<String>();
++            if (selected != null)
++            {
++                selectedNames.add(selected);
++            }
++        }
+     }
+ }
+--- a/src/main/java/org/apache/commons/cli/Parser.java
++++ b/src/main/java/org/apache/commons/cli/Parser.java
+@@ -268,11 +268,11 @@
+                 throw new UnrecognizedOptionException("Default option wasn't defined", option);
+             }
+             
+-            // if the option is part of a group, check if another option of the group has been selected
++            // if the option is part of a group, check if the group allows no further option to be selected
+             OptionGroup group = options.getOptionGroup(opt);
+-            boolean selected = group != null && group.getSelected() != null;
++            boolean full = group != null && group.getSelectedNames().size() >= group.getMaxSelected();
+             
+-            if (!cmd.hasOption(option) && !selected)
++            if (!cmd.hasOption(option) && !full)
+             {
+                 // get the value from the properties instance
+                 String value = properties.getProperty(option);
+@@ -413,7 +413,7 @@
+             getRequiredOptions().remove(opt.getKey());
+         }
+ 
+-        // if the option is in an OptionGroup make that option the selected
++        // if the option is in an OptionGroup make that option a selected
+         // option of the group
+         if (getOptions().getOptionGroup(opt) != null)
+         {

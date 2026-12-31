@@ -1,0 +1,150 @@
+--- a/src/main/java/org/apache/commons/cli/CommandLine.java
++++ b/src/main/java/org/apache/commons/cli/CommandLine.java
+@@ -34,7 +34,13 @@
+  * <p>
+  * Additionally, any left-over or unrecognized arguments,
+  * are available for further processing.
++ * <p>
++ * If the command line was parsed with strict queries, every method that takes
++ * the name of an option throws an {@link IllegalArgumentException} when the
++ * {@link Options} do not define that option.
+  *
++ * @see DefaultParser#setStrictQueries(boolean)
++ *
+  * @version $Id: CommandLine.java 1786144 2017-03-09 11:34:57Z britter $
+  */
+ public class CommandLine implements Serializable
+@@ -48,14 +54,28 @@
+     /** the processed options */
+     private final List<Option> options = new ArrayList<Option>();
+ 
++    /** the options that may be queried, or <code>null</code> if queries are not strict */
++    private final Options definedOptions;
++
+     /**
+      * Creates a command line.
+      */
+     protected CommandLine()
+     {
+-        // nothing to do
++        this(null);
+     }
+ 
++    /**
++     * Creates a command line that only answers queries about defined options.
++     *
++     * @param definedOptions the options that may be queried, or
++     * <code>null</code> to allow any name
++     */
++    CommandLine(Options definedOptions)
++    {
++        this.definedOptions = definedOptions;
++    }
++
+     /** 
+      * Query to see if an option has been set.
+      *
+@@ -167,6 +187,8 @@
+      */
+     public String[] getOptionValues(String opt)
+     {
++        checkDefined(opt);
++
+         List<String> values = new ArrayList<String>();
+ 
+         for (Option option : options)
+@@ -188,6 +210,8 @@
+      */
+     private Option resolveOption(String opt)
+     {
++        checkDefined(opt);
++
+         opt = Util.stripLeadingHyphens(opt);
+         for (Option option : options)
+         {
+@@ -205,6 +229,20 @@
+         return null;
+     }
+ 
++    /**
++     * Throws an {@link IllegalArgumentException} if queries are strict and the
++     * option is not defined.
++     *
++     * @param opt short or long name of the option
++     */
++    private void checkDefined(String opt)
++    {
++        if (definedOptions != null && !definedOptions.hasOption(opt))
++        {
++            throw new IllegalArgumentException("Undefined option: " + opt);
++        }
++    }
++
+     /** 
+      * Retrieves the array of values, if any, of an option.
+      *
+@@ -257,11 +295,13 @@
+      *
+      * @param opt name of the option
+      * @return The Properties mapped by the option, never <tt>null</tt>
+-     *         even if the option doesn't exists
++     *         even if the option doesn't exists (unless queries are strict)
+      * @since 1.2
+      */
+     public Properties getOptionProperties(String opt)
+     {
++        checkDefined(opt);
++
+         Properties props = new Properties();
+ 
+         for (Option option : options)
+--- a/src/main/java/org/apache/commons/cli/DefaultParser.java
++++ b/src/main/java/org/apache/commons/cli/DefaultParser.java
+@@ -55,6 +55,38 @@
+     /** The required options and groups expected to be found when parsing the command line. */
+     protected List expectedOpts;
+  
++    /** Flag indicating if the parsed command lines reject queries about undefined options. */
++    private boolean strictQueries;
++
++    /**
++     * Sets whether the command lines parsed from now on reject queries about
++     * undefined options. If <tt>true</tt>, asking a {@link CommandLine} about
++     * an option that the {@link Options} it was parsed with do not define
++     * throws an {@link IllegalArgumentException} containing the requested name.
++     * If <tt>false</tt>, the default, such an option is reported as not set.
++     * Command lines that are already parsed are not affected.
++     *
++     * @param strict <tt>true</tt> to reject queries about undefined options
++     * @since 1.5
++     */
++    public void setStrictQueries(boolean strict)
++    {
++        strictQueries = strict;
++    }
++
++    /**
++     * Returns whether the parsed command lines reject queries about undefined options.
++     *
++     * @return <tt>true</tt> if queries about undefined options are rejected,
++     * <tt>false</tt> by default
++     * @see #setStrictQueries(boolean)
++     * @since 1.5
++     */
++    public boolean isStrictQueries()
++    {
++        return strictQueries;
++    }
++
+     public CommandLine parse(Options options, String[] arguments) throws ParseException
+     {
+         return parse(options, arguments, null);
+@@ -111,7 +143,7 @@
+             group.setSelected(null);
+         }
+ 
+-        cmd = new CommandLine();
++        cmd = strictQueries ? new CommandLine(options) : new CommandLine();
+ 
+         if (arguments != null)
+         {

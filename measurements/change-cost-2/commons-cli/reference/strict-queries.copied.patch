@@ -1,0 +1,250 @@
+--- a/src/main/java/org/apache/commons/cli/CommandLine.java
++++ b/src/main/java/org/apache/commons/cli/CommandLine.java
+@@ -34,6 +34,10 @@
+  * <p>
+  * Additionally, any left-over or unrecognized arguments,
+  * are available for further processing.
++ * <p>
++ * If the command line was parsed with
++ * {@link DefaultParser#setStrictQueries(boolean) strict queries}, asking for
++ * an option that is not defined throws an {@link IllegalArgumentException}.
+  *
+  * @version $Id: CommandLine.java 1786144 2017-03-09 11:34:57Z britter $
+  */
+@@ -48,22 +52,38 @@
+     /** the processed options */
+     private final List<Option> options = new ArrayList<Option>();
+ 
++    /** the options that may be queried, or <code>null</code> if any name may be */
++    private final Options queryableOptions;
++
+     /**
+      * Creates a command line.
+      */
+     protected CommandLine()
+     {
+-        // nothing to do
++        this(null);
+     }
+ 
++    /**
++     * Creates a command line that only answers queries about defined options.
++     *
++     * @param queryableOptions the options that may be queried,
++     * or <code>null</code> to accept any name
++     */
++    CommandLine(Options queryableOptions)
++    {
++        this.queryableOptions = queryableOptions;
++    }
++
+     /** 
+      * Query to see if an option has been set.
+      *
+      * @param opt Short name of the option
+      * @return true if set, false if not
++     * @throws IllegalArgumentException if queries are strict and the option is not defined
+      */
+     public boolean hasOption(String opt)
+     {
++        checkQuery(opt);
+         opt = Util.stripLeadingHyphens(opt);
+         for (Option option : options)
+         {
+@@ -80,9 +100,11 @@
+      *
+      * @param opt character name of the option
+      * @return true if set, false if not
++     * @throws IllegalArgumentException if queries are strict and the option is not defined
+      */
+     public boolean hasOption(char opt)
+     {
++        checkQuery(String.valueOf(opt));
+         String name = Util.stripLeadingHyphens(String.valueOf(opt));
+         boolean found = false;
+         for (int i = 0; i < options.size() && !found; i++)
+@@ -97,6 +119,7 @@
+      *
+      * @param opt the name of the option
+      * @return the type of this <code>Option</code>
++     * @throws IllegalArgumentException if queries are strict and the option is not defined
+      * @deprecated due to System.err message. Instead use getParsedOptionValue(String)
+      */
+     @Deprecated
+@@ -119,11 +142,13 @@
+      * @param opt the name of the option
+      * @return the value parsed into a particular object
+      * @throws ParseException if there are problems turning the option value into the desired type
++     * @throws IllegalArgumentException if queries are strict and the option is not defined
+      * @see PatternOptionBuilder
+      * @since 1.2
+      */
+     public Object getParsedOptionValue(String opt) throws ParseException
+     {
++        checkQuery(opt);
+         String name = Util.stripLeadingHyphens(opt);
+         Option option = null;
+         List<String> given = new ArrayList<String>();
+@@ -169,6 +194,7 @@
+      *
+      * @param opt the name of the option
+      * @return the type of opt
++     * @throws IllegalArgumentException if queries are strict and the option is not defined
+      */
+     public Object getOptionObject(char opt)
+     {
+@@ -181,9 +207,11 @@
+      * @param opt the name of the option
+      * @return Value of the argument if option is set, and has an argument,
+      * otherwise null.
++     * @throws IllegalArgumentException if queries are strict and the option is not defined
+      */
+     public String getOptionValue(String opt)
+     {
++        checkQuery(opt);
+         List<String> found = new ArrayList<String>();
+ 
+         for (Option option : options)
+@@ -203,10 +231,12 @@
+      * @param opt the character name of the option
+      * @return Value of the argument if option is set, and has an argument,
+      * otherwise null.
++     * @throws IllegalArgumentException if queries are strict and the option is not defined
+      */
+     public String getOptionValue(char opt)
+     {
+         String name = String.valueOf(opt);
++        checkQuery(name);
+         List<String> values = new ArrayList<String>();
+         for (Option option : options)
+         {
+@@ -224,9 +254,11 @@
+      * @param opt string name of the option
+      * @return Values of the argument if option is set, and has an argument,
+      * otherwise null.
++     * @throws IllegalArgumentException if queries are strict and the option is not defined
+      */
+     public String[] getOptionValues(String opt)
+     {
++        checkQuery(opt);
+         List<String> values = new ArrayList<String>();
+ 
+         for (Option option : options)
+@@ -246,10 +278,12 @@
+      * @param opt character name of the option
+      * @return Values of the argument if option is set, and has an argument,
+      * otherwise null.
++     * @throws IllegalArgumentException if queries are strict and the option is not defined
+      */
+     public String[] getOptionValues(char opt)
+     {
+         String key = String.valueOf(opt);
++        checkQuery(key);
+         List<String> all = new ArrayList<String>();
+         for (Iterator<Option> it = options.iterator(); it.hasNext();)
+         {
+@@ -270,9 +304,11 @@
+      * is not specified
+      * @return Value of the argument if option is set, and has an argument,
+      * otherwise <code>defaultValue</code>.
++     * @throws IllegalArgumentException if queries are strict and the option is not defined
+      */
+     public String getOptionValue(String opt, String defaultValue)
+     {
++        checkQuery(opt);
+         String answer = null;
+         for (int i = options.size() - 1; i >= 0; i--)
+         {
+@@ -294,6 +330,7 @@
+      * is not specified
+      * @return Value of the argument if option is set, and has an argument,
+      * otherwise <code>defaultValue</code>.
++     * @throws IllegalArgumentException if queries are strict and the option is not defined
+      */
+     public String getOptionValue(char opt, String defaultValue)
+     {
+@@ -311,10 +348,12 @@
+      * @param opt name of the option
+      * @return The Properties mapped by the option, never <tt>null</tt>
+      *         even if the option doesn't exists
++     * @throws IllegalArgumentException if queries are strict and the option is not defined
+      * @since 1.2
+      */
+     public Properties getOptionProperties(String opt)
+     {
++        checkQuery(opt);
+         Properties props = new Properties();
+ 
+         for (Option option : options)
+@@ -383,6 +422,20 @@
+         return buf.toString();
+     }
+     */
++
++    /**
++     * Checks that the option may be queried.
++     *
++     * @param opt the name of the option, as passed by the caller
++     * @throws IllegalArgumentException if queries are strict and the option is not defined
++     */
++    private void checkQuery(String opt)
++    {
++        if (queryableOptions != null && !queryableOptions.hasOption(opt))
++        {
++            throw new IllegalArgumentException("Undefined option: " + opt);
++        }
++    }
+ 
+     /**
+      * Add left-over unrecognized option/argument.
+--- a/src/main/java/org/apache/commons/cli/DefaultParser.java
++++ b/src/main/java/org/apache/commons/cli/DefaultParser.java
+@@ -55,6 +55,39 @@
+     /** The required options and groups expected to be found when parsing the command line. */
+     protected List expectedOpts;
+  
++    /** Flag indicating if the parsed command lines reject queries about undefined options. */
++    private boolean strictQueries;
++
++    /**
++     * Sets whether the command lines parsed from now on reject queries about
++     * options that are not defined by the {@link Options} they were parsed with.
++     * If so, such a query, for example {@link CommandLine#getOptionValue(String)}
++     * with a misspelled name, throws an {@link IllegalArgumentException} instead
++     * of being answered as if the option was not given. Command lines that are
++     * already parsed are not affected.
++     *
++     * @param strict <tt>true</tt> to reject queries about undefined options,
++     *     <tt>false</tt> (the default) to answer them
++     * @since 1.5
++     */
++    public void setStrictQueries(boolean strict)
++    {
++        this.strictQueries = strict;
++    }
++
++    /**
++     * Returns whether the parsed command lines reject queries about undefined options.
++     *
++     * @return <tt>true</tt> if queries about undefined options are rejected,
++     *     <tt>false</tt> (the default) if they are answered
++     * @see #setStrictQueries(boolean)
++     * @since 1.5
++     */
++    public boolean isStrictQueries()
++    {
++        return strictQueries;
++    }
++
+     public CommandLine parse(Options options, String[] arguments) throws ParseException
+     {
+         return parse(options, arguments, null);
+@@ -111,7 +144,7 @@
+             group.setSelected(null);
+         }
+ 
+-        cmd = new CommandLine();
++        cmd = strictQueries ? new CommandLine(options) : new CommandLine();
+ 
+         if (arguments != null)
+         {
