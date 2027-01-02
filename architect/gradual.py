@@ -891,8 +891,8 @@ def hand(g, author_model=MODEL, say=lambda *a: None):
                 why = ("a listed file is gone or no longer parses" if now is None else
                        "the structure differs in " + ", ".join(f for f in files if now[f] != was[f])[:300] if any(now[f] != was[f] for f in files) else
                        "hardly anything was rewritten" if moved({f: first[f] for f in files}, new) < MOVED else None)
-            if not why and not _stands(g, dict(first, **new), orig):
-                why = "with these files rewritten the code no longer compiles or a test that passed fails"
+            if not why:            # held like any step, so that what is wrong is sent back to the author who did it
+                why = "; ".join(gates(g, dict(first, **new), orig)[1])[:1500] or None
             if not why:
                 return new
             say(f"part {i + 1} of {len(groups)} sent back: {why}")

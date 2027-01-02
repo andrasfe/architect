@@ -686,7 +686,9 @@ def cmd_gradual(args):
             r = gradual.status(g)
             f, a = r["findings"], r["anchor"]
             over = ", ".join(f"{k} +{n}" for k, n in f["over"].items())
-            return _out(args, r, f"{r['accepted']} of {r['steps']} step(s) accepted ({r['by_verdict']} by the judge's verdict, {r['by_findings']} by fewer findings)\n"
+            return _out(args, r, ("the original is in the author's hand: every tree is compared with that\n" if r["same_hand"] else
+                                  "the original is as people wrote it: run `hand` first, or an anchor proves nothing\n")
+                        + f"{r['accepted']} of {r['steps']} step(s) accepted ({r['by_verdict']} by the judge's verdict, {r['by_findings']} by fewer findings)\n"
                         f"analyzers: {f['now']} finding(s), {f['original']} in the original; {f['left']} of the original's left, {f['allowed']} allowed"
                         + (f"; due, over the original: {over}" if over else "") + f" -> goal {'met' if r['analyzers_goal_met'] else 'not met'}\n"
                         f"decisions in the worst method: {r['worst_method']['now'] or 'under the analyzer\'s limit'} (original {r['worst_method']['original'] or 'under the limit'})\n"
