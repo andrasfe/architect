@@ -1,0 +1,87 @@
+{
+ "bars": {
+  "complete": true,
+  "merge": true,
+  "not sure of a neutral pair": true,
+  "planted defects": true,
+  "right when sure": true,
+  "split": true,
+  "sure often enough": true
+ },
+ "calibrated": true,
+ "every answer": {
+  "asked": 442,
+  "right": 0.822
+ },
+ "maintainers": {
+  "cases": 157,
+  "decided": 93,
+  "headline": 0.916,
+  "interval": [
+   0.837,
+   0.979
+  ],
+  "merge": {
+   "cases": 57,
+   "decided": 26,
+   "right": 22,
+   "right of decided": 0.846,
+   "wrong": 4
+  },
+  "right": 88,
+  "right of decided": 0.946,
+  "split": {
+   "cases": 100,
+   "decided": 67,
+   "right": 66,
+   "right of decided": 0.985,
+   "wrong": 1
+  },
+  "wrong": 5
+ },
+ "missing": [],
+ "neutral": {
+  "cases": 40,
+  "decided": 0,
+  "right": 0,
+  "right of decided": null,
+  "wrong": 0
+ },
+ "neutral by kind": {
+  "blank": {
+   "cases": 10,
+   "decided": 0,
+   "right": 0,
+   "right of decided": null,
+   "wrong": 0
+  },
+  "identical": {
+   "cases": 10,
+   "decided": 0,
+   "right": 0,
+   "right of decided": null,
+   "wrong": 0
+  },
+  "imports": {
+   "cases": 10,
+   "decided": 0,
+   "right": 0,
+   "right of decided": null,
+   "wrong": 0
+  },
+  "tabs": {
+   "cases": 10,
+   "decided": 0,
+   "right": 0,
+   "right of decided": null,
+   "wrong": 0
+  }
+ },
+ "planted": {
+  "cases": 24,
+  "decided": 20,
+  "right": 20,
+  "right of decided": 1.0,
+  "wrong": 0
+ }
+}

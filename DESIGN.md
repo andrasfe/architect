@@ -3565,6 +3565,11 @@ calibrated:** it failed the neutral control, where it says that there is no diff
 commits where it differs (one commit in five), for splits and merges alike. Repeated code, the strongest hint of study 2, is at a coin's 51%, and the cognitive count at 58% misses the bar. The number of findings, of decisions and of lines follows the number of files:
 it says nothing about which version the maintainers chose. So the worst method's complexity may be shown and may guide what to work on, and its change over many re-designs is weak evidence; nothing else of the analyzers is evidence that a design got better.
 
+**Study 2d** ([result](validation/study2d/REPORT.md)) was the third test of a Claude judge, named as such, after the owner left the decision to the agent. It tested a new instrument, the **strict verdict**: the same judge and question, but a pair has a winner only when
+the same side is named in both orders and the margin is called clear or large both times. On 157 maintainers' commits from 147 libraries never asked about, it gave a verdict in 93 and was right in 88 (91.6% as the mean of splits and merges, 83.7 to 97.9); it gave no
+verdict on any of 40 pairs that a program proves neutral, and a verdict against the defect in 20 of 24 planted ones, never for it. **Every bar passed: the strict verdict agrees with people about code written by people.** A single answer of the judge, or a majority of
+answers, stays no evidence (study 2b). Whether Claude's own hand on the code sways the verdict is a separate test (study 2e) that comes before any verdict on a re-design counts.
+
 **The outside analyzers are `due` by the definition of good design (§18), not by this evidence.** They do not meet it: `validation/REPORT.md` says how far they are from it. Changing that changes the definition, which is the owner's to do. The owner has since said that not every finding has to be met; from the fourth edition on only what a rule finds beyond the original is due (§18.12). The owner has also said that a re-design has to be much better than the original; from the fifth edition on a quarter of the original's findings at most is left (§18.13).
 
 ### 18.12 Ground rules: how much of the analyzers' feedback must be met, and who decides (fourth edition)
