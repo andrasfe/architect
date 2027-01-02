@@ -499,16 +499,11 @@ def _stands(g, files, orig):
     return c["compiles"] and all(c["tests"].get(k) == "PASS" for k, v in orig["tests"].items() if v == "PASS")
 
 
-def anchor(g, model=MODEL):
-    """The tree accepted so far against the base (the original, in the author's hand if `hand` was done), with a
-    neutral and a planted control in the same batch."""
-    first, cur = base(g), g.current()
-    if digest(first) == digest(cur):
-        raise Refused("no step has been accepted: nothing to anchor")
+def compare(g, first, cur, model=MODEL):
+    """The strict verdict on `cur` against `first`, with a neutral and a planted control in the same batch. Changes nothing."""
     orig = look(g, g.original())
-    rec_hand = any(s["kind"] == "hand" for s in g.steps())
     o, c = differing(first, cur)
-    rec = {"kind": "anchor", "tree": digest(cur), "same_hand": rec_hand, "changed": {"files": len(set(o) | set(c)), "lines": [size(o), size(c)]}}
+    rec = {"changed": {"files": len(set(o) | set(c)), "lines": [size(o), size(c)]}}
     rec["as_tested"] = len(set(o) | set(c)) <= FILES and max(size(o), size(c)) <= LINES
     pairs = {"design": (c, o)}
     so = shown(o)
@@ -524,6 +519,16 @@ def anchor(g, model=MODEL):
     rec["answers"] = {k: v[0] for k, v in got.items()}
     rec["valid"] = all(x and x["ok"] for x in rec["controls"].values())
     rec["verdict"] = {"right": "better", "wrong": "worse", None: None}[got["design"][1]]
+    return rec
+
+
+def anchor(g, model=MODEL):
+    """The tree accepted so far against the base (the original, in the author's hand if `hand` was done), with a
+    neutral and a planted control in the same batch."""
+    first, cur = base(g), g.current()
+    if digest(first) == digest(cur):
+        raise Refused("no step has been accepted: nothing to anchor")
+    rec = dict(compare(g, first, cur, model), kind="anchor", tree=digest(cur), same_hand=any(s["kind"] == "hand" for s in g.steps()))
     if rec["valid"] and rec["verdict"] == "worse":
         good = [s for s in g.steps() if s["kind"] == "anchor" and s.get("valid") and s.get("verdict") != "worse"]
         back = good[-1]["tree"] if good else digest(first)

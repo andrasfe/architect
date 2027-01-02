@@ -64,5 +64,6 @@ public final class SuiteRunner {
             }
         }
         out.close();
+        System.exit(0);     // a test may leave a thread running (an executor it never shut down): the results are written, so end here
     }
 }
