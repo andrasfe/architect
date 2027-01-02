@@ -10,13 +10,14 @@ import sys
 import tempfile
 import unittest
 
-for _d in (("validation", "study1"), ("measurements", "change-cost"), ("measurements", "change-cost-2"), ("validation", "study2"), ("validation", "study2b")):
+for _d in (("validation", "study1"), ("measurements", "change-cost"), ("measurements", "change-cost-2"), ("validation", "study2"), ("validation", "study2b"), ("validation", "study2c")):
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), *_d))
 import change_cost  # noqa: E402
 import change_cost2  # noqa: E402
 import study  # noqa: E402
 import study2  # noqa: E402
 import study2b  # noqa: E402
+import study2c  # noqa: E402
 
 
 def library(rnd, hit_rate, control_rate, hits=12, controls=60):
@@ -257,6 +258,35 @@ class Study2b(unittest.TestCase):
         if os.path.exists(study2b.p("results.json")):
             r = study2b.analyse(study2b.load(study2b.p("cases.json"))["cases"], study2b.lines("judgments.jsonl"))
             self.assertEqual(json.loads(json.dumps(r)), study2b.load(study2b.p("results.json")))
+
+
+class Study2c(unittest.TestCase):
+    """Three measures of the analyzers against maintainers, on libraries they were never run on."""
+
+    def made_up(self, lower, n=40):
+        cases = [{"id": f"{s[0]}{i}", "part": "confirm", "stratum": s, "group": f"l{i}", "subject": "refactoring"} for s in ("split", "merge") for i in range(n)]
+        rnd = random.Random(5)
+        def side(c, better): return {m: (1 if lower(m, c, rnd) == better else 2) for m in ("good", "files", "coin")} | {"same": 3}
+        return study2c.analyse(cases, [{"id": c["id"], "better": side(c, True), "worse": side(c, False)} for c in cases], tested=("good", "files", "coin", "same"), others=())["tested"]
+
+    def test_who_passes_and_who_does_not(self):
+        r = self.made_up(lambda m, c, rnd: {"good": rnd.random() < 0.8, "files": c["stratum"] == "merge", "coin": rnd.random() < 0.5}[m])
+        self.assertEqual([r[m]["agrees with maintainers"] for m in ("good", "files", "coin", "same")], [True, False, False, False])
+        self.assertEqual((r["files"]["balanced"], r["same"]["differ"]), (0.5, 0))
+        few = self.made_up(lambda m, c, rnd: True, n=15)
+        self.assertFalse(few["good"]["agrees with maintainers"])
+
+    def test_a_library_is_in_one_part_only_and_the_parts_do_not_move(self):
+        if os.path.exists(study2c.p("cases.json")):
+            cases = study2c.load(study2c.p("cases.json"))["cases"]
+            self.assertTrue(all(c["part"] == study2c.part(c["group"]) for c in cases))
+            self.assertEqual(len({c["id"] for c in cases}), len(cases))
+
+    def test_the_record_follows_from_the_measurements(self):
+        for part in ("explore", "confirm"):
+            if os.path.exists(study2c.p(f"results-{part}.json")):
+                r = study2c.analyse([c for c in study2c.load(study2c.p("cases.json"))["cases"] if c["part"] == part], study2c.lines("measures.jsonl"))
+                self.assertEqual(json.loads(json.dumps(r)), study2c.load(study2c.p(f"results-{part}.json")))
 
 
 if __name__ == "__main__":

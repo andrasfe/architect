@@ -37,6 +37,9 @@ Cases in which the measure differs between the two sides; each library counts on
 | all findings | 54.3% | 39 to 68 | 56 | not shown |
 | decisions in total | 45.0% | 32 to 58 | 52 | not shown |
 
+**Correction, 1 January 2027, found while preparing [study 2c](../study2c/PROTOCOL.md):** "all findings" in this table is PMD and its copy-paste detector only. Checkstyle stops at the first file it cannot read and did so early in this run, so for nearly all
+of the maintainers' cases its findings were not counted. The verdict does not change: measured again with Checkstyle going on, all findings are lower on the maintainers' side in 30% of the splits and 74% of the merges, a half on balance.
+
 Three maintainers' and three planted cases have a file PMD cannot read and are left out. With 20 to 34 libraries the first three could well have been missed: "not shown" is not "shown to be useless". For the number of findings, 56 libraries give
 no sign of agreement.
 
