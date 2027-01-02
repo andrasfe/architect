@@ -3887,3 +3887,9 @@ to say nothing about which version maintainers chose. They are here because the 
 the model that was tested, the change within the size that was tested, and behaviour is held by the tests alone.
 
 **What hides the checks.** On one machine and one account, only the rule that a designer never reads the service's directory (`skills/architect-validate/SKILL.md`). The service speaks HTTP so that it can run under another account or on another machine, where the rule is not needed.
+
+**Tried once,** to see that it runs: minimal-json, registered with the hand, served with the verdict only, three attempts by fresh authors (`architect design`). All three designs kept the tests, the API and the hooks, and **all three were rejected by the analyzers**: 403, 397 and 406 of the original's 556
+findings were left where 139 are allowed, and 11 to 16 rules found more than in the original, most of it parameters that are not `final` (24 to 46 more) and methods without a full comment (18 to 25 more) in the classes the re-design added. The three designs were different (layers of input,
+scanner and parser; one class per notation; a parser object per document) and the count did not move: an author who is told only "rejected" does not find out that comments and `final` are being counted, and does not come closer with each attempt. None reached the judge or the panel. So with the
+verdict alone, the owner's share of the findings looks out of reach; whether `counts` is enough, or whether what the analyzers count has to be told in full, is the operator's decision and has not been tried. The model knows this library and the author of this section chose it: this shows the service at work and
+nothing about designs.
