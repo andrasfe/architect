@@ -10,7 +10,7 @@ import sys
 import tempfile
 import unittest
 
-for _d in (("validation", "study1"), ("measurements", "change-cost"), ("measurements", "change-cost-2"), ("validation", "study2"), ("validation", "study2b"), ("validation", "study2c"), ("validation", "study2d"), ("validation", "study2e")):
+for _d in (("validation", "study1"), ("measurements", "change-cost"), ("measurements", "change-cost-2"), ("validation", "study2"), ("validation", "study2b"), ("validation", "study2c"), ("validation", "study2d"), ("validation", "study2e"), ("validation", "study2f")):
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), *_d))
 import change_cost  # noqa: E402
 import change_cost2  # noqa: E402
@@ -20,6 +20,7 @@ import study2b  # noqa: E402
 import study2c  # noqa: E402
 import study2d  # noqa: E402
 import study2e  # noqa: E402
+import study2f  # noqa: E402
 import neutral  # noqa: E402
 
 
@@ -366,6 +367,38 @@ class Study2e(unittest.TestCase):
         if os.path.exists(study2e.p("results.json")):
             r = study2e.analyse(study2e.pairs(), study2e.lines("judgments.jsonl"))
             self.assertEqual(json.loads(json.dumps(r)), study2e.load(study2e.p("results.json")))
+
+
+class Study2f(unittest.TestCase):
+    """With Claude's hand on both sides, does the strict verdict agree with maintainers?"""
+
+    def made_up(self, answer, n=40):
+        ps = [{"id": f"{s[0]}{i}-equal", "of": f"{s[0]}{i}", "arm": "equal", "stratum": s} for s in ("split", "merge") for i in range(n)]
+        ps += [{"id": f"{s[0]}{i}-null", "of": f"{s[0]}{i}", "arm": "null", "stratum": s} for s in ("split", "merge") for i in range(10)]
+        rnd = random.Random(13)
+        return study2f.analyse(ps, [dict(zip(("right", "margin"), answer(c, o, rnd)), id=c["id"], good_first=o) for c in ps for o in (True, False)])
+
+    def test_who_passes_and_who_does_not(self):
+        fair = self.made_up(lambda c, o, r: (o, "slight") if c["arm"] == "null" else (r.random() < 0.95, "clear" if r.random() < 0.8 else "slight"))
+        self.assertTrue(fair["agrees"], fair["bars"])
+        swayed = self.made_up(lambda c, o, r: (o, "slight") if c["arm"] == "null" else (c["stratum"] == "split", "clear"))      # wrong about every merge
+        self.assertFalse(swayed["bars"]["right when sure"] or swayed["bars"]["rarely wrong"])
+        fussy = self.made_up(lambda c, o, r: (True, "clear"))                 # a verdict between two rewritings of the same code
+        self.assertEqual((fussy["bars"]["no verdict between two rewritings of the same code"], fussy["agrees"]), (False, False))
+        self.assertFalse(self.made_up(lambda c, o, r: (True, "slight"))["bars"]["sure often enough"])
+        self.assertFalse(self.made_up(lambda c, o, r: (o, "slight") if c["arm"] == "null" else (True, "clear"), n=20)["bars"]["enough"])
+
+    def test_the_cases_were_never_rewritten_before(self):
+        if os.path.exists(study2f.p("cases.json")):
+            cases = study2f.load(study2f.p("cases.json"))["cases"]
+            before = {c["commit"] for c in study2e.load(study2e.p("cases.json"))["cases"] if c["id"] in {r["id"] for r in study2e.lines("restyled.jsonl")}}
+            self.assertFalse({c["commit"] for c in cases} & before)
+            self.assertTrue(all(max(c["old_lines"], c["new_lines"]) <= study2f.LINES for c in cases))
+
+    def test_the_record_follows_from_the_answers(self):
+        if os.path.exists(study2f.p("results.json")):
+            r = study2f.analyse(study2f.pairs(), study2f.lines("judgments.jsonl"))
+            self.assertEqual(json.loads(json.dumps(r)), study2f.load(study2f.p("results.json")))
 
 
 if __name__ == "__main__":
