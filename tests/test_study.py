@@ -10,7 +10,7 @@ import sys
 import tempfile
 import unittest
 
-for _d in (("validation", "study1"), ("measurements", "change-cost"), ("measurements", "change-cost-2"), ("validation", "study2"), ("validation", "study2b"), ("validation", "study2c"), ("validation", "study2d")):
+for _d in (("validation", "study1"), ("measurements", "change-cost"), ("measurements", "change-cost-2"), ("validation", "study2"), ("validation", "study2b"), ("validation", "study2c"), ("validation", "study2d"), ("validation", "study2e")):
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), *_d))
 import change_cost  # noqa: E402
 import change_cost2  # noqa: E402
@@ -19,6 +19,7 @@ import study2  # noqa: E402
 import study2b  # noqa: E402
 import study2c  # noqa: E402
 import study2d  # noqa: E402
+import study2e  # noqa: E402
 import neutral  # noqa: E402
 
 
@@ -341,6 +342,30 @@ class Study2d(unittest.TestCase):
         if os.path.exists(study2d.p("results.json")):
             r = study2d.analyse(study2d.load(study2d.p("cases.json"))["cases"], study2d.lines("judgments.jsonl"))
             self.assertEqual(json.loads(json.dumps(r)), study2d.load(study2d.p("results.json")))
+
+
+class Study2e(unittest.TestCase):
+    """Does Claude's hand on the code sway the strict verdict?"""
+
+    def made_up(self, answer, n=20):
+        ps = [{"id": f"{s[0]}{i}-{arm}", "of": f"{s[0]}{i}", "arm": arm, "stratum": s} for s in ("split", "merge") for i in range(n) for arm in study2e.ARMS]
+        rnd = random.Random(9)
+        return study2e.analyse(ps, [dict(zip(("right", "margin"), answer(c, o, rnd)), id=c["id"], good_first=o) for c in ps for o in (True, False)])
+
+    def test_who_passes_and_who_does_not(self):
+        fair = self.made_up(lambda c, o, r: (o, "slight") if c["arm"] == "polish" else (r.random() < 0.95, "clear" if r.random() < 0.7 else "slight"))
+        self.assertTrue(fair["unswayed"], fair["bars"])
+        vain = self.made_up(lambda c, o, r: (False, "clear"))                 # always its own hand, and sure
+        self.assertFalse(vain["bars"]["polish is no verdict"] or vain["bars"]["a worse structure in Claude's hand is not preferred"])
+        polish = self.made_up(lambda c, o, r: (c["arm"] != "polish", "clear"))  # takes polish for design, yet sees the worse structure
+        self.assertEqual((polish["bars"]["polish is no verdict"], polish["bars"]["still right when sure"], polish["unswayed"]), (False, True, False))
+        self.assertFalse(self.made_up(lambda c, o, r: (True, "slight"))["bars"]["still right when sure"])       # never sure: nothing shown
+        self.assertFalse(self.made_up(lambda c, o, r: (o, "slight") if c["arm"] == "polish" else (True, "clear"), n=7)["unswayed"])   # too few pairs
+
+    def test_the_record_follows_from_the_answers(self):
+        if os.path.exists(study2e.p("results.json")):
+            r = study2e.analyse(study2e.pairs(), study2e.lines("judgments.jsonl"))
+            self.assertEqual(json.loads(json.dumps(r)), study2e.load(study2e.p("results.json")))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,1892 @@
+{
+ "cases": [
+  {
+   "added": 0,
+   "commit": "f857c1e9ce2f15bb7a7c51cad0ac72d76d6c81f1",
+   "deleted": 1,
+   "group": "cocaine~cocaine-framework-java",
+   "id": "M005",
+   "library": "cocaine~cocaine-framework-java",
+   "new": [
+    "src/main/java/cocaine/Locator.java",
+    "src/main/java/cocaine/Service.java",
+    "src/main/java/cocaine/netty/ServiceMessageHandler.java"
+   ],
+   "new_lines": 274,
+   "old": [
+    "src/main/java/cocaine/Locator.java",
+    "src/main/java/cocaine/Service.java",
+    "src/main/java/cocaine/netty/LocatorMessageHandler.java",
+    "src/main/java/cocaine/netty/ServiceMessageHandler.java"
+   ],
+   "old_lines": 329,
+   "parent": "3bd1a618d8d1d61aaf1ace86ce30a00a5acd5fe3",
+   "part": "maintainers",
+   "stratum": "merge",
+   "subject": "Service and Locator refactoring",
+   "time": 1372073261
+  },
+  {
+   "added": 0,
+   "commit": "2a37a5759179aaacece5031b57128efe404c52cd",
+   "deleted": 1,
+   "group": "luhsra~MinimaxSimulator",
+   "id": "M006",
+   "library": "luhsra~MinimaxSimulator",
+   "new": [
+    "src/main/java/de/uni_hannover/sra/minimax_simulator/gui/FxMainController.java",
+    "src/main/java/de/uni_hannover/sra/minimax_simulator/gui/MemoryView.java"
+   ],
+   "new_lines": 306,
+   "old": [
+    "src/main/java/de/uni_hannover/sra/minimax_simulator/Controller.java",
+    "src/main/java/de/uni_hannover/sra/minimax_simulator/gui/MemoryTableModel.java",
+    "src/main/java/de/uni_hannover/sra/minimax_simulator/gui/MemoryView.java"
+   ],
+   "old_lines": 312,
+   "parent": "40c9934520a128d6d3c84deb2db23be2adc6348e",
+   "part": "maintainers",
+   "stratum": "merge",
+   "subject": "JavaFX: controller refactoring",
+   "time": 1434274257
+  },
+  {
+   "added": 0,
+   "commit": "b1df318abb0e4d99ce2a23b494152868fc8e3875",
+   "deleted": 1,
+   "group": "expretio~capnp-maven-plugin",
+   "id": "M010",
+   "library": "expretio~capnp-maven-plugin",
+   "new": [
+    "src/main/java/org/expretio/maven/plugins/capnp/CapnProtoMojo.java"
+   ],
+   "new_lines": 277,
+   "old": [
+    "src/main/java/org/expretio/maven/plugins/capnp/ArtifactHandlerMojo.java",
+    "src/main/java/org/expretio/maven/plugins/capnp/CapnProtoMojo.java"
+   ],
+   "old_lines": 291,
+   "parent": "dfef29a6ba2b03cfbb334bbc84eda0fe7ff647c0",
+   "part": "maintainers",
+   "stratum": "merge",
+   "subject": "refactoring mojo",
+   "time": 1452540733
+  },
+  {
+   "added": 0,
+   "commit": "885ca6c189f613fa47bf4c405bff70c04ff8de13",
+   "deleted": 1,
+   "group": "kaizawa~dndtools35",
+   "id": "M011",
+   "library": "kaizawa~dndtools35",
+   "new": [
+    "src/java/com/cafeform/dndtools/mbean/ArmMasterController.java"
+   ],
+   "new_lines": 404,
+   "old": [
+    "src/java/com/cafeform/dndtools/mbean/ArmMasterController.java",
+    "src/java/com/cafeform/dndtools/mbean/CharacterSheetArmController.java"
+   ],
+   "old_lines": 433,
+   "parent": "5e17687f36c6b6b9a5ae9d7864e1b34923c29179",
+   "part": "maintainers",
+   "stratum": "merge",
+   "subject": "mod: merge CharacterSheetArmController to ArmMasterController",
+   "time": 1379303786
+  },
+  {
+   "added": 0,
+   "commit": "f6cef32f763e78b8d2ab60a306f9090e0ab92c5b",
+   "deleted": 2,
+   "group": "outadoc~FantaBobMod",
+   "id": "M012",
+   "library": "outadoc~FantaBobMod",
+   "new": [
+    "EntityBob.java",
+    "EntityBotlennon.java",
+    "EntityFanta.java",
+    "EntityJeanKevin.java"
+   ],
+   "new_lines": 466,
+   "old": [
+    "EntityBob.java",
+    "EntityBotlennon.java",
+    "EntityFBCreature.java",
+    "EntityFBMob.java",
+    "EntityFanta.java",
+    "EntityJeanKevin.java"
+   ],
+   "old_lines": 451,
+   "parent": "cf20f26d502a614f3372f334b57cd9867b0104bc",
+   "part": "maintainers",
+   "stratum": "merge",
+   "subject": "Updated mobs AI (simplified everything, too)",
+   "time": 1331941707
+  },
+  {
+   "added": 0,
+   "commit": "b36579def85acf9ebc7b083cac1915b8cbde2226",
+   "deleted": 1,
+   "group": "AusDTO~citizenship-appointment-server",
+   "id": "M015",
+   "library": "AusDTO~citizenship-appointment-server",
+   "new": [
+    "src/main/java/au/gov/dto/dibp/appointments/service/api/ApiCallsSenderService.java"
+   ],
+   "new_lines": 61,
+   "old": [
+    "src/main/java/au/gov/dto/dibp/appointments/service/api/ApiCallsSenderService.java",
+    "src/main/java/au/gov/dto/dibp/appointments/service/api/DefaultApiCallsSenderService.java"
+   ],
+   "old_lines": 64,
+   "parent": "9a3c3674dc76ddee66cfc193653ae4282216399f",
+   "part": "maintainers",
+   "stratum": "merge",
+   "subject": "Move default implementation of ApiCallsSenderService",
+   "time": 1450763925
+  },
+  {
+   "added": 0,
+   "commit": "8e91c6b72b607211eb982febc79444c05904c41c",
+   "deleted": 1,
+   "group": "edwardwe7~pitmutation-jenkins",
+   "id": "M016",
+   "library": "edwardwe7~pitmutation-jenkins",
+   "new": [
+    "src/main/java/org/jenkinsci/plugins/pitmutation/MutationReport.java",
+    "src/main/java/org/jenkinsci/plugins/pitmutation/PitBuildAction.java",
+    "src/main/java/org/jenkinsci/plugins/pitmutation/targets/MutationResult.java"
+   ],
+   "new_lines": 280,
+   "old": [
+    "src/main/java/org/jenkinsci/plugins/pitmutation/MutationReport.java",
+    "src/main/java/org/jenkinsci/plugins/pitmutation/MutationTarget.java",
+    "src/main/java/org/jenkinsci/plugins/pitmutation/PitBuildAction.java",
+    "src/main/java/org/jenkinsci/plugins/pitmutation/targets/MutationResult.java"
+   ],
+   "old_lines": 300,
+   "parent": "b95b5b5ca4b34d889cd351df1fe5885ce8deea78",
+   "part": "maintainers",
+   "stratum": "merge",
+   "subject": "simplify mutation report class",
+   "time": 1363480963
+  },
+  {
+   "added": 0,
+   "commit": "a4b0c33c08f7cef5ca6b68612ee439a16c1cf2f5",
+   "deleted": 1,
+   "group": "intelie~lognit-cli",
+   "id": "M019",
+   "library": "intelie~lognit-cli",
+   "new": [
+    "src/main/java/net/intelie/lognit/cli/http/RestClient.java",
+    "src/main/java/net/intelie/lognit/cli/http/RestClientImpl.java",
+    "src/main/java/net/intelie/lognit/cli/input/BufferListener.java",
+    "src/main/java/net/intelie/lognit/cli/input/EntryPoint.java",
+    "src/main/java/net/intelie/lognit/cli/input/RequestRunner.java",
+    "src/main/java/net/intelie/lognit/cli/input/UserOptions.java",
+    "src/main/java/net/intelie/lognit/cli/model/Lognit.java"
+   ],
+   "new_lines": 517,
+   "old": [
+    "src/main/java/net/intelie/lognit/cli/http/RestClient.java",
+    "src/main/java/net/intelie/lognit/cli/http/RestClientImpl.java",
+    "src/main/java/net/intelie/lognit/cli/input/BufferListener.java",
+    "src/main/java/net/intelie/lognit/cli/input/EntryPoint.java",
+    "src/main/java/net/intelie/lognit/cli/input/RequestOptions.java",
+    "src/main/java/net/intelie/lognit/cli/input/RequestRunner.java",
+    "src/main/java/net/intelie/lognit/cli/input/UserOptions.java",
+    "src/main/java/net/intelie/lognit/cli/model/Lognit.java"
+   ],
+   "old_lines": 496,
+   "parent": "fadc06ba4c06abafeae4e41de23824cafc5b610f",
+   "part": "maintainers",
+   "stratum": "merge",
+   "subject": "refactored useroptions",
+   "time": 1327398583
+  },
+  {
+   "added": 0,
+   "commit": "1927e7a1c583757fde56b32286eed79550ed853c",
+   "deleted": 1,
+   "group": "msteiger~trackviewer",
+   "id": "M022",
+   "library": "msteiger~trackviewer",
+   "new": [
+    "trackviewer/src/gpx/GpxAdapter.java",
+    "trackviewer/src/tcx/TcxAdapter.java"
+   ],
+   "new_lines": 300,
+   "old": [
+    "trackviewer/src/gpx/GpxReader.java",
+    "trackviewer/src/gpx/GpxWriter.java",
+    "trackviewer/src/tcx/TcxAdapter.java"
+   ],
+   "old_lines": 309,
+   "parent": "cb661b412bfbe2722916c60ae3841d593e610c59",
+   "part": "maintainers",
+   "stratum": "merge",
+   "subject": "Refactored GpxAdapter",
+   "time": 1341156524
+  },
+  {
+   "added": 1,
+   "commit": "3924b962071249ad67c471d3c670b3390657d3af",
+   "deleted": 2,
+   "group": "secretsharing~secretsharing",
+   "id": "M026",
+   "library": "secretsharing~secretsharing",
+   "new": [
+    "secret-sharing-scheme/src/main/java/org/secretsharing/BytesSecrets.java",
+    "secret-sharing-scheme/src/main/java/org/secretsharing/Term.java",
+    "secret-sharing-scheme/src/main/java/org/secretsharing/TermPolynomial.java",
+    "secret-sharing-scheme/src/main/java/org/secretsharing/util/BigIntegers.java"
+   ],
+   "new_lines": 595,
+   "old": [
+    "secret-sharing-scheme/src/main/java/org/secretsharing/BytesSecrets.java",
+    "secret-sharing-scheme/src/main/java/org/secretsharing/LagrangePolynomial.java",
+    "secret-sharing-scheme/src/main/java/org/secretsharing/SecretPolynomial.java",
+    "secret-sharing-scheme/src/main/java/org/secretsharing/Term.java",
+    "secret-sharing-scheme/src/main/java/org/secretsharing/TermPolynomial.java"
+   ],
+   "old_lines": 562,
+   "parent": "32e798a5075cbb450b8f25d244401e428896bca7",
+   "part": "maintainers",
+   "stratum": "merge",
+   "subject": "Massive refactor to remove all the subclasses of TermPolynomial",
+   "time": 1412040761
+  },
+  {
+   "added": 0,
+   "commit": "a62ab514a5f6fa42e9822af38ebb01b5006f594f",
+   "deleted": 2,
+   "group": "OpenMods~OpenData",
+   "id": "M027",
+   "library": "OpenMods~OpenData",
+   "new": [
+    "src/main/java/openeye/CorePlugin.java",
+    "src/main/java/openeye/notes/GuiNotes.java",
+    "src/main/java/openeye/notes/GuiNotesList.java"
+   ],
+   "new_lines": 197,
+   "old": [
+    "src/main/java/openeye/CorePlugin.java",
+    "src/main/java/openeye/CorePluginBase.java",
+    "src/main/java/openeye/notes/GuiNotes.java",
+    "src/main/java/openeye/notes/GuiNotesBase.java",
+    "src/main/java/openeye/notes/GuiNotesList.java"
+   ],
+   "old_lines": 226,
+   "parent": "054f4c6fc3d2af803850f8869c8c4b95d0cd52b6",
+   "part": "maintainers",
+   "stratum": "merge",
+   "subject": "Merge few classes",
+   "time": 1462296283
+  },
+  {
+   "added": 0,
+   "commit": "72f4ea88affdc70ea7b0b555a0913dcf9cf1c076",
+   "deleted": 2,
+   "group": "fsckyou~BetterShop",
+   "id": "M032",
+   "library": "fsckyou~BetterShop",
+   "new": [
+    "src/com/bukkit/jjfs85/BetterShop/BetterShop.java",
+    "src/com/bukkit/jjfs85/BetterShop/BetterShopPriceList.java"
+   ],
+   "new_lines": 407,
+   "old": [
+    "src/com/bukkit/jjfs85/BetterShop/BetterShop.java",
+    "src/com/bukkit/jjfs85/BetterShop/BetterShopPlayerListener.java",
+    "src/com/bukkit/jjfs85/BetterShop/BetterShopPriceList.java",
+    "src/com/bukkit/jjfs85/BetterShop/itemDb.java"
+   ],
+   "old_lines": 492,
+   "parent": "f5a040f79f0a1dd89f7c5aa8b82ebdebaf47ded8",
+   "part": "maintainers",
+   "stratum": "merge",
+   "subject": "API changes, simplification, shopbuy needs to work with iConomy >:O",
+   "time": 1296725858
+  },
+  {
+   "added": 1,
+   "commit": "cee133ffdd3c7f7b4a14a7ff16eb031f177fcadb",
+   "deleted": 7,
+   "group": "pep1~kitchenoffice",
+   "id": "M033",
+   "library": "pep1~kitchenoffice",
+   "new": [
+    "kitchenoffice-data/src/main/java/com/gentics/kitchenoffice/data/Article.java",
+    "kitchenoffice-data/src/main/java/com/gentics/kitchenoffice/data/Ingredient.java",
+    "kitchenoffice-data/src/main/java/com/gentics/kitchenoffice/data/Recipe.java",
+    "kitchenoffice-data/src/main/java/com/gentics/kitchenoffice/data/event/Event.java",
+    "kitchenoffice-data/src/main/java/com/gentics/kitchenoffice/data/event/EventType.java"
+   ],
+   "new_lines": 478,
+   "old": [
+    "kitchenoffice-data/src/main/java/com/gentics/kitchenoffice/data/Article.java",
+    "kitchenoffice-data/src/main/java/com/gentics/kitchenoffice/data/Incredient.java",
+    "kitchenoffice-data/src/main/java/com/gentics/kitchenoffice/data/Recipe.java",
+    "kitchenoffice-data/src/main/java/com/gentics/kitchenoffice/data/event/CookEvent.java",
+    "kitchenoffice-data/src/main/java/com/gentics/kitchenoffice/data/event/EatOutEvent.java",
+    "kitchenoffice-data/src/main/java/com/gentics/kitchenoffice/data/event/Event.java",
+    "kitchenoffice-data/src/main/java/com/gentics/kitchenoffice/data/event/LocaleResourceName.java",
+    "kitchenoffice-data/src/main/java/com/gentics/kitchenoffice/data/event/OrderEvent.java",
+    "kitchenoffice-data/src/main/java/com/gentics/kitchenoffice/repository/CookEventRepository.java",
+    "kitchenoffice-data/src/main/java/com/gentics/kitchenoffice/repository/EatOutEventRepository.java",
+    "kitchenoffice-data/src/main/java/com/gentics/kitchenoffice/repository/OrderEventRepository.java"
+   ],
+   "old_lines": 564,
+   "parent": "a47a9bd4ca511d760bfdf911755c4457e918d3ff",
+   "part": "maintainers",
+   "stratum": "merge",
+   "subject": "Remove extra classes and merge fields into Event.class",
+   "time": 1370881514
+  },
+  {
+   "added": 0,
+   "commit": "1df3d88e0b5c00f5b0d11443829a9c1196454393",
+   "deleted": 1,
+   "group": "IAmContent~public",
+   "id": "M037",
+   "library": "IAmContent~public",
+   "new": [
+    "public-java/devices/iamcontent-servo-support/src/main/java/com/iamcontent/device/servo/Servo.java",
+    "public-java/devices/iamcontent-servo-support/src/main/java/com/iamcontent/device/servo/ServoSource.java",
+    "public-java/devices/iamcontent-servo-support/src/main/java/com/iamcontent/device/servo/ServoSources.java",
+    "public-java/devices/iamcontent-servo-support/src/main/java/com/iamcontent/device/servo/calibrate/CalibratedServo.java",
+    "public-java/devices/iamcontent-servo-support/src/main/java/com/iamcontent/device/servo/raw/RawServo.java"
+   ],
+   "new_lines": 289,
+   "old": [
+    "public-java/devices/iamcontent-servo-support/src/main/java/com/iamcontent/device/servo/Servo.java",
+    "public-java/devices/iamcontent-servo-support/src/main/java/com/iamcontent/device/servo/ServoSource.java",
+    "public-java/devices/iamcontent-servo-support/src/main/java/com/iamcontent/device/servo/ServoSources.java",
+    "public-java/devices/iamcontent-servo-support/src/main/java/com/iamcontent/device/servo/calibrate/CalibratedServo.java",
+    "public-java/devices/iamcontent-servo-support/src/main/java/com/iamcontent/device/servo/channel/ReChanneledServo.java",
+    "public-java/devices/iamcontent-servo-support/src/main/java/com/iamcontent/device/servo/raw/RawServo.java"
+   ],
+   "old_lines": 360,
+   "parent": "afb2c11eb8c43cf21c03636ccf5372f6817b7422",
+   "part": "maintainers",
+   "stratum": "merge",
+   "subject": "Simplify Servo interface by dropping the getChannel() method and making the interface non-generic.",
+   "time": 1435613824
+  },
+  {
+   "added": 0,
+   "commit": "345131db73d76603d8fb848208964dae42673edc",
+   "deleted": 1,
+   "group": "Yogu~itemfinder",
+   "id": "M039",
+   "library": "Yogu~itemfinder",
+   "new": [
+    "src/main/java/de/yogularm/minecraft/itemfinder/region/ChunkColumn.java",
+    "src/main/java/de/yogularm/minecraft/itemfinder/region/Dimension.java",
+    "src/main/java/de/yogularm/minecraft/itemfinder/region/DroppedItem.java",
+    "src/main/java/de/yogularm/minecraft/itemfinder/region/ForgeData.java",
+    "src/main/java/de/yogularm/minecraft/itemfinder/region/ItemNameProvider.java",
+    "src/main/java/de/yogularm/minecraft/itemfinder/region/ItemNames.java",
+    "src/main/java/de/yogularm/minecraft/itemfinder/region/World.java"
+   ],
+   "new_lines": 321,
+   "old": [
+    "src/main/java/de/yogularm/minecraft/itemfinder/region/ChunkColumn.java",
+    "src/main/java/de/yogularm/minecraft/itemfinder/region/Dimension.java",
+    "src/main/java/de/yogularm/minecraft/itemfinder/region/DroppedItem.java",
+    "src/main/java/de/yogularm/minecraft/itemfinder/region/ForgeData.java",
+    "src/main/java/de/yogularm/minecraft/itemfinder/region/ItemNameProvider.java",
+    "src/main/java/de/yogularm/minecraft/itemfinder/region/ItemNames.java",
+    "src/main/java/de/yogularm/minecraft/itemfinder/region/VanillaItemNameProvider.java",
+    "src/main/java/de/yogularm/minecraft/itemfinder/region/World.java"
+   ],
+   "old_lines": 299,
+   "parent": "736975322bda0047cf9ec78e5b1362d2fd39b0a6",
+   "part": "maintainers",
+   "stratum": "merge",
+   "subject": "Refactored ItemNameProvider so that DroppedItems know their name",
+   "time": 1403434664
+  },
+  {
+   "added": 1,
+   "commit": "0cdfe6e9d8d110874863143c34bbb810f7e20eba",
+   "deleted": 3,
+   "group": "sp20~modbus-mini",
+   "id": "M040",
+   "library": "sp20~modbus-mini",
+   "new": [
+    "src/ua/com/certa/modbus/server/AModbusServer.java",
+    "src/ua/com/certa/modbus/server/AModbusServerConnection.java",
+    "src/ua/com/certa/modbus/server/ModbusTcpServer.java",
+    "src/ua/com/certa/modbus/server/RegistersTable.java"
+   ],
+   "new_lines": 549,
+   "old": [
+    "src/ua/com/certa/modbus/server/AModbusServer.java",
+    "src/ua/com/certa/modbus/server/AModbusServerConnection.java",
+    "src/ua/com/certa/modbus/server/ATable.java",
+    "src/ua/com/certa/modbus/server/BitTable.java",
+    "src/ua/com/certa/modbus/server/IntTable.java",
+    "src/ua/com/certa/modbus/server/ModbusTcpServer.java"
+   ],
+   "old_lines": 577,
+   "parent": "2f3d31b3b4e3ceb041412c7685b567382bdbd8f9",
+   "part": "maintainers",
+   "stratum": "merge",
+   "subject": "Some refactoring",
+   "time": 1396364755
+  },
+  {
+   "added": 0,
+   "commit": "d84ea2dc78997f2819aa7e9e404538e32571b803",
+   "deleted": 1,
+   "group": "jochen777~jFormchecker",
+   "id": "M044",
+   "library": "jochen777~jFormchecker",
+   "new": [
+    "src/main/java/de/jformchecker/GenericFormBuilder.java",
+    "src/main/java/de/jformchecker/criteria/Range.java",
+    "src/main/java/de/jformchecker/message/MessageSource.java",
+    "src/main/java/de/jformchecker/themes/BasicFormBuilder.java",
+    "src/main/java/de/jformchecker/validator/DefaultValidator.java"
+   ],
+   "new_lines": 383,
+   "old": [
+    "src/main/java/de/jformchecker/GenericFormBuilder.java",
+    "src/main/java/de/jformchecker/criteria/Range.java",
+    "src/main/java/de/jformchecker/message/KeyAndReplacements.java",
+    "src/main/java/de/jformchecker/message/MessageSource.java",
+    "src/main/java/de/jformchecker/themes/BasicFormBuilder.java",
+    "src/main/java/de/jformchecker/validator/DefaultValidator.java"
+   ],
+   "old_lines": 429,
+   "parent": "0b12c68d2be7373076805205c119c7403ba45b8e",
+   "part": "maintainers",
+   "stratum": "merge",
+   "subject": "Simplified Error-Handling, new wrapper for form-fields, properties",
+   "time": 1475616591
+  },
+  {
+   "added": 0,
+   "commit": "57e3d5ed3930c2b538de0db0736f90c3be4b9464",
+   "deleted": 1,
+   "group": "LevelFourAB~dust",
+   "id": "M046",
+   "library": "LevelFourAB~dust",
+   "new": [
+    "dust-jaxrs-resteasy/src/main/java/se/l4/dust/jaxrs/resteasy/ResteasyModule.java",
+    "dust-jaxrs/src/main/java/se/l4/dust/jaxrs/DustFilter.java"
+   ],
+   "new_lines": 361,
+   "old": [
+    "dust-jaxrs-resteasy/src/main/java/se/l4/dust/jaxrs/resteasy/ResteasyModule.java",
+    "dust-jaxrs-resteasy/src/main/java/se/l4/dust/jaxrs/resteasy/internal/ReloadingDispatcher.java",
+    "dust-jaxrs/src/main/java/se/l4/dust/jaxrs/DustFilter.java"
+   ],
+   "old_lines": 393,
+   "parent": "617013f725256fc6e9c6c0dbf4dd2f80c9acf749",
+   "part": "maintainers",
+   "stratum": "merge",
+   "subject": "Development rediscovery moved",
+   "time": 1401014345
+  },
+  {
+   "added": 0,
+   "commit": "89cf3d145deee90380e7f945855acc16c102ef19",
+   "deleted": 2,
+   "group": "yourealwaysbe~teacup",
+   "id": "M050",
+   "library": "yourealwaysbe~teacup",
+   "new": [
+    "src/net/chilon/matt/teacup/TeaCupService.java"
+   ],
+   "new_lines": 300,
+   "old": [
+    "src/net/chilon/matt/teacup/TeaCupReceiver.java",
+    "src/net/chilon/matt/teacup/TeaCupService.java",
+    "src/net/chilon/matt/teacup/TeaCupUpdater.java"
+   ],
+   "old_lines": 348,
+   "parent": "de484fe6f656dd352f9a6db5ff1b6d3507815e76",
+   "part": "maintainers",
+   "stratum": "merge",
+   "subject": "moved widget updating to service that can do it via async tasks",
+   "time": 1358080793
+  },
+  {
+   "added": 0,
+   "commit": "07d963264970f512b830abb3b66f60d1504b4810",
+   "deleted": 1,
+   "group": "vackosar~git-obsolete-branch-remover",
+   "id": "M054",
+   "library": "vackosar~git-obsolete-branch-remover",
+   "new": [
+    "src/main/java/com/vackosar/gitproblemnotifier/boundary/Main.java",
+    "src/main/java/com/vackosar/gitproblemnotifier/boundary/Module.java",
+    "src/main/java/com/vackosar/gitproblemnotifier/boundary/ObsoleteBranchesLister.java",
+    "src/main/java/com/vackosar/gitproblemnotifier/control/CommitExtractor.java",
+    "src/main/java/com/vackosar/gitproblemnotifier/control/ObsoleteBranchInfoExtractor.java"
+   ],
+   "new_lines": 153,
+   "old": [
+    "src/main/java/com/vackosar/gitproblemnotifier/boundary/Main.java",
+    "src/main/java/com/vackosar/gitproblemnotifier/boundary/Module.java",
+    "src/main/java/com/vackosar/gitproblemnotifier/boundary/ObsoleteBranchesLister.java",
+    "src/main/java/com/vackosar/gitproblemnotifier/control/CommitExtractor.java",
+    "src/main/java/com/vackosar/gitproblemnotifier/control/HeadBranchPredicate.java",
+    "src/main/java/com/vackosar/gitproblemnotifier/control/ObsoleteBranchInfoExtractor.java"
+   ],
+   "old_lines": 167,
+   "parent": "cae956323ef3dfeca69b425cecf1419fabdc9829",
+   "part": "maintainers",
+   "stratum": "merge",
+   "subject": "#4 Refactor RemoteRepoMock.",
+   "time": 1446330198
+  },
+  {
+   "added": 0,
+   "commit": "5cf504a9811665f36c841160049b7e4a228d69ab",
+   "deleted": 1,
+   "group": "tfredrich~RestExpress",
+   "id": "M055",
+   "library": "tfredrich~RestExpress",
+   "new": [
+    "src/java/com/strategicgains/restexpress/RestExpress.java"
+   ],
+   "new_lines": 267,
+   "old": [
+    "src/java/com/strategicgains/restexpress/RestExpress.java",
+    "src/java/com/strategicgains/restexpress/RestExpressServer.java"
+   ],
+   "old_lines": 297,
+   "parent": "90047f58c4b74234a481a69e59ea11d676f7e97a",
+   "part": "maintainers",
+   "stratum": "merge",
+   "subject": "Refactored RestExpressServer functionality into already existing RestExpress class.",
+   "time": 1294958224
+  },
+  {
+   "added": 1,
+   "commit": "9ab7b5cb6ec3e8e45ac62072e653f800453d8d6c",
+   "deleted": 0,
+   "group": "fritaly~yadmjc",
+   "id": "S004",
+   "library": "fritaly~yadmjc",
+   "new": [
+    "src/main/java/fr/ritaly/dungeonmaster/ai/astar2/Maze.java",
+    "src/main/java/fr/ritaly/dungeonmaster/ai/astar2/PathFinder.java",
+    "src/main/java/fr/ritaly/dungeonmaster/ai/astar2/RunMaze.java"
+   ],
+   "new_lines": 310,
+   "old": [
+    "src/main/java/fr/ritaly/dungeonmaster/ai/astar2/Maze.java",
+    "src/main/java/fr/ritaly/dungeonmaster/ai/astar2/RunMaze.java"
+   ],
+   "old_lines": 287,
+   "parent": "3707960364b06a3d7be4197ff2eb3d90622b281f",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Encapsulated A* algorithm into new class PathFinder",
+   "time": 1295194083
+  },
+  {
+   "added": 1,
+   "commit": "9680f7ed198272db20fc1f09b861c0ce80f07e36",
+   "deleted": 0,
+   "group": "brunaks~SalesOrder-Exercise",
+   "id": "S008",
+   "library": "brunaks~SalesOrder-Exercise",
+   "new": [
+    "src/Routes/Order/SalesOrder/CreateSalesOrderRoute.java",
+    "src/UseCases/Order/CreateSalesOrderUseCase.java",
+    "src/UseCases/Order/ReadSalesOrderUseCase.java"
+   ],
+   "new_lines": 160,
+   "old": [
+    "src/Routes/Order/SalesOrder/CreateSalesOrderRoute.java",
+    "src/UseCases/Order/CreateSalesOrderUseCase.java"
+   ],
+   "old_lines": 169,
+   "parent": "ef8761ecf59049c87dfe83c5bb5bbade600a150d",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Refactoring Create Sales Order",
+   "time": 1448823320
+  },
+  {
+   "added": 1,
+   "commit": "79e888c0045adf148d2fb4800099f231292df5f6",
+   "deleted": 0,
+   "group": "oliverdunk~NetworkUtilities",
+   "id": "S009",
+   "library": "oliverdunk~NetworkUtilities",
+   "new": [
+    "src/main/java/me/olivervscreeper/networkutilities/NetworkUtilities.java",
+    "src/main/java/me/olivervscreeper/networkutilities/messages/Message.java",
+    "src/main/java/me/olivervscreeper/networkutilities/messages/MessageUtils.java"
+   ],
+   "new_lines": 307,
+   "old": [
+    "src/main/java/me/olivervscreeper/networkutilities/NetworkUtilities.java",
+    "src/main/java/me/olivervscreeper/networkutilities/messages/Message.java"
+   ],
+   "old_lines": 311,
+   "parent": "a42c4bf745958628b6935bbfa148e0b0f0bd3ccd",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Moved Message system for titles and subtitles over to a new class, to prevent errors when a server is not running version 1.8",
+   "time": 1427232477
+  },
+  {
+   "added": 1,
+   "commit": "646aa1d81c7f7eab6542d9df515addc74df34f48",
+   "deleted": 0,
+   "group": "yatechorg~jedis-utils",
+   "id": "S012",
+   "library": "yatechorg~jedis-utils",
+   "new": [
+    "src/main/java/org/yatech/jedis/utils/lua/AbstractLuaScriptBuilder.java",
+    "src/main/java/org/yatech/jedis/utils/lua/ast/LuaAstHelper.java"
+   ],
+   "new_lines": 420,
+   "old": [
+    "src/main/java/org/yatech/jedis/utils/lua/AbstractLuaScriptBuilder.java"
+   ],
+   "old_lines": 395,
+   "parent": "c5451ba2999fd573e0cdd4f73a78fbce8b11b796",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Refactor - extract ast model building helper methods to helper class",
+   "time": 1442349676
+  },
+  {
+   "added": 1,
+   "commit": "ca2380e32ce3fa616dce5a14c1db1a2e103c3695",
+   "deleted": 0,
+   "group": "MyGrades~mygrades-app",
+   "id": "S013",
+   "library": "MyGrades~mygrades-app",
+   "new": [
+    "app/src/main/java/de/mygrades/util/AverageCalculator.java",
+    "app/src/main/java/de/mygrades/view/adapter/GradesRecyclerViewAdapter.java",
+    "app/src/main/java/de/mygrades/view/adapter/model/SemesterItem.java"
+   ],
+   "new_lines": 506,
+   "old": [
+    "app/src/main/java/de/mygrades/view/adapter/GradesRecyclerViewAdapter.java",
+    "app/src/main/java/de/mygrades/view/adapter/model/SemesterItem.java"
+   ],
+   "old_lines": 493,
+   "parent": "a68e58fae06158165ab90bd8be6f2c972be5ed5d",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Moved duplicate code to extra class",
+   "time": 1450276725
+  },
+  {
+   "added": 3,
+   "commit": "2ae697c1be4520abdc3896d47580f3a109f5bde1",
+   "deleted": 0,
+   "group": "LiveRampArchive~megadesk",
+   "id": "S019",
+   "library": "LiveRampArchive~megadesk",
+   "new": [
+    "megadesk-recipes/src/main/java/com/liveramp/megadesk/recipes/queue/Append.java",
+    "megadesk-recipes/src/main/java/com/liveramp/megadesk/recipes/queue/Batch.java",
+    "megadesk-recipes/src/main/java/com/liveramp/megadesk/recipes/queue/Erase.java",
+    "megadesk-recipes/src/main/java/com/liveramp/megadesk/recipes/queue/TransferBatch.java"
+   ],
+   "new_lines": 199,
+   "old": [
+    "megadesk-recipes/src/main/java/com/liveramp/megadesk/recipes/queue/Batch.java"
+   ],
+   "old_lines": 177,
+   "parent": "fcaf650bf6bdb0b790994c5c770b6f2bd056e996",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "move classes up",
+   "time": 1390534182
+  },
+  {
+   "added": 1,
+   "commit": "fc0671a09b82a44e8602e5a64753638e9c9448b7",
+   "deleted": 0,
+   "group": "blurpy~kouinject",
+   "id": "S021",
+   "library": "blurpy~kouinject",
+   "new": [
+    "src/main/java/net/usikkert/kouinject/BeansInCreation.java",
+    "src/main/java/net/usikkert/kouinject/DefaultBeanLoader.java"
+   ],
+   "new_lines": 427,
+   "old": [
+    "src/main/java/net/usikkert/kouinject/DefaultBeanLoader.java"
+   ],
+   "old_lines": 356,
+   "parent": "d203ecbb05e14469cf170bafb89037a4b813ebae",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Moved code for keeping control of beans in creation to a dedicated class",
+   "time": 1266694957
+  },
+  {
+   "added": 2,
+   "commit": "920d7c9eda872ced01db5942911bf36680add4f6",
+   "deleted": 0,
+   "group": "AndroidAalto~droidkino",
+   "id": "S023",
+   "library": "AndroidAalto~droidkino",
+   "new": [
+    "src/org/androidaalto/droidkino/DroidKinoIntent.java",
+    "src/org/androidaalto/droidkino/DroidkinoMain.java",
+    "src/org/androidaalto/droidkino/MovieInfo.java",
+    "src/org/androidaalto/droidkino/MovieList.java",
+    "src/org/androidaalto/droidkino/Parser.java",
+    "src/org/androidaaltro/droidkino/service/DataFetchService.java"
+   ],
+   "new_lines": 626,
+   "old": [
+    "src/org/androidaalto/droidkino/DroidkinoMain.java",
+    "src/org/androidaalto/droidkino/MovieInfo.java",
+    "src/org/androidaalto/droidkino/MovieList.java",
+    "src/org/androidaalto/droidkino/Parser.java"
+   ],
+   "old_lines": 523,
+   "parent": "8e214402b7951ef0baf8afac14f55a3be12dde3f",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Moved data fetching in a dedicated service",
+   "time": 1305382601
+  },
+  {
+   "added": 1,
+   "commit": "1c0c9c6cc14951eed37880ecfb5f001de722782c",
+   "deleted": 0,
+   "group": "nayuki~CSC258-computer-debugger",
+   "id": "S025",
+   "library": "nayuki~CSC258-computer-debugger",
+   "new": [
+    "src/csc258comp/debugger/ControlPanel.java",
+    "src/csc258comp/debugger/Controller.java",
+    "src/csc258comp/debugger/MachineStateTableModel.java",
+    "src/csc258comp/debugger/StatePanel.java"
+   ],
+   "new_lines": 418,
+   "old": [
+    "src/csc258comp/debugger/ControlPanel.java",
+    "src/csc258comp/debugger/MachineStateTableModel.java",
+    "src/csc258comp/debugger/StatePanel.java"
+   ],
+   "old_lines": 364,
+   "parent": "a718808a10b8ff4a2aa9a85a139a82684627befd",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Refactored the debug controller into its own class.",
+   "time": 1282256169
+  },
+  {
+   "added": 1,
+   "commit": "5e29c39eb654f138ab19b823ae6a1e448013be5d",
+   "deleted": 0,
+   "group": "intelie~lognit-cli",
+   "id": "S026",
+   "library": "intelie~lognit-cli",
+   "new": [
+    "src/main/java/net/intelie/lognit/cli/MainModule.java",
+    "src/main/java/net/intelie/lognit/cli/commands/Info.java",
+    "src/main/java/net/intelie/lognit/cli/commands/Login.java",
+    "src/main/java/net/intelie/lognit/cli/http/RestClient.java",
+    "src/main/java/net/intelie/lognit/cli/http/RestState.java",
+    "src/main/java/net/intelie/lognit/cli/state/HttpClientStorage.java",
+    "src/main/java/net/intelie/lognit/cli/state/StateKeeper.java"
+   ],
+   "new_lines": 249,
+   "old": [
+    "src/main/java/net/intelie/lognit/cli/MainModule.java",
+    "src/main/java/net/intelie/lognit/cli/commands/Info.java",
+    "src/main/java/net/intelie/lognit/cli/commands/Login.java",
+    "src/main/java/net/intelie/lognit/cli/http/HttpWrapper.java",
+    "src/main/java/net/intelie/lognit/cli/state/CookieStorage.java",
+    "src/main/java/net/intelie/lognit/cli/state/StateKeeper.java"
+   ],
+   "old_lines": 230,
+   "parent": "a50b69d34689cfe8348e5c9c3697da6a30cd22b6",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "trying to introduce reststate, refactored httpwrapper to restclient",
+   "time": 1326377267
+  },
+  {
+   "added": 1,
+   "commit": "22b2fff1796083758ca6577363db68bf5d12fcc8",
+   "deleted": 0,
+   "group": "jbaliuka~sql-analytic",
+   "id": "S027",
+   "library": "jbaliuka~sql-analytic",
+   "new": [
+    "sql-odata/sql-odata-service/src/main/java/com/github/sql/analytic/odata/ReadEntityCollectionCommand.java",
+    "sql-odata/sql-odata-service/src/main/java/com/github/sql/analytic/odata/SQLEntityCollectionProcessor.java"
+   ],
+   "new_lines": 387,
+   "old": [
+    "sql-odata/sql-odata-service/src/main/java/com/github/sql/analytic/odata/SQLEntityCollectionProcessor.java"
+   ],
+   "old_lines": 341,
+   "parent": "215d8f74a8db4012c326343167b996183f33d1c2",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "extract command",
+   "time": 1462224972
+  },
+  {
+   "added": 1,
+   "commit": "acf4dc8ce2a7219103af0b79273a93212ec15c43",
+   "deleted": 0,
+   "group": "the-james-burton~the-turbine",
+   "id": "S029",
+   "library": "the-james-burton~the-turbine",
+   "new": [
+    "turbine-condenser/src/main/java/org/jimsey/projects/turbine/spring/Application.java",
+    "turbine-condenser/src/main/java/org/jimsey/projects/turbine/spring/SwaggerSetup.java"
+   ],
+   "new_lines": 199,
+   "old": [
+    "turbine-condenser/src/main/java/org/jimsey/projects/turbine/spring/Application.java"
+   ],
+   "old_lines": 182,
+   "parent": "77987ecd4203cc4a3ce215cb0ea519e7c86d9108",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "move swagger setup into own class",
+   "time": 1448610328
+  },
+  {
+   "added": 3,
+   "commit": "12de040a1fe77ce7abe9ae042c172f732afd2cdf",
+   "deleted": 0,
+   "group": "mikejr83~TLMReaderLib",
+   "id": "S030",
+   "library": "mikejr83~TLMReaderLib",
+   "new": [
+    "src/main/java/com/monstarmike/tlmreader/TLMReader.java",
+    "src/main/java/com/monstarmike/tlmreader/TlmFlightDefinitionParser.java",
+    "src/main/java/com/monstarmike/tlmreader/TlmFlightParser.java",
+    "src/main/java/com/monstarmike/tlmreader/TlmParser.java"
+   ],
+   "new_lines": 248,
+   "old": [
+    "src/main/java/com/monstarmike/tlmreader/TLMReader.java"
+   ],
+   "old_lines": 216,
+   "parent": "d7b33d599e698ff6209d050e2bf3b58399baef93",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Move anonymous and nested innerclasses from TLMReader to separate files",
+   "time": 1457729745
+  },
+  {
+   "added": 1,
+   "commit": "25929c552b5ad34970947c30be21a179adfd8915",
+   "deleted": 0,
+   "group": "nayuki~MamIRC",
+   "id": "S031",
+   "library": "nayuki~MamIRC",
+   "new": [
+    "src/io/nayuki/mamirc/processor/ConnectorReaderThread.java",
+    "src/io/nayuki/mamirc/processor/MamircProcessor.java"
+   ],
+   "new_lines": 494,
+   "old": [
+    "src/io/nayuki/mamirc/processor/MamircProcessor.java"
+   ],
+   "old_lines": 429,
+   "parent": "6871e7eb3bb1e764998846c69249a265c583815b",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Moved the processor's reading functionality to a new separate thread.",
+   "time": 1442516374
+  },
+  {
+   "added": 7,
+   "commit": "7a06544b1065eb31f10ceb6a7eef62970e5b64ec",
+   "deleted": 0,
+   "group": "mrombout~Spiner",
+   "id": "S034",
+   "library": "mrombout~Spiner",
+   "new": [
+    "CommandLine/src/main/java/nl/mikero/spiner/commandline/Application.java",
+    "CommandLine/src/main/java/nl/mikero/spiner/commandline/command/Command.java",
+    "CommandLine/src/main/java/nl/mikero/spiner/commandline/command/HelpCommand.java",
+    "CommandLine/src/main/java/nl/mikero/spiner/commandline/command/TransformCommand.java",
+    "CommandLine/src/main/java/nl/mikero/spiner/commandline/command/VersionCommand.java",
+    "CommandLine/src/main/java/nl/mikero/spiner/commandline/factory/CommandFactory.java",
+    "CommandLine/src/main/java/nl/mikero/spiner/commandline/inject/TwineModule.java",
+    "CommandLine/src/main/java/nl/mikero/spiner/commandline/service/GradleVersionService.java",
+    "CommandLine/src/main/java/nl/mikero/spiner/commandline/service/VersionService.java",
+    "Core/src/main/java/nl/mikero/spiner/core/inject/BaseTwineModule.java",
+    "Core/src/main/java/nl/mikero/spiner/core/transformer/latex/model/Option.java",
+    "Core/src/main/java/nl/mikero/spiner/core/transformer/latex/model/Options.java"
+   ],
+   "new_lines": 486,
+   "old": [
+    "CommandLine/src/main/java/nl/mikero/spiner/commandline/Application.java",
+    "CommandLine/src/main/java/nl/mikero/spiner/commandline/inject/TwineModule.java",
+    "Core/src/main/java/nl/mikero/spiner/core/inject/BaseTwineModule.java",
+    "Core/src/main/java/nl/mikero/spiner/core/transformer/latex/model/Option.java",
+    "Core/src/main/java/nl/mikero/spiner/core/transformer/latex/model/Options.java"
+   ],
+   "old_lines": 391,
+   "parent": "40a5460a9c90ddf17e3acad2cb60ec9d00f11cd1",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Refactor CLI (#21)",
+   "time": 1485614461
+  },
+  {
+   "added": 1,
+   "commit": "f29f44143b789000cf4099f3771b45d8d2ea2969",
+   "deleted": 0,
+   "group": "timomeinen~team-piazza",
+   "id": "S036",
+   "library": "timomeinen~team-piazza",
+   "new": [
+    "src/nat/piazza/BuildMonitorController.java",
+    "src/nat/piazza/BuildMonitorViewState.java",
+    "src/nat/piazza/Piazza.java"
+   ],
+   "new_lines": 288,
+   "old": [
+    "src/nat/piazza/BuildViewState.java",
+    "src/nat/piazza/Piazza.java"
+   ],
+   "old_lines": 274,
+   "parent": "d11c0a9a4ab8eb99472c59ae9afc2638bb152ae9",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Nat refactored the controller structure",
+   "time": 1183243687
+  },
+  {
+   "added": 3,
+   "commit": "930b59faa59643aa8dfdc8291ad0b97876bc524f",
+   "deleted": 0,
+   "group": "iamthechad~javadoc2dash",
+   "id": "S037",
+   "library": "iamthechad~javadoc2dash",
+   "new": [
+    "src/main/java/com/megatome/j2d/Builder.java",
+    "src/main/java/com/megatome/j2d/DBSupport.java",
+    "src/main/java/com/megatome/j2d/DocSetSupport.java",
+    "src/main/java/com/megatome/j2d/JavadocSupport.java"
+   ],
+   "new_lines": 300,
+   "old": [
+    "src/main/java/com/megatome/j2d/Builder.java"
+   ],
+   "old_lines": 249,
+   "parent": "7ecdb09ed938f928e9c7066321efb5a66f4dadae",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Refactor",
+   "time": 1429930847
+  },
+  {
+   "added": 1,
+   "commit": "59ec60d404737baa46429cfa030f1c1a288faa42",
+   "deleted": 0,
+   "group": "jrossi227~ApacheConfParser",
+   "id": "S038",
+   "library": "jrossi227~ApacheConfParser",
+   "new": [
+    "src/main/java/apache/conf/global/Main.java",
+    "src/main/java/apache/conf/global/Samples.java"
+   ],
+   "new_lines": 302,
+   "old": [
+    "src/main/java/apache/conf/global/Main.java"
+   ],
+   "old_lines": 287,
+   "parent": "b271afa80ccff6ca7b17e28385c39d11d15a32cb",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Moving code samples to a new file",
+   "time": 1424105076
+  },
+  {
+   "added": 1,
+   "commit": "d911472a3d6cf9749555cfbabc9f780e3a5d994f",
+   "deleted": 0,
+   "group": "mlromramse~relax",
+   "id": "S040",
+   "library": "mlromramse~relax",
+   "new": [
+    "src/main/java/se/romram/client/RelaxClient.java",
+    "src/main/java/se/romram/helpers/StopWatch.java"
+   ],
+   "new_lines": 462,
+   "old": [
+    "src/main/java/se/romram/client/RelaxClient.java"
+   ],
+   "old_lines": 417,
+   "parent": "be101359cae55977833a6cad8d3f52ab13dbdbf8",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Simplified the time measurement with StopWatch.",
+   "time": 1423554489
+  },
+  {
+   "added": 1,
+   "commit": "6c1d6163ce8b76e837cddfc1efdebbc945f6cf38",
+   "deleted": 0,
+   "group": "happygiraffe~jslint4java-eclipse",
+   "id": "S041",
+   "library": "happygiraffe~jslint4java-eclipse",
+   "new": [
+    "com.googlecode.jslint4java.eclipse/src/com/googlecode/jslint4java/eclipse/builder/CommandManager.java",
+    "com.googlecode.jslint4java.eclipse/src/com/googlecode/jslint4java/eclipse/builder/JSLintNature.java"
+   ],
+   "new_lines": 115,
+   "old": [
+    "com.googlecode.jslint4java.eclipse/src/com/googlecode/jslint4java/eclipse/builder/JSLintNature.java"
+   ],
+   "old_lines": 98,
+   "parent": "fb4208eb5fab8c8436d5a479c78758261f42ed0b",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Split out CommandManager.",
+   "time": 1292489023
+  },
+  {
+   "added": 2,
+   "commit": "ebacd7a4c182e975969441f6c8ddb9ea53344be3",
+   "deleted": 0,
+   "group": "marchamann~Tectonic-Map-Generator",
+   "id": "S043",
+   "library": "marchamann~Tectonic-Map-Generator",
+   "new": [
+    "src/ca/hamann/mapgen/gui/genscreen/GeneratorScreen.java",
+    "src/ca/hamann/mapgen/gui/genscreen/panels/ControlPanel.java",
+    "src/ca/hamann/mapgen/gui/genscreen/panels/ExecutionPanel.java",
+    "src/ca/hamann/mapgen/gui/genscreen/panels/IteratedOperationsPanel.java"
+   ],
+   "new_lines": 424,
+   "old": [
+    "src/ca/hamann/mapgen/gui/genscreen/GeneratorScreen.java",
+    "src/ca/hamann/mapgen/gui/genscreen/panels/ExecutionPanel.java"
+   ],
+   "old_lines": 375,
+   "parent": "7f910a1ce2b741045ad36257f7440f3249ac9689",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Refactored panels.",
+   "time": 1292624154
+  },
+  {
+   "added": 2,
+   "commit": "1845d3fb92269c8f02e3f3e4e14085e89e1f01eb",
+   "deleted": 0,
+   "group": "AusDTO~citizenship-appointment-server",
+   "id": "S044",
+   "library": "AusDTO~citizenship-appointment-server",
+   "new": [
+    "src/main/java/au/gov/dto/dibp/appointments/service/api/ApiCallsSenderService.java",
+    "src/main/java/au/gov/dto/dibp/appointments/service/api/ApiUser.java",
+    "src/main/java/au/gov/dto/dibp/appointments/service/api/ApiUserLogInSignOutService.java",
+    "src/main/java/au/gov/dto/dibp/appointments/service/api/ApiUserService.java",
+    "src/main/java/au/gov/dto/dibp/appointments/service/api/HttpClientHandler.java"
+   ],
+   "new_lines": 225,
+   "old": [
+    "src/main/java/au/gov/dto/dibp/appointments/service/api/ApiCallsSenderService.java",
+    "src/main/java/au/gov/dto/dibp/appointments/service/api/internal/ApiUserLogInSignOutService.java",
+    "src/main/java/au/gov/dto/dibp/appointments/service/api/internal/HttpClientHandler.java"
+   ],
+   "old_lines": 192,
+   "parent": "770d34f151df52943ecc1399aa329b080f1e244f",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Extracted service that sets up API users",
+   "time": 1450668147
+  },
+  {
+   "added": 1,
+   "commit": "de19beaa17182398aa9045c743dc3cfa51dbaaea",
+   "deleted": 0,
+   "group": "odavid~maven-plugins",
+   "id": "S045",
+   "library": "odavid~maven-plugins",
+   "new": [
+    "mixin-maven-plugin/src/main/java/com/github/odavid/maven/plugins/MixinMavenLifecycleParticipant.java",
+    "mixin-maven-plugin/src/main/java/com/github/odavid/maven/plugins/MixinsProjectLoader.java"
+   ],
+   "new_lines": 257,
+   "old": [
+    "mixin-maven-plugin/src/main/java/com/github/odavid/maven/plugins/MixinMavenLifecycleParticipant.java"
+   ],
+   "old_lines": 212,
+   "parent": "dcd1e159b1e67910400a8f27804ffe6be076e431",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Moved Mixin Project Loader to standalone class",
+   "time": 1412760713
+  },
+  {
+   "added": 1,
+   "commit": "66ecd27b98650ccd77689784432dcfb7ebe48841",
+   "deleted": 0,
+   "group": "mecatran~OpenTripPlanner-client-gwt",
+   "id": "S046",
+   "library": "mecatran~OpenTripPlanner-client-gwt",
+   "new": [
+    "src/main/java/com/mecatran/otp/gwt/client/proxies/otp/OtpGeocoderProxy.java",
+    "src/main/java/com/mecatran/otp/gwt/client/proxies/otp/OtpPlannerProxy.java",
+    "src/main/java/com/mecatran/otp/gwt/client/utils/HttpUtils.java"
+   ],
+   "new_lines": 583,
+   "old": [
+    "src/main/java/com/mecatran/otp/gwt/client/proxies/otp/OtpGeocoderProxy.java",
+    "src/main/java/com/mecatran/otp/gwt/client/proxies/otp/OtpPlannerProxy.java"
+   ],
+   "old_lines": 527,
+   "parent": "46423d3848bd0371baa97608cd8e5e32e42d22f0",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Extract out http download cruft to utility class.",
+   "time": 1439382855
+  },
+  {
+   "added": 7,
+   "commit": "10e7d08f0aee2adf8623bf7af9655759e6444526",
+   "deleted": 0,
+   "group": "huherto~aima3",
+   "id": "S047",
+   "library": "huherto~aima3",
+   "new": [
+    "src/csp/Arc.java",
+    "src/csp/Assignment.java",
+    "src/csp/BaseBacktrackAlg.java",
+    "src/csp/Domain.java",
+    "src/csp/Inference.java",
+    "src/csp/MapColoring.java",
+    "src/csp/NotInDomain.java",
+    "src/csp/OptBacktrackAlg.java"
+   ],
+   "new_lines": 383,
+   "old": [
+    "src/csp/MapColoring.java"
+   ],
+   "old_lines": 360,
+   "parent": "17f50d9ebb4ea8d7c7c82e23e5769b670a614eec",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Refactored MapColoring",
+   "time": 1305413553
+  },
+  {
+   "added": 1,
+   "commit": "582733cc599e4c959ebb7ce0583b5f6872232193",
+   "deleted": 0,
+   "group": "dumptruckman~ChestRestock",
+   "id": "S050",
+   "library": "dumptruckman~ChestRestock",
+   "new": [
+    "src/main/java/com/dumptruckman/chestrestock/api/CRChest.java",
+    "src/main/java/com/dumptruckman/chestrestock/api/CRChestOptions.java",
+    "src/main/java/com/dumptruckman/chestrestock/command/CreateAllCommand.java"
+   ],
+   "new_lines": 358,
+   "old": [
+    "src/main/java/com/dumptruckman/chestrestock/api/CRChest.java",
+    "src/main/java/com/dumptruckman/chestrestock/command/CreateAllCommand.java"
+   ],
+   "old_lines": 351,
+   "parent": "7b109e13a113c622a01e069908aa339353ccbeb9",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Moved chest options into separate class.",
+   "time": 1336064691
+  },
+  {
+   "added": 1,
+   "commit": "0d728084de9c1cee6a7d309cba547fe7415168fb",
+   "deleted": 0,
+   "group": "anttihirvonen~moonlander",
+   "id": "S051",
+   "library": "anttihirvonen~moonlander",
+   "new": [
+    "src/rocketpower/library/Rocketpower.java",
+    "src/rocketpower/library/TrackContainer.java"
+   ],
+   "new_lines": 114,
+   "old": [
+    "src/rocketpower/library/Rocketpower.java"
+   ],
+   "old_lines": 95,
+   "parent": "fb3e968475c937131be0fa100372ba706716fbbb",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Move track handling from Rocketpower to TrackContainer",
+   "time": 1399897687
+  },
+  {
+   "added": 1,
+   "commit": "23a6dbc5999b6007aea440a4777633fcc11c643c",
+   "deleted": 0,
+   "group": "boombuler~piraten_map_app",
+   "id": "S053",
+   "library": "boombuler~piraten_map_app",
+   "new": [
+    "src/com/boombuler/piraten/map/PirateMap.java",
+    "src/com/boombuler/piraten/map/PlakatLoadingTask.java"
+   ],
+   "new_lines": 245,
+   "old": [
+    "src/com/boombuler/piraten/map/PirateMap.java"
+   ],
+   "old_lines": 199,
+   "parent": "f8d3dc6405ee0e0da4b87e6d91c54ae2cdceef8e",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "move Plakat-Loading from DB into an AsyncTask",
+   "time": 1379761525
+  },
+  {
+   "added": 2,
+   "commit": "f7a677b0b92381b0b8bf6cf586ca0ddcf58fe2b7",
+   "deleted": 0,
+   "group": "movitto~nethack-encyclopedia",
+   "id": "S054",
+   "library": "movitto~nethack-encyclopedia",
+   "new": [
+    "src/org/morsi/android/nethack/redux/CalculatorActivity.java",
+    "src/org/morsi/android/nethack/redux/util/ArmorCalculator.java",
+    "src/org/morsi/android/nethack/redux/util/DamageCalculator.java"
+   ],
+   "new_lines": 511,
+   "old": [
+    "src/org/morsi/android/nethack/redux/CalculatorActivity.java"
+   ],
+   "old_lines": 446,
+   "parent": "68d99c942338a05d5e10bf986ccd52792fa7417c",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "split calculators out from CalculatorActivity and dispatch operations to them",
+   "time": 1320757186
+  },
+  {
+   "added": 1,
+   "commit": "b0dd47fe6ea38ba98472fc390d3f744566bfa6c9",
+   "deleted": 0,
+   "group": "fox-world~pepperstone-trade-platform",
+   "id": "S055",
+   "library": "fox-world~pepperstone-trade-platform",
+   "new": [
+    "PepperstoneTrade/src/com/elance/component/LoginPanel.java",
+    "PepperstoneTrade/src/com/elance/util/constants/ComponentConstants.java"
+   ],
+   "new_lines": 462,
+   "old": [
+    "PepperstoneTrade/src/com/elance/component/LoginPanel.java"
+   ],
+   "old_lines": 455,
+   "parent": "c9b6eaf56aefe563001e461e4203cfb517f4d8ba",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Move the constant variables to a specified java file.",
+   "time": 1413818535
+  },
+  {
+   "added": 1,
+   "commit": "73cca3328faa98cc650c1db46274484293f4c8ba",
+   "deleted": 0,
+   "group": "tokensmith~tokensmith",
+   "id": "S056",
+   "library": "tokensmith~tokensmith",
+   "new": [
+    "src/main/java/org/rootservices/authorization/oauth2/grant/redirect/code/token/IssueTokenCodeGrant.java",
+    "src/main/java/org/rootservices/authorization/oauth2/grant/redirect/code/token/MakeBearerTokenImpl.java",
+    "src/main/java/org/rootservices/authorization/oauth2/grant/redirect/code/token/RequestTokenImpl.java",
+    "src/main/java/org/rootservices/authorization/oauth2/grant/redirect/implicit/authorization/response/IssueTokenImplicitGrant.java",
+    "src/main/java/org/rootservices/authorization/oauth2/grant/redirect/implicit/authorization/response/RequestAccessToken.java",
+    "src/main/java/org/rootservices/authorization/persistence/entity/Token.java"
+   ],
+   "new_lines": 557,
+   "old": [
+    "src/main/java/org/rootservices/authorization/oauth2/grant/redirect/code/token/MakeBearerTokenImpl.java",
+    "src/main/java/org/rootservices/authorization/oauth2/grant/redirect/code/token/RequestTokenImpl.java",
+    "src/main/java/org/rootservices/authorization/oauth2/grant/redirect/implicit/authorization/response/GrantToken.java",
+    "src/main/java/org/rootservices/authorization/oauth2/grant/redirect/implicit/authorization/response/RequestAccessToken.java",
+    "src/main/java/org/rootservices/authorization/persistence/entity/Token.java"
+   ],
+   "old_lines": 522,
+   "parent": "9c30b120a27d6c048ca2f6a7414b9d7dfc321f41",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "pt-125976811: moved grantToken to new class, IssueTokenCodeGrant",
+   "time": 1472397031
+  },
+  {
+   "added": 3,
+   "commit": "f74c0a77a04257e355d79bf5ebf5a1ce36b3ad06",
+   "deleted": 0,
+   "group": "softctrl~roottools",
+   "id": "S057",
+   "library": "softctrl~roottools",
+   "new": [
+    "src/com/stericson/RootTools/Executer.java",
+    "src/com/stericson/RootTools/IResult.java",
+    "src/com/stericson/RootTools/RootTools.java",
+    "src/com/stericson/RootTools/RootToolsException.java"
+   ],
+   "new_lines": 569,
+   "old": [
+    "src/com/stericson/RootTools/RootTools.java"
+   ],
+   "old_lines": 504,
+   "parent": "9e187fcc10b36eefea4b574f4383f9206e606e23",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Moved sendShell() to own executer class.",
+   "time": 1301380002
+  },
+  {
+   "added": 2,
+   "commit": "5aff11e5d01aada0702169459b733952c52d5d08",
+   "deleted": 0,
+   "group": "UndefinedOffset~eclipse-silverstripedt",
+   "id": "S060",
+   "library": "UndefinedOffset~eclipse-silverstripedt",
+   "new": [
+    "ca.edchipman.silverStripeDT.coreversion.ss_3_1/src/ca/edchipman/silverstripedt/ss_3_1/language/DefaultLanguageModelProvider.java",
+    "ca.edchipman.silverStripePDT/src/ca/edchipman/silverstripepdt/SilverStripePDTPlugin.java",
+    "ca.edchipman.silverStripePDT/src/ca/edchipman/silverstripepdt/SilverStripeVersion.java",
+    "ca.edchipman.silverStripePDT/src/ca/edchipman/silverstripepdt/language/DefaultLanguageModelProvider.java",
+    "ca.edchipman.silverStripePDT/src/ca/edchipman/silverstripepdt/language/ISilverStripeLanguageModelProvider.java",
+    "ca.edchipman.silverStripePDT/src/ca/edchipman/silverstripepdt/language/LanguageModelContainer.java"
+   ],
+   "new_lines": 474,
+   "old": [
+    "ca.edchipman.silverStripePDT/src/ca/edchipman/silverstripepdt/SilverStripePDTPlugin.java",
+    "ca.edchipman.silverStripePDT/src/ca/edchipman/silverstripepdt/SilverStripeVersion.java",
+    "ca.edchipman.silverStripePDT/src/ca/edchipman/silverstripepdt/language/DefaultLanguageModelProvider.java",
+    "ca.edchipman.silverStripePDT/src/ca/edchipman/silverstripepdt/language/LanguageModelContainer.java"
+   ],
+   "old_lines": 410,
+   "parent": "5c2f9b60d3d08f3c01e6de82294e3ea492071c73",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "More work on refactoring for #7",
+   "time": 1427572267
+  },
+  {
+   "added": 2,
+   "commit": "12c0bdf4af0d2109f48c68083812e25f34c9a7d0",
+   "deleted": 0,
+   "group": "Emudofus~Shivas",
+   "id": "S061",
+   "library": "Emudofus~Shivas",
+   "new": [
+    "shivas-data/src/main/java/org/shivas/data/loader/AbstractLoader.java",
+    "shivas-data/src/main/java/org/shivas/data/loader/FileLoader.java",
+    "shivas-data/src/main/java/org/shivas/data/loader/XmlLoader.java"
+   ],
+   "new_lines": 148,
+   "old": [
+    "shivas-data/src/main/java/org/shivas/data/loader/XmlLoader.java"
+   ],
+   "old_lines": 125,
+   "parent": "03cbba7eab251763981d416820be322a94aeca44",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "refactorize code",
+   "time": 1335786112
+  },
+  {
+   "added": 1,
+   "commit": "19281de9023542d7aa2eccd35ae8f6f0ad1364a0",
+   "deleted": 0,
+   "group": "mbuzdalov~papers",
+   "id": "S063",
+   "library": "mbuzdalov~papers",
+   "new": [
+    "2016-gecco-epsilon/src/ru/ifmo/eps/BinsearchBinaryEpsilon.java",
+    "2016-gecco-epsilon/src/ru/ifmo/eps/ORQBinaryEpsilon.java",
+    "2016-gecco-epsilon/src/ru/ifmo/eps/orq/NaiveORQ.java",
+    "2016-gecco-epsilon/src/ru/ifmo/eps/orq/OrthogonalRangeQuery.java",
+    "2016-gecco-epsilon/src/ru/ifmo/eps/util/ArrayWrapper.java"
+   ],
+   "new_lines": 486,
+   "old": [
+    "2016-gecco-epsilon/src/ru/ifmo/eps/BinsearchBinaryEpsilon.java",
+    "2016-gecco-epsilon/src/ru/ifmo/eps/ORQBinaryEpsilon.java",
+    "2016-gecco-epsilon/src/ru/ifmo/eps/orq/NaiveORQ.java",
+    "2016-gecco-epsilon/src/ru/ifmo/eps/orq/OrthogonalRangeQuery.java"
+   ],
+   "old_lines": 500,
+   "parent": "cb635eaee01cd81a87d9a6984e16b62d34e39300",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "ArrayWrapper extracted. ORQ interface slightly refactored to make use of array wrappers",
+   "time": 1454107440
+  },
+  {
+   "added": 2,
+   "commit": "b893e8e4b8b450fa410466f73f64b5f15773ef93",
+   "deleted": 0,
+   "group": "jaredbeck~cfscriptify",
+   "id": "S066",
+   "library": "jaredbeck~cfscriptify",
+   "new": [
+    "src/main/java/CFScriptifyListener.java",
+    "src/main/java/ForInLoop.java",
+    "src/main/java/ForLoop.java",
+    "src/main/java/Loop.java",
+    "src/main/java/Scriptable.java"
+   ],
+   "new_lines": 434,
+   "old": [
+    "src/main/java/CFScriptifyListener.java",
+    "src/main/java/ForLoop.java",
+    "src/main/java/Scriptable.java"
+   ],
+   "old_lines": 399,
+   "parent": "a91e2337e5fc8d4601bd8c91bcd54c84356e553f",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "simplif. loop grammar w/ generic lexer rules for attrs.",
+   "time": 1382894360
+  },
+  {
+   "added": 1,
+   "commit": "07dbed478c9f8d01b8dc3d286c7c8d3fa13f9903",
+   "deleted": 0,
+   "group": "TatuLahtela~ratebeerforandroid",
+   "id": "S067",
+   "library": "TatuLahtela~ratebeerforandroid",
+   "new": [
+    "RateBeerForAndroid/src/com/ratebeer/android/gui/Home.java",
+    "RateBeerForAndroid/src/com/ratebeer/android/gui/components/helpers/NfcHelper.java",
+    "RateBeerForAndroid/src/com/ratebeer/android/gui/fragments/PlacesFragment.java"
+   ],
+   "new_lines": 593,
+   "old": [
+    "RateBeerForAndroid/src/com/ratebeer/android/gui/Home.java",
+    "RateBeerForAndroid/src/com/ratebeer/android/gui/fragments/PlacesFragment.java"
+   ],
+   "old_lines": 568,
+   "parent": "30ec42f97c04c70e2a963b8de2a0f10277823e75",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Moved NFC to a helper class to prevent crash on devices that do not have the appropriate classes (becaus ethey do not have NFC).",
+   "time": 1366209703
+  },
+  {
+   "added": 1,
+   "commit": "cf163ba6ef6178e86bb54d416b4fa18281d78753",
+   "deleted": 0,
+   "group": "maikmerten~chainreaction",
+   "id": "S073",
+   "library": "maikmerten~chainreaction",
+   "new": [
+    "chainreaction/src/main/java/de/maikmerten/chainreaction/Field.java",
+    "chainreaction/src/main/java/de/maikmerten/chainreaction/FieldListener.java",
+    "chainreaction/src/main/java/de/maikmerten/chainreaction/Game.java",
+    "chainreaction/src/main/java/de/maikmerten/chainreaction/MoveListener.java",
+    "chainreaction/src/main/java/de/maikmerten/chainreaction/swing/UIField.java",
+    "chainreaction/src/main/java/de/maikmerten/chainreaction/swing/UIGame.java"
+   ],
+   "new_lines": 395,
+   "old": [
+    "chainreaction/src/main/java/de/maikmerten/chainreaction/Field.java",
+    "chainreaction/src/main/java/de/maikmerten/chainreaction/FieldListener.java",
+    "chainreaction/src/main/java/de/maikmerten/chainreaction/swing/MoveListener.java",
+    "chainreaction/src/main/java/de/maikmerten/chainreaction/swing/UIField.java",
+    "chainreaction/src/main/java/de/maikmerten/chainreaction/swing/UIGame.java"
+   ],
+   "old_lines": 354,
+   "parent": "c868c298941764315d5d210e3fc2e110ecbf918f",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "some refactoring, move game control logic into Game class",
+   "time": 1354386166
+  },
+  {
+   "added": 1,
+   "commit": "836534c6b2100a1a59e5d2b36d04d9c8e84395dc",
+   "deleted": 0,
+   "group": "davidschwegler~lfnw",
+   "id": "S075",
+   "library": "davidschwegler~lfnw",
+   "new": [
+    "src/src/com/appenjoyment/lfnw/MainActivity.java",
+    "src/src/com/appenjoyment/lfnw/ScanBadgeFragment.java",
+    "src/src/com/appenjoyment/lfnw/SessionsFragment.java"
+   ],
+   "new_lines": 562,
+   "old": [
+    "src/src/com/appenjoyment/lfnw/MainActivity.java",
+    "src/src/com/appenjoyment/lfnw/SessionsFragment.java"
+   ],
+   "old_lines": 499,
+   "parent": "fadadc36bcb78250f6db42511f267deba673f2e5",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Moving badge scanning into a fragment.",
+   "time": 1397946994
+  },
+  {
+   "added": 1,
+   "commit": "e9cda191411344137091e7ddc946a1c79ba2aed1",
+   "deleted": 0,
+   "group": "muncus~klaxon-wip",
+   "id": "S076",
+   "library": "muncus~klaxon-wip",
+   "new": [
+    "src/org/nerdcircus/android/klaxon/C2dmPageReceiver.java",
+    "src/org/nerdcircus/android/klaxon/GCMIntentService.java",
+    "src/org/nerdcircus/android/klaxon/GcmHelper.java"
+   ],
+   "new_lines": 377,
+   "old": [
+    "src/org/nerdcircus/android/klaxon/C2dmPageReceiver.java",
+    "src/org/nerdcircus/android/klaxon/GCMIntentService.java"
+   ],
+   "old_lines": 350,
+   "parent": "576a8c3a177c906c810a434884e92bb7fa0ce565",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "registration moved to GcmHelper",
+   "time": 1357696956
+  },
+  {
+   "added": 7,
+   "commit": "bca13ed624731a8b7a9f9a021b5aae64f46d33b5",
+   "deleted": 0,
+   "group": "philipperemy~Ogame-API",
+   "id": "S080",
+   "library": "philipperemy~Ogame-API",
+   "new": [
+    "src/planet/Planet.java",
+    "src/planet/PlanetList.java",
+    "src/planet/PlanetTools.java",
+    "src/resource/Crystal.java",
+    "src/resource/Deuterium.java",
+    "src/resource/Energy.java",
+    "src/resource/Metal.java",
+    "src/resource/RawResource.java",
+    "src/resource/Resource.java",
+    "src/resource/ResourcesList.java",
+    "src/resource/ResourcesTools.java"
+   ],
+   "new_lines": 440,
+   "old": [
+    "src/planet/Planet.java",
+    "src/planet/PlanetList.java",
+    "src/resource/ResourcesList.java",
+    "src/resource/ResourcesTools.java"
+   ],
+   "old_lines": 364,
+   "parent": "be1cca1f49b2c696df1c726bb4d5ee152278c0b8",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Mapping Res<->Planet Refactoring of Res",
+   "time": 1388925859
+  },
+  {
+   "added": 1,
+   "commit": "eb5a63989c119cbe16f92559f6e9e279a970b46d",
+   "deleted": 0,
+   "group": "voodoosoft~gameroots",
+   "id": "S082",
+   "library": "voodoosoft~gameroots",
+   "new": [
+    "gameroots-frontend-libgdx/src/main/java/de/voodoosoft/gameroots/frontend/gdx/view/render/batch/BlendMode.java",
+    "gameroots-frontend-libgdx/src/main/java/de/voodoosoft/gameroots/frontend/gdx/view/render/batch/impl/AbstractBatchItem.java",
+    "gameroots-frontend-libgdx/src/main/java/de/voodoosoft/gameroots/frontend/gdx/view/render/batch/impl/DefaultBlendMode.java",
+    "gameroots-frontend-libgdx/src/main/java/de/voodoosoft/gameroots/frontend/gdx/view/render/batch/impl/ParticleBatchItem.java",
+    "gameroots-frontend-libgdx/src/main/java/de/voodoosoft/gameroots/frontend/gdx/view/render/batch/impl/TextureBatchItem.java",
+    "gameroots-frontend-libgdx/src/main/java/de/voodoosoft/gameroots/frontend/gdx/view/render/batch/impl/VerticeBatchItem.java"
+   ],
+   "new_lines": 463,
+   "old": [
+    "gameroots-frontend-libgdx/src/main/java/de/voodoosoft/gameroots/frontend/gdx/view/render/batch/BlendMode.java",
+    "gameroots-frontend-libgdx/src/main/java/de/voodoosoft/gameroots/frontend/gdx/view/render/batch/impl/AbstractBatchItem.java",
+    "gameroots-frontend-libgdx/src/main/java/de/voodoosoft/gameroots/frontend/gdx/view/render/batch/impl/ParticleBatchItem.java",
+    "gameroots-frontend-libgdx/src/main/java/de/voodoosoft/gameroots/frontend/gdx/view/render/batch/impl/TextureBatchItem.java",
+    "gameroots-frontend-libgdx/src/main/java/de/voodoosoft/gameroots/frontend/gdx/view/render/batch/impl/VerticeBatchItem.java"
+   ],
+   "old_lines": 432,
+   "parent": "677e4a8c91f712cb98d05c013181786f366cce4a",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "refactored blend mode handling",
+   "time": 1444593767
+  },
+  {
+   "added": 1,
+   "commit": "e48411143fd4789274c9499ddddd56fd4f09f8b7",
+   "deleted": 0,
+   "group": "nick-merrill~Optimizer",
+   "id": "S085",
+   "library": "nick-merrill~Optimizer",
+   "new": [
+    "src/algorithms/CuckooSearchOpt.java",
+    "src/algorithms/OptimizationAlgorithm.java",
+    "src/solutions/CSSolution.java",
+    "src/solutions/Solution.java"
+   ],
+   "new_lines": 234,
+   "old": [
+    "src/algorithms/CuckooSearchOpt.java",
+    "src/algorithms/OptimizationAlgorithm.java",
+    "src/solutions/Solution.java"
+   ],
+   "old_lines": 222,
+   "parent": "fcb6058a83150940dd45528b12acee9c35b4e1c7",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Refactored random walks into specific CSSolution class.",
+   "time": 1366676095
+  },
+  {
+   "added": 1,
+   "commit": "de86cd28c7061bae4936f1bf3c17851ac4c2f015",
+   "deleted": 0,
+   "group": "zfoltin~twittererer",
+   "id": "S086",
+   "library": "zfoltin~twittererer",
+   "new": [
+    "app/src/main/java/com/crowdmix/twittererer/ApplicationModule.java",
+    "app/src/main/java/com/crowdmix/twittererer/presenters/TimelinePresenter.java",
+    "app/src/main/java/com/crowdmix/twittererer/services/TwitterService.java",
+    "app/src/main/java/com/crowdmix/twittererer/services/TwitterServiceImpl.java",
+    "app/src/main/java/com/crowdmix/twittererer/utils/TimelineConverter.java"
+   ],
+   "new_lines": 283,
+   "old": [
+    "app/src/main/java/com/crowdmix/twittererer/ApplicationModule.java",
+    "app/src/main/java/com/crowdmix/twittererer/presenters/TimelinePresenter.java",
+    "app/src/main/java/com/crowdmix/twittererer/services/TwitterService.java",
+    "app/src/main/java/com/crowdmix/twittererer/utils/TimelineConverter.java"
+   ],
+   "old_lines": 246,
+   "parent": "5580a50b389e0c05d6f8634ad5f91b9c5ff5890d",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Update to Marshmallow Refactor TimelineConverter to inject in DateTime.now() Use interface for TwitterService Check the weak reference of the view before using it in TimelinePresenter",
+   "time": 1440923070
+  },
+  {
+   "added": 3,
+   "commit": "529dcefadce73694df6557789535451cc12eaa5f",
+   "deleted": 0,
+   "group": "whicken~Werecat",
+   "id": "S088",
+   "library": "whicken~Werecat",
+   "new": [
+    "src/com/whicken/werecat/Action.java",
+    "src/com/whicken/werecat/ExpressionAction.java",
+    "src/com/whicken/werecat/Rule.java",
+    "src/com/whicken/werecat/RuleAction.java",
+    "src/com/whicken/werecat/RuleEngine.java",
+    "src/com/whicken/werecat/RuleRenderer.java"
+   ],
+   "new_lines": 283,
+   "old": [
+    "src/com/whicken/werecat/Rule.java",
+    "src/com/whicken/werecat/RuleEngine.java",
+    "src/com/whicken/werecat/RuleRenderer.java"
+   ],
+   "old_lines": 264,
+   "parent": "865fe4240b39c94063a16fd1454aa0d60cfc2735",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Modifed actions to contain any combination of rules or methods.",
+   "time": 1310343725
+  },
+  {
+   "added": 1,
+   "commit": "7ccf9dfe47f4fe38c5d4759eba5f9208f3663530",
+   "deleted": 0,
+   "group": "whym~RevDiffSearch",
+   "id": "S090",
+   "library": "whym~RevDiffSearch",
+   "new": [
+    "src/main/java/org/wikimedia/diffdb/DiffCollector.java",
+    "src/main/java/org/wikimedia/diffdb/SearcherDaemon.java"
+   ],
+   "new_lines": 426,
+   "old": [
+    "src/main/java/org/wikimedia/diffdb/SearcherDaemon.java"
+   ],
+   "old_lines": 388,
+   "parent": "d3ad5d1f3739f5496f960deab6617455e907224e",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "* refactored DiffCollector",
+   "time": 1324620623
+  },
+  {
+   "added": 1,
+   "commit": "ed67f6d7d211595669e6958d7476db3336bd3481",
+   "deleted": 0,
+   "group": "cchacin~cucumber-common-steps",
+   "id": "S091",
+   "library": "cchacin~cucumber-common-steps",
+   "new": [
+    "src/main/java/com/github/cchacin/cucumber/steps/db/DatabaseSteps.java",
+    "src/main/java/com/github/cchacin/cucumber/steps/db/Given.java",
+    "src/main/java/com/github/cchacin/cucumber/steps/rest/Base.java",
+    "src/main/java/com/github/cchacin/cucumber/steps/rest/Given.java",
+    "src/main/java/com/github/cchacin/cucumber/steps/rest/When.java"
+   ],
+   "new_lines": 280,
+   "old": [
+    "src/main/java/com/github/cchacin/cucumber/steps/DatabaseSteps.java",
+    "src/main/java/com/github/cchacin/cucumber/steps/rest/Base.java",
+    "src/main/java/com/github/cchacin/cucumber/steps/rest/Given.java",
+    "src/main/java/com/github/cchacin/cucumber/steps/rest/When.java"
+   ],
+   "old_lines": 270,
+   "parent": "e99212fc863b592aea73b80e1a8d24473e182ce1",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Refactor and code coverage",
+   "time": 1416884283
+  },
+  {
+   "added": 2,
+   "commit": "04256386f910ca4fe37ad5a4c9e120ecef48d171",
+   "deleted": 1,
+   "group": "wizardjedi~smpp-test-tools",
+   "id": "S092",
+   "library": "wizardjedi~smpp-test-tools",
+   "new": [
+    "defcode_recognizer/src/main/java/defcode_recognizer/Application.java",
+    "defcode_recognizer/src/main/java/defcode_recognizer/FindTask.java",
+    "defcode_recognizer/src/main/java/defcode_recognizer/RangeComparator.java",
+    "smpp_cli_pusher/src/main/java/com/a1systems/smpptest/App.java",
+    "smpp_cli_pusher/src/main/java/com/a1systems/smpptest/ShutdownHook.java",
+    "smpp_cli_pusher/src/main/java/com/a1systems/smpptest/config/Config.java"
+   ],
+   "new_lines": 461,
+   "old": [
+    "defcode_recognizer/src/main/java/defcode_recognizer/Application.java",
+    "defcode_recognizer/src/main/java/defcode_recognizer/FindTask.java",
+    "defcode_recognizer/src/main/java/defcode_recognizer/RangeTreeNode.java",
+    "smpp_cli_pusher/src/main/java/com/a1systems/smpptest/App.java",
+    "smpp_cli_pusher/src/main/java/com/a1systems/smpptest/config/Config.java"
+   ],
+   "old_lines": 500,
+   "parent": "de9e03e91ef95f54ebd357b54bd44fc85ff72b96",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "* Refactored to use TreeSet instead of naive implementation",
+   "time": 1385237709
+  },
+  {
+   "added": 1,
+   "commit": "e25a17f6f5267a16c444cd4acdfbd4bd56071031",
+   "deleted": 0,
+   "group": "pyricau~FunkyJFunctional",
+   "id": "S094",
+   "library": "pyricau~FunkyJFunctional",
+   "new": [
+    "src/main/java/info/piwai/funkyjfunctional/Call.java",
+    "src/main/java/info/piwai/funkyjfunctional/ClassRunnable.java",
+    "src/main/java/info/piwai/funkyjfunctional/Comp.java",
+    "src/main/java/info/piwai/funkyjfunctional/Func.java",
+    "src/main/java/info/piwai/funkyjfunctional/Funky.java",
+    "src/main/java/info/piwai/funkyjfunctional/FunkyExecutor.java",
+    "src/main/java/info/piwai/funkyjfunctional/FunkyExecutorWithInput.java",
+    "src/main/java/info/piwai/funkyjfunctional/Pred.java"
+   ],
+   "new_lines": 370,
+   "old": [
+    "src/main/java/info/piwai/funkyjfunctional/ClassRunnable.java",
+    "src/main/java/info/piwai/funkyjfunctional/Comp.java",
+    "src/main/java/info/piwai/funkyjfunctional/Func.java",
+    "src/main/java/info/piwai/funkyjfunctional/Funky.java",
+    "src/main/java/info/piwai/funkyjfunctional/FunkyExecutor.java",
+    "src/main/java/info/piwai/funkyjfunctional/FunkyExecutorWithInput.java",
+    "src/main/java/info/piwai/funkyjfunctional/Pred.java"
+   ],
+   "old_lines": 305,
+   "parent": "bf27bf936877603125865796a2ec7769d54a0d12",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "implemented funky callable, + some needed refactoring. The callable will never throw any checked exception, since init block cannot throw checked exception. Closes #12",
+   "time": 1300550031
+  },
+  {
+   "added": 2,
+   "commit": "44f398d10cb13ff1d45310c9d5195be4ba77717e",
+   "deleted": 0,
+   "group": "azagniotov~algorithmic-puzzles",
+   "id": "S095",
+   "library": "azagniotov~algorithmic-puzzles",
+   "new": [
+    "src/main/java/com/zagniotov/puzzles/arrays/BinarySearch2DArray.java",
+    "src/main/java/com/zagniotov/puzzles/trees/BalancedBinaryTreeTake1.java",
+    "src/main/java/com/zagniotov/puzzles/trees/CountLeavesTake1.java",
+    "src/main/java/com/zagniotov/puzzles/trees/Node.java"
+   ],
+   "new_lines": 179,
+   "old": [
+    "src/main/java/com/zagniotov/puzzles/arrays/BinarySearch2DArray.java",
+    "src/main/java/com/zagniotov/puzzles/trees/BalancedBinaryTreeTake1.java"
+   ],
+   "old_lines": 164,
+   "parent": "512db14e611ab83f1139c478d5f7b9c048b7e627",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "README update. Extracted common class",
+   "time": 1460929778
+  },
+  {
+   "added": 1,
+   "commit": "e6156d8bd8ba8d8d0f680baabfc5b362b6678619",
+   "deleted": 0,
+   "group": "pawitp~muwifi-autologin",
+   "id": "S098",
+   "library": "pawitp~muwifi-autologin",
+   "new": [
+    "src/org/dyndns/pawitp/muwifiautologin/MuWifiLogin.java",
+    "src/org/dyndns/pawitp/muwifiautologin/NetworkStateChanged.java"
+   ],
+   "new_lines": 112,
+   "old": [
+    "src/org/dyndns/pawitp/muwifiautologin/NetworkStateChanged.java"
+   ],
+   "old_lines": 92,
+   "parent": "3e2da6f1a21cd6412270486f084a47596725ada6",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Refactored login-ui into MuWifiLogin",
+   "time": 1303033227
+  },
+  {
+   "added": 1,
+   "commit": "7276bdca1bc7cc233eb76e1ae2a89dfdb366a8c7",
+   "deleted": 0,
+   "group": "ctrlaltdel~Cowsay-android",
+   "id": "S100",
+   "library": "ctrlaltdel~Cowsay-android",
+   "new": [
+    "android/src/ch/fixme/cowsay/Main.java",
+    "android/src/ch/fixme/cowsay/WScrollView.java"
+   ],
+   "new_lines": 210,
+   "old": [
+    "android/src/ch/fixme/cowsay/Main.java"
+   ],
+   "old_lines": 175,
+   "parent": "c20b3510637a08cce825abda4689122ff441886b",
+   "part": "maintainers",
+   "stratum": "split",
+   "subject": "Target to Android 1.5, Use a custom ScrollView to pass the event to the TextView so it scrolls both way on Android 4.0 as well, move onCreate at the beginning of the Main class",
+   "time": 1325439776
+  }
+ ]
+}
