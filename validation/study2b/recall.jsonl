@@ -1,0 +1,975 @@
+{"classes": [], "library": "0xnm~BTC-e-client-for-Android", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Acerbic~Bandcamp-downloader", "model": "claude-opus-5-6"}
+{"classes": ["FFContext", "FFInitException", "EntitySystem", "ETransform", "ESprite", "AssetSystem", "ViewSystem", "TileGrid", "FFTimer", "ControllerSystem"], "library": "AndreasHefti~inari-firefly", "model": "claude-opus-5-6"}
+{"classes": [], "library": "AusDTO~citizenship-appointment-server", "model": "claude-opus-5-6"}
+{"classes": ["OBEXClient", "ATConnection", "OBEXObject", "OBEXFolder", "OBEXFile", "OBEXDevice", "StandAloneApp", "Utility"], "library": "3esmit~JObexFTP", "model": "claude-opus-5-6"}
+{"classes": ["Rocoto", "ConfigurationModule", "PropertiesResolverProvider", "VariablesMap", "AntStyleParser", "AbstractConverter", "FileConverter", "URLConverter", "PropertiesURLReader"], "library": "99soft~rocoto", "model": "claude-opus-5-6"}
+{"classes": ["OrderServiceImpl", "SeatServiceImpl", "TeamServiceImpl", "TicketServiceImpl", "CurrentUserServiceImpl", "TeamInviteToken", "RFIDLink", "MolliePaymentService"], "library": "AreaFiftyLAN~lancie-api", "model": "claude-opus-5-6"}
+{"classes": ["ReactiveSource", "ReactiveSink", "Pipes", "ClientSseSource", "ClientSseSink", "ServletSseSubscriber", "ServletSsePublisher"], "library": "1and1~reactive", "model": "claude-opus-5-6"}
+{"classes": ["PotentialStep", "StepLocator", "JBehaveProject", "LocalizedStepSupport", "StoryEditor", "MarkingStoryValidator", "StoryPartDocumentUtils", "JBehaveProjectRegistry", "Activator"], "library": "Arnauld~jbehave-eclipse-plugin", "model": "claude-opus-5-6"}
+{"classes": ["FeatureExec", "ScenarioExec", "StepExec", "TagDictionary", "JsonEmitterReport", "DefaultPdfReportBuilder", "Grammar", "GrammarParser"], "library": "Arnauld~tzatziki", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Brettflan~ServerEvents", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Cadiducho~40ServidoresMC", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Bukkit~Bukkit-JavaDoc", "model": "claude-opus-5-6"}
+{"classes": ["RobotsService", "RobotsFactory", "RobotsConfig"], "library": "BrandwatchLtd~robots", "model": "claude-opus-5-6"}
+{"classes": ["AboutActivityIntentBuilder", "AboutActivity", "AlertDialogFragment", "AlertDialogListener", "TaskFragment", "Task", "Log", "IoUtil", "StringUtil"], "library": "BoD~jraf-android-util", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Cuniq~SkypeBot", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Demishev~HoldemDojo", "model": "claude-opus-5-6"}
+{"classes": ["HibernateMetadata", "HibernateSaveProcessor", "HibernateQueryProcessor", "SaveWorkState", "EntityInfo", "EntityQuery", "RelationshipFixer", "AndOrPredicate", "AnyAllPredicate", "EntityErrorsException"], "library": "Breeze~breeze.server.java", "model": "claude-opus-5-6"}
+{"classes": ["PersistenceManager", "Persist", "AdapterBase", "TableManager", "ConnectionWrapper", "ObjectStack", "ObjectRepresentation", "DelayedInsertionBuffer", "StatementPrototypeGenerator"], "library": "ConserveORM~main", "model": "claude-opus-5-6"}
+{"classes": ["WorkerRunnable", "Worker", "Coordinator", "JobGenerator", "ContainerProvisionerThreads", "PostgreSQL", "Job", "Provision", "ConsonanceWebserviceApplication", "OrderResource"], "library": "Consonance~consonance", "model": "claude-opus-5-6"}
+{"classes": [], "library": "DistantEye~EP_Utilities", "model": "claude-opus-5-6"}
+{"classes": ["JangarooFacet", "JangarooFacetType", "JangarooFacetConfiguration", "JoocConfigurationBean", "JangarooCompiler", "JangarooFacetImporter", "ExmlFacet", "ExmlFacetType", "ExmlcConfigurationBean"], "library": "CoreMedia~jangaroo-idea", "model": "claude-opus-5-6"}
+{"classes": ["AutoBuilder", "AntScript", "AntTarget", "AbstractAntTargetGenerator", "IBuildContext", "EclipseTargetPlatformAnalyzer", "XMLContent", "BuildException", "Plugin", "PluginFinder"], "library": "DevBoost~BuildBoost", "model": "claude-opus-5-6"}
+{"classes": ["QueryOperationsModule", "CaptureOperationsModule", "QueryOperationsBackendSQL", "CaptureOperationsServlet", "QueryControlClient", "CaptureClient", "QuerySubscription", "QuerySubscriptionScheduled", "QueryInitServlet", "EpcisQueryControlInterface"], "library": "Fosstrak~fosstrak-epcis", "model": "claude-opus-5-6"}
+{"classes": ["ApsSystemUtils", "RequestContext", "SystemConstants", "BaseConfigManager", "PageManager", "LangManager", "ApsEntityManager", "WidgetTypeManager", "GuiFragmentManager", "ApiCatalogManager"], "library": "EntandoOldVersions~entando-core-engine", "model": "claude-opus-5-6"}
+{"classes": ["Chat", "Channel", "ChannelsHolder", "StandardChannel", "channelTypes", "TownyChatPlayerListener", "ChatSettings", "TownyChatFormatter", "LocalTownyChatEvent", "CraftIRCHandler"], "library": "ElgarL~TownyChat", "model": "claude-opus-5-6"}
+{"classes": ["FoxGuardMain", "FGManager", "FGStorageManager", "FGConfigManager", "FGFactoryManager", "IHandler", "IRegion", "PlayerMoveListener", "CommandCreate", "FGUtil"], "library": "FoxDenStudio~FoxGuard-Sponge", "model": "claude-opus-5-6"}
+{"classes": ["FregePlugin", "FregeParseController", "FregeBuilder", "FregeNature"], "library": "Frege~eclipse-plugin", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Gpap84~seletest", "model": "claude-opus-5-6"}
+{"classes": [], "library": "GuavaEclipsePlugin~GuavaEclipsePluginParent", "model": "claude-opus-5-6"}
+{"classes": ["FoxCoreMain", "FCCommandDispatcher", "AdvCmdParser", "FlagMapper", "ProcessResult", "FCStateManager", "PositionStateField", "FCPUtil", "FCCUtil", "CommandHUD"], "library": "FoxDenStudio~FoxCore-Sponge", "model": "claude-opus-5-6"}
+{"classes": ["TileMap", "TileSet", "TileImage", "BoundingBoxOp"], "library": "GeoLatte~geolatte-mapserver", "model": "claude-opus-5-6"}
+{"classes": [], "library": "LiveRampArchive~megadesk", "model": "claude-opus-5-6"}
+{"classes": ["KafkaSource", "KafkaSink", "KafkaBaseOper", "JMSSource", "JMSSink", "JMSConnectionHelper", "ConnectionDocumentParser", "MqttClientWrapper", "RabbitMQSource", "RabbitMQSink"], "library": "IBMStreams~streamsx.messaging", "model": "claude-opus-5-6"}
+{"classes": ["HalfRhombus", "FatHalfRhombus", "SkinnyHalfRhombus", "HalfRhombusPool", "HalfRhombusType", "EdgeLength", "PenroserContext", "PenroserLiveWallpaper", "PenroserPreferences", "PenroserGLView"], "library": "JesusFreke~Penroser", "model": "claude-opus-5-6"}
+{"classes": ["ISAtab2OWLConverter", "Assay2OWLConverter", "ISASyntax2OWLMapping", "ExtendedISASyntax", "GraphParser"], "library": "ISA-tools~linkedISA", "model": "claude-opus-5-6"}
+{"classes": [], "library": "LevelFourAB~dust", "model": "claude-opus-5-6"}
+{"classes": ["Logger", "StringUtils", "ObjectUtils", "ObjectMeta", "TypeUtils", "ConversionUtils", "CodeUtils", "MessageDigests", "MessageAuthenticationDigests", "DateUtils"], "library": "Lyndir~Opal", "model": "claude-opus-5-6"}
+{"classes": ["EDFParser", "EDFHeader", "EDFSignal", "EDFAnnotation", "EDFParserResult", "EDFParserException", "EDFWriter", "EDFConstants"], "library": "MIOB~EDF4J", "model": "claude-opus-5-6"}
+{"classes": ["NovaGuilds", "NovaGuild", "NovaPlayer", "NovaRegion", "NovaRaid", "GuildManager", "PlayerManager", "RegionManager", "MessageManager", "ConfigManager"], "library": "MarcinWieczorek~NovaGuilds", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Mtihc~TreasureChest", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Nithanim~gw2api", "model": "claude-opus-5-6"}
+{"classes": ["StaticHTMLExtractor", "DynamicHTMLExtractor", "AbstractHTMLExtractor", "PaginationIterator", "ScrapableField", "Configuration", "ConfigurationReader", "MongoUtils"], "library": "MKLab-ITI~easIE", "model": "claude-opus-5-6"}
+{"classes": [], "library": "NoBullPleb~DunGen", "model": "claude-opus-5-6"}
+{"classes": ["MyTown", "MyTownUniverse", "MyTownDatasource", "Resident", "Town", "TownBlock", "Plot", "CommandsEveryone", "CommandsAssistant", "VisualsHandler"], "library": "MyEssentials~MyTown2", "model": "claude-opus-5-6"}
+{"classes": ["ModPatcher", "ModPatcherTransformer", "ModPatcherTweaker", "LaunchClassLoaderUtil", "ModPatcherPlugin"], "library": "MinimallyCorrect~ModPatcher", "model": "claude-opus-5-6"}
+{"classes": ["HardwareWalletService", "HardwareWalletClient", "HardwareWalletEvents", "HardwareWalletEvent", "HardwareWalletEventType", "HardwareWalletContext", "HardwareWalletSpecification", "HardwareWallets", "AbstractTrezorHardwareWalletClient", "TrezorV1HidHardwareWallet"], "library": "Multibit-Legacy~multibit-hardware", "model": "claude-opus-5-6"}
+{"classes": ["SiriClient", "SiriServer", "SiriCommon", "SiriClientRequest", "SiriClientRequestFactory", "SiriCoreModule", "SiriJettyServlet", "SiriChannelInfo", "SiriClientMain", "SiriRepeaterMain"], "library": "OneBusAway~onebusaway-siri", "model": "claude-opus-5-6"}
+{"classes": ["WorldViewer", "Viewer", "ConfigPanel", "FacetPanel", "TinyEnvironment", "Camera", "CameraKeyController", "ConfigStore", "WorldConfig", "ViewConfig"], "library": "MovingBlocks~WorldViewer", "model": "claude-opus-5-6"}
+{"classes": [], "library": "PTAnywhere~ptAnywhere-api", "model": "claude-opus-5-6"}
+{"classes": ["MedlineAnalyserMain", "MedlineParserMain", "MedlineCitationAnalyser", "MedlineCitationParser", "PmidToDate", "ConnectionWrapper", "IniFile"], "library": "OHDSI~MedlineXmlToDatabase", "model": "claude-opus-5-6"}
+{"classes": ["BackwardReasoner", "ForwardReasoner", "DefiniteClause", "Term", "SymbolTable", "Types", "RuleMLParser", "POSLParser", "RDFSParser"], "library": "OOjDREW~OOjDREW", "model": "claude-opus-5-6"}
+{"classes": ["Loader", "Game", "Inventory", "Npcs", "Players", "SceneObjects", "Walking", "Menu", "Bank", "Skill"], "library": "Parabot~Parabot-317-API-Minified", "model": "claude-opus-5-6"}
+{"classes": ["FormBuilder", "FormContainer", "PaymentAPI", "PaymentAPIConnection", "FormAPI", "FormAPIConnection", "SecureSigner", "PaymentHighwayUtility", "TransactionRequest", "InitTransactionResponse"], "library": "PaymentHighway~paymenthighway-java-lib", "model": "claude-opus-5-6"}
+{"classes": ["RailcraftCraftingManager", "CartTools", "ITrackInstance", "TrackSpec", "TrackRegistry", "ILinkageManager", "SignalAspect", "SignalController", "IBoundingBoxManager", "FuelManager"], "library": "Railcraft~Railcraft-API", "model": "claude-opus-5-6"}
+{"classes": ["TorcGraph", "TorcVertex", "TorcEdge", "TorcVertexProperty", "TorcHelper", "UInt128"], "library": "PlatformLab~TorcDB", "model": "claude-opus-5-6"}
+{"classes": ["PhysicsEnvironment", "SimpleEnvironment", "DualRunnerEnvironment", "TickedEventLoop", "ActorPublic", "ProjectilePublic", "MapEntity", "PhysicsMap"], "library": "Periapsis~aphelion", "model": "claude-opus-5-6"}
+{"classes": ["PwnFilter", "RuleManager", "RuleChain", "FilterState", "DataCache", "PwnFilterPlayerListener", "PwnFilterCommandListener", "PwnFilterSignListener", "ColoredString", "LimitedRegexCharSequence"], "library": "Pwn9~PwnFilter", "model": "claude-opus-5-6"}
+{"classes": ["LuceneMatcher", "LuceneDataLoader", "MatchConfiguration", "DeduplicationConfiguration", "ReconciliationServiceConfiguration", "CoreApp", "LevenshteinMatcher"], "library": "RBGKew~Reconciliation-and-Matching-Framework", "model": "claude-opus-5-6"}
+{"classes": ["MainActivity", "RandoDAO", "Preferences", "Constants", "API", "Rando"], "library": "RandoApp~Rando-android", "model": "claude-opus-5-6"}
+{"classes": ["ReActions", "Activator", "Activators", "Actions", "Action", "Flags", "Flag", "EventManager", "RAUtil", "Variables"], "library": "Redolith~ReActions", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Sopamo~sleepminder", "model": "claude-opus-5-6"}
+{"classes": ["NPlugin", "NCore", "NCuboid", "NTheEndAgain", "NEnchantingEgg", "NGeneral", "NPlayer", "EndWorldHandler", "NLocation", "MessageId"], "library": "Ribesg~NPlugins", "model": "claude-opus-5-6"}
+{"classes": ["GuideAPI", "GuideBook", "IGuideBook", "Book", "BookBinder", "CategoryAbstract", "EntryItemStack", "PageText", "PageIRecipe", "ItemGuideBook"], "library": "TeamAmeriFrance~Guide-API", "model": "claude-opus-5-6"}
+{"classes": ["FactionMobs", "FactionMob", "Archer", "Mage", "Swordsman", "Titan", "FmCommand", "EntityListener", "FactionsManager", "Utils"], "library": "Scyntrus~FactionMobs", "model": "claude-opus-5-6"}
+{"classes": ["Procedure", "ProcedurePage", "ProcedureElement", "ProcedureRunner", "MDSInterface", "BackgroundUploader", "SanaUtil", "PictureElement", "ProcedureParseException", "PatientIdElement"], "library": "SanaMobile~sana.mobile", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Timpy~Glimmer", "model": "claude-opus-5-6"}
+{"classes": ["EnderLogger", "EnderPlayer", "EnderWorld", "EnderChunk", "NetworkManager", "Main"], "library": "SanderGielisse~Enderstone", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Tishka17~Point.im-Android", "model": "claude-opus-5-6"}
+{"classes": ["PathfinderSystem", "NavGraphSystem", "NavGraphChunk", "WalkableBlock", "WalkableBlockFinder", "FloorFinder", "Floor", "HAStar", "Path", "Entrance"], "library": "Terasology-Archived~Pathfinding", "model": "claude-opus-5-6"}
+{"classes": [], "library": "adorsys~oauth", "model": "claude-opus-5-6"}
+{"classes": [], "library": "adrianromero~fonticon", "model": "claude-opus-5-6"}
+{"classes": ["Signer", "ThreadLocalSigner", "KeyFingerprinter", "KeyPairLoader", "HttpSignerUtils", "CryptoException", "HttpSignatureAuthScheme", "HttpSignatureAuthenticationStrategy", "HttpSignatureConfigurator", "HttpSignatureRequestInterceptor"], "library": "TritonDataCenter~java-http-signature", "model": "claude-opus-5-6"}
+{"classes": ["WbEntry", "WbBookYearFull", "WbClientSupplier", "WbDocType", "WbPeriod", "WbAccount", "WinbooksExtraService", "WinbooksFileConfiguration", "WinbooksException", "WbImport"], "library": "Valuya~winbooks-java", "model": "claude-opus-5-6"}
+{"classes": ["BukkitIRCdPlugin", "IRCd", "IRCUser", "BukkitPlayer", "IRCServer", "ClientConnection", "IRCCommandSender", "BukkitIRCdPlayerListener"], "library": "WMCAlliance~BukkitIRCd", "model": "claude-opus-5-6"}
+{"classes": [], "library": "agolinko~pdfparse", "model": "claude-opus-5-6"}
+{"classes": ["WirelessRedstone", "WirelessChannel", "WirelessReceiver", "WirelessTransmitter", "WirelessScreen", "WirelessReceiverInverter", "WirelessReceiverDelayer", "WirelessReceiverClock", "WirelessPoint", "ConfigManager"], "library": "WirelessRedstoneGroup~WirelessRedstone", "model": "claude-opus-5-6"}
+{"classes": ["Ontology", "Node", "Factory", "NamedConcept", "NamedRole", "Existential", "Conjunction", "ConceptInclusion", "RoleInclusion", "RF2Importer"], "library": "aehrc~ontology-core", "model": "claude-opus-5-6"}
+{"classes": ["Core", "Adapters", "Macros", "Construct", "Container", "Subconstruct", "Adapter", "StaticField", "FormatField", "Struct"], "library": "ZiglioUK~construct", "model": "claude-opus-5-6"}
+{"classes": [], "library": "alabeduarte~mypodcasts-android", "model": "claude-opus-5-6"}
+{"classes": [], "library": "alexmsmartins~GraphDHT", "model": "claude-opus-5-6"}
+{"classes": ["TupleIndexRemote", "NodeTableRemote", "ClusterNodeTable", "ClusterTupleIndex", "TServerNode", "TServerIndex", "TClientNode", "TClientIndex", "THandlerNodeTable", "THandlerTupleIndex"], "library": "afs~lizard", "model": "claude-opus-5-6"}
+{"classes": [], "library": "alx3apps~ctz-utils", "model": "claude-opus-5-6"}
+{"classes": ["Util", "AICUtilConfiguration", "Rational", "EZIterator", "CartesianProductIterator", "BinaryFunction", "NullaryFunction", "Pair", "StackedHashMap", "IntegerIterator"], "library": "aic-sri-international~aic-util", "model": "claude-opus-5-6"}
+{"classes": ["DBTypeLoader", "DBTypeInfo", "CachedDBObject", "DBPropertyInfo", "IDBTable", "IDBColumn", "IDatabase"], "library": "akeefer~Tosa", "model": "claude-opus-5-6"}
+{"classes": ["Arrays", "Collections", "Objects", "Strings", "Files", "Closeables", "Flushables", "Introspection", "IntrospectionError", "ToString"], "library": "alexruiz~fest-util", "model": "claude-opus-5-6"}
+{"classes": [], "library": "andresdominguez~jsToolbox", "model": "claude-opus-5-6"}
+{"classes": ["BAT", "ModulesManager", "IModule", "BATCommand", "CommandHandler", "DataSourceHandler", "SQLQueries", "BanEntry", "MuteEntry", "EntityEntry"], "library": "alphartdev~BungeeAdminTools", "model": "claude-opus-5-6"}
+{"classes": ["YaGson", "YaGsonBuilder", "ReadContext", "WriteContext", "ReferencesPolicy", "TypeInfoPolicy", "ReferencesReadContext", "ReferencesWriteContext", "TypeUtils", "AdapterUtils"], "library": "amogilev~yagson", "model": "claude-opus-5-6"}
+{"classes": [], "library": "antoniomaria~gazpachoquest", "model": "claude-opus-5-6"}
+{"classes": ["AbstractMSBuildMojo", "AbstractMSBuildPluginMojo", "MSBuildMojo", "MSBuildExecutor", "MSBuildPackaging", "CppCheckMojo", "VeraMojo", "BuildPlatform", "BuildConfiguration", "VCProjectHolder"], "library": "andi12~msbuild-maven-plugin", "model": "claude-opus-5-6"}
+{"classes": [], "library": "anttihirvonen~moonlander", "model": "claude-opus-5-6"}
+{"classes": ["TramHunterDB", "TramTrackerService", "TramTrackerServiceSOAP", "PreferenceHelper", "StopDetailsActivity", "NextTram", "Stop", "Route", "Destination"], "library": "andybotting~tramhunter", "model": "claude-opus-5-6"}
+{"classes": ["Provider", "QueryType", "NormalisationRule", "Profile", "RuleTest", "NamespaceEntry", "QueryAllConfiguration", "RdfFetchController", "BlacklistController", "HttpProviderImpl"], "library": "ansell~queryall", "model": "claude-opus-5-6"}
+{"classes": [], "library": "ax003d~sichu_android", "model": "claude-opus-5-6"}
+{"classes": ["STGroupPluginController", "STGroupFileType", "STGroupLanguage", "STFileType", "STLanguage", "STGroupSyntaxHighlighter", "STSyntaxHighlighter"], "library": "antlr~jetbrains-plugin-st4", "model": "claude-opus-5-6"}
+{"classes": [], "library": "barryballantines~BarrysBlackBox", "model": "claude-opus-5-6"}
+{"classes": ["RobotController", "GameWorld", "InternalRobot", "RobotControllerImpl", "InternalBullet", "InternalTree", "ObjectInfo", "TeamInfo", "GameMapIO", "LiveMap"], "library": "battlecode~battlecode-server-2017", "model": "claude-opus-5-6"}
+{"classes": ["World", "Scene", "Obj", "Chr", "Script", "Design", "Designed", "Weapon", "Context"], "library": "asvitkine~wage-engine", "model": "claude-opus-5-6"}
+{"classes": ["VoiceControlForPlexApplication", "MainActivity", "PlexSearchService", "PlexHttpClient", "PlexServer", "PlexClient", "PlexMedia", "GDMService", "CastPlayerManager", "PlexSubscription"], "library": "atomjack~VoiceControlForPlex", "model": "claude-opus-5-6"}
+{"classes": ["MyWorlds", "WorldConfig", "WorldManager", "Portal", "PortalType", "MWListener", "Permission", "Localization", "WorldGroup", "WorldInventory"], "library": "bergerkiller~MyWorlds", "model": "claude-opus-5-6"}
+{"classes": ["TrainCarts", "MinecartGroup", "MinecartMember", "SignAction", "SignActionEvent", "TrainProperties", "CartProperties", "MinecartGroupStore", "RailType", "SignActionStation"], "library": "bergerkiller~TrainCarts", "model": "claude-opus-5-6"}
+{"classes": [], "library": "betterphp~MineBans", "model": "claude-opus-5-6"}
+{"classes": [], "library": "bfemiano~cellmate", "model": "claude-opus-5-6"}
+{"classes": [], "library": "bingoohuang~spring-rest-client", "model": "claude-opus-5-6"}
+{"classes": ["Engine", "CommandExecuter", "Module", "Parameters", "GirsHardware", "Base"], "library": "bengtmartensson~JGirs", "model": "claude-opus-5-6"}
+{"classes": [], "library": "blerer~horizondb", "model": "claude-opus-5-6"}
+{"classes": [], "library": "born2snipe~flapjack", "model": "claude-opus-5-6"}
+{"classes": ["GStarModPrime", "GStarModSafePrime", "ZMod", "ZModPrime", "ElGamalEncryptionScheme", "PedersenCommitmentScheme", "FiatShamirSigmaChallengeGenerator", "ProductGroup", "CompositeFunction", "GeneratorFunction"], "library": "bfh-evg~unicrypt", "model": "claude-opus-5-6"}
+{"classes": [], "library": "ccheneau~Holmes", "model": "claude-opus-5-6"}
+{"classes": ["CassQueueImpl", "CassQMsg", "QueueRepositoryImpl", "PipeDescriptorImpl", "PusherImpl", "PopperImpl", "QueueDescriptor", "CassQueueFactoryImpl", "PipeReaper"], "library": "btoddb~cassandra-queue", "model": "claude-opus-5-6"}
+{"classes": ["LangCore", "LangCore_Actual", "LangUIPlugin", "LangUIPlugin_Actual", "AbstractLangEditor", "LangProjectBuilder", "BuildManager", "SourceModelManager", "StructureElement", "LangImages"], "library": "bruno-medeiros~MelnormeEclipse", "model": "claude-opus-5-6"}
+{"classes": ["WebsocketConnector", "ServerEngine", "DataController", "InitialConfiguration", "ConditionObjectSender", "BristlebackRuntimeException", "StandaloneServer"], "library": "bristleback~bristleback", "model": "claude-opus-5-6"}
+{"classes": ["AppFramework", "FrameworkUtil", "SpringUtil", "ContextManager", "ManagedContext", "EventManager", "PluginDefinition", "CareWebShell", "CareWebUtil", "StrUtil"], "library": "carewebframework~carewebframework-core", "model": "claude-opus-5-6"}
+{"classes": [], "library": "canhnt~sne-xacml", "model": "claude-opus-5-6"}
+{"classes": ["CallStats", "CallStatsErrors", "CallStatsInitListener", "CallStatsStartConferenceListener", "ServerInfo", "BridgeStatusInfo", "BridgeStatusInfoBuilder", "ConferenceInfo", "ConferenceStats", "UserInfo"], "library": "callstats-io~callstats.java", "model": "claude-opus-5-6"}
+{"classes": ["Page", "PageableTable", "AbstractView", "ListTableModel", "JpaDao", "HibernateDao", "ConfigurableTable", "SerializableProxyUtils", "BoxFormBuilder", "SerializableAopProxy"], "library": "chelu~jdal", "model": "claude-opus-5-6"}
+{"classes": ["CfJavaClient", "CloudFoundryClientFactory", "ApplicationDeployer"], "library": "cloudfoundry-community~cf-java-component", "model": "claude-opus-5-6"}
+{"classes": [], "library": "codepath~android_simple_game_engine", "model": "claude-opus-5-6"}
+{"classes": [], "library": "codeurjc~optsicom-framework", "model": "claude-opus-5-6"}
+{"classes": ["WizardContainer", "WizardPage", "PageFactory", "APageFactory", "WizardListener", "WizardSettings", "StackWizardSettings", "FlatWizardSettings", "PageTemplate", "TitledPageTemplate"], "library": "cjwizard~cjwizard", "model": "claude-opus-5-6"}
+{"classes": [], "library": "consp1racy~android-commons", "model": "claude-opus-5-6"}
+{"classes": ["TechGalleryUser", "Technology", "TechnologyEndpoint", "TechnologyServiceImpl", "TechnologyDAOImpl", "TechnologyComment", "TechnologyRecommendation", "Endorsement", "Skill", "UserServiceTGImpl"], "library": "ciandt~tech-gallery", "model": "claude-opus-5-6"}
+{"classes": ["ComposIt", "ServiceMatchNetwork", "DirectedAcyclicSMN", "HashLeveledServices", "LeveledServices", "BackwardMinimizationOptimizer", "FunctionalDominanceOptimizer", "SignatureIO", "ResourceOperation", "WSCTest"], "library": "citiususc~composit", "model": "claude-opus-5-6"}
+{"classes": [], "library": "cocaine~cocaine-framework-java", "model": "claude-opus-5-6"}
+{"classes": [], "library": "ctpconsulting~query", "model": "claude-opus-5-6"}
+{"classes": [], "library": "danielnaber~oxygen-languagetool-plugin", "model": "claude-opus-5-6"}
+{"classes": ["BukkitLift", "BukkitElevator", "BukkitElevatorManager", "BukkitConfig", "BukkitFloor", "BukkitLiftRedstoneListener", "BukkitLiftPlayerListener", "Elevator", "ElevatorManager", "Floor"], "library": "croxis~Lift", "model": "claude-opus-5-6"}
+{"classes": ["GtfsValidationService", "GtfsStatisticsService", "CalendarDateVerificationService", "ValidationResult", "InvalidValue", "FeedProcessor", "FeedValidationResult", "FeedValidationResultSet", "GeoUtils", "BlockInterval"], "library": "conveyal~gtfs-validator", "model": "claude-opus-5-6"}
+{"classes": ["AbstractMessageWrappingController", "CodeSystemController", "EntityDescriptionController", "ServiceProvider", "CodeSystemReadService", "EntityDescriptionQueryService", "DelegatingMarshaller", "DirectoryResult", "ResolvedFilter", "UrlTemplateBindingCreator"], "library": "cts2~cts2-framework", "model": "claude-opus-5-6"}
+{"classes": ["JreepadNode", "JreepadView", "JreepadViewer", "JreepadPrefs", "JreepadArticle", "JreepadTreeModel", "JreepadSearcher", "TreepadReader", "TreepadWriter", "XmlReader"], "library": "danstowell~jreepad", "model": "claude-opus-5-6"}
+{"classes": ["CyActivator", "Plugin", "Neo4jRESTServer", "Neo4jServer", "Neo4jExtension", "ExtensionCall", "CypherResultParser"], "library": "cyNeo4j~cyNeo4j", "model": "claude-opus-5-6"}
+{"classes": ["Chunk", "ChunkImpl", "Chunkable", "ChunkRequest", "ChunkableRepository", "ChunkableHandlerMethodArgumentResolver", "PaginationTokenEncoder", "SimplePaginationTokenEncoder"], "library": "dai0304~spar-wings", "model": "claude-opus-5-6"}
+{"classes": ["OTFont", "OTFontCollection", "TableDirectory", "GlyfTable", "GlyfCompositeDescript", "GlyfSimpleDescript", "CmapFormat4", "T2Interpreter", "CffTable", "HeadTable"], "library": "dcsch~typecast", "model": "claude-opus-5-6"}
+{"classes": ["AbstractView", "By", "Elements", "View", "ElementContext", "Locator", "AbstractViewElement", "NullContextException", "FindsById", "Transition"], "library": "darcy-framework~darcy-ui", "model": "claude-opus-5-6"}
+{"classes": [], "library": "dionjwa~Haxe-jEdit-plugin", "model": "claude-opus-5-6"}
+{"classes": ["ScrollingMenuSign", "SMSMenu", "SMSMenuItem", "SMSView", "SMSSignView", "SMSMapView", "SMSHandler", "SMSException", "SMSPersistence", "SMSScrollableView"], "library": "desht~ScrollingMenuSign", "model": "claude-opus-5-6"}
+{"classes": ["MiscUtil", "LogUtils", "ConfigurationManager", "ConfigurationListener", "DHUtilsException", "MessagePager", "ExperienceManager", "PersistableLocation", "AbstractCommand", "CommandManager"], "library": "desht~dhutils", "model": "claude-opus-5-6"}
+{"classes": [], "library": "dottydingo~hyperion", "model": "claude-opus-5-6"}
+{"classes": [], "library": "dozmus~runesource", "model": "claude-opus-5-6"}
+{"classes": ["MapView", "GameUI", "Widget", "Glob", "OCache", "Gob", "Resource", "MCache", "RemoteUI", "CharWnd"], "library": "dolda2000~haven-client", "model": "claude-opus-5-6"}
+{"classes": ["HiveClient", "HiveFactory", "HiveDevice", "HiveMessageHandler", "HivePrincipal", "RestAgent", "WebsocketAgent", "DeviceCommand", "DeviceNotification", "HiveException"], "library": "devicehive~devicehive-java", "model": "claude-opus-5-6"}
+{"classes": ["SessionController", "RepoHelper", "ClonedRepoHelper", "ExistingRepoHelper", "CommitHelper", "BranchHelper", "CommitTreeController", "CommitTreeModel", "WorkingTreePanelView", "RepositoryMonitor"], "library": "dmusican~Elegit", "model": "claude-opus-5-6"}
+{"classes": ["InconsistencyParameterization", "ConsistencyParameterization", "NodeSplitParameterization", "BasicParameter", "InconsistencyParameter", "SplitParameter", "NetworkModel", "YadasModelFactory", "YadasConsistencyModel", "MixedTreatmentComparison"], "library": "drugis~mtc", "model": "claude-opus-5-6"}
+{"classes": ["ThreadHandler", "SimpleSuspendableTask", "IterativeTask", "AbstractIterativeComputation", "ActivityTask", "ActivityModel", "DirectTransition", "ForkTransition", "JUnitUtil", "ImageExporter"], "library": "drugis~drugis-common", "model": "claude-opus-5-6"}
+{"classes": ["ShapedArray", "ArrayFactory", "Double3D", "Shape", "DoubleShapedVectorSpace", "ShapedVector", "HyperbolicTotalVariation", "VMLMB", "MoreThuenteLineSearch", "LBFGSOperator"], "library": "emmt~TiPi", "model": "claude-opus-5-6"}
+{"classes": ["GcsOutputPlugin", "GcsAuthentication", "GcsTransactionalFileOutput", "TestGcsOutputPlugin", "TestGcsAuthentication"], "library": "embulk~embulk-output-gcs", "model": "claude-opus-5-6"}
+{"classes": ["EnigmaRunner", "EnigmaFrame", "EnigmaSettings", "EnigmaSettingsFrame", "EnigmaWriter", "EnigmaDriver", "EnigmaCallbacks", "EnigmaStruct", "YamlParser", "TargetHandler"], "library": "enigma-dev~lgmplugin", "model": "claude-opus-5-6"}
+{"classes": [], "library": "duanbn~pinus4j", "model": "claude-opus-5-6"}
+{"classes": ["Main", "Alpha", "ChunkedSegmentedCorpus", "StopSegmentCorpus", "HMM", "SequenceModel", "TagEncoder"], "library": "eponvert~upparse", "model": "claude-opus-5-6"}
+{"classes": ["Parsnip", "XmlAdapter", "XmlReader", "XmlWriter", "XmlDataException", "Namespace", "SerializedName", "Text", "Tag"], "library": "evant~parsnip", "model": "claude-opus-5-6"}
+{"classes": [], "library": "expretio~capnp-maven-plugin", "model": "claude-opus-5-6"}
+{"classes": [], "library": "fillumina~netbeans-builder-module", "model": "claude-opus-5-6"}
+{"classes": ["JiraTimetrackerWebAction", "JiraTimetrackerPlugin", "JiraTimetrackerPluginImpl", "EveritWorklog", "JiraTimetrackerTableWebAction", "JiraTimetrackerChartWebAction", "DateTimeConverterUtil", "JiraTimetrackerUtil", "PluginSettingsValues", "ReportingWebAction"], "library": "everit-org~jira-timetracker-plugin", "model": "claude-opus-5-6"}
+{"classes": ["Restler", "Service", "SpringMvcSupport"], "library": "excelsior-oss~restler", "model": "claude-opus-5-6"}
+{"classes": ["FigoConnection", "FigoSession", "FigoException", "FigoApi", "TokenResponse", "Account", "AccountBalance", "Transaction", "Notification", "Payment"], "library": "figo-connect~java-figo", "model": "claude-opus-5-6"}
+{"classes": ["CommandManager", "CommandProvider", "CommandArguments", "CommandSender", "CommandException", "CommandFlags", "Command", "CommandExecutor"], "library": "flowpowered~commands", "model": "claude-opus-5-6"}
+{"classes": [], "library": "forge~intellij-idea-plugin", "model": "claude-opus-5-6"}
+{"classes": [], "library": "fox-world~pepperstone-trade-platform", "model": "claude-opus-5-6"}
+{"classes": ["AbstractCrowdinMojo", "CrowdinFile", "CrowdinFileFactory", "CrowdinTranslation", "CrowdinAPIHelper", "SourcesRepository", "PropsToXML"], "library": "exoplatform~crowdin-maven-plugin", "model": "claude-opus-5-6"}
+{"classes": ["NinjaRockerModule", "NinjaRockerTemplate"], "library": "fizzed~ninja-rocker", "model": "claude-opus-5-6"}
+{"classes": ["Flux", "Search", "Evaluation", "MoveGenerator", "Hex88Board", "TranspositionTable", "KillerTable", "HistoryTable", "InformationTimer", "IntChessman"], "library": "fluxroot~flux", "model": "claude-opus-5-6"}
+{"classes": ["App", "Config", "MainConvertor", "ExchangeFormatConvertor", "AbstractSaveConvertor", "ObecConvertor", "XMLUtils", "PreparedStatementEx", "Namespaces", "Log"], "library": "fordfrog~ruian2pgsql", "model": "claude-opus-5-6"}
+{"classes": [], "library": "fschuett~ffmpeg", "model": "claude-opus-5-6"}
+{"classes": [], "library": "fsckyou~BetterShop", "model": "claude-opus-5-6"}
+{"classes": ["Crazyflie", "CrtpPacket", "CrtpDriver", "RadioDriver", "Crazyradio", "TocFetcher", "TocCache", "Bootloader", "Cloader", "LogConfig"], "library": "fredg02~se.bitcraze.crazyflie.lib", "model": "claude-opus-5-6"}
+{"classes": ["AWSCloud", "EC2Method", "EC2Exception", "EC2Instance", "ElasticLoadBalancer", "S3Method", "Route53", "AWSComputeServices", "RDS", "EBSVolume"], "library": "greese~dasein-cloud-aws", "model": "claude-opus-5-6"}
+{"classes": ["AbstractCall", "AbstractModel", "ConnectionManager", "JavaConnectionManager", "ApiCallback", "ApiException", "HostConfig", "ConnectionService", "AudioLibrary", "VideoModel"], "library": "freezy~xbmc-jsonrpclib-android", "model": "claude-opus-5-6"}
+{"classes": ["GalaxyInstance", "GalaxyInstanceFactory", "GalaxyInstanceImpl", "HistoriesClient", "LibrariesClient", "WorkflowsClient", "ToolsClient", "UsersClient", "WorkflowInputs", "HistoriesClientImpl"], "library": "galaxyproject~blend4j", "model": "claude-opus-5-6"}
+{"classes": [], "library": "grove~presto", "model": "claude-opus-5-6"}
+{"classes": [], "library": "grzegorz2047~OpenGuild", "model": "claude-opus-5-6"}
+{"classes": ["CloudProvider", "AbstractCloud", "ProviderContext", "CloudException", "InternalException", "VirtualMachine", "VirtualMachineSupport", "MachineImage", "VolumeSupport", "FirewallSupport"], "library": "greese~dasein-cloud-core", "model": "claude-opus-5-6"}
+{"classes": [], "library": "grzesiek-galezowski~AutoFixtureGenerator", "model": "claude-opus-5-6"}
+{"classes": [], "library": "h3xstream~burp-image-metadata", "model": "claude-opus-5-6"}
+{"classes": [], "library": "gsapountzis~samson", "model": "claude-opus-5-6"}
+{"classes": ["A", "AbstractLocalTransformation", "AbstractGlobalTransformation", "Phase", "Local", "Expressions", "Statements"], "library": "grooviter~asteroid", "model": "claude-opus-5-6"}
+{"classes": ["CryptoHelper", "OSS", "OSSClient", "OSSException", "KeyStore", "DirectoryHierarchyKeyStore", "MasterSecretGenerator", "GetSecretServlet", "PutSecretServlet"], "library": "hbs~oss", "model": "claude-opus-5-6"}
+{"classes": ["RandomDescent", "SteepestDescent", "TabuSearch", "ParallelTempering", "MetropolisSearch", "SubsetSolution", "SubsetProblem", "GenericProblem", "SingleSwapNeighbourhood", "ExhaustiveSearch"], "library": "hdbeukel~james-core", "model": "claude-opus-5-6"}
+{"classes": ["Library", "SpiderIndexUploader", "ProtoIndex", "ProtoIndexSerialiser", "ProtoIndexComponentSerialiser", "SkeletonBTreeMap", "SkeletonBTreeSet", "BTreeMap", "TermPageEntry", "FreenetArchiver"], "library": "hyphanet~plugin-Library", "model": "claude-opus-5-6"}
+{"classes": [], "library": "isdom~xharbor", "model": "claude-opus-5-6"}
+{"classes": ["CcsDomain", "CcsContext", "CcsProperty", "CcsLogger", "ImportResolver", "SearchContext"], "library": "hellige~ccs", "model": "claude-opus-5-6"}
+{"classes": ["HGOwlEditorKit", "HGOwlModelManagerImpl"], "library": "hypergraphdb~protegeowl", "model": "claude-opus-5-6"}
+{"classes": ["HttpClient", "DefaultHttpClient", "HttpServerBuilder", "DefaultHttpServerBuilder", "RxNettys", "Nettys", "Feature", "DefaultSignalClient", "SignalClient", "MessageUtil"], "library": "isdom~jocean-http", "model": "claude-opus-5-6"}
+{"classes": [], "library": "ivanpribela~svetovid-lib", "model": "claude-opus-5-6"}
+{"classes": ["EntityManager", "EntityManagerImpl", "EntityManagerFactory", "SimpleQuery", "PagedQuery", "PagedList", "CursorList", "ClassMetadata", "PropertyMetadata", "PersistenceMetadataRepository"], "library": "icoloma~simpleds", "model": "claude-opus-5-6"}
+{"classes": ["FrameworkBuilder", "AbstractBundleState", "HostBundleState", "UserBundleState", "SystemBundleState", "FragmentBundleState", "FrameworkState", "BundleManagerPlugin", "ServiceManagerPlugin", "LifecycleInterceptorPlugin"], "library": "jbosgi~jbosgi-framework", "model": "claude-opus-5-6"}
+{"classes": ["DTOBinder", "DTOBinderFactory", "SinglePropertyValueMerger", "MultiPropertyValueMerger", "BeanModifier", "StringFormatMerger", "DateFormatMerger", "ExpressionMerger", "DTOTransient", "DTOCascade"], "library": "jDTOBinder~jDTO-Binder", "model": "claude-opus-5-6"}
+{"classes": ["ClearCaseSCM", "ClearCaseUcmSCM", "AbstractClearCaseScm", "ClearCaseChangeLogSet", "ClearCaseChangeLogEntry", "ClearTool", "ClearToolExec", "ClearToolLauncher", "UcmChangeLogAction", "ClearCaseInstallation"], "library": "jenkinsci~clearcase-plugin", "model": "claude-opus-5-6"}
+{"classes": ["EmmaPublisher", "EmmaBuildAction", "EmmaProjectAction", "EmmaHealthReportThresholds", "CoverageReport", "CoverageObject", "AggregatedReport", "PackageReport", "ClassReport", "MethodReport"], "library": "jenkinsci~emma-plugin", "model": "claude-opus-5-6"}
+{"classes": ["IRCConnection", "IRCEventListener", "IRCEventAdapter", "IRCParser", "IRCModeParser", "IRCUser", "IRCConstants", "IRCUtil"], "library": "java-irclib~irclib", "model": "claude-opus-5-6"}
+{"classes": ["SchemaDatabase", "SchemaTable", "SchemaField", "DatabaseSchema", "SchemaRenderer", "SqliteRenderer", "JavaClass", "DBObjectBuilder", "AndroidObjectsBuilder", "AndroidRecordRenderer"], "library": "jeffdcamp~dbtools-gen", "model": "claude-opus-5-6"}
+{"classes": ["BacklogProjectProperty", "BacklogLinkAction", "BacklogChangelogAnnotator", "BacklogSecurityRealm", "BacklogRepositoryBrowser"], "library": "jenkinsci~backlog-plugin", "model": "claude-opus-5-6"}
+{"classes": ["TAGlobalConfiguration", "TABuildWrapper", "TAReportingRecorder", "TATestRunRegistrationBuildStep", "TABuildSetupStatusAction"], "library": "jenkinsci~dynatrace-plugin", "model": "claude-opus-5-6"}
+{"classes": [], "library": "jgoetsch~tradeframework", "model": "claude-opus-5-6"}
+{"classes": [], "library": "jjnguy~Jinq2XML", "model": "claude-opus-5-6"}
+{"classes": [], "library": "jochen777~jFormchecker", "model": "claude-opus-5-6"}
+{"classes": [], "library": "jonatasdaniel~andorm", "model": "claude-opus-5-6"}
+{"classes": [], "library": "jrossi227~ApacheConfParser", "model": "claude-opus-5-6"}
+{"classes": [], "library": "josephcopenhaver~VNCServer", "model": "claude-opus-5-6"}
+{"classes": ["BootStrapper", "DownloadProperties", "GalaxyProperties", "GalaxyData", "GalaxyDaemon", "User", "IoUtils"], "library": "jmchilton~galaxy-bootstrap", "model": "claude-opus-5-6"}
+{"classes": ["ItsNatDroidRoot", "ItsNatDroidBrowser", "ItsNatDoc", "ItsNatDocImpl", "ItsNatDroidImpl", "ItsNatDroidException", "PageRequest", "InflateRequest", "InflatedLayout", "ItsNatView"], "library": "jmarranz~itsnat_droid", "model": "claude-opus-5-6"}
+{"classes": ["XFPanelView", "XFPanelEntry"], "library": "jenkinsci~xfpanel-plugin", "model": "claude-opus-5-6"}
+{"classes": ["IBuffer", "ISession", "IFilter", "IMessage", "IEndpoint", "IProcessor", "ITimeoutNotifier", "ITimeoutAdmin", "StrUtil", "BytesBuilder"], "library": "jruyi~jruyi", "model": "claude-opus-5-6"}
+{"classes": ["JSFSession", "JSFClientSession", "JSFServerSession", "WebClientSpec", "FacesContextBridge", "JSFUnitFacesContext", "JSFUnitFilter", "ComponentIDNotFoundException", "AbstractFacesConfigTestCase", "JSFTimer"], "library": "jsfunit~jsfunit", "model": "claude-opus-5-6"}
+{"classes": ["JForexUtil", "OrderUtil", "OrderEventGateway", "OrderEventType", "InstrumentUtil", "CalculationUtil", "PositionUtil", "StrategyUtil"], "library": "juxeii~JForexUtils", "model": "claude-opus-5-6"}
+{"classes": ["ThreadPoolTaskExecutor", "SyncTaskExecutor", "TaskExecutorService", "CancellationToken", "Cancellation", "AsyncDataLink", "AsyncLinks", "HierarchicalAccessManager", "ExceptionHelper", "RefLinkedList"], "library": "kelemen~JTrim", "model": "claude-opus-5-6"}
+{"classes": [], "library": "kryptnostic~iris", "model": "claude-opus-5-6"}
+{"classes": ["URLConnectionHelper", "URLConnectionHelperSpi", "WsURLConnection", "WsURLConnectionImpl", "WebSocket", "WebSocketFactory", "WebSocketExtensionFactorySpi", "HttpRedirectPolicy"], "library": "kaazing~netx", "model": "claude-opus-5-6"}
+{"classes": ["AtagOneApp", "AtagOneLocalConnector", "AtagOneRemoteConnector", "AtagOneConnectorInterface", "AtagOneConnectorFactory", "NetworkUtils", "Configuration"], "library": "kozmoz~atag-one-api", "model": "claude-opus-5-6"}
+{"classes": ["PolytopeRunner", "HitAndRun", "ConstraintsSystem"], "library": "kciomek~polyrun", "model": "claude-opus-5-6"}
+{"classes": ["Mockachino", "MockContext", "MockData", "CallHandler", "MethodCall", "Matchers"], "library": "krka~mockachino", "model": "claude-opus-5-6"}
+{"classes": [], "library": "lisaglendenning~zookeeper-lite", "model": "claude-opus-5-6"}
+{"classes": [], "library": "marekrogala~sparkdatalog", "model": "claude-opus-5-6"}
+{"classes": [], "library": "mattunderscorechampion~tree-root", "model": "claude-opus-5-6"}
+{"classes": ["ContactOperations", "AndroidCustomField", "AndroidCustomFieldScribe", "DataMappings"], "library": "mangstadt~ez-vcard-android", "model": "claude-opus-5-6"}
+{"classes": ["SliceGeometry", "Thickness", "Connectivity", "ParticleCounter", "Anisotropy", "Purify", "StructureModelIndex", "VolumeFraction", "FractalBoxCounter", "NeckShaftAngle"], "library": "mdoube~BoneJ", "model": "claude-opus-5-6"}
+{"classes": ["PointCloudShapeFinder", "FactoryPointCloudShape", "CloudShapeTypes", "ConfigMultiShapeRansac", "ConfigSurfaceNormals", "ApproximateSurfaceNormals", "PointVectorNN", "ShapeDescription", "PointCloudShapeDetectionSchnabel2007", "MergeShapesPointVector"], "library": "lessthanoptimal~Bubo", "model": "claude-opus-5-6"}
+{"classes": [], "library": "metanet-ci~joker", "model": "claude-opus-5-6"}
+{"classes": ["AssignReadGroupByBarcode", "TrimReads", "StandardizeReads", "ReadsToDistmap", "DownloadDistmapResult", "BarcodeDecoder", "BarcodeDictionary", "BarcodeMatch", "RTReadUtils", "MottQualityTrimmer"], "library": "magicDGS~ReadTools", "model": "claude-opus-5-6"}
+{"classes": [], "library": "mg6maciej~VielenGamesAndroidClient", "model": "claude-opus-5-6"}
+{"classes": ["BitmapCache", "BitmapCacheBuilder", "CachesManager", "BaseCachesManager", "ContentLruCache", "ContentProxy", "SimpleDiskCache", "DroidUtils"], "library": "marcosalis~kraken", "model": "claude-opus-5-6"}
+{"classes": [], "library": "mecatran~OpenTripPlanner-client-gwt", "model": "claude-opus-5-6"}
+{"classes": [], "library": "michael-simons~enerko-reports2", "model": "claude-opus-5-6"}
+{"classes": [], "library": "mikejr83~TLMReaderLib", "model": "claude-opus-5-6"}
+{"classes": [], "library": "mizzao~libmao", "model": "claude-opus-5-6"}
+{"classes": [], "library": "mlromramse~relax", "model": "claude-opus-5-6"}
+{"classes": [], "library": "mmuszkow~ScreenMirroring", "model": "claude-opus-5-6"}
+{"classes": ["World", "Node", "FileNode", "Filesystem", "Filter", "Launcher", "MemoryNode", "SshNode", "SvnNode", "Buffer"], "library": "mlhartme~sushi", "model": "claude-opus-5-6"}
+{"classes": [], "library": "moorkop~mccy-engine", "model": "claude-opus-5-6"}
+{"classes": ["IRCApi", "IRCApiImpl", "IServerParameters", "IRCServer", "IIRCState", "VariousMessageListenerAdapter", "AbstractExecuteCommandListener", "Callback", "IRCChannel", "IRCUser"], "library": "migzai~irc-api", "model": "claude-opus-5-6"}
+{"classes": ["SpoutOutputBatcher", "BoltOutputBatcher", "InputDebatcher", "TimestampMerger", "StreamMerger", "FixedStreamRateDriverSpout", "DataDrivenStreamRateDriverSpout"], "library": "mjsax~aeolus", "model": "claude-opus-5-6"}
+{"classes": ["AbstractForm", "ORMLite", "ValidatorForm", "ValidatorComponent", "ValidatorDomain", "DomainValues", "KeyValue", "DependencyHandler", "FillHandler"], "library": "navtable~navtableforms", "model": "claude-opus-5-6"}
+{"classes": ["Evaluator", "Compiler", "PathOptimizer", "XPathQuery", "SaxonTranslator", "XmlIndexer", "IndexConfiguration", "XQueryComponent", "LuxSearcher", "XmlReader"], "library": "msokolov~lux", "model": "claude-opus-5-6"}
+{"classes": ["TDFAInterpreter", "TNFAToTDFA", "TNFA", "TDFATransitionTable", "ParserProvider", "History", "InputRange", "CaptureGroup", "State", "Instruction"], "library": "nes1983~tree-regex", "model": "claude-opus-5-6"}
+{"classes": ["Grammar", "Production", "Expression", "Parser", "ParserGenerator", "ParserStrategy", "CommonTree", "Tree", "Symbol", "ConsoleUtils"], "library": "nez-peg~nez", "model": "claude-opus-5-6"}
+{"classes": ["Bootstrap", "JsonSerialization", "HttpClient", "HttpCrudProxy", "HttpDomainProxy", "HttpStandardProxy", "HttpReportingProxy", "ClientPersistableRepository", "ClientSearchableRepository", "MapServiceLocator"], "library": "ngs-doo~dsl-client-java", "model": "claude-opus-5-6"}
+{"classes": ["Approval", "Approvals", "Reporter", "Reporters", "Converter", "Converters", "PathMapper", "ExecutableDifferenceReporter", "JunitPathMapper", "AbstractStringConverter"], "library": "nikolavp~approval", "model": "claude-opus-5-6"}
+{"classes": ["Casser", "CasserSession", "SessionInitializer", "AbstractSessionOperations", "CasserMappingEntity", "CasserMappingProperty", "CasserMappingException", "SelectOperation", "UpdateOperation", "DslInvocationHandler"], "library": "noorq~casser", "model": "claude-opus-5-6"}
+{"classes": [], "library": "odavid~maven-plugins", "model": "claude-opus-5-6"}
+{"classes": [], "library": "null-dev~EvenWurse", "model": "claude-opus-5-6"}
+{"classes": [], "library": "oliverdunk~NetworkUtilities", "model": "claude-opus-5-6"}
+{"classes": [], "library": "ocpsoft~redoculous", "model": "claude-opus-5-6"}
+{"classes": [], "library": "outermedia~solr-fusion", "model": "claude-opus-5-6"}
+{"classes": ["DbAccessor", "ConnectionProvider", "Extractor", "Enricher", "ExtractorFactory", "SqlStatement", "ResultSetIterator", "UncheckedSQLException"], "library": "nwillc~fun-jdbc", "model": "claude-opus-5-6"}
+{"classes": ["Address", "Message", "Shuttle", "Context", "SourceContext", "Gateway", "TimerGateway", "LogGateway", "DirectGateway", "ActorRunnable"], "library": "offbynull~actors", "model": "claude-opus-5-6"}
+{"classes": ["MainActivity", "OpenWebNetApplication", "GatewayModel", "EnvironmentModel", "LightModel", "DeviceModel", "AutomationModel", "LightServiceImpl", "CommonServiceImpl", "Injector"], "library": "openwebnet~openwebnet-android", "model": "claude-opus-5-6"}
+{"classes": ["DistributionLibrary", "DistributionLibraryActivity", "DistributionLibraryListActivity", "DistributionLibraryFragmentActivity", "EulaActivity", "EulaOrNewVersion", "NewVersionActivity", "AboutDialog", "DownloadAppDialog", "DownloadOIAppDialog"], "library": "openintents~distribution", "model": "claude-opus-5-6"}
+{"classes": [], "library": "peterdietz~dspace-rest-play", "model": "claude-opus-5-6"}
+{"classes": [], "library": "philipperemy~Ogame-API", "model": "claude-opus-5-6"}
+{"classes": ["ReadableProperty", "WritableProperty", "SimpleProperty", "AbstractReadableProperty", "GeneralValidator", "GeneralValidatorBuilder", "ResultCollector", "AnchorLink", "TransparentToolTipDialog"], "library": "padrig64~ValidationFramework", "model": "claude-opus-5-6"}
+{"classes": [], "library": "pingdynasty~miditoys", "model": "claude-opus-5-6"}
+{"classes": [], "library": "polyml~jedit-plugin", "model": "claude-opus-5-6"}
+{"classes": ["BungeeEssentials", "Dictionary", "Messenger", "PlayerData", "Permissions", "BECommand", "ServerSpecificCommand", "RuleManager", "Log"], "library": "pantherman594~BungeeEssentials", "model": "claude-opus-5-6"}
+{"classes": ["AtomicDecomposition", "AtomicDecompositionImpl", "Atom", "AxiomWrapper", "OntologyAtom", "Modularizer", "SigIndex", "Signature", "SyntacticLocalityChecker", "BotEquivalenceEvaluator"], "library": "owlcs~owlapitools", "model": "claude-opus-5-6"}
+{"classes": ["ControllerConfiguration", "TypedControllerConfiguration", "ApplicationContext", "InternalRoute", "InternalRequest", "InternalResponse"], "library": "petrbouda~joyrest", "model": "claude-opus-5-6"}
+{"classes": [], "library": "qauck~qsysinfo", "model": "claude-opus-5-6"}
+{"classes": [], "library": "psibre~LabelUtils", "model": "claude-opus-5-6"}
+{"classes": ["AbstractPlayMojo", "AbstractPlayServerMojo", "AbstractDependencyProcessingPlayMojo", "ConfigurationParser", "PlayInitializeMojo", "PlayPrecompileMojo", "PlayRunMojo"], "library": "play1-maven-plugin~play1-maven-plugin", "model": "claude-opus-5-6"}
+{"classes": ["Engine", "OwlDiffMap", "AlignmentAlgorithm", "PresentationAlgorithm", "EntityBasedDiff", "MatchedAxiom", "MatchDescription", "UnmatchedSourceAxiom", "Changes", "SuperSubClassPinch"], "library": "protegeproject~owl-diff-engine", "model": "claude-opus-5-6"}
+{"classes": ["MessageConveyor", "IMessageConveyor", "MessageConveyorException", "MessageParameterObj", "MessageKeyVerifier", "IMessageKeyVerifier", "Cal10nError", "CAL10NBundle", "CAL10NBundleFinder", "AnnotationExtractor"], "library": "qos-ch~cal10n", "model": "claude-opus-5-6"}
+{"classes": ["BUTree", "TDTree", "TDLocation", "LexicalShape", "WTokenRun", "WToken", "ParserBase", "Quotes", "NodeList", "TreeSet"], "library": "ptitjes~jlato", "model": "claude-opus-5-6"}
+{"classes": ["SPARQLParserImpl", "SPARQLTokenizer", "SPARQLTokenizerJavaCCImpl", "SelectQuery", "SolutionMapping", "UntypedVariable", "BuiltInCall"], "library": "protegeproject~snap-sparql-query", "model": "claude-opus-5-6"}
+{"classes": ["ProtegeOWLOntologyManager", "ProtegeOWLManager", "WriteSafeOWLOntology", "WriteSafeOWLOntologyImpl", "WriteSafeOWLOntologyFactory", "TerminalElementFinder", "ParentClassExtractor", "ChildClassExtractor"], "library": "protegeproject~protege-owlapi", "model": "claude-opus-5-6"}
+{"classes": [], "library": "rowdyrotifer~JavaSim", "model": "claude-opus-5-6"}
+{"classes": ["DeviceRegistry", "PixelPusher", "Strip", "Pixel", "SceneThread", "CardThread", "PusherGroup", "DeviceHeader", "DeviceImpl", "DeviceType"], "library": "robot-head~PixelPusher-java", "model": "claude-opus-5-6"}
+{"classes": ["SServerPlayer", "SServerCoach", "SServerTrainer", "AbstractTeam", "AbstractUDPClient", "CommandFactory", "ControllerPlayer", "ActionsPlayer", "ControllerCoach", "XPMImage"], "library": "robocup-atan~atan", "model": "claude-opus-5-6"}
+{"classes": ["AutoReferee", "AutoRefMatch", "AutoRefTeam", "AutoRefPlayer", "AutoRefMap", "ZoneListener", "TeamListener", "WorldListener", "BlockData", "ReportGenerator"], "library": "rmct~AutoReferee", "model": "claude-opus-5-6"}
+{"classes": ["WebConversation", "WebClient", "WebResponse", "WebForm", "WebTable", "WebLink", "GetMethodWebRequest", "PostMethodWebRequest", "ServletRunner", "ServletUnitClient"], "library": "russgold~httpunit", "model": "claude-opus-5-6"}
+{"classes": ["AssetManager", "AssetDescriptor", "AssetHandle", "FileAssetHandleResolver", "Board", "BoardVector", "BoardSprite", "TileSet", "Animation", "SpecialMove"], "library": "rpgtoolkit~core", "model": "claude-opus-5-6"}
+{"classes": [], "library": "searchisko~mbox_tools", "model": "claude-opus-5-6"}
+{"classes": ["Hologram", "HologramPlugin", "HologramManager", "HologramLine", "TextLine", "ItemLine", "HologramEntityController"], "library": "sainttx~Holograms", "model": "claude-opus-5-6"}
+{"classes": ["SERequestManager", "SEWebViewTools", "SaltEdgeSDK", "SEConstants", "SEProvider", "SEAccount", "SETransaction"], "library": "saltedge~saltedge-android", "model": "claude-opus-5-6"}
+{"classes": ["JustawayApplication", "MainActivity", "PostActivity", "ProfileActivity", "SignInActivity", "ScaleImageActivity", "TwitterAdapter", "TwitterManager", "AccessTokenManager", "StatusMenuFragment"], "library": "s-aska~Justaway-for-Android-Original", "model": "claude-opus-5-6"}
+{"classes": [], "library": "sidoh~words_with_robots", "model": "claude-opus-5-6"}
+{"classes": [], "library": "smartfile~client-java", "model": "claude-opus-5-6"}
+{"classes": ["LintRule", "LintError", "LintRules", "LintRulesImpl", "ProgramOptions", "ProgramSettings", "Dispatcher", "Linter", "LinterFactory", "Jxlint"], "library": "selesse~jxlint", "model": "claude-opus-5-6"}
+{"classes": [], "library": "softctrl~roottools", "model": "claude-opus-5-6"}
+{"classes": ["DhcpMessage", "DhcpMessageEncoder", "DhcpMessageDecoder", "DhcpRequestContext", "DhcpInterfaceManager", "LeaseManager", "AbstractLeaseManager", "HardwareAddress", "DhcpOption", "MessageType"], "library": "shevek~dhcp4j", "model": "claude-opus-5-6"}
+{"classes": ["JPredicate", "Strings", "MessageType", "AbstractMessage", "MathRegistry", "MathEntity", "Collections", "Objects", "JBuilder", "ListEqualizer"], "library": "serso~common", "model": "claude-opus-5-6"}
+{"classes": [], "library": "sp20~modbus-mini", "model": "claude-opus-5-6"}
+{"classes": [], "library": "spheenik~telekinesis", "model": "claude-opus-5-6"}
+{"classes": ["DaoImpl", "TypeDaoImpl", "CursorPage", "Filter", "AbstractDao", "ProcessDomainMojo", "AbstractMardaoMojo", "MergeTemplate"], "library": "sosandstrom~mardao", "model": "claude-opus-5-6"}
+{"classes": ["AsyncDolphinLauncher", "ETMaster", "AllocatedTable", "AllocatedExecutor", "OwnershipCache", "NMFTrainer", "MLRTrainer", "LDATrainer", "JobServerDriver", "JobServerClient"], "library": "snuspl~cruise", "model": "claude-opus-5-6"}
+{"classes": ["ImageWritable", "BufferedImageWritable", "MBFImageWritable", "BufferedImageInputFormat", "BufferedImageOutputFormat"], "library": "sozykin~mipr", "model": "claude-opus-5-6"}
+{"classes": [], "library": "stephenh~pageobjects", "model": "claude-opus-5-6"}
+{"classes": ["OrgFile", "OrgNode", "OrgTimestamp", "OrgParser", "RegexParser"], "library": "spacecowboy~orgparser", "model": "claude-opus-5-6"}
+{"classes": [], "library": "stheves~denon4j", "model": "claude-opus-5-6"}
+{"classes": ["Bindable", "Binding", "BindingRoot", "ContainerBinding", "AbstractBinding", "GenerationQueue", "BindKeywordGenerator", "MethodPropertyGenerator", "MethodCallableGenerator", "CurrentEnv"], "library": "stephenh~bindgen", "model": "claude-opus-5-6"}
+{"classes": ["TcServer", "TcServerBehaviour", "TcServerRuntime", "TcServerConfiguration", "TcServerUtil", "TcServerCorePlugin", "TcServerUiPlugin", "TcServerInsightUtil"], "library": "spring-projects~eclipse-integration-tcserver", "model": "claude-opus-5-6"}
+{"classes": ["MetadataStore", "DefaultMetadataStore", "RDBMSMetadataStore", "ConstraintCollection", "InclusionDependency", "UniqueColumnCombination", "SQLInterface", "SQLiteInterface", "IdUtils", "DefaultLocation"], "library": "stratosphere~metadata-ms", "model": "claude-opus-5-6"}
+{"classes": ["StringProperty", "IntegerProperty", "ListProperty", "AbstractProperty", "NewProperty", "Binder", "BasicPresenter", "StubTextBox", "GwtTextBox", "ViewGenerator"], "library": "stephenh~tessell", "model": "claude-opus-5-6"}
+{"classes": ["KlassInfo", "MethodInfo", "FieldInfo", "PropertyInfo", "ConstructorInfo", "ParameterInfo", "TypeResolverUtils", "ClassLoaderUtils", "TypeCastUtils", "ClassFinder"], "library": "subchen~jetbrick-commons", "model": "claude-opus-5-6"}
+{"classes": ["TextViewEx", "TextLayout", "TextLayoutEx", "ContentView", "LineBreaker", "ImagePlacementHandler", "TextViewWS", "MultiColumnTextViewEx"], "library": "suwhs~wATLlib", "model": "claude-opus-5-6"}
+{"classes": [], "library": "the-james-burton~the-turbine", "model": "claude-opus-5-6"}
+{"classes": ["Clara", "ClaraBuilder", "Binder", "BinderException", "LayoutInflater", "LayoutInflaterException", "UiDataSource", "UiHandler", "UiField", "AttributeContext"], "library": "tehapo~Clara", "model": "claude-opus-5-6"}
+{"classes": ["DuelMe", "DuelManager", "FileManager", "DuelArena", "ItemManager", "MessageManager", "PlayerData", "DuelRequest", "DuelAdminExecutor", "DuelExecutor"], "library": "teozfrank~DuelMe", "model": "claude-opus-5-6"}
+{"classes": ["SocketExecuter", "ThreadedSocketExecuter", "NoThreadSocketExecuter", "SocketExecuterCommonBase", "Client", "TCPClient", "UDPClient", "TCPServer", "UDPServer", "MergedByteBuffers"], "library": "threadly~litesockets", "model": "claude-opus-5-6"}
+{"classes": ["MockStdio", "MockInOut", "ReflectionUtils", "Reflex", "Points"], "library": "testmycode~edu-test-utils", "model": "claude-opus-5-6"}
+{"classes": ["ServerAccess", "CourseDb", "ProjectMediator", "TmcProjectInfo", "TmcSettings", "SubmitExerciseAction", "CheckForNewExercisesOrUpdates", "ExerciseIconAnnotator", "SubmissionResultWaitingDialog", "SpywareFacade"], "library": "testmycode~tmc-netbeans", "model": "claude-opus-5-6"}
+{"classes": [], "library": "timomeinen~team-piazza", "model": "claude-opus-5-6"}
+{"classes": [], "library": "todoist~AndroidMaterial", "model": "claude-opus-5-6"}
+{"classes": ["NexusObject", "DValue", "DMap", "DSet", "DSignal", "DService", "NexusServer", "ObjectManager", "SessionManager", "NexusClient"], "library": "threerings~nexus", "model": "claude-opus-5-6"}
+{"classes": ["Value", "ValueView", "AbstractValue", "Signal", "SignalView", "AbstractSignal", "Reactor", "Connection", "Slot", "RList"], "library": "threerings~react", "model": "claude-opus-5-6"}
+{"classes": [], "library": "tokensmith~tokensmith", "model": "claude-opus-5-6"}
+{"classes": [], "library": "tropyx~NetBeansPuppet", "model": "claude-opus-5-6"}
+{"classes": ["Database", "Table", "TableColumn", "TableIndex", "ForeignKeyConstraint", "SchemaMapper", "Config"], "library": "timabell~sqlHawk", "model": "claude-opus-5-6"}
+{"classes": [], "library": "ustream~yolo", "model": "claude-opus-5-6"}
+{"classes": ["CacheWithExpiry", "SpyMemcachedCache", "BaseMemcachedCache", "ElastiCacheMemcachedCache", "ElastiCacheCacheConfig", "MemcachedCacheConfig", "FastSerializingTranscoder", "RevalidateInBackgroundCapableCache", "AwaitOnFuture"], "library": "tootedom~herdcache", "model": "claude-opus-5-6"}
+{"classes": ["Ioc", "IocContext", "Component", "InjectNext", "ClassRepository", "HttpServer", "HttpBridlet", "HttpBridletContext", "HttpBridletRequest", "HttpBridletResponse"], "library": "touwolf~bridje-framework", "model": "claude-opus-5-6"}
+{"classes": [], "library": "velna~sothis", "model": "claude-opus-5-6"}
+{"classes": ["UshahidiApi", "UshahidiException", "UshahidiHttpClient", "IncidentsApiTask", "CategoriesApiTask", "ReportFields", "PasswordAuthentication"], "library": "ushahidi~Ushahidi_Java", "model": "claude-opus-5-6"}
+{"classes": [], "library": "vo-lifecycle~vo-lifecycle-core", "model": "claude-opus-5-6"}
+{"classes": [], "library": "trajano~server-auth-modules", "model": "claude-opus-5-6"}
+{"classes": [], "library": "ultimate-pa~javacup", "model": "claude-opus-5-6"}
+{"classes": [], "library": "voodoosoft~gameroots", "model": "claude-opus-5-6"}
+{"classes": [], "library": "whicken~Werecat", "model": "claude-opus-5-6"}
+{"classes": [], "library": "whirlwind-match~fuzzydb", "model": "claude-opus-5-6"}
+{"classes": ["CoreShader", "CoreVAO", "CoreVBO", "CoreFBO", "CoreRender", "CoreTexture2D", "CoreElementVBO", "CoreGL"], "library": "void256~coregl", "model": "claude-opus-5-6"}
+{"classes": [], "library": "wille~gitj", "model": "claude-opus-5-6"}
+{"classes": ["SchemaSpyReport", "JDBCHelper", "DatabaseHelper"], "library": "wakaleo~maven-schemaspy-plugin", "model": "claude-opus-5-6"}
+{"classes": [], "library": "xaverkapeller~SimpleJson", "model": "claude-opus-5-6"}
+{"classes": ["WePay", "WePayResource", "WePayException", "WePayObject", "Checkout", "Account", "Preapproval", "Withdrawal", "CreditCard"], "library": "wepay~WePay-Java-SDK", "model": "claude-opus-5-6"}
+{"classes": [], "library": "xhibit~Teletask-api", "model": "claude-opus-5-6"}
+{"classes": [], "library": "yamingd~argo", "model": "claude-opus-5-6"}
+{"classes": ["NWDIBuild", "NWDIProject", "NWDIScm", "DtrChangeLogEntry", "DtrChangeLogSet", "DtrChangeLogParser", "DCToolCommandExecutor"], "library": "weigo~NWDI-Core-Plugin", "model": "claude-opus-5-6"}
+{"classes": [], "library": "yatechorg~jedis-utils", "model": "claude-opus-5-6"}
+{"classes": ["BelovedBlocks"], "library": "zDevelopers~BelovedBlocks", "model": "claude-opus-5-6"}
+{"classes": [], "library": "zend-patterns~ZendServerBamboo", "model": "claude-opus-5-6"}
+{"classes": [], "library": "zfoltin~twittererer", "model": "claude-opus-5-6"}
+{"classes": ["ImageLoader", "ImageCacher", "DiskLRUCacher", "LifecycleReferenceManager", "AsyncOperationsMaps", "DiskManager", "Dimensions", "ThreadChecker", "DisplayUtility", "ImageMemoryCacherInterface"], "library": "xtremelabs~xl-image_utils_lib-android", "model": "claude-opus-5-6"}
+{"classes": [], "library": "zh32~TeleportSigns", "model": "claude-opus-5-6"}
+{"classes": ["Message", "Catalog", "HeaderFields", "PoParser", "PoWriter", "ExtendedCatalogParser", "CatalogParser", "MessageStreamParser", "Occurence", "ParseException"], "library": "zanata~jgettext", "model": "claude-opus-5-6"}
+{"classes": ["UHPlugin", "UHGameManager", "UHTeam", "UHTeamManager", "UHPluginCommand", "UHGameListener"], "library": "zDevelopers~UHPlugin", "model": "claude-opus-5-6"}
+{"classes": ["CssXFireConnector", "IncomingChangesComponent", "CssUtils", "CssDeclarationPath", "CssDeclarationNode", "CssSelectorNode", "CssFileNode", "CssTreeNode", "SimpleWebServer", "ProjectSettings"], "library": "zolotov~css-x-fire", "model": "claude-opus-5-6"}
+{"classes": [], "library": "52Jolynn~MyTv", "model": "claude-opus-5-6"}
+{"classes": [], "library": "AKA-Syenite~Artifice", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Abestanis~APython", "model": "claude-opus-5-6"}
+{"classes": ["ContactsProvider2", "ContactsDatabaseHelper", "CallLogProvider", "ContactAggregator", "LegacyApiSupport", "NameSplitter", "NameNormalizer", "GlobalSearchSupport", "VoicemailContentProvider", "ContactDirectoryManager"], "library": "AOKP~packages_providers_ContactsProvider", "model": "claude-opus-5-6"}
+{"classes": ["WicketSource", "AttributeModifyingInstantiationListener", "SourceModifier"], "library": "42Lines~wicket-source", "model": "claude-opus-5-6"}
+{"classes": ["DownloadProvider", "DownloadService", "DownloadThread", "DownloadInfo", "DownloadReceiver", "Helpers", "Constants", "SystemFacade", "RealSystemFacade", "SizeLimitActivity"], "library": "AOKP~packages_providers_DownloadProvider", "model": "claude-opus-5-6"}
+{"classes": [], "library": "AlexGilleran~HIITMe", "model": "claude-opus-5-6"}
+{"classes": ["Firmata", "IFirmata", "FirmataWaiter", "AnalogMessage", "DigitalMessage", "SetPinModeMessage", "ReportAnalogPinMessage", "FirmwareVersionMessage", "StringSysexMessage", "ISerial"], "library": "4ntoine~Firmata", "model": "claude-opus-5-6"}
+{"classes": ["FrogAPI", "TileAdvChemReactor", "TilePyrolyzer", "TileAirPump", "TileLiquefier", "TileFrog", "TileHSU", "IAdvChemRecRecipe"], "library": "3TUSK~FrogCraft-Rebirth", "model": "claude-opus-5-6"}
+{"classes": [], "library": "AndroidAalto~droidkino", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Ant-Grand~GrandUI", "model": "claude-opus-5-6"}
+{"classes": [], "library": "BartMassey~swarm-demo", "model": "claude-opus-5-6"}
+{"classes": ["MCODEAlgorithm", "MCODECluster", "MCODEParameters", "MCODEParameterSet", "MCODEUtil", "MCODEResultsPanel", "MCODEMainPanel", "MCODEAnalyzeTask", "MCODEAnalyzeAction", "MCODEGraph"], "library": "BaderLab~MCODE", "model": "claude-opus-5-6"}
+{"classes": [], "library": "BasLeijdekkers~TabSwitch", "model": "claude-opus-5-6"}
+{"classes": ["HTTPRequestRESTInterceptor", "RESTClient", "Hits", "HitsResource", "PersistentHitStore", "MethodsMonitoring", "TitleFetcher", "URLFilter"], "library": "AdamBien~x-ray", "model": "claude-opus-5-6"}
+{"classes": [], "library": "BertrandDechoux~OrganicBuilder", "model": "claude-opus-5-6"}
+{"classes": ["SocialNetworkAppManager", "CyActivator", "SocialNetwork", "Author", "Publication", "Collaboration", "UserPanel", "Category", "CytoscapeUtilities", "Interaction"], "library": "BaderLab~SocialNetworkApp", "model": "claude-opus-5-6"}
+{"classes": [], "library": "BuiltBrokenModding~Armory", "model": "claude-opus-5-6"}
+{"classes": [], "library": "BuiltBrokenModding~MilitaryBaseDecor", "model": "claude-opus-5-6"}
+{"classes": ["ITextContext", "Emitter", "Styles", "Sections", "KeyValues", "PygmentsAdapter", "Pygments", "VariableResolver", "TreeNavigation", "FontModifier"], "library": "Arnauld~gutenberg", "model": "claude-opus-5-6"}
+{"classes": ["JBotEvolver", "Simulator", "Robot", "DifferentialDriveRobot", "EvaluationFunction", "NeuralNetwork", "CTRNNMultilayer", "Arguments", "TaskExecutor", "Environment"], "library": "BioMachinesLab~jbotevolver", "model": "claude-opus-5-6"}
+{"classes": ["AeroActivity", "AeroFragment", "CPUFragment", "GPUFragment", "MemoryFragment", "ProfileFragment", "UpdaterFragment", "settingsHelper", "shellHelper"], "library": "Blechd0se~android_packages_apps_AeroControl", "model": "claude-opus-5-6"}
+{"classes": [], "library": "CaffeinatedRat~WebSocketServices", "model": "claude-opus-5-6"}
+{"classes": ["RideManager", "LogManager", "HeartRateManager", "RideListActivity"], "library": "BoD~bikey", "model": "claude-opus-5-6"}
+{"classes": ["ContractReference", "Condition", "ClassInvariant", "Target", "Pure", "Contract", "RootTransformer", "AbstractConfiguration", "AllowPureAccess", "InitializeConstants"], "library": "C4J-Team~C4J", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Clintonio~NatureOverhaul", "model": "claude-opus-5-6"}
+{"classes": ["ChannelHandler", "ServerSocketChannelHandler", "SocketChannelHandler", "CommunicationsHandler", "CommunicationsHandlerFactory", "SocketOptions"], "library": "ChiralBehaviors~Pinkie", "model": "claude-opus-5-6"}
+{"classes": ["MorphDictionary", "GramModel", "Wordform", "TokenizerAPI", "SentenceSplitterAPI", "InitialTokenizer", "PostTokenizer", "XmiCollectionReader", "PipelineDescriptorUtils", "DocumentUtils"], "library": "CLLKazan~UIMA-Ext", "model": "claude-opus-5-6"}
+{"classes": ["Chunky", "ChunkyManager", "ChunkyObject", "ChunkyPlayer", "ChunkyChunk", "ChunkyCommand", "ChunkyCoordinates", "ChunkyPermissions", "DatabaseManager", "Language"], "library": "ChunkyDev~Chunky", "model": "claude-opus-5-6"}
+{"classes": ["OpenScienceFrameworkCredential", "OpenScienceFrameworkAuthenticationHandler", "OpenScienceFrameworkDaoImpl", "OpenScienceFrameworkUser", "OpenScienceFrameworkInstitution", "OneTimePasswordFailedLoginException", "OneTimePasswordRequiredException", "LoginNotAllowedException", "RemoteUserFailedLoginException"], "library": "CenterForOpenScience~cas-overlay", "model": "claude-opus-5-6"}
+{"classes": ["JSparklinesBarChartTableCellRenderer", "JSparklinesTableCellRenderer", "JSparklinesIntervalChartTableCellRenderer", "JSparklinesTwoValueBarChartTableCellRenderer", "JSparklinesMultiIntervalChartTableCellRenderer", "JSparklinesDataSeries", "JSparklinesDataset", "JSparklinesIntegerColorTableCellRenderer", "JSparklinesIntegerIconTableCellRenderer", "JSparklinesArrayListBarChartTableCellRenderer"], "library": "CompOmics~jsparklines", "model": "claude-opus-5-6"}
+{"classes": ["AndroidDigestFactory", "AndroidDigestFactoryInterface", "AndroidDigestFactoryBouncyCastle", "AndroidDigestFactoryOpenSSL", "OpenSSLDigest", "CertBlacklist", "BouncyCastleProvider", "PKIXCertPathValidatorSpi", "CertBlacklistTest", "X509CertificateObject"], "library": "CyanogenMod~android_external_bouncycastle", "model": "claude-opus-5-6"}
+{"classes": ["RedstoneArsenal", "RAItems", "RABlocks", "RAProps", "RAEquipment", "ItemSwordFlux", "ItemPickaxeFlux", "ItemBowFlux", "ItemArmorFlux", "ItemSickleFlux"], "library": "CoFH~RedstoneArsenal-1.12-Legacy", "model": "claude-opus-5-6"}
+{"classes": ["SipManager", "SipProfile", "SipAudioCall", "SipSession", "SipSessionAdapter", "SipErrorCode", "SipService", "SipSessionGroup", "SipHelper", "SipWakeupTimer"], "library": "CyanogenMod~android_frameworks_opt_net_voip", "model": "claude-opus-5-6"}
+{"classes": ["CellBroadcastReceiver", "CellBroadcastReceiverApp", "CellBroadcastAlertService", "CellBroadcastAlertAudio", "CellBroadcastAlertFullScreen", "CellBroadcastConfigService", "CellBroadcastContentProvider", "CellBroadcastDatabaseHelper", "CellBroadcastListActivity", "CellBroadcastSettings"], "library": "CyanogenMod~android_packages_apps_CellBroadcastReceiver", "model": "claude-opus-5-6"}
+{"classes": ["PackageInstallerActivity", "InstallAppProgress", "UninstallerActivity", "UninstallAppProgress", "PackageUtil", "GrantPermissionsActivity", "AppPermissionGroup", "PermissionApps", "ManagePermissionsActivity", "AppPermissionsFragment"], "library": "CyanogenMod~android_packages_apps_PackageInstaller", "model": "claude-opus-5-6"}
+{"classes": ["EasSyncService", "ExchangeService", "EasOutboxService", "CalendarSyncAdapterService", "ContactsSyncAdapterService", "EmailSyncAdapterService", "AbstractSyncParser", "FolderSyncParser", "ProvisionParser", "Serializer"], "library": "CyanogenMod~android_packages_apps_Exchange", "model": "claude-opus-5-6"}
+{"classes": ["QsbApplication", "SearchActivity", "SuggestionsProviderImpl", "ShortcutRepositoryImplLog", "SearchableSource", "SuggestionCursor", "GoogleSuggestClient", "SearchWidgetProvider", "LevenshteinSuggestionFormatter", "BatchingNamedTaskExecutor"], "library": "CyanogenMod~android_packages_apps_QuickSearchBox", "model": "claude-opus-5-6"}
+{"classes": ["OperationScheduler", "Rfc822Validator", "Rfc822InputFilter", "CompositeCursorAdapter", "VariableSpeed", "SingleThreadedMediaPlayerProxy", "PhotoViewActivity", "FrameSequenceDrawable", "FrameSequence", "BlockingCameraManager"], "library": "CyanogenMod~android_frameworks_ex", "model": "claude-opus-5-6"}
+{"classes": [], "library": "DMXControl~DMXControl-for-Android", "model": "claude-opus-5-6"}
+{"classes": ["CalendarProvider2", "CalendarDatabaseHelper", "CalendarInstancesHelper", "CalendarAlarmManager", "CalendarCache", "MetaData", "EventLogTags", "CalendarReceiver", "CalendarProviderIntentService", "SQLiteContentProvider"], "library": "CyanogenMod~android_packages_providers_CalendarProvider", "model": "claude-opus-5-6"}
+{"classes": [], "library": "DaFlight~DaFlight", "model": "claude-opus-5-6"}
+{"classes": ["TagViewer", "NdefMessageParser", "ParsedNdefMessage", "ParsedNdefRecord", "TextRecord", "UriRecord", "SmartPoster", "ImageRecord", "VCardRecord", "RecordUtils"], "library": "CyanogenMod~android_packages_apps_Tag", "model": "claude-opus-5-6"}
+{"classes": ["VoiceDialerActivity", "RecognizerEngine", "CommandRecognizerEngine", "PhoneTypeChoiceRecognizerEngine", "RecognizerClient", "RecognizerLogger", "VoiceContact", "VoiceDialerReceiver", "VoiceDialerTester"], "library": "CyanogenMod~android_packages_apps_VoiceDialer", "model": "claude-opus-5-6"}
+{"classes": ["DGData", "DGGame", "PlayerModel", "AbilityRegistry"], "library": "DemigodsRPG~DemigodsRPG", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Earthcomputer~Stepfish", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Emudofus~Shivas", "model": "claude-opus-5-6"}
+{"classes": ["MagicCarpet", "Carpet", "MagicListener", "CarpetStorage", "CarpetEntry"], "library": "Digiex~MagicCarpet", "model": "claude-opus-5-6"}
+{"classes": ["WebObject", "FunctionalObserver", "JSON", "Kernel", "UID", "HTTP", "Persistence", "NetMash", "User", "OTS2GUI"], "library": "DuncanCragg~NetMash", "model": "claude-opus-5-6"}
+{"classes": ["RefinedRelocation", "TileBlockExtender", "TileAdvancedBlockExtender", "TileFilteredBlockExtender", "TileWirelessBlockExtender", "TileBuffer", "TileSortingChest", "TileRelocator", "BlockExtender", "ModBlocks"], "library": "Dynious~RefinedRelocation", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Escapecraft~EscapePlug", "model": "claude-opus-5-6"}
+{"classes": ["SimCore", "CameraController", "TraceableObject", "SimSettings", "AbstractAINode", "ICameraController", "ITrObjectRepresentation", "IRegistration", "WindowMain", "Location"], "library": "EPiCS~CamSim", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Esri~arcgis-runtime-demos-android", "model": "claude-opus-5-6"}
+{"classes": ["FTBLib", "FTBLibrary", "GuiBase", "Widget", "Panel", "ConfigGroup", "Color4I", "Icon", "StringUtils", "NBTUtils"], "library": "FTBTeam~FTB-Library-Legacy", "model": "claude-opus-5-6"}
+{"classes": ["MCCore", "CommentedConfig", "CommentedLanguageConfig", "DataSection", "CommandManager", "ConfigurableCommand", "VersionManager", "BoardManager", "TextFormatter", "TargetHelper"], "library": "Eniripsa96~MCCore", "model": "claude-opus-5-6"}
+{"classes": ["FixpSession", "Engine", "EventReactor", "Transport", "TcpConnectorTransport", "SessionEventTopics", "FixpSharedTransportAdaptor", "InMemoryMessageStore", "BufferSupplier", "Session"], "library": "FIXTradingCommunity~silverflash", "model": "claude-opus-5-6"}
+{"classes": ["BasicTSKey", "BasicTSKeyConverter", "BasicTSEntry", "BasicTSEntryConverter", "BasicTSListItem", "BasicTSServiceConfig"], "library": "FasterXML~TransiStore", "model": "claude-opus-5-6"}
+{"classes": ["Site", "Page", "Post", "Category", "Menu", "MenuItem", "CMSTheme", "CMSTemplate", "CMSThemeLoader", "CMSURLHandler"], "library": "FenixEdu~fenixedu-cms", "model": "claude-opus-5-6"}
+{"classes": [], "library": "GameRevision~GWLP-R", "model": "claude-opus-5-6"}
+{"classes": [], "library": "GenuineSounds~World-Tooltips", "model": "claude-opus-5-6"}
+{"classes": ["PaymentViewPluginController", "MpesaPaymentService", "MpesaPersonalService", "MpesaPayBillService", "IncomingPayment", "OutgoingPayment", "TargetAnalytics"], "library": "FrontlineSMS-Credit~plugin-paymentview", "model": "claude-opus-5-6"}
+{"classes": ["TreeAssist", "TreeAssistBlockListener", "TreeAssistPlayerListener", "TreeAssistProtect", "TreeAssistReplant", "TreeAssistAntiGrow", "BaseTree", "Debugger", "Language", "Utils"], "library": "FriendlyBaron~TreeAssist", "model": "claude-opus-5-6"}
+{"classes": ["ExecutionNodeRunner", "SubstepsExecutionConfig", "ParentStep", "PatternMap", "TestParameters", "SyntaxBuilder", "FeatureFileParser", "ExecutionNodeTreeBuilder", "StepImplementation", "TagManager"], "library": "G2G3Digital~substeps-core", "model": "claude-opus-5-6"}
+{"classes": [], "library": "HenryHu~andwell", "model": "claude-opus-5-6"}
+{"classes": ["Prolog", "PrologControl", "BufferingPrologControl", "PrologMachineCopy", "PrologClassLoader", "SymbolTerm", "StructureTerm", "VariableTerm", "JavaObjectTerm", "ChoicePointStack"], "library": "GerritCodeReview~prolog-cafe", "model": "claude-opus-5-6"}
+{"classes": ["ModMorePistons", "BlockMorePistonsBase", "BlockMorePistonsExtension", "BlockMorePistonsMoving", "TileEntityMorePistonsPiston"], "library": "GollumTeam~MorePistons", "model": "claude-opus-5-6"}
+{"classes": [], "library": "IAmContent~public", "model": "claude-opus-5-6"}
+{"classes": ["DSLinkFactory", "DSLinkHandler", "DSLinkProvider", "DSLink", "NodeManager", "NodeBuilder", "SubscriptionManager", "Requester", "Responder", "ActionResult"], "library": "IOT-DSA~sdk-dslink-java", "model": "claude-opus-5-6"}
+{"classes": ["Engine", "TemplateContext", "ScopedMap", "NamedRenderer", "DefaultModelAdaptor", "ErrorHandler", "Lexer", "InterpretedTemplate", "ForEachToken", "StringToken"], "library": "HubSpot~jmte", "model": "claude-opus-5-6"}
+{"classes": ["Mediator", "Person", "PersonRequest", "PersonResponse", "PersonIdentifier", "Fingerprint", "Visit", "LogEntry"], "library": "I-TECH~OpenEMRConnect", "model": "claude-opus-5-6"}
+{"classes": [], "library": "JProffa~JProffa", "model": "claude-opus-5-6"}
+{"classes": [], "library": "JanStrauss~skadi", "model": "claude-opus-5-6"}
+{"classes": ["JNLPFile", "JNLPClassLoader", "JNLPRuntime", "JNLPSecurityManager", "PluginBridge", "PluginAppletViewer", "CacheUtil", "ResourceTracker", "DeploymentConfiguration", "JarCertVerifier"], "library": "JakeSmarter~icedtea-web", "model": "claude-opus-5-6"}
+{"classes": [], "library": "JoseGD~MonthCalendarWidget", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Julesssss~BirthdayReminder", "model": "claude-opus-5-6"}
+{"classes": ["CDTTestingTest", "CDTTestingUITest", "CDTTestingCodanCheckerTest", "CDTTestingCodanQuickfixTest", "CDTTestingRefactoringTest", "RTSTest", "RTSFileCases", "TestSourceFile", "ExternalResourceHelper", "UIThreadSyncRunnable"], "library": "IFS-HSR~ch.hsr.ifs.cdttesting", "model": "claude-opus-5-6"}
+{"classes": ["BaseEntity", "BaseCrudController", "BaseCrudServiceImpl", "BaseEntityDaoJpaImpl", "SystemCodes", "BaseUser", "UserGroup", "AuditLog", "CrudUtil", "SecurityUtil"], "library": "Ideyatech~opentides3", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Juude~droidMock", "model": "claude-opus-5-6"}
+{"classes": ["Pool", "VertexPair", "VertexAltruist", "Cycle", "CycleGenerator", "CycleMembership", "CycleFormulationCPLEXSolver", "SaidmanPoolGenerator", "FailureProbabilityUtil", "UNOSGenerator"], "library": "JohnDickerson~KidneyExchange", "model": "claude-opus-5-6"}
+{"classes": [], "library": "KaeruCT~GLXY", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Kasekopf~kolandroid", "model": "claude-opus-5-6"}
+{"classes": [], "library": "LS-Lab~orbital", "model": "claude-opus-5-6"}
+{"classes": [], "library": "LapisBlue~Nocturne", "model": "claude-opus-5-6"}
+{"classes": ["BDD", "Assignment", "UnsatException", "ReplacementWithExistingVarException", "Factory", "ResizingAndGarbageCollectedFactory", "UniqueTable", "SimpleUniqueTable", "ERFactory"], "library": "JuliaSoft~BeeDeeDee", "model": "claude-opus-5-6"}
+{"classes": [], "library": "LeafCoders~rosette", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Lomeli12~TrophySlots", "model": "claude-opus-5-6"}
+{"classes": ["ArvutajaActivity", "CommandParser", "Command", "AbstractCommand", "DefaultCommand", "Alarm", "Direction", "Unitconv", "QueriesContentProvider", "AboutActivity"], "library": "Kaljurand~Arvutaja", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Lomeli12~ElementalCreepers", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Lumaceon~ClockworkPhase", "model": "claude-opus-5-6"}
+{"classes": ["TeclaApp", "TeclaIME", "TeclaPrefs", "Persistence", "SwitchEventProvider", "SepManager", "TeclaKeyboardView", "TeclaKeyboard", "KeyboardSwitcher", "Highlighter"], "library": "KomodoOpenLab~TeclaAccess", "model": "claude-opus-5-6"}
+{"classes": [], "library": "MartinGijsen~PowerTools", "model": "claude-opus-5-6"}
+{"classes": ["Stackie", "StackingHandler", "ConfigurationHandler", "Reference", "Names", "CommonProxy", "ClientProxy"], "library": "Lunatrius~Stackie", "model": "claude-opus-5-6"}
+{"classes": ["TokenPair", "Weighted", "FullBuild", "AllPairsCommand", "FilterCommand", "ExternalSortTask", "Enumerator"], "library": "MLCL~Byblo", "model": "claude-opus-5-6"}
+{"classes": ["MongoSessionManager", "MongoSession", "Settings", "ContextBuilder", "AggregateMap", "ComponentMap", "ClassMap", "MapperContext", "UpdateStrategies", "DbFactory"], "library": "MongoLink~mongolink", "model": "claude-opus-5-6"}
+{"classes": ["RecordLoader", "Configuration", "Loader", "LoaderFactory", "LoaderException", "Monitor", "ContentFactory", "ContentInterface", "DefaultInputHandler", "Producer"], "library": "MarkLogic-Attic~recordloader", "model": "claude-opus-5-6"}
+{"classes": [], "library": "MyGrades~mygrades-app", "model": "claude-opus-5-6"}
+{"classes": [], "library": "NLeSC~DifferentialEvolution", "model": "claude-opus-5-6"}
+{"classes": ["MxUpdate_mxJPO", "AbstractObject_mxJPO", "AbstractAdminObject_mxJPO", "AbstractPropertyObject_mxJPO", "TypeDef_mxJPO", "ParameterCache_mxJPO", "Mapping_mxJPO", "StringUtil_mxJPO", "MqlUtil_mxJPO", "Policy_mxJPO"], "library": "MxUpdate~Update", "model": "claude-opus-5-6"}
+{"classes": ["EquivalentEnergistics", "TileEMCCondenser", "TileEMCCrafter", "BlockEMCCondenser", "BlockEMCCrafter", "ItemEMCCrystal", "EMCCraftingPattern"], "library": "Mordenkainen~EquivalentEnergistics", "model": "claude-opus-5-6"}
+{"classes": ["MyEssentialsCore", "Localization", "CommandManager", "CommandTree", "CommandTreeNode", "CommandResponse", "ConfigTemplate", "ConfigProperty", "Economy", "IEconManager"], "library": "MyEssentials~MyEssentials-Core", "model": "claude-opus-5-6"}
+{"classes": [], "library": "NevRA~LepraDroid", "model": "claude-opus-5-6"}
+{"classes": ["HappeningsTask", "DumpUpdateTask", "DailyDumps", "DatabaseAccess", "RegionController", "NationController", "NationStatesController", "RecruitmentAction"], "library": "NationStates~NationStatesPlusPlus", "model": "claude-opus-5-6"}
+{"classes": ["OpenMods", "OpenBlock", "OpenTileEntity", "SyncedTileEntity", "SyncMap", "SyncableInt", "GenericInventory", "ContainerBase", "BaseGuiContainer", "TypedCalcUtils"], "library": "OpenMods~OpenModsLib", "model": "claude-opus-5-6"}
+{"classes": ["MigratorApp", "MigratorEngine", "MigrationContext", "IMigrator", "AbstractMigrator", "IMigrationAction", "CliCommandAction", "ModuleCreationAction", "GlobalConfiguration", "AS7CliUtils"], "library": "OndraZizka~jboss-migration", "model": "claude-opus-5-6"}
+{"classes": ["Junction", "JunctionMaker", "JunctionActor", "ActivityScript", "JunctionExtra", "MessageHandler", "MessageHeader", "JunctionProvider", "SwitchboardConfig", "XMPPSwitchboardConfig"], "library": "OpenJunction~JavaJunction", "model": "claude-opus-5-6"}
+{"classes": ["DatabaseHandler", "MainActivity", "eidService", "SheepManagement", "LookUpSheep", "LambingSheep"], "library": "OogieM~LambTrackerMobile", "model": "claude-opus-5-6"}
+{"classes": ["Taxonomy", "TaxonomyLoader", "TaxonomySynthesizer", "TaxonomyComparator", "TaxonomyContext", "ContextDescription", "TNRSQuery", "TNRSResults", "TNRSMatch", "MainRunner"], "library": "OpenTreeOfLife~taxomachine", "model": "claude-opus-5-6"}
+{"classes": [], "library": "OpenMods~OpenData", "model": "claude-opus-5-6"}
+{"classes": ["PKCS11Provider", "PKCS11KeyStoreSpi", "PKCS11LoadStoreParameter", "PKCS11SessionStore", "PKCS11EventCallback", "PKCS11Slot", "PKCS11Session", "PKCS11Exception", "PKCS11PrivateKey", "PKCS11Certificate"], "library": "OpenSC~OpenSC-Java", "model": "claude-opus-5-6"}
+{"classes": [], "library": "PPilmeyer~drawchemy", "model": "claude-opus-5-6"}
+{"classes": ["MalisisCore", "MalisisRenderer", "MalisisGui", "UIComponent", "UIContainer", "RenderParameters", "MalisisInventory", "MalisisInventoryContainer", "AnimationRenderer", "MultiBlock"], "library": "Ordinastie~MalisisCore", "model": "claude-opus-5-6"}
+{"classes": [], "library": "PharmGKB~ITPC", "model": "claude-opus-5-6"}
+{"classes": ["ChisioMain", "TopMenuBar", "BioPAXGraph", "NodeModel", "EdgeModel", "CompoundModel", "BioPAXL3Graph", "ChbComplex", "Actor", "LoadBioPaxModelAction"], "library": "PathwayCommons~chibe", "model": "claude-opus-5-6"}
+{"classes": ["OpenWarp", "Warp", "OWCommand", "OWConfigurationManager"], "library": "PneumatiCraft~OpenWarp", "model": "claude-opus-5-6"}
+{"classes": [], "library": "PtrMan~symVision", "model": "claude-opus-5-6"}
+{"classes": ["Discover", "Publish", "EnableServiceDiscovery", "RetryPolicy", "EventCannon"], "library": "PayU~Ratel", "model": "claude-opus-5-6"}
+{"classes": ["ImageCache", "CacheConfig", "OnCacheResultListener", "MemoryCache", "DiskLruCache"], "library": "Polidea~AndroidImageCache", "model": "claude-opus-5-6"}
+{"classes": ["RunnableSimulation", "InjectedSimulation", "AbstractParticipant", "AbstractEnvironment", "ParticipantSharedState", "EnvironmentServiceProvider", "NetworkAddress", "FSMProtocol", "MultiThreadedSimulator", "SingleThreadedSimulator"], "library": "Presage~Presage2", "model": "claude-opus-5-6"}
+{"classes": ["JustAnotherSpawner", "CustomSpawner", "CreatureType", "CreatureTypeRegistry", "LivingHandler", "LivingHandlerRegistry", "BiomeGroupRegistry", "StructureHandlerRegistry", "SpawnListEntry", "JASLog"], "library": "ProjectZulu~JustAnotherSpawner", "model": "claude-opus-5-6"}
+{"classes": ["MChat", "Parser", "Reader", "Writer", "API", "EventType", "InfoType", "IndicatorType", "ConfigType", "LocaleType"], "library": "Q0rDev~MChat", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Rafe~Footpon", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Raisa~Raisa", "model": "claude-opus-5-6"}
+{"classes": ["OraOopManagerFactory", "OraOopConnManager", "OraOopDataDrivenDBInputFormat", "OraOopDBRecordReader", "OraOopOracleQueries", "OraOopUtilities", "OraOopConstants", "OraOopOutputFormatInsert", "OraOopOutputFormatUpdate", "OraOopLogFactory"], "library": "QuestSoftwareTCD~OracleSQOOPconnector", "model": "claude-opus-5-6"}
+{"classes": ["JdbmEntityStoreMixin", "JdbmConfiguration", "JdbmEntityStoreService", "PreferencesEntityStoreMixin", "RdfQueryService", "RdfQueryParserFactory", "EntityStateSerializer", "EntityTypeSerializer", "NativeRepositoryService", "MemoryRepositoryService"], "library": "Qi4j~qi4j-extensions", "model": "claude-opus-5-6"}
+{"classes": ["RMLEngine", "RMLProcessor", "RMLProcessorFactory", "ConcreteRMLProcessorFactory", "AbstractRMLProcessor", "RMLPerformer", "NodeRMLPerformer", "JoinRMLPerformer", "ConditionalJoinRMLPerformer", "RMLMappingFactory"], "library": "RMLio~RML-Processor", "model": "claude-opus-5-6"}
+{"classes": ["NotEmptyConstraint", "MaxLengthConstraint", "MinLengthConstraint", "MatchesConstraint", "CircuitBreaker", "JettyServiceAssembler", "GroovyMixin", "JRubyMixin", "BeanShellMixin", "UnitOfWorkDomainEventsValue"], "library": "Qi4j~qi4j-libraries", "model": "claude-opus-5-6"}
+{"classes": [], "library": "RedHatGov~fips-compliant-vault", "model": "claude-opus-5-6"}
+{"classes": ["Pedelec", "Station", "StationSlot", "CardAccount", "MajorCustomer", "PedelecRepositoryImpl", "StationRepositoryImpl"], "library": "RWTH-i5-IDSG~BikeMan", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Reil~rTriggers", "model": "claude-opus-5-6"}
+{"classes": [], "library": "ReunionDev~reunion", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Sanguinik~KnightOfWor", "model": "claude-opus-5-6"}
+{"classes": ["Bubble", "BubbleRegistry", "PopOverShell", "CustomElementDataProvider", "SquareButton", "TextPainter", "ColorFactory", "FontFactory", "FadeEffect"], "library": "ReadyTalk~swt-bling", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Shashi-Bhushan~trials", "model": "claude-opus-5-6"}
+{"classes": [], "library": "SoboLAN~pokerenlighter-simulator", "model": "claude-opus-5-6"}
+{"classes": ["MooFluids", "EntityFluidCow", "EntityTypeData", "EntityHelper", "ConfigurationHandler", "ModInformation", "RenderFluidCow", "CommonProxy", "ClientProxy"], "library": "RoBrit~Moo-Fluids", "model": "claude-opus-5-6"}
+{"classes": ["TNTRun", "Arena", "GameHandler", "PlayerHandler", "StructureManager", "GameZone", "ArenasManager", "PlayerDataStore", "SignEditor", "Messages"], "library": "ShevchikUnsupportedProjects~TNTRun", "model": "claude-opus-5-6"}
+{"classes": ["ScarabeiDesktop", "LocalFileSystem", "Collections", "Debug", "Err", "L", "Sys"], "library": "Scarabei~Scarabei", "model": "claude-opus-5-6"}
+{"classes": [], "library": "SoraZodia~Cannibalism", "model": "claude-opus-5-6"}
+{"classes": [], "library": "TatuLahtela~ratebeerforandroid", "model": "claude-opus-5-6"}
+{"classes": [], "library": "SpiritCroc~Modular-Remote", "model": "claude-opus-5-6"}
+{"classes": ["SlimevoidCore", "SlimevoidHelper", "ICommonProxy", "PacketUpdate", "PacketPayload", "XMLRecipeLoader", "BlockBase", "TileEntityBase"], "library": "SlimeVoid~SlimevoidLibrary", "model": "claude-opus-5-6"}
+{"classes": ["SonargraphSensor", "SonargraphMetrics", "SonargraphRulesRepository", "SonargraphPluginBase"], "library": "SonarQubeCommunity~sonar-sonargraph", "model": "claude-opus-5-6"}
+{"classes": ["ScmActivityPlugin", "ScmActivitySensor", "ScmConfiguration", "MavenScmConfiguration", "ScmFacade", "BlameVersionSelector", "ScmUrlGuess", "MeasureUpdate", "CopyPreviousMeasures", "SaveNewMeasures"], "library": "SonarQubeCommunity~sonar-scm-activity", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Tortel~authenticator", "model": "claude-opus-5-6"}
+{"classes": [], "library": "UndefinedOffset~eclipse-silverstripedt", "model": "claude-opus-5-6"}
+{"classes": [], "library": "TwelveIterationMods~ChatEmotes", "model": "claude-opus-5-6"}
+{"classes": ["BlockTheme", "DefaultBlockType", "SiteFacetProvider", "Settlement", "SettlementFacetProvider", "RoadFacetProvider", "RoadRasterizer", "SimpleChurchGenerator", "CommercialBuildingGenerator", "TownWallRasterizer"], "library": "Terasology~Cities", "model": "claude-opus-5-6"}
+{"classes": ["BaseModule", "BinData", "PickableEntity", "Link", "Port"], "library": "TeachingTechnologistBeth~ModuleSim", "model": "claude-opus-5-6"}
+{"classes": ["CraftInHandRecipeRegistry", "CraftInHandRecipe", "CraftingStationRecipe", "CraftingWorkstationProcess", "SimpleWorkstationRecipe", "CraftingStationMaterialComponent"], "library": "Terasology-Archived~WoodAndStone", "model": "claude-opus-5-6"}
+{"classes": ["LASTeamComponent", "LASUtils", "HasFlagComponent", "BlackFlagComponent", "RedFlagComponent", "ScoreSystem", "AttackSystem"], "library": "Terasology~LightAndShadow", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Vinpasso~BridgeMPP", "model": "claude-opus-5-6"}
+{"classes": ["ModelViewer", "XCGame", "Glider", "Cloud", "Hill", "Landscape", "CameraMan", "Compass", "JetTrail", "Variometer"], "library": "Turbo87~flight-club", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Xorcerer~android-private-sms", "model": "claude-opus-5-6"}
+{"classes": ["Plus1BannerView", "Plus1BannerAsker", "Plus1BannerRequest", "Plus1BannerDownloadListener"], "library": "WapStart~plus1-android-sdk", "model": "claude-opus-5-6"}
+{"classes": [], "library": "Yogu~itemfinder", "model": "claude-opus-5-6"}
+{"classes": [], "library": "YuukiARIA~LambdaMagica", "model": "claude-opus-5-6"}
+{"classes": ["LogisticTrain", "LogisticScore", "LogisticTrainPlus", "MapRedLogisticTrain", "SigmoidLossMultinomial", "VariableEncodings", "Newton", "SparseExampleRow", "BurstMap", "TrivialReader"], "library": "WinVector~Logistic", "model": "claude-opus-5-6"}
+{"classes": ["Score", "MP", "Fraction", "ScoreLayouter", "ScoreLayout", "StaffStamping", "SymbolPool", "MusicContext", "MusicXmlScoreFileInput", "Chord"], "library": "Xenoage~Zong", "model": "claude-opus-5-6"}
+{"classes": ["AsieLibMod", "BlockBase", "TileEntityBase", "ContainerBase", "GuiBase", "Packet", "PacketHandler", "MessageHandlerBase", "ItemMultiple", "ColorUtils"], "library": "Vexatos~AsieLib", "model": "claude-opus-5-6"}
+{"classes": ["RunesOfWizardry", "WizardryRegistry", "DustRegistry", "IDust", "IRune", "RuneEntity", "BlockDustPlaced", "TileEntityDustPlaced"], "library": "Xilef11~Runes-of-Wizardry", "model": "claude-opus-5-6"}
+{"classes": [], "library": "aarexer~java-ex", "model": "claude-opus-5-6"}
+{"classes": [], "library": "abuaboud~liquid-automation", "model": "claude-opus-5-6"}
+{"classes": [], "library": "akaigoro~pipeline", "model": "claude-opus-5-6"}
+{"classes": ["AbstractMatcher", "AbstractSimilarityMatrix", "ArraySimilarityMatrix", "SimilarityMatrix", "Mapping", "Alignment", "Ontology", "Node", "BaseSimilarityMatcher", "ParametricStringMatcher"], "library": "agreementmaker~agreementmaker", "model": "claude-opus-5-6"}
+{"classes": ["Authorization", "Challenge", "Signer", "Verifier", "Key", "KeyId", "Keychain", "DefaultKeychain", "RequestContent", "Algorithm"], "library": "adamcin~httpsig-java", "model": "claude-opus-5-6"}
+{"classes": ["BlobStore", "BlobStoreConnection", "Blob", "AbstractBlobStore", "AbstractBlobStoreConnection", "AbstractBlob", "FSBlobStore", "IdMappingBlobStore", "TransactionalStore", "DuplicateBlobException"], "library": "akubra~akubra", "model": "claude-opus-5-6"}
+{"classes": ["WordsWithCrossesApplication", "BrowseActivity", "PlayActivity", "ClueListActivity", "PuzzleDatabaseHelper", "Playboard", "Puzzle", "Box", "Downloaders", "AbstractDownloader"], "library": "adamantoise~robocrosswords", "model": "claude-opus-5-6"}
+{"classes": ["GraphAnalyzer", "WeightedGraphAnalyzer", "UnweightedGraphAnalyzer", "DijkstraForCentrality", "BFSForCentrality", "Dijkstra", "VDijkstra", "VWCent", "VUCent", "EdgeCent"], "library": "agouge~Java-Network-Analyzer", "model": "claude-opus-5-6"}
+{"classes": ["NetStorage", "NetStorageCMSv35Signer", "APIEventBean", "DefaultCredential", "NetStorageException", "Utils"], "library": "akamai~NetStorageKit-Java", "model": "claude-opus-5-6"}
+{"classes": ["Session", "Application", "AnyObject", "Future", "Promise", "DynamicObjectBuilder", "EmbeddedTools", "QiSignalListener", "Tuple", "QiService"], "library": "aldebaran~libqi-java", "model": "claude-opus-5-6"}
+{"classes": [], "library": "alexbirkett~phonelocator-android", "model": "claude-opus-5-6"}
+{"classes": ["DigestAuthentication", "DigestChallenge", "DigestChallengeResponse", "WwwAuthenticateHeader", "Rfc2616AbnfParser", "ChallengeParseException", "InsufficientInformationException"], "library": "al-broco~bare-bones-digest", "model": "claude-opus-5-6"}
+{"classes": [], "library": "alexvanboxel~iotope-node", "model": "claude-opus-5-6"}
+{"classes": [], "library": "alicia-peters-dev~Radio", "model": "claude-opus-5-6"}
+{"classes": [], "library": "almex~Raildelays", "model": "claude-opus-5-6"}
+{"classes": [], "library": "amasciul~Drinks", "model": "claude-opus-5-6"}
+{"classes": [], "library": "andreyrd~ListLauncher", "model": "claude-opus-5-6"}
+{"classes": [], "library": "aoxp~AOXP-Server", "model": "claude-opus-5-6"}
+{"classes": ["VRI", "ToxOtisException", "AuthenticationToken", "TokenPool", "OTComponent", "OTOnlineResource", "OTClasses", "OntologicalClass", "GetHttpClient", "Services"], "library": "alphaville~ToxOtis", "model": "claude-opus-5-6"}
+{"classes": [], "library": "arkitech~logging-java", "model": "claude-opus-5-6"}
+{"classes": ["FtnTools", "FtnAddress", "FtnMessage", "FtnPkt", "FtnTosser", "ORMManager", "Echoarea", "Echomail", "Netmail", "BinkpConnector"], "library": "annmuor~jnode", "model": "claude-opus-5-6"}
+{"classes": ["BlueToothConnection", "WifiConnection", "BackgroundService", "MainActivity", "DataBuffer", "OwnshipMessage", "TrafficReportMessage", "UplinkMessage", "FisBuffer", "Id6364Product"], "library": "apps4av~avarehelper", "model": "claude-opus-5-6"}
+{"classes": ["AppStatus", "StatusServlet", "AbstractStatusChecker", "IStatusChecker", "IStatusResult", "IPropertyProvider", "IBatchProgressMonitor", "IBatchManager", "InProcessBatchManager", "StatusWebHandler"], "library": "appstatus~appstatus", "model": "claude-opus-5-6"}
+{"classes": ["JsonElement", "JsonObject", "JsonArray", "JsonElementWrapper", "JsonObjectWrapper", "JsonObjectArrayWrapper", "TypedJsonObject", "TypedJsonArray", "SchemaV4", "JsonGenerator"], "library": "apptik~JustJson", "model": "claude-opus-5-6"}
+{"classes": ["Engine", "EngineConfig", "EntitySystem", "Component", "FamilyConfig", "Mapper", "WireResolver", "EntitySet"], "library": "antag99~retinazer", "model": "claude-opus-5-6"}
+{"classes": ["CommonGlassFishManager", "CommonGlassFishConfiguration", "GlassFishClient", "GlassFishClientService", "GlassFishClientUtil", "GlassFishClientException", "GlassFishServerControl", "GlassFishManagedDeployableContainer", "GlassFishRestDeployableContainer", "GlassFishContainer"], "library": "arquillian~arquillian-container-glassfish", "model": "claude-opus-5-6"}
+{"classes": [], "library": "arvestad~jprime", "model": "claude-opus-5-6"}
+{"classes": [], "library": "artyomkorzun~efix", "model": "claude-opus-5-6"}
+{"classes": [], "library": "asksven~BetterWifiOnOff", "model": "claude-opus-5-6"}
+{"classes": ["CommonWebLogicConfiguration", "CommonWebLogicContainer", "WebLogicJMXClient", "WebLogicDeployerClient", "WebLogicServerControl", "RemoteContainer", "ManagedContainer", "CommonManagedWebLogicConfiguration", "WebLogicContainer", "WebLogicExtension"], "library": "arquillian~arquillian-container-wls", "model": "claude-opus-5-6"}
+{"classes": [], "library": "azagniotov~algorithmic-puzzles", "model": "claude-opus-5-6"}
+{"classes": ["CommandCompare", "CommandParse", "CommandCrawl", "Parser", "ImageComparator", "DefaultImageComparator", "ComparisonResult", "VisualSuite", "Perception", "ResultCollector"], "library": "arquillian~arquillian-rusheye", "model": "claude-opus-5-6"}
+{"classes": ["ArquillianBundleActivator", "KarafManagedDeployableContainer", "KarafManagedContainerConfiguration"], "library": "arquillian~arquillian-container-osgi", "model": "claude-opus-5-6"}
+{"classes": ["SuperbVote", "SuperbVoteConfiguration", "SuperbVoteCommand", "SuperbVoteListener", "VoteStorage", "JsonVoteStorage", "MysqlVoteStorage", "VoteReward", "SuperbPreVoteEvent", "TopPlayerSignStorage"], "library": "astei~SuperbVote", "model": "claude-opus-5-6"}
+{"classes": ["Item", "ItemPrice", "ItemCode", "Stockroom", "ItemStock", "ItemStockDetail", "StockOperation", "StockOperationServiceImpl", "IItemDataService", "HibernateItemDataServiceImpl"], "library": "banda-health~openmrs-module-openhmis.inventory", "model": "claude-opus-5-6"}
+{"classes": [], "library": "bcdev~eo-child-gen", "model": "claude-opus-5-6"}
+{"classes": ["MoodleCallRestWebService", "MoodleRestCourse", "MoodleRestUser", "MoodleCourse", "MoodleUser", "MoodleRestException", "MoodleRestEnrol", "MoodleRestGroup", "MoodleGroup", "UserCustomField"], "library": "bantonia~MoodleRest", "model": "claude-opus-5-6"}
+{"classes": ["Element", "Elements", "Reflection", "Interception", "ElementPredicates", "MethodPredicates", "ElementFinder", "Validation"], "library": "backpackcloud~trugger", "model": "claude-opus-5-6"}
+{"classes": [], "library": "bcdev~glob-box", "model": "claude-opus-5-6"}
+{"classes": ["Account", "Investment", "Order", "FinanceModel", "PortfolioModel", "MainActivity"], "library": "balch~MockTrade", "model": "claude-opus-5-6"}
+{"classes": ["RegionalWaterOp", "MerisCase2WaterOp", "MerisCase2BasisWaterOp", "Case2AlgorithmEnum", "KMin"], "library": "bcdev~beam-meris-case2", "model": "claude-opus-5-6"}
+{"classes": [], "library": "bjansen~IDEALeek", "model": "claude-opus-5-6"}
+{"classes": [], "library": "bladenight~bladenightapp-android", "model": "claude-opus-5-6"}
+{"classes": [], "library": "blunden~haveibeenpwned", "model": "claude-opus-5-6"}
+{"classes": [], "library": "bcdev~beam-meris-core", "model": "claude-opus-5-6"}
+{"classes": [], "library": "blurpy~kouinject", "model": "claude-opus-5-6"}
+{"classes": ["DiamondMiner", "Miner", "Minerable", "AbstractMiner", "DiamondAxis", "DiamondStone", "DiamondListener", "DiamondManager", "DiamondSubscriber"], "library": "bingoohuang~diamond-miner", "model": "claude-opus-5-6"}
+{"classes": [], "library": "bocchino~AppleCore", "model": "claude-opus-5-6"}
+{"classes": [], "library": "bookshelfdave~contact", "model": "claude-opus-5-6"}
+{"classes": ["XProperties", "Converter", "OSI", "ServiceBinder", "MagicBus", "Mixin"], "library": "binkley~binkley", "model": "claude-opus-5-6"}
+{"classes": [], "library": "boombuler~piraten_map_app", "model": "claude-opus-5-6"}
+{"classes": [], "library": "brownsoo~Android-Vertically-Scrollable-Calendar-Prototype", "model": "claude-opus-5-6"}
+{"classes": [], "library": "brunaks~SalesOrder-Exercise", "model": "claude-opus-5-6"}
+{"classes": ["Dependencies", "Artifact", "Artifacts", "MvnArtifact", "UrlArtifact"], "library": "bodar~shavenmaven", "model": "claude-opus-5-6"}
+{"classes": ["SimpleContainer", "Container", "Resolver", "Resolvers", "TypeMap", "BaseTypeMap", "ContainerException", "LazyResolver", "ConstructorResolver", "MissingResolver"], "library": "bodar~yadic.java", "model": "claude-opus-5-6"}
+{"classes": [], "library": "buddycloud~android-client", "model": "claude-opus-5-6"}
+{"classes": [], "library": "budius~ChromecastConverter", "model": "claude-opus-5-6"}
+{"classes": [], "library": "buddycloud~buddycloud-pusher", "model": "claude-opus-5-6"}
+{"classes": [], "library": "buzden~continuations", "model": "claude-opus-5-6"}
+{"classes": ["ProgrammingSession", "Episode", "Action", "EditAction", "UnitTestCaseAction", "UnitTestSessionAction", "RefactoringAction", "CompilationAction", "JavaStatementMeter", "ZorroEpisodeClassifierStream"], "library": "brunopedroso~besouro", "model": "claude-opus-5-6"}
+{"classes": [], "library": "cannabiscoindev~cannabiscoinj", "model": "claude-opus-5-6"}
+{"classes": ["MediaDAO", "DAOFactory", "MetaDataSource", "MediaServerConfiguration", "XMPPToolBox", "AuthVerifier", "MediaResource", "AvatarResource"], "library": "buddycloud~buddycloud-media-server", "model": "claude-opus-5-6"}
+{"classes": [], "library": "capedwarf~capedwarf-green", "model": "claude-opus-5-6"}
+{"classes": ["AccumuloEventStore", "AccumuloChangelogStore", "AccumuloBlobStore", "AccumuloLastNStore", "AccumuloMetricStore", "AccumuloRangeStore", "AccumuloEntityStore", "AccumuloFeatureStore", "AccumuloTemporalLastNStore", "AccumuloGeoSpatialStore"], "library": "calrissian~accumulo-recipes", "model": "claude-opus-5-6"}
+{"classes": [], "library": "cchacin~cucumber-common-steps", "model": "claude-opus-5-6"}
+{"classes": [], "library": "cculife~CCULife", "model": "claude-opus-5-6"}
+{"classes": ["OSGiELResolver", "BlueprintELResolver", "ProcessDefinitionDeployerImpl", "ProcessEngineFactory", "ProcessEngineFactoryWithELResolver", "ManagedProcessEngineFactoryImpl", "OSGiEventBridgeActivator", "BpmnDeploymentListener", "BpmnURLHandler", "BundleDelegatingClassLoader"], "library": "camunda-community-hub~camunda-platform-7-osgi", "model": "claude-opus-5-6"}
+{"classes": ["SteelCore", "SteelMain", "SteelMinigame", "SteelArena", "SteelRound", "SteelChallenger", "SteelLobbySign"], "library": "caseif~Steel", "model": "claude-opus-5-6"}
+{"classes": [], "library": "carldea~jfx9be", "model": "claude-opus-5-6"}
+{"classes": ["Applet", "AppletRunner", "Graphics", "Element", "Vertex", "RGBColor", "ColorSet", "TweenManager", "Mouse", "Keyboard"], "library": "casmi~casmi", "model": "claude-opus-5-6"}
+{"classes": [], "library": "chirino~mvnplugins", "model": "claude-opus-5-6"}
+{"classes": ["Startup", "Globals", "OptimalResult", "JHMM", "EM", "SingleEM", "ModelSelection", "ModelSampling", "Preprocessing", "Utils"], "library": "cbg-ethz~QuasiRecomb", "model": "claude-opus-5-6"}
+{"classes": ["OhmageApi", "OhmageApplication", "SharedPreferencesHelper", "SurveyActivity", "DbHelper", "DbContract", "DbProvider", "UploadService", "AbstractPrompt", "CampaignListActivity"], "library": "cens~ohmagePhone", "model": "claude-opus-5-6"}
+{"classes": [], "library": "citerus~dddsample-regapp", "model": "claude-opus-5-6"}
+{"classes": [], "library": "clementgallet~FiveStage444", "model": "claude-opus-5-6"}
+{"classes": [], "library": "clone1018~Shocky", "model": "claude-opus-5-6"}
+{"classes": ["Versions", "FileUtil", "CeylonConfig", "ConfigParser", "ConfigWriter", "Repositories", "Authentication", "DefaultToolOptions", "ToolFactory", "ToolLoader"], "library": "ceylon~ceylon-common", "model": "claude-opus-5-6"}
+{"classes": [], "library": "cloudfakers~rhymestore", "model": "claude-opus-5-6"}
+{"classes": ["GoogleLauncher", "GoogleCloudProvider", "GoogleComputeProvider", "GoogleComputeInstance", "GoogleComputeInstanceTemplate", "GoogleComputeInstanceTemplateConfigurationValidator", "GoogleCredentials", "GoogleCredentialsProvider"], "library": "cloudera~director-google-plugin", "model": "claude-opus-5-6"}
+{"classes": ["ToscaPlanToSpecTransformer", "ToscaTypePlanTransformer", "ToscaParser", "Uploader", "AlienPlatformFactory", "ToscaApplication", "ToscaFacade", "Alien4CloudFacade", "Alien4CloudToscaPlatform", "ApplicationSpecsBuilder"], "library": "cloudsoft~brooklyn-tosca", "model": "claude-opus-5-6"}
+{"classes": ["LlamaAM", "SingleQueueLlamaAM", "MultiQueueLlamaAM", "GangAntiDeadlockLlamaAM", "LlamaAMServer", "LlamaAMServiceImpl", "YarnRMConnector", "ClientNotificationService", "LlamaNMAuxiliaryService", "RMConnector"], "library": "cloudera~llama", "model": "claude-opus-5-6"}
+{"classes": ["PlayerService", "PlayerActivity", "Xmp", "PlaylistMenu", "PlaylistActivity", "InstrumentViewer", "ChannelViewer", "PatternViewer", "Viewer", "Preferences"], "library": "cmatsuoka~xmp-android", "model": "claude-opus-5-6"}
+{"classes": ["Scavenger", "RestorationManager", "ScavengerConfig", "ScavengerEventListenerOnline", "ScavengerEventListenerOffline"], "library": "cnaude~Scavenger", "model": "claude-opus-5-6"}
+{"classes": ["ScheduledTime", "SlotState", "SlotID", "WorkflowID", "Scheduler", "SerialSchedulingStrategy", "OozieExternalService", "HDFSCheckTrigger", "StateDatabase", "CronSchedule"], "library": "collectivemedia~celos", "model": "claude-opus-5-6"}
+{"classes": ["MatrixModel", "AbstractMatrixModel", "FillerModel", "MatrixTreeTable", "AbstractTreeMatrixView", "ObjectPropertyMatrixView", "DataPropertyMatrixView", "OWLObjectListParser", "OWLObjectsRenderer"], "library": "co-ode-owl-plugins~matrix", "model": "claude-opus-5-6"}
+{"classes": [], "library": "ctrlaltdel~Cowsay-android", "model": "claude-opus-5-6"}
+{"classes": ["DynamicSwordSkills", "DSSPlayerInfo", "SkillBase", "SkillActive", "SwordBasic", "ArmorBreak", "LeapingBlow", "MortalDraw", "ItemSkillOrb", "EntitySwordBeam"], "library": "coolAlias~DynamicSwordSkills", "model": "claude-opus-5-6"}
+{"classes": ["KeySpace", "KeyRange", "KeyHash", "NodeState", "EntryKey", "ClusterViewByServer", "ClusterPeer", "SyncHandler", "StoreHandler", "NodesForKey"], "library": "cowtowncoder~ClusterMate", "model": "claude-opus-5-6"}
+{"classes": ["StorableKey", "Storable", "StorableStore", "StorableStoreImpl", "StoreBackend", "StorableConverter", "StorableCreationMetadata", "StorableCreationResult", "ByteContainer", "FileManager"], "library": "cowtowncoder~StoreMate", "model": "claude-opus-5-6"}
+{"classes": [], "library": "cyberalexander~PortaleDiNotizie", "model": "claude-opus-5-6"}
+{"classes": [], "library": "d-molnar~Quester", "model": "claude-opus-5-6"}
+{"classes": ["Factory", "AtomicCounter", "CyclicBarrier", "CountDownLatch", "Semaphore", "StateMachineInterceptor", "BaseContainer", "CallInvoke", "CallConstruct", "Reference"], "library": "crucial-project~dso", "model": "claude-opus-5-6"}
+{"classes": ["StatusActivity", "RAApplication", "ControllerTask", "Host", "XMLHandler", "Controller", "Relay", "RAData", "DateTime", "MessageCommands"], "library": "curtbinder~AndroidStatus", "model": "claude-opus-5-6"}
+{"classes": [], "library": "davidschwegler~lfnw", "model": "claude-opus-5-6"}
+{"classes": ["CalendarDate", "CalendarInterval", "TimePoint", "TimeInterval", "Duration", "Money", "Ratio", "Interval", "BusinessCalendar", "Proration"], "library": "dai0304~baseunits", "model": "claude-opus-5-6"}
+{"classes": ["AcceptorLearner", "Leader", "LeaderFactory", "Common", "HowlLogger", "FailureDetectorImpl", "TransportImpl", "Collect", "Begin", "OldRound"], "library": "dancres~paxos", "model": "claude-opus-5-6"}
+{"classes": ["Ninio", "NinioBuilder", "TcpSocket", "UdpSocket", "Address", "SnmpClient", "HttpClient", "Oid"], "library": "davidfauthoux~ninio", "model": "claude-opus-5-6"}
+{"classes": [], "library": "dddpaul~android-SimpleNetCat", "model": "claude-opus-5-6"}
+{"classes": ["ProxyAEExtension", "ProxyDeviceExtension", "ForwardRule", "ForwardOption", "ForwardFiles", "AuditLog", "StgCmt", "Mpps", "CStore", "Scheduler"], "library": "dcm4che~dcm4chee-proxy", "model": "claude-opus-5-6"}
+{"classes": ["ChessCraft", "BoardView", "ChessGame", "BoardStyle", "ChessSet", "ChessStone", "ControlPanel", "BoardViewManager", "ChessGameManager", "ChessAI"], "library": "desht~ChessCraft", "model": "claude-opus-5-6"}
+{"classes": ["Forklift", "Consumer", "ForkliftConnectorI", "ForkliftMessage", "ProcessStep", "MessageRunnable", "LifeCycleMonitors", "DeploymentManager", "ConsumerDeploymentEvents", "ForkliftServer"], "library": "dcshock~forklift", "model": "claude-opus-5-6"}
+{"classes": [], "library": "dianping~blackhole", "model": "claude-opus-5-6"}
+{"classes": ["DhisService", "DhisController", "DashboardViewPagerFragment", "DashboardFragment", "DashboardItemAdapter", "DashboardManageFragment", "InterpretationFragment", "InterpretationAdapter", "DashboardElement", "DashboardItemAddFragment"], "library": "dhis2~dhis2-android-dashboard", "model": "claude-opus-5-6"}
+{"classes": [], "library": "diesieben07~CameraCraft3", "model": "claude-opus-5-6"}
+{"classes": ["XDSConstants", "XDSException", "InfoSetUtil", "XDSDocument", "XDSDocumentWriter", "XDSDocumentWriterFactory"], "library": "dcm4che~dcm4chee-xds", "model": "claude-opus-5-6"}
+{"classes": ["BehaveContext", "BehaveConfig", "BehaveException", "CommonSteps", "JBehaveParser", "WebDriverRunner", "WebBase", "InjectionManager", "ElementMap", "ScreenMap"], "library": "demoiselle~behave", "model": "claude-opus-5-6"}
+{"classes": [], "library": "dmulloy2~ShadowPerms", "model": "claude-opus-5-6"}
+{"classes": ["ProgramOverviewFragment", "SelectProgramFragment", "EnrollmentDataEntryFragment", "TrackedEntityInstanceProfileFragment", "UpcomingEventsFragment", "TrackerCaptureApplication", "MainActivity", "ProgramStageEventRow", "ProgramStageLabelRow", "EnrollmentDataEntryFragmentQuery"], "library": "dhis2~dhis2-android-trackercapture", "model": "claude-opus-5-6"}
+{"classes": [], "library": "dpj~DPJizer", "model": "claude-opus-5-6"}
+{"classes": ["DataCentre", "Host", "Simulation", "SimulationEventListener", "AutonomicManager", "HostData", "HostStatus", "VMAllocationRequest", "TraceWorkload", "Rack"], "library": "digs-uwo~dcsim", "model": "claude-opus-5-6"}
+{"classes": ["SevenCommons", "ASMUtils", "JavaUtils", "ItemStacks", "MCDataInput", "MCDataOutput", "ClassInfo", "CodePieces", "Players", "Scheduler"], "library": "diesieben07~SevenCommons", "model": "claude-opus-5-6"}
+{"classes": [], "library": "drewhannay~chess", "model": "claude-opus-5-6"}
+{"classes": ["SubmergeAPI", "ASSSub", "SRTSub", "SRTLine", "SRTTime", "ASSTime", "V4Style", "ParserFactory", "SRTParser", "ASSParser"], "library": "dnbn~submerge", "model": "claude-opus-5-6"}
+{"classes": ["ServiceBeanAdapter", "ServiceBeanContext", "ProvisionMonitorImpl", "CybernodeImpl", "ServiceElement", "OpStringLoader", "OperationalStringManager", "AssociationDescriptor", "ServiceBeanInstance", "SLAPolicyHandler"], "library": "dreedyman~Rio", "model": "claude-opus-5-6"}
+{"classes": [], "library": "dumptruckman~ChestRestock", "model": "claude-opus-5-6"}
+{"classes": ["TableShard", "ColumnPage", "TableRegistry", "ExecutablePlan", "BitEfficientLongArray", "RunLengthLongArray", "ReferenceBasedLongArray", "RowIdEqualsStep", "ClusterManager", "ColumnShardBuilder"], "library": "diqube~diqube", "model": "claude-opus-5-6"}
+{"classes": [], "library": "easyb~easyb-intellij", "model": "claude-opus-5-6"}
+{"classes": ["Environment", "Interpreter", "PrologCode", "PrologException", "AtomTerm", "CompoundTerm", "CompoundTermTag", "TermWriter", "PrologTextLoader", "VariableTerm"], "library": "drt24~gnuprologjava", "model": "claude-opus-5-6"}
+{"classes": ["NCIPServlet", "LookupItemService", "LookupUserService", "ServiceContext", "ServiceValidatorFactory", "MessageHandlerFactory", "TranslatorFactory", "DummyRemoteServiceManager", "DummyLookupItemService", "ToolkitException"], "library": "eXtensibleCatalog~NCIP2-Toolkit", "model": "claude-opus-5-6"}
+{"classes": [], "library": "eprst~KTodo", "model": "claude-opus-5-6"}
+{"classes": ["AccordionPane", "BorderPane", "CalendarSelect", "ColorSelect", "ContextMenu", "DropDownMenu", "MenuBarPane", "RichTextArea", "TabPane", "TransitionPane"], "library": "echo3~echo3extras", "model": "claude-opus-5-6"}
+{"classes": ["TestContextCreator", "JndiEnvironmentSetter", "EnvironmentExtractor", "Environment", "TestTransactionDefinitionExtractor", "DataSource", "MailSession", "WorkManager", "TransactionManager", "Jndi"], "library": "eigengo~specs2-spring", "model": "claude-opus-5-6"}
+{"classes": ["EIDefaultImpl", "EILoader", "EnvironmentInterfaceStandard", "AgentListener", "EnvironmentListener", "Percept", "Identifier", "Numeral", "ParameterList", "EnvironmentState"], "library": "eishub~eis", "model": "claude-opus-5-6"}
+{"classes": ["BasicCircuits", "adder", "clock", "counter", "decoder", "multiplexer", "pixel", "shiftregister", "transmitter", "receiver"], "library": "eisental~BasicCircuits", "model": "claude-opus-5-6"}
+{"classes": [], "library": "edwardwe7~pitmutation-jenkins", "model": "claude-opus-5-6"}
+{"classes": [], "library": "fablab-fribourg~EggBot", "model": "claude-opus-5-6"}
+{"classes": ["BrowserApplication", "EscidocServiceLocation", "ResourceProxy", "ContainerProxyImpl", "ItemProxyImpl", "ResourceModel", "NavigationTreeView", "ViewConstants", "Router", "ContainerView"], "library": "escidoc~escidoc-browser", "model": "claude-opus-5-6"}
+{"classes": [], "library": "farhanrahman~kyoto", "model": "claude-opus-5-6"}
+{"classes": ["StagingService", "SynchronizationService", "ResourceHandler", "TargetServer", "ResourceCategory", "AbstractOperationHandler", "SiteContentsExportResource", "SiteContentsImportResource"], "library": "exo-addons~staging-extension", "model": "claude-opus-5-6"}
+{"classes": [], "library": "feldoh~JZookeeperEdit", "model": "claude-opus-5-6"}
+{"classes": [], "library": "frankbille~ScoreBoard", "model": "claude-opus-5-6"}
+{"classes": [], "library": "fritaly~yadmjc", "model": "claude-opus-5-6"}
+{"classes": ["Furnace", "FurnaceImpl", "AddonRegistry", "AddonRegistryImpl", "AddonId", "AddonRepositoryImpl", "AddonModuleLoader", "AddonLifecycleManager", "ClassLoaderAdapterCallback", "AddonManagerImpl"], "library": "forge~furnace", "model": "claude-opus-5-6"}
+{"classes": ["DocbookBuilder", "XDOMTransformer", "XDOMDocbookBuilderContext", "AbstractXDOMDocbookBuilderContext", "WikbookException", "ResourceType"], "library": "exoplatform~wikbook", "model": "claude-opus-5-6"}
+{"classes": ["ManagerController", "OCCIApplication", "ManagerXmppComponent", "ConfigurationConstants", "KeystoneIdentityPlugin", "ComputeServerResource", "FederationMember", "OrderRepository", "ResourcesInfo", "OCCIException"], "library": "fogbow~fogbow-mono-manager", "model": "claude-opus-5-6"}
+{"classes": ["Processing", "Index", "SyntaxProcessing", "JJSchemaProcessing", "Schema2PojoProcessing", "AvroProcessing", "ParseError", "ServletInputs", "ValidateResponse"], "library": "fge~json-schema-validator-demo", "model": "claude-opus-5-6"}
+{"classes": ["Transitions", "Transition", "Synchronizer", "TypeConverter", "Converters", "InterpolationFunction", "InterpolationFunctions", "TimelineAnimation", "Timeline", "AnimationHandlerManager"], "library": "gemserk~animation4j", "model": "claude-opus-5-6"}
+{"classes": ["CService", "CIncomingMessage", "COutgoingMessage", "CMessage", "CStatusReportMessage", "CDeviceInfo", "CSerialDriver", "CATHandler", "SMSLibDeviceException", "NotConnectedException"], "library": "frontlinesms~smslib", "model": "claude-opus-5-6"}
+{"classes": [], "library": "gert-wijns~TypeSafeQueryBuilder", "model": "claude-opus-5-6"}
+{"classes": [], "library": "gilleain~moleculegen", "model": "claude-opus-5-6"}
+{"classes": ["Space", "SpatialObject", "SpatialIndex", "SpatialJoin", "Index", "Cursor", "Record", "Pair", "SpaceImpl", "SpatialIndexImpl"], "library": "geophile~geophile", "model": "claude-opus-5-6"}
+{"classes": ["GeoMap", "LayerManagerWidget", "VectorLayer", "FeatureSchema", "UIMessages", "ButtonTool", "MessageDialogBuilder", "VectorLayerConfig"], "library": "geowe~geowe-core", "model": "claude-opus-5-6"}
+{"classes": [], "library": "gmcnew~pax", "model": "claude-opus-5-6"}
+{"classes": ["Boot", "Settings", "RestModule", "ControllerHandler", "ControllerRegistrar", "SwaggerBuilder", "SecurityManager", "Account", "MemoryRealm", "ServletsModule"], "library": "gitblit~fathom", "model": "claude-opus-5-6"}
+{"classes": [], "library": "happygiraffe~jslint4java-eclipse", "model": "claude-opus-5-6"}
+{"classes": [], "library": "hawkfalcon~ServerTutorial", "model": "claude-opus-5-6"}
+{"classes": ["Gricli", "GricliEnvironment", "GricliCommand", "GricliCommandFactory", "GricliRuntimeException", "GricliSetValueException", "GricliVar"], "library": "grisu~gricli", "model": "claude-opus-5-6"}
+{"classes": ["BanHammer", "BanCommand", "PardonCommand", "KickCommand", "CheckCommand", "RecentCommand", "HistoryCommand", "PurgeCommand", "BanRecord", "PlayerRecord"], "library": "grandwazir~BanHammer", "model": "claude-opus-5-6"}
+{"classes": ["IOSImageUtil", "MainFrame", "ImagePanel", "SplitterFrame", "IOSAssetCatalogs", "IOSIconAssetCatalogs", "IOSImageInfo"], "library": "gootara-org~ios-image-util", "model": "claude-opus-5-6"}
+{"classes": ["FIMTileEntity", "SOTileEntity", "ASCTileEntity", "FuelInputMachine", "SmartOutput", "StirlingEngine", "CrushedOre", "SpeedUPG"], "library": "gkbm2013~tinker-IO", "model": "claude-opus-5-6"}
+{"classes": ["HeadsUpPage", "HeadsUpSession", "HeadsUpActivator", "HibernateStorage", "StoredProject", "MavenTwoProject", "DurationWorked", "MilestonesApplication", "IssuesApplication"], "library": "headsupdev~agile", "model": "claude-opus-5-6"}
+{"classes": [], "library": "hennr~marabou", "model": "claude-opus-5-6"}
+{"classes": [], "library": "hjohn~MediaSystem", "model": "claude-opus-5-6"}
+{"classes": [], "library": "hoolrory~VideoInfoViewer-Android", "model": "claude-opus-5-6"}
+{"classes": ["IRCTransport", "IrcAgent", "IRCTransportPlayerListener", "AgentSettings"], "library": "hef~IRCTransport", "model": "claude-opus-5-6"}
+{"classes": ["GitSCM", "GitAPI", "GitChangeSet", "GitChangeSetList", "GitChangeLogParser", "GitPublisher", "GitTool", "SubmoduleConfig", "BuildData", "DefaultBuildChooser"], "library": "hudson2-plugins~git-plugin", "model": "claude-opus-5-6"}
+{"classes": [], "library": "huherto~aima3", "model": "claude-opus-5-6"}
+{"classes": ["ExtendedEmailPublisher", "ExtendedEmailPublisherDescriptor", "EmailType", "EmailTrigger", "EmailTriggerDescriptor", "EmailContent", "ContentBuilder", "ScriptContent", "JellyScriptContent", "FailureTrigger"], "library": "hudson2-plugins~email-ext-plugin", "model": "claude-opus-5-6"}
+{"classes": ["SubversionSCM", "SubversionChangeLogBuilder", "SubversionChangeLogParser", "SubversionChangeLogSet", "SubversionRepositoryStatus", "SubversionStatus", "SubversionTagAction", "SubversionRepositoryBrowser", "SvnClientManager", "SubversionWorkspaceSelector"], "library": "hudson2-plugins~subversion-plugin", "model": "claude-opus-5-6"}
+{"classes": ["ICBiome", "ICIsland", "ICLocation", "ICRegion", "ICWorld", "IslandCraftPlugin", "IslandGenerator", "IslandDistribution", "IslandDatabase", "IslandGeneratorAlpha"], "library": "hoqhuuep~IslandCraft", "model": "claude-opus-5-6"}
+{"classes": [], "library": "iamthechad~javadoc2dash", "model": "claude-opus-5-6"}
+{"classes": [], "library": "ianhanniballake~RecipeBook", "model": "claude-opus-5-6"}
+{"classes": ["Spider", "Version", "Config", "Page", "PerstRoot", "Status", "ConfigPage", "MainPage", "WebInterface", "WebPage"], "library": "hyphanet~plugin-Spider", "model": "claude-opus-5-6"}
+{"classes": ["Hats", "HatHandler", "EntityHat", "ModelHat", "HatInfo", "HatInfoClient", "GuiHatSelection", "GuiHatUnlocked", "HatRendererHelper", "RenderOnEntityHelper"], "library": "iChun~Hats", "model": "claude-opus-5-6"}
+{"classes": [], "library": "impiaaa~MyWorldGen", "model": "claude-opus-5-6"}
+{"classes": [], "library": "impulse-org~imp.runtime", "model": "claude-opus-5-6"}
+{"classes": ["Cubes", "CubesClient", "CubesServer", "Compatibility", "Adapter", "AreaReference", "BlockReference", "Area", "Sided", "Side"], "library": "ictrobot~Cubes", "model": "claude-opus-5-6"}
+{"classes": ["TemporalDataset", "TemporalElement", "TemporalObject", "TemporalElementStore", "GenericTemporalElement", "Instant", "Interval", "CalendarManager", "Granularity", "TemporalDataException"], "library": "ieg-vienna~TimeBench", "model": "claude-opus-5-6"}
+{"classes": ["ComponentMojo", "ComponentMojoUtil", "DialogFactory", "EditConfigFactory", "WidgetFactory", "WidgetRegistry", "WidgetConfigHolder", "AbstractWidgetMaker", "CamelCaseComponentNameTransformer", "ComponentNameTransformer"], "library": "icfnext~cq-component-maven-plugin", "model": "claude-opus-5-6"}
+{"classes": [], "library": "inoryy~game-of-life-java", "model": "claude-opus-5-6"}
+{"classes": ["DatasetManager", "Dataset", "NodeSpecification", "RelationshipSpecification", "NodeCollection", "SysOutLog", "ProbabilityDistribution", "RelationshipUniqueness", "Range", "TargetNodesStrategy"], "library": "iansrobinson~neode", "model": "claude-opus-5-6"}
+{"classes": [], "library": "intelie~lognit-cli", "model": "claude-opus-5-6"}
+{"classes": [], "library": "iotcloud~IoTCloud", "model": "claude-opus-5-6"}
+{"classes": ["ActiveVersionedGraph", "HistoricVersionedGraph", "TransactionalVersionedGraph", "NonTransactionalVersionedGraph", "LongGraphIdentifierBehavior", "GraphIdentifierBehavior", "HistoricVersionedVertex", "ActiveVersionedVertex", "Range"], "library": "indexiatech~antiquity", "model": "claude-opus-5-6"}
+{"classes": [], "library": "infraling~atomic", "model": "claude-opus-5-6"}
+{"classes": [], "library": "isukach~hostel_project", "model": "claude-opus-5-6"}
+{"classes": ["DTOAssembler", "DTOtoEntitiesAssemblerImpl", "DtoField", "DtoCollection", "DtoMap", "DtoParent", "DtoVirtualField", "ValueConverter", "BeanFactory", "DtoToEntityMatcher"], "library": "inspire-software~geda-genericdto", "model": "claude-opus-5-6"}
+{"classes": [], "library": "iopleke~AlchemyPlusPlus", "model": "claude-opus-5-6"}
+{"classes": ["RuleBasedTokenizer", "RuleBasedSegmenter", "NonPrefixBreaker", "Normalizer", "Token", "TokenFactory", "Annotate", "CLI", "Tokenizer", "SentenceSegmenter"], "library": "ixa-ehu~ixa-pipe-tok", "model": "claude-opus-5-6"}
+{"classes": [], "library": "janniklaskeck~livestreamer_twitch_gui", "model": "claude-opus-5-6"}
+{"classes": [], "library": "jaredbeck~cfscriptify", "model": "claude-opus-5-6"}
+{"classes": ["MeasureDefinition", "TimeInstanceMeasure", "CountInstanceMeasure", "StateConditionInstanceMeasure", "DataInstanceMeasure", "AggregatedMeasure", "DerivedMultiInstanceMeasure", "DerivedSingleInstanceMeasure", "TimeInstantCondition", "PPI"], "library": "isa-group~ppinot", "model": "claude-opus-5-6"}
+{"classes": [], "library": "jason1peng~ImageManager", "model": "claude-opus-5-6"}
+{"classes": [], "library": "jasondelponte~Android-Laptimer", "model": "claude-opus-5-6"}
+{"classes": ["BoxGenerator", "SphereGenerator", "ConeGenerator", "CylinderGenerator", "TorusGenerator", "SpringGenerator", "GeometryData", "GeometryGenerator", "STLFileReader", "MouseViewHandler"], "library": "j3d~j3dtools", "model": "claude-opus-5-6"}
+{"classes": [], "library": "jbaliuka~sql-analytic", "model": "claude-opus-5-6"}
+{"classes": ["RestService", "EntityService", "MetadataService", "AliProjectConfiguration", "EntityRef", "EntityQuery", "AliRestClient", "SprintService", "DevMotiveService"], "library": "janotav~ali-idea-plugin", "model": "claude-opus-5-6"}
+{"classes": ["Jpc", "JpcBuilder", "Term", "Compound", "Atom", "Var", "PrologEngine", "Query", "Solution"], "library": "java-prolog-connectivity~jpc", "model": "claude-opus-5-6"}
+{"classes": [], "library": "jeekim~EuropePMC-Identifier-Extractor", "model": "claude-opus-5-6"}
+{"classes": [], "library": "jefflunt~pedestrians", "model": "claude-opus-5-6"}
+{"classes": ["MetaContentExtractor", "OGObject", "HtmlExtractor", "HtmlContentProcessorFactory", "HtmlContentProcessor", "Extract"], "library": "javasoze~meaningfulweb", "model": "claude-opus-5-6"}
+{"classes": ["XResolver", "XResource", "XResourceBuilder", "XRequirement", "XCapability", "XEnvironment", "XPackageRequirement", "XIdentityCapability", "AbstractResolver", "AbstractEnvironment"], "library": "jbosgi~jbosgi-resolver", "model": "claude-opus-5-6"}
+{"classes": ["StoryEditor", "StepLocator", "JBehaveProject", "JBehaveProjectRegistry", "MarkingStoryValidator", "StoryConfiguration", "LocalizedStepSupport", "StepCandidate", "Activator"], "library": "jbehave~jbehave-eclipse", "model": "claude-opus-5-6"}
+{"classes": ["KickstartService", "KickstartServiceImpl", "KickstartWorkflowDto", "KickstartWorkflowInfo", "BaseTaskDto", "UserTaskDto", "FormDto", "FormPropertyDto", "MarshallingService", "KickStartApplication"], "library": "jbarrez~Activiti-KickStart", "model": "claude-opus-5-6"}
+{"classes": ["ClearCaseSCM", "ClearCaseUcmSCM", "AbstractClearCaseScm", "ClearTool", "ClearToolExec", "ClearToolLauncher", "ClearCaseChangeLogSet", "ClearCaseChangeLogEntry", "HudsonClearToolLauncher", "PluginImpl"], "library": "jenkinsci~hudson-clearcase-plugin", "model": "claude-opus-5-6"}
+{"classes": [], "library": "jentrialgo~imovil2014", "model": "claude-opus-5-6"}
+{"classes": ["CloudTestServer", "TestCompositionRunner", "MakeAppTouchTestable", "AbstractSCommandBuilder", "AbstractCloudTestBuilderDescriptor", "SCommandInstaller", "MakeAppTouchTestableInstaller", "ImportFiles", "iOSAppInstaller", "CommonInstaller"], "library": "jenkinsci~cloudtest-plugin", "model": "claude-opus-5-6"}
+{"classes": [], "library": "jerlang~jerlang", "model": "claude-opus-5-6"}
+{"classes": [], "library": "jinzora~jinzora-mobile-android", "model": "claude-opus-5-6"}
+{"classes": [], "library": "jexp~jetbrains-heroku-plugin", "model": "claude-opus-5-6"}
+{"classes": ["GenericDAO", "QueryModelDAO", "QueryModel", "MongoDBQueryModelDAO", "DynamoDBQueryModelDAO", "DirtyableDBObject", "DAOBuilder", "NoSuchItemException", "AccessControlContextProvider", "EnhancerHelper"], "library": "jeppetto~jeppetto", "model": "claude-opus-5-6"}
+{"classes": ["CollectUDAF", "CollectMaxUDAF", "CombineUDF", "CombineUniqueUDAF", "ToJsonUDF", "FromJsonUDF", "JsonMapUDF", "JsonSplitUDF", "SketchSetUDAF", "BloomUDAF"], "library": "jeromebanks~brickhouse", "model": "claude-opus-5-6"}
+{"classes": ["JetlangTcpSocket", "JetlangSession", "JetlangClientHandler", "JetlangTcpClient", "SocketMessageStreamWriter", "JetlangRemotingInputStream", "JavaSerializer", "TcpAcceptor", "NioFiber", "WebSocketConnection"], "library": "jetlang~remoting", "model": "claude-opus-5-6"}
+{"classes": ["FunctionDeclaration", "ExpressionContext", "ExpressionContextMixin", "GrouperToken", "VariableContext", "DeclaredType", "BasicType", "PascalPlugin", "ScriptSource", "RuntimeExecutable"], "library": "jeremysalwen~JSPIIJ", "model": "claude-opus-5-6"}
+{"classes": [], "library": "joaomlourenco~gluon", "model": "claude-opus-5-6"}
+{"classes": [], "library": "joerghoh~cq5-healthcheck", "model": "claude-opus-5-6"}
+{"classes": ["JavolinApp", "GameTable", "GameServer", "Referee", "Bookkeeper", "TableWindow", "SVGCanvas", "TranslateToken", "TokenFailure", "RPCResponder"], "library": "jmacdotorg~volity", "model": "claude-opus-5-6"}
+{"classes": ["ModelEvaluator", "ArrivalRateTuple", "DlimPackage", "DlimFactory", "TimeDependentFunctionContainer", "ReferenceArrivalRateTrace", "Combinator", "ModelExtractor"], "library": "joakimkistowski~LIMBO", "model": "claude-opus-5-6"}
+{"classes": ["SampleModel", "BaseSampleDistribution", "OneComponentDistribution", "TwoComponentDistribution", "MultipleComponentDistribution", "Compressor", "Hellinger", "MomentMatcher", "EmptyDistributionException", "Projector"], "library": "joluet~okde-java", "model": "claude-opus-5-6"}
+{"classes": ["World", "Host", "Process", "Entry", "Timeline", "Event", "Resource", "SimulationThread", "HostImpl", "InstrumentationLoader"], "library": "jopereira~minha", "model": "claude-opus-5-6"}
+{"classes": ["RDFAgents", "Commitment", "ConsumerCallback", "LocalFailure", "MessageFactory", "DatasetFactory", "Dataset", "ErrorExplanation", "RDFContentLanguage", "QueryProvider"], "library": "joshsh~rdfagents", "model": "claude-opus-5-6"}
+{"classes": ["StreamProcessor", "BasicStreamProcessor", "RDFStreamProcessor", "SparqlStreamProcessor", "SHJSparqlStreamProcessor", "CachingSparqlStreamProcessor"], "library": "joshsh~stream42", "model": "claude-opus-5-6"}
+{"classes": ["Blepdroid", "BlepdroidDevice"], "library": "joshuajnoble~blepdroid", "model": "claude-opus-5-6"}
+{"classes": ["Jtrac", "JtracImpl", "JtracDao", "HibernateJtracDao", "JtracApplication", "JtracSession", "ItemSearch", "UserSpaceRole", "AbstractItem", "IndexSearcher"], "library": "jtrac~jtrac", "model": "claude-opus-5-6"}
+{"classes": [], "library": "junichi11~netbeans-color-codes-preview", "model": "claude-opus-5-6"}
+{"classes": ["DiffJ", "JavaFileDiff", "CompilationUnitDiff", "ItemDiff", "TypeDiff", "MethodDiff", "FieldDiff", "CtorDiff", "FunctionDiff"], "library": "jpace~diffj", "model": "claude-opus-5-6"}
+{"classes": ["Builder", "ClassBuilder", "MethodBuilder", "ExpressionBuilder", "ASMTypeGenerator", "DynamicClassLoader", "FutureType", "ExistingType", "TypePrinter", "MethodContext"], "library": "julienledem~brennus", "model": "claude-opus-5-6"}
+{"classes": [], "library": "kahliloppenheimer~simple-java-ray-tracer", "model": "claude-opus-5-6"}
+{"classes": [], "library": "kaizawa~dndtools35", "model": "claude-opus-5-6"}
+{"classes": [], "library": "kali~lackr", "model": "claude-opus-5-6"}
+{"classes": [], "library": "kamildanak~VendingBlock", "model": "claude-opus-5-6"}
+{"classes": ["FileMibAgent", "Node", "L2Connection", "PhysicalNetworkInterface", "RealNetworkInterface"], "library": "kaitoy~sneo", "model": "claude-opus-5-6"}
+{"classes": ["Thrax", "ThraxConfig", "ThraxJob", "ExtractionJob", "RuleWritable", "MapReduceFeature", "SimpleFeatureFactory", "HieroRuleExtractor", "ConfFileParser", "FormatUtils"], "library": "jweese~thrax", "model": "claude-opus-5-6"}
+{"classes": [], "library": "kanban~kanban-app", "model": "claude-opus-5-6"}
+{"classes": [], "library": "kalecser~jpatchaca", "model": "claude-opus-5-6"}
+{"classes": ["Wicketopia", "WicketopiaPlugin", "WicketopiaBeanFacet", "WicketopiaPropertyFacet", "PropertyEditorProvider", "PropertyViewerProvider", "PersistenceProvider"], "library": "jwcarman~Wicketopia", "model": "claude-opus-5-6"}
+{"classes": [], "library": "kappinen~jtotus", "model": "claude-opus-5-6"}
+{"classes": ["BoundTable", "Binding", "Introspector", "AbstractBoundWidget", "BoundWidget", "Action", "KeyBinding", "AbstractModelBean", "PropertyAnimator", "CompositeValidator"], "library": "kebernet~gwittir", "model": "claude-opus-5-6"}
+{"classes": [], "library": "kercheval~GradleCMPlugin", "model": "claude-opus-5-6"}
+{"classes": [], "library": "kevinpollet~ioc-container", "model": "claude-opus-5-6"}
+{"classes": [], "library": "kittylyst~fix8on", "model": "claude-opus-5-6"}
+{"classes": [], "library": "kinnla~eniac", "model": "claude-opus-5-6"}
+{"classes": [], "library": "kkrull~javaspec", "model": "claude-opus-5-6"}
+{"classes": [], "library": "kit-tm~PTP", "model": "claude-opus-5-6"}
+{"classes": [], "library": "kohsuke~sorcerer", "model": "claude-opus-5-6"}
+{"classes": ["JsonStatham", "JsonStathamInAction", "ReflectionJsonStatham", "JsonStathamException", "JsonObject", "JsonField", "ValueAccessor", "JsonConvertible", "ReflectionJavaToJsonConverter", "ReflectionJsonToJavaConverter"], "library": "kevin-lee~json-statham", "model": "claude-opus-5-6"}
+{"classes": [], "library": "krasa~DevSupportApp", "model": "claude-opus-5-6"}
+{"classes": [], "library": "kstenschke~realigner-plugin", "model": "claude-opus-5-6"}
+{"classes": ["DrizzleDriver", "DrizzleConnection", "DrizzleStatement", "DrizzlePreparedStatement", "DrizzleResultSet", "DrizzleDatabaseMetaData", "MySQLProtocol", "DrizzleQueryFactory", "DrizzleBlob", "DrizzleDataSource"], "library": "krummas~DrizzleJDBC", "model": "claude-opus-5-6"}
+{"classes": [], "library": "lawremi~PerFabricaAdAstra", "model": "claude-opus-5-6"}
+{"classes": [], "library": "leonchen83~json-pointer", "model": "claude-opus-5-6"}
+{"classes": [], "library": "lexi-lambda~SimpleJail", "model": "claude-opus-5-6"}
+{"classes": ["KontalkAuth", "KontalkKeyring", "PresenceSubscribePublicKey", "PublicKeyPublish", "ProbeComponent", "PushComponent", "GCMProvider"], "library": "kontalk~tigase-extension", "model": "claude-opus-5-6"}
+{"classes": [], "library": "lion328~thaifixes", "model": "claude-opus-5-6"}
+{"classes": ["Endpoint", "EndpointFactory", "EndpointImpl", "ProtocolController", "TransportLayer", "RequestProxy", "AsyncResult", "JudoException", "DefaultCallback"], "library": "kubatatami~JudoNetworking", "model": "claude-opus-5-6"}
+{"classes": ["Main", "State", "Display", "ButtonGrid", "Persistent", "LabelCard", "Printer", "Global", "Picker"], "library": "ldo~ti5x_android", "model": "claude-opus-5-6"}
+{"classes": [], "library": "lowasser~LUScheduling", "model": "claude-opus-5-6"}
+{"classes": [], "library": "luhsra~MinimaxSimulator", "model": "claude-opus-5-6"}
+{"classes": ["WikiClean", "WikiCleanBuilder", "WikipediaArticlesDump", "WikipediaBz2DumpInputStream", "WikiCleanTest"], "library": "lintool~wikiclean", "model": "claude-opus-5-6"}
+{"classes": [], "library": "machak~intellij-hippo-shared-lib", "model": "claude-opus-5-6"}
+{"classes": [], "library": "maikmerten~chainreaction", "model": "claude-opus-5-6"}
+{"classes": ["CreateSpatialIndexChange", "DropSpatialIndexChange", "CreateSpatialIndexStatement", "DropSpatialIndexStatement", "SpatialIndexExistsPrecondition", "SpatialSupportedPrecondition", "GeometryType", "AbstractSpatialInsertGenerator", "CreateSpatialIndexGeneratorOracle", "WktConversionUtils"], "library": "lonnyj~liquibase-spatial", "model": "claude-opus-5-6"}
+{"classes": [], "library": "marchamann~Tectonic-Map-Generator", "model": "claude-opus-5-6"}
+{"classes": [], "library": "mariok~pinemup", "model": "claude-opus-5-6"}
+{"classes": ["Journaller", "DeJournaller", "DatagramQueueElement", "AbstractFileEventHandler", "GZIPEventHandler", "NIOEventHandler", "JournallerMBean"], "library": "lwes~lwes-journaller-java", "model": "claude-opus-5-6"}
+{"classes": ["TabletManager", "TabletDevice", "TabletEvent", "TabletListener", "TabletAdapter", "JTabletExtension", "JTablet", "JTabletException", "JTabletCursor"], "library": "marcello3d~jtablet", "model": "claude-opus-5-6"}
+{"classes": [], "library": "markiewb~nb-additional-hints", "model": "claude-opus-5-6"}
+{"classes": ["WorkflowEngine", "EnsembleManager", "DAGParser", "DAGJob", "VMType", "Provisioner", "StaticAlgorithm", "DynamicAlgorithm", "SPSS", "WADPDS"], "library": "malawski~cloudworkflowsimulator", "model": "claude-opus-5-6"}
+{"classes": ["EnderUtilities", "ItemEnderUtilities", "BlockEnderUtilities", "TileEntityEnderUtilities", "ItemHandyBag", "ItemEnderBag", "ItemBuildersWand", "TileEntityEnderFurnace", "ItemLinkCrystal", "InventoryItemModular"], "library": "maruohon~enderutilities", "model": "claude-opus-5-6"}
+{"classes": [], "library": "matejdro~PortalStick", "model": "claude-opus-5-6"}
+{"classes": [], "library": "mateuszbuda~ThermometerExtended2", "model": "claude-opus-5-6"}
+{"classes": ["Sudoku", "SudokuController", "Grid", "Cell", "House", "TextUI", "SudokuFrame", "CellPanel"], "library": "markoboger~de.htwg.se.sudoku", "model": "claude-opus-5-6"}
+{"classes": ["Engine", "EventTable", "WherigoLib", "ZonePoint", "Zone", "Cartridge", "Thing", "Container", "Player", "Savegame"], "library": "matejcik~openwig", "model": "claude-opus-5-6"}
+{"classes": ["VisitorPlugin", "CodeCreator", "ClassDiscoverer", "AddAcceptMethod", "CreateVisitorInterface", "CreateVisitableInterface", "CreateBaseVisitorClass", "CreateTraverserInterface", "CreateDepthFirstTraverserClass", "CreateTraversingVisitorClass"], "library": "massfords~jaxb-visitor", "model": "claude-opus-5-6"}
+{"classes": [], "library": "matthewcoole~lexidb", "model": "claude-opus-5-6"}
+{"classes": [], "library": "matthiasblaesing~netbeans-mantis-integration", "model": "claude-opus-5-6"}
+{"classes": ["MatchingUnit", "OrderBook", "Order", "Trade"], "library": "mattdavey~EuronextClone", "model": "claude-opus-5-6"}
+{"classes": ["CDIOSGiExtension", "ExtensionActivator", "IntegrationActivator", "CDIContainerFactory", "CDIContainer", "ServicePublisher", "RegistrationsHolderImpl", "OSGiServiceUnavailableException", "BundleHolder", "WeldCDIContainer"], "library": "mathieuancelin~weld-osgi", "model": "claude-opus-5-6"}
+{"classes": [], "library": "mbuzdalov~papers", "model": "claude-opus-5-6"}
+{"classes": ["KernelStatsOpImage", "KernelStatsDescriptor", "ZonalStatsDescriptor", "ZonalStatsOpImage", "ContourDescriptor", "VectorizeDescriptor", "RangeLookupTable", "JiffleBuilder", "TiledImage", "KernelFactory"], "library": "mbedward~jaitools", "model": "claude-opus-5-6"}
+{"classes": ["Jiffle", "JiffleBuilder", "JiffleException", "JiffleRuntime", "JiffleDirectRuntime", "JiffleIndirectRuntime", "AbstractJiffleRuntime", "AbstractDirectRuntime", "JiffleProgressListener", "JiffleFunctions"], "library": "mbedward~jiffle", "model": "claude-opus-5-6"}
+{"classes": [], "library": "midoricorp~jabbot", "model": "claude-opus-5-6"}
+{"classes": [], "library": "mikaelstaldal~DJDPlayer", "model": "claude-opus-5-6"}
+{"classes": [], "library": "mikma~ipsec-android", "model": "claude-opus-5-6"}
+{"classes": [], "library": "missy-project~disco-model-impl", "model": "claude-opus-5-6"}
+{"classes": ["Beacon", "BeaconProcessor", "BeaconResponse", "BeaconResponseService", "BeaconService", "Query", "Chromosome", "Reference", "Organization"], "library": "mcupak~beacon-of-beacons", "model": "claude-opus-5-6"}
+{"classes": [], "library": "mjsalerno~UnoBot", "model": "claude-opus-5-6"}
+{"classes": ["MicdoodlePlugin", "MicdoodleTransformer", "MicdoodleModContainer", "MicdoodleAccessTransformer"], "library": "micdoodle8~MicdoodleCore", "model": "claude-opus-5-6"}
+{"classes": ["MStorStore", "MStorFolder", "MStorMessage", "MboxFile", "MetaFolder", "MetaMessage", "MboxFolder", "MessageInputStream", "CacheAdapter", "EhCacheAdapter"], "library": "micronode~mstor", "model": "claude-opus-5-6"}
+{"classes": [], "library": "mmdanggg2~DogeMod", "model": "claude-opus-5-6"}
+{"classes": [], "library": "mmontes11~GeoTourism_server", "model": "claude-opus-5-6"}
+{"classes": [], "library": "mnikliborc~clicktrace", "model": "claude-opus-5-6"}
+{"classes": [], "library": "mobile-cloud-computing~HybridComputationalOffloading", "model": "claude-opus-5-6"}
+{"classes": [], "library": "modica~modica", "model": "claude-opus-5-6"}
+{"classes": [], "library": "mollusc~LinguaSubtitle", "model": "claude-opus-5-6"}
+{"classes": ["Transcriber", "BrailleMeasure", "MusicList", "Score", "Part", "Note", "MIDISequence", "MIDIPlayer", "BrailleList", "Options"], "library": "mlang~freedots", "model": "claude-opus-5-6"}
+{"classes": [], "library": "movitto~nethack-encyclopedia", "model": "claude-opus-5-6"}
+{"classes": [], "library": "mrdon~AMPS", "model": "claude-opus-5-6"}
+{"classes": [], "library": "mrombout~Spiner", "model": "claude-opus-5-6"}
+{"classes": [], "library": "msdx~gradle-doc-apk", "model": "claude-opus-5-6"}
+{"classes": ["Esi4J", "DefaultEsi4J", "Esi4JFactory", "Esi4JIndex", "Esi4JOperation", "Esi4JClientFactory", "TypeMapping", "HibernateModule"], "library": "molindo~esi4j", "model": "claude-opus-5-6"}
+{"classes": [], "library": "msk86~YGORoid", "model": "claude-opus-5-6"}
+{"classes": [], "library": "msteiger~trackviewer", "model": "claude-opus-5-6"}
+{"classes": [], "library": "mszubert~cecj", "model": "claude-opus-5-6"}
+{"classes": ["ResourceMount", "ResourceSpec", "MergedResourceStream", "AbstractResourceVersion", "RevisionVersionProvider", "IResourceVersionProvider", "CssContribution", "JsContribution"], "library": "molindo~wicketstuff-merged-resources", "model": "claude-opus-5-6"}
+{"classes": [], "library": "mtudury~yourandroidwebapp", "model": "claude-opus-5-6"}
+{"classes": [], "library": "muchino~confluence.chat", "model": "claude-opus-5-6"}
+{"classes": [], "library": "muncus~klaxon-wip", "model": "claude-opus-5-6"}
+{"classes": [], "library": "n0Live~BrickGame", "model": "claude-opus-5-6"}
+{"classes": [], "library": "nayuki~CSC258-computer-debugger", "model": "claude-opus-5-6"}
+{"classes": [], "library": "nbeloglazov~GeekAlarm", "model": "claude-opus-5-6"}
+{"classes": ["Protocol", "ProtocolListener", "ProtocolConfig", "Packet", "Segment", "ReceivedMapControl", "SentMapControl", "PendingMapControl"], "library": "mucaho~jnetrobust", "model": "claude-opus-5-6"}
+{"classes": [], "library": "neo4j~windows-wrapper", "model": "claude-opus-5-6"}
+{"classes": ["MiniRepository", "SessionImpl", "SessionFactoryImpl", "MappedClass", "MappedPath", "RDFConnection", "UID", "BID", "STMT", "SesameRepository"], "library": "mysema~rdfbean", "model": "claude-opus-5-6"}
+{"classes": [], "library": "nick-merrill~Optimizer", "model": "claude-opus-5-6"}
+{"classes": ["MamircConnector", "MamircProcessor", "OutputWriterThread", "DatabaseLoggerThread", "LineReader", "IrcLine", "ProcessorReaderThread", "MessageHttpServer"], "library": "nayuki~MamIRC", "model": "claude-opus-5-6"}
+{"classes": [], "library": "nayuki~Project79068-Cryptography-Library", "model": "claude-opus-5-6"}
+{"classes": [], "library": "nicolasbeauvais~Cryptalker-android", "model": "claude-opus-5-6"}
+{"classes": [], "library": "ning~ning-api-java", "model": "claude-opus-5-6"}
+{"classes": [], "library": "nikitakit~ucpp", "model": "claude-opus-5-6"}
+{"classes": ["DifferenceCalculator", "Differences", "Main", "ZipDiffTask", "Builder", "AbstractBuilder", "BuilderFactory", "HtmlBuilder", "PlainTextBuilder", "XmlBuilder"], "library": "nhnb~zipdiff", "model": "claude-opus-5-6"}
+{"classes": [], "library": "nickmancol~simmetrics", "model": "claude-opus-5-6"}
+{"classes": [], "library": "nitindhar7~forrst", "model": "claude-opus-5-6"}
+{"classes": ["ShopkeepersPlugin", "Shopkeeper", "ShopkeeperRegistry", "PlayerShopkeeper", "AdminShopkeeper", "VillagerShop", "LivingEntityShop", "CitizensShop", "ShopCreationItem", "EditorHandler"], "library": "nisovin~Shopkeepers", "model": "claude-opus-5-6"}
+{"classes": [], "library": "nma83~SDCardTrac", "model": "claude-opus-5-6"}
+{"classes": [], "library": "nysenate~InventoryMobileApp", "model": "claude-opus-5-6"}
+{"classes": [], "library": "ocirne23~Reflection-Entity-Component-System", "model": "claude-opus-5-6"}
+{"classes": ["CreeperHeal", "CreeperConfig", "CreeperBlock", "CreeperExplosion", "ExplodedBlockManager", "BurntBlockManager", "CreeperBurntBlock", "WorldConfig", "CreeperListener", "CreeperPlayer"], "library": "nitnelave~CreeperHeal", "model": "claude-opus-5-6"}
+{"classes": ["FindChordsActivity", "Chord", "ChordParser", "ChordRoot", "ChordQuality", "ChordDictionary", "ChordInText", "NoteNaming", "SaveFileHelper", "UtilLogger"], "library": "nolanlawson~ChordReaderRoot", "model": "claude-opus-5-6"}
+{"classes": ["Kernel", "Plugin", "AbstractPlugin", "NuunCore", "KernelConfiguration", "InitContext", "InitState", "ClasspathScanRequestBuilder", "BindingRequestBuilder", "KernelException"], "library": "nuun-io~kernel", "model": "claude-opus-5-6"}
+{"classes": ["ClusterONE", "ClusterONEAlgorithmParameters", "NodeSet", "MutableNodeSet", "ValuedNodeSet", "ValuedNodeSetList", "CohesivenessFunction", "QualityFunction", "ClusterGrowthProcess", "GreedyClusterGrowthProcess"], "library": "ntamas~cl1", "model": "claude-opus-5-6"}
+{"classes": ["GeoLinkedDataDaoImpl", "Map4rdfDao", "GeoResource", "DashboardPresenter", "FacetConstraint"], "library": "oeg-upm~map4rdf", "model": "claude-opus-5-6"}
+{"classes": ["ClassifierProvider", "LibLinearProvider", "CavUtil", "LuceneDocumentRetrievalExecutor"], "library": "oaqa~baseqa", "model": "claude-opus-5-6"}
+{"classes": ["MainActivity", "CPUSettings", "BatteryInfo", "OOMSettings", "VoltageControlSettings", "TimeInState", "CPUInfo", "CMDProcessor", "Helpers", "PCSettings"], "library": "omnirom~android_packages_apps_PerformanceControl", "model": "claude-opus-5-6"}
+{"classes": ["Simulation", "Settings", "Grid", "Cell", "ParticleMover", "Boris", "LeapFrog", "EulerRichardson", "CloudInCell", "ConstantForce"], "library": "openpixi~openpixi", "model": "claude-opus-5-6"}
+{"classes": ["PolicyManager", "EndpointManager", "SwitchManager", "PolicyEnforcer", "DestinationMapper", "SourceMapper", "PortSecurity", "InheritanceUtils", "EndpointRpcRegistry", "SubjectFeatures"], "library": "opendaylight~groupbasedpolicy", "model": "claude-opus-5-6"}
+{"classes": ["SplitProcessor", "DensityMap", "DensityMapCollector", "BinaryMapParser", "O5mMapParser", "OSMFileHandler", "AreaList", "MultiTileProcessor", "ProblemListProcessor", "BinaryMapWriter"], "library": "openstreetmap~splitter", "model": "claude-opus-5-6"}
+{"classes": ["SPHSolverService", "SPHConstants", "PCISPHCheckPoint", "PCISPHTestUtilities", "PCISPHSolverTest", "BuffersEnum", "KernelsEnum"], "library": "openworm~org.geppetto.solver.sph", "model": "claude-opus-5-6"}
+{"classes": ["NeuroMLModelInterpreterService", "LEMSModelInterpreterService", "LEMSConversionService", "NeuroMLAccessUtility", "PopulateTypes", "ModelInterpreterUtils", "OptimizedLEMSReader", "ResourcesDomainType", "PopulateSummaryNodesUtils", "ExtractVisualType"], "library": "openworm~org.geppetto.model.neuroml", "model": "claude-opus-5-6"}
+{"classes": ["PaxWicketApplicationFactory", "BundleDelegatingClassResolver", "DelegatingClassResolver", "PaxWicketPageFactory", "PageMounterTracker", "BundleDelegatingComponentInstanciationListener", "ComponentInstantiationListener", "HttpTracker", "PaxWicketAppFactoryTracker", "DefaultPageMounter"], "library": "ops4j~org.ops4j.pax.wicket", "model": "claude-opus-5-6"}
+{"classes": [], "library": "osi~heysync", "model": "claude-opus-5-6"}
+{"classes": ["CdiContainer", "CdiContainerFactory", "CdiContainerListener", "CdiContainerType", "AbstractCdiContainer", "AbstractCdiContainerFactory", "BeanBundles", "CdiExtender", "OsgiServiceProvider", "OsgiExtension"], "library": "ops4j~org.ops4j.pax.cdi", "model": "claude-opus-5-6"}
+{"classes": ["ProvisionMojo", "PomUtils", "DirUtils", "BndUtils", "XppPom", "RoundTripBndFile", "ImportBundleMojo", "EmbedJarMojo", "CloneMojo", "EclipseOSGiMojo"], "library": "ops4j~org.ops4j.pax.construct", "model": "claude-opus-5-6"}
+{"classes": [], "library": "oskopek~StudyGuide", "model": "claude-opus-5-6"}
+{"classes": [], "library": "outadoc~FantaBobMod", "model": "claude-opus-5-6"}
+{"classes": ["Op", "Diff", "ByteArrayDiffs", "FileDiffs", "MemoryDiff", "FileDiff", "BadiffFileDiff", "OpQueue", "EditGraph", "InertialGraph"], "library": "org-badiff~badiff", "model": "claude-opus-5-6"}
+{"classes": ["MongoDBAccessor", "Coordinates", "StatusHelper", "Report", "Feature", "Presence", "Recents", "Favourites", "MergeBuilds", "AdminUtils"], "library": "orionhealth~XBDD", "model": "claude-opus-5-6"}
+{"classes": [], "library": "paulwellnerbou~chronicreplay", "model": "claude-opus-5-6"}
+{"classes": [], "library": "pawitp~muwifi-autologin", "model": "claude-opus-5-6"}
+{"classes": ["DDAbsoluteLayout", "DDCssLayout", "DDGridLayout", "DDHorizontalLayout", "DDVerticalLayout", "DDTabSheet", "DDAccordion", "DDFormLayout", "DDPanel", "LayoutBoundTransferable"], "library": "parttio~dragdroplayouts", "model": "claude-opus-5-6"}
+{"classes": [], "library": "pep1~kitchenoffice", "model": "claude-opus-5-6"}
+{"classes": ["Roperty", "RopertyImpl", "KeyValues", "DomainSpecificValue", "DomainSpecificValueFactory", "DomainResolver", "MapBackedDomainResolver", "Persistence", "RopertyWithResolver"], "library": "parship~roperty", "model": "claude-opus-5-6"}
+{"classes": ["AuthorizationEndpoint", "TokenEndpoint", "UserInfoEndpoint", "LoginPage", "TokenHandler", "UserAccount", "AppInstance", "JongoAccountRepository", "AuditLogService", "KeysEndpoint"], "library": "ozwillo~ozwillo-kernel", "model": "claude-opus-5-6"}
+{"classes": ["JobFarmer", "WorkerAdvertiser", "WorkerControl", "TaskFactory", "KeyGeneratorFactory", "ValueGeneratorFactory"], "library": "palominolabs~benchpress", "model": "claude-opus-5-6"}
+{"classes": ["Pelias", "PeliasService", "PeliasLocationProvider", "SavedSearch", "SimpleFeature", "PeliasSearchView", "AutoCompleteAdapter", "AutoCompleteListView", "AutoCompleteItem", "BoundingBox"], "library": "pelias~pelias-android-sdk", "model": "claude-opus-5-6"}
+{"classes": [], "library": "persts~GeographicDistanceTools", "model": "claude-opus-5-6"}
+{"classes": [], "library": "peterhal~omakase", "model": "claude-opus-5-6"}
+{"classes": ["ModMinechem", "EnumMolecule", "EnumElement", "MinechemItems", "MinechemBlocks", "DecomposerRecipe", "SynthesisRecipe", "TileEntityDecomposer", "TileEntitySynthesis", "PotionChemical"], "library": "perky~Minechem", "model": "claude-opus-5-6"}
+{"classes": ["JuxtaWS", "ComparisonSet", "ComparisonSetDao", "Witness", "WitnessDao", "JuxtaXslt", "BaseResource", "Workspace"], "library": "performant-software~juxta-service", "model": "claude-opus-5-6"}
+{"classes": ["Controller", "Configurator", "FITSAdaptor", "TIKAAdaptor", "MongoPersistenceLayer", "MetadataRecord", "Element", "FileSystemGatherer", "HtmlInfoProcessingRule", "ActionLog"], "library": "peshkira~c3po", "model": "claude-opus-5-6"}
+{"classes": [], "library": "pingdynasty~BlipBox", "model": "claude-opus-5-6"}
+{"classes": ["HBaseConnection", "HBaseFactory", "HBaseClientSolution", "HBasePrefixMatchSchema", "HBasePrefixMatchUtil", "IHBaseUtil", "IHBaseSchema", "BulkLoad", "TypedId", "BaseId"], "library": "pgroth~hbase-rdf", "model": "claude-opus-5-6"}
+{"classes": [], "library": "peterneubauer~bdb-index", "model": "claude-opus-5-6"}
+{"classes": ["ThriftEnvelopeEvent", "SmileEnvelopeEvent", "ThriftToThriftEnvelopeEvent", "DiskSpoolEventWriter", "ThresholdEventWriter", "EventWriter", "EventSerializer", "ThriftEnvelope", "ThriftField", "CallbackHandler"], "library": "pierre~serialization", "model": "claude-opus-5-6"}
+{"classes": ["SpringFacesIntegration", "SpringFacesContext", "FacesWrapperFactory", "NavigationOutcomeResolver", "ImplicitNavigationOutcomeResolver", "DestinationViewResolver", "MvcNavigationHandler", "MvcViewHandler", "ObjectMessageSource", "ConditionalForClass"], "library": "philwebb~springfaces", "model": "claude-opus-5-6"}
+{"classes": ["Builder", "BuildUnit", "BuildManager", "BuildManagers", "BuildRequest", "BuilderFactory", "Stamper", "LastModifiedStamper", "FileHashStamper", "RequiredBuilderFailed"], "library": "pluto-build~pluto", "model": "claude-opus-5-6"}
+{"classes": ["BaseScreen", "PlaygroundGame", "GameReset", "PlatformBridge"], "library": "piotr-j~libgdxplayground", "model": "claude-opus-5-6"}
+{"classes": ["ProxyFactory", "StandardProxyFactory", "CglibProxyFactory", "HotSwapping", "Multicasting", "Delegating", "DelegatingInvoker", "Null", "Echoing", "ReflectionUtils"], "library": "proxytoys~proxytoys", "model": "claude-opus-5-6"}
+{"classes": ["MythMote", "MythCom", "FrontendLocation", "LocationDbAdapter", "LocationEditor", "MythMotePreferences", "KeyBindingManager"], "library": "pot8oe~mythmote", "model": "claude-opus-5-6"}
+{"classes": [], "library": "pyricau~FunkyJFunctional", "model": "claude-opus-5-6"}
+{"classes": ["VeinMiner", "MinerInstance", "MinerServer", "BlockID", "Point", "ConfigurationSettings", "ConfigurationValues", "MinerCommand", "PlayerStatus", "VeinminerHarvestFailedCheck"], "library": "portablejim~VeinMiner", "model": "claude-opus-5-6"}
+{"classes": ["PurePos", "POSTagger", "MorphTagger", "NGramModel", "TrieNode", "IntTrieNode", "HashSuffixTree", "RawModel", "CompiledModel", "SpecTokenMatcher"], "library": "ppke-nlpg~purepos", "model": "claude-opus-5-6"}
+{"classes": ["Query", "QueryAxis", "QueryHierarchy", "QueryLevel", "SortableQuerySet", "AbstractQuerySet", "NFilter", "NameFilter", "NameLikeFilter", "GenericFilter"], "library": "pstoellberger~saiku-query", "model": "claude-opus-5-6"}
+{"classes": ["JavaPropertiesPlugin", "JavaPropertiesSquidSensor", "JavaPropertiesLanguage", "JavaPropertiesProfile"], "library": "racodond~sonar-jproperties-plugin", "model": "claude-opus-5-6"}
+{"classes": [], "library": "raphaelmeyer~caverna", "model": "claude-opus-5-6"}
+{"classes": ["MSP430", "MSP430Core", "MSP430Constants", "DisAsm", "ELF", "IOUnit", "CC2420", "SkyNode", "BasicClockModule", "MapTable"], "library": "ransford~mspsim", "model": "claude-opus-5-6"}
+{"classes": ["ElevatorEngine", "ElevatorServer", "HTTPElevator", "Building", "User", "Command", "Direction", "Door", "Clock", "ElevatorIsBrokenException"], "library": "publicissapient-france~code-elevator", "model": "claude-opus-5-6"}
+{"classes": [], "library": "rapidpro~ureport-android", "model": "claude-opus-5-6"}
+{"classes": [], "library": "reggert~reb4j", "model": "claude-opus-5-6"}
+{"classes": [], "library": "rhidasi~hexagonalcolorpicker", "model": "claude-opus-5-6"}
+{"classes": [], "library": "riseremi~starred", "model": "claude-opus-5-6"}
+{"classes": [], "library": "rkfg~jbot", "model": "claude-opus-5-6"}
+{"classes": [], "library": "rmarianski~geoserver-exts", "model": "claude-opus-5-6"}
+{"classes": [], "library": "robertour~CulSim", "model": "claude-opus-5-6"}
+{"classes": ["BGPv4FSM", "InternalFSM", "BGPv4Server", "BGPv4Reframer", "PeerConnectionInformation", "UpdatePacket", "OpenPacket", "NetworkLayerReachabilityInformation", "PeerRoutingInformationBase", "FireEventTimeManager"], "library": "rbieniek~BGP4J", "model": "claude-opus-5-6"}
+{"classes": ["Simulator", "TimeLapse", "TickListener", "RoadModel", "PDPModel", "DefaultPDPModel", "PDPRoadModel", "CommModel", "Gendreau06Parser", "MovingRoadUser"], "library": "rinde~RinLog", "model": "claude-opus-5-6"}
+{"classes": [], "library": "rortian~jung2", "model": "claude-opus-5-6"}
+{"classes": ["ApplicationTemplate", "RuntimeModelIo", "ManagedApplication", "AgentMessageProcessor", "TargetHandler", "InstanceHelpers", "ComponentHelpers", "ParsingModelIo", "PluginInterface", "MessagingConstants"], "library": "roboconf~roboconf-platform", "model": "claude-opus-5-6"}
+{"classes": ["ValidatorContext", "Validator", "BomDependencyNotFoundException", "ChecksumNotExistException"], "library": "release-engineering~redhat-repository-validator", "model": "claude-opus-5-6"}
+{"classes": [], "library": "rusakovichma~DocsReporter", "model": "claude-opus-5-6"}
+{"classes": ["Exchange", "Monitor", "HostConfigManager", "GlobalConfigurationManager", "PublisherConnectionManager", "SubscriberConnectionManager", "RoQConstant", "RoQConnectionFactory", "ExchangeLauncher", "MonitorLauncher"], "library": "roq-messaging~RoQ", "model": "claude-opus-5-6"}
+{"classes": ["SymbolVisitorAdapter", "TypeVisitorAdapter", "SymbolTable", "SymbolType", "Scope", "Symbol", "MethodSymbol", "ASTSymbolTypeResolver", "MethodInspector", "FieldInspector"], "library": "rpau~javalang-compiler", "model": "claude-opus-5-6"}
+{"classes": ["ModifyingReader", "ModifyingWriter", "Modifier", "AfterModification", "RegexModifier", "ModificationFactory", "OnStreamMatcher", "MatchProcessor", "ReplacingProcessor", "XmlVersionModifier"], "library": "rwitzel~streamflyer", "model": "claude-opus-5-6"}
+{"classes": ["MigrateTo", "MigrateToGit", "MigrateToOptions", "GitMigrator", "Migrator", "RtcMigrator", "RtcTag", "RtcTagList", "RtcChangeSet", "ChangeLogEntryVisitor"], "library": "rtcTo~rtc2gitcli", "model": "claude-opus-5-6"}
+{"classes": ["BazaarService", "BazaarFunction", "BazaarFunctionRegistrator", "DALFacade", "DALFacadeImpl", "ProjectRepositoryImpl", "RequirementRepositoryImpl", "ErrorCode", "ExceptionHandler", "AuthorizationManager"], "library": "rwth-acis~RequirementsBazaar", "model": "claude-opus-5-6"}
+{"classes": ["MainWindow", "BoardEditor", "AnimationEditor", "AbstractBoardView", "BoardView2D", "BoardLayerView", "ShapeBrush", "BucketBrush"], "library": "rpgtoolkit~editor", "model": "claude-opus-5-6"}
+{"classes": [], "library": "saleemshafi~nexus-artifact-usage-plugin", "model": "claude-opus-5-6"}
+{"classes": ["BenchmarkRunner", "SoakRunner", "SmokeRunner", "StressRunner", "BenchmarkOptions", "OperationMix", "OperationMixImpl", "AbstractRunner", "FixedQueryOperation", "BenchmarkCommand"], "library": "rvesse~sparql-query-bm", "model": "claude-opus-5-6"}
+{"classes": ["BigCat", "BigCatRemoteClient", "MergeController", "LabelPaintController", "LabelFillController", "SelectionController", "FragmentSegmentAssignment", "ModalGoldenAngleSaturatedARGBStream", "AbstractSaturatedARGBStream", "AnnotationsController"], "library": "saalfeldlab~bigcat", "model": "claude-opus-5-6"}
+{"classes": ["CacheFilter", "NoCacheFilter", "NoETagFilter", "CacheConfigParameter", "Cacheability", "HTTPCacheHeader"], "library": "samaxes~javaee-cache-filter", "model": "claude-opus-5-6"}
+{"classes": ["RingManager", "NetworkManager", "AcceptorRole", "CoordinatorRole", "LearnerRole", "ProposerRole", "TTYNode", "MultiRingLearner", "FutureDecision", "CyclicArray"], "library": "sambenz~URingPaxos", "model": "claude-opus-5-6"}
+{"classes": ["JiraRiver", "JiraRiverPlugin", "JiraRiverModule", "IJiraClient", "JIRA5RestClient", "IJIRAIssueIndexStructureBuilder", "JIRA5RestIssueIndexStructureBuilder", "JIRAProjectIndexer", "JIRAProjectIndexerCoordinator", "ChangedIssuesResults"], "library": "searchisko~elasticsearch-river-jira", "model": "claude-opus-5-6"}
+{"classes": ["MailMessage", "MailMessageImpl", "EmailMessage", "MailConfig", "MailTransporter", "MailUtility", "BaseMailMessage", "VelocityTemplate", "FreeMarkerTemplate", "BaseAttachment"], "library": "seam~mail", "model": "claude-opus-5-6"}
+{"classes": ["InteractionUtil", "AnnotationDefinitions", "ScenarioSimulator", "BPMN2ModelUtil", "FeedbackHandler", "DefaultFeedbackHandler", "ScenarioModelUtil", "ProtocolToBPMN2ProcessModelGenerator"], "library": "savara~savara-core", "model": "claude-opus-5-6"}
+{"classes": [], "library": "secretsharing~secretsharing", "model": "claude-opus-5-6"}
+{"classes": ["SeamRestConfiguration", "ValidationInterceptor", "ValidateRequest", "ResponseTemplate", "TemplatingMessageBodyWriter", "TemplatingProvider", "FreeMarkerProvider", "VelocityProvider", "RestClient", "ExceptionMapping"], "library": "seam~rest", "model": "claude-opus-5-6"}
+{"classes": ["OAuthService", "OAuthServiceBase", "MultiServicesManager", "MultiServicesManagerImpl", "OAuthServiceSettings", "OAuthToken", "SeamSocialExtension", "UserProfile", "TwitterServiceJackson", "LinkedInServiceJackson"], "library": "seam~social", "model": "claude-opus-5-6"}
+{"classes": [], "library": "seratch~taskun", "model": "claude-opus-5-6"}
+{"classes": [], "library": "sing-group~bicycle", "model": "claude-opus-5-6"}
+{"classes": [], "library": "slezier~SimpleFunctionalTest", "model": "claude-opus-5-6"}
+{"classes": [], "library": "soulwing~cas-extension", "model": "claude-opus-5-6"}
+{"classes": ["SimilarImage", "ImagePHash", "DuplicateOperations", "ImageRecord", "FilterRecord", "BadFileRecord", "IgnoreRecord", "RecordSearch", "SimilarImageView", "ImageHashJob"], "library": "seeker~similarImage", "model": "claude-opus-5-6"}
+{"classes": ["SWEHelper", "SWEUtils", "SWEStaxBindings", "AsciiDataParser", "AsciiDataWriter", "BinaryDataParser", "BinaryDataWriter", "DataBlockDouble", "DataBlockMixed", "DataArrayImpl"], "library": "sensiasoft~lib-swe-common", "model": "claude-opus-5-6"}
+{"classes": [], "library": "spookypeanut~Wake-Me-At", "model": "claude-opus-5-6"}
+{"classes": [], "library": "srwaggon~caffeine", "model": "claude-opus-5-6"}
+{"classes": ["JFileChooserPanel", "JFileChooserPanelBuilder", "InputParametersPanel", "InputParameter", "AbstractInputJDialog", "JParallelListsPanel", "CardsPanel", "RadioButtonsPanel", "CenteredJPanel", "VisualizationUtils"], "library": "sing-group~GC4S", "model": "claude-opus-5-6"}
+{"classes": ["MvcModule", "MvcDispatcherServlet", "ModelMap", "ViewPoint", "ViewResolver", "ConversionService", "ExceptionResolver", "MethodInvoker", "ClassScanner"], "library": "sn3d~lime-mvc", "model": "claude-opus-5-6"}
+{"classes": ["SpaceRequest", "SpaceResponse", "SpaceContext", "SpaceEnv", "Credentials", "CredentialsResource", "DataResource", "SchemaResource", "JsonPayload"], "library": "spacedog-io~spacedog-server", "model": "claude-opus-5-6"}
+{"classes": [], "library": "stuarthendren~jdt.spelling", "model": "claude-opus-5-6"}
+{"classes": [], "library": "sunnygleason~st9-proto-service", "model": "claude-opus-5-6"}
+{"classes": ["FacebookBatcher", "Batcher", "Later", "ExperimentalBatcher", "FacebookException", "Param", "GraphRequest", "PagedLater", "FacebookCookie", "QueryRequest"], "library": "stickfigure~batchfb", "model": "claude-opus-5-6"}
+{"classes": ["BaselineInitiator", "EosInitiator", "EosEvent", "EosEventConstants", "EosEventParser", "PTPException", "NameFactory", "DeviceInfo", "Command", "Response"], "library": "stefanofornari~cameraptp", "model": "claude-opus-5-6"}
+{"classes": ["DocumentReader"], "library": "steveliles~dsl4xml", "model": "claude-opus-5-6"}
+{"classes": [], "library": "stephenh~jxls", "model": "claude-opus-5-6"}
+{"classes": [], "library": "t1~message-api", "model": "claude-opus-5-6"}
+{"classes": ["ProtostuffIOUtil", "ProtobufIOUtil", "LinkedBuffer", "RuntimeSchema", "ProtostuffOutput", "ByteArrayInput", "CodedInput", "WriteSession", "JsonIOUtil", "GraphIOUtil"], "library": "svn2github~protostuff", "model": "claude-opus-5-6"}
+{"classes": ["CLI", "CLIException", "CLIHandler", "CLISpecification", "ResourceProvider", "ResourceProviderDefinition", "Isomorphism"], "library": "sviperll~chicory", "model": "claude-opus-5-6"}
+{"classes": [], "library": "teake~simplie", "model": "claude-opus-5-6"}
+{"classes": [], "library": "tdd-elevator-training~tetris", "model": "claude-opus-5-6"}
+{"classes": ["SocketIOServlet", "SocketIOInbound", "SocketIOOutbound", "SocketIOSession", "SocketIOFrame", "SocketIOException", "XHRPollingTransport", "FlashSocketTransport", "HTMLFileTransport", "JSONPPollingTransport"], "library": "tadglines~Socket.IO-Java", "model": "claude-opus-5-6"}
+{"classes": ["RouteMaster", "Routable", "RestRoutable", "Router", "StaticFileServant", "UninitialisedServant", "HttpUtils", "FileHelper", "SimpleLogger", "Handler"], "library": "synapticloop~routemaster", "model": "claude-opus-5-6"}
+{"classes": [], "library": "teerjk~VarSifter", "model": "claude-opus-5-6"}
+{"classes": [], "library": "teneighty~moss", "model": "claude-opus-5-6"}
+{"classes": ["CommunityBridge", "Configuration", "WebApplication", "SQL", "PlayerListener", "Environment", "UserPlayerLinker", "PermissionHandler", "BukkitWrapper", "MinecraftUtilities"], "library": "tainz~CommunityBridge", "model": "claude-opus-5-6"}
+{"classes": ["NeedleRule", "DatabaseRule", "NeedleTestcase", "DatabaseTestcase", "ObjectUnderTest", "InjectionConfiguration", "TransactionHelper", "EasyMockProvider", "MockitoProvider", "ReflectionUtil"], "library": "techatspree~needle", "model": "claude-opus-5-6"}
+{"classes": ["RobojectActivity", "RobojectException", "Container", "InjectView", "InjectLayout", "InjectExtra", "InjectService", "ServicesConnector"], "library": "techatspree~roboject", "model": "claude-opus-5-6"}
+{"classes": [], "library": "terabyte~jgit", "model": "claude-opus-5-6"}
+{"classes": [], "library": "thesmythgroup~DroidCook", "model": "claude-opus-5-6"}
+{"classes": ["RestExpress", "Request", "Response", "RouteBuilder", "ParameterizedRouteBuilder", "RegexRouteBuilder", "RouteDeclaration", "DefaultRequestHandler", "PipelineInitializer", "UrlPattern"], "library": "tfredrich~RestExpress", "model": "claude-opus-5-6"}
+{"classes": [], "library": "thomasletsch~javaee-addon", "model": "claude-opus-5-6"}
+{"classes": [], "library": "timboe~RPSRTS", "model": "claude-opus-5-6"}
+{"classes": ["EcsService", "EcsServiceInstanceService", "EcsServiceInstanceBindingService", "BrokerConfig", "CatalogConfig", "Connection", "BucketAction", "NamespaceAction", "ObjectUserAction", "ServiceInstanceRepository"], "library": "thecodeteam~ecs-cf-service-broker", "model": "claude-opus-5-6"}
+{"classes": ["Datenbasis", "Euro", "Datum", "Haushalt", "EinzelKategorie", "StandardBuchung", "SplitBuchung", "Umbuchung"], "library": "theyellow~jHaushalt", "model": "claude-opus-5-6"}
+{"classes": [], "library": "tom-and-jerry~eyeCam", "model": "claude-opus-5-6"}
+{"classes": ["Dependencies", "DependenciesBuilder", "ShutdownHookRegistry", "GuiceRunner", "TestWith", "SettingsBuilder", "Defaults", "Namespace", "AbstractScope", "ReentrantScope"], "library": "timboudreau~giulius", "model": "claude-opus-5-6"}
+{"classes": [], "library": "torkildr~Trommelyd", "model": "claude-opus-5-6"}
+{"classes": ["Control", "Compiler", "Interpreter", "Processor", "RandomAccessMemory", "MemoryLine", "GUIBrain", "Animator", "SymbolTable", "BinaryInterpreter"], "library": "titokone~titokone", "model": "claude-opus-5-6"}
+{"classes": ["Piecen", "GameTile", "Feature", "Placement", "Atlantis"], "library": "threerings~atlantis", "model": "claude-opus-5-6"}
+{"classes": ["Emulator", "IEmulator", "CompilationUnit", "ICompilationUnit", "ASTNode", "InstructionNode", "DefaultScreen", "DefaultKeyboard", "AddressingMode", "OpCode"], "library": "toby1984~jASM_16", "model": "claude-opus-5-6"}
+{"classes": [], "library": "trajano~GasPrices", "model": "claude-opus-5-6"}
+{"classes": ["NanopubElement", "SentenceElement", "ThingElement", "NanopubPage", "SentencePage", "SearchPage", "TripleStoreAccess", "NanobrowserApplication"], "library": "tkuhn~nanobrowser", "model": "claude-opus-5-6"}
+{"classes": [], "library": "trentrand~KarmaInfinity", "model": "claude-opus-5-6"}
+{"classes": [], "library": "tristanmelton~TimeTraveler", "model": "claude-opus-5-6"}
+{"classes": ["Libbluray", "BDJLoader", "BDJXletContext", "BDJClassLoader", "BDJAppProxy", "BDJAppsDatabase", "BDJActionManager", "BDJSecurityManager", "BDJThreadGroup", "BDRootWindow"], "library": "tourettes~libbluray", "model": "claude-opus-5-6"}
+{"classes": [], "library": "tstein~AndroSS", "model": "claude-opus-5-6"}
+{"classes": [], "library": "tsapree~L9Droid", "model": "claude-opus-5-6"}
+{"classes": [], "library": "tube42~candymem", "model": "claude-opus-5-6"}
+{"classes": [], "library": "turesheim~elibrarium", "model": "claude-opus-5-6"}
+{"classes": ["DynMap", "DynMapFactory", "TypeCast", "StringHelper", "IsoDateUtil", "Reflection", "FileHelper", "Timeframe", "TimeAmount", "TrendrrCache"], "library": "trendrr~java-oss-lib", "model": "claude-opus-5-6"}
+{"classes": [], "library": "unconventionalideas~moosificator", "model": "claude-opus-5-6"}
+{"classes": ["InferenceMain", "InferenceLauncher", "InferenceChecker", "InferenceVisitor", "InferenceAnnotatedTypeFactory", "InferenceTreeAnnotator", "SlotManager", "ConstraintManager", "VariableAnnotator", "DefaultSlotManager"], "library": "typetools~checker-framework-inference", "model": "claude-opus-5-6"}
+{"classes": [], "library": "vaadin~Graph-Explorer", "model": "claude-opus-5-6"}
+{"classes": [], "library": "vackosar~git-obsolete-branch-remover", "model": "claude-opus-5-6"}
+{"classes": ["VisBioFrame", "VisBio", "LogicManager", "VisBioEvent", "OverlayTransform", "OverlayObject", "DataTransform", "DisplayManager", "WindowManager", "StateManager"], "library": "uw-loci~visbio", "model": "claude-opus-5-6"}
+{"classes": [], "library": "versionone~VersionOne.Integration.GitSCM", "model": "claude-opus-5-6"}
+{"classes": ["JCreole", "CreoleScanner", "CreoleParser", "CreoleParseException", "JCreolePrivilege", "InterWikiMapper", "SectionHeading", "Expander", "IOUtil"], "library": "unsaved~jcreole", "model": "claude-opus-5-6"}
+{"classes": ["OzTrackApplication", "OzTrackConfiguration", "PositionFix", "Animal", "Project", "DataFile", "Analysis", "SearchQuery", "ProjectDao", "PositionFixDao"], "library": "uq-eresearch~oztrack", "model": "claude-opus-5-6"}
+{"classes": ["BPMNspector", "SchematronBPMNValidator", "BPMNReferenceValidator", "BPMNReferenceValidatorImpl", "ValidationResult", "Violation", "BPMNProcess", "PreProcessor"], "library": "uniba-dsg~BPMNspector", "model": "claude-opus-5-6"}
+{"classes": ["BpelLint", "ProcessContainer", "NodeHelper", "ValidationResult", "SimpleValidationResult", "ValidationException", "NavigationException", "ComparableNode", "Validator", "SA00001Validator"], "library": "uniba-dsg~BPELlint", "model": "claude-opus-5-6"}
+{"classes": [], "library": "vince-from-nice~osmaxil", "model": "claude-opus-5-6"}
+{"classes": [], "library": "vinsol~sms-scheduler", "model": "claude-opus-5-6"}
+{"classes": ["SegmentView", "SegmentAttributeView", "LanguageQualityIssue", "OcelotSegment", "SegmentService", "XliffService", "ProvenanceConfig", "SegmentVariant", "OkapiXLIFF12Parser", "QuickAddView"], "library": "vistatec~ocelot", "model": "claude-opus-5-6"}
+{"classes": ["PhpVerticleFactory"], "library": "vert-x~mod-lang-php", "model": "claude-opus-5-6"}
+{"classes": ["VictimsConfig", "VictimsException", "VictimsRecord", "VictimsScanner", "VictimsService", "VictimsResultCache", "VictimsDB", "VictimsDBInterface", "VictimsSqlDB", "VictimsSQL"], "library": "victims~victims-lib-java", "model": "claude-opus-5-6"}
+{"classes": ["CpuHandler", "PowerProfiles", "RootHandler", "SettingsStorage", "BatteryHandler"], "library": "vogtp~android-CPU-tuner", "model": "claude-opus-5-6"}
+{"classes": [], "library": "willhou~spotlight", "model": "claude-opus-5-6"}
+{"classes": ["XmlProcessor", "XmlProcessorBuilder", "XmlProcessorBuilderFactory", "XmlProcessorException", "StaxBasedXmlProcessor", "StaxBasedXmlProcessorBuilder", "Parser", "ParseException", "Node", "Attribute"], "library": "voostindie~sprox", "model": "claude-opus-5-6"}
+{"classes": [], "library": "wizardjedi~smpp-test-tools", "model": "claude-opus-5-6"}
+{"classes": [], "library": "wpivotto~vraptor-jasperreport", "model": "claude-opus-5-6"}
+{"classes": [], "library": "wotateam~wota", "model": "claude-opus-5-6"}
+{"classes": [], "library": "whym~RevDiffSearch", "model": "claude-opus-5-6"}
+{"classes": [], "library": "wuetherich~ds-annotation-builder", "model": "claude-opus-5-6"}
+{"classes": ["ConfigRuntimeImpl", "ConfigDescriptor", "ConfigGenerator", "ConfigEntry", "ConfigEntryFactory", "AutoconfigMojo", "SpringExtPlugin", "ConfigWizardLoader", "CLIManager"], "library": "webx~citrus-tool", "model": "claude-opus-5-6"}
+{"classes": ["HeavySpleef", "Game", "GameManager", "SpleefPlayer", "FlagRegistry", "AbstractFlag", "CommandManager", "GameState", "Floor", "I18N"], "library": "xaniox~HeavySpleef", "model": "claude-opus-5-6"}
+{"classes": [], "library": "xwiki-attic~wiki30-2012", "model": "claude-opus-5-6"}
+{"classes": [], "library": "yhcting~feedhive", "model": "claude-opus-5-6"}
+{"classes": [], "library": "yourealwaysbe~teacup", "model": "claude-opus-5-6"}
+{"classes": [], "library": "zourzouvillys~graphql", "model": "claude-opus-5-6"}
+{"classes": ["ETLException", "IProcessContext", "IRecord", "JDBCLoader", "AbstractTransformer", "ProcessChain"], "library": "xwic~etlgine", "model": "claude-opus-5-6"}
+{"classes": ["Units", "UnitUsageDBHelper", "UsageEntry", "HistoryEntry", "ClassificationEntry", "ValueGui"], "library": "xxv~Units", "model": "claude-opus-5-6"}
+{"classes": ["CSharpBuilder", "CSharpPrinter", "SharpenConversion", "SharpenApplication", "SharpenCommandLine", "Configuration", "CSCompilationUnit", "CSTypeDeclaration", "CSVisitor", "NamingStrategy"], "library": "ydanila~sharpen_imazen", "model": "claude-opus-5-6"}

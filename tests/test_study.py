@@ -10,12 +10,13 @@ import sys
 import tempfile
 import unittest
 
-for _d in (("validation", "study1"), ("measurements", "change-cost"), ("measurements", "change-cost-2"), ("validation", "study2")):
+for _d in (("validation", "study1"), ("measurements", "change-cost"), ("measurements", "change-cost-2"), ("validation", "study2"), ("validation", "study2b")):
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), *_d))
 import change_cost  # noqa: E402
 import change_cost2  # noqa: E402
 import study  # noqa: E402
 import study2  # noqa: E402
+import study2b  # noqa: E402
 
 
 def library(rnd, hit_rate, control_rate, hits=12, controls=60):
@@ -223,6 +224,39 @@ class Study2(unittest.TestCase):
                 r = study2.analyse(cases, [json.loads(x) for x in f])
             r["analyzers"] = study2.analyzers_agree(cases, study2.load(os.path.join(study2.HERE, "measures.json"))["values"])
             self.assertEqual(json.loads(json.dumps(r)), study2.load(os.path.join(study2.HERE, "results.json")))
+
+
+class Study2b(unittest.TestCase):
+    """The second try: the same judge, on libraries it does not remember."""
+
+    def made_up(self, right, n=50):
+        cases = [{"id": f"{s[0]}{i}", "part": "maintainers", "stratum": s, "group": f"{s}{i}"} for s in ("split", "merge") for i in range(n)]
+        cases += [{"id": f"N{i}", "part": "neutral", "group": f"n{i}"} for i in range(18)]
+        rnd = random.Random(11)
+        return study2b.analyse(cases, [{"id": c["id"], "good_first": o, "right": right(c, o, rnd)} for c in cases for o in (True, False)])
+
+    def test_who_passes_and_who_does_not(self):
+        def good(c, o, r):
+            return o if c["part"] == "neutral" else r.random() < 0.9
+        self.assertTrue(self.made_up(good)["calibrated"])
+        self.assertFalse(self.made_up(good, n=20)["bars"]["enough libraries"])
+        splitter = self.made_up(lambda c, o, r: o if c["part"] == "neutral" else c["stratum"] == "split")
+        self.assertEqual((splitter["bars"]["split"], splitter["bars"]["merge"], splitter["calibrated"]), (True, False, False))
+        self.assertFalse(self.made_up(lambda c, o, r: o)["bars"]["order"])
+        self.assertFalse(self.made_up(lambda c, o, r: True)["bars"]["neutral edits"])
+
+    def test_the_neutral_edits_keep_all_but_the_layout_or_the_package(self):
+        for kind in ("indent", "package"):
+            a, b = study2b.neutral({"group": "json_b3", "kind": kind})
+            self.assertEqual(len(a), len(b))
+            self.assertNotEqual(a, b)
+            if kind == "indent":
+                self.assertEqual([t.split() for _, t in sorted(a.items())], [t.split() for _, t in sorted(b.items())])
+
+    def test_the_record_follows_from_the_answers(self):
+        if os.path.exists(study2b.p("results.json")):
+            r = study2b.analyse(study2b.load(study2b.p("cases.json"))["cases"], study2b.lines("judgments.jsonl"))
+            self.assertEqual(json.loads(json.dumps(r)), study2b.load(study2b.p("results.json")))
 
 
 if __name__ == "__main__":
