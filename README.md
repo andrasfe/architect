@@ -103,17 +103,18 @@ that can start sub-agents. Nothing is installed: run `python3 -m architect` from
 python3 -m architect peel RUN init --src MODULE/src/main/java --tests MODULE/src/test/java \
         --lib JARS/needed-by-the-code.jar ... --test-lib JARS/junit-4.13.2.jar --test-lib JARS/hamcrest-core-1.3.jar [--depth N]
 python3 -m architect peel RUN next --json      # names the agents to spawn and the exact line for each
-python3 -m architect peel RUN submit --json    # reads their answers and decides; then `next` again, until `done`
-python3 -m architect peel RUN status           # where it is, and the directory of the tree so far
+python3 -m architect peel RUN submit --model NAME --json    # reads their answers and decides; then `next` again, until `done`
+python3 -m architect peel RUN status           # where it is
+python3 -m architect peel RUN out NEW-DIR      # the re-designed sources
 ```
 
-`RUN` is a new directory outside your repository; architect never writes into your repository. When `next` says `done`, `status` names the directory that holds the
-re-designed sources: copy them over your module yourself, and run your own build. What is left after that: the analyzers' findings (the goal is at most a quarter of the
-original's; `status` shows both numbers) are a clean-up in small steps, and evidence that the result is better than the original is the strict verdict, both with
-`architect gradual` ([`skills/architect-gradual/SKILL.md`](skills/architect-gradual/SKILL.md)).
+`RUN` is a new directory outside your repository; architect never writes into your repository. When `next` says `done`, `out` writes the
+re-designed sources to a new directory: put them in place of your module's and run your own build. The run starts by rewriting the original in the agents' own hand and ends by comparing
+the result with that, under two controls; `status` shows the verdict and whatever keeps it from counting. What is left after that is a clean-up of the analyzers' findings
+(the goal is at most a quarter of the original's; `status` shows both numbers), for now with `architect gradual` ([`skills/architect-gradual/SKILL.md`](skills/architect-gradual/SKILL.md)), which starts Claude Code itself unless `ARCHITECT_AUTHOR` and `ARCHITECT_REVIEWER` name other programs.
 
 **Limits today:** one module at a time; a layer of more than 25 files that refer to each other in a circle is opened as one piece, larger than anything tested; the reviewers'
-majority decides the flow and is no evidence of a better design; the model that answers is whichever your agent spawns.
+majority decides the flow and is no evidence of a better design; any model can be spawned, but what the studies here found about judging holds for the one they asked (`claude-opus-5-6`).
 
 ## The worked example
 

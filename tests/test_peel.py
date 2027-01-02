@@ -137,7 +137,7 @@ class Flow(unittest.TestCase):
         put(os.path.join(self.t, "src"), SRC)
         put(os.path.join(self.t, "tests"), TESTS)
         self.d = os.path.join(self.t, "run")
-        r = peel.init(self.d, os.path.join(self.t, "src"), os.path.join(self.t, "tests"), [], [hotspot.fetch(CACHE, x) for x in LIBS])
+        r = peel.init(self.d, os.path.join(self.t, "src"), os.path.join(self.t, "tests"), [], [hotspot.fetch(CACHE, x) for x in LIBS], hand=False)
         self.assertEqual(r["layers"], [1, 1, 1])
 
     def asks(self):
@@ -227,6 +227,66 @@ class Flow(unittest.TestCase):
         with open(os.path.join(self.d, "peel", "log.jsonl")) as f:
             kinds = [json.loads(x)["kind"] for x in f]
         self.assertEqual(kinds[:4], ["init", "understand", "design", "design"])
+
+    def start(self, name):
+        self.d = os.path.join(self.t, name)
+        peel.init(self.d, os.path.join(self.t, "src"), os.path.join(self.t, "tests"), [], [hotspot.fetch(CACHE, x) for x in LIBS], depth=1)
+
+    def rewrite(self, edit):
+        """Every author of this round applies `edit` to its files."""
+        pending = self.asks()
+        self.assertEqual(pending["stage"], "hand")
+        for a in pending["asks"]:
+            src = os.path.join(a["dir"], "work", "src")
+            put(src, {f: edit(t) for f, t in gradual.tree(src).items()})
+            self.answer(a)
+        return peel.submit(peel.Peel(self.d), "some-model")
+
+    def judged(self, name):
+        """The final comparison, by judges who name the side `name(pair)` says is right, or waver."""
+        pending = self.asks()
+        self.assertEqual(pending["stage"], "verdict")
+        for a in pending["asks"]:
+            right = name(a["pair"])
+            self.answer(a, better="one" if right is None or right == a["good_first"] else "two", margin="slight" if right is None else "clear", knows_later=False, why="x")
+        return pending, peel.submit(peel.Peel(self.d), "some-model")
+
+    OWN = staticmethod(lambda t: "\n".join(x + " // " + str(i) if x.strip().endswith((";", "{")) else x for i, x in enumerate(t.split("\n"))))
+
+    def test_one_hand_first_and_a_verdict_last_by_any_model(self):
+        self.start("whole")
+        r = self.rewrite(lambda t: t.replace("public int cost()", "public long cost()"))      # a declaration changed: sent back
+        self.assertEqual((r["same_hand"], list(r["sent_back"])), (False, ["0"]))
+        self.assertIn("structure", r["sent_back"]["0"])
+        r = self.rewrite(self.OWN)
+        self.assertEqual((r["same_hand"], r["model"]), (True, "some-model"), r)
+        p = peel.Peel(self.d)
+        base = p.s["base"]
+        self.assertEqual((p.s["stage"], p.s["current"]), ("understand", base))
+        self.assertTrue(self.read()["passed"])
+        self.assertEqual(self.design(lambda fs: dict(fs, **{"shop/Basket.java": fs["shop/Basket.java"].replace("sum", "all")}))["problems"], [])
+        yes = {"accept": True, "objections": [], "direction": "continue"}
+        self.assertEqual(self.review([yes, yes, yes])["decision"], "accept")
+        pending, r = self.judged(lambda pair: {"design": True, "planted": True, "neutral": None}[pair])
+        self.assertEqual(sorted({a["pair"] for a in pending["asks"]})[0], "design")
+        self.assertEqual((r["verdict"], r["same_hand"], r["model"]), ("better", True, "some-model"))
+        self.assertEqual(r["valid"], bool(pending["neutral"] and pending["planted"]))           # a control that could not be made does not count as passed
+        p = peel.Peel(self.d)
+        self.assertEqual(peel.next_step(p)["step"], "done")
+        out = os.path.join(self.t, "out")
+        self.assertTrue(peel.out(p, out)["finished"])
+        self.assertEqual(gradual.tree(out), p.current())
+        with self.assertRaises(peel.Refused):
+            peel.out(p, out)
+
+    def test_a_hand_that_fails_twice_leaves_the_original(self):
+        self.start("nohand")
+        first = peel.Peel(self.d).s["current"]
+        self.rewrite(lambda t: t)
+        r = self.rewrite(lambda t: t)
+        self.assertIn("hardly anything", r["sent_back"]["0"])
+        p = peel.Peel(self.d)
+        self.assertEqual((p.s["stage"], p.s["current"], p.s["same_hand"]), ("understand", first, False))
 
     def test_a_layer_nobody_understands_is_left_as_it_is(self):
         self.assertFalse(self.read(good=False)["passed"])

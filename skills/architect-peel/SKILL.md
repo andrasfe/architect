@@ -13,10 +13,11 @@ pass nothing else on. This file works for any coding agent that can start sub-ag
 ```sh
 python3 -m architect peel DIR init --src SRC --tests TESTS [--lib JAR]... --test-lib JUNIT.jar [--depth N]
 python3 -m architect peel DIR next --json
-python3 -m architect peel DIR submit --json
+python3 -m architect peel DIR submit --model NAME --json     # NAME: the model your agents ran on, as you know it
+python3 -m architect peel DIR out NEW-DIRECTORY
 ```
 
-1. `next` answers with a step (`understand`, `design`, `review`) and a list `spawn`. Exit 10 means: spawn. Exit 0 with `done`: finished. Exit 12: stopped; report why.
+1. `next` answers with a step (`hand`, then per layer `understand`, `design`, `review`, and `verdict` at the end) and a list `spawn`. Exit 10 means: spawn. Exit 0 with `done`: finished. Exit 12: stopped; report why.
 2. For every entry of `spawn`, start **one fresh agent** and give it **exactly** the text under `say`. Start the agents of one step together. Wait for all of them.
 3. `submit`. It reads the answers, marks or checks them, and decides. Exit 20: an answer is missing or does not carry its brief's token; spawn that agent again.
 4. `next` again.
@@ -30,8 +31,8 @@ python3 -m architect peel DIR submit --json
 * Do not look for which reviewer is the control, and do not read the exam's answers in `DIR/peel.json`.
 * Do not re-run a review to get another result. A tree gets one review; a new one needs a new design.
 * The majority of the reviewers decides the flow. It is no evidence that the design is better: do not report it as such (`skills/architect-method/SKILL.md`).
-  For evidence, the final tree still needs the strict verdict of `architect gradual` (`skills/architect-gradual/SKILL.md`).
-* Use the model the owner named for the agents. If your tool only takes a family name, say in your report which version answered.
+  Evidence is the `verdict` step, and only if nothing keeps it from counting: report it with every reservation `next` or `status` prints, and never as proven for a model other than the one the studies asked (`claude-opus-5-6`).
+* Any model will do. Use one model for the whole run, so that both sides of the last comparison are in one hand, and name it in every `submit`. If your tool only takes a family name, find out which version answered.
 
 ## What comes back to the designer
 
@@ -41,4 +42,4 @@ find there now and found in the original. `TRIED.md`: designs that were withdraw
 ## When it ends
 
 `done`: every opened layer was designed, or left as it was (three designs not accepted, or readers who failed the exam twice). Report per layer what happened,
-the tree (`status` names it), and that the owner's share of the analyzers' findings is a clean-up still to do if `status` shows more than the goal.
+the verdict with its reservations, the directory `out` wrote, and that the owner's share of the analyzers' findings is a clean-up still to do if `status` shows more than the goal.

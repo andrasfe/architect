@@ -736,6 +736,15 @@ def cmd_gradual(args):
         return _out(args, {"result": "error", "error": str(e)}, f"error: {e}", 1)
 
 
+def peel_verdict(v):
+    """The final comparison of a peel in words, with everything that keeps it from counting."""
+    if not v:
+        return "not asked"
+    but = [t for ok, t in ((v["valid"], "a control came out wrong or was missing, so it does not count"), (v["same_hand"], "the two sides were not written by one hand"),
+                           (v["as_tested"], "larger than what was tested")) if not ok]
+    return (v["verdict"] or "no verdict") + f" (model as reported: {v['model'] or 'not reported'}" + "".join("; " + x for x in but) + ")"
+
+
 def cmd_peel(args):
     """§18.17: peel a source tree layer by layer; the flow is decided here, the driver only spawns the agents each step names."""
     from architect import gradual, peel
@@ -743,25 +752,35 @@ def cmd_peel(args):
         if args.action == "init":
             if not args.src or not args.tests:
                 raise peel.Refused("init needs --src and --tests")
-            r = peel.init(args.dir, args.src, args.tests, args.lib, args.test_lib, args.depth)
+            r = peel.init(args.dir, args.src, args.tests, args.lib, args.test_lib, args.depth, not args.no_hand)
             return _out(args, r, f"started in {args.dir}: {r['files']} source file(s) in {len(r['layers'])} layer(s) from the top down {r['layers']}, "
                         f"{r['passing']} of {r['tests']} test(s) pass on the original; {r['depth']} layer(s) will be opened", 0)
         p = peel.Peel(args.dir)
         if args.action == "status":
             r = peel.status(p)
             return _out(args, r, f"{r['stage']} at layer {r['layer']} of {r['depth']} (round {r['round']}); understood {r['understood']}; left as they are {r['frozen']}; "
-                        f"{r['withdrawn']} design(s) withdrawn; {r['changed']} file(s) differ from the original; findings {r['original']} -> {r['findings']} "
+                        f"{r['withdrawn']} design(s) withdrawn; {r['changed']} file(s) differ from the starting tree{' (the original in the agents\' hand)' if r['same_hand'] else ''}; verdict {peel_verdict(r['verdict'])}; findings {r['original']} -> {r['findings']} "
                         f"(the owner's goal: {r['allowed']}); the tree: {r['tree']}" + (f"; STOPPED: {r['stopped']}" if r["stopped"] else ""), 0)
         if args.action == "next":
             r = peel.next_step(p)
             if r["step"] == "done":
-                return _out(args, r, f"done: every opened layer was designed or left as it is. The tree: {r['tree']}", 0)
+                return _out(args, r, f"done: every opened layer was designed or left as it is. Verdict against the starting tree: {peel_verdict(r['verdict'])}. "
+                            f"The tree: {r['tree']} (`architect peel {args.dir} out NEW-DIRECTORY` writes it out)", 0)
             if r["step"] == "stopped":
                 return _out(args, r, f"stopped: {r['why']}", 12)
             return _out(args, r, f"{r['step']} at layer {r['layer']} of {r['of']}: spawn {len(r['spawn'])} fresh agent(s), each with exactly its line, then `architect peel {args.dir} submit`:\n"
                         + "\n".join(f"  [{x['role']}] {x['say']}" for x in r["spawn"]), 10)
-        r = peel.submit(p)
-        text = {"understand": lambda: f"the reader's mark is {r['mark']} on {r['faults']} fault(s) (naming nothing would score {r['naming nothing']}): "
+        if args.action == "out":
+            if not args.target:
+                raise peel.Refused("out needs a directory: architect peel DIR out NEW-DIRECTORY")
+            r = peel.out(p, args.target)
+            return _out(args, r, f"{r['files']} file(s) written to {r['out']} ({len(r['added'])} new, {len(r['removed'])} gone)"
+                        + ("" if r["finished"] else "; the run is NOT finished: this is the last accepted state"), 0)
+        r = peel.submit(p, args.model)
+        text = {"hand": lambda: f"{r['rewritten']} of {r['parts']} part(s) rewritten" + ("; every later tree is compared with this one" if r["same_hand"] else
+                                  "; sent back: " + "; ".join(f"part {int(i) + 1}: {w}" for i, w in r["sent_back"].items()) + "; ".join(r.get("problems", []))),
+                "verdict": lambda: "the tree against the one it started from: " + peel_verdict(r),
+                "understand": lambda: f"the reader's mark is {r['mark']} on {r['faults']} fault(s) (naming nothing would score {r['naming nothing']}): "
                                       + ("understood" if r["passed"] else "not understood" + (", and the layer is left as it is" if r.get("frozen") else "")),
                 "design": lambda: "the design goes to review" if not r["problems"] else "the design was refused before any review:\n" + "\n".join(r["problems"])
                                   + ("\nthe layer is left as it was" if r.get("gave_up") else ""),
@@ -950,7 +969,10 @@ def main(argv=None):
     s = sub.add_parser("peel", help="§18.17: peel a source tree layer by layer (understand, design, review); the flow is decided here and "
                        "the driving agent spawns the agents each step names: no model is started by architect")
     s.add_argument("dir")
-    s.add_argument("action", choices=["init", "next", "submit", "status"])
+    s.add_argument("action", choices=["init", "next", "submit", "status", "out"])
+    s.add_argument("target", nargs="?", help="out: the new directory the sources are written to")
+    s.add_argument("--model", help="submit: the model the spawned agents ran on, as you know it (for the record; architect cannot check it)")
+    s.add_argument("--no-hand", action="store_true", help="init: do not rewrite the original in the agents' hand first (the final verdict then does not count)")
     s.add_argument("--src", help="init: the original's sources")
     s.add_argument("--tests", help="init: the original's test sources (JUnit 3 or 4)")
     s.add_argument("--lib", action="append", default=[], help="init: a jar the sources need (repeatable)")

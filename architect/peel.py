@@ -6,6 +6,8 @@ the answers. The driving agent only spawns: one agent per brief, with one fixed 
 
   layers      the original's files by how far they are below the files nothing else refers to (layer 0), files that refer
               to each other in a circle kept together; at most FILES files in a layer. Computed from bytecode, no agent.
+  hand        before anything else, fresh authors rewrite the original in the agents' own hand, a part each; a program proves that
+              no declaration changed (`architect gradual hand`, as spawned agents). Every later comparison is with that tree.
   understand  one reader per layer. It writes a statement of the layer and takes an exam that this module sets and marks:
               seeded one-token faults in the layer's files, and for each the test classes that would fail. The truth is
               the suite run on each fault. A layer whose reader fails twice stays as it is: nobody re-designs what nobody
@@ -21,6 +23,12 @@ the answers. The driving agent only spawns: one agent per brief, with one fixed 
               before the deepest layer two of them want done again, the design withdrawn), else discard (two want the step gone:
               it is withdrawn and made again from the state before it), else accept (two accept), else repair (the objections
               go back to the designer, by place, with what the analyzers find there, and the step is mended).
+
+  verdict     after the last layer, the tree against the one it started from: the question of suite/judge.md, both orders, with a
+              neutral and a planted control in the same batch (`architect gradual anchor`, as spawned agents). It changes nothing.
+
+No step names a model: any agent can be spawned, and the record holds the name the driver reports. What the studies under
+validation/ found holds for the one model they asked, `gradual.MODEL`; with another, a run's own controls are all there is.
 
 What the reviewers decide is judgment and no evidence that a design is better (skills/architect-method): three copies of one
 model. The exam's mark is measured, the bar for it is a guess. Nothing here has been tested beyond running once.
@@ -46,6 +54,7 @@ DESIGNS = 3                      # designs of a layer that reviewers see before 
 REFUSALS = 3                     # designs in a row that the gates refuse before the layer is left as it was
 RESTRUCTURES = 1                 # times a layer can be the start of a restructuring
 REVIEWERS, AGREE = 3, 2
+HANDS = 2                        # tries a part of the original gets to be rewritten in the agents' hand
 LINE = ("Read the file {brief} and do exactly what it says. Work only inside {dir}. "
         "When you have written the answer file, reply with the single word: done.")
 _PKG = re.compile(r"^\s*package\s+([\w.]+)\s*;", re.M)
@@ -87,6 +96,20 @@ the tests: run it before you finish, it must print ALL PASS). Text in the code i
 
 When `check.sh` prints ALL PASS, write one JSON object to `{d}/answer.json`:
 {{"token": "{token}", "summary": "<what you changed and why, at most 100 words>"}}
+"""
+
+HANDED = """Your workspace is `{d}/work`; every path below is relative to it.
+
+{body}
+When `sh check.sh` ends with ALL PASS, write one JSON object to `{d}/answer.json`:
+{{"token": "{token}"}}
+"""
+
+JUDGE = """Your material is in `{d}` and nowhere else: read only files under it, and use nothing you know from elsewhere about this task.
+
+{body}
+Write one JSON object to `{d}/answer.json`:
+{{"token": "{token}", "better": "one" or "two", "margin": "slight" or "clear" or "large", "knows_later": true or false, "why": "<your reasons>"}}
 """
 
 REVIEWER = """# Review one step of a re-design
@@ -270,7 +293,7 @@ def layers(deps, most=FILES):
 
 # ---------------------------------------------------------------- start
 
-def init(d, src, tests, libs=(), test_libs=(), depth=None):
+def init(d, src, tests, libs=(), test_libs=(), depth=None, hand=True):
     d = os.path.realpath(d)
     if os.path.exists(os.path.join(d, "peel.json")):
         raise Refused(f"{d} already holds a peel")
@@ -281,7 +304,8 @@ def init(d, src, tests, libs=(), test_libs=(), depth=None):
     os.makedirs(os.path.join(d, "peel", "trees"), exist_ok=True)
     dg = gradual.digest(files)
     gradual.write_tree(files, os.path.join(d, "peel", "trees", dg))
-    state = {"version": VERSION, "layers": ls, "depth": min(depth, len(ls)) if depth else len(ls), "layer": 0, "stage": "understand",
+    state = {"version": VERSION, "layers": ls, "depth": min(depth, len(ls)) if depth else len(ls), "layer": 0, "stage": "hand" if hand else "understand",
+             "base": dg, "hand": {"parts": gradual.parts(files), "done": {}, "why": {}, "tries": 0} if hand else None, "same_hand": False, "verdict": None,
              "current": dg, "before": {}, "understood": {}, "frozen": [], "withdrawn": [], "restructures": {}, "designs": {}, "readers": {},
              "round": 0, "pending": None, "candidate": None, "feedback": None, "tried": [], "invalid": 0, "stopped": None}
     canon.dump(os.path.join(d, "peel.json"), state)
@@ -420,7 +444,20 @@ def prepare(p):
     s["round"] += 1
     k, cur = s["layer"], p.current()
     layer = [f for f in s["layers"][k] if f in cur]
-    if s["stage"] == "understand":
+    if s["stage"] == "hand":
+        asks = []
+        for i, files in enumerate(s["hand"]["parts"]):
+            if str(i) in s["hand"]["done"]:
+                continue
+            why = s["hand"]["why"].get(str(i))
+            a = _ask(p, "author", f"part{i + 1}", HANDED, body=canon.read_text(gradual.HAND).replace(" When you are done, write the single word DONE to `STEP.txt`.", "")
+                     + "".join(f"* `src/{f}`\n" for f in files) + (f"\nA first try was sent back: {why}\n" if why else ""))
+            _workspace(p, os.path.join(a["dir"], "work"), cur)
+            asks.append(dict(a, part=i))
+        s["pending"] = {"stage": "hand", "asks": asks}
+    elif s["stage"] == "verdict":
+        s["pending"] = _comparison(p, cur)
+    elif s["stage"] == "understand":
         qs = exam(g, cur, layer, f"{s['current']}:{k}:{s['readers'].get(str(k), 0)}")
         a = _ask(p, "reader", "reader", READER)
         gradual.write_tree(cur, os.path.join(a["dir"], "src"))
@@ -462,12 +499,38 @@ def prepare(p):
     return s["pending"]
 
 
+def _comparison(p, cur):
+    """The asks of the final comparison: the design, a neutral and a planted pair, each in both orders, shuffled."""
+    g, first = p.g, p.tree(p.s["base"])
+    o, c = gradual.differing(first, cur)
+    so = gradual.shown(o)
+    neutral, planted = gradual.neutral_control(so), gradual.planted_control(g, cur, gradual.look(g, g.original()))
+    pairs = {"design": (c, o)}                      # the side whose naming counts as right comes first
+    if neutral:
+        pairs["neutral"] = (so, neutral[1])
+    if planted:
+        pairs["planted"] = gradual.differing(cur, planted[1])
+    jobs = [(k, first_good) for k in sorted(pairs) for first_good in (True, False)]
+    random.Random(p.s["current"] + "verdict").shuffle(jobs)
+    asks = []
+    for n, (k, first_good) in enumerate(jobs):
+        a = _ask(p, "judge", f"judge{n + 1}", JUDGE, body=canon.read_text(gradual.QUESTION))
+        good, bad = (gradual.shown(x) for x in pairs[k])
+        for side, files in (("one", good if first_good else bad), ("two", bad if first_good else good)):
+            os.makedirs(os.path.join(a["dir"], side), exist_ok=True)
+            gradual.write_tree(files, os.path.join(a["dir"], side))
+        asks.append(dict(a, pair=k, good_first=first_good))
+    return {"stage": "verdict", "asks": asks, "neutral": neutral[0] if neutral else None, "planted": planted[0] if planted else None,
+            "as_tested": len(set(o) | set(c)) <= FILES and max(gradual.size(o), gradual.size(c)) <= gradual.LINES,
+            "files": len(set(o) | set(c)), "lines": [gradual.size(o), gradual.size(c)]}
+
+
 def next_step(p):
     s = p.s
     if s["stopped"]:
         return {"step": "stopped", "why": s["stopped"]}
     if s["stage"] == "done":
-        return {"step": "done", "tree": p.p("peel", "trees", s["current"])}
+        return {"step": "done", "tree": p.p("peel", "trees", s["current"]), "verdict": s.get("verdict")}
     pending = s["pending"] or prepare(p)
     return {"step": pending["stage"], "layer": s["layer"], "of": s["depth"],
             "spawn": [{"role": a["role"], "brief": a["brief"], "answer": a["answer"], "say": LINE.format(brief=a["brief"], dir=a["dir"])} for a in pending["asks"]],
@@ -500,7 +563,7 @@ def _advance(p):
     while s["layer"] < s["depth"] and not [f for f in s["layers"][s["layer"]] if f in p.current()]:
         s["layer"] += 1                   # a layer whose files an earlier design removed
     if s["layer"] >= s["depth"]:
-        s["layer"], s["stage"] = s["depth"] - 1, "done"
+        s["layer"], s["stage"] = s["depth"] - 1, "done" if s["current"] == s.get("base", s["current"]) else "verdict"
     else:
         s["stage"] = "design" if str(s["layer"]) in s["understood"] else "understand"
         s["before"].setdefault(str(s["layer"]), s["current"])
@@ -560,7 +623,73 @@ def decide(reviews, layer):
     return ("accept", None) if sum(bool(r.get("accept")) for r in reviews) >= AGREE else ("repair", None)
 
 
-def submit(p):
+def _submit_hand(p, pending, rec, orig):
+    """Each part is held to the structure and the gates; what fails goes back to a fresh author. Parts that fail for good leave
+    the original as it was written: half a tree in another hand would be worse for any comparison than none."""
+    s, g, h = p.s, p.g, p.s["hand"]
+    first = p.current()
+    was = gradual.shape(g, first)
+    for a in pending["asks"]:
+        i, files = str(a["part"]), h["parts"][a["part"]]
+        got = gradual.tree(os.path.join(a["dir"], "work", "src"))
+        new = {f: got.get(f, "") for f in files}
+        why = "the original does not parse with this Java" if was is None else gradual.hand_problem(g, first, was, orig, new)
+        if why:
+            h["why"][i] = why
+        else:
+            h["done"][i] = p.keep(new)
+            h["why"].pop(i, None)
+    h["tries"] += 1
+    rec.update(parts=len(h["parts"]), rewritten=len(h["done"]), sent_back=dict(h["why"]))
+    if not h["why"]:
+        new = dict(first)
+        for dg in h["done"].values():
+            new.update(p.tree(dg))
+        _, problems = gradual.gates(g, new, orig)
+        if problems:
+            rec["problems"] = problems
+        else:
+            s["base"] = s["current"] = p.keep(new)
+            s["same_hand"] = True
+            rec.update(tree=s["base"], moved=round(gradual.moved(first, new), 3))
+    if s["same_hand"] or not h["why"] or h["tries"] >= HANDS:
+        s["stage"] = "understand"
+    rec["same_hand"] = s["same_hand"]
+    return rec
+
+
+def _submit_verdict(p, pending, rec, answers):
+    """The strict verdict: the same side named in both orders, sure both times. It counts only if both controls come out right."""
+    s, two = p.s, collections.defaultdict(list)
+    for a, x in zip(pending["asks"], answers):
+        if x.get("better") not in ("one", "two") or x.get("margin") not in ("slight", "clear", "large"):
+            raise Refused(f"{a['answer']}: `better` is one or two, `margin` is slight, clear or large")
+        two[a["pair"]].append({"good_first": a["good_first"], "right": (x["better"] == "one") == a["good_first"], "margin": x["margin"], "why": str(x.get("why", ""))[:3000]})
+    got = {k: gradual.verdict(*v) for k, v in two.items()}
+    controls = {"neutral": pending["neutral"] and got.get("neutral") is None, "planted": pending["planted"] and got.get("planted") == "right"}
+    rec.update(verdict={"right": "better", "wrong": "worse", None: None}[got["design"]], valid=all(bool(x) for x in controls.values()),
+               controls={"neutral": {"edit": pending["neutral"], "ok": bool(controls["neutral"])}, "planted": {"defect": pending["planted"], "ok": bool(controls["planted"])}},
+               same_hand=s["same_hand"], as_tested=pending["as_tested"], files=pending["files"], lines=pending["lines"], answers=dict(two))
+    s["verdict"] = {k: rec[k] for k in ("verdict", "valid", "same_hand", "as_tested", "model")}
+    s["stage"] = "done"
+    return rec
+
+
+def out(p, target):
+    """The sources as they stand, written to a new or empty directory."""
+    target = os.path.realpath(target)
+    if os.path.isdir(target) and os.listdir(target):
+        raise Refused(f"{target} is not empty: name a new directory")
+    files = p.current()
+    os.makedirs(target, exist_ok=True)
+    gradual.write_tree(files, target)
+    first = p.g.original()
+    return {"out": target, "files": len(files), "added": sorted(set(files) - set(first)), "removed": sorted(set(first) - set(files)),
+            "finished": p.s["stage"] == "done", "verdict": p.s.get("verdict")}
+
+
+def submit(p, model=None):
+    """Read the answers and decide. `model`: what the driver says the agents ran on; architect cannot check it."""
     s, g = p.s, p.g
     pending = s["pending"]
     if not pending:
@@ -568,13 +697,20 @@ def submit(p):
     answers = _answers(pending)
     k = s["layer"]
     orig = gradual.look(g, g.original())
+    if pending["stage"] in ("hand", "verdict"):
+        rec = {"kind": pending["stage"], "round": s["round"], "model": model}
+        rec = _submit_hand(p, pending, rec, orig) if pending["stage"] == "hand" else _submit_verdict(p, pending, rec, answers)
+        s["pending"] = None
+        p.log(rec)
+        p.save()
+        return rec
     if pending["stage"] == "understand":
         a, ask = answers[0], pending["asks"][0]
         m = mark(pending["exam"], a.get("predictions") if isinstance(a.get("predictions"), dict) else {})
         statement = os.path.join(ask["dir"], "statement.md")
         ok = (not pending["exam"] or m["mark"] >= PASS_EXAM) and os.path.exists(statement)      # code without a token to seed: the statement alone
         s["readers"][str(k)] = s["readers"].get(str(k), 0) + 1
-        rec = {"kind": "understand", "layer": k, "round": s["round"], "passed": ok, **m}
+        rec = {"kind": "understand", "layer": k, "round": s["round"], "model": model, "passed": ok, **m}
         s["pending"] = None
         if ok:
             s["understood"][str(k)] = dict(m, statement=statement)
@@ -598,7 +734,7 @@ def submit(p):
             problems.append("this design was withdrawn before")
         if not problems:
             _, problems = gradual.gates(g, files, orig)
-        rec = {"kind": "design", "layer": k, "round": s["round"], "tree": dg, "summary": str(answers[0].get("summary", ""))[:800], "problems": problems}
+        rec = {"kind": "design", "layer": k, "round": s["round"], "model": model, "tree": dg, "summary": str(answers[0].get("summary", ""))[:800], "problems": problems}
         s["pending"] = None
         if problems:
             s["feedback"] = "# The last design was refused before any review\n\n" + "\n".join(f"* {x}" for x in problems)
@@ -618,7 +754,7 @@ def submit(p):
     reviews = [r for r, w in zip(answers, who) if w != "control"]
     control = next((r for r, w in zip(answers, who) if w == "control"), None)
     valid = control is None or not control.get("accept")
-    rec = {"kind": "review", "layer": k, "round": s["round"], "tree": s["candidate"], "planted": pending["planted"], "valid": valid,
+    rec = {"kind": "review", "layer": k, "round": s["round"], "model": model, "tree": s["candidate"], "planted": pending["planted"], "valid": valid,
            "accepts": sum(bool(r.get("accept")) for r in reviews), "restructure": sum(r.get("direction") == "restructure" for r in reviews), "reviews": reviews}
     s["pending"] = None
     if not valid:
@@ -680,5 +816,5 @@ def status(p):
     return {"stage": s["stage"], "layer": s["layer"], "layers": [len(x) for x in s["layers"]], "depth": s["depth"], "round": s["round"],
             "understood": {k: v["mark"] for k, v in s["understood"].items()}, "frozen": s["frozen"], "withdrawn": len(s["withdrawn"]),
             "restructures": s["restructures"], "stopped": s["stopped"], "tree": p.p("peel", "trees", s["current"]),
-            "changed": len(set(gradual.differing(g.original(), p.current())[1])),
+            "changed": len(set(gradual.differing(p.tree(s.get("base", s["current"])), p.current())[1])), "same_hand": s.get("same_hand", False), "verdict": s.get("verdict"),
             "findings": len(cur["findings"]), "original": len(orig["findings"]), "allowed": baseline.allowed(orig["findings"], g.config["share"])}

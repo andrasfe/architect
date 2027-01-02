@@ -135,7 +135,7 @@ question or rule: they are the ones that were tested.
 ## Re-designing top-down, layer by layer, with you spawning the agents
 
 `python3 -m architect peel DIR ...` (DESIGN.md §18.17, [`skills/architect-peel/SKILL.md`](skills/architect-peel/SKILL.md)). architect computes the layers, and for every step
-writes the briefs and names the agents to spawn: a reader who has to pass an exam on the layer, a designer, three reviewers and a control. You spawn one fresh agent per brief with
+writes the briefs and names the agents to spawn: first authors who rewrite the original in your hand, then per layer a reader who has to pass an exam, a designer, three reviewers and a control, and judges at the end. You spawn one fresh agent per brief with
 exactly the line `next` gives, then `submit`; architect decides by majority (accept, repair, discard the step, or restructure from an earlier layer). Never write a brief or an answer,
 and tell the agents nothing else.
 

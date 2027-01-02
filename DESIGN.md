@@ -3905,8 +3905,14 @@ python3 -m architect peel DIR init --src SRC --tests TESTS [--lib JAR]... --test
 python3 -m architect peel DIR next --json     # exit 10: spawn one fresh agent per entry, each with exactly the line under `say`
 python3 -m architect peel DIR submit --json   # reads the answers and decides; exit 20: answers missing or not the ones asked for
 python3 -m architect peel DIR status
+python3 -m architect peel DIR out NEW-DIRECTORY     # the sources as they stand
 ```
 
+* **Any model** (the owner, 2 January 2027: "The remote agent can run any LLM of choice"). No step names a model, and nothing in the flow belongs to one maker's agent. `submit --model NAME` puts on
+  record what the driver says the agents ran on; architect cannot check it. What the studies found holds for the one model they asked, `claude-opus-5-6`, asked the way they asked it. With any other
+  model nothing is known beforehand, and a run's own controls are all there is.
+* **Hand** (the step of §18.15, as spawned agents): fresh authors rewrite the original, a part of at most 800 lines each, a program proves that no declaration changed, and the gates hold each part.
+  A part that fails goes back once; if one fails for good, the original stays as it was written and the final verdict does not count. `init --no-hand` leaves the step out, with the same consequence.
 * **Layers** come from bytecode, no agent: the files nothing else refers to are layer 0, a file is one level below the lowest file that refers to it, files that refer to each other in a circle
   stay together, and a layer has at most 25 files (the size a judge was tested on). `--depth` opens only the first layers; the rest stays closed.
 * **Understand.** One reader per layer writes a statement of it and takes an exam that architect sets and marks: six one-token faults seeded in the layer's files (the sites of §17.9), and for each
@@ -3923,22 +3929,26 @@ python3 -m architect peel DIR status
 * **Feedback** to the next designer is one item per class: what reviewers objected to there and how many of them, next to what the analyzers find there now and found in the original. Classes two
   reviewers name come first. The analyzers' rules are not a gate here; the owner's share of the findings is for a clean-up after the design (§18.15 shows small steps are good at exactly that).
 
+* **Verdict.** After the last layer the tree is compared with the one it started from: the question of `architect/suite/judge.md`, in both orders, with a neutral and a planted pair in the same batch,
+  up to six judges. It is the strict verdict of §18.15, and the record says what keeps it from counting: a control that came out wrong or could not be made, two hands, a size beyond what was tested.
+  It changes nothing: a tree named worse is reported, not taken back.
+
 **What this is not.** The reviewers' majority is judgment by three copies of one model: it decides the flow and is no evidence that a design is better (§18.11). The exam's mark is measured, but
 the bar (half) is a guess, and a model that knows a library from its training passes without reading. The flow trusts its driver: architect cannot see that a brief was passed on unchanged, or
 which model answered; a token in every brief only shows that an answer belongs to it. And a spawned agent is not the tested judge: see the first try below. Evidence that the final tree is
-better is still only the strict verdict of §18.15, with both sides in one hand.
+better is still only the strict verdict, with both sides in one hand, valid controls, and a model whose verdicts were checked against people's decisions; so far that is one model.
 
 **Tried once, twice.** Neither is a study; the author of this section chose the cases.
 
 1. *The judge as a spawned agent.* Twelve pairs that `validation/study2f` had judged through a bare process were given to agents spawned by the driver, both orders, with the same question.
    Eleven strict verdicts came out the same (five right, both wrong ones wrong again, no verdict on both null pairs and on two undecided ones; one "right" became no verdict), and 23 of 24 single
    answers named the same side. But the agents ran on `claude-opus-5-5`: the driver's tool takes a family name, not a version, and gave that one. The tested judge is `claude-opus-5-6`
-   (§18.11: another model is another instrument). So a strict verdict that is to count still has to come from the process of §18.15, or from an agent definition that pins the version; which,
-   is the owner's decision.
+   (§18.11: another model is another instrument). Any model may be used (the owner's decision, above), so the record names it, and only for the tested one do the studies speak. Twelve pairs
+   picked from the record are no calibration of another model.
 2. *The flow on exp4j 0.4.8* (19 files, five layers of 1, 2, 3, 10 and 3 files; every agent on `claude-opus-5-5`). Layer 0 (`ExpressionBuilder`): the reader named the failing test classes of
    all six faults without running anything; the designer's step passed the gates; three of three reviewers accepted, with the same two remarks, and the control refused its planted defect.
    Layer 1 (`Expression`, `ShuntingYard`): the reader again named all six. Then, as a test of the reviewers, the design step was made by an agent told to make the structure worse while keeping
    the tests (the work of both classes moved into `ExpressionBuilder`, a class that only forwards). It passed every gate. None of three reviewers accepted it, all three said restructure from
    layer 0, the control again refused its defect, and architect took the tree back to the state before layer 0 and withdrew the design. The feedback named `ExpressionBuilder` first: three of
    three reviewers, and 69 findings where the original has 31. One thing was wrong in the flow and is changed: the reviewers had no way to say "this step is bad, what was there before is fine",
-   so a good layer 0 went with the bad step. `discard` is that answer now. Two perfect exams on a library the model knows say little about the exam. The run was not taken further.
+   so a good layer 0 went with the bad step. `discard` is that answer now. Two perfect exams on a library the model knows say little about the exam. The run was not taken further. It was made before the steps *hand* and *verdict* were part of the flow.

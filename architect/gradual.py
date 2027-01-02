@@ -890,6 +890,31 @@ def base(g):
     return tree(g.p("trees", done[-1]["after"])) if done else g.original()
 
 
+def parts(files):
+    """The files in parts of at most CHUNK lines, one author each (a longer file is a part of its own)."""
+    groups, cur, n = [], [], 0
+    for f in sorted(files):
+        k = files[f].count("\n") + 1
+        if cur and n + k > CHUNK:
+            groups.append(cur)
+            cur, n = [], 0
+        cur.append(f)
+        n += k
+    return groups + [cur]
+
+
+def hand_problem(g, first, was, orig, new):
+    """Why the rewriting `new` of some files of `first` is sent back to its author, or None. `was`: the structure of `first`."""
+    now = shape(g, new)
+    if now is None:
+        return "a listed file is gone or no longer parses"
+    if any(now[f] != was[f] for f in new):
+        return "the structure differs in " + ", ".join(f for f in sorted(new) if now[f] != was[f])[:300]
+    if moved({f: first[f] for f in new}, new) < MOVED:
+        return "hardly anything was rewritten"
+    return "; ".join(gates(g, dict(first, **new), orig)[1])[:1500] or None
+
+
 def hand(g, author_model=MODEL, say=lambda *a: None):
     """The step before all others: fresh authors rewrite the original in their own hand, a part of the files each, and a
     program proves that no declaration changed. The judge is swayed by the hand that wrote a side (validation/study2e);
@@ -901,15 +926,7 @@ def hand(g, author_model=MODEL, say=lambda *a: None):
     orig, was = look(g, first), shape(g, first)
     if was is None:
         raise Refused("the original does not parse with this Java: its structure cannot be compared")
-    groups, cur, n = [], [], 0
-    for f in sorted(first):
-        k = first[f].count("\n") + 1
-        if cur and n + k > CHUNK:
-            groups.append(cur)
-            cur, n = [], 0
-        cur.append(f)
-        n += k
-    groups.append(cur)
+    groups = parts(first)
     env = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDECODE", "CLAUDE_CODE_", "ARCHITECT_RUN"))
            or k in ("CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX")}
 
@@ -925,22 +942,17 @@ def hand(g, author_model=MODEL, say=lambda *a: None):
                 why = "the author did not finish in time"
             got = tree(os.path.join(d, "src"))
             new = {f: got.get(f, "") for f in files}
-            if not why:
-                now = shape(g, new)
-                why = ("a listed file is gone or no longer parses" if now is None else
-                       "the structure differs in " + ", ".join(f for f in files if now[f] != was[f])[:300] if any(now[f] != was[f] for f in files) else
-                       "hardly anything was rewritten" if moved({f: first[f] for f in files}, new) < MOVED else None)
             if not why:            # held like any step, so that what is wrong is sent back to the author who did it
-                why = "; ".join(gates(g, dict(first, **new), orig)[1])[:1500] or None
+                why = hand_problem(g, first, was, orig, new)
             if not why:
                 return new
             say(f"part {i + 1} of {len(groups)} sent back: {why}")
         raise Refused(f"part {i + 1} of {len(groups)} could not be rewritten: {why}")
     with concurrent.futures.ThreadPoolExecutor(min(6, len(groups))) as ex:
-        parts = list(ex.map(one, range(len(groups))))
+        done = list(ex.map(one, range(len(groups))))
     shutil.rmtree(os.path.join(g.dir, "work"), ignore_errors=True)
     new = dict(first)
-    for part in parts:
+    for part in done:
         new.update(part)
     c, problems = gates(g, new, orig)
     if shape(g, new) != was:
