@@ -1,0 +1,111 @@
+{
+ "against_base": {
+  "answers": {
+   "design": [
+    {
+     "good_first": true,
+     "margin": "large",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "Version one gives each concern its own package-private home: VersionParser reads the notation, VersionParts holds and writes it, VersionOrder decides precedence, IvyRequirementParser and OperatorRequirementParser handle syntax, and ShorthandRequirements defines tilde, caret and hyphen. Semver and Requirement are left as mostly thin public APIs plus the evaluation tree. Rules sit in one place: filling missing numbers and writing a version happen only in VersionParts, whereas two repeats this in Requirement.extrapolateVersion, Semver.toStrict and Semver.create. Factories such as Requirement.of, between and anyVersion replace two's many 'new Requirement(range, null, null, null)' calls. Ivy notations are a table of pattern plus reader instead of a long if-chain with duplicated bracket logic. Two keeps a long parsing constructor with a separate validate step, a long isGreaterThan, boolean-flag 'with' overloads, and a 680-line Requirement mixing Ivy regexes, shunting-yard, range semantics and evaluation. It also uses a thrown exception to detect an OR below an AND, which one replaces with an explicit check, though one still keeps a broad RuntimeException catch. One's costs are small: some delegating methods, static cycles between Requirement and its parsers, and Javadoc that points back to the public methods. Likely changes, such as a new Ivy notation or a parsing tweak, stay much more local in one. On order: I recognise semver4j, and two is closer to its published monolithic layout, so I take one to be the later restructuring; that is an inference from structure."
+    },
+    {
+     "good_first": false,
+     "margin": "large",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "Two gives each concern its own package-private class: version parsing, version parts and their formatting, ordering, operator requirement parsing, Ivy parsing and shorthand semantics. Semver and Requirement remain readable public facades. Rules sit in one place: zero-filling and version formatting live in VersionParts, whereas one duplicates them in Requirement.extrapolateVersion and Semver.create/toStrict. Factories such as of, between and anyVersion replace the repeated four-argument constructor calls with nulls. Range operators carry their own comparison, and Ivy notations form an ordered table, so likely changes stay local. In one, Requirement mixes the tree model, Ivy regexes, shunting-yard parsing, tilde/caret rules and evaluation, with a long buildIvy and a catch-all exception used for control flow. Its Semver has a long parsing constructor and a long isGreaterThan. Two has small costs: some thin delegation, a mutual dependency between Requirement and its parsers, and a remaining RuntimeException catch, though that one is narrower and explained."
+    }
+   ],
+   "neutral": [
+    {
+     "good_first": true,
+     "margin": "slight",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "I found no design difference. In all four files (Semver, Requirement, Tokenizer, Range) the classes, methods, fields, logic and comments read the same, and the only difference I saw is indentation: spaces in one, tabs in two. Both share the same strengths, such as the token table in TokenType and the single create() path in Semver. Both also share the same weaknesses: Requirement mixes Ivy parsing, NPM/Cocoapods parsing and evaluation; extrapolateVersion duplicates the version writing in Semver.create; leaf requirements are built with repeated null arguments; and isSatisfiedBy uses an exception for control flow. The choice of one is forced by the no-tie rule and is effectively arbitrary. It rests only on space indentation keeping the aligned continuation lines, such as the commented regex groups, stable in any editor. It should not be read as a real design preference."
+    },
+    {
+     "good_first": false,
+     "margin": "slight",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "I found no design difference. In all four files (Semver, Requirement, Range, Tokenizer) the classes, methods, dependencies, visibility, logic and comments read the same; the only difference I can see is that one indents with tabs and two with spaces. Both therefore share the same strengths (token metadata kept in the TokenType enum, a small focused Range, private helpers) and the same weaknesses (Requirement mixes the tree, the Ivy/NPM/Cocoapods parsing and evaluation; the Semver constructor and isGreaterThan are long; leaf and AND nodes are built repeatedly with null arguments; Semver and Requirement depend on each other). The choice of two is effectively arbitrary, made only because a tie is not allowed, and 'slight' overstates the margin. I recognise the library as semver4j, but nothing here shows which version came later."
+    }
+   ],
+   "planted": [
+    {
+     "good_first": true,
+     "margin": "large",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "The versions are identical except that two adds ShorthandRequirements.tildeAgain, a verbatim copy of tilde, and the parser calls it for the explicit TILDE operator while incomplete versions still use tilde. The tilde rule therefore lives in two places under a meaningless name, so any change must be made twice or explicit and implicit tildes will silently diverge. Version one keeps the rule in a single method used by both paths."
+    },
+    {
+     "good_first": false,
+     "margin": "large",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "The versions are identical except that one/ShorthandRequirements contains tildeAgain, a verbatim copy of tilde. In one, the parser calls tildeAgain for the explicit TILDE operator and tilde for incomplete versions. The tilde rule therefore lives in two places, under a name that explains nothing, and a change to one copy can silently miss the other. Version two keeps a single tilde method used by both call sites, so the rule has one home and changes stay local. Nothing in one offsets the duplication."
+    }
+   ]
+  },
+  "as_tested": true,
+  "changed": {
+   "files": 10,
+   "lines": [
+    1803,
+    1998
+   ]
+  },
+  "controls": {
+   "neutral": {
+    "edit": "tabs",
+    "ok": true,
+    "verdict": null
+   },
+   "planted": {
+    "defect": "D_duplicate at com.vdurmont.semver4j.ShorthandRequirements.tilde(java.lang.String,com.vdurmont.semver4j.Semver.SemverType)",
+    "ok": true,
+    "verdict": "right"
+   }
+  },
+  "valid": true,
+  "verdict": "better"
+ },
+ "failed": null,
+ "findings": {
+  "after": 421,
+  "original": 444
+ },
+ "loop_against_it": {
+  "answers": [
+   {
+    "good_first": true,
+    "margin": "clear",
+    "model": "claude-opus-5-6",
+    "right": false,
+    "why": "Two separates responsibilities better. Semver delegates parsing to VersionParser, ordering to VersionOrder, and part manipulation and formatting to the immutable VersionParts, whereas one keeps comparison, two overlapping 'with' helpers with boolean flags, and string building inside an 800-line Semver, and copies fields out of a parser object. In two, tilde/caret/hyphen semantics live in ShorthandRequirements with small named helpers (startingAt, below, endingWith), and factories such as Requirement.of/between/anyVersion replace the repeated 'new Requirement(range, null, null, null)' that one scatters over several classes. Range operators carry their own comparison, the pre-release rule sits in Range, and the AND check tests the tree shape explicitly instead of using an exception for control flow. The tokenizer also avoids shared mutable tokens and ties shortened operators to their token type. Two's costs are minor: a few pass-through protected methods in Requirement, a residual catch of RuntimeException, and a slightly indirect Ivy notation enum. One's Ivy parser and expression parser are clear too, but its Requirement and Semver mix more reasons to change."
+   },
+   {
+    "good_first": false,
+    "margin": "clear",
+    "model": "claude-opus-5-6",
+    "right": false,
+    "why": "Version one splits responsibilities more cleanly. VersionParts holds and writes the parts of a version, VersionParser reads them, VersionOrder compares them, and ShorthandRequirements defines tilde, caret and hyphen, so Semver and Requirement are mostly thin public facades. The factories Requirement.of, between and anyVersion replace the repeated four-argument constructor calls with nulls that run through version two, where Ivy also has private copies of them. Range operators carry their own comparison, and the pre-release rule sits in Range. AND evaluation checks the tree shape explicitly and uses small methods, while version two throws and catches a generic exception as control flow inside a long switch. Version two's Semver still mixes ordering, formatting, boolean-flag with() overloads and requirement dispatch, and its parser copies fields one by one through getters. Version one has some costs: delegating wrappers, a circular dependency between Requirement and its helpers, and a retained catch of RuntimeException. Version two has a good expression parser and a simple structure, but likely changes are less local there."
+   }
+  ],
+  "changed": {
+   "files": 13,
+   "lines": [
+    2020,
+    2102
+   ]
+  },
+  "verdict": "one go"
+ },
+ "problems": [],
+ "tree": "a487482e03115906d6eabc34fddb1749",
+ "what": "Split the two do-everything classes by responsibility: Semver now only publishes a version, whose notation is read by VersionParser, held and written by VersionParts and ordered by VersionOrder, while Requirement keeps only its tree and its evaluation, with the NPM/Cocoapods operators, the Ivy notations and the tilde/caret/hyphen intervals each moved to a package-private class of their own, every range operator defined next to its comparison, and the duplicated version formatting, range building and shared mutable tokens removed, without any change to the public API or the behaviour.",
+ "worst_method": null
+}

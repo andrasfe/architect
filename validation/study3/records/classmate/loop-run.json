@@ -1,0 +1,141 @@
+{
+ "events": [
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "due",
+   "n": 2,
+   "what": "[due] Completed the Javadoc of 23 classes with the missing @param and @return descriptions, and declared serialVersionUID in the 12 serializable classes that lacked it, each with the value Java computed for it so far, so that already serialized instances stay readable."
+  },
+  {
+   "made": false,
+   "mode": "due",
+   "why": "the author found nothing worth a step"
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 3,
+   "what": "[design] The annotations that mix-ins hold for a method not found yet, kept until now in two parallel maps that `ResolvedTypeWithMembers.resolveMemberMethods` filled and applied by hand, get one owner (`PendingOverrides`) that collects and applies them, which breaks that method along its three cases: inherit into a known method, hold for a later one, resolve a new one."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "due",
+   "n": 4,
+   "what": "[due] Made the 64 listed parameters final across 25 classes and dropped the meaningless 'public' from the members of the private nested class PendingOverrides and from the constructor of the private nested class AnnotationHandler in ResolvedTypeWithMembers."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "due",
+   "n": 5,
+   "what": "[due] In `Annotations.asArray()` the shared empty array is no longer handed to `toArray` and returned from there: an empty set now returns it explicitly and any other set fills a new array, with the same results as before."
+  },
+  {
+   "made": false,
+   "mode": "due",
+   "why": "the author found nothing worth a step"
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 6,
+   "what": "[design] Moved the choosing of the annotations a member keeps, the applying of those from mix-ins, and the rule for which can be inherited out of the methods of ResolvedTypeWithMembers into its AnnotationHandler, which until now only answered lookups, so that what an AnnotationConfiguration means for a member is decided in one place."
+  },
+  {
+   "anchor": "better",
+   "back_to": null,
+   "valid": true
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "due",
+   "n": 8,
+   "what": "[due] Completed the Javadoc of seven private helpers in ResolvedTypeWithMembers and of ConcurrentTypeCache.readResolve with the missing @param and @return descriptions, which removes all 14 JavadocMethod findings."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "due",
+   "n": 9,
+   "what": "[due] Removed the UseVarargs finding in ResolvedTypeWithMembers: addOwnParameterAnnotations no longer takes the annotation array as a second argument, but reads it from the member it is given."
+  },
+  {
+   "made": false,
+   "mode": "due",
+   "why": "the author found nothing worth a step"
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 10,
+   "what": "[design] Move the inference of a subtype's type parameters (creating the placeholders, matching them against the supertype, reading out what was found) out of TypeResolver into a package-private class SubtypeParameters, so that resolveSubtype only states the steps and TypeResolver is left with resolving types."
+  },
+  {
+   "made": false,
+   "mode": "due",
+   "why": "the author found nothing worth a step"
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 11,
+   "what": "[design] Gave the rule for whether an annotation is included or inherited, which ResolvedTypeWithMembers.AnnotationHandler repeated with its own cache for each of four kinds of member, one home in the new package-private class AnnotationInclusionRule, of which the handler now holds one per kind."
+  },
+  {
+   "made": false,
+   "mode": "due",
+   "why": "the author found nothing worth a step"
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 12,
+   "what": "[design] Moved the merging of instance methods per signature (which declaration is kept, which annotations it inherits, and the mix-in annotations held until their method turns up) out of ResolvedTypeWithMembers into its own package-private class, MemberMethodMerger, so that resolveMemberMethods only walks the hierarchy and filters."
+  },
+  {
+   "anchor": "better",
+   "back_to": null,
+   "valid": true
+  }
+ ],
+ "status": {
+  "accepted": 10,
+  "analyzers_goal_met": false,
+  "anchor": {
+   "as_tested": false,
+   "same_hand": true,
+   "tree": "d4c09a96d46333252f9fc6424b7e83cb",
+   "valid": true,
+   "verdict": "better"
+  },
+  "anchor_is_current": true,
+  "by_findings": 5,
+  "by_verdict": 5,
+  "differs_from_original": true,
+  "findings": {
+   "allowed": 323,
+   "left": 966,
+   "now": 984,
+   "original": 1290,
+   "over": {
+    "checkstyle:MemberName": 10,
+    "pmd:TooManyMethods": 1,
+    "pmd:UseConcurrentHashMap": 7
+   }
+  },
+  "same_hand": true,
+  "steps": 10,
+  "worst_method": {
+   "now": 10,
+   "original": 31
+  }
+ }
+}

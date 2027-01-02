@@ -1,0 +1,151 @@
+{
+ "events": [
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "due",
+   "n": 2,
+   "what": "[due] Completed the Javadoc of the four private lookup and parsing methods in Tokenizer with the missing @param and @return descriptions, including when the lookups return null."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 3,
+   "what": "[design] Built-in functions are now registered once under their own name in a map, replacing the index constants, array slots and name switch in Functions that all had to be kept in step by hand for every function."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "due",
+   "n": 4,
+   "what": "[due] Made the parameters reported by Checkstyle final in Functions.register, ExpressionBuilder.checkOperatorSymbol, the OperatorToken constructor and Tokenizer.isNumeric; the HashMap in Functions stays, because it is filled only during class initialization and never changed afterwards, so a ConcurrentHashMap would gain nothing."
+  },
+  {
+   "made": false,
+   "mode": "due",
+   "why": "the author found nothing worth a step"
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 5,
+   "what": "[design] Break the single long ShuntingYard.convertToRPN method along the steps of the algorithm: each conversion now holds its output and pending tokens as private state, and completing an argument, closing parentheses, finishing and the rule for which operator is applied first each have their own method."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 6,
+   "what": "[design] Break Expression's two long token loops along their steps: evaluate() now only dispatches each token to a method that looks up the variable or applies the operator or function, and validate() is split into its two independent checks (unset variables, operand count), with each token's effect on the stack size stated in one place."
+  },
+  {
+   "anchor": "better",
+   "back_to": null,
+   "valid": true
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "due",
+   "n": 8,
+   "what": "[due] Made the parameters of six private methods in Expression final and documented the parameters and the return value of reportOperandMismatch and stackGrowth."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "due",
+   "n": 9,
+   "what": "[due] Brought Expression back to the method limit of TooManyMethods by folding the single-use guard checkVariableName into setVariable, its only caller; the UseConcurrentHashMap finding in Functions stays, because that map is only filled in the static initializer and never written afterwards."
+  },
+  {
+   "accepted": false,
+   "made": true,
+   "mode": "due",
+   "n": 10,
+   "what": "[due] Replaced the anonymous Callable in Expression.evaluateAsync with a method reference, which removes the extra method that took Expression over PMD's TooManyMethods limit."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 11,
+   "what": "[design] In Tokenizer, the implicit-multiplication rule that was spread over three branches of nextToken is now one decision (isMultiplicationImpliedBefore) taken before a separate readToken step that only reads what is written, so nextToken is the single place that records the last token."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "due",
+   "n": 12,
+   "what": "[due] Made the character parameter final in the six private Tokenizer helper methods that Checkstyle's FinalParameters rule listed."
+  },
+  {
+   "made": false,
+   "mode": "due",
+   "why": "the author found nothing worth a step"
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 13,
+   "what": "[design] The names and values of the builtin constants (pi, π, e, φ), which Expression and ExpressionBuilder each listed on their own, now have one home in a package-private Constants class that both read, so a constant is added or changed in a single place."
+  },
+  {
+   "anchor": "better",
+   "back_to": null,
+   "valid": true
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 15,
+   "what": "[design] Moved the decision what a name or operator symbol stands for (custom before built-in, variable before function, declarations that may be missing) out of Tokenizer into a new package-private SymbolTable, so that Tokenizer only splits characters into tokens."
+  },
+  {
+   "accepted": false,
+   "made": true,
+   "mode": "design",
+   "n": 16,
+   "what": "[design] Moved the static validation of an expression (unset variables, operand and argument counts, and their messages) out of Expression into a new package-private ExpressionValidator, so that Expression is left with its variable values and the evaluation."
+  },
+  {
+   "anchor": "better",
+   "back_to": null,
+   "valid": true
+  }
+ ],
+ "status": {
+  "accepted": 11,
+  "analyzers_goal_met": false,
+  "anchor": {
+   "as_tested": true,
+   "same_hand": true,
+   "tree": "cfcbce80f9db27c65c4cd1ffb89ab906",
+   "valid": true,
+   "verdict": "better"
+  },
+  "anchor_is_current": true,
+  "by_findings": 5,
+  "by_verdict": 6,
+  "differs_from_original": true,
+  "findings": {
+   "allowed": 96,
+   "left": 221,
+   "now": 224,
+   "original": 384,
+   "over": {
+    "pmd:TooManyMethods": 2,
+    "pmd:UseConcurrentHashMap": 1
+   }
+  },
+  "same_hand": true,
+  "steps": 13,
+  "worst_method": {
+   "now": null,
+   "original": 31
+  }
+ }
+}

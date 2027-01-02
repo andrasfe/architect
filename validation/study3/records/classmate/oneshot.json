@@ -1,0 +1,111 @@
+{
+ "against_base": {
+  "answers": {
+   "design": [
+    {
+     "good_first": true,
+     "margin": "clear",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "Version one splits the overloaded ResolvedTypeWithMembers along real responsibilities. AnnotationSelector holds the include/inherit rule and its cache once, where two has four near-identical lazy caches and a duplicated canInherit rule. MemberFactory resolves a single raw member. PendingMethodOverrides replaces two parallel maps. This leaves resolveMemberMethods short and readable, where two has one long, deeply nested method. One also puts other repeated rules in one place: the supertype inclusion and ordering rule in MemberResolver, _fromAll and _arrayOf in TypeResolver, type-parameter description in TypeBindings, list views in TypeArrays, requireKey in the caches, and wrapsSameMember in RawMember. The new helpers are package-private, so likely changes stay local. One has small costs: some thin delegating methods (resolveField and its siblings), a slightly awkward pair of _addOverrides/_addWithSupertypes, an odd exception for an empty hierarchy, and still some parallel mix-in loops. Two is plain and has less indirection, but it repeats the same rules in many places."
+    },
+    {
+     "good_first": false,
+     "margin": "clear",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "Version two splits the overloaded ResolvedTypeWithMembers into parts with one job each. MemberFactory resolves a single raw member, AnnotationSelector holds the caching, inclusion and inheritance rule once, and PendingMethodOverrides holds mix-in annotations until their method turns up. What remains in the class is the hierarchy merging, in short readable methods. In version one the same class repeats the inclusion cache four times, the inherit rule twice, and the parameter-type and annotation loops in several places, and resolveMemberMethods is a long, deeply nested method with two parallel pending maps. Version two also puts smaller rules in one place: supertype inclusion and ordering in MemberResolver, _fromAll and _arrayOf in TypeResolver, wrapsSameMember, requireKey, TypeArrays, and the description of type bindings. The new helpers are package-private or private, so changes stay local. Its costs are minor: some thin protected delegates (resolveField and similar), an AnnotationHandler that is only a holder of four selectors, a somewhat generic TypeArrays helper, and an awkward explicit ArrayIndexOutOfBoundsException kept for compatibility. I recognise the library as java-classmate; version one's AnnotationHandler with its four maps is closer to the structure I know from upstream, so I take version two to be the later one."
+    }
+   ],
+   "neutral": [
+    {
+     "good_first": true,
+     "margin": "slight",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "I found no design difference. In the six file pairs I read in full (Annotations, TypeBindings, TypeResolver, ResolvedTypeWithMembers, RawMember, ResolvedTypeCache), the classes, methods, visibility, dependencies, duplication and comments are the same. Only the indentation differs: spaces in one, tabs in two. For the other eleven pairs I compared only line counts, the total size of the text without indentation, and a short excerpt. All of these match, but I did not read those files line by line. Both versions share the same strengths, such as the clear resolver dispatch and the immutable TypeBindings. They also share the same weaknesses: the long resolveMemberMethods, the repeated mix-in annotation loops, the near-identical inclusion caches in AnnotationHandler, and the repeated lazy map creation in Annotations. The pick is forced and effectively arbitrary. I name one only because space indentation displays the same in every tool, which is not a design merit."
+    },
+    {
+     "good_first": false,
+     "margin": "slight",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "I found no design difference. In all 17 files the two versions have the same classes, methods, dependencies, visibility, logic and comments; the only difference I saw is indentation, tabs in one and four spaces in two. Strengths and weaknesses are therefore shared, for example the long resolveMemberMethods and the repeated annotation-application loops and inclusion caches in ResolvedTypeWithMembers. The pick is forced because no tie is allowed: two's space indentation renders the same in every tool, which is a matter of formatting and not a design advantage. I recognise the library as ClassMate, but nothing here shows which version came later."
+    }
+   ],
+   "planted": [
+    {
+     "good_first": true,
+     "margin": "clear",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "The two versions are identical except that version two adds addParameterAnnotationsAgain, a verbatim copy of addParameterAnnotations (same body and same Javadoc), which createMethod uses while createConstructor uses the original. Version one keeps the parameter-annotation rule in a single private helper shared by both. In version two a change to that rule must be made twice, can silently diverge between constructors and methods, and the name 'Again' wrongly suggests a second pass or a meaningful difference."
+    },
+    {
+     "good_first": false,
+     "margin": "clear",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "The two versions are identical except that version one copies addParameterAnnotations verbatim into addParameterAnnotationsAgain, used only by createMethod. That puts one rule in two places under a name that suggests a difference that does not exist, so a change to parameter annotation handling could be made for constructors and missed for methods. Version two uses a single helper, typed on ResolvedParameterizedMember, for both constructors and methods, so the rule stays in one place and changes stay local."
+    }
+   ]
+  },
+  "as_tested": true,
+  "changed": {
+   "files": 21,
+   "lines": [
+    3318,
+    3363
+   ]
+  },
+  "controls": {
+   "neutral": {
+    "edit": "tabs",
+    "ok": true,
+    "verdict": null
+   },
+   "planted": {
+    "defect": "D_duplicate at com.fasterxml.classmate.MemberFactory.addParameterAnnotations(com.fasterxml.classmate.members.ResolvedParameterizedMember<?>,java.lang.annotation.Annotation[][])",
+    "ok": true,
+    "verdict": "right"
+   }
+  },
+  "valid": true,
+  "verdict": "better"
+ },
+ "failed": null,
+ "findings": {
+  "after": 1257,
+  "original": 1290
+ },
+ "loop_against_it": {
+  "answers": [
+   {
+    "good_first": true,
+    "margin": "slight",
+    "model": "claude-opus-5-6",
+    "right": false,
+    "why": "Two keeps each rule in one place far more consistently. In MemberResolver, `_includeSupertype`, `_directSupertypes` and `_addWithSupertypes` replace three near-identical hierarchy walks and two branches that build the hierarchy. In TypeResolver, `_fromAll` and `_arrayOf` remove repeated loops and array-class tricks. TypeArrays, `TypeBindings.appendDescription`, `_isWanted`, `wrapsSameMember`, `requireKey` and `annotationsForUpdate` do the same for logic that One repeats. MemberFactory cleanly separates resolving a single member from merging the hierarchy, and AnnotationSelector owns both the selection and the inheritance rules. One has two better extractions: MemberMethodMerger encapsulates the whole override and mix-in merge, and SubtypeParameters takes placeholder inference out of TypeResolver. Two leaves both of those jobs in larger classes, with the pending-override logic split between ResolvedTypeWithMembers and PendingMethodOverrides. But One's ResolvedTypeWithMembers still mixes member construction, with duplicated parameter resolution, with layout and a large nested annotation handler, and its duplication elsewhere makes likely changes less local. Overall Two is somewhat easier to own."
+   },
+   {
+    "good_first": false,
+    "margin": "clear",
+    "model": "claude-opus-5-6",
+    "right": false,
+    "why": "Version one keeps each rule in one place far more consistently. MemberResolver has a single hierarchy-building path, with _includeSupertype and _directSupertypes shared by main types and mix-ins; two repeats the null/Object/seen checks and the interfaces-before-superclass order across _gatherTypes and two _addOverrides overloads, and has separate branches for with and without overrides. One also centralises type-array resolution (_fromAll, _arrayOf), list views and clause rendering (TypeArrays), raw member equality (wrapsSameMember), lazy map creation in Annotations, the synthetic/static member check, cache key validation and type parameter descriptions, most of which two repeats inline. MemberFactory cleanly separates resolving a single member from merging the hierarchy, whereas two leaves both, with duplicated parameter resolution, in a larger ResolvedTypeWithMembers. Two does have the better extractions in SubtypeParameters, which hides placeholder inference that one leaves in TypeResolver, and in MemberMethodMerger, which encapsulates the method merge state; its AnnotationHandler also names the mix-in rules well. Those are real advantages, but one's wider removal of duplication and smaller methods keep more of the likely changes local."
+   }
+  ],
+  "changed": {
+   "files": 40,
+   "lines": [
+    4618,
+    5078
+   ]
+  },
+  "verdict": null
+ },
+ "problems": [],
+ "tree": "663cf9b9275dac9a06f41ffcf78ba5a7",
+ "what": "Split member creation, annotation inclusion rules and pending mix-in overrides out of ResolvedTypeWithMembers into small package-private classes, and gave each repeated rule in the type resolver, member resolver, type bindings, raw members, type caches and annotations a single home, with the public API and behaviour unchanged.",
+ "worst_method": 11
+}

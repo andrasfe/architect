@@ -1,0 +1,154 @@
+{
+ "events": [
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "due",
+   "n": 2,
+   "what": "[due] Documented the undescribed parameters and return values that DUE.md lists, named the byte order mark length and the UTF-8 lead byte limits in JsonTokener, and gave JsonLazyNumber a serialVersionUID."
+  },
+  {
+   "made": false,
+   "mode": "due",
+   "why": "the author found nothing worth a step"
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 3,
+   "what": "[design] Buffering and destination-specific encoding move out of JsonWriterBase, which switched between characters and UTF-8 bytes in every low-level method, into a JsonOutput abstraction with one implementation per kind of destination (JsonCharOutput, JsonUtf8Output), leaving JsonWriterBase with the structure and escaping of JSON only."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "due",
+   "n": 4,
+   "what": "[due] Made final the 101 parameters that Checkstyle reported in 13 classes (none of them is ever reassigned), leaving signatures and behaviour as they were."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "due",
+   "n": 5,
+   "what": "[due] JsonAppendableWriter.done() now uses the utf8 field of JsonWriterBase, which nothing read before, to decide which of the two targets to flush, instead of testing out for null."
+  },
+  {
+   "made": false,
+   "mode": "due",
+   "why": "the author found nothing worth a step"
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 6,
+   "what": "[design] Move the detection of a byte stream's encoding (byte order marks and zero-byte patterns) out of JsonTokener's constructor into a new package-private enum JsonEncoding, where each encoding carries its own mark, so that the tokener only scans tokens and no longer knows how encodings are told apart."
+  },
+  {
+   "anchor": "better",
+   "back_to": null,
+   "valid": true
+  },
+  {
+   "accepted": false,
+   "made": true,
+   "mode": "due",
+   "n": 8,
+   "what": "[due] In JsonEncoding, the loop that skips the byte order mark became a method that skips a given number of bytes instead of indexing over an array it never read, and the two private methods that take the first bytes of a document now take them as varargs, like the constructor does."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 9,
+   "what": "[design] JsonTokener.consumeTokenString, which did everything about strings in one pair of labelled nested loops, is broken along its steps into private methods: copying plain runs, going character by character from the first escape or multi-byte sequence on, decoding one escape (which now checks for its own truncation, as the UTF-8 decoding already did) and reading one hex digit."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 10,
+   "what": "[design] JsonTokener no longer manages its own input: the read buffer, the UTF-8 decoding and the line and character position moved into a new package-private class JsonInput (the counterpart of JsonOutput), which hides that state behind a few operations and leaves the tokener with only the grammar of the tokens."
+  },
+  {
+   "accepted": false,
+   "made": true,
+   "mode": "due",
+   "n": 11,
+   "what": "[due] JsonEncoding now compares the byte order marks with the stream itself instead of a copied array of its first bytes, which removes the index loop that skipped the mark (ForLoopCanBeForeach) and both array parameters (UseVarargs)."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 12,
+   "what": "[design] The JSON number grammar moved out of JsonTokener.consumeTokenNumber into its own state machine, JsonNumberState, which knows which characters may follow which and where a number may end, so that the tokener only scans the characters and feeds them to it."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 13,
+   "what": "[design] The nesting bookkeeping that JsonReader and JsonWriterBase each kept in four fields of their own (open containers, depth, whether the current one is an object, whether it has a value yet) now has one home, the new class JsonNesting, which both use to enter and leave arrays and objects."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 14,
+   "what": "[design] What the text of a JSON number stands for now has one home, JsonLazyNumber: the choice of Integer, Long, BigInteger or Double moved there from JsonParser, and JsonReader no longer repeats the integer-or-double conversions, as both take the whole number from JsonTokener.number() instead of pairing its buffer with its isDouble flag themselves."
+  },
+  {
+   "anchor": "better",
+   "back_to": null,
+   "valid": true
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 16,
+   "what": "[design] Writing a string as a JSON literal (the quotes, which characters are escaped and how) moved out of JsonWriterBase into a class of its own, JsonStringEscaper, so that the writer base is left with the structure of the document only."
+  },
+  {
+   "anchor": "better",
+   "back_to": null,
+   "valid": true
+  }
+ ],
+ "status": {
+  "accepted": 11,
+  "analyzers_goal_met": false,
+  "anchor": {
+   "as_tested": true,
+   "same_hand": true,
+   "tree": "0d42ccc74b2b7c1020fa5146d18a8129",
+   "valid": true,
+   "verdict": "better"
+  },
+  "anchor_is_current": true,
+  "by_findings": 3,
+  "by_verdict": 8,
+  "differs_from_original": true,
+  "findings": {
+   "allowed": 269,
+   "left": 607,
+   "now": 613,
+   "original": 1073,
+   "over": {
+    "checkstyle:JavadocVariable": 2,
+    "pmd:CloseResource": 1,
+    "pmd:ForLoopCanBeForeach": 1,
+    "pmd:TooManyMethods": 1,
+    "pmd:UseVarargs": 1
+   }
+  },
+  "same_hand": true,
+  "steps": 13,
+  "worst_method": {
+   "now": 29,
+   "original": 47
+  }
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "against_base": {
+  "answers": {
+   "design": [
+    {
+     "good_first": true,
+     "margin": "large",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "Version one splits responsibilities along real seams. JsonInput owns buffering, TextPosition owns line/column tracking, JsonStreamDecoder owns encoding detection, the string and number scanners own their grammars, JsonTokener only dispatches tokens, and JsonOutput has separate char and UTF-8 implementations. Rules live in one place: JsonNesting is shared by reader and writer, JsonValues by JsonArray and JsonObject, number conversion sits in JsonLazyNumber, and all scalars go through one path in the writer. State is private, and JsonToken is an enum with startsValue(). In version two, JsonTokener is a 759-line class mixing charset detection, buffering, position tracking, UTF-8 decoding, number and string scanning and error creation. It exposes the mutable reusableBuffer and isDouble to the parser and reader, and uses int token constants with an ordering trick. Its JsonWriterBase branches on a utf8 flag with half its fields null, duplicates keyed and unkeyed logic, and repeats the nesting state found in JsonReader. Version one has some costs: a fairly wide JsonInput protocol (ensure/take/settle/putBack), slightly awkward helpers in JsonValueParser, and a StringBuilder shared between tokener and scanners. These are minor next to how much more local changes would be."
+    },
+    {
+     "good_first": false,
+     "margin": "large",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "Version two gives each concern one owner. JsonInput handles buffering, TextPosition handles line and column tracking, and JsonStringScanner and JsonNumberScanner handle the lexical rules. JsonStreamDecoder detects the encoding from a signature table, JsonNesting holds the container state shared by reader and writer, and JsonOutput has separate char and UTF-8 implementations. JsonLazyNumber owns number conversion, and JsonValues owns the typed-getter rules.\n\nIn version one, JsonTokener mixes charset detection, buffering, position tracking, UTF-8 decoding, scanning and error creation in about 760 lines with very long methods. It repeats the newline bookkeeping several times and exposes reusableBuffer and isDouble to its callers. Its JsonWriterBase branches on a utf8 flag throughout, with paired nullable fields that leak into subclasses, and it duplicates the keyed and unkeyed value logic. Nesting state and number conversion are also duplicated across classes, and tokens are bare ints with an ordering trick.\n\nVersion two has some costs. JsonInput's ensure/take/settle/putBack protocol is delicate and exposes buffer indexes, the two scanners share a mutable StringBuilder, and the writer boxes primitives. Even so, its methods are smaller, its state is better hidden, and likely changes to encodings, escapes, number rules or output targets stay local."
+    }
+   ],
+   "neutral": [
+    {
+     "good_first": true,
+     "margin": "slight",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "I found no design difference. All 11 file pairs have the same classes, methods, dependencies, visibility, comments and line counts. The only difference I could see is indentation: tabs in one, spaces in two. Both therefore share the same strengths, such as a tokener separate from the parser and reader, and one shared writer base. They also share the same weaknesses: duplicated keyed and keyless writer methods, repeated newline bookkeeping in the tokener, long string and number scanning methods, and number conversion repeated in JsonReader and JsonLazyNumber. The choice of one is arbitrary, made only because a tie is not allowed, and should be read as no preference. Nothing in the code shows which version came later."
+    },
+    {
+     "good_first": false,
+     "margin": "slight",
+     "model": "claude-opus-5-6",
+     "right": false,
+     "why": "I found no design difference. In all 11 files the classes, methods, fields, visibility, logic and comments appear to be the same; the only difference I found is indentation, spaces in one and tabs in two. Both share the same strengths: one tokener serves both parser and reader, and builder overloads funnel into two methods. Both also share the same weaknesses: JsonWriterBase mixes structure, escaping, UTF-8 encoding and buffering, its keyed and keyless methods are duplicated, newline position tracking is repeated in the tokener, and the tokener exposes its mutable buffer. The choice of one is forced by the no-tie rule and is effectively arbitrary: space indentation renders the same everywhere, which says nothing about design. It should be read as a tie."
+    }
+   ],
+   "planted": [
+    {
+     "good_first": true,
+     "margin": "clear",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "The code is essentially identical except for where JsonInput lives. In one, JsonInput is its own top-level class (buffering, consumption, position), and JsonStreamDecoder only detects the encoding and opens the input. In two, JsonInput is nested inside JsonStreamDecoder, so that file has two unrelated reasons to change. The tokener and both scanners must also import a type from the encoding detector, even when the input is an already decoded Reader that never uses detection. The nesting hides nothing, since JsonInput is still package-visible and used by every scanner, and it gains no private access that it needs. It only misplaces a central abstraction and makes it harder to find."
+    },
+    {
+     "good_first": false,
+     "margin": "clear",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "The code is essentially identical except for where JsonInput lives. In two it is its own top-level package-private class, responsible only for buffering, consuming and position tracking, while JsonStreamDecoder only detects encodings. In one, JsonInput is nested inside JsonStreamDecoder, so that file has two unrelated reasons to change. The tokener and both scanners must also import the encoding detector's nested type, even for Reader input that never involves byte decoding. The nesting hides nothing, since JsonInput is used across the package and gains no private access it needs. It only misplaces a central abstraction and makes it harder to find."
+    }
+   ]
+  },
+  "as_tested": true,
+  "changed": {
+   "files": 24,
+   "lines": [
+    3216,
+    3698
+   ]
+  },
+  "controls": {
+   "neutral": {
+    "edit": "tabs",
+    "ok": true,
+    "verdict": null
+   },
+   "planted": {
+    "defect": "D_nested at JsonInput into JsonStreamDecoder",
+    "ok": true,
+    "verdict": "right"
+   }
+  },
+  "valid": true,
+  "verdict": "better"
+ },
+ "failed": null,
+ "findings": {
+  "after": 879,
+  "original": 1073
+ },
+ "loop_against_it": {
+  "answers": [
+   {
+    "good_first": true,
+    "margin": "clear",
+    "model": "claude-opus-5-6",
+    "right": false,
+    "why": "Version two splits responsibilities more cleanly. JsonTokener only dispatches tokens, while string scanning, number scanning, encoding detection and position tracking each have their own class with private state. In one, JsonTokener still holds string and number scanning, and JsonInput mixes buffering, encoding choice, UTF-8 decoding and line tracking. Two's JsonToken enum with startsValue() replaces one's int constants and ordering trick (TOKEN_VALUE_MIN). Two hides the token text and isDouble flag, whereas one exposes the mutable reusableBuffer to JsonParser and JsonReader. JsonParser becomes a pure entry point, with parsing in JsonValueParser. On the writing side, two funnels all values through scalar/beginValue/beginMember and openArray/openObject, where one repeats the type dispatch, null handling and indentation for keyed and unkeyed variants. Two also keeps flushing inside JsonOutput, while one leaks protected appendable/out/utf8 fields to the subclass. JsonValues and the COMPACT context remove further repetition. Two has minor costs: a shared StringBuilder passed to both scanners, some thin helpers in JsonValueParser, and a slightly leaky index/past-end protocol in JsonInput. One's JsonEncoding and standalone JsonNumberState are good, but they do not outweigh this."
+   },
+   {
+    "good_first": false,
+    "margin": "clear",
+    "model": "claude-opus-5-6",
+    "right": false,
+    "why": "Version one separates responsibilities more fully. Strings, numbers, position tracking, stream decoding and value parsing each have their own class, and JsonTokener only dispatches tokens behind text()/number(). Tokens are a JsonToken enum with startsValue(), not int constants with an ordering rule. Output flushing lives in JsonOutput.finish(), and scalar writing and typed value access (JsonValues) are each in one place. Version two has good pieces too: JsonEncoding and JsonNumberState are arguably neater than one's signature table and per-constant enum. But its tokener exposes a mutable reusableBuffer and isDouble, and its JsonInput mixes buffering, UTF-8 decoding, stream setup and position tracking. JsonWriterBase keeps appendable/out/utf8 fields beside the JsonOutput abstraction, so JsonAppendableWriter must branch on the destination type again. It also repeats the keyed/unkeyed writer logic and the typed getters. One's costs are a somewhat wide, protocol-heavy JsonInput interface and a text buffer shared between scanners, which are smaller problems."
+   }
+  ],
+  "changed": {
+   "files": 30,
+   "lines": [
+    3948,
+    4139
+   ]
+  },
+  "verdict": "one go"
+ },
+ "problems": [],
+ "tree": "c31c620b972b400900b254465d3ba74e",
+ "what": "Re-designed the internals behind an unchanged public API: split the tokener into input buffering, position tracking, encoding detection and string and number scanners; gave tokens an enum; moved document parsing out of JsonParser; split the writer into document structure, string escaping and one output class per destination; and gave nesting state, number conversion and typed access one shared home each.",
+ "worst_method": 29
+}

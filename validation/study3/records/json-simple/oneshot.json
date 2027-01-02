@@ -1,0 +1,8 @@
+{
+ "failed": null,
+ "problems": [
+  "2 overridable hook(s) the original calls are no longer called: ['com.github.cliftonlabs.json_simple.JsonArray.getCollection(I)Ljava/util/Collection;', 'com.github.cliftonlabs.json_simple.JsonArray.getMap(I)Ljava/util/Map;']"
+ ],
+ "tree": "ed4dd95578753e839f893f3221b2295f",
+ "what": "Split the do-everything Jsoner into a parser, a serializer, a formatter and the string notation behind an unchanged facade, replaced the hand-edited generated scanner tables with a small readable scanner over its own read-ahead buffer, and gave JsonArray and JsonObject one shared home for their value conversions and container layout."
+}

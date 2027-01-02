@@ -1,0 +1,151 @@
+{
+ "events": [
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "due",
+   "n": 2,
+   "what": "[due] Documented the parameters and return values of the private methods of Semver and of Requirement.attemptToParse, named the size of the hyphen token group in Requirement, and moved the trimming of spaces and of the leading \"v\" out of the Semver constructor into a private method to lower its NPath complexity."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "due",
+   "n": 3,
+   "what": "[due] Made final every parameter the analyzers listed in Semver, SemverException, Range and Requirement (and the other parameters of the same signatures), and replaced the default case of the two exhaustive operator switches in Range and Requirement by the same throw after the switch."
+  },
+  {
+   "made": false,
+   "mode": "due",
+   "why": "the author found nothing worth a step"
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 4,
+   "what": "[design] Extract the compiler of NPM/Cocoapods requirement expressions (token repair, operator priority, reverse-polish evaluation) from `Requirement` into its own package-private `RequirementExpressionParser`, so that `Requirement` no longer changes when the expression grammar does and only keeps the condition tree, its published factories, the Ivy notation and the meaning of its operators."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 5,
+   "what": "[design] Moved the Ivy requirement notation (its patterns and the long `Requirement.buildIvy` method, split into one step per notation) out of `Requirement` into a package-private `IvyRequirementParser`, so that `Requirement` only changes with what a requirement means and, as for NPM and CocoaPods, no longer with how Ivy writes one."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 6,
+   "what": "[design] Moved the reading of a version text (cleaning, splitting into numbers, suffix and build, and the rules on which parts each type requires) out of the constructor of Semver into a new package-private class SemverParser, so that Semver only holds, compares and derives versions and the grammar can change on its own."
+  },
+  {
+   "anchor": "better",
+   "back_to": null,
+   "valid": true
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "due",
+   "n": 8,
+   "what": "[due] Made the fields of SemverParser private behind documented accessors, completed the missing @param and @return descriptions in SemverParser and RequirementExpressionParser, and replaced the hand-written suffix comparison in Semver with Arrays.equals."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "due",
+   "n": 9,
+   "what": "[due] I replaced the plain comments or the silence above the private fields of SemverParser, IvyRequirementParser and RequirementExpressionParser with Javadoc that says what each one holds (15 JavadocVariable findings), and left the DataClass and UseConcurrentHashMap findings because fixing them would move responsibilities or add needless concurrency."
+  },
+  {
+   "made": false,
+   "mode": "due",
+   "why": "the author found nothing worth a step"
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 10,
+   "what": "[design] Gave the rule \"missing minor and patch numbers count as 0\" one home in Semver: Requirement.extrapolateVersion, which rebuilt a version from its parts with its own copy of what Semver.toStrict and Semver.create already do, is gone, and Requirement and IvyRequirementParser now ask the version itself."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 11,
+   "what": "[design] The method that turned the parsed tokens into a requirement is split along its steps: it now only reads the tokens and their operands in their backward order, and what a bare version, a unary operator and a combination mean each has its own method in RequirementExpressionParser, working on operands already read."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "due",
+   "n": 12,
+   "what": "[due] Made final the 39 parameters that Checkstyle lists in RequirementExpressionParser, IvyRequirementParser, SemverParser and Semver, none of which is ever reassigned."
+  },
+  {
+   "anchor": "better",
+   "back_to": null,
+   "valid": true
+  },
+  {
+   "made": false,
+   "mode": "due",
+   "why": "the author found nothing worth a step"
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 14,
+   "what": "[design] Split Semver.isGreaterThan along its steps: it now only orders major, minor, patch and suffix in turn, while the rule for missing numbers (previously written twice) and the rules for suffixes and for suffix tokens each have one private method."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "due",
+   "n": 15,
+   "what": "[due] Completed the Javadoc of the two private suffix comparison methods in Semver (compareSuffixes and compareSuffixTokens) with the missing descriptions of their parameters and return values."
+  },
+  {
+   "anchor": "better",
+   "back_to": null,
+   "valid": true
+  }
+ ],
+ "status": {
+  "accepted": 12,
+  "analyzers_goal_met": false,
+  "anchor": {
+   "as_tested": true,
+   "same_hand": true,
+   "tree": "e2e72bd7fcb7d0a3b63ffcb687a0756d",
+   "valid": true,
+   "verdict": "better"
+  },
+  "anchor_is_current": true,
+  "by_findings": 6,
+  "by_verdict": 6,
+  "differs_from_original": true,
+  "findings": {
+   "allowed": 111,
+   "left": 218,
+   "now": 222,
+   "original": 444,
+   "over": {
+    "pmd:DataClass": 1,
+    "pmd:GodClass": 1,
+    "pmd:UseConcurrentHashMap": 1,
+    "pmd:UseVarargs": 1
+   }
+  },
+  "same_hand": true,
+  "steps": 12,
+  "worst_method": {
+   "now": 15,
+   "original": 37
+  }
+ }
+}

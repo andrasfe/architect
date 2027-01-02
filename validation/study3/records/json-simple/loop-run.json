@@ -1,0 +1,154 @@
+{
+ "events": [
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "due",
+   "n": 2,
+   "what": "[due] Brought the NPath complexity of Jsoner.deserialize(Reader, Set) down (252 before, 188 by hand count) by moving the twice-written closing of an array or object into closeContainer and the start of a root value into startRoot, both private."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 3,
+   "what": "[design] Gave the rules for converting a stored value to the type a caller asks for, until now written out in every typed getter of both JsonObject and JsonArray, a single home in the new package-private class ValueConverter, to which those getters now delegate."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "due",
+   "n": 4,
+   "what": "[due] Documented the parameter and the return value of all ten conversion methods in ValueConverter, which resolves all 20 JavadocMethod findings on the list."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 5,
+   "what": "[design] Moved the JSON parser out of the static utility class Jsoner into its own package-private class JsonParser, which holds the lexer, stacks, flags and root count as its state and handles each parser state in a method of its own, with the token reading it shares with the pretty printer now on the lexer (Yylex#nextToken)."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "due",
+   "n": 6,
+   "what": "[due] Renamed the JsonParser constructor parameter that hid the field flags, and in Jsoner.prettyPrint took the token's text once instead of converting it in every branch, and gave the comma its own case with the repeated line-break-and-indent code in a helper, which removes the second look at the token's type; the remaining getType findings stay, because asking a token for its type is what the token is for."
+  },
+  {
+   "anchor": "better",
+   "back_to": null,
+   "valid": true
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 8,
+   "what": "[design] Serialization moves out of the public facade Jsoner into its own package-private class JsonSerializer (the counterpart of JsonParser), which owns the options, the escaping and one method per kind of value instead of a single recursive method that did it all, while Jsoner only delegates to it."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "due",
+   "n": 9,
+   "what": "[due] In JsonSerializer, documented the value parameter of the six private write methods and renamed the two constructor parameters so that they no longer hide the fields they initialize."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 10,
+   "what": "[design] Moved the sliding read buffer (reader, buffer, match bounds, position, refilling and end-of-input handling) out of Yylex into a new package-private class LexerInput, so that Yylex only recognises tokens and the buffer's indices are changed in one place behind a small interface."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "due",
+   "n": 11,
+   "what": "[due] Made the parameters of LexerInput's constructor, shortenMatch, matchCharAt and reset final, and renamed the constructor's parameter to initialReader so that it no longer hides the field reader."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "due",
+   "n": 12,
+   "what": "[due] Brought LexerInput under the limit for TooManyMethods by removing two methods it did not need: reset(), since Yylex.yyreset() now simply creates a new LexerInput, and finish(), since read() itself notices that no text is left to match."
+  },
+  {
+   "anchor": "better",
+   "back_to": null,
+   "valid": true
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 14,
+   "what": "[design] Moved pretty printing out of the `Jsoner` facade into a new package-private `JsonPrettyPrinter`, which owns the token loop, the nesting depth and the line-break rules, just as `JsonParser` and `JsonSerializer` already own parsing and serializing."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 15,
+   "what": "[design] Move the table driven DFA (its tables, their unpacking and the longest-match loop) out of Yylex into a new class LexerDfa that answers with a named lexical Rule, so that Yylex only decides what each matched rule means for the tokens instead of switching on the numbers 1 to 23."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 16,
+   "what": "[design] The rule for when a JsonKey's default applies (only when the key is missing, not when it is mapped to null), which was written out in all eleven OrDefault getters of JsonObject, now has one home in the private method JsonObject.valueOrDefault."
+  },
+  {
+   "accepted": false,
+   "made": true,
+   "mode": "design",
+   "n": 17,
+   "what": "[design] The rule for how a JSON array and a JSON object are put together (brackets, commas, colons), which was written out in JsonSerializer and again in JsonArray.toJson and JsonObject.toJson, now lives only in JsonSerializer.writeArray and writeObject, which the two toJson methods call with their own way of writing the nested values."
+  },
+  {
+   "accepted": true,
+   "made": true,
+   "mode": "design",
+   "n": 18,
+   "what": "[design] The lexical grammar of JSON, which existed only as five parallel generated and packed state tables in LexerDfa that nobody could safely change, is now written out there as code, with one small method per kind of text (literal, number, whitespace, string text, escape)."
+  },
+  {
+   "anchor": "better",
+   "back_to": null,
+   "valid": true
+  }
+ ],
+ "status": {
+  "accepted": 14,
+  "analyzers_goal_met": false,
+  "anchor": {
+   "as_tested": true,
+   "same_hand": true,
+   "tree": "f0ee801b1917744ca382d0ffc3d60a48",
+   "valid": true,
+   "verdict": "better"
+  },
+  "anchor_is_current": true,
+  "by_findings": 6,
+  "by_verdict": 8,
+  "differs_from_original": true,
+  "findings": {
+   "allowed": 111,
+   "left": 114,
+   "now": 130,
+   "original": 444,
+   "over": {
+    "checkstyle:JavadocMethod": 16
+   }
+  },
+  "same_hand": true,
+  "steps": 15,
+  "worst_method": {
+   "now": 29,
+   "original": 63
+  }
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "against_base": {
+  "answers": {
+   "design": [
+    {
+     "good_first": true,
+     "margin": "large",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "Version one gives each concern its own small, package-private home. Evaluation runs the RPN, Validation checks it, VariableValues owns the constants and the rule on function-name clashes, and SymbolTable owns name and operator lookup and precedence. Expression is left as a thin facade. In version two, Expression mixes variable storage, validation and evaluation in long switch methods. The constant names are listed in both Expression and ExpressionBuilder, and the name-clash rule is also written twice. Adding a builtin function or operator takes one line in version one, but an index constant, an anonymous class and a switch case in version two. Version one's ShuntingYard and Tokenizer are split into short, named steps, with lastToken set in one place and a shared longest-match helper. Version two has one long conversion loop with repeated pop loops, sets lastToken in every parse method, has a fall-through branch structure in nextToken, and duplicates constructor bodies and error messages. Version one has small blemishes: the static isFunctionName takes the user function names as a parameter, the set of user function names is shared rather than copied, and Validation still mirrors Evaluation's stack rules. These are minor next to the duplication and mixed responsibilities in version two."
+    },
+    {
+     "good_first": false,
+     "margin": "large",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "Version two gives each concern one home. Evaluation runs the RPN, Validation collects problems, VariableValues owns the constants and the rule on name clashes with functions, and SymbolTable owns name lookup and hiding. Expression becomes a thin facade over these. In version one, Expression mixes variable storage, a long validate() switch and a long evaluate() switch. It also repeats rules: constant names appear in both Expression and ExpressionBuilder, the function-name clash check is written twice, and the Tokenizer constructors duplicate their field setup. Adding a builtin function in version one means editing an index constant, an array entry and a switch case, while in version two it is one registration line. The same holds for operators, and the zero-divisor check is shared. Version two's ShuntingYard splits one long loop into small named steps, with precedence isolated in isAppliedBefore. Its Tokenizer sets lastToken in one place and shares a single longest-match routine, whereas version one assigns lastToken in every parse method and has a subtle fall-through for implicit multiplication. Version two has small costs: a static isFunctionName helper on VariableValues that the builder borrows, a few extra hops, and a fully qualified java.util.function.Function. These are minor next to the gains in locality and clarity."
+    }
+   ],
+   "neutral": [
+    {
+     "good_first": true,
+     "margin": "slight",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "I found no design difference: all nine files appear identical in classes, methods, dependencies, comments and logic, and differ only in indentation (spaces in one, tabs in two). Both share the same strengths (small ArrayStack, clear Tokenizer/ShuntingYard/Expression split) and the same weaknesses (constant names repeated in ExpressionBuilder and Expression, index constants plus array plus switch in Functions and Operators, duplicated Tokenizer constructor body, long switch methods in Expression). The choice of 'one' is an arbitrary pick forced by the no-tie rule, not a real design preference; 'slight' is the lowest margin available. I recognise the library as exp4j, but nothing here shows which version came later."
+    },
+    {
+     "good_first": false,
+     "margin": "slight",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "I found no design difference. In all nine files the two versions have the same classes, methods, dependencies, comments and logic; the only difference I see is indentation, tabs in one and spaces in two. They therefore share the same strengths, such as a clear split between tokenizer, shunting yard and evaluation. They also share the same weaknesses: index constants plus a switch in Functions and Operators, constant names repeated in ExpressionBuilder and Expression, duplicated Tokenizer constructors, and the length-plus-one quirk in the exception. I name two only because a choice is required: space indentation displays the same in every tool and keeps the aligned continuation lines stable. That is a formatting preference, not a design advantage, so treat this as effectively a tie. I recognise the library as exp4j, but whitespace alone does not tell me which version came later."
+    }
+   ],
+   "planted": [
+    {
+     "good_first": true,
+     "margin": "clear",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "The two Tokenizer classes are identical except for one thing. Version one has a single readLongestMatch helper, used by both readVariableOrFunction and readOperator. Version two adds readLongestMatchAgain, a verbatim copy of that helper including its Javadoc, and uses it only for operators. The longest-match rule therefore lives in two places in version two, so a change to it must be made twice and could drift. The name 'Again' also wrongly suggests a difference or a second pass. Version two gains nothing in return, while version one keeps the rule in one place."
+    },
+    {
+     "good_first": false,
+     "margin": "clear",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "The two Tokenizer classes are identical except for one thing. Version one adds readLongestMatchAgain, an exact copy of readLongestMatch (body and Javadoc), and uses it only in readOperator. The longest-match rule therefore lives in two places, a change to it must be made twice, and the name wrongly hints at a difference in behaviour. Version two uses the single readLongestMatch helper for both names and operators, passing the lookup as a parameter, so the rule stays in one place. Nothing in version one offsets the duplication. I recognise the library as exp4j, but not which of these versions came later."
+    }
+   ]
+  },
+  "as_tested": true,
+  "changed": {
+   "files": 13,
+   "lines": [
+    1565,
+    1571
+   ]
+  },
+  "controls": {
+   "neutral": {
+    "edit": "tabs",
+    "ok": true,
+    "verdict": null
+   },
+   "planted": {
+    "defect": "D_duplicate at net.objecthunter.exp4j.tokenizer.Tokenizer.readLongestMatch(int,java.util.function.Function<java.lang.String,net.objecthunter.exp4j.tokenizer.Token>)",
+    "ok": true,
+    "verdict": "right"
+   }
+  },
+  "valid": true,
+  "verdict": "better"
+ },
+ "failed": null,
+ "findings": {
+  "after": 267,
+  "original": 384
+ },
+ "loop_against_it": {
+  "answers": [
+   {
+    "good_first": true,
+    "margin": "clear",
+    "model": "claude-opus-5-6",
+    "right": false,
+    "why": "Two splits One's broad Expression into focused package-private classes. Evaluation owns the stack, Validation collects the errors, and VariableValues holds the values, the constants and the name-clash rule. Expression is left as a thin public facade. Rules that One repeats live in one place in Two: the function-name check (in both Expression and ExpressionBuilder in One), popping arguments for operators and functions, longest-match reading in the tokenizer, releasing pending tokens up to an open parenthesis, and the divisor check. Two's built-in functions and operators are compact registration tables, so adding one is a single local line. One's Operators needs an index constant, an array slot and a switch case for each new operator. One also keeps small leftovers: a redundant expressionLength field, an unused parameter in parseArgumentSeparatorToken, a special case for one-character numbers, and a NumberToken constructor that parses text. Two has minor weaknesses: VariableValues mixes constants, values and a static naming rule that the builder borrows, it keeps a live reference to the builder's function names (as One does), and startsName relies on letters never being operator characters. These are outweighed by its clearer responsibilities and more local changes."
+   },
+   {
+    "good_first": false,
+    "margin": "clear",
+    "model": "claude-opus-5-6",
+    "right": false,
+    "why": "Version one splits Expression into a thin public facade plus package-private Evaluation, Validation and VariableValues, so evaluation, checking and variable state each have one reason to change; version two keeps all three in one 286-line Expression. One also states rules once: the variable/function name clash check lives in isFunctionName (two repeats it in the builder and Expression), the divisor check is shared, and longest-match reading is a single helper for names and operators. Built-in operators and functions are registered in one line each, whereas two needs an index constant, an array entry and a switch case per operator. Two's tokenizer also carries leftovers such as a redundant expressionLength field, unused parameters, a single-character number special case and an extra NumberToken constructor. Two's separate Constants class is slightly cleaner than one's constants and static name check inside VariableValues, but that is minor."
+   }
+  ],
+  "changed": {
+   "files": 15,
+   "lines": [
+    1620,
+    1719
+   ]
+  },
+  "verdict": "one go"
+ },
+ "problems": [],
+ "tree": "cf56568c2020c547d11369f39cd17afc",
+ "what": "Split Expression into variable values, evaluation and validation, separated name and operator lookup (SymbolTable) from scanning in Tokenizer, broke the shunting-yard loop into small steps over private state, and made each builtin function, operator and constant a single table entry, with the public API and behaviour unchanged.",
+ "worst_method": 10
+}

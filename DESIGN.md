@@ -3833,7 +3833,18 @@ the parser; the lookup table of an object made to own its rule; one place for th
 current tree against the rewritten original, with both controls right. The analyzers find 343 where the original has 434; the owner's quarter (109) is far off, and one rule is over the original by one. **This is evidence about this one tree, of the kind §18.15 allows; it is not a test of the loop:**
 the model knows the library, and it is the one the loop was piloted on.
 
-**Not shown.** That the loop makes designs better: that takes a trial on libraries not used so far, with the hand as the first step, a placebo (steps dictated by dice, which must not be accepted), and the same model re-designing in one go as the comparison, under a protocol of its own. That two trees of a loop, which share
+**Study 3: the loop on five libraries** ([result](validation/study3/REPORT.md); json-simple, exp4j, classmate, nanojson, semver4j, whose tests the owner allowed to be run). From the same rewritten original: the loop with up to 15 steps, dice (neutral edits and planted defects tried as steps), and the
+same model re-designing in one go.
+
+* **The loop's tree was named in 4 of 5 libraries** by a valid last anchor within the tested size, and never the base; the fifth was named too, over 36 files, which is beyond what the judge was tested on. All 14 anchors of the trial name the current tree with both controls right. In all five the worst
+  method has fewer decisions at the end. That bar was met. These four trees are the first re-designs by architect for which there is evidence, of the kind the studies allow, that the structure is better than the original's.
+* **Defects were refused:** 3 of 40 were accepted (7.5%, at most 10% allowed), none by the verdict; the judge named 27 of them as worse outright. That bar was met.
+* **No neutral edit got the verdict** (0 of 19), but the protocol asked for at least 20, and the libraries offered 19 that stand. That bar is reported as not met, so by the letter the loop is not yet "shown to work".
+* **Fewer findings is the weak route of the rule:** all eight dice edits that got through came that way, with the judge leaning against each, only not clearly.
+* **One go was named against the loop's tree in 3 of 4 libraries, and never the other way** (no bar; budgets not matched). The one-go author splits a large class along all its responsibilities at once; fifteen small moves do not get there. One of five one-go trees broke the contract with subclasses, and only
+  the gates saw it. So the gates and the judge held up, and the advice to make one small move per step did not pay.
+
+**Not shown.** Anything for libraries the model does not know, or for large systems. That a bold first re-design held to the same gates, followed by small steps, is the better recipe: the trial suggests it and did not test it. That two trees of a loop, which share
 most of their lines, are judged as well as the two rewritings made apart of study 2f (they should be: apart is the harder case). That steps stay good when an author has learnt what the judge likes. Anything for systems too large for the anchor to read: there the chain of steps and anchors per part is all there is.
 
 **Not built.** People's own demands beyond the published API (standards, requirements) as gates of a step. Tests other than JUnit 3 and 4, and more than one module. A measure of how much the tests pin down. The panel of three on the current tree.

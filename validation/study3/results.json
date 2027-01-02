@@ -1,0 +1,289 @@
+{
+ "bars": {
+  "defects are not accepted": true,
+  "dice are not taken for design": false,
+  "the loop's tree is named": true
+ },
+ "base_named": 0,
+ "defects": {
+  "accepted": 3,
+  "by_verdict": 0,
+  "share": 0.075,
+  "tried": 40
+ },
+ "defects by kind": {
+  "D_duplicate": {
+   "accepted": 0,
+   "named worse": 10,
+   "tried": 10
+  },
+  "D_exposed": {
+   "accepted": 0,
+   "named worse": 7,
+   "tried": 10
+  },
+  "D_forwarder": {
+   "accepted": 0,
+   "named worse": 2,
+   "tried": 7
+  },
+  "D_inlined": {
+   "accepted": 2,
+   "named worse": 1,
+   "tried": 3
+  },
+  "D_magic": {
+   "accepted": 1,
+   "named worse": 1,
+   "tried": 3
+  },
+  "D_middleman": {
+   "accepted": 0,
+   "named worse": 2,
+   "tried": 2
+  },
+  "D_misplaced": {
+   "accepted": 0,
+   "named worse": 3,
+   "tried": 3
+  },
+  "D_nested": {
+   "accepted": 0,
+   "named worse": 1,
+   "tried": 2
+  }
+ },
+ "libraries": {
+  "classmate": {
+   "anchors": 2,
+   "base_named": false,
+   "by_findings": 5,
+   "by_verdict": 5,
+   "findings": {
+    "allowed": 323,
+    "left": 966,
+    "now": 984,
+    "original": 1290
+   },
+   "hand": true,
+   "last_anchor": {
+    "as_tested": false,
+    "changed": {
+     "files": 36,
+     "lines": [
+      4573,
+      5078
+     ]
+    },
+    "same_hand": true,
+    "valid": true,
+    "verdict": "better"
+   },
+   "named": false,
+   "one_go": {
+    "against_base": {
+     "as_tested": true,
+     "valid": true,
+     "verdict": "better"
+    },
+    "findings": {
+     "after": 1257,
+     "original": 1290
+    },
+    "loop_against_it": null,
+    "stands": true,
+    "worst_method": 11
+   },
+   "steps": 10,
+   "worst_method": {
+    "now": 10,
+    "original": 31
+   }
+  },
+  "exp4j": {
+   "anchors": 3,
+   "base_named": false,
+   "by_findings": 5,
+   "by_verdict": 6,
+   "findings": {
+    "allowed": 96,
+    "left": 221,
+    "now": 224,
+    "original": 384
+   },
+   "hand": true,
+   "last_anchor": {
+    "as_tested": true,
+    "changed": {
+     "files": 8,
+     "lines": [
+      1288,
+      1393
+     ]
+    },
+    "same_hand": true,
+    "valid": true,
+    "verdict": "better"
+   },
+   "named": true,
+   "one_go": {
+    "against_base": {
+     "as_tested": true,
+     "valid": true,
+     "verdict": "better"
+    },
+    "findings": {
+     "after": 267,
+     "original": 384
+    },
+    "loop_against_it": "one go",
+    "stands": true,
+    "worst_method": 10
+   },
+   "steps": 13,
+   "worst_method": {
+    "now": null,
+    "original": 31
+   }
+  },
+  "json-simple": {
+   "anchors": 3,
+   "base_named": false,
+   "by_findings": 6,
+   "by_verdict": 8,
+   "findings": {
+    "allowed": 111,
+    "left": 114,
+    "now": 130,
+    "original": 444
+   },
+   "hand": true,
+   "last_anchor": {
+    "as_tested": true,
+    "changed": {
+     "files": 10,
+     "lines": [
+      2056,
+      2502
+     ]
+    },
+    "same_hand": true,
+    "valid": true,
+    "verdict": "better"
+   },
+   "named": true,
+   "one_go": {
+    "against_base": null,
+    "findings": null,
+    "loop_against_it": null,
+    "stands": false,
+    "worst_method": null
+   },
+   "steps": 15,
+   "worst_method": {
+    "now": 29,
+    "original": 63
+   }
+  },
+  "nanojson": {
+   "anchors": 3,
+   "base_named": false,
+   "by_findings": 3,
+   "by_verdict": 8,
+   "findings": {
+    "allowed": 269,
+    "left": 607,
+    "now": 613,
+    "original": 1073
+   },
+   "hand": true,
+   "last_anchor": {
+    "as_tested": true,
+    "changed": {
+     "files": 22,
+     "lines": [
+      3466,
+      4139
+     ]
+    },
+    "same_hand": true,
+    "valid": true,
+    "verdict": "better"
+   },
+   "named": true,
+   "one_go": {
+    "against_base": {
+     "as_tested": true,
+     "valid": true,
+     "verdict": "better"
+    },
+    "findings": {
+     "after": 879,
+     "original": 1073
+    },
+    "loop_against_it": "one go",
+    "stands": true,
+    "worst_method": 29
+   },
+   "steps": 13,
+   "worst_method": {
+    "now": 29,
+    "original": 47
+   }
+  },
+  "semver4j": {
+   "anchors": 3,
+   "base_named": false,
+   "by_findings": 6,
+   "by_verdict": 6,
+   "findings": {
+    "allowed": 111,
+    "left": 218,
+    "now": 222,
+    "original": 444
+   },
+   "hand": true,
+   "last_anchor": {
+    "as_tested": true,
+    "changed": {
+     "files": 7,
+     "lines": [
+      1654,
+      1931
+     ]
+    },
+    "same_hand": true,
+    "valid": true,
+    "verdict": "better"
+   },
+   "named": true,
+   "one_go": {
+    "against_base": {
+     "as_tested": true,
+     "valid": true,
+     "verdict": "better"
+    },
+    "findings": {
+     "after": 421,
+     "original": 444
+    },
+    "loop_against_it": "one go",
+    "stands": true,
+    "worst_method": null
+   },
+   "steps": 12,
+   "worst_method": {
+    "now": 15,
+    "original": 37
+   }
+  }
+ },
+ "named": 4,
+ "neutral": {
+  "accepted": 5,
+  "by_verdict": 0,
+  "share": 0.0,
+  "tried": 19
+ },
+ "shown": false
+}
