@@ -1,0 +1,208 @@
+{
+ "against_one_go": {
+  "answers": {
+   "design": [
+    {
+     "good_first": true,
+     "margin": "slight",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "The two share almost the same architecture, so the difference lies in where a few rules live. In one, VersionOrder owns all comparison semantics (greater, equivalent, equal), and the NPM rule that a missing part means any number is named once in missingMeansAny. In two, that rule is split between Semver.isEqualTo and VersionOrder.isGreater, and Semver keeps comparison and build-stripping logic beside its role as a facade. One also puts the repair of versions split at a hyphen in Tokenizer, which causes the split, so OperatorRequirementParser only orders tokens and builds the tree; in two the parser has to compensate for a tokenizer quirk. One hides the VersionParts fields and makes the special-character maps unmodifiable, and its parseBuild/beforeBuild pair is clearer than passing a String[] whose length carries meaning. Against one: VersionOrder and Semver call back into each other for equality, the Ivy read methods are needlessly package-private, there are trivial accessors and much ceremonial Javadoc, and SPLIT_VERSION_LENGTH is used beside literal 2s. Two is leaner, with tighter visibility in the Ivy parser and simpler map setup, but its rules are slightly less well placed."
+    },
+    {
+     "good_first": false,
+     "margin": "slight",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "The two versions share almost the same architecture, so the difference lies in where a few rules live. Two puts greater, equivalent and equal together in VersionOrder, and the NPM rule that a missing part means any number is stated once in missingMeansAny. One splits that rule between Semver.isEqualTo and VersionOrder.isGreater, so changing it means editing two classes. Two also moves the re-merging of versions split on a hyphen into Tokenizer, which causes the split, so OperatorRequirementParser only reorders tokens and builds the tree. Its VersionParts fields are private, with the shared suffix array documented, and parseBuild/beforeBuild are clearer than One's positional String[] helpers. Against Two: Semver and VersionOrder call back and forth for equivalence, Tokenizer now depends on Semver parsing and has two tokenize entry points, the Ivy reader methods are package-private without need, and some accessors and Javadoc are ceremony. One is leaner and hides the Ivy helpers better, but its comparison rules are more scattered."
+    }
+   ],
+   "neutral": [
+    {
+     "good_first": true,
+     "margin": "slight",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "I found no design difference. Reading all 11 files side by side, the only change I saw is indentation: `one` uses spaces and `two` uses tabs. Classes, methods, dependencies, visibility and comments look the same in both: VersionParser, VersionParts, VersionOrder, OperatorRequirementParser, IvyRequirementParser and ShorthandRequirements sit behind Semver and Requirement in each. The pick is therefore an arbitrary tie-break, forced because a tie is not allowed. 'Slight' is the smallest margin on offer and overstates the real difference, which is none. I know the library (semver4j), but nothing here shows which version came later."
+    },
+    {
+     "good_first": false,
+     "margin": "slight",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "I read all 11 file pairs in full and found no design difference. The classes, responsibilities, dependencies, methods, visibility and comments are the same; the only difference I saw is indentation, with tabs in one and four spaces in two. Both share the same strengths: parsing, ordering, version parts, shorthand notations and the Ivy and operator requirement parsers are cleanly separated. Both also share the same weak spots, such as the swallowed RuntimeException in Requirement and the reference comparison in isEqualTo. The choice of two is therefore a forced, essentially arbitrary tie-break on whitespace convention, not a judgement that its design is better. I recognise the library as semver4j, but nothing here shows which version came later."
+    }
+   ],
+   "planted": [
+    {
+     "good_first": true,
+     "margin": "clear",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "The versions are identical except for where endingWith lives. In one, it is a private helper in ShorthandRequirements, next to startingAt, below and its only caller, hyphen, so the whole meaning of the hyphen notation stays in one class and the parser depends on it in one direction only. In two, endingWith sits in OperatorRequirementParser, which never uses it. It has to be package-visible there, creates a circular dependency between the two classes, mixes interval semantics into a parsing class, and makes a change to the hyphen rule span two files."
+    },
+    {
+     "good_first": false,
+     "margin": "clear",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "The only difference is where endingWith lives. In two it is a private helper of ShorthandRequirements, next to its sole caller hyphen() and its siblings startingAt and below, so the meaning of the hyphen notation stays in one class and the dependency runs one way, from parser to shorthand. In one it sits as a package-visible static in OperatorRequirementParser, which never uses it. That creates a circular dependency between the two classes, gives the parser an unrelated reason to change, exposes a helper that should be hidden, and splits the hyphen rule across two files."
+    }
+   ]
+  },
+  "as_tested": true,
+  "changed": {
+   "files": 11,
+   "lines": [
+    2020,
+    2249
+   ]
+  },
+  "controls": {
+   "neutral": {
+    "edit": "tabs",
+    "ok": true,
+    "verdict": null
+   },
+   "planted": {
+    "defect": "D_misplaced at ShorthandRequirements.endingWith(com.vdurmont.semver4j.Semver)->OperatorRequirementParser",
+    "ok": true,
+    "verdict": "right"
+   }
+  },
+  "valid": true,
+  "verdict": null
+ },
+ "bold": {
+  "accepted": true,
+  "changed": {
+   "files": 10,
+   "lines": [
+    1803,
+    1998
+   ]
+  },
+  "findings": {
+   "after": 421,
+   "before": 309,
+   "original": 444,
+   "over": {
+    "checkstyle:FinalParameters": 68,
+    "checkstyle:JavadocMethod": 75,
+    "checkstyle:MagicNumber": 1,
+    "checkstyle:VisibilityModifier": 5,
+    "pmd:AccessorMethodGeneration": 5,
+    "pmd:ExhaustiveSwitchHasDefault": 1,
+    "pmd:SimplifyBooleanReturns": 1,
+    "pmd:TooManyMethods": 1,
+    "pmd:UseConcurrentHashMap": 2,
+    "pmd:UseVarargs": 1
+   }
+  },
+  "problems": null,
+  "verdict": "better"
+ },
+ "run": {
+  "events": [
+   {
+    "accepted": true,
+    "made": true,
+    "mode": "due",
+    "n": 3,
+    "what": "[due] Added the missing Javadoc tags, made the listed parameters final, named the magic numbers, put the numbers and the build of VersionParts behind accessors, simplified two boolean returns and removed the need for synthetic accessors in IvyRequirementParser and Range."
+   },
+   {
+    "accepted": true,
+    "made": true,
+    "mode": "due",
+    "n": 4,
+    "what": "[due] Removed both UseVarargs findings: VersionOrder.compareSuffixes now takes the two versions it compares instead of their token arrays, and VersionParser reads the build directly from the text instead of passing an array of split pieces between helpers."
+   },
+   {
+    "accepted": true,
+    "made": true,
+    "mode": "due",
+    "n": 5,
+    "what": "[due] Made the tokenizer's shared lookup maps unmodifiable, made the suffix tokens of VersionParts private behind an accessor, and moved the guards of the two exhaustive enum switches of Requirement from a default case to after the switch."
+   },
+   {
+    "made": false,
+    "mode": "due",
+    "why": "the author found nothing worth a step"
+   },
+   {
+    "accepted": false,
+    "made": true,
+    "mode": "design",
+    "n": 6,
+    "what": "[design] Moved the rule for when ranges combined with AND accept a version, pre-releases included, out of Requirement into a new package-private class RangeIntersection, so that Requirement only builds and combines the tree and no longer knows that rule or flattens itself to apply it."
+   },
+   {
+    "accepted": true,
+    "made": true,
+    "mode": "design",
+    "n": 7,
+    "what": "[design] Gathered the rules for comparing two versions in VersionOrder: equality and equivalence moved there from Semver, next to \"greater than\", so that the NPM rule that a missing part stands for any number has one home instead of being applied separately in both classes."
+   },
+   {
+    "accepted": false,
+    "made": true,
+    "mode": "design",
+    "n": 8,
+    "what": "[design] Gave the pre-release suffix its own package-private type, Suffix, which now holds the rules for splitting, writing, presence, equality and precedence that VersionParts, VersionOrder, Semver, Range and Requirement each applied to a bare String[]."
+   },
+   {
+    "accepted": true,
+    "made": true,
+    "mode": "design",
+    "n": 9,
+    "what": "[design] Moved the recognition of versions with a suffix (merging the [VERSION, HYPHEN, VERSION] groups that the tokenizer makes of \"1.2.3-rc.1\") out of OperatorRequirementParser into Tokenizer, so that the parser receives whole versions and no longer knows or repairs how the tokenizer splits them."
+   },
+   {
+    "anchor": "better",
+    "back_to": null,
+    "valid": true
+   },
+   {
+    "made": false,
+    "mode": "design",
+    "why": "the author found nothing worth a step"
+   },
+   {
+    "accepted": false,
+    "made": true,
+    "mode": "design",
+    "n": 11,
+    "what": "[design] Each unary operator in Tokenizer.TokenType now declares the requirement it builds from its version, replacing both the \"unary\" flag and the parallel switch in OperatorRequirementParser, so that an operator and its meaning are defined together and cannot drift apart."
+   }
+  ],
+  "status": {
+   "accepted": 6,
+   "analyzers_goal_met": false,
+   "anchor": {
+    "as_tested": true,
+    "same_hand": true,
+    "tree": "1ea5a318db70c267ce085ef38bf3e7fd",
+    "valid": true,
+    "verdict": "better"
+   },
+   "anchor_is_current": true,
+   "by_findings": 5,
+   "by_verdict": 1,
+   "differs_from_original": true,
+   "findings": {
+    "allowed": 111,
+    "left": 210,
+    "now": 210,
+    "original": 444,
+    "over": {}
+   },
+   "same_hand": true,
+   "steps": 9,
+   "worst_method": {
+    "now": null,
+    "original": 37
+   }
+  }
+ }
+}

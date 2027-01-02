@@ -1,0 +1,215 @@
+{
+ "against_one_go": {
+  "answers": {
+   "design": [
+    {
+     "good_first": true,
+     "margin": "clear",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "The two are nearly identical apart from the writer and the tokener. In one, JsonWriterBase is a thin fluent facade: JsonDocumentWriter owns structure, separators and indentation, and JsonValueWriter owns the mapping from Java types to JSON, with the type decision made once in Kind.of. In two, JsonWriterBase holds the fluent API, type dispatch, reflection over arrays, nesting checks and formatting in one 400-line generic class, and the type dispatch chain is duplicated for the keyed and keyless forms. One also moves keyword scanning and its misspelling errors into JsonWordScanner, matching the string and number scanners, while two leaves that in the tokener. One has small costs: a begin-then-write protocol between its writer classes, a Kind enum plus switch, a letter check split between tokener and word scanner, and some wordy Javadoc and awkward parameter names. Likely changes, such as a new supported type or a different indentation style, still stay more local in one."
+    },
+    {
+     "good_first": false,
+     "margin": "clear",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "The reading and output sides are nearly identical; the real differences are the writer and the tokener. In one, JsonWriterBase combines the fluent API, dispatch on Java types, traversal of collections, maps and arrays, and document structure with separators and indentation. Its type dispatch is also written twice, in value(Object) and value(String, Object). Two splits this into JsonWriterBase (a thin fluent facade), JsonValueWriter (which Java types can be written and how, decided once in Kind.of) and JsonDocumentWriter (nesting, commas, indentation, completeness). A new supported type or a formatting change therefore stays local, and the generic SELF type no longer runs through the internals. Two also moves keyword scanning and its error suggestions into JsonWordScanner, matching the string and number scanners, so the tokener only dispatches. Costs in two: a begin-then-write protocol between the writer classes that is documented but not enforced, a somewhat awkward optional null key, and much boilerplate Javadoc. These are smaller than the gain in cohesion and in having each rule in one place."
+    }
+   ],
+   "neutral": [
+    {
+     "good_first": true,
+     "margin": "slight",
+     "model": "claude-opus-5-6",
+     "right": false,
+     "why": "I found no design difference. All 25 files have the same classes, methods, dependencies, comments and line counts in both versions; the only difference I saw is indentation, tabs in one and four spaces in two. Responsibilities, encapsulation, duplication and the locality of likely changes are therefore the same. The choice of two is only a forced tie-break: space indentation renders the same in every tool and mixes cleanly with the space-aligned continuation text already in the Javadoc. It should not be read as evidence that two is better designed."
+    },
+    {
+     "good_first": false,
+     "margin": "slight",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "I found no design difference. All 25 files have the same names, line counts, classes, methods, dependencies and comments in both versions. The only difference I saw is indentation: 'one' uses spaces and 'two' uses tabs. Responsibilities, duplication, encapsulation and locality of change are therefore equal: JsonInput, the scanners, JsonNesting, JsonOutput and JsonValues are the same in both. The choice of 'two' is effectively arbitrary, made only because a tie is not allowed, and should not be read as evidence of better design."
+    }
+   ],
+   "planted": [
+    {
+     "good_first": true,
+     "margin": "clear",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "The code is the same except for where JsonValues lives. In one/ it is a neutral package-private top-level class that JsonArray and JsonObject both depend on as equals, so the shared type-reading rules have their own home and their own reason to change. In two/ it is nested inside JsonArray, although its own doc says it serves both classes. JsonObject therefore has to import JsonArray.JsonValues, which adds a misleading dependency on a sibling's internals, and JsonArray gains a second responsibility. Nesting hides nothing extra, since the class is package-visible either way, and it makes the shared rules harder to find."
+    },
+    {
+     "good_first": false,
+     "margin": "clear",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "The code is identical except for where the shared conversion rules, JsonValues, live. Two makes it a package-private top-level class that JsonArray and JsonObject both depend on as equals. One nests it inside JsonArray, so JsonObject must import JsonArray.JsonValues. That adds a needless dependency on a sibling's internals, gives JsonArray a second reason to change, and hides rules that belong to neither container in a place a maintainer would not expect. Visibility is package-private in both, so the nesting does not hide anything more."
+    }
+   ]
+  },
+  "as_tested": false,
+  "changed": {
+   "files": 28,
+   "lines": [
+    3839,
+    4587
+   ]
+  },
+  "controls": {
+   "neutral": {
+    "edit": "tabs",
+    "ok": true,
+    "verdict": null
+   },
+   "planted": {
+    "defect": "D_nested at JsonValues into JsonArray",
+    "ok": true,
+    "verdict": "right"
+   }
+  },
+  "valid": true,
+  "verdict": "better"
+ },
+ "bold": {
+  "accepted": true,
+  "changed": {
+   "files": 24,
+   "lines": [
+    3216,
+    3698
+   ]
+  },
+  "findings": {
+   "after": 879,
+   "before": 792,
+   "original": 1073,
+   "over": {
+    "checkstyle:FinalParameters": 106,
+    "checkstyle:HiddenField": 8,
+    "checkstyle:JavadocMethod": 82,
+    "checkstyle:JavadocVariable": 6,
+    "pmd:AccessorMethodGeneration": 2,
+    "pmd:ArrayIsStoredDirectly": 1,
+    "pmd:AvoidFieldNameMatchingMethodName": 5,
+    "pmd:AvoidStringBufferField": 2,
+    "pmd:LiteralsFirstInComparisons": 1,
+    "pmd:MissingSerialVersionUID": 1
+   }
+  },
+  "problems": null,
+  "verdict": "better"
+ },
+ "run": {
+  "events": [
+   {
+    "accepted": true,
+    "made": true,
+    "mode": "due",
+    "n": 3,
+    "what": "[due] In 25 classes I documented the fields, constants, parameters and return values that lacked a description, made the listed parameters final, gave fields and parameters that shared a name with each other or with a method names of their own, and fixed four single findings (two synthetic accessors, a missing serialVersionUID, a string comparison that now puts the literal first)."
+   },
+   {
+    "accepted": true,
+    "made": true,
+    "mode": "due",
+    "n": 4,
+    "what": "[due] JsonStreamDecoder.Signature now keeps its own copy of the byte pattern it is given instead of storing the caller's array directly."
+   },
+   {
+    "made": false,
+    "mode": "due",
+    "why": "the author found nothing worth a step"
+   },
+   {
+    "accepted": true,
+    "made": true,
+    "mode": "design",
+    "n": 5,
+    "what": "[design] Split JsonWriterBase in two: the JSON grammar and layout (what may be written where, separators, indentation, completeness) now live with their state in a new package-private JsonDocumentWriter, leaving the base class only the fluent JsonSink calls and the unpacking of Java values."
+   },
+   {
+    "made": false,
+    "mode": "due",
+    "why": "the author found nothing worth a step"
+   },
+   {
+    "accepted": false,
+    "made": true,
+    "mode": "design",
+    "n": 6,
+    "what": "[design] Split JsonStringScanner, which mixed the syntax of JSON strings with the decoding of raw UTF-8 bytes: multi-byte sequences are now decoded by a new package-private JsonUtf8Decoder, mirroring how the writing side already separates JsonStringLiteral from JsonUtf8Output."
+   },
+   {
+    "accepted": true,
+    "made": true,
+    "mode": "design",
+    "n": 7,
+    "what": "[design] Give the words true, false and null, and the errors for any other word, a scanner of their own (JsonWordScanner) next to those for strings and numbers, so that JsonTokener only decides which kind of token comes next."
+   },
+   {
+    "accepted": true,
+    "made": true,
+    "mode": "design",
+    "n": 8,
+    "what": "[design] Moved the translation of Java values (scalars, collections, maps, arrays) into JSON out of the fluent JsonWriterBase into a new package-private JsonValueWriter, where the rule for which Java type becomes what exists once instead of once with and once without a key; for that, JsonDocumentWriter now separates beginning a value's place (beginValue/beginMember) from writing the value itself."
+   },
+   {
+    "anchor": "better",
+    "back_to": null,
+    "valid": true
+   },
+   {
+    "made": false,
+    "mode": "due",
+    "why": "the author found nothing worth a step"
+   },
+   {
+    "accepted": true,
+    "made": true,
+    "mode": "design",
+    "n": 10,
+    "what": "[design] Give the rule of which Java types can be written, and as what, one home: JsonValueWriter classifies each value once into a Kind that decides how it is written, replacing type tests scattered over four of its methods and JsonDocumentWriter, which no longer inspects Java types at all."
+   },
+   {
+    "anchor": "better",
+    "back_to": null,
+    "valid": true
+   }
+  ],
+  "status": {
+   "accepted": 7,
+   "analyzers_goal_met": false,
+   "anchor": {
+    "as_tested": false,
+    "same_hand": true,
+    "tree": "05d8aef73176a180df733f67d79658f7",
+    "valid": true,
+    "verdict": "better"
+   },
+   "anchor_is_current": true,
+   "by_findings": 4,
+   "by_verdict": 3,
+   "differs_from_original": true,
+   "findings": {
+    "allowed": 269,
+    "left": 349,
+    "now": 353,
+    "original": 1073,
+    "over": {
+     "pmd:AvoidStringBufferField": 2,
+     "pmd:ExhaustiveSwitchHasDefault": 1,
+     "pmd:TooManyMethods": 1
+    }
+   },
+   "same_hand": true,
+   "steps": 8,
+   "worst_method": {
+    "now": 25,
+    "original": 47
+   }
+  }
+ }
+}

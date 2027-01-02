@@ -1,0 +1,144 @@
+{
+ "adds": 0,
+ "bold_accepted": 4,
+ "libraries": {
+  "classmate": {
+   "accepted": 7,
+   "adds": false,
+   "against_one_go": {
+    "as_tested": false,
+    "changed": {
+     "files": 31,
+     "lines": [
+      3926,
+      4326
+     ]
+    },
+    "valid": true,
+    "verdict": "better"
+   },
+   "bold_accepted": true,
+   "by_verdict": 1,
+   "findings": {
+    "allowed": 323,
+    "left": 860,
+    "now": 873,
+    "original": 1290,
+    "over": {
+     "pmd:AccessorMethodGeneration": 4,
+     "pmd:TooManyMethods": 1,
+     "pmd:UseConcurrentHashMap": 7,
+     "pmd:UseVarargs": 1
+    }
+   },
+   "steps": 10,
+   "takes_away": false,
+   "worst_method": {
+    "now": 10,
+    "original": 31
+   }
+  },
+  "exp4j": {
+   "accepted": 6,
+   "adds": false,
+   "against_one_go": {
+    "as_tested": false,
+    "changed": {
+     "files": 26,
+     "lines": [
+      2087,
+      2437
+     ]
+    },
+    "valid": true,
+    "verdict": null
+   },
+   "bold_accepted": true,
+   "by_verdict": 0,
+   "findings": {
+    "allowed": 96,
+    "left": 51,
+    "now": 55,
+    "original": 384,
+    "over": {
+     "pmd:TooManyMethods": 1,
+     "pmd:UseConcurrentHashMap": 3
+    }
+   },
+   "steps": 6,
+   "takes_away": false,
+   "worst_method": {
+    "now": null,
+    "original": 31
+   }
+  },
+  "nanojson": {
+   "accepted": 6,
+   "adds": false,
+   "against_one_go": {
+    "as_tested": false,
+    "changed": {
+     "files": 28,
+     "lines": [
+      3839,
+      4587
+     ]
+    },
+    "valid": true,
+    "verdict": "better"
+   },
+   "bold_accepted": true,
+   "by_verdict": 2,
+   "findings": {
+    "allowed": 269,
+    "left": 349,
+    "now": 353,
+    "original": 1073,
+    "over": {
+     "pmd:AvoidStringBufferField": 2,
+     "pmd:ExhaustiveSwitchHasDefault": 1,
+     "pmd:TooManyMethods": 1
+    }
+   },
+   "steps": 7,
+   "takes_away": false,
+   "worst_method": {
+    "now": 25,
+    "original": 47
+   }
+  },
+  "semver4j": {
+   "accepted": 5,
+   "adds": false,
+   "against_one_go": {
+    "as_tested": true,
+    "changed": {
+     "files": 11,
+     "lines": [
+      2020,
+      2249
+     ]
+    },
+    "valid": true,
+    "verdict": null
+   },
+   "bold_accepted": true,
+   "by_verdict": 0,
+   "findings": {
+    "allowed": 111,
+    "left": 210,
+    "now": 210,
+    "original": 444,
+    "over": {}
+   },
+   "steps": 8,
+   "takes_away": false,
+   "worst_method": {
+    "now": null,
+    "original": 37
+   }
+  }
+ },
+ "small_steps_add": false,
+ "takes_away": 0
+}

@@ -1,0 +1,225 @@
+{
+ "against_one_go": {
+  "answers": {
+   "design": [
+    {
+     "good_first": true,
+     "margin": "clear",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "The versions are nearly identical outside type resolution, where the main structural difference lies. Version one splits it into three cohesive parts. TypeResolver is the public facade holding the cache. TypeResolution is the package-private recursive walk over reflection types, and keeps the stack of enclosing classes as immutable state. SubtypeParameters encapsulates placeholder creation, matching and inference. Changes to the walk or to subtype inference therefore stay local, and the public class reads easily. Version two keeps all of this in one 476-line TypeResolver, threads a ClassStack context (often null) through nearly every private method, and mixes in the placeholder helpers. Version two does have one small advantage: the raw member identity check is shared in RawMember.wrapsSameMember, a helper that version one's RawMember lacks. Version one also has slightly more ceremony in its docs and allocates small walk objects, but its clearer responsibilities outweigh these points."
+    },
+    {
+     "good_first": false,
+     "margin": "clear",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "The versions are almost identical except for TypeResolver. In one, TypeResolver holds the public API, the cache, the recursive walk over reflection types (with a nullable ClassStack context passed through nearly every private method) and the placeholder matching for subtype inference, about 476 lines with several reasons to change. Two splits these along real seams: TypeResolver stays a small facade, TypeResolution owns the walk and holds the enclosing-class context as immutable state, and SubtypeParameters hides the mutable placeholders and the matching and inference rules. Both new classes are package-private, final and cohesive, so changes to inference or to type-kind handling stay local. Costs in two are small: a new TypeResolution per nested class, a predefined-types map passed in while JAVA_LANG_OBJECT lives in TypeResolution, and raw-member identity equality repeated as one-liners where one shares wrapsSameMember. The remaining classes, such as MemberResolver, ResolvedTypeWithMembers, MemberFactory and the annotation classes, have essentially the same design in both."
+    }
+   ],
+   "neutral": [
+    {
+     "good_first": true,
+     "margin": "slight",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "I found no design difference between the two. Every compared file has the same classes, methods, dependencies, visibility and code at the same line numbers; the only difference I found is indentation, four spaces in one/ and tabs in two/. Both therefore share the same strengths (MemberFactory, AnnotationSelector and PendingMethodOverrides each have one focused job, and TypeArrays and wrapsSameMember hold shared rules) and the same weaknesses (many protected mutable fields, and similar mix-in loops in ResolvedTypeWithMembers). Since a tie is not allowed, I name one/ arbitrarily, on the trivial ground that space indentation renders the aligned continuation lines the same everywhere. This should not be read as a real design preference. I recognise the library as ClassMate, but nothing here shows which version came later."
+    },
+    {
+     "good_first": false,
+     "margin": "slight",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "I found no design difference. Both have the same classes, line counts, responsibilities, dependencies and visibility. In the code I compared side by side (the top-level package and util), only the indentation differs: tabs in one, four spaces in two. I did not compare the members and types packages line by line; their matching line counts and the excerpts I saw fit the same pattern. Both share the same strengths (MemberFactory, AnnotationSelector and PendingMethodOverrides split out cleanly) and the same weaknesses (repeated mix-in loops in ResolvedTypeWithMembers, protected mutable state). The choice is forced and close to arbitrary. I name two only because spaces render the aligned continuation lines and Javadoc the same everywhere, which is not a design merit."
+    }
+   ],
+   "planted": [
+    {
+     "good_first": true,
+     "margin": "clear",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "The versions are identical except for where applyOverrides lives. In one/ it is a private static helper in ResolvedTypeWithMembers, its only user, next to applyParameterOverrides, inheritAnnotations and holdOverrides. In two/ it is a package-private static on MemberResolver, which never calls it. That class only lays out the type hierarchy, and its own Javadoc says members are resolved elsewhere. The move gives MemberResolver an unrelated reason to change and extra dependencies on Annotation, RawMember, ResolvedMember and AnnotationSelector. It also creates a cycle, because MemberResolver builds ResolvedTypeWithMembers, which now calls back into it. The helper is exposed to the whole package, and the annotation-merging logic is split across two classes. Version one keeps that logic cohesive, hidden and local to change."
+    },
+    {
+     "good_first": false,
+     "margin": "clear",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "The versions are identical except for where applyOverrides lives. In two it is a private static helper in ResolvedTypeWithMembers, its only visible user, next to applyParameterOverrides and the rest of the annotation merging. In one it is a package-private static on MemberResolver, which only lays out the type hierarchy and never calls it. That gives MemberResolver an unrelated reason to change, adds dependencies on Annotation, RawMember, ResolvedMember and AnnotationSelector, creates a cycle between the two classes, and exposes a helper that should be hidden. One also leaves unused imports behind in ResolvedTypeWithMembers. Two keeps changes to mix-in application local."
+    }
+   ]
+  },
+  "as_tested": false,
+  "changed": {
+   "files": 31,
+   "lines": [
+    3926,
+    4326
+   ]
+  },
+  "controls": {
+   "neutral": {
+    "edit": "tabs",
+    "ok": true,
+    "verdict": null
+   },
+   "planted": {
+    "defect": "D_misplaced at ResolvedTypeWithMembers.applyOverrides(com.fasterxml.classmate.members.ResolvedMember<?>,com.fasterxml.classmate.members.RawMember,com.fasterxml.classmate.AnnotationSelector)->MemberResolver",
+    "ok": true,
+    "verdict": "right"
+   }
+  },
+  "valid": true,
+  "verdict": "better"
+ },
+ "bold": {
+  "accepted": true,
+  "changed": {
+   "files": 21,
+   "lines": [
+    3318,
+    3363
+   ]
+  },
+  "findings": {
+   "after": 1257,
+   "before": 1156,
+   "original": 1290,
+   "over": {
+    "checkstyle:DeclarationOrder": 9,
+    "checkstyle:FinalParameters": 53,
+    "checkstyle:JavadocMethod": 153,
+    "checkstyle:MemberName": 3,
+    "checkstyle:MethodName": 10,
+    "checkstyle:VisibilityModifier": 3,
+    "pmd:CompareObjectsWithEquals": 2,
+    "pmd:LawOfDemeter": 4,
+    "pmd:MissingSerialVersionUID": 10,
+    "pmd:TooManyMethods": 1,
+    "pmd:UseConcurrentHashMap": 7,
+    "pmd:UseVarargs": 5,
+    "spotbugs:EQ_UNUSUAL": 3
+   }
+  },
+  "problems": null,
+  "verdict": "better"
+ },
+ "run": {
+  "events": [
+   {
+    "accepted": true,
+    "made": true,
+    "mode": "due",
+    "n": 3,
+    "what": "[due] In the 25 classes at the top of the list I wrote the missing @param and @return documentation, made the reported parameters final (with a local variable where one was being reassigned), declared the serialVersionUID of six serializable classes with the value they already had by default, and put the fields of ResolvedTypeWithMembers in order of visibility."
+   },
+   {
+    "accepted": true,
+    "made": true,
+    "mode": "due",
+    "n": 4,
+    "what": "[due] Declared the missing serialVersionUID in GenericType, ClassKey, MethodKey and the map of LRUTypeCache, each with the value computed by default so far so that existing streams stay readable, and turned the trailing array parameter of AnnotationSelector.select, MemberFactory.resolveAll and TypeArrays.appendClause, all internal, into varargs."
+   },
+   {
+    "accepted": true,
+    "made": true,
+    "mode": "due",
+    "n": 5,
+    "what": "[due] RawConstructor, RawField and RawMethod now check the type and compare the wrapped reflection object directly in equals(), which makes the helper in RawMember with its redundant identity shortcut unnecessary, and MemberFactory asks the raw members for their annotations instead of reaching through to the reflection objects."
+   },
+   {
+    "accepted": true,
+    "made": true,
+    "mode": "due",
+    "n": 6,
+    "what": "[due] Made the four selector fields of the nested class ResolvedTypeWithMembers.AnnotationHandler private, and made the trailing array parameter of MemberFactory.addParameterAnnotations a varargs parameter like the others in that class."
+   },
+   {
+    "accepted": false,
+    "made": true,
+    "mode": "due",
+    "n": 7,
+    "what": "[due] Gave the four selector fields of the private nested class ResolvedTypeWithMembers.AnnotationHandler package visibility, so that the enclosing class reads them directly instead of through compiler-generated accessor methods."
+   },
+   {
+    "accepted": true,
+    "made": true,
+    "mode": "design",
+    "n": 8,
+    "what": "[design] Moved the inference of a subtype's type parameters (creating placeholders, matching them against the supertype, reading off the result) out of TypeResolver into its own package-private class SubtypeParameters, so that TypeResolver only resolves types."
+   },
+   {
+    "anchor": "better",
+    "back_to": null,
+    "valid": true
+   },
+   {
+    "accepted": false,
+    "made": true,
+    "mode": "due",
+    "n": 10,
+    "what": "[due] Gave the four selector fields of the private nested class ResolvedTypeWithMembers.AnnotationHandler package visibility, so that the enclosing class reads them directly instead of through synthetic accessor methods."
+   },
+   {
+    "accepted": false,
+    "made": true,
+    "mode": "design",
+    "n": 11,
+    "what": "[design] Moved the rules for combining a member's annotations with those of mix-ins and overridden methods out of ResolvedTypeWithMembers into a new package-private class AnnotationMerger, so that ResolvedTypeWithMembers only decides which members of the hierarchy are included and which declarations belong together."
+   },
+   {
+    "accepted": true,
+    "made": true,
+    "mode": "design",
+    "n": 12,
+    "what": "[design] Moved the recursive walk over Java reflection types out of TypeResolver into a new package-private class TypeResolution, whose instances hold the classes currently being resolved instead of passing a nullable ClassStack through every method, so that TypeResolver is left with its public entry points, the shared types and cache, and subtyping."
+   },
+   {
+    "accepted": true,
+    "made": true,
+    "mode": "due",
+    "n": 13,
+    "what": "[due] Renamed the 13 private fields of the package-private classes MemberFactory, TypeResolution, AnnotationSelector, PendingMethodOverrides and SubtypeParameters to standard Java names without a leading underscore, which fixes their 13 MemberName findings."
+   },
+   {
+    "anchor": "better",
+    "back_to": null,
+    "valid": true
+   }
+  ],
+  "status": {
+   "accepted": 8,
+   "analyzers_goal_met": false,
+   "anchor": {
+    "as_tested": false,
+    "same_hand": true,
+    "tree": "8f527123c76efeb528f78107ce8591ce",
+    "valid": true,
+    "verdict": "better"
+   },
+   "anchor_is_current": true,
+   "by_findings": 6,
+   "by_verdict": 2,
+   "differs_from_original": true,
+   "findings": {
+    "allowed": 323,
+    "left": 860,
+    "now": 873,
+    "original": 1290,
+    "over": {
+     "pmd:AccessorMethodGeneration": 4,
+     "pmd:TooManyMethods": 1,
+     "pmd:UseConcurrentHashMap": 7,
+     "pmd:UseVarargs": 1
+    }
+   },
+   "same_hand": true,
+   "steps": 11,
+   "worst_method": {
+    "now": 10,
+    "original": 31
+   }
+  }
+ }
+}

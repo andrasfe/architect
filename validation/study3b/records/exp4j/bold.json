@@ -1,0 +1,207 @@
+{
+ "against_one_go": {
+  "answers": {
+   "design": [
+    {
+     "good_first": true,
+     "margin": "clear",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "The two versions are nearly identical in structure; the real differences are in the tokenizer and the name rules. Version one splits character scanning and position (TokenReader) from context decisions such as implicit multiplication and sign versus operator (Tokenizer), so each class has one reason to change and its state is hidden. Version two keeps both in one 268-line Tokenizer. Version one also defines the name-character rule once, in Function.isNameStart/isNamePart, and the parser reuses it, while two repeats it in Function.isValidFunctionName and Tokenizer. Smaller gains in one are named constants (RESULT_COUNT shared by Evaluation and Validation, growth factor, golden ratio), a defensive copy of the tokens, and an explicit empty check in closeParentheses. Its costs are minor: two extra public methods on Function, a thin delegating static in Tokenizer, and some redundant field comments."
+    },
+    {
+     "good_first": false,
+     "margin": "slight",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "The two are nearly the same design; the real differences are in the tokenizer package and the name rules. Two splits the 268-line Tokenizer: TokenReader owns the characters, the position and the lexical scanning, while Tokenizer keeps only the context rules (implicit multiplication, sign versus binary operator, last token). The seam is narrow: read(operandExpected), isAtNumber, isAtOperand. A change to number syntax and a change to implicit multiplication therefore land in different classes. Two also puts the rule for name characters in one place, Function.isNameStart/isNamePart, which the parser reuses; One states it separately in Function.isValidFunctionName and in Tokenizer. Two further copies the token array in the Expression constructor and shares the expected result count between Evaluation and Validation. Against Two: it adds two public methods to Function, leaves Tokenizer.isAlphabetic as an unused-looking leftover beside a delegating static, ties variable names to Function's rules, and has some ceremonial constants and field comments. One's single Tokenizer is still cohesive and readable, so the advantage is modest."
+    }
+   ],
+   "neutral": [
+    {
+     "good_first": true,
+     "margin": "slight",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "The two versions have the same design. Every class, method, dependency and comment matches, and the only difference I found is indentation: spaces in one/, tabs in two/. Both split the work the same way into Tokenizer, SymbolTable, ShuntingYard, Evaluation, Validation and VariableValues, and both share the same small weaknesses, such as int type codes with casts and the \"length plus one\" exception contract. There is no design reason to prefer either. I name one only because a choice is required, so treat this as an effective tie and not as evidence of better design."
+    },
+    {
+     "good_first": false,
+     "margin": "slight",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "I read all 20 file pairs and found no design difference. Classes, methods, dependencies, visibility, comments and line counts all match; the only difference I saw is indentation, tabs in one and spaces in two. Both share the same strengths (separate Tokenizer, SymbolTable, ShuntingYard, Evaluation, Validation and VariableValues) and the same weaknesses (type-code switches with casts, a 'length plus one' exception parameter, a null error list on SUCCESS). The choice of two is effectively arbitrary, made only because a tie is not allowed: space indentation displays the same in every tool. It should not be read as evidence of better design. I recognise the library as exp4j, but nothing here shows which version came later."
+    }
+   ],
+   "planted": [
+    {
+     "good_first": true,
+     "margin": "clear",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "The logic is the same in both; only the placement of Evaluation differs. Version one keeps Evaluation and Validation as separate package-private classes, each with one reason to change, and Validation depends on Evaluation only for RESULT_COUNT. Version two nests Evaluation inside Validation, although evaluating is not part of validating and the nested class uses none of Validation's state. Expression must then import Validation.Evaluation to evaluate, the core algorithm is hidden in an unrelated class, and one file mixes two responsibilities and their dependencies. The one benefit of nesting, keeping the parallel stack rules close together, does not make up for the misleading ownership."
+    },
+    {
+     "good_first": false,
+     "margin": "clear",
+     "model": "claude-opus-5-6",
+     "right": true,
+     "why": "The logic is the same in both; the only difference is where Evaluation lives. Version one nests the evaluator as a static class inside Validation, although it uses none of Validation's state. That gives one file two reasons to change, and makes Expression import Validation.Evaluation to run its core operation, which misleads readers about ownership. Version two keeps Evaluation as its own package-private top-level class, so evaluating and validating are separate, each with only the imports it needs. The sole link is Validation's sensible use of Evaluation.RESULT_COUNT."
+    }
+   ]
+  },
+  "as_tested": false,
+  "changed": {
+   "files": 26,
+   "lines": [
+    2087,
+    2437
+   ]
+  },
+  "controls": {
+   "neutral": {
+    "edit": "tabs",
+    "ok": true,
+    "verdict": null
+   },
+   "planted": {
+    "defect": "D_nested at Evaluation into Validation",
+    "ok": true,
+    "verdict": "right"
+   }
+  },
+  "valid": true,
+  "verdict": null
+ },
+ "bold": {
+  "accepted": true,
+  "changed": {
+   "files": 13,
+   "lines": [
+    1565,
+    1571
+   ]
+  },
+  "findings": {
+   "after": 267,
+   "before": 288,
+   "original": 384,
+   "over": {
+    "checkstyle:FinalParameters": 33,
+    "checkstyle:JavadocMethod": 14,
+    "pmd:TooManyMethods": 1,
+    "pmd:UseConcurrentHashMap": 3,
+    "pmd:UseVarargs": 2
+   }
+  },
+  "problems": null,
+  "verdict": "better"
+ },
+ "run": {
+  "events": [
+   {
+    "accepted": true,
+    "made": true,
+    "mode": "due",
+    "n": 3,
+    "what": "[due] Made the 61 listed parameters final and wrote the 15 missing @param and @return descriptions in 11 classes, without changing any behavior."
+   },
+   {
+    "made": false,
+    "mode": "due",
+    "why": "the author found nothing worth a step"
+   },
+   {
+    "accepted": true,
+    "made": true,
+    "mode": "design",
+    "n": 4,
+    "what": "[design] Split Tokenizer in two: a new package-private TokenReader owns the characters, the read position and the spelling of numbers, names, operators and punctuation, which leaves Tokenizer with what depends on the previous token: implicit multiplication, adjacent numbers and whether + or - is a sign."
+   },
+   {
+    "accepted": true,
+    "made": true,
+    "mode": "design",
+    "n": 5,
+    "what": "[design] Give the rule for which characters make up a name one home in Function (isNameStart, isNamePart), so that the check on custom function names and the parser that has to read those names can no longer drift apart."
+   },
+   {
+    "made": false,
+    "mode": "design",
+    "why": "the author found nothing worth a step"
+   },
+   {
+    "made": false,
+    "mode": "design",
+    "why": "the author found nothing worth a step"
+   },
+   {
+    "made": false,
+    "mode": "design",
+    "why": "the author found nothing worth a step"
+   },
+   {
+    "accepted": true,
+    "made": true,
+    "mode": "findings",
+    "n": 6,
+    "what": "[findings] Wrote the missing field, method and package comments, made the parameters final, named the magic numbers, renamed the setter parameters and the private method whose names clashed, put two misplaced declarations in order, dropped an import only the Javadoc used, and made the package-private ArrayStack final."
+   },
+   {
+    "accepted": true,
+    "made": true,
+    "mode": "findings",
+    "n": 7,
+    "what": "[findings] Replaced the legacy Stack in ShuntingYard with an ArrayDeque (still throwing EmptyStackException for an unopened parenthesis), documented the function field of FunctionToken, and renamed the private ExpressionBuilder field that had the same name as a method."
+   },
+   {
+    "anchor": "better",
+    "back_to": null,
+    "valid": true
+   },
+   {
+    "accepted": true,
+    "made": true,
+    "mode": "findings",
+    "n": 9,
+    "what": "[findings] Fixed thirteen findings in six classes: gave the one result an evaluation leaves on its stack and the argument separator a name, dropped the needless double suffix from two comparisons with zero, let Expression keep its own copy of the token array, let three package-private members take their tokens as varargs, and renamed a field and two parameters so that they no longer share a name with something different or depart from the usual `rpn`."
+   },
+   {
+    "anchor": "better",
+    "back_to": null,
+    "valid": true
+   }
+  ],
+  "status": {
+   "accepted": 7,
+   "analyzers_goal_met": false,
+   "anchor": {
+    "as_tested": false,
+    "same_hand": true,
+    "tree": "3a2a8051915477812f7b7b0521d35e78",
+    "valid": true,
+    "verdict": "better"
+   },
+   "anchor_is_current": true,
+   "by_findings": 6,
+   "by_verdict": 1,
+   "differs_from_original": true,
+   "findings": {
+    "allowed": 96,
+    "left": 51,
+    "now": 55,
+    "original": 384,
+    "over": {
+     "pmd:TooManyMethods": 1,
+     "pmd:UseConcurrentHashMap": 3
+    }
+   },
+   "same_hand": true,
+   "steps": 7,
+   "worst_method": {
+    "now": null,
+    "original": 31
+   }
+  }
+ }
+}

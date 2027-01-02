@@ -3844,7 +3844,11 @@ same model re-designing in one go.
 * **One go was named against the loop's tree in 3 of 4 libraries, and never the other way** (no bar; budgets not matched). The one-go author splits a large class along all its responsibilities at once; fifteen small moves do not get there. One of five one-go trees broke the contract with subclasses, and only
   the gates saw it. So the gates and the judge held up, and the advice to make one small move per step did not pay.
 
-**Not shown.** Anything for libraries the model does not know, or for large systems. That a bold first re-design held to the same gates, followed by small steps, is the better recipe: the trial suggests it and did not test it. That two trees of a loop, which share
+**Study 3b: a bold move first** ([result](validation/study3b/REPORT.md); `architect gradual run --bold`). On the four libraries whose one-go tree stands, that tree was tried as the loop's first design step and up to ten small steps followed. All four bold trees were accepted by the strict verdict. Of 31
+further steps, 3 were design moves the judge accepted and 21 removed findings. The final tree was named against the bold one where design steps had been added (two libraries, both over more files than the judge was tested on, so they do not count) and got no verdict where only findings were removed. **The bar
+("small steps add to a bold start", 3 of 4) was not met.** So the recipe is: **the hand, a bold re-design, then steps that remove findings**; the anchor that counts is the one right after the bold move, while the change is still within the tested size. exp4j ended with 55 findings where the original has 384.
+
+**Not shown.** Anything for libraries the model does not know, or for large systems. That the recipe above is better than one go alone at equal cost. That two trees of a loop, which share
 most of their lines, are judged as well as the two rewritings made apart of study 2f (they should be: apart is the harder case). That steps stay good when an author has learnt what the judge likes. Anything for systems too large for the anchor to read: there the chain of steps and anchors per part is all there is.
 
 **Not built.** People's own demands beyond the published API (standards, requirements) as gates of a step. Tests other than JUnit 3 and 4, and more than one module. A measure of how much the tests pin down. The panel of three on the current tree.
