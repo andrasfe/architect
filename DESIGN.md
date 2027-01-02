@@ -3561,6 +3561,10 @@ findings least of all (54%).
 **Study 2b** ([result](validation/study2b/REPORT.md)) asked the same judge once more, about 114 libraries whose classes it could not name. It agreed with the maintainers in 82% of them, and in 78% where they had merged classes. **It still does not count as
 calibrated:** it failed the neutral control, where it says that there is no difference and, as the question allows no tie, always names the original. So its verdict on a re-design is no evidence, by the rule published beforehand.
 
+**Study 2c** ([result](validation/study2c/REPORT.md)) tested three measures of the analyzers once more, without any AI, on 651 libraries no analyzer had been run on. **One passed, weakly: the complexity of the worst method** is lower on the maintainers' side in 62% of the
+commits where it differs (one commit in five), for splits and merges alike. Repeated code, the strongest hint of study 2, is at a coin's 51%, and the cognitive count at 58% misses the bar. The number of findings, of decisions and of lines follows the number of files:
+it says nothing about which version the maintainers chose. So the worst method's complexity may be shown and may guide what to work on, and its change over many re-designs is weak evidence; nothing else of the analyzers is evidence that a design got better.
+
 **The outside analyzers are `due` by the definition of good design (§18), not by this evidence.** They do not meet it: `validation/REPORT.md` says how far they are from it. Changing that changes the definition, which is the owner's to do. The owner has since said that not every finding has to be met; from the fourth edition on only what a rule finds beyond the original is due (§18.12). The owner has also said that a re-design has to be much better than the original; from the fifth edition on a quarter of the original's findings at most is left (§18.13).
 
 ### 18.12 Ground rules: how much of the analyzers' feedback must be met, and who decides (fourth edition)

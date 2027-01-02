@@ -82,8 +82,15 @@ def batch(work, cs, cache):
 def measure(work, which):
     cache = os.environ["ARCHITECT_CACHE"]; done = {r["id"] for r in lines("measures.jsonl")}
     cs = [c for c in load(p("cases.json"))["cases"] if c["part"] == which and c["id"] not in done]
+    from architect import hotspot
+    def safely(part):
+        """PMD gives up on a whole run for some files (exit 1): halve until the commit with such a file stands alone, and leave that one out."""
+        try: return batch(work, part, cache)
+        except (hotspot.GateError, ET.ParseError) as e:
+            if len(part) == 1: print("left out:", part[0]["id"], str(e)[-200:].replace("\n", " "), flush=True); return [{"id": part[0]["id"], "unread": True}]
+            return safely(part[:len(part) // 2]) + safely(part[len(part) // 2:])
     for i in range(0, len(cs), BATCH):
-        rows = batch(work, cs[i:i + BATCH], cache)
+        rows = safely(cs[i:i + BATCH])
         with open(p("measures.jsonl"), "a", encoding="utf-8") as f: f.writelines(json.dumps(r, sort_keys=True) + "\n" for r in rows)
         print(i + len(rows), "of", len(cs), flush=True)
 
@@ -112,7 +119,7 @@ def agree(cs, values, m, tail):
 
 
 def analyse(cs, rows, tested=MEASURES, others=OTHERS):
-    values = {r["id"]: r for r in rows if "better" in r}; unread = sorted(r["id"] for r in rows if r.get("unread")); plainly = [c for c in cs if not SELECTS.search(c.get("subject", ""))]
+    ids = {c["id"] for c in cs}; values = {r["id"]: r for r in rows if "better" in r and r["id"] in ids}; unread = sorted(r["id"] for r in rows if r.get("unread") and r["id"] in ids); plainly = [c for c in cs if not SELECTS.search(c.get("subject", ""))]
     return {"cases": len(cs), "measured": len(values), "unread": len(unread), "missing": sorted(c["id"] for c in cs if c["id"] not in values and c["id"] not in unread),
             "tested": {m: agree(cs, values, m, TAIL) for m in tested}, "without subjects that name the measure": {m: agree(plainly, values, m, TAIL) for m in tested},
             "reported only": {m: agree(cs, values, m, .025) for m in others}}

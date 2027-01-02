@@ -1,0 +1,228 @@
+{
+ "cases": 809,
+ "measured": 795,
+ "missing": [],
+ "reported only": {
+  "decisions": {
+   "agrees with maintainers": false,
+   "balanced": 0.47,
+   "cases": 795,
+   "differ": 705,
+   "interval": [
+    0.437,
+    0.503
+   ],
+   "merge": {
+    "differ": 219,
+    "lower": 0.753
+   },
+   "split": {
+    "differ": 486,
+    "lower": 0.187
+   }
+  },
+  "findings": {
+   "agrees with maintainers": false,
+   "balanced": 0.478,
+   "cases": 795,
+   "differ": 772,
+   "interval": [
+    0.445,
+    0.511
+   ],
+   "merge": {
+    "differ": 233,
+    "lower": 0.755
+   },
+   "split": {
+    "differ": 539,
+    "lower": 0.2
+   }
+  },
+  "heavy_share": {
+   "agrees with maintainers": false,
+   "balanced": 0.568,
+   "cases": 795,
+   "differ": 429,
+   "interval": [
+    0.522,
+    0.613
+   ],
+   "merge": {
+    "differ": 153,
+    "lower": 0.379
+   },
+   "split": {
+    "differ": 276,
+    "lower": 0.757
+   }
+  },
+  "lines": {
+   "agrees with maintainers": false,
+   "balanced": 0.477,
+   "cases": 795,
+   "differ": 792,
+   "interval": [
+    0.449,
+    0.505
+   ],
+   "merge": {
+    "differ": 239,
+    "lower": 0.82
+   },
+   "split": {
+    "differ": 553,
+    "lower": 0.134
+   }
+  },
+  "ncss_worst": {
+   "agrees with maintainers": true,
+   "balanced": 0.622,
+   "cases": 795,
+   "differ": 259,
+   "interval": [
+    0.556,
+    0.686
+   ],
+   "merge": {
+    "differ": 73,
+    "lower": 0.658
+   },
+   "split": {
+    "differ": 186,
+    "lower": 0.586
+   }
+  },
+  "pmd": {
+   "agrees with maintainers": false,
+   "balanced": 0.517,
+   "cases": 795,
+   "differ": 698,
+   "interval": [
+    0.478,
+    0.554
+   ],
+   "merge": {
+    "differ": 214,
+    "lower": 0.664
+   },
+   "split": {
+    "differ": 484,
+    "lower": 0.37
+   }
+  }
+ },
+ "tested": {
+  "cognitive_worst": {
+   "agrees with maintainers": false,
+   "balanced": 0.583,
+   "cases": 795,
+   "differ": 185,
+   "interval": [
+    0.483,
+    0.681
+   ],
+   "merge": {
+    "differ": 49,
+    "lower": 0.592
+   },
+   "split": {
+    "differ": 136,
+    "lower": 0.574
+   }
+  },
+  "decisions_worst": {
+   "agrees with maintainers": true,
+   "balanced": 0.62,
+   "cases": 795,
+   "differ": 166,
+   "interval": [
+    0.519,
+    0.718
+   ],
+   "merge": {
+    "differ": 49,
+    "lower": 0.633
+   },
+   "split": {
+    "differ": 117,
+    "lower": 0.607
+   }
+  },
+  "repeated": {
+   "agrees with maintainers": false,
+   "balanced": 0.508,
+   "cases": 795,
+   "differ": 264,
+   "interval": [
+    0.432,
+    0.587
+   ],
+   "merge": {
+    "differ": 77,
+    "lower": 0.545
+   },
+   "split": {
+    "differ": 187,
+    "lower": 0.471
+   }
+  }
+ },
+ "unread": 14,
+ "without subjects that name the measure": {
+  "cognitive_worst": {
+   "agrees with maintainers": false,
+   "balanced": 0.584,
+   "cases": 684,
+   "differ": 157,
+   "interval": [
+    0.466,
+    0.698
+   ],
+   "merge": {
+    "differ": 37,
+    "lower": 0.568
+   },
+   "split": {
+    "differ": 120,
+    "lower": 0.6
+   }
+  },
+  "decisions_worst": {
+   "agrees with maintainers": true,
+   "balanced": 0.641,
+   "cases": 684,
+   "differ": 139,
+   "interval": [
+    0.524,
+    0.745
+   ],
+   "merge": {
+    "differ": 35,
+    "lower": 0.657
+   },
+   "split": {
+    "differ": 104,
+    "lower": 0.625
+   }
+  },
+  "repeated": {
+   "agrees with maintainers": false,
+   "balanced": 0.5,
+   "cases": 684,
+   "differ": 222,
+   "interval": [
+    0.411,
+    0.591
+   ],
+   "merge": {
+    "differ": 55,
+    "lower": 0.527
+   },
+   "split": {
+    "differ": 167,
+    "lower": 0.473
+   }
+  }
+ }
+}
