@@ -671,6 +671,62 @@ def cmd_demo(args):
     return 0 if machine.decide(run)["action"] == "done" else 1
 
 
+def cmd_gradual(args):
+    """§18.15: gradual improvement of a plain source tree, one step at a time."""
+    from architect import gradual
+    try:
+        if args.action == "init":
+            if not args.src or not args.tests:
+                raise gradual.Refused("init needs --src and --tests")
+            r = gradual.init(args.dir, args.src, args.tests, args.lib, args.test_lib)
+            return _out(args, r, f"started in {args.dir}: {r['files']} source file(s), {r['passing']} of {r['tests']} test(s) pass on the original, "
+                        f"the analyzers find {r['findings']} (the owner's goal: at most {r['allowed']} of them left)", 0)
+        g = gradual.Gradual(args.dir)
+        if args.action == "status":
+            r = gradual.status(g)
+            f, a = r["findings"], r["anchor"]
+            over = ", ".join(f"{k} +{n}" for k, n in f["over"].items())
+            return _out(args, r, f"{r['accepted']} of {r['steps']} step(s) accepted ({r['by_verdict']} by the judge's verdict, {r['by_findings']} by fewer findings)\n"
+                        f"analyzers: {f['now']} finding(s), {f['original']} in the original; {f['left']} of the original's left, {f['allowed']} allowed"
+                        + (f"; due, over the original: {over}" if over else "") + f" -> goal {'met' if r['analyzers_goal_met'] else 'not met'}\n"
+                        + ("no anchor yet" if not a else f"last anchor: {a['verdict'] or 'no verdict'} against the original"
+                           + ("" if a["valid"] else " (does not count: a control came out wrong)") + ("" if r["anchor_is_current"] else "; the tree has moved since")), 0)
+        if args.action == "weak":
+            r = gradual.weak(g)
+            return _out(args, r, "\n".join([f"rule  {x['rule']}: {x['now']} (original {x['original']})" for x in r["rules"]]
+                                            + [f"class {x['class']}: {x['findings']} finding(s)" for x in r["classes"]]
+                                            + [f"copy  {x['where']}: {x['message']}" for x in r["repeated"]]
+                                            + [f"refused lately: {x['what']}\n   " + "\n   ".join(_short(w, 500) for w in x["why"]) for x in r["refused_lately"]]), 0)
+        if args.action == "try":
+            if not args.src or not args.what:
+                raise gradual.Refused("try needs the candidate's sources (--src) and what the step does (--what)")
+            r = gradual.attempt(g, args.src, args.what, args.model or gradual.MODEL)
+            if r["accepted"]:
+                return _out(args, dict(r, result="accepted"), f"step {r['n']} ACCEPTED: {r['why']}. Findings {r['findings']['before']} -> {r['findings']['after']}", 0)
+            why = "; ".join(r["problems"]) if r.get("problems") else r["why"] + ". The judge said: " + " | ".join(_short(a["why"], 700) for a in r["answers"])
+            return _out(args, dict(r, result="refused"), f"step {r['n']} REFUSED (the tree stays as it was): {why}", 20)
+        if args.action == "anchor":
+            r = gradual.anchor(g, args.model or gradual.MODEL)
+            c = r["controls"]
+            ctl = "; ".join(f"{k}: {'missing' if not v else 'as it should be' if v['ok'] else 'WRONG (' + str(v['verdict']) + ')'}" for k, v in c.items())
+            head = f"anchor: the tree against the original: {r['verdict'] or 'no verdict'}" + ("" if r["as_tested"] else " (larger than what the judge was tested on)")
+            if not r["valid"]:
+                return _out(args, dict(r, result="void"), f"{head}. It does not count, controls: {ctl}", 1)
+            if r.get("back_to"):
+                return _out(args, dict(r, result="back"), f"{head}. Controls: {ctl}. The tree went back to {r['back_to']}", 20)
+            return _out(args, dict(r, result="held"), f"{head}. Controls: {ctl}", 0)
+        if args.action == "run":
+            r = gradual.run(g, args.steps, args.author_model, args.model or gradual.MODEL, say=(lambda *a: None) if args.json else (lambda *a: print(*a, flush=True)))
+            s = r["status"]
+            return _out(args, r, f"{s['accepted']} of {s['steps']} step(s) accepted so far; findings {s['findings']['original']} -> {s['findings']['now']}; "
+                        + ("no anchor" if not s["anchor"] else f"anchor: {s['anchor']['verdict'] or 'no verdict'}" + ("" if s["anchor"]["valid"] else " (does not count)")), 0)
+        if args.action == "check":
+            problems = gradual.check(g)
+            return _out(args, {"result": "ok" if not problems else "broken", "problems": problems}, "\n".join(problems) or "the record holds", 1 if problems else 0)
+    except gradual.Refused as e:
+        return _out(args, {"result": "error", "error": str(e)}, f"error: {e}", 1)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="architect", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", default=os.environ.get("ARCHITECT_RUN", "."), help="the run directory (default: .)")
@@ -792,6 +848,18 @@ def main(argv=None):
     s.add_argument("--model-slice", type=int, default=machine.DEFAULT_MODEL_SLICE,
                    help="admitted cases of each entry the model runs (default %(default)s; 0: every case); "
                         "a later evidence may raise it, never lower it")
+    s = sub.add_parser("gradual", help="§18.15: improve a plain source tree step by step; each step is held to the original's tests, "
+                       "its published API and the judge's strict verdict")
+    s.add_argument("dir")
+    s.add_argument("action", choices=["init", "status", "weak", "try", "anchor", "run", "check"])
+    s.add_argument("--src", help="init: the original's sources; try: the candidate's sources")
+    s.add_argument("--tests", help="init: the original's test sources (JUnit 3 or 4)")
+    s.add_argument("--lib", action="append", default=[], help="init: a jar the sources need (repeatable)")
+    s.add_argument("--test-lib", action="append", default=[], help="init: a jar the tests need, JUnit among them (repeatable)")
+    s.add_argument("--what", help="try: what the step does, in a sentence (for the record; the judge never sees it)")
+    s.add_argument("--model", help="try, anchor, run: the judge's model (default: the one that was tested)")
+    s.add_argument("--steps", type=int, default=10, help="run: how many steps at most (default 10)")
+    s.add_argument("--author-model", help="run: the model of the author of each step (default: the agent's own default)")
     s = sub.add_parser("demo", help="the commons-lang3 example end to end, in a scratch directory")
     s.add_argument("--climb", action="store_true", help="the variant where a too-weak contract is found at a leaf and climbed")
     s.add_argument("--dir")
@@ -802,6 +870,8 @@ def main(argv=None):
     try:
         if args.cmd == "demo":
             return cmd_demo(args)
+        if args.cmd == "gradual":
+            return cmd_gradual(args)
         run = Run(args.run) if args.cmd != "capabilities" or os.path.exists(os.path.join(args.run, "run.json")) else None
         if run is not None and not (args.cmd == "status" and args.check):      # the check reports it instead
             undone = run.journal.recover()

@@ -3761,3 +3761,61 @@ agreed on the first. The plans came from the agent that wrote this section, and 
 what the library's later releases really brought, which the model has probably seen.
 
 **Not shown.** That the chosen plan is the best of them, or that designs get better this way. A change-cost measure that passes its control could show it: build two plans of one system, and see in which one later changes cost less.
+
+### 18.15 Gradual improvement: one step at a time, each held to the same gates (`architect gradual`)
+
+**The owner's goal** (1 January 2027): a decisive way to improve the design of a system gradually, with evidence that the design got better, without human judges and with one AI. People's own demands on a system (a fixed API, standards, requirements)
+are not weighed against design: every step meets them or is refused.
+
+**Why a second way.** The way of §1 to §17 re-builds a system top-down under frozen root statements. It is heavy, no run under the current rules has finished, and two trials found its designs no better than the same model's without it (§18.6, §18.8). The studies
+of §18.11 gave three things to build on instead: a judge that agrees with maintainers **when it is sure** (study 2d), one weak measure (the complexity of the worst method, study 2c), and the knowledge that the number of findings says nothing about which version
+people prefer (study 2c). `architect gradual` is built from these. It works on a plain source tree with its tests. It uses no contracts, no proofs and none of the node machinery.
+
+**A step** is a copy of the current sources with one design move in it. `architect gradual DIR try` accepts or refuses it, the cheap things first:
+
+| gate | a step is refused when |
+|---|---|
+| new | a tree accepted before has the same sources (the steps would go in a circle) |
+| compiles | it does not compile alone, for Java 8 |
+| api | a published member of the original is gone, or an overridable hook that the original's code calls is no longer called |
+| tests | a test of the original's suite that passes on the original does not pass |
+| small | more than 25 files differ from the tree before it, or a side has more than 5,000 lines: that is what the judge was tested on. A larger move is made in parts |
+| better | neither holds: the judge's strict verdict names it; or the analyzers find less than in the tree before it and the strict verdict does not name the tree before it |
+
+**The strict verdict** (`validation/study2d`). Two fresh sessions of one model (`claude-opus-5-6`) see the files that differ, as `one/` and `two/`, with the sides swapped, and answer `architect/suite/judge.md`. A version is named only when both name it and both call
+the margin clear or large. Anything else is no verdict. The judge sees code and nothing else: no count, no finding, not what the step was for. The question, the view of the code and the rule are exactly the ones that were tested (`tests/test_gradual.py` holds them
+equal); another model or another question is another instrument and has to be tested first.
+
+**No count refuses a step** (§18.11). A design move often brings findings (a new class has members without comments), and a rule that finds more than in the original is due, as everywhere (§18.12). So there are three kinds of step, and `architect gradual DIR run` takes
+them in this order, each made by a fresh author that knows nothing of the steps before it but what was refused:
+
+1. `due`: remove what the analyzers find beyond the original. Accepted when they find less and the judge does not name the tree before it. If an author cannot remove it (some of it only a design move removes), it is not asked again until what is due changes.
+2. `design`: one design move, chosen by the author. Accepted by the strict verdict alone.
+3. `findings`: when three design steps in a row came to nothing and more than the owner's share of the original's findings is left (§18.13), remove findings, accepted as in 1.
+
+It stops when nothing of this is left to try, or at the number of steps it was given.
+
+**The anchor** (`architect gradual DIR anchor`, and after every five accepted steps and at the end of `run`). Steps that are each accepted need not add up: a judge that is right in eleven verdicts of twelve lets a wrong step through now and then, and preferences
+between near neighbours need not be transitive. So the tree accepted so far is compared with the **original**, by the same strict verdict, together with two controls in the same batch:
+
+* the original against itself after an edit of its layout that a program proves neutral: the right answer is no verdict;
+* the current tree against itself with a known defect planted (`validation/Plant.java`; only the five kinds the strict verdict saw 30 times of 30) that still passes the tests: the right answer is a verdict against the defect.
+
+The anchor counts only when both controls come out right. When it names the original, the tree goes back to the last anchor that did not.
+
+**What is evidence here, and what is not.**
+
+* One accepted step is not evidence that the design got better. The verdict on a step steers.
+* A valid anchor that names the current tree is evidence that it is better designed than the original, as far as studies 2d and 2e reach: for code within the size the judge was tested on, judged by the model that was tested. It is what people would probably say, not
+  proof; study 2d's judge was wrong in 5 of 93 verdicts.
+* The owner's goal (§18, §18.13) is separate and is shown by `status`: no rule over the original, at most the owner's share of its findings left, and the panel of three. Meeting it is what the owner asked for. It is not evidence that people would call the design better (study 2c).
+* Behaviour is held by the original's tests and nothing else. That is weaker than §5's root statements with perturbed cases: what no test pins down, a step may change. `init` refuses an original without a passing test; how much the tests pin down is not measured yet.
+
+**Tried once,** to see that it runs: minimal-json 0.9.5, whose 450 tests pass. Of five steps by fresh authors, three design moves were accepted by the strict verdict (the buffered input and then the reading of tokens taken out of the parser; one place for the writing
+of JSON syntax), one was refused (no verdict: both answers said `slight`), and one step removed 41 findings that the new classes had brought. The anchor named the current tree, with both controls right. The model knows this library and the author of this section chose it, so this
+validates nothing; it shows the loop, the gates and the controls at work. A first anchor was void because its planted defect (a member made more visible) got no verdict; since then only the kinds the judge reliably sees are planted.
+
+**Not shown.** That the loop makes designs better: that takes libraries the model does not know, a placebo (steps dictated by dice, which must not be accepted), and the same model re-designing in one go as the comparison, under a protocol of its own. That the judge is
+fair when both sides are Claude's, as from the second step on. That steps stay good when an author has learnt what the judge likes. Anything for systems too large for the anchor to read: there the chain of steps and anchors per part is all there is.
+
+**Not built.** People's own demands beyond the published API (standards, requirements) as gates of a step. Tests other than JUnit 3 and 4, and more than one module. A measure of how much the tests pin down. The panel of three on the current tree.
