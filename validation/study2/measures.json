@@ -1,0 +1,2802 @@
+{
+ "unread": [
+  "D04",
+  "D08",
+  "D22",
+  "M27",
+  "M94",
+  "M95"
+ ],
+ "values": {
+  "D01": {
+   "better": {
+    "cognitive_worst": 3,
+    "decisions": 39,
+    "decisions_worst": 9,
+    "findings": 2,
+    "pmd": 2,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 3,
+    "decisions": 42,
+    "decisions_worst": 9,
+    "findings": 2,
+    "pmd": 2,
+    "repeated": 0
+   }
+  },
+  "D02": {
+   "better": {
+    "cognitive_worst": 4,
+    "decisions": 73,
+    "decisions_worst": 5,
+    "findings": 3,
+    "pmd": 3,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 4,
+    "decisions": 76,
+    "decisions_worst": 5,
+    "findings": 4,
+    "pmd": 4,
+    "repeated": 0
+   }
+  },
+  "D03": {
+   "better": {
+    "cognitive_worst": 5,
+    "decisions": 35,
+    "decisions_worst": 9,
+    "findings": 0,
+    "pmd": 0,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 5,
+    "decisions": 44,
+    "decisions_worst": 9,
+    "findings": 2,
+    "pmd": 1,
+    "repeated": 86
+   }
+  },
+  "D05": {
+   "better": {
+    "cognitive_worst": 1,
+    "decisions": 21,
+    "decisions_worst": 3,
+    "findings": 3,
+    "pmd": 3,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 1,
+    "decisions": 21,
+    "decisions_worst": 3,
+    "findings": 3,
+    "pmd": 3,
+    "repeated": 0
+   }
+  },
+  "D06": {
+   "better": {
+    "cognitive_worst": 0,
+    "decisions": 5,
+    "decisions_worst": 1,
+    "findings": 0,
+    "pmd": 0,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 0,
+    "decisions": 5,
+    "decisions_worst": 1,
+    "findings": 0,
+    "pmd": 0,
+    "repeated": 0
+   }
+  },
+  "D07": {
+   "better": {
+    "cognitive_worst": 4,
+    "decisions": 106,
+    "decisions_worst": 7,
+    "findings": 3,
+    "pmd": 3,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 4,
+    "decisions": 107,
+    "decisions_worst": 7,
+    "findings": 3,
+    "pmd": 3,
+    "repeated": 0
+   }
+  },
+  "D09": {
+   "better": {
+    "cognitive_worst": 8,
+    "decisions": 34,
+    "decisions_worst": 8,
+    "findings": 0,
+    "pmd": 0,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 8,
+    "decisions": 35,
+    "decisions_worst": 8,
+    "findings": 0,
+    "pmd": 0,
+    "repeated": 0
+   }
+  },
+  "D10": {
+   "better": {
+    "cognitive_worst": 11,
+    "decisions": 24,
+    "decisions_worst": 8,
+    "findings": 0,
+    "pmd": 0,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 13,
+    "decisions": 23,
+    "decisions_worst": 8,
+    "findings": 1,
+    "pmd": 1,
+    "repeated": 0
+   }
+  },
+  "D11": {
+   "better": {
+    "cognitive_worst": 4,
+    "decisions": 32,
+    "decisions_worst": 5,
+    "findings": 2,
+    "pmd": 2,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 6,
+    "decisions": 31,
+    "decisions_worst": 5,
+    "findings": 2,
+    "pmd": 2,
+    "repeated": 0
+   }
+  },
+  "D12": {
+   "better": {
+    "cognitive_worst": 11,
+    "decisions": 24,
+    "decisions_worst": 8,
+    "findings": 1,
+    "pmd": 0,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 22,
+    "decisions": 23,
+    "decisions_worst": 11,
+    "findings": 4,
+    "pmd": 3,
+    "repeated": 0
+   }
+  },
+  "D13": {
+   "better": {
+    "cognitive_worst": 6,
+    "decisions": 36,
+    "decisions_worst": 6,
+    "findings": 0,
+    "pmd": 0,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 6,
+    "decisions": 36,
+    "decisions_worst": 6,
+    "findings": 0,
+    "pmd": 0,
+    "repeated": 0
+   }
+  },
+  "D14": {
+   "better": {
+    "cognitive_worst": 4,
+    "decisions": 12,
+    "decisions_worst": 5,
+    "findings": 0,
+    "pmd": 0,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 4,
+    "decisions": 12,
+    "decisions_worst": 5,
+    "findings": 0,
+    "pmd": 0,
+    "repeated": 0
+   }
+  },
+  "D15": {
+   "better": {
+    "cognitive_worst": 4,
+    "decisions": 9,
+    "decisions_worst": 3,
+    "findings": 3,
+    "pmd": 1,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 4,
+    "decisions": 9,
+    "decisions_worst": 3,
+    "findings": 3,
+    "pmd": 1,
+    "repeated": 0
+   }
+  },
+  "D16": {
+   "better": {
+    "cognitive_worst": 4,
+    "decisions": 164,
+    "decisions_worst": 4,
+    "findings": 7,
+    "pmd": 7,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 4,
+    "decisions": 173,
+    "decisions_worst": 4,
+    "findings": 7,
+    "pmd": 7,
+    "repeated": 0
+   }
+  },
+  "D17": {
+   "better": {
+    "cognitive_worst": 4,
+    "decisions": 162,
+    "decisions_worst": 4,
+    "findings": 6,
+    "pmd": 6,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 4,
+    "decisions": 171,
+    "decisions_worst": 4,
+    "findings": 6,
+    "pmd": 6,
+    "repeated": 0
+   }
+  },
+  "D18": {
+   "better": {
+    "cognitive_worst": 0,
+    "decisions": 13,
+    "decisions_worst": 1,
+    "findings": 1,
+    "pmd": 1,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 0,
+    "decisions": 15,
+    "decisions_worst": 1,
+    "findings": 1,
+    "pmd": 1,
+    "repeated": 0
+   }
+  },
+  "D19": {
+   "better": {
+    "cognitive_worst": 3,
+    "decisions": 45,
+    "decisions_worst": 9,
+    "findings": 3,
+    "pmd": 3,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 3,
+    "decisions": 45,
+    "decisions_worst": 9,
+    "findings": 3,
+    "pmd": 3,
+    "repeated": 0
+   }
+  },
+  "D20": {
+   "better": {
+    "cognitive_worst": 3,
+    "decisions": 56,
+    "decisions_worst": 3,
+    "findings": 4,
+    "pmd": 4,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 3,
+    "decisions": 56,
+    "decisions_worst": 3,
+    "findings": 5,
+    "pmd": 5,
+    "repeated": 0
+   }
+  },
+  "D21": {
+   "better": {
+    "cognitive_worst": 4,
+    "decisions": 102,
+    "decisions_worst": 4,
+    "findings": 4,
+    "pmd": 4,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 4,
+    "decisions": 102,
+    "decisions_worst": 4,
+    "findings": 5,
+    "pmd": 5,
+    "repeated": 0
+   }
+  },
+  "D23": {
+   "better": {
+    "cognitive_worst": 8,
+    "decisions": 70,
+    "decisions_worst": 7,
+    "findings": 12,
+    "pmd": 4,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 8,
+    "decisions": 70,
+    "decisions_worst": 7,
+    "findings": 12,
+    "pmd": 4,
+    "repeated": 0
+   }
+  },
+  "D24": {
+   "better": {
+    "cognitive_worst": 6,
+    "decisions": 68,
+    "decisions_worst": 6,
+    "findings": 2,
+    "pmd": 1,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 6,
+    "decisions": 68,
+    "decisions_worst": 6,
+    "findings": 2,
+    "pmd": 1,
+    "repeated": 0
+   }
+  },
+  "M01": {
+   "better": {
+    "cognitive_worst": 27,
+    "decisions": 68,
+    "decisions_worst": 15,
+    "findings": 18,
+    "pmd": 18,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 27,
+    "decisions": 62,
+    "decisions_worst": 15,
+    "findings": 17,
+    "pmd": 17,
+    "repeated": 0
+   }
+  },
+  "M02": {
+   "better": {
+    "cognitive_worst": 13,
+    "decisions": 143,
+    "decisions_worst": 14,
+    "findings": 62,
+    "pmd": 61,
+    "repeated": 53
+   },
+   "worse": {
+    "cognitive_worst": 13,
+    "decisions": 145,
+    "decisions_worst": 14,
+    "findings": 62,
+    "pmd": 61,
+    "repeated": 53
+   }
+  },
+  "M03": {
+   "better": {
+    "cognitive_worst": 27,
+    "decisions": 161,
+    "decisions_worst": 15,
+    "findings": 108,
+    "pmd": 108,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 27,
+    "decisions": 161,
+    "decisions_worst": 15,
+    "findings": 108,
+    "pmd": 108,
+    "repeated": 0
+   }
+  },
+  "M04": {
+   "better": {
+    "cognitive_worst": 18,
+    "decisions": 58,
+    "decisions_worst": 9,
+    "findings": 23,
+    "pmd": 23,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 18,
+    "decisions": 56,
+    "decisions_worst": 9,
+    "findings": 34,
+    "pmd": 34,
+    "repeated": 0
+   }
+  },
+  "M05": {
+   "better": {
+    "cognitive_worst": 7,
+    "decisions": 120,
+    "decisions_worst": 5,
+    "findings": 16,
+    "pmd": 15,
+    "repeated": 108
+   },
+   "worse": {
+    "cognitive_worst": 7,
+    "decisions": 112,
+    "decisions_worst": 5,
+    "findings": 15,
+    "pmd": 14,
+    "repeated": 118
+   }
+  },
+  "M06": {
+   "better": {
+    "cognitive_worst": 7,
+    "decisions": 127,
+    "decisions_worst": 7,
+    "findings": 14,
+    "pmd": 13,
+    "repeated": 57
+   },
+   "worse": {
+    "cognitive_worst": 5,
+    "decisions": 97,
+    "decisions_worst": 5,
+    "findings": 9,
+    "pmd": 8,
+    "repeated": 57
+   }
+  },
+  "M07": {
+   "better": {
+    "cognitive_worst": 69,
+    "decisions": 373,
+    "decisions_worst": 38,
+    "findings": 137,
+    "pmd": 136,
+    "repeated": 51
+   },
+   "worse": {
+    "cognitive_worst": 69,
+    "decisions": 371,
+    "decisions_worst": 38,
+    "findings": 134,
+    "pmd": 133,
+    "repeated": 51
+   }
+  },
+  "M08": {
+   "better": {
+    "cognitive_worst": 57,
+    "decisions": 761,
+    "decisions_worst": 24,
+    "findings": 221,
+    "pmd": 218,
+    "repeated": 178
+   },
+   "worse": {
+    "cognitive_worst": 69,
+    "decisions": 664,
+    "decisions_worst": 38,
+    "findings": 218,
+    "pmd": 216,
+    "repeated": 102
+   }
+  },
+  "M09": {
+   "better": {
+    "cognitive_worst": 23,
+    "decisions": 429,
+    "decisions_worst": 15,
+    "findings": 134,
+    "pmd": 133,
+    "repeated": 177
+   },
+   "worse": {
+    "cognitive_worst": 23,
+    "decisions": 428,
+    "decisions_worst": 15,
+    "findings": 133,
+    "pmd": 132,
+    "repeated": 177
+   }
+  },
+  "M10": {
+   "better": {
+    "cognitive_worst": 3,
+    "decisions": 31,
+    "decisions_worst": 3,
+    "findings": 2,
+    "pmd": 2,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 3,
+    "decisions": 34,
+    "decisions_worst": 3,
+    "findings": 5,
+    "pmd": 5,
+    "repeated": 0
+   }
+  },
+  "M100": {
+   "better": {
+    "cognitive_worst": 4,
+    "decisions": 16,
+    "decisions_worst": 4,
+    "findings": 6,
+    "pmd": 6,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 4,
+    "decisions": 16,
+    "decisions_worst": 4,
+    "findings": 6,
+    "pmd": 6,
+    "repeated": 0
+   }
+  },
+  "M101": {
+   "better": {
+    "cognitive_worst": 12,
+    "decisions": 161,
+    "decisions_worst": 10,
+    "findings": 36,
+    "pmd": 36,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 12,
+    "decisions": 153,
+    "decisions_worst": 10,
+    "findings": 52,
+    "pmd": 52,
+    "repeated": 0
+   }
+  },
+  "M102": {
+   "better": {
+    "cognitive_worst": 18,
+    "decisions": 220,
+    "decisions_worst": 11,
+    "findings": 111,
+    "pmd": 111,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 18,
+    "decisions": 256,
+    "decisions_worst": 11,
+    "findings": 117,
+    "pmd": 117,
+    "repeated": 0
+   }
+  },
+  "M103": {
+   "better": {
+    "cognitive_worst": 9,
+    "decisions": 62,
+    "decisions_worst": 28,
+    "findings": 17,
+    "pmd": 17,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 9,
+    "decisions": 64,
+    "decisions_worst": 28,
+    "findings": 16,
+    "pmd": 16,
+    "repeated": 0
+   }
+  },
+  "M104": {
+   "better": {
+    "cognitive_worst": 4,
+    "decisions": 34,
+    "decisions_worst": 5,
+    "findings": 13,
+    "pmd": 13,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 4,
+    "decisions": 34,
+    "decisions_worst": 5,
+    "findings": 11,
+    "pmd": 11,
+    "repeated": 0
+   }
+  },
+  "M105": {
+   "better": {
+    "cognitive_worst": 50,
+    "decisions": 256,
+    "decisions_worst": 27,
+    "findings": 111,
+    "pmd": 106,
+    "repeated": 406
+   },
+   "worse": {
+    "cognitive_worst": 58,
+    "decisions": 259,
+    "decisions_worst": 32,
+    "findings": 118,
+    "pmd": 114,
+    "repeated": 408
+   }
+  },
+  "M106": {
+   "better": {
+    "cognitive_worst": 40,
+    "decisions": 765,
+    "decisions_worst": 21,
+    "findings": 328,
+    "pmd": 313,
+    "repeated": 1050
+   },
+   "worse": {
+    "cognitive_worst": 40,
+    "decisions": 761,
+    "decisions_worst": 21,
+    "findings": 326,
+    "pmd": 308,
+    "repeated": 1106
+   }
+  },
+  "M107": {
+   "better": {
+    "cognitive_worst": 13,
+    "decisions": 233,
+    "decisions_worst": 10,
+    "findings": 66,
+    "pmd": 61,
+    "repeated": 445
+   },
+   "worse": {
+    "cognitive_worst": 13,
+    "decisions": 226,
+    "decisions_worst": 10,
+    "findings": 66,
+    "pmd": 61,
+    "repeated": 438
+   }
+  },
+  "M108": {
+   "better": {
+    "cognitive_worst": 13,
+    "decisions": 80,
+    "decisions_worst": 7,
+    "findings": 17,
+    "pmd": 16,
+    "repeated": 92
+   },
+   "worse": {
+    "cognitive_worst": 13,
+    "decisions": 77,
+    "decisions_worst": 7,
+    "findings": 19,
+    "pmd": 18,
+    "repeated": 92
+   }
+  },
+  "M109": {
+   "better": {
+    "cognitive_worst": 11,
+    "decisions": 140,
+    "decisions_worst": 12,
+    "findings": 32,
+    "pmd": 32,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 11,
+    "decisions": 148,
+    "decisions_worst": 12,
+    "findings": 36,
+    "pmd": 36,
+    "repeated": 0
+   }
+  },
+  "M11": {
+   "better": {
+    "cognitive_worst": 4,
+    "decisions": 26,
+    "decisions_worst": 4,
+    "findings": 10,
+    "pmd": 10,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 4,
+    "decisions": 41,
+    "decisions_worst": 4,
+    "findings": 8,
+    "pmd": 8,
+    "repeated": 0
+   }
+  },
+  "M110": {
+   "better": {
+    "cognitive_worst": 1,
+    "decisions": 23,
+    "decisions_worst": 2,
+    "findings": 2,
+    "pmd": 2,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 1,
+    "decisions": 19,
+    "decisions_worst": 2,
+    "findings": 4,
+    "pmd": 3,
+    "repeated": 50
+   }
+  },
+  "M111": {
+   "better": {
+    "cognitive_worst": 4,
+    "decisions": 48,
+    "decisions_worst": 7,
+    "findings": 5,
+    "pmd": 5,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 4,
+    "decisions": 49,
+    "decisions_worst": 7,
+    "findings": 8,
+    "pmd": 8,
+    "repeated": 0
+   }
+  },
+  "M112": {
+   "better": {
+    "cognitive_worst": 8,
+    "decisions": 23,
+    "decisions_worst": 6,
+    "findings": 2,
+    "pmd": 2,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 8,
+    "decisions": 22,
+    "decisions_worst": 6,
+    "findings": 9,
+    "pmd": 9,
+    "repeated": 0
+   }
+  },
+  "M113": {
+   "better": {
+    "cognitive_worst": 96,
+    "decisions": 214,
+    "decisions_worst": 47,
+    "findings": 112,
+    "pmd": 112,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 96,
+    "decisions": 209,
+    "decisions_worst": 47,
+    "findings": 117,
+    "pmd": 117,
+    "repeated": 0
+   }
+  },
+  "M114": {
+   "better": {
+    "cognitive_worst": 18,
+    "decisions": 70,
+    "decisions_worst": 13,
+    "findings": 22,
+    "pmd": 22,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 18,
+    "decisions": 64,
+    "decisions_worst": 13,
+    "findings": 21,
+    "pmd": 21,
+    "repeated": 0
+   }
+  },
+  "M115": {
+   "better": {
+    "cognitive_worst": 27,
+    "decisions": 139,
+    "decisions_worst": 13,
+    "findings": 72,
+    "pmd": 67,
+    "repeated": 413
+   },
+   "worse": {
+    "cognitive_worst": 23,
+    "decisions": 112,
+    "decisions_worst": 12,
+    "findings": 81,
+    "pmd": 75,
+    "repeated": 529
+   }
+  },
+  "M116": {
+   "better": {
+    "cognitive_worst": 5,
+    "decisions": 47,
+    "decisions_worst": 5,
+    "findings": 29,
+    "pmd": 29,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 5,
+    "decisions": 56,
+    "decisions_worst": 6,
+    "findings": 31,
+    "pmd": 30,
+    "repeated": 52
+   }
+  },
+  "M117": {
+   "better": {
+    "cognitive_worst": 5,
+    "decisions": 50,
+    "decisions_worst": 8,
+    "findings": 36,
+    "pmd": 34,
+    "repeated": 159
+   },
+   "worse": {
+    "cognitive_worst": 5,
+    "decisions": 58,
+    "decisions_worst": 8,
+    "findings": 37,
+    "pmd": 35,
+    "repeated": 159
+   }
+  },
+  "M118": {
+   "better": {
+    "cognitive_worst": 8,
+    "decisions": 73,
+    "decisions_worst": 9,
+    "findings": 43,
+    "pmd": 42,
+    "repeated": 73
+   },
+   "worse": {
+    "cognitive_worst": 5,
+    "decisions": 61,
+    "decisions_worst": 5,
+    "findings": 32,
+    "pmd": 31,
+    "repeated": 73
+   }
+  },
+  "M119": {
+   "better": {
+    "cognitive_worst": 16,
+    "decisions": 74,
+    "decisions_worst": 7,
+    "findings": 39,
+    "pmd": 38,
+    "repeated": 67
+   },
+   "worse": {
+    "cognitive_worst": 19,
+    "decisions": 68,
+    "decisions_worst": 8,
+    "findings": 36,
+    "pmd": 36,
+    "repeated": 0
+   }
+  },
+  "M12": {
+   "better": {
+    "cognitive_worst": 32,
+    "decisions": 163,
+    "decisions_worst": 17,
+    "findings": 59,
+    "pmd": 59,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 32,
+    "decisions": 155,
+    "decisions_worst": 17,
+    "findings": 58,
+    "pmd": 58,
+    "repeated": 0
+   }
+  },
+  "M120": {
+   "better": {
+    "cognitive_worst": 88,
+    "decisions": 593,
+    "decisions_worst": 51,
+    "findings": 371,
+    "pmd": 363,
+    "repeated": 575
+   },
+   "worse": {
+    "cognitive_worst": 88,
+    "decisions": 588,
+    "decisions_worst": 51,
+    "findings": 373,
+    "pmd": 365,
+    "repeated": 575
+   }
+  },
+  "M121": {
+   "better": {
+    "cognitive_worst": 87,
+    "decisions": 615,
+    "decisions_worst": 47,
+    "findings": 349,
+    "pmd": 345,
+    "repeated": 289
+   },
+   "worse": {
+    "cognitive_worst": 87,
+    "decisions": 611,
+    "decisions_worst": 47,
+    "findings": 349,
+    "pmd": 345,
+    "repeated": 289
+   }
+  },
+  "M122": {
+   "better": {
+    "cognitive_worst": 89,
+    "decisions": 279,
+    "decisions_worst": 49,
+    "findings": 90,
+    "pmd": 90,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 89,
+    "decisions": 281,
+    "decisions_worst": 49,
+    "findings": 90,
+    "pmd": 90,
+    "repeated": 0
+   }
+  },
+  "M123": {
+   "better": {
+    "cognitive_worst": 45,
+    "decisions": 446,
+    "decisions_worst": 64,
+    "findings": 393,
+    "pmd": 392,
+    "repeated": 59
+   },
+   "worse": {
+    "cognitive_worst": 45,
+    "decisions": 448,
+    "decisions_worst": 64,
+    "findings": 392,
+    "pmd": 391,
+    "repeated": 59
+   }
+  },
+  "M124": {
+   "better": {
+    "cognitive_worst": 57,
+    "decisions": 300,
+    "decisions_worst": 62,
+    "findings": 220,
+    "pmd": 219,
+    "repeated": 56
+   },
+   "worse": {
+    "cognitive_worst": 57,
+    "decisions": 295,
+    "decisions_worst": 62,
+    "findings": 221,
+    "pmd": 220,
+    "repeated": 56
+   }
+  },
+  "M125": {
+   "better": {
+    "cognitive_worst": 6,
+    "decisions": 71,
+    "decisions_worst": 10,
+    "findings": 78,
+    "pmd": 77,
+    "repeated": 99
+   },
+   "worse": {
+    "cognitive_worst": 6,
+    "decisions": 60,
+    "decisions_worst": 10,
+    "findings": 64,
+    "pmd": 63,
+    "repeated": 99
+   }
+  },
+  "M126": {
+   "better": {
+    "cognitive_worst": 17,
+    "decisions": 234,
+    "decisions_worst": 13,
+    "findings": 33,
+    "pmd": 33,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 32,
+    "decisions": 341,
+    "decisions_worst": 34,
+    "findings": 54,
+    "pmd": 53,
+    "repeated": 73
+   }
+  },
+  "M127": {
+   "better": {
+    "cognitive_worst": 1,
+    "decisions": 84,
+    "decisions_worst": 13,
+    "findings": 4,
+    "pmd": 4,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 1,
+    "decisions": 84,
+    "decisions_worst": 13,
+    "findings": 4,
+    "pmd": 4,
+    "repeated": 0
+   }
+  },
+  "M128": {
+   "better": {
+    "cognitive_worst": 57,
+    "decisions": 489,
+    "decisions_worst": 24,
+    "findings": 239,
+    "pmd": 239,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 57,
+    "decisions": 459,
+    "decisions_worst": 24,
+    "findings": 235,
+    "pmd": 235,
+    "repeated": 0
+   }
+  },
+  "M129": {
+   "better": {
+    "cognitive_worst": 41,
+    "decisions": 364,
+    "decisions_worst": 21,
+    "findings": 189,
+    "pmd": 188,
+    "repeated": 80
+   },
+   "worse": {
+    "cognitive_worst": 41,
+    "decisions": 355,
+    "decisions_worst": 21,
+    "findings": 178,
+    "pmd": 177,
+    "repeated": 80
+   }
+  },
+  "M13": {
+   "better": {
+    "cognitive_worst": 6,
+    "decisions": 83,
+    "decisions_worst": 10,
+    "findings": 17,
+    "pmd": 17,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 6,
+    "decisions": 79,
+    "decisions_worst": 10,
+    "findings": 16,
+    "pmd": 16,
+    "repeated": 0
+   }
+  },
+  "M130": {
+   "better": {
+    "cognitive_worst": 5,
+    "decisions": 78,
+    "decisions_worst": 4,
+    "findings": 25,
+    "pmd": 24,
+    "repeated": 51
+   },
+   "worse": {
+    "cognitive_worst": 5,
+    "decisions": 80,
+    "decisions_worst": 4,
+    "findings": 26,
+    "pmd": 25,
+    "repeated": 51
+   }
+  },
+  "M131": {
+   "better": {
+    "cognitive_worst": 13,
+    "decisions": 707,
+    "decisions_worst": 11,
+    "findings": 127,
+    "pmd": 115,
+    "repeated": 744
+   },
+   "worse": {
+    "cognitive_worst": 13,
+    "decisions": 707,
+    "decisions_worst": 11,
+    "findings": 126,
+    "pmd": 114,
+    "repeated": 744
+   }
+  },
+  "M132": {
+   "better": {
+    "cognitive_worst": 21,
+    "decisions": 139,
+    "decisions_worst": 18,
+    "findings": 87,
+    "pmd": 85,
+    "repeated": 211
+   },
+   "worse": {
+    "cognitive_worst": 21,
+    "decisions": 167,
+    "decisions_worst": 18,
+    "findings": 103,
+    "pmd": 97,
+    "repeated": 1116
+   }
+  },
+  "M133": {
+   "better": {
+    "cognitive_worst": 21,
+    "decisions": 116,
+    "decisions_worst": 16,
+    "findings": 48,
+    "pmd": 48,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 21,
+    "decisions": 151,
+    "decisions_worst": 16,
+    "findings": 81,
+    "pmd": 76,
+    "repeated": 597
+   }
+  },
+  "M134": {
+   "better": {
+    "cognitive_worst": 42,
+    "decisions": 317,
+    "decisions_worst": 27,
+    "findings": 164,
+    "pmd": 163,
+    "repeated": 73
+   },
+   "worse": {
+    "cognitive_worst": 42,
+    "decisions": 341,
+    "decisions_worst": 27,
+    "findings": 171,
+    "pmd": 170,
+    "repeated": 73
+   }
+  },
+  "M135": {
+   "better": {
+    "cognitive_worst": 49,
+    "decisions": 68,
+    "decisions_worst": 28,
+    "findings": 38,
+    "pmd": 37,
+    "repeated": 70
+   },
+   "worse": {
+    "cognitive_worst": 49,
+    "decisions": 68,
+    "decisions_worst": 28,
+    "findings": 39,
+    "pmd": 38,
+    "repeated": 70
+   }
+  },
+  "M136": {
+   "better": {
+    "cognitive_worst": 21,
+    "decisions": 24,
+    "decisions_worst": 10,
+    "findings": 4,
+    "pmd": 4,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 16,
+    "decisions": 23,
+    "decisions_worst": 9,
+    "findings": 3,
+    "pmd": 3,
+    "repeated": 0
+   }
+  },
+  "M137": {
+   "better": {
+    "cognitive_worst": 27,
+    "decisions": 766,
+    "decisions_worst": 21,
+    "findings": 257,
+    "pmd": 247,
+    "repeated": 750
+   },
+   "worse": {
+    "cognitive_worst": 28,
+    "decisions": 819,
+    "decisions_worst": 24,
+    "findings": 300,
+    "pmd": 287,
+    "repeated": 929
+   }
+  },
+  "M14": {
+   "better": {
+    "cognitive_worst": 14,
+    "decisions": 132,
+    "decisions_worst": 10,
+    "findings": 14,
+    "pmd": 14,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 10,
+    "decisions": 145,
+    "decisions_worst": 11,
+    "findings": 18,
+    "pmd": 17,
+    "repeated": 135
+   }
+  },
+  "M15": {
+   "better": {
+    "cognitive_worst": 8,
+    "decisions": 182,
+    "decisions_worst": 12,
+    "findings": 58,
+    "pmd": 58,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 8,
+    "decisions": 183,
+    "decisions_worst": 12,
+    "findings": 65,
+    "pmd": 63,
+    "repeated": 187
+   }
+  },
+  "M16": {
+   "better": {
+    "cognitive_worst": 11,
+    "decisions": 206,
+    "decisions_worst": 12,
+    "findings": 66,
+    "pmd": 64,
+    "repeated": 200
+   },
+   "worse": {
+    "cognitive_worst": 11,
+    "decisions": 229,
+    "decisions_worst": 12,
+    "findings": 90,
+    "pmd": 87,
+    "repeated": 1171
+   }
+  },
+  "M17": {
+   "better": {
+    "cognitive_worst": 14,
+    "decisions": 159,
+    "decisions_worst": 8,
+    "findings": 58,
+    "pmd": 55,
+    "repeated": 285
+   },
+   "worse": {
+    "cognitive_worst": 16,
+    "decisions": 153,
+    "decisions_worst": 10,
+    "findings": 52,
+    "pmd": 49,
+    "repeated": 285
+   }
+  },
+  "M18": {
+   "better": {
+    "cognitive_worst": 45,
+    "decisions": 260,
+    "decisions_worst": 22,
+    "findings": 67,
+    "pmd": 66,
+    "repeated": 92
+   },
+   "worse": {
+    "cognitive_worst": 42,
+    "decisions": 265,
+    "decisions_worst": 23,
+    "findings": 72,
+    "pmd": 71,
+    "repeated": 88
+   }
+  },
+  "M19": {
+   "better": {
+    "cognitive_worst": 42,
+    "decisions": 626,
+    "decisions_worst": 33,
+    "findings": 209,
+    "pmd": 209,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 42,
+    "decisions": 613,
+    "decisions_worst": 33,
+    "findings": 198,
+    "pmd": 198,
+    "repeated": 0
+   }
+  },
+  "M20": {
+   "better": {
+    "cognitive_worst": 49,
+    "decisions": 242,
+    "decisions_worst": 28,
+    "findings": 87,
+    "pmd": 87,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 54,
+    "decisions": 232,
+    "decisions_worst": 29,
+    "findings": 84,
+    "pmd": 84,
+    "repeated": 0
+   }
+  },
+  "M21": {
+   "better": {
+    "cognitive_worst": 36,
+    "decisions": 156,
+    "decisions_worst": 19,
+    "findings": 65,
+    "pmd": 65,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 36,
+    "decisions": 173,
+    "decisions_worst": 19,
+    "findings": 70,
+    "pmd": 70,
+    "repeated": 0
+   }
+  },
+  "M22": {
+   "better": {
+    "cognitive_worst": 4,
+    "decisions": 36,
+    "decisions_worst": 4,
+    "findings": 32,
+    "pmd": 32,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 4,
+    "decisions": 51,
+    "decisions_worst": 4,
+    "findings": 38,
+    "pmd": 36,
+    "repeated": 314
+   }
+  },
+  "M23": {
+   "better": {
+    "cognitive_worst": 19,
+    "decisions": 214,
+    "decisions_worst": 16,
+    "findings": 71,
+    "pmd": 68,
+    "repeated": 184
+   },
+   "worse": {
+    "cognitive_worst": 18,
+    "decisions": 206,
+    "decisions_worst": 14,
+    "findings": 71,
+    "pmd": 68,
+    "repeated": 185
+   }
+  },
+  "M24": {
+   "better": {
+    "cognitive_worst": 19,
+    "decisions": 150,
+    "decisions_worst": 14,
+    "findings": 54,
+    "pmd": 52,
+    "repeated": 123
+   },
+   "worse": {
+    "cognitive_worst": 19,
+    "decisions": 131,
+    "decisions_worst": 14,
+    "findings": 59,
+    "pmd": 58,
+    "repeated": 57
+   }
+  },
+  "M25": {
+   "better": {
+    "cognitive_worst": 47,
+    "decisions": 259,
+    "decisions_worst": 20,
+    "findings": 118,
+    "pmd": 116,
+    "repeated": 116
+   },
+   "worse": {
+    "cognitive_worst": 47,
+    "decisions": 264,
+    "decisions_worst": 20,
+    "findings": 124,
+    "pmd": 122,
+    "repeated": 116
+   }
+  },
+  "M26": {
+   "better": {
+    "cognitive_worst": 11,
+    "decisions": 85,
+    "decisions_worst": 7,
+    "findings": 29,
+    "pmd": 25,
+    "repeated": 411
+   },
+   "worse": {
+    "cognitive_worst": 12,
+    "decisions": 88,
+    "decisions_worst": 9,
+    "findings": 29,
+    "pmd": 26,
+    "repeated": 353
+   }
+  },
+  "M28": {
+   "better": {
+    "cognitive_worst": 15,
+    "decisions": 116,
+    "decisions_worst": 8,
+    "findings": 29,
+    "pmd": 29,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 15,
+    "decisions": 116,
+    "decisions_worst": 8,
+    "findings": 29,
+    "pmd": 29,
+    "repeated": 0
+   }
+  },
+  "M29": {
+   "better": {
+    "cognitive_worst": 35,
+    "decisions": 472,
+    "decisions_worst": 15,
+    "findings": 297,
+    "pmd": 292,
+    "repeated": 388
+   },
+   "worse": {
+    "cognitive_worst": 35,
+    "decisions": 414,
+    "decisions_worst": 15,
+    "findings": 266,
+    "pmd": 263,
+    "repeated": 189
+   }
+  },
+  "M30": {
+   "better": {
+    "cognitive_worst": 11,
+    "decisions": 47,
+    "decisions_worst": 6,
+    "findings": 23,
+    "pmd": 23,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 11,
+    "decisions": 43,
+    "decisions_worst": 6,
+    "findings": 20,
+    "pmd": 20,
+    "repeated": 0
+   }
+  },
+  "M31": {
+   "better": {
+    "cognitive_worst": 38,
+    "decisions": 241,
+    "decisions_worst": 26,
+    "findings": 114,
+    "pmd": 114,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 38,
+    "decisions": 234,
+    "decisions_worst": 26,
+    "findings": 114,
+    "pmd": 114,
+    "repeated": 0
+   }
+  },
+  "M32": {
+   "better": {
+    "cognitive_worst": 14,
+    "decisions": 180,
+    "decisions_worst": 6,
+    "findings": 73,
+    "pmd": 73,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 14,
+    "decisions": 180,
+    "decisions_worst": 6,
+    "findings": 79,
+    "pmd": 79,
+    "repeated": 0
+   }
+  },
+  "M33": {
+   "better": {
+    "cognitive_worst": 3,
+    "decisions": 30,
+    "decisions_worst": 4,
+    "findings": 19,
+    "pmd": 19,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 3,
+    "decisions": 30,
+    "decisions_worst": 4,
+    "findings": 20,
+    "pmd": 20,
+    "repeated": 0
+   }
+  },
+  "M34": {
+   "better": {
+    "cognitive_worst": 15,
+    "decisions": 80,
+    "decisions_worst": 9,
+    "findings": 63,
+    "pmd": 63,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 15,
+    "decisions": 80,
+    "decisions_worst": 9,
+    "findings": 58,
+    "pmd": 58,
+    "repeated": 0
+   }
+  },
+  "M35": {
+   "better": {
+    "cognitive_worst": 19,
+    "decisions": 82,
+    "decisions_worst": 19,
+    "findings": 49,
+    "pmd": 49,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 19,
+    "decisions": 83,
+    "decisions_worst": 19,
+    "findings": 53,
+    "pmd": 53,
+    "repeated": 0
+   }
+  },
+  "M36": {
+   "better": {
+    "cognitive_worst": 17,
+    "decisions": 162,
+    "decisions_worst": 13,
+    "findings": 87,
+    "pmd": 82,
+    "repeated": 311
+   },
+   "worse": {
+    "cognitive_worst": 17,
+    "decisions": 170,
+    "decisions_worst": 12,
+    "findings": 105,
+    "pmd": 102,
+    "repeated": 735
+   }
+  },
+  "M37": {
+   "better": {
+    "cognitive_worst": 15,
+    "decisions": 80,
+    "decisions_worst": 10,
+    "findings": 23,
+    "pmd": 23,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 15,
+    "decisions": 75,
+    "decisions_worst": 10,
+    "findings": 18,
+    "pmd": 18,
+    "repeated": 0
+   }
+  },
+  "M38": {
+   "better": {
+    "cognitive_worst": 26,
+    "decisions": 146,
+    "decisions_worst": 23,
+    "findings": 72,
+    "pmd": 72,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 26,
+    "decisions": 146,
+    "decisions_worst": 23,
+    "findings": 40,
+    "pmd": 40,
+    "repeated": 0
+   }
+  },
+  "M39": {
+   "better": {
+    "cognitive_worst": 70,
+    "decisions": 121,
+    "decisions_worst": 44,
+    "findings": 76,
+    "pmd": 76,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 70,
+    "decisions": 120,
+    "decisions_worst": 44,
+    "findings": 79,
+    "pmd": 79,
+    "repeated": 0
+   }
+  },
+  "M40": {
+   "better": {
+    "cognitive_worst": 172,
+    "decisions": 582,
+    "decisions_worst": 50,
+    "findings": 457,
+    "pmd": 453,
+    "repeated": 449
+   },
+   "worse": {
+    "cognitive_worst": 172,
+    "decisions": 647,
+    "decisions_worst": 50,
+    "findings": 505,
+    "pmd": 500,
+    "repeated": 569
+   }
+  },
+  "M41": {
+   "better": {
+    "cognitive_worst": 69,
+    "decisions": 213,
+    "decisions_worst": 51,
+    "findings": 76,
+    "pmd": 76,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 69,
+    "decisions": 213,
+    "decisions_worst": 51,
+    "findings": 76,
+    "pmd": 76,
+    "repeated": 0
+   }
+  },
+  "M42": {
+   "better": {
+    "cognitive_worst": 70,
+    "decisions": 103,
+    "decisions_worst": 44,
+    "findings": 46,
+    "pmd": 46,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 70,
+    "decisions": 104,
+    "decisions_worst": 44,
+    "findings": 46,
+    "pmd": 46,
+    "repeated": 0
+   }
+  },
+  "M43": {
+   "better": {
+    "cognitive_worst": 12,
+    "decisions": 152,
+    "decisions_worst": 10,
+    "findings": 70,
+    "pmd": 68,
+    "repeated": 163
+   },
+   "worse": {
+    "cognitive_worst": 12,
+    "decisions": 152,
+    "decisions_worst": 10,
+    "findings": 71,
+    "pmd": 69,
+    "repeated": 163
+   }
+  },
+  "M44": {
+   "better": {
+    "cognitive_worst": 6,
+    "decisions": 75,
+    "decisions_worst": 7,
+    "findings": 54,
+    "pmd": 54,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 6,
+    "decisions": 68,
+    "decisions_worst": 7,
+    "findings": 52,
+    "pmd": 52,
+    "repeated": 0
+   }
+  },
+  "M45": {
+   "better": {
+    "cognitive_worst": 40,
+    "decisions": 234,
+    "decisions_worst": 41,
+    "findings": 75,
+    "pmd": 74,
+    "repeated": 55
+   },
+   "worse": {
+    "cognitive_worst": 40,
+    "decisions": 235,
+    "decisions_worst": 41,
+    "findings": 86,
+    "pmd": 85,
+    "repeated": 55
+   }
+  },
+  "M46": {
+   "better": {
+    "cognitive_worst": 45,
+    "decisions": 752,
+    "decisions_worst": 29,
+    "findings": 296,
+    "pmd": 288,
+    "repeated": 622
+   },
+   "worse": {
+    "cognitive_worst": 45,
+    "decisions": 806,
+    "decisions_worst": 29,
+    "findings": 298,
+    "pmd": 290,
+    "repeated": 629
+   }
+  },
+  "M47": {
+   "better": {
+    "cognitive_worst": 73,
+    "decisions": 394,
+    "decisions_worst": 29,
+    "findings": 313,
+    "pmd": 301,
+    "repeated": 1205
+   },
+   "worse": {
+    "cognitive_worst": 73,
+    "decisions": 391,
+    "decisions_worst": 29,
+    "findings": 313,
+    "pmd": 300,
+    "repeated": 1261
+   }
+  },
+  "M48": {
+   "better": {
+    "cognitive_worst": 100,
+    "decisions": 183,
+    "decisions_worst": 39,
+    "findings": 185,
+    "pmd": 185,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 100,
+    "decisions": 179,
+    "decisions_worst": 39,
+    "findings": 171,
+    "pmd": 171,
+    "repeated": 0
+   }
+  },
+  "M49": {
+   "better": {
+    "cognitive_worst": 5,
+    "decisions": 68,
+    "decisions_worst": 7,
+    "findings": 16,
+    "pmd": 16,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 5,
+    "decisions": 72,
+    "decisions_worst": 7,
+    "findings": 19,
+    "pmd": 19,
+    "repeated": 0
+   }
+  },
+  "M50": {
+   "better": {
+    "cognitive_worst": 9,
+    "decisions": 45,
+    "decisions_worst": 7,
+    "findings": 12,
+    "pmd": 12,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 9,
+    "decisions": 42,
+    "decisions_worst": 7,
+    "findings": 8,
+    "pmd": 7,
+    "repeated": 86
+   }
+  },
+  "M51": {
+   "better": {
+    "cognitive_worst": 49,
+    "decisions": 75,
+    "decisions_worst": 19,
+    "findings": 32,
+    "pmd": 32,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 49,
+    "decisions": 70,
+    "decisions_worst": 19,
+    "findings": 31,
+    "pmd": 31,
+    "repeated": 0
+   }
+  },
+  "M52": {
+   "better": {
+    "cognitive_worst": 11,
+    "decisions": 41,
+    "decisions_worst": 7,
+    "findings": 6,
+    "pmd": 6,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 11,
+    "decisions": 26,
+    "decisions_worst": 7,
+    "findings": 5,
+    "pmd": 5,
+    "repeated": 0
+   }
+  },
+  "M53": {
+   "better": {
+    "cognitive_worst": 10,
+    "decisions": 103,
+    "decisions_worst": 12,
+    "findings": 18,
+    "pmd": 18,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 10,
+    "decisions": 100,
+    "decisions_worst": 12,
+    "findings": 19,
+    "pmd": 19,
+    "repeated": 0
+   }
+  },
+  "M54": {
+   "better": {
+    "cognitive_worst": 10,
+    "decisions": 301,
+    "decisions_worst": 14,
+    "findings": 129,
+    "pmd": 129,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 10,
+    "decisions": 296,
+    "decisions_worst": 14,
+    "findings": 120,
+    "pmd": 120,
+    "repeated": 0
+   }
+  },
+  "M55": {
+   "better": {
+    "cognitive_worst": 25,
+    "decisions": 347,
+    "decisions_worst": 20,
+    "findings": 104,
+    "pmd": 104,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 25,
+    "decisions": 354,
+    "decisions_worst": 20,
+    "findings": 100,
+    "pmd": 100,
+    "repeated": 0
+   }
+  },
+  "M56": {
+   "better": {
+    "cognitive_worst": 13,
+    "decisions": 183,
+    "decisions_worst": 9,
+    "findings": 70,
+    "pmd": 68,
+    "repeated": 129
+   },
+   "worse": {
+    "cognitive_worst": 14,
+    "decisions": 181,
+    "decisions_worst": 10,
+    "findings": 69,
+    "pmd": 67,
+    "repeated": 129
+   }
+  },
+  "M57": {
+   "better": {
+    "cognitive_worst": 5,
+    "decisions": 43,
+    "decisions_worst": 4,
+    "findings": 19,
+    "pmd": 19,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 5,
+    "decisions": 52,
+    "decisions_worst": 5,
+    "findings": 19,
+    "pmd": 17,
+    "repeated": 109
+   }
+  },
+  "M58": {
+   "better": {
+    "cognitive_worst": 6,
+    "decisions": 47,
+    "decisions_worst": 4,
+    "findings": 20,
+    "pmd": 20,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 6,
+    "decisions": 47,
+    "decisions_worst": 4,
+    "findings": 20,
+    "pmd": 20,
+    "repeated": 0
+   }
+  },
+  "M59": {
+   "better": {
+    "cognitive_worst": 3,
+    "decisions": 152,
+    "decisions_worst": 6,
+    "findings": 49,
+    "pmd": 43,
+    "repeated": 380
+   },
+   "worse": {
+    "cognitive_worst": 3,
+    "decisions": 122,
+    "decisions_worst": 6,
+    "findings": 49,
+    "pmd": 43,
+    "repeated": 380
+   }
+  },
+  "M60": {
+   "better": {
+    "cognitive_worst": 63,
+    "decisions": 679,
+    "decisions_worst": 39,
+    "findings": 311,
+    "pmd": 307,
+    "repeated": 266
+   },
+   "worse": {
+    "cognitive_worst": 63,
+    "decisions": 676,
+    "decisions_worst": 39,
+    "findings": 369,
+    "pmd": 364,
+    "repeated": 330
+   }
+  },
+  "M61": {
+   "better": {
+    "cognitive_worst": 90,
+    "decisions": 295,
+    "decisions_worst": 30,
+    "findings": 162,
+    "pmd": 159,
+    "repeated": 168
+   },
+   "worse": {
+    "cognitive_worst": 91,
+    "decisions": 293,
+    "decisions_worst": 28,
+    "findings": 166,
+    "pmd": 163,
+    "repeated": 168
+   }
+  },
+  "M62": {
+   "better": {
+    "cognitive_worst": 13,
+    "decisions": 200,
+    "decisions_worst": 9,
+    "findings": 71,
+    "pmd": 71,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 13,
+    "decisions": 198,
+    "decisions_worst": 9,
+    "findings": 64,
+    "pmd": 63,
+    "repeated": 70
+   }
+  },
+  "M63": {
+   "better": {
+    "cognitive_worst": 15,
+    "decisions": 360,
+    "decisions_worst": 10,
+    "findings": 205,
+    "pmd": 204,
+    "repeated": 193
+   },
+   "worse": {
+    "cognitive_worst": 18,
+    "decisions": 379,
+    "decisions_worst": 11,
+    "findings": 191,
+    "pmd": 190,
+    "repeated": 94
+   }
+  },
+  "M64": {
+   "better": {
+    "cognitive_worst": 26,
+    "decisions": 153,
+    "decisions_worst": 12,
+    "findings": 68,
+    "pmd": 67,
+    "repeated": 50
+   },
+   "worse": {
+    "cognitive_worst": 26,
+    "decisions": 147,
+    "decisions_worst": 12,
+    "findings": 61,
+    "pmd": 60,
+    "repeated": 50
+   }
+  },
+  "M65": {
+   "better": {
+    "cognitive_worst": 15,
+    "decisions": 204,
+    "decisions_worst": 19,
+    "findings": 41,
+    "pmd": 37,
+    "repeated": 441
+   },
+   "worse": {
+    "cognitive_worst": 15,
+    "decisions": 204,
+    "decisions_worst": 19,
+    "findings": 41,
+    "pmd": 37,
+    "repeated": 441
+   }
+  },
+  "M66": {
+   "better": {
+    "cognitive_worst": 38,
+    "decisions": 466,
+    "decisions_worst": 22,
+    "findings": 102,
+    "pmd": 101,
+    "repeated": 73
+   },
+   "worse": {
+    "cognitive_worst": 36,
+    "decisions": 442,
+    "decisions_worst": 22,
+    "findings": 104,
+    "pmd": 104,
+    "repeated": 0
+   }
+  },
+  "M67": {
+   "better": {
+    "cognitive_worst": 20,
+    "decisions": 104,
+    "decisions_worst": 17,
+    "findings": 31,
+    "pmd": 31,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 20,
+    "decisions": 115,
+    "decisions_worst": 17,
+    "findings": 31,
+    "pmd": 31,
+    "repeated": 0
+   }
+  },
+  "M68": {
+   "better": {
+    "cognitive_worst": 11,
+    "decisions": 235,
+    "decisions_worst": 10,
+    "findings": 81,
+    "pmd": 81,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 11,
+    "decisions": 237,
+    "decisions_worst": 10,
+    "findings": 87,
+    "pmd": 86,
+    "repeated": 70
+   }
+  },
+  "M69": {
+   "better": {
+    "cognitive_worst": 31,
+    "decisions": 143,
+    "decisions_worst": 22,
+    "findings": 39,
+    "pmd": 37,
+    "repeated": 187
+   },
+   "worse": {
+    "cognitive_worst": 31,
+    "decisions": 141,
+    "decisions_worst": 22,
+    "findings": 37,
+    "pmd": 35,
+    "repeated": 187
+   }
+  },
+  "M70": {
+   "better": {
+    "cognitive_worst": 129,
+    "decisions": 407,
+    "decisions_worst": 89,
+    "findings": 120,
+    "pmd": 97,
+    "repeated": 2076
+   },
+   "worse": {
+    "cognitive_worst": 134,
+    "decisions": 394,
+    "decisions_worst": 93,
+    "findings": 120,
+    "pmd": 98,
+    "repeated": 2020
+   }
+  },
+  "M71": {
+   "better": {
+    "cognitive_worst": 9,
+    "decisions": 79,
+    "decisions_worst": 7,
+    "findings": 25,
+    "pmd": 23,
+    "repeated": 124
+   },
+   "worse": {
+    "cognitive_worst": 9,
+    "decisions": 83,
+    "decisions_worst": 7,
+    "findings": 24,
+    "pmd": 22,
+    "repeated": 124
+   }
+  },
+  "M72": {
+   "better": {
+    "cognitive_worst": 4,
+    "decisions": 43,
+    "decisions_worst": 5,
+    "findings": 7,
+    "pmd": 7,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 6,
+    "decisions": 46,
+    "decisions_worst": 7,
+    "findings": 10,
+    "pmd": 10,
+    "repeated": 0
+   }
+  },
+  "M73": {
+   "better": {
+    "cognitive_worst": 3,
+    "decisions": 114,
+    "decisions_worst": 4,
+    "findings": 27,
+    "pmd": 23,
+    "repeated": 419
+   },
+   "worse": {
+    "cognitive_worst": 3,
+    "decisions": 84,
+    "decisions_worst": 4,
+    "findings": 17,
+    "pmd": 16,
+    "repeated": 53
+   }
+  },
+  "M74": {
+   "better": {
+    "cognitive_worst": 55,
+    "decisions": 250,
+    "decisions_worst": 20,
+    "findings": 94,
+    "pmd": 91,
+    "repeated": 165
+   },
+   "worse": {
+    "cognitive_worst": 55,
+    "decisions": 248,
+    "decisions_worst": 20,
+    "findings": 95,
+    "pmd": 92,
+    "repeated": 165
+   }
+  },
+  "M75": {
+   "better": {
+    "cognitive_worst": 61,
+    "decisions": 106,
+    "decisions_worst": 20,
+    "findings": 97,
+    "pmd": 95,
+    "repeated": 109
+   },
+   "worse": {
+    "cognitive_worst": 61,
+    "decisions": 107,
+    "decisions_worst": 20,
+    "findings": 100,
+    "pmd": 98,
+    "repeated": 109
+   }
+  },
+  "M76": {
+   "better": {
+    "cognitive_worst": 108,
+    "decisions": 506,
+    "decisions_worst": 52,
+    "findings": 215,
+    "pmd": 198,
+    "repeated": 1509
+   },
+   "worse": {
+    "cognitive_worst": 108,
+    "decisions": 515,
+    "decisions_worst": 52,
+    "findings": 221,
+    "pmd": 200,
+    "repeated": 1879
+   }
+  },
+  "M77": {
+   "better": {
+    "cognitive_worst": 7,
+    "decisions": 30,
+    "decisions_worst": 7,
+    "findings": 21,
+    "pmd": 21,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 8,
+    "decisions": 35,
+    "decisions_worst": 7,
+    "findings": 26,
+    "pmd": 26,
+    "repeated": 0
+   }
+  },
+  "M78": {
+   "better": {
+    "cognitive_worst": 14,
+    "decisions": 145,
+    "decisions_worst": 10,
+    "findings": 88,
+    "pmd": 87,
+    "repeated": 118
+   },
+   "worse": {
+    "cognitive_worst": 14,
+    "decisions": 119,
+    "decisions_worst": 10,
+    "findings": 69,
+    "pmd": 69,
+    "repeated": 0
+   }
+  },
+  "M79": {
+   "better": {
+    "cognitive_worst": 63,
+    "decisions": 307,
+    "decisions_worst": 21,
+    "findings": 106,
+    "pmd": 104,
+    "repeated": 136
+   },
+   "worse": {
+    "cognitive_worst": 63,
+    "decisions": 298,
+    "decisions_worst": 21,
+    "findings": 99,
+    "pmd": 98,
+    "repeated": 54
+   }
+  },
+  "M80": {
+   "better": {
+    "cognitive_worst": 80,
+    "decisions": 397,
+    "decisions_worst": 29,
+    "findings": 152,
+    "pmd": 152,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 80,
+    "decisions": 402,
+    "decisions_worst": 29,
+    "findings": 163,
+    "pmd": 163,
+    "repeated": 0
+   }
+  },
+  "M81": {
+   "better": {
+    "cognitive_worst": 40,
+    "decisions": 122,
+    "decisions_worst": 25,
+    "findings": 105,
+    "pmd": 105,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 40,
+    "decisions": 119,
+    "decisions_worst": 25,
+    "findings": 98,
+    "pmd": 97,
+    "repeated": 52
+   }
+  },
+  "M82": {
+   "better": {
+    "cognitive_worst": 21,
+    "decisions": 305,
+    "decisions_worst": 12,
+    "findings": 78,
+    "pmd": 77,
+    "repeated": 78
+   },
+   "worse": {
+    "cognitive_worst": 21,
+    "decisions": 306,
+    "decisions_worst": 12,
+    "findings": 78,
+    "pmd": 77,
+    "repeated": 78
+   }
+  },
+  "M83": {
+   "better": {
+    "cognitive_worst": 28,
+    "decisions": 58,
+    "decisions_worst": 14,
+    "findings": 25,
+    "pmd": 25,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 28,
+    "decisions": 51,
+    "decisions_worst": 14,
+    "findings": 16,
+    "pmd": 16,
+    "repeated": 0
+   }
+  },
+  "M84": {
+   "better": {
+    "cognitive_worst": 43,
+    "decisions": 548,
+    "decisions_worst": 19,
+    "findings": 219,
+    "pmd": 209,
+    "repeated": 4932
+   },
+   "worse": {
+    "cognitive_worst": 43,
+    "decisions": 556,
+    "decisions_worst": 19,
+    "findings": 220,
+    "pmd": 210,
+    "repeated": 5047
+   }
+  },
+  "M85": {
+   "better": {
+    "cognitive_worst": 10,
+    "decisions": 181,
+    "decisions_worst": 9,
+    "findings": 102,
+    "pmd": 100,
+    "repeated": 139
+   },
+   "worse": {
+    "cognitive_worst": 10,
+    "decisions": 218,
+    "decisions_worst": 9,
+    "findings": 106,
+    "pmd": 104,
+    "repeated": 139
+   }
+  },
+  "M86": {
+   "better": {
+    "cognitive_worst": 133,
+    "decisions": 951,
+    "decisions_worst": 59,
+    "findings": 378,
+    "pmd": 373,
+    "repeated": 360
+   },
+   "worse": {
+    "cognitive_worst": 314,
+    "decisions": 953,
+    "decisions_worst": 177,
+    "findings": 410,
+    "pmd": 405,
+    "repeated": 360
+   }
+  },
+  "M87": {
+   "better": {
+    "cognitive_worst": 37,
+    "decisions": 147,
+    "decisions_worst": 16,
+    "findings": 90,
+    "pmd": 90,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 28,
+    "decisions": 134,
+    "decisions_worst": 14,
+    "findings": 84,
+    "pmd": 84,
+    "repeated": 0
+   }
+  },
+  "M88": {
+   "better": {
+    "cognitive_worst": 11,
+    "decisions": 69,
+    "decisions_worst": 15,
+    "findings": 22,
+    "pmd": 22,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 11,
+    "decisions": 69,
+    "decisions_worst": 15,
+    "findings": 22,
+    "pmd": 22,
+    "repeated": 0
+   }
+  },
+  "M89": {
+   "better": {
+    "cognitive_worst": 89,
+    "decisions": 190,
+    "decisions_worst": 24,
+    "findings": 120,
+    "pmd": 120,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 89,
+    "decisions": 210,
+    "decisions_worst": 24,
+    "findings": 141,
+    "pmd": 137,
+    "repeated": 461
+   }
+  },
+  "M90": {
+   "better": {
+    "cognitive_worst": 8,
+    "decisions": 78,
+    "decisions_worst": 7,
+    "findings": 37,
+    "pmd": 34,
+    "repeated": 232
+   },
+   "worse": {
+    "cognitive_worst": 8,
+    "decisions": 76,
+    "decisions_worst": 7,
+    "findings": 40,
+    "pmd": 37,
+    "repeated": 232
+   }
+  },
+  "M91": {
+   "better": {
+    "cognitive_worst": 27,
+    "decisions": 187,
+    "decisions_worst": 11,
+    "findings": 138,
+    "pmd": 137,
+    "repeated": 167
+   },
+   "worse": {
+    "cognitive_worst": 27,
+    "decisions": 174,
+    "decisions_worst": 11,
+    "findings": 145,
+    "pmd": 144,
+    "repeated": 167
+   }
+  },
+  "M92": {
+   "better": {
+    "cognitive_worst": 8,
+    "decisions": 82,
+    "decisions_worst": 7,
+    "findings": 54,
+    "pmd": 53,
+    "repeated": 82
+   },
+   "worse": {
+    "cognitive_worst": 8,
+    "decisions": 101,
+    "decisions_worst": 7,
+    "findings": 75,
+    "pmd": 73,
+    "repeated": 206
+   }
+  },
+  "M93": {
+   "better": {
+    "cognitive_worst": 50,
+    "decisions": 58,
+    "decisions_worst": 21,
+    "findings": 32,
+    "pmd": 32,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 50,
+    "decisions": 63,
+    "decisions_worst": 21,
+    "findings": 35,
+    "pmd": 35,
+    "repeated": 0
+   }
+  },
+  "M96": {
+   "better": {
+    "cognitive_worst": 26,
+    "decisions": 98,
+    "decisions_worst": 16,
+    "findings": 19,
+    "pmd": 19,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 38,
+    "decisions": 79,
+    "decisions_worst": 20,
+    "findings": 26,
+    "pmd": 25,
+    "repeated": 54
+   }
+  },
+  "M97": {
+   "better": {
+    "cognitive_worst": 82,
+    "decisions": 619,
+    "decisions_worst": 57,
+    "findings": 227,
+    "pmd": 211,
+    "repeated": 3168
+   },
+   "worse": {
+    "cognitive_worst": 82,
+    "decisions": 591,
+    "decisions_worst": 57,
+    "findings": 219,
+    "pmd": 204,
+    "repeated": 3273
+   }
+  },
+  "M98": {
+   "better": {
+    "cognitive_worst": 27,
+    "decisions": 329,
+    "decisions_worst": 13,
+    "findings": 93,
+    "pmd": 93,
+    "repeated": 0
+   },
+   "worse": {
+    "cognitive_worst": 27,
+    "decisions": 419,
+    "decisions_worst": 13,
+    "findings": 100,
+    "pmd": 99,
+    "repeated": 82
+   }
+  },
+  "M99": {
+   "better": {
+    "cognitive_worst": 29,
+    "decisions": 95,
+    "decisions_worst": 17,
+    "findings": 44,
+    "pmd": 43,
+    "repeated": 158
+   },
+   "worse": {
+    "cognitive_worst": 29,
+    "decisions": 88,
+    "decisions_worst": 17,
+    "findings": 44,
+    "pmd": 43,
+    "repeated": 158
+   }
+  }
+ }
+}

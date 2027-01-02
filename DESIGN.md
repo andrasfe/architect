@@ -3554,6 +3554,10 @@ A measure can have one of four places:
 As its protocol had said, they are off: `UnusedMember` (+12 points, 95% interval -1 to +30), `RepeatedText` (-5, the wrong way; it also fails the planted defects) and `Forwarder` (+3). On the designs it was made from,
 `UnusedMember` had looked perfect: reviewers had named 6 of 6 hits. `LostImmutability` cannot be tested this way and stays shown, unconfirmed.
 
+**Study 2** ([result](validation/study2/REPORT.md)) asked whether one Claude judge, and six measures of the analyzers, agree with what people decided: experts' ratings, and restructurings that maintainers made and kept. **Neither may be used
+yet.** The judge agreed with experts in 86.5% and with maintainers in 89.7% of cases, but it nearly always knew the library, and where it did not it was mostly wrong; the neutral control was faulty. No measure agreed with the maintainers beyond chance, the number of
+findings least of all (54%).
+
 **The outside analyzers are `due` by the definition of good design (§18), not by this evidence.** They do not meet it: `validation/REPORT.md` says how far they are from it. Changing that changes the definition, which is the owner's to do. The owner has since said that not every finding has to be met; from the fourth edition on only what a rule finds beyond the original is due (§18.12). The owner has also said that a re-design has to be much better than the original; from the fifth edition on a quarter of the original's findings at most is left (§18.13).
 
 ### 18.12 Ground rules: how much of the analyzers' feedback must be met, and who decides (fourth edition)

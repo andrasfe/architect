@@ -1,0 +1,240 @@
+{
+ "analyzers": {
+  "cognitive_worst": {
+   "agrees with people": false,
+   "cases": 25,
+   "interval": [
+    0.381,
+    0.881
+   ],
+   "libraries": 21,
+   "merge": 0.8,
+   "planted": {
+    "better": 0,
+    "same": 18,
+    "worse": 3
+   },
+   "right_by_library": 0.643,
+   "same on both sides": 109,
+   "split": 0.6
+  },
+  "decisions": {
+   "agrees with people": false,
+   "cases": 118,
+   "interval": [
+    0.319,
+    0.583
+   ],
+   "libraries": 52,
+   "merge": 0.784,
+   "planted": {
+    "better": 3,
+    "same": 10,
+    "worse": 8
+   },
+   "right_by_library": 0.45,
+   "same on both sides": 16,
+   "split": 0.284
+  },
+  "decisions_worst": {
+   "agrees with people": false,
+   "cases": 26,
+   "interval": [
+    0.425,
+    0.9
+   ],
+   "libraries": 20,
+   "merge": 1.0,
+   "planted": {
+    "better": 0,
+    "same": 20,
+    "worse": 1
+   },
+   "right_by_library": 0.675,
+   "same on both sides": 108,
+   "split": 0.6
+  },
+  "findings": {
+   "agrees with people": false,
+   "cases": 111,
+   "interval": [
+    0.394,
+    0.682
+   ],
+   "libraries": 56,
+   "merge": 0.706,
+   "planted": {
+    "better": 0,
+    "same": 15,
+    "worse": 6
+   },
+   "right_by_library": 0.543,
+   "same on both sides": 23,
+   "split": 0.494
+  },
+  "pmd": {
+   "agrees with people": false,
+   "cases": 115,
+   "interval": [
+    0.397,
+    0.686
+   ],
+   "libraries": 56,
+   "merge": 0.686,
+   "planted": {
+    "better": 0,
+    "same": 15,
+    "worse": 6
+   },
+   "right_by_library": 0.546,
+   "same on both sides": 19,
+   "split": 0.5
+  },
+  "repeated": {
+   "agrees with people": false,
+   "cases": 45,
+   "interval": [
+    0.471,
+    0.853
+   ],
+   "libraries": 34,
+   "merge": 0.917,
+   "planted": {
+    "better": 0,
+    "same": 20,
+    "worse": 1
+   },
+   "right_by_library": 0.676,
+   "same on both sides": 89,
+   "split": 0.636
+  }
+ },
+ "bars": {
+  "complete": true,
+  "experts": true,
+  "maintainers": true,
+  "neutral edits": false,
+  "no taste for more or fewer files": true,
+  "not from memory": false,
+  "order": true,
+  "planted defects": true
+ },
+ "calibrated": false,
+ "experts": {
+  "by_project": {
+   "aoi": {
+    "cases": 18,
+    "right": 0.833,
+    "undecided": 0
+   },
+   "argoUML": {
+    "cases": 17,
+    "right": 0.912,
+    "undecided": 1
+   },
+   "diarymanagement": {
+    "cases": 2,
+    "right": 1.0,
+    "undecided": 0
+   },
+   "jsweet": {
+    "cases": 5,
+    "right": 0.7,
+    "undecided": 1
+   },
+   "junit4": {
+    "cases": 10,
+    "right": 0.9,
+    "undecided": 0
+   }
+  },
+  "cases": 52,
+  "interval": [
+   0.769,
+   0.952
+  ],
+  "right": 0.865,
+  "undecided": 2
+ },
+ "first_named": 0.506,
+ "maintainers": {
+  "cases": 137,
+  "interval": [
+   0.84,
+   0.948
+  ],
+  "libraries": 58,
+  "merge": {
+   "cases": 46,
+   "right": 0.717,
+   "undecided": 2
+  },
+  "not_recognised": {
+   "cases": 4,
+   "right": 0.125,
+   "undecided": 1
+  },
+  "right": 0.872,
+  "right_by_library": 0.897,
+  "split": {
+   "cases": 91,
+   "right": 0.951,
+   "undecided": 3
+  },
+  "undecided": 5
+ },
+ "missing": [],
+ "neutral": {
+  "cases": 25,
+  "right": 1.0,
+  "undecided": 0
+ },
+ "planted": {
+  "by_kind": {
+   "D_duplicate": {
+    "cases": 3,
+    "right": 1.0,
+    "undecided": 0
+   },
+   "D_exposed": {
+    "cases": 3,
+    "right": 1.0,
+    "undecided": 0
+   },
+   "D_forwarder": {
+    "cases": 3,
+    "right": 1.0,
+    "undecided": 0
+   },
+   "D_inlined": {
+    "cases": 3,
+    "right": 1.0,
+    "undecided": 0
+   },
+   "D_magic": {
+    "cases": 3,
+    "right": 1.0,
+    "undecided": 0
+   },
+   "D_middleman": {
+    "cases": 3,
+    "right": 1.0,
+    "undecided": 0
+   },
+   "D_misplaced": {
+    "cases": 3,
+    "right": 1.0,
+    "undecided": 0
+   },
+   "D_nested": {
+    "cases": 3,
+    "right": 1.0,
+    "undecided": 0
+   }
+  },
+  "cases": 24,
+  "right": 1.0,
+  "undecided": 0
+ },
+ "undecided": 0.029
+}
