@@ -1,0 +1,41 @@
+{
+ "agrees": true,
+ "bars": {
+  "complete": true,
+  "enough": true,
+  "no verdict between two rewritings of the same code": true,
+  "rarely wrong": true,
+  "right when sure": true,
+  "sure often enough": true
+ },
+ "equal": {
+  "headline": 0.881,
+  "merge": {
+   "pairs": 40,
+   "right": 16,
+   "right of verdicts": 0.842,
+   "verdicts": 19,
+   "wrong": 3
+  },
+  "pairs": 80,
+  "right": 39,
+  "right of verdicts": 0.886,
+  "split": {
+   "pairs": 40,
+   "right": 23,
+   "right of verdicts": 0.92,
+   "verdicts": 25,
+   "wrong": 2
+  },
+  "verdicts": 44,
+  "wrong": 5
+ },
+ "missing": [],
+ "null": {
+  "pairs": 19,
+  "right": 0,
+  "right of verdicts": null,
+  "verdicts": 0,
+  "wrong": 0
+ }
+}

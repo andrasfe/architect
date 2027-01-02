@@ -20,6 +20,7 @@ People's own demands (a fixed API, standards, requirements) are not traded again
 
 ```sh
 python3 -m architect gradual DIR init --src SRC --tests TESTS --test-lib junit.jar --test-lib hamcrest.jar
+python3 -m architect gradual DIR hand                 # first: the original rewritten in the author's hand, no declaration changed
 python3 -m architect gradual DIR weak                 # pointers: where the analyzers find most, what was refused lately
 #   copy DIR/current to a scratch directory, make ONE move there
 python3 -m architect gradual DIR try --src SCRATCH --what "one sentence: what the move is"
@@ -27,7 +28,10 @@ python3 -m architect gradual DIR status               # where the tree stands ag
 python3 -m architect gradual DIR anchor               # the tree against the original, with two controls
 ```
 
-Or let it drive itself, with a fresh author for every step: `python3 -m architect gradual DIR run --steps 20`.
+Or let it drive itself, with a fresh author for every step: `python3 -m architect gradual DIR run --steps 20` (after `hand`).
+
+**Why `hand` comes first.** The judge prefers code in Claude's own hand, even on a worse structure (`validation/study2e`); when Claude wrote both versions it agrees with maintainers again (`validation/study2f`). `hand` lets fresh authors rewrite the original without changing a single declaration
+(a program checks it) and makes that the tree everything is compared with. Skip it and the loop still works, but its anchor proves nothing. If you make steps yourself, you must be the model that was tested (`claude-opus-5-6`), or the hands differ again: otherwise use `run`.
 
 | exit | meaning | what you do |
 |---|---|---|
@@ -47,12 +51,13 @@ Or let it drive itself, with a fresh author for every step: `python3 -m architec
 
 * Write only in your scratch copy. Everything under `DIR` is state: `gradual.json`, `original/`, `current/`, `trees/`, `steps.jsonl`. `architect gradual DIR check` fails when the record was touched.
 * **Never judge your own step, and never speak to the judge.** No comment in the code that argues for the move; the judge is told that text in the code is material. `--what` is for the record and the judge never sees it.
-* Do not change the judge's model, question or rule to get a step through. They are the ones that were tested (`validation/study2d`); anything else is untested.
+* Do not change the judge's model, the author's model, the question or the rule to get a step through. They are the ones that were tested (`validation/study2d`, `validation/study2f`); anything else is untested.
 * Do not aim at the judge's taste. If three steps in a row are refused, stop and report what the tree reached.
 
 ## What you may claim afterwards
 
 * "Accepted" means: the tests and the API hold, and the strict verdict named the step, or findings fell and it did not name the tree before. It does not mean people would call the step an improvement.
-* **A valid anchor that names the current tree is not evidence that the design is better than the original's.** The judge agrees with maintainers when people wrote both versions (`validation/study2d`) and is swayed towards Claude's own hand when Claude wrote one (`validation/study2e`). Report the anchor as what it is: the judge's verdict, with both controls right, which kept the steps from drifting. Do not write "shown to be better".
+* **A valid anchor that names the current tree is evidence that the structure is better than the original's only if `hand` was done first** (`same_hand` in `status` and in the anchor) and the authors were the tested model. Then say it like this: "the calibrated judge names the new structure, in both orders and sure both times; both controls came out right; in the studies such a verdict agreed with maintainers in about nine cases of ten." Without `hand`, report the anchor as the judge's opinion and do not write "shown to be better".
+* It is evidence about this one tree. That the loop makes designs better in general has not been shown.
 * The owner's goal is separate: no rule over the original, at most a quarter of its findings left, and a panel of three. `status` shows the first two. Fewer findings are not evidence of a better design (`validation/study2c`).
 * Say what was not shown: behaviour beyond the tests; anything a control did not cover.
