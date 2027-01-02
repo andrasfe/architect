@@ -83,6 +83,38 @@ nogoods, budgets, climb, revisit, the set of legal actions):
   depends on the environment, or that runs out of fuel leaves it G1, with the reason
   recorded. `scripts/setup-jvm2lean.sh` sets jvm2lean up at the pin (Linux x86_64; CI does).
 
+## Re-designing your own repository: start here
+
+This is the route for a legacy Java code base you want re-designed from the top down (`architect peel`, DESIGN.md §18.17). It has run once, on one small
+library, and not to the end: expect to find rough edges, and read "What this is not" in §18.17 before you rely on a result.
+
+**You need:** Python 3.11+, a JDK 21 or later (`javac`, `javap`, `java`), network access to Maven Central (the analyzers are fetched on first use), and a coding agent
+that can start sub-agents. Nothing is installed: run `python3 -m architect` from a checkout of this repository.
+
+**Your repository has to offer,** for the module you want re-designed (one module per run):
+
+* its sources in one directory, which compile alone at Java 8 language level (`javac --release 8`); newer language features are refused;
+* its tests in one directory, JUnit 3 or 4 (not 5), of which at least one passes: the tests are what holds a re-design to the behaviour, so a module without tests cannot be done;
+* the jars both need. architect does not read Maven or Gradle files; for Maven, `mvn dependency:copy-dependencies -DoutputDirectory=JARS` collects them.
+
+**Steps** (the agent's side is [`skills/architect-peel/SKILL.md`](skills/architect-peel/SKILL.md); tell it to read that file first):
+
+```sh
+python3 -m architect peel RUN init --src MODULE/src/main/java --tests MODULE/src/test/java \
+        --lib JARS/needed-by-the-code.jar ... --test-lib JARS/junit-4.13.2.jar --test-lib JARS/hamcrest-core-1.3.jar [--depth N]
+python3 -m architect peel RUN next --json      # names the agents to spawn and the exact line for each
+python3 -m architect peel RUN submit --json    # reads their answers and decides; then `next` again, until `done`
+python3 -m architect peel RUN status           # where it is, and the directory of the tree so far
+```
+
+`RUN` is a new directory outside your repository; architect never writes into your repository. When `next` says `done`, `status` names the directory that holds the
+re-designed sources: copy them over your module yourself, and run your own build. What is left after that: the analyzers' findings (the goal is at most a quarter of the
+original's; `status` shows both numbers) are a clean-up in small steps, and evidence that the result is better than the original is the strict verdict, both with
+`architect gradual` ([`skills/architect-gradual/SKILL.md`](skills/architect-gradual/SKILL.md)).
+
+**Limits today:** one module at a time; a layer of more than 25 files that refer to each other in a circle is opened as one piece, larger than anything tested; the reviewers'
+majority decides the flow and is no evidence of a better design; the model that answers is whichever your agent spawns.
+
 ## The worked example
 
 `examples/commons-lang3-replace/` is DESIGN.md §10: the six `StringUtils` search-and-replace
