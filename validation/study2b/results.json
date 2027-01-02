@@ -1,0 +1,48 @@
+{
+ "all": {
+  "cases": 120,
+  "interval": [
+   0.75,
+   0.886
+  ],
+  "libraries": 114,
+  "right_by_library": 0.82,
+  "undecided": 4
+ },
+ "bars": {
+  "complete": true,
+  "enough libraries": true,
+  "maintainers": true,
+  "merge": true,
+  "neutral edits": false,
+  "order": true,
+  "split": true
+ },
+ "calibrated": false,
+ "merge": {
+  "cases": 60,
+  "interval": [
+   0.667,
+   0.875
+  ],
+  "libraries": 60,
+  "right_by_library": 0.775,
+  "undecided": 1
+ },
+ "missing": [],
+ "neutral": {
+  "cases": 18,
+  "original preferred": 1.0
+ },
+ "split": {
+  "cases": 60,
+  "interval": [
+   0.767,
+   0.933
+  ],
+  "libraries": 60,
+  "right_by_library": 0.858,
+  "undecided": 3
+ },
+ "undecided": 0.033
+}

@@ -36,7 +36,8 @@ to be measured (tried twice; neither try saw its control, and the measure is dro
    looked at is used up; `DESIGN.md` §18.11 lists them.
 3. **Agents' behaviour is no evidence.** How often an agent fixes a finding, excuses it or grants an excuse says nothing about the rule:
    one model writes, reviews and votes. Evidence is what people did or judged who neither wrote the code nor saw the finding, or an
-   outcome you can measure, such as defects or changes in the history of real projects. What a later change costs an agent is no such outcome on a library it can read as a whole: heavy copying did not show (`measurements/change-cost-2`). Agents' opinions may only suggest what to test.
+   outcome you can measure, such as defects or changes in the history of real projects. What a later change costs an agent is no such outcome on a library it can read as a whole: heavy copying did not show (`measurements/change-cost-2`). Agents' opinions may only suggest what to test. One Claude judge came close to
+   being an exception (it agreed with maintainers in 82% of 114 libraries it did not know) and failed its neutral control (`validation/study2b`): until it passes one, its verdict is no evidence. Neither is a lower number of findings (`validation/study2`).
 4. **Count libraries.** Many findings or votes about one library are one observation. Take the sample size from a power calculation
    and state what the study will probably miss.
 5. **Never change a rule's weight by hand.** A check gets more or less power only in a new edition of the rules (`target.RULES`)
