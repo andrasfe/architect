@@ -10,7 +10,7 @@ import sys
 import tempfile
 import unittest
 
-for _d in (("validation", "study1"), ("measurements", "change-cost"), ("measurements", "change-cost-2"), ("validation", "study2"), ("validation", "study2b"), ("validation", "study2c"), ("validation", "study2d"), ("validation", "study2e"), ("validation", "study2f"), ("validation", "study3")):
+for _d in (("validation", "study1"), ("measurements", "change-cost"), ("measurements", "change-cost-2"), ("validation", "study2"), ("validation", "study2b"), ("validation", "study2c"), ("validation", "study2d"), ("validation", "study2e"), ("validation", "study2f"), ("validation", "study3"), ("validation", "study3b")):
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), *_d))
 import change_cost  # noqa: E402
 import change_cost2  # noqa: E402
@@ -22,6 +22,7 @@ import study2d  # noqa: E402
 import study2e  # noqa: E402
 import study2f  # noqa: E402
 import trial  # noqa: E402
+import after  # noqa: E402
 import neutral  # noqa: E402
 
 
@@ -442,6 +443,29 @@ class Study3(unittest.TestCase):
         if os.path.exists(trial.p("results.json")):
             r = trial.analyse({n: trial.read(n) for n in trial.libraries() if os.path.isdir(trial.p("records", n))})
             self.assertEqual(json.loads(json.dumps(r)), trial.load(trial.p("results.json")))
+
+
+class Study3b(unittest.TestCase):
+    """After a bold re-design: do small steps add anything?"""
+
+    def library(self, verdict="better", valid=True, as_tested=True, bold=True):
+        r = {"bold": {"accepted": bold, "verdict": "better" if bold else None}}
+        if bold:
+            r["run"] = {"status": {"steps": 6, "accepted": 4, "by_verdict": 3, "findings": {}, "worst_method": {}}}
+            r["against_one_go"] = {"verdict": verdict, "valid": valid, "as_tested": as_tested, "changed": {}}
+        return r
+
+    def test_who_passes_and_who_does_not(self):
+        r = after.analyse({"a": self.library(), "b": self.library(), "c": self.library(), "d": self.library(verdict=None)})
+        self.assertEqual((r["small_steps_add"], r["adds"], r["libraries"]["a"]["steps"], r["libraries"]["a"]["by_verdict"]), (True, 3, 5, 2))
+        self.assertFalse(after.analyse({"a": self.library(), "b": self.library(), "c": self.library(valid=False), "d": self.library(verdict=None)})["small_steps_add"])
+        self.assertFalse(after.analyse({"a": self.library(), "b": self.library(), "c": self.library(), "d": self.library(verdict="worse")})["small_steps_add"])
+        self.assertFalse(after.analyse({"a": self.library(), "b": self.library(), "c": self.library(bold=False), "d": self.library(as_tested=False)})["small_steps_add"])
+
+    def test_the_record_follows_from_the_records(self):
+        if os.path.exists(after.p("results.json")):
+            r = after.analyse({n: trial.load(after.p("records", n, "bold.json")) for n in after.LIBRARIES if os.path.exists(after.p("records", n, "bold.json"))})
+            self.assertEqual(json.loads(json.dumps(r)), trial.load(after.p("results.json")))
 
 
 if __name__ == "__main__":
