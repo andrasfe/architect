@@ -53,7 +53,7 @@ import shutil
 import subprocess
 import tempfile
 
-from architect import analyzers, baseline, canon, concerns, hotspot, quality, review, structure, treecheck
+from architect import analyzers, baseline, canon, concerns, extra, hotspot, quality, review, structure, treecheck
 
 VERSION = "gradual-1"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -276,8 +276,9 @@ def _jars(d, paths):
     return out
 
 
-def init(d, src, tests, libs=(), test_libs=(), share=baseline.SHARE):
-    """Start: copy the original, and see that it stands (it compiles, its suite runs, the analyzers read it)."""
+def init(d, src, tests, libs=(), test_libs=(), share=baseline.SHARE, tools="four"):
+    """Start: copy the original, and see that it stands (it compiles, its suite runs, the analyzers read it).
+    tools: "four" (the analyzers of architect's runs) or "seven" (extra.py: three more)."""
     d = os.path.realpath(d)
     if os.path.exists(os.path.join(d, "gradual.json")):
         raise Refused(f"{d} already holds a gradual improvement")
@@ -288,7 +289,9 @@ def init(d, src, tests, libs=(), test_libs=(), share=baseline.SHARE):
     write_tree(files, os.path.join(d, "original", "src"))
     shutil.rmtree(os.path.join(d, "original", "tests"), ignore_errors=True)
     shutil.copytree(tests, os.path.join(d, "original", "tests"))
-    config = {"version": VERSION, "model": MODEL, "share": share, "original": digest(files),
+    if tools not in ("four", "seven"):
+        raise Refused("tools is four or seven")
+    config = {"version": VERSION, "model": MODEL, "share": share, "original": digest(files), "tools": tools,
               "libs": _jars(os.path.join(d, "libs"), libs), "test_libs": _jars(os.path.join(d, "libs"), test_libs)}
     canon.dump(os.path.join(d, "gradual.json"), config)
     g = Gradual(d)
@@ -312,7 +315,8 @@ def init(d, src, tests, libs=(), test_libs=(), share=baseline.SHARE):
 def look(g, files):
     """Whether the tree compiles, its published API, the overridable hooks its own code calls, what the original's
     tests say of it and what the analyzers find. Cached by the tree's content: a tree is looked at once."""
-    p = os.path.join(g.cache, "gradual", VERSION, digest(files) + ".json")
+    seven = g.config.get("tools") == "seven"
+    p = os.path.join(g.cache, "gradual", VERSION + ("-seven" if seven else ""), digest(files) + ".json")
     if os.path.exists(p):
         return canon.load(p)
     work = tempfile.mkdtemp(prefix="architect-gradual-")
@@ -331,7 +335,8 @@ def look(g, files):
                                                  treecheck._test_classes(t_cls, tests), os.path.join(work, "tests"))
             out = {"compiles": True, "api": {k: sorted(v) for k, v in api.items()},
                    "hooks": sorted(quality.bypassed_hooks(ix, {}, api["methods"], acc)),     # with nothing to compare: all it calls
-                   "tests": res, "uncompiled_tests": uncompiled, "suite_exit": rc, "findings": baseline.of(g.cache, src, classes)}
+                   "tests": res, "uncompiled_tests": uncompiled, "suite_exit": rc,
+                   "findings": extra.of(g.cache, src, classes, g.libs) if seven else baseline.of(g.cache, src, classes)}
     finally:
         shutil.rmtree(work, ignore_errors=True)
     canon.dump(p, out)

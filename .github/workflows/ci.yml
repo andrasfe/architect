@@ -42,7 +42,7 @@ jobs:
       - name: unit tests and the worked example end to end on HotSpot
         env:
           ARCHITECT_CACHE: ${{ github.workspace }}/.cache-architect
-        run: python3 -m unittest tests.test_pure tests.test_journal tests.test_design tests.test_feedback tests.test_gradual tests.test_study tests.test_example -v
+        run: python3 -m unittest tests.test_pure tests.test_journal tests.test_design tests.test_feedback tests.test_gradual tests.test_service tests.test_study tests.test_example -v
 
   measures:                      # planted defects and neutral edits (DESIGN.md §18.11)
     runs-on: ubuntu-latest

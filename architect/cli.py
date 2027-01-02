@@ -736,6 +736,47 @@ def cmd_gradual(args):
         return _out(args, {"result": "error", "error": str(e)}, f"error: {e}", 1)
 
 
+def cmd_service(args):
+    """§18.16: the validation service, and the designer's side of it."""
+    from architect import gradual, service
+    say = (lambda *a: None) if args.json else (lambda *a: print(*a, flush=True))
+    try:
+        if args.cmd == "service":
+            if args.action == "register":
+                if not (args.name and args.src and args.tests):
+                    raise service.Refused("register needs a name, --src and --tests")
+                r = service.register(args.home, args.name, args.src, args.tests, args.lib, args.test_lib, not args.no_hand, say=say)
+                return _out(args, r, f"{args.name} is registered: {r['files']} source file(s), {r['passing']} of {r['tests']} test(s) pass, the seven analyzers find "
+                            f"{r['findings']} (at most {r['allowed']} may be left)" + ("; the kit holds it in the author's hand" if "hand" in r else "; the kit holds it as people wrote it"), 0)
+            if args.action == "attempts":
+                a = service.attempts(service.system(args.home, args.name or ""))
+                return _out(args, {"attempts": a}, "\n".join(f"{x['n']}: {'ACCEPTED' if x['accepted'] else 'undecided' if x.get('undecided') else 'rejected: ' + str(x['failed'])}"
+                                                            + (f" | analyzers {x['analyzers']['left']} left of {x['analyzers']['original']}, {x['analyzers']['allowed']} allowed, over {x['analyzers']['over']}" if "analyzers" in x else "")
+                                                            + (f" | judge {x['judge']['verdict']}, controls {'right' if x['judge']['valid'] else 'WRONG'}" if "judge" in x else "")
+                                                            + (f" | panel {'accepts' if x['panel']['verdict']['accepted'] else 'rejects'}" if "panel" in x else "")
+                                                            + (" | " + "; ".join(x["constraints"])[:300] if x.get("constraints") else "") for x in a) or "no attempt yet", 0)
+            s = service.server(args.home, args.port, args.feedback)
+            say(f"serving {', '.join(service.systems(args.home)) or 'no system yet'} at http://127.0.0.1:{s.server_address[1]} (feedback: {args.feedback}); stop with Ctrl-C")
+            try:
+                s.serve_forever()
+            except KeyboardInterrupt:
+                pass
+            return 0
+        if args.cmd == "kit":
+            service.fetch_kit(args.url, args.name, args.path)
+            return _out(args, {"result": "fetched", "dir": args.path}, f"the kit is in {args.path}: read README.md there", 0)
+        if args.cmd == "validate":
+            a = service.submit(args.url, args.name, args.path)
+        else:
+            r = service.design(args.url, args.name, args.path, args.attempts, args.author_model or gradual.MODEL, say)
+            a = r["attempts"][-1]["answer"] if r["attempts"] else {"accepted": False, "failed": None}
+        text = "ACCEPTED" if a["accepted"] else a.get("undecided") or a.get("error") or f"REJECTED ({a['failed']})" + (
+            ": " + "; ".join(a["constraints"]) if a.get("constraints") else ": " + a["too_large"] if a.get("too_large") else ". Back to the drawing board")
+        return _out(args, a, text + (f" [attempt {a['attempt']}, {a['attempts_left']} left]" if "attempt" in a else ""), 0 if a["accepted"] else 20)
+    except (service.Refused, gradual.Refused) as e:
+        return _out(args, {"result": "error", "error": str(e)}, f"error: {e}", 1)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="architect", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", default=os.environ.get("ARCHITECT_RUN", "."), help="the run directory (default: .)")
@@ -870,6 +911,26 @@ def main(argv=None):
     s.add_argument("--steps", type=int, default=10, help="run: how many steps at most (default 10)")
     s.add_argument("--bold", action="store_true", help="run: the first design move is a whole re-design within the size that can be judged (tried twice at most); small steps follow")
     s.add_argument("--author-model", help="hand, run: the model of the author (default: the one that was tested)")
+    s = sub.add_parser("service", help="§18.16: the validation service (the operator's side): register a system, serve it, read its attempts")
+    s.add_argument("home", help="the service's own directory; the designer never reads it")
+    s.add_argument("action", choices=["register", "serve", "attempts"])
+    s.add_argument("name", nargs="?", help="register, attempts: the system's name")
+    s.add_argument("--src", help="register: the original's sources")
+    s.add_argument("--tests", help="register: the original's test sources (JUnit 3 or 4)")
+    s.add_argument("--lib", action="append", default=[], help="register: a jar the sources need (repeatable)")
+    s.add_argument("--test-lib", action="append", default=[], help="register: a jar the tests need, JUnit among them (repeatable)")
+    s.add_argument("--no-hand", action="store_true", help="register: leave the original as people wrote it (then an answer is no evidence of a better design)")
+    s.add_argument("--port", type=int, default=8765)
+    s.add_argument("--feedback", choices=["verdict", "counts", "full"], default="verdict", help="serve: how much a designer is told (default: the verdict only)")
+    for name, what in (("kit", "fetch what to start from into PATH"), ("validate", "send the sources under PATH; exit 0 accepted, 20 rejected"),
+                       ("design", "fresh authors design in PATH and send their work, until one is accepted or the attempts are used up")):
+        s = sub.add_parser(name, help=f"§18.16: the designer's side of the validation service: {what}")
+        s.add_argument("url")
+        s.add_argument("name")
+        s.add_argument("path")
+        if name == "design":
+            s.add_argument("--attempts", type=int, default=5)
+            s.add_argument("--author-model")
     s = sub.add_parser("demo", help="the commons-lang3 example end to end, in a scratch directory")
     s.add_argument("--climb", action="store_true", help="the variant where a too-weak contract is found at a leaf and climbed")
     s.add_argument("--dir")
@@ -882,6 +943,8 @@ def main(argv=None):
             return cmd_demo(args)
         if args.cmd == "gradual":
             return cmd_gradual(args)
+        if args.cmd in ("service", "kit", "validate", "design"):
+            return cmd_service(args)
         run = Run(args.run) if args.cmd != "capabilities" or os.path.exists(os.path.join(args.run, "run.json")) else None
         if run is not None and not (args.cmd == "status" and args.check):      # the check reports it instead
             undone = run.journal.recover()

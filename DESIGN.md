@@ -3852,3 +3852,38 @@ further steps, 3 were design moves the judge accepted and 21 removed findings. T
 most of their lines, are judged as well as the two rewritings made apart of study 2f (they should be: apart is the harder case). That steps stay good when an author has learnt what the judge likes. Anything for systems too large for the anchor to read: there the chain of steps and anchors per part is all there is.
 
 **Not built.** People's own demands beyond the published API (standards, requirements) as gates of a step. Tests other than JUnit 3 and 4, and more than one module. A measure of how much the tests pin down. The panel of three on the current tree.
+
+### 18.16 The validation service: the one who designs and the one who checks are kept apart (`architect service`)
+
+**The owner's direction** (2 January 2027): the agent that designs updates the design and asks an endpoint to validate its quality; if it is rejected, it goes back to the drawing board. The checks stay out of the designer's sight and only the result is shared. More analyzers are to be used,
+as long as they are freely available and open source.
+
+**Why apart.** A check that an author aims at stops telling (§18.12). Study 3 showed where: every edit of the dice that got through came by the one route an author can see and count, fewer findings, and the two earlier trials found authors who chase findings making designs worse (§18.8). In
+`architect gradual` the author is handed the findings and the judge's reasons. Here it is handed a verdict.
+
+**Two sides.**
+
+* The **operator** owns the system and the service's directory: `architect service HOME register NAME ...` takes a system in (it compiles, its tests run, the analyzers read it, and the original is rewritten in the author's hand, §18.15); `serve` answers over HTTP; `attempts NAME` shows everything about every attempt.
+* The **designer** knows an address and a name: `architect kit` fetches what to start from, `architect validate` sends sources and gets the answer, `architect design` does both with a fresh author for every attempt, each from the kit, knowing only what was tried before and what was answered.
+
+**What a tree is held to,** the cheap things first; the first group that fails ends it.
+
+| group | what | what the designer is told |
+|---|---|---|
+| constraints | it compiles alone; every published member of the original is still published; the original's code still calls every overridable hook; every test that passes on the original passes. These are what people demand of a system, and they are not traded against design | everything: what broke |
+| analyzers | the owner's rule (§18.12, §18.13), now over seven outside analyzers: no rule finds more than in the original, and at most the owner's share of the original's findings is left | that it failed |
+| design | the judge's strict verdict names the tree against the kit's, with a neutral and a planted control in the same batch (§18.15); then the panel of three accepts it (§18.2), which is the owner's "team of three agents". More than 25 files or 5,000 lines changed cannot be judged and is rejected as too large | that it failed; or that it is too large |
+
+A tree sent before gets the answer it got. A system takes 20 attempts, so that a designer cannot feel its way to what the checks are. When one of the judge's controls comes out wrong the answer is "undecided" and the attempt does not count: that is the service's fault, not the designer's.
+
+**How much is told is the operator's decision** (`serve --feedback`): `verdict` (the default, above), `counts` (and how far off: findings left and allowed, rules over the original, the panel's mean scores), `full` (and every finding, the judge's reasons, the panel's findings). The less is told, the less
+can be aimed at, and the harder the owner's share is to reach without knowing what is counted.
+
+**Seven analyzers** (`architect/extra.py`): to PMD, its copy-paste detector and Checkstyle come SpotBugs with the plug-ins fb-contrib (LGPL-2.1) and Find Security Bugs (LGPL-3.0), Error Prone (Apache-2.0) and the compiler's own `-Xlint:all`. All are pinned by hash. On minimal-json they find 556
+where the four find 434. Every `@SuppressWarnings` now counts as a finding, in the original too. The runs of §1 to §17 keep the four tools: a recorded run must not end differently because a tool was added. That more tools make a better judge of design is not claimed: study 2c found the number of findings
+to say nothing about which version maintainers chose. They are here because the owner's definition of a good design names all code quality analyzers.
+
+**What an acceptance means.** The owner's definition is met (the analyzers' rule and three agents), and the judge that was tested against maintainers names the tree, with its controls right, against the same code in the same hand. That is as much as §18.15 allows to be called evidence, within its limits: the designer has to be
+the model that was tested, the change within the size that was tested, and behaviour is held by the tests alone.
+
+**What hides the checks.** On one machine and one account, only the rule that a designer never reads the service's directory (`skills/architect-validate/SKILL.md`). The service speaks HTTP so that it can run under another account or on another machine, where the rule is not needed.
