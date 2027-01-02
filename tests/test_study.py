@@ -10,11 +10,12 @@ import sys
 import tempfile
 import unittest
 
-for _d in (("validation", "study1"), ("measurements", "change-cost"), ("measurements", "change-cost-2")):
+for _d in (("validation", "study1"), ("measurements", "change-cost"), ("measurements", "change-cost-2"), ("validation", "study2")):
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), *_d))
 import change_cost  # noqa: E402
 import change_cost2  # noqa: E402
 import study  # noqa: E402
+import study2  # noqa: E402
 
 
 def library(rnd, hit_rate, control_rate, hits=12, controls=60):
@@ -181,6 +182,47 @@ class ChangeCost2(unittest.TestCase):
             change_cost2.prepare(d)
             ok = change_cost2.check(d)
         self.assertTrue(ok, out.getvalue())
+
+
+class Study2(unittest.TestCase):
+    """The calibration of the judge on made-up judges whose worth is known."""
+
+    def made_up(self, right):
+        cases = study2.load(os.path.join(study2.HERE, "cases.json"))["cases"]
+        rnd = random.Random(7)
+        return cases, [{"id": c["id"], "good_first": o, "right": right(c, o, rnd), "knows_later": False} for c in cases for o in (True, False)]
+
+    def test_who_passes_and_who_does_not(self):
+        fair = study2.analyse(*self.made_up(lambda c, o, r: r.random() < (0.5 if c["part"] == "neutral" else 0.95)))
+        self.assertTrue(fair["calibrated"], fair["bars"])
+        coin = study2.analyse(*self.made_up(lambda c, o, r: r.random() < 0.5))
+        self.assertFalse(coin["bars"]["experts"] or coin["bars"]["maintainers"] or coin["bars"]["planted defects"])
+        first = study2.analyse(*self.made_up(lambda c, o, r: o))
+        self.assertEqual((first["undecided"], first["first_named"], first["calibrated"]), (1.0, 1.0, False))
+        taste = study2.analyse(*self.made_up(lambda c, o, r: c.get("stratum") != "merge"))
+        self.assertFalse(taste["bars"]["no taste for more or fewer files"])
+        cases, all_right = self.made_up(lambda c, o, r: True)
+        self.assertFalse(study2.analyse(cases, all_right[1:])["bars"]["complete"])
+
+    def test_the_analyzers_are_scored_by_library(self):
+        cases = [{"id": f"M{i}", "part": "maintainers", "group": f"l{i % 30}", "stratum": "split"} for i in range(60)]
+        v = {c["id"]: {"better": {"good": 1, "bad": 2, "same": 3}, "worse": {"good": 2, "bad": 1, "same": 3}} for c in cases}
+        r = study2.analyzers_agree(cases, v)
+        self.assertEqual([r[m]["agrees with people"] for m in ("good", "bad", "same")], [True, False, False])
+
+    def test_what_dates_a_version_is_taken_out(self):
+        t = study2.plain("/* Copyright 2004, a licence */\n/**\n * Does it.\n * @since 1.2\n * @version $Revision: 155 $\n */\nclass A {\n  int b;\n}\n")
+        self.assertNotRegex(t, r"2004|1\.2|155")
+        self.assertIn("Does it.", t)
+        self.assertIn("  int b;", t)
+
+    def test_the_record_follows_from_the_answers(self):
+        if os.path.exists(os.path.join(study2.HERE, "results.json")):
+            cases = study2.load(os.path.join(study2.HERE, "cases.json"))["cases"]
+            with open(os.path.join(study2.HERE, "judgments.jsonl"), encoding="utf-8") as f:
+                r = study2.analyse(cases, [json.loads(x) for x in f])
+            r["analyzers"] = study2.analyzers_agree(cases, study2.load(os.path.join(study2.HERE, "measures.json"))["values"])
+            self.assertEqual(json.loads(json.dumps(r)), study2.load(os.path.join(study2.HERE, "results.json")))
 
 
 if __name__ == "__main__":
