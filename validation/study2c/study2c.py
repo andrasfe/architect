@@ -40,7 +40,7 @@ def batch(work, cs, cache):
     with tempfile.TemporaryDirectory(prefix="measures-") as t:
         t = os.path.realpath(t); src = t + "/src"; open(t + "/raw.xml", "w").write(RULES)
         for c in cs:
-            for side, files in zip(("better", "worse"), study2.sides(work, c)):
+            for side, files in zip(("better", "worse"), study2.sides(work, dict(c, part="maintainers"))):
                 study2.put(f"{src}/{c['id']}/{side}", files); got[c["id"], side]["lines"] = sum(1 for x in files.values() for l in study2.plain(x).split("\n") if l.strip())
         key = lambda f: tuple(os.path.relpath(os.path.realpath(f), src).split(os.sep)[:2])
         pmd = analyzers.JAVA + ["-cp", lib, "net.sourceforge.pmd.cli.PmdCli"]

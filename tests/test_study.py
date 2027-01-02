@@ -10,7 +10,7 @@ import sys
 import tempfile
 import unittest
 
-for _d in (("validation", "study1"), ("measurements", "change-cost"), ("measurements", "change-cost-2"), ("validation", "study2"), ("validation", "study2b"), ("validation", "study2c")):
+for _d in (("validation", "study1"), ("measurements", "change-cost"), ("measurements", "change-cost-2"), ("validation", "study2"), ("validation", "study2b"), ("validation", "study2c"), ("validation", "study2d")):
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), *_d))
 import change_cost  # noqa: E402
 import change_cost2  # noqa: E402
@@ -18,6 +18,8 @@ import study  # noqa: E402
 import study2  # noqa: E402
 import study2b  # noqa: E402
 import study2c  # noqa: E402
+import study2d  # noqa: E402
+import neutral  # noqa: E402
 
 
 def library(rnd, hit_rate, control_rate, hits=12, controls=60):
@@ -287,6 +289,58 @@ class Study2c(unittest.TestCase):
             if os.path.exists(study2c.p(f"results-{part}.json")):
                 r = study2c.analyse([c for c in study2c.load(study2c.p("cases.json"))["cases"] if c["part"] == part], study2c.lines("measures.jsonl"))
                 self.assertEqual(json.loads(json.dumps(r)), study2c.load(study2c.p(f"results-{part}.json")))
+
+
+class Study2d(unittest.TestCase):
+    """The strict verdict: the judge counts only when it names the same side in both orders and is sure both times."""
+
+    def made_up(self, answer, n=60):
+        cases = [{"id": f"{s[0]}{i}", "part": "maintainers", "stratum": s, "group": f"{s}{i}"} for s in ("split", "merge") for i in range(n)]
+        cases += [{"id": f"N{i}", "part": "neutral", "kind": neutral.KINDS[i % 4], "group": f"n{i}"} for i in range(40)] + [{"id": f"D{i}", "part": "planted", "group": f"d{i}"} for i in range(24)]
+        rnd = random.Random(7)
+        return study2d.analyse(cases, [dict(zip(("right", "margin"), answer(c, o, rnd)), id=c["id"], good_first=o) for c in cases for o in (True, False)])
+
+    def test_who_passes_and_who_does_not(self):
+        def good(c, o, r):
+            return (o, "slight") if c["part"] == "neutral" else (r.random() < 0.97, "clear" if r.random() < 0.8 else "slight")
+        r = self.made_up(good)
+        self.assertTrue(r["calibrated"], r["bars"])
+        self.assertEqual(r["neutral"]["decided"], 0)
+        always = self.made_up(lambda c, o, r: (True, "clear"))               # names a winner with a clear margin everywhere: sure of neutral pairs
+        self.assertEqual((always["bars"]["not sure of a neutral pair"], always["calibrated"]), (False, False))
+        coin = self.made_up(lambda c, o, r: (r.random() < 0.5, "clear"))
+        self.assertFalse(coin["bars"]["right when sure"] or coin["bars"]["planted defects"])
+        timid = self.made_up(lambda c, o, r: (True, "slight"))
+        self.assertEqual((timid["maintainers"]["decided"], timid["bars"]["sure often enough"]), (0, False))
+        splitter = self.made_up(lambda c, o, r: (o, "slight") if c["part"] == "neutral" else (c.get("stratum") != "merge", "large"))
+        self.assertEqual((splitter["bars"]["split"], splitter["bars"]["merge"]), (True, False))
+        position = self.made_up(lambda c, o, r: (o, "large"))                # always the first shown: never the same side twice
+        self.assertEqual(position["maintainers"]["decided"], 0)
+
+    def test_a_neutral_edit_is_proved_and_a_real_change_is_not(self):
+        a = {"A.java": "package p;\n\nimport z.B;\nimport a.C;\n\n\n\nclass A {   \n    int f() {\n        return 1;\n    }\n}\n"}
+        for kind in neutral.KINDS:
+            b = neutral.edit(kind, a)
+            self.assertIsNone(neutral.proof(kind, a, b), kind)
+            if kind != "identical":                                          # and it is that layout which changed, nothing else
+                self.assertEqual([k for k in neutral.KINDS if neutral.proof(k, a, b) is None], [kind])
+            self.assertIsNotNone(neutral.proof(kind, a, {"A.java": a["A.java"].replace("return 1", "return 2")}))
+        flat = {"A.java": "\n".join(x.lstrip() if x.startswith("        ") else x for x in a["A.java"].split("\n"))}     # study 2b's fault: a body flattened
+        self.assertIsNotNone(neutral.proof("tabs", a, flat))
+        self.assertIsNone(neutral.edit("tabs", {"A.java": 'class A { String s = """\n  x"""; }'}))
+
+    def test_the_cases_are_new(self):
+        if os.path.exists(study2d.p("cases.json")):
+            cases = study2d.load(study2d.p("cases.json"))["cases"]
+            before = study2b.load(study2b.p("cases.json"))
+            self.assertFalse({c["group"] for c in cases if c["part"] != "planted"} & (set(before["known"]) | {c["group"] for c in before["cases"]}))
+            asked = [c["group"] for c in cases if c["part"] == "neutral"]
+            self.assertFalse(set(asked) & {c["group"] for c in cases if c["part"] == "maintainers"})
+
+    def test_the_record_follows_from_the_answers(self):
+        if os.path.exists(study2d.p("results.json")):
+            r = study2d.analyse(study2d.load(study2d.p("cases.json"))["cases"], study2d.lines("judgments.jsonl"))
+            self.assertEqual(json.loads(json.dumps(r)), study2d.load(study2d.p("results.json")))
 
 
 if __name__ == "__main__":
