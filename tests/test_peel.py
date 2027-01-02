@@ -137,7 +137,7 @@ class Flow(unittest.TestCase):
         put(os.path.join(self.t, "src"), SRC)
         put(os.path.join(self.t, "tests"), TESTS)
         self.d = os.path.join(self.t, "run")
-        r = peel.init(self.d, os.path.join(self.t, "src"), os.path.join(self.t, "tests"), [], [hotspot.fetch(CACHE, x) for x in LIBS], hand=False)
+        r = peel.init(self.d, os.path.join(self.t, "src"), os.path.join(self.t, "tests"), [], [hotspot.fetch(CACHE, x) for x in LIBS], hand=False, probe=False)
         self.assertEqual(r["layers"], [1, 1, 1])
 
     def asks(self):
@@ -232,6 +232,26 @@ class Flow(unittest.TestCase):
         self.d = os.path.join(self.t, name)
         peel.init(self.d, os.path.join(self.t, "src"), os.path.join(self.t, "tests"), [], [hotspot.fetch(CACHE, x) for x in LIBS], depth=1)
 
+    PROBE = """import shop.Basket;
+public class Probe {
+    public static void main(String[] a) {
+        java.util.Random r = new java.util.Random(1);
+        for (int i = 0; i < 1200; i++) {
+            int[] x = new int[i % 4];
+            for (int j = 0; j < x.length; j++) x[j] = r.nextInt(60);
+            System.out.println(java.util.Arrays.toString(x) + " " + new Basket(x).cost());
+        }
+    }
+}
+"""
+
+    def probe(self, text):
+        pending = self.asks()
+        self.assertEqual(pending["stage"], "probe")
+        put(os.path.join(pending["asks"][0]["dir"], "work", "probe"), {"Probe.java": text})
+        self.answer(pending["asks"][0], covers="the basket")
+        return peel.submit(peel.Peel(self.d))
+
     def rewrite(self, edit):
         """Every author of this round applies `edit` to its files."""
         pending = self.asks()
@@ -255,6 +275,11 @@ class Flow(unittest.TestCase):
 
     def test_one_hand_first_and_a_verdict_last_by_any_model(self):
         self.start("whole")
+        r = self.probe(self.PROBE.replace("new Basket(x).cost()", "new Basket(x)"))          # an identity hash code: no two runs alike
+        self.assertIn("two runs", r["problems"][0])
+        r = self.probe(self.PROBE)
+        self.assertEqual((r["accepted"], r["lines"]), (True, 1200), r)
+        self.assertGreater(r["strength"]["probe sees"], 0)
         r = self.rewrite(lambda t: t.replace("public int cost()", "public long cost()"))      # a declaration changed: sent back
         self.assertEqual((r["same_hand"], list(r["sent_back"])), (False, ["0"]))
         self.assertIn("structure", r["sent_back"]["0"])
@@ -264,6 +289,10 @@ class Flow(unittest.TestCase):
         base = p.s["base"]
         self.assertEqual((p.s["stage"], p.s["current"]), ("understand", base))
         self.assertTrue(self.read()["passed"])
+        # no test asks what an empty basket costs: the suite lets this through, the probe does not
+        r = self.design(lambda fs: dict(fs, **{"shop/Basket.java": fs["shop/Basket.java"].replace("int sum = 0;", "int sum = items.length == 0 ? 50 : 0;")}))
+        self.assertIn("behaves differently", r["problems"][0])
+        self.assertIn("original: [] 5", r["problems"][0])
         self.assertEqual(self.design(lambda fs: dict(fs, **{"shop/Basket.java": fs["shop/Basket.java"].replace("sum", "all")}))["problems"], [])
         yes = {"accept": True, "objections": [], "direction": "continue"}
         self.assertEqual(self.review([yes, yes, yes])["decision"], "accept")
@@ -281,12 +310,22 @@ class Flow(unittest.TestCase):
 
     def test_a_hand_that_fails_twice_leaves_the_original(self):
         self.start("nohand")
+        self.probe("no Java")
+        self.assertIn("compile", self.probe("no Java")["problems"][0])          # twice: on without a probe, and the record says so
+        self.assertIsNone(peel.status(peel.Peel(self.d))["probe"])
         first = peel.Peel(self.d).s["current"]
         self.rewrite(lambda t: t)
         r = self.rewrite(lambda t: t)
         self.assertIn("hardly anything", r["sent_back"]["0"])
         p = peel.Peel(self.d)
         self.assertEqual((p.s["stage"], p.s["current"], p.s["same_hand"]), ("understand", first, False))
+
+    def test_a_change_the_designer_admits_is_refused(self):
+        self.assertTrue(self.read()["passed"])
+        ask = self.asks()["asks"][0]
+        put(os.path.join(ask["dir"], "work", "src"), {"shop/Basket.java": SRC["shop/Basket.java"].replace("sum", "all")})
+        self.answer(ask, summary="x", behaviour="an empty basket is now refused")
+        self.assertIn("says it behaves differently", peel.submit(peel.Peel(self.d))["problems"][0])
 
     def test_a_layer_nobody_understands_is_left_as_it_is(self):
         self.assertFalse(self.read(good=False)["passed"])

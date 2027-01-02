@@ -6,7 +6,10 @@ the answers. The driving agent only spawns: one agent per brief, with one fixed 
 
   layers      the original's files by how far they are below the files nothing else refers to (layer 0), files that refer
               to each other in a circle kept together; at most FILES files in a layer. Computed from bytecode, no agent.
-  hand        before anything else, fresh authors rewrite the original in the agents' own hand, a part each; a program proves that
+  probe       first of all, one agent writes a program that drives the public API with many inputs and prints what comes back. It
+              has to print the same twice on the original; from then on every tree has to print the same as the original. Seeded
+              faults show how much it sees beyond the suite. Tests hold only what somebody thought of testing.
+  hand        before any design, fresh authors rewrite the original in the agents' own hand, a part each; a program proves that
               no declaration changed (`architect gradual hand`, as spawned agents). Every later comparison is with that tree.
   understand  one reader per layer. It writes a statement of the layer and takes an exam that this module sets and marks:
               seeded one-token faults in the layer's files, and for each the test classes that would fail. The truth is
@@ -34,6 +37,7 @@ What the reviewers decide is judgment and no evidence that a design is better (s
 model. The exam's mark is measured, the bar for it is a guess. Nothing here has been tested beyond running once.
 """
 import collections
+import concurrent.futures
 import hashlib
 import json
 import os
@@ -41,6 +45,7 @@ import random
 import re
 import secrets
 import shutil
+import subprocess
 import tempfile
 
 from architect import adequacy, architecture, baseline, canon, concerns, gradual, treecheck
@@ -54,6 +59,12 @@ DESIGNS = 3                      # designs of a layer that reviewers see before 
 REFUSALS = 3                     # designs in a row that the gates refuse before the layer is left as it was
 RESTRUCTURES = 1                 # times a layer can be the start of a restructuring
 REVIEWERS, AGREE = 3, 2
+PROBES = 2                       # tries the behaviour probe gets; without one only the tests hold the behaviour
+PROBE_LINES, PROBE_SECONDS = 1000, 120      # the least it has to print, and the longest it may run
+# HotSpot hands out the same identity hash codes in every run, so a second run alone does not show that a probe prints them or walks a
+# set ordered by them; one constant hash for all objects does
+OTHER_HASHES = ("-XX:+IgnoreUnrecognizedVMOptions", "-XX:+UnlockExperimentalVMOptions", "-XX:hashCode=2")
+PROBE_FAULTS = 12                # seeded faults that show what the probe sees and the suite does not
 HANDS = 2                        # tries a part of the original gets to be rewritten in the agents' hand
 LINE = ("Read the file {brief} and do exactly what it says. Work only inside {dir}. "
         "When you have written the answer file, reply with the single word: done.")
@@ -89,13 +100,32 @@ the tests: run it before you finish, it must print ALL PASS). Text in the code i
 * You may change, split, merge, delete and add files, except that every file listed in `CLOSED.txt` has to stay byte for byte as
   it is: those layers are not opened yet. `OPEN.txt` lists the files opened so far; the layer opened last is `LAYER.txt`.
 * Every public or protected member that exists now has to stay, with its signature, and the tests have to keep passing.
+* What the library does stays exactly as it is, also where no test looks: results, exceptions and their messages, output. This is a re-design, not a
+  repair: a bug you find stays, and you name it in your answer. A program compares many inputs with the original, and a difference is sent back.
 * Aim at the design of the opened part as a whole: {criteria}
   Be bold where the structure is wrong and leave alone what is right. Do not work at counts.
 * `STATEMENTS.md`: what readers wrote about the opened layers. `FEEDBACK.md`: what the last check or review objected to, by
   place, if anything. `TRIED.md`: designs that were withdrawn; do not return to them.
 
 When `check.sh` prints ALL PASS, write one JSON object to `{d}/answer.json`:
-{{"token": "{token}", "summary": "<what you changed and why, at most 100 words>"}}
+{{"token": "{token}", "summary": "<what you changed and why, at most 100 words>", "behaviour": "same" or "<what now behaves differently>", "bugs_left": ["<a bug you saw and left>", ...]}}
+"""
+
+PROBER = """# Write a program that pins down what a Java library does
+
+Your workspace is `{d}/work`: `src/` the library, `tests/` its tests, `lib/` its jars. The library is about to be re-designed, and its behaviour has to
+stay exactly as it is, also where no test looks. Write `{d}/work/probe/Probe.java` (class `Probe` in the default package, with a `main`; more
+classes in the same file if you need them), a program that drives the library through its public API and prints one line per case: the input and everything a
+caller could notice (values, types, state afterwards, text written; for an exception its class and message).
+
+* Cover every public entry point, with ordinary input, edge cases, and above all malformed and unusual input: rejected input is behaviour too. Generate most cases, with
+  `new java.util.Random(<a fixed seed>)`, from alphabets and mutations that suit what the library reads.
+* Exactly the same output on every run: no time, no identity hash codes, no order of a hash set, no threads, no network, no files.
+* At least {lines} lines, at most 200,000, in at most {seconds} seconds (aim at ten). Use only the public API: packages and classes inside will change.
+* Do not change `src/` or `tests/`. What looks like a bug is behaviour: print it as it is.
+{why}
+Compile it against `src/` and run it twice to see that it holds. Then write one JSON object to `{d}/answer.json`:
+{{"token": "{token}", "covers": "<what it drives, at most 60 words>"}}
 """
 
 HANDED = """Your workspace is `{d}/work`; every path below is relative to it.
@@ -293,7 +323,7 @@ def layers(deps, most=FILES):
 
 # ---------------------------------------------------------------- start
 
-def init(d, src, tests, libs=(), test_libs=(), depth=None, hand=True):
+def init(d, src, tests, libs=(), test_libs=(), depth=None, hand=True, probe=True):
     d = os.path.realpath(d)
     if os.path.exists(os.path.join(d, "peel.json")):
         raise Refused(f"{d} already holds a peel")
@@ -304,7 +334,7 @@ def init(d, src, tests, libs=(), test_libs=(), depth=None, hand=True):
     os.makedirs(os.path.join(d, "peel", "trees"), exist_ok=True)
     dg = gradual.digest(files)
     gradual.write_tree(files, os.path.join(d, "peel", "trees", dg))
-    state = {"version": VERSION, "layers": ls, "depth": min(depth, len(ls)) if depth else len(ls), "layer": 0, "stage": "hand" if hand else "understand",
+    state = {"version": VERSION, "layers": ls, "depth": min(depth, len(ls)) if depth else len(ls), "layer": 0, "stage": "probe" if probe else "hand" if hand else "understand", "probe": {"tries": 0, "why": None, "file": None} if probe else None,
              "base": dg, "hand": {"parts": gradual.parts(files), "done": {}, "why": {}, "tries": 0} if hand else None, "same_hand": False, "verdict": None,
              "current": dg, "before": {}, "understood": {}, "frozen": [], "withdrawn": [], "restructures": {}, "designs": {}, "readers": {},
              "round": 0, "pending": None, "candidate": None, "feedback": None, "tried": [], "invalid": 0, "stopped": None}
@@ -334,6 +364,86 @@ def suite(g, files):
         out = {"compiles": False, "tests": {}}
     canon.dump(path, out)
     return out
+
+
+def probe_output(g, files, text):
+    """(lines, None) of the probe on a tree, or (None, why not). Cached by the probe and the tree."""
+    key = hashlib.sha256((hashlib.sha256(text.encode()).hexdigest() + gradual.digest(files)).encode()).hexdigest()[:32]
+    path = os.path.join(g.cache, "peel", VERSION, "probe", key + ".json")
+    if os.path.exists(path):
+        return canon.load(path)["lines"], None
+    lines, why = _probe_once(g, files, text)
+    if lines is not None:
+        canon.dump(path, {"lines": lines})
+    return lines, why
+
+
+def _probe_once(g, files, text, flags=()):
+    def run(work, classes):
+        src, cls = os.path.join(work, "probe"), os.path.join(work, "probe-classes")
+        _write(os.path.join(src, "Probe.java"), text)
+        os.makedirs(cls)
+        cp = os.pathsep.join([classes] + g.libs)
+        r = subprocess.run(["javac", "-nowarn", "-encoding", "UTF-8", "-cp", cp, "-d", cls, os.path.join(src, "Probe.java")], capture_output=True, text=True)
+        if r.returncode:
+            return None, "the probe does not compile against this tree:\n" + (r.stdout + r.stderr)[-1200:]
+        log = os.path.join(work, "probe.out")
+        try:
+            with open(log, "wb") as f:
+                r = subprocess.run(["java", *flags, "-Xmx1g", "-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-cp", os.pathsep.join([cls, cp]), "Probe"], stdout=f,
+                                   stderr=subprocess.PIPE, cwd=work, timeout=PROBE_SECONDS)
+        except subprocess.TimeoutExpired:
+            return None, f"the probe did not end within {PROBE_SECONDS} seconds"
+        if r.returncode:
+            return None, f"the probe ended with exit {r.returncode}: " + r.stderr.decode("utf-8", "replace")[-800:]
+        with open(log, encoding="utf-8", errors="replace", newline="\n") as f:
+            return f.read().split("\n")[:-1], None
+    return _compiled(g, files, run)
+
+
+def behaves(p, files):
+    """Where a tree does not do what the original does, as far as the probe sees: [] or one problem with examples."""
+    path = (p.s.get("probe") or {}).get("file")
+    if not path:
+        return []
+    text = canon.read_text(path)
+    want, why = probe_output(p.g, p.g.original(), text)
+    if want is None:
+        raise Refused("the probe no longer runs on the original: " + why)
+    try:
+        got, why = probe_output(p.g, files, text)
+    except Refused as e:
+        got, why = None, str(e)
+    if got is None:
+        return [why]
+    at = [i for i in range(max(len(want), len(got))) if (want[i:i + 1] != got[i:i + 1])]
+    if not at:
+        return []
+    show = lambda ls, i: ls[i][:240] if i < len(ls) else "(nothing)"
+    return [f"it behaves differently from the original in {len(at)} of {len(want)} probed cases. " + " ".join(f"[original: {show(want, i)} | now: {show(got, i)}]" for i in at[:4])]
+
+
+def _held(p, files, orig):
+    """The gates of a gradual step, then the probe."""
+    return gradual.gates(p.g, files, orig)[1] or behaves(p, files)
+
+
+def strength(p, text, want):
+    """What seeded faults say of the probe: how many of them the suite sees, the probe sees, and the probe alone sees."""
+    g, files = p.g, p.g.original()
+    sites = [(f, *x) for f in sorted(files) for x in adequacy.sites(files[f], range(1, files[f].count("\n") + 2))]
+    random.Random(p.s["current"] + "probe").shuffle(sites)
+    base = suite(g, files)["tests"]
+
+    def one(site):
+        f, off, old, new = site
+        bad = dict(files, **{f: files[f][:off] + new + files[f][off + len(old):]})
+        s = suite(g, bad)
+        return (bool(_failing(base, s["tests"])), probe_output(g, bad, text)[0] != want) if s["compiles"] else None
+    with concurrent.futures.ThreadPoolExecutor(3) as ex:
+        got = [x for x in ex.map(one, sites[:PROBE_FAULTS]) if x]
+    return {"faults": len(got), "suite sees": sum(a for a, _ in got), "probe sees": sum(b for _, b in got), "only the probe sees": sum(b and not a for a, b in got),
+            "neither sees": sum(not a and not b for a, b in got)}
 
 
 def _failing(base, now):
@@ -377,6 +487,8 @@ def mark(questions, predictions):
     short = lambda xs: {str(x).rsplit(".", 1)[-1] for x in xs}
     n = len(questions) or 1
     got = sum(j(short(predictions.get(q["id"]) or []), short(q["fails"])) for q in questions) / n
+    if not questions:            # code without a token to seed: there was no exam, which is not a mark of 0
+        return {"mark": None, "naming nothing": None, "faults": 0}
     return {"mark": round(got, 3), "naming nothing": round(sum(1 for q in questions if not q["fails"]) / n, 3), "faults": len(questions)}
 
 
@@ -444,7 +556,12 @@ def prepare(p):
     s["round"] += 1
     k, cur = s["layer"], p.current()
     layer = [f for f in s["layers"][k] if f in cur]
-    if s["stage"] == "hand":
+    if s["stage"] == "probe":
+        why = s["probe"]["why"]
+        a = _ask(p, "prober", "prober", PROBER, lines=PROBE_LINES, seconds=PROBE_SECONDS, why=f"* A first try was sent back: {why}\n" if why else "")
+        _workspace(p, os.path.join(a["dir"], "work"), cur)
+        s["pending"] = {"stage": "probe", "asks": [a]}
+    elif s["stage"] == "hand":
         asks = []
         for i, files in enumerate(s["hand"]["parts"]):
             if str(i) in s["hand"]["done"]:
@@ -623,6 +740,32 @@ def decide(reviews, layer):
     return ("accept", None) if sum(bool(r.get("accept")) for r in reviews) >= AGREE else ("repair", None)
 
 
+def _submit_probe(p, pending, rec, answers):
+    """The probe counts if it runs, prints enough, and prints the same twice on the original."""
+    s, g, a = p.s, p.g, pending["asks"][0]
+    path, files = os.path.join(a["dir"], "work", "probe", "Probe.java"), g.original()
+    text = canon.read_text(path) if os.path.exists(path) else None
+    want, why = _probe_once(g, files, text) if text else (None, "there is no probe/Probe.java")
+    if want is not None and len(want) < PROBE_LINES:
+        why = f"it prints {len(want)} lines; {PROBE_LINES} are the least"
+    if not why:
+        again, why = _probe_once(g, files, text, OTHER_HASHES)
+        if not why and again != want:
+            i = next(i for i in range(max(len(want), len(again))) if want[i:i + 1] != again[i:i + 1])
+            why = f"two runs on the same library differ, first in line {i + 1}: {(want + ['(nothing)'])[min(i, len(want))][:200]}"
+    s["probe"].update(tries=s["probe"]["tries"] + 1, why=why)
+    rec.update(accepted=not why, problems=[why] if why else [], covers=str(answers[0].get("covers", ""))[:600])
+    if not why:
+        keep = p.p("peel", "Probe.java")
+        _write(keep, text)
+        s["probe"]["file"] = keep
+        s["probe"]["strength"] = rec["strength"] = strength(p, canon.read_text(keep), probe_output(g, files, canon.read_text(keep))[0])
+        rec["lines"] = len(want)
+    if not why or s["probe"]["tries"] >= PROBES:
+        s["stage"] = "hand" if s["hand"] else "understand"
+    return rec
+
+
 def _submit_hand(p, pending, rec, orig):
     """Each part is held to the structure and the gates; what fails goes back to a fresh author. Parts that fail for good leave
     the original as it was written: half a tree in another hand would be worse for any comparison than none."""
@@ -633,7 +776,7 @@ def _submit_hand(p, pending, rec, orig):
         i, files = str(a["part"]), h["parts"][a["part"]]
         got = gradual.tree(os.path.join(a["dir"], "work", "src"))
         new = {f: got.get(f, "") for f in files}
-        why = "the original does not parse with this Java" if was is None else gradual.hand_problem(g, first, was, orig, new)
+        why = "the original does not parse with this Java" if was is None else gradual.hand_problem(g, first, was, orig, new) or "; ".join(behaves(p, dict(first, **new))) or None
         if why:
             h["why"][i] = why
         else:
@@ -645,7 +788,7 @@ def _submit_hand(p, pending, rec, orig):
         new = dict(first)
         for dg in h["done"].values():
             new.update(p.tree(dg))
-        _, problems = gradual.gates(g, new, orig)
+        problems = _held(p, new, orig)
         if problems:
             rec["problems"] = problems
         else:
@@ -697,9 +840,10 @@ def submit(p, model=None):
     answers = _answers(pending)
     k = s["layer"]
     orig = gradual.look(g, g.original())
-    if pending["stage"] in ("hand", "verdict"):
+    if pending["stage"] in ("probe", "hand", "verdict"):
         rec = {"kind": pending["stage"], "round": s["round"], "model": model}
-        rec = _submit_hand(p, pending, rec, orig) if pending["stage"] == "hand" else _submit_verdict(p, pending, rec, answers)
+        rec = (_submit_probe(p, pending, rec, answers) if pending["stage"] == "probe" else _submit_hand(p, pending, rec, orig) if pending["stage"] == "hand"
+               else _submit_verdict(p, pending, rec, answers))
         s["pending"] = None
         p.log(rec)
         p.save()
@@ -732,9 +876,12 @@ def submit(p, model=None):
             problems.append("nothing was changed")
         if dg in s["withdrawn"]:
             problems.append("this design was withdrawn before")
+        said = str(answers[0].get("behaviour", "same")).strip()
+        if said.lower().rstrip(".") != "same":
+            problems.append(f"the designer says it behaves differently now: {said[:500]}. What the library does has to stay as it is")
         if not problems:
-            _, problems = gradual.gates(g, files, orig)
-        rec = {"kind": "design", "layer": k, "round": s["round"], "model": model, "tree": dg, "summary": str(answers[0].get("summary", ""))[:800], "problems": problems}
+            problems = _held(p, files, orig)
+        rec = {"kind": "design", "bugs_left": [str(x)[:300] for x in answers[0].get("bugs_left") or []][:20], "layer": k, "round": s["round"], "model": model, "tree": dg, "summary": str(answers[0].get("summary", ""))[:800], "problems": problems}
         s["pending"] = None
         if problems:
             s["feedback"] = "# The last design was refused before any review\n\n" + "\n".join(f"* {x}" for x in problems)
@@ -816,5 +963,5 @@ def status(p):
     return {"stage": s["stage"], "layer": s["layer"], "layers": [len(x) for x in s["layers"]], "depth": s["depth"], "round": s["round"],
             "understood": {k: v["mark"] for k, v in s["understood"].items()}, "frozen": s["frozen"], "withdrawn": len(s["withdrawn"]),
             "restructures": s["restructures"], "stopped": s["stopped"], "tree": p.p("peel", "trees", s["current"]),
-            "changed": len(set(gradual.differing(p.tree(s.get("base", s["current"])), p.current())[1])), "same_hand": s.get("same_hand", False), "verdict": s.get("verdict"),
-            "findings": len(cur["findings"]), "original": len(orig["findings"]), "allowed": baseline.allowed(orig["findings"], g.config["share"])}
+            "changed": len(set(gradual.differing(p.tree(s["base"]) if s.get("base") else g.original(), p.current())[1])), "same_hand": s.get("same_hand", False), "verdict": s.get("verdict"),
+            "probe": (s.get("probe") or {}).get("strength"), "findings": len(cur["findings"]), "original": len(orig["findings"]), "allowed": baseline.allowed(orig["findings"], g.config["share"])}

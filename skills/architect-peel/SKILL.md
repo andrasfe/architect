@@ -17,8 +17,9 @@ python3 -m architect peel DIR submit --model NAME --json     # NAME: the model y
 python3 -m architect peel DIR out NEW-DIRECTORY
 ```
 
-1. `next` answers with a step (`hand`, then per layer `understand`, `design`, `review`, and `verdict` at the end) and a list `spawn`. Exit 10 means: spawn. Exit 0 with `done`: finished. Exit 12: stopped; report why.
+1. `next` answers with a step (`probe`, `hand`, then per layer `understand`, `design`, `review`, and `verdict` at the end) and a list `spawn`. Exit 10 means: spawn. Exit 0 with `done`: finished. Exit 12: stopped; report why.
 2. For every entry of `spawn`, start **one fresh agent** and give it **exactly** the text under `say`. Start the agents of one step together. Wait for all of them.
+   A review names four agents: three reviewers and a control, whose step only plants a known defect. The control does not vote; if it accepts, the round does not count.
 3. `submit`. It reads the answers, marks or checks them, and decides. Exit 20: an answer is missing or does not carry its brief's token; spawn that agent again.
 4. `next` again.
 
@@ -28,11 +29,20 @@ python3 -m architect peel DIR out NEW-DIRECTORY
 
 * Never write or change a brief, an answer, a statement or anything else under `DIR`. You may read the record (`DIR/peel/log.jsonl`) to report.
 * Say nothing to an agent beyond its line: no hint, no summary of earlier rounds, no opinion. A reviewer that you told something is your vote, not a review.
-* Do not look for which reviewer is the control, and do not read the exam's answers in `DIR/peel.json`.
+* After a review, `submit` and the log name the planted defect; that is for the record. Before it, do not look for which reviewer is the control, and do not read the exam's answers in `DIR/peel.json`.
 * Do not re-run a review to get another result. A tree gets one review; a new one needs a new design.
 * The majority of the reviewers decides the flow. It is no evidence that the design is better: do not report it as such (`skills/architect-method/SKILL.md`).
   Evidence is the `verdict` step, and only if nothing keeps it from counting: report it with every reservation `next` or `status` prints, and never as proven for a model other than the one the studies asked (`claude-opus-5-6`).
 * Any model will do. Use one model for the whole run, so that both sides of the last comparison are in one hand, and name it in every `submit`. If your tool only takes a family name, find out which version answered.
+
+## What the numbers mean
+
+* **probe:** a program that pins down what the library does, also where no test looks. Every later tree has to print the same. `strength` says how many of 12 seeded faults the suite, the probe, or neither sees.
+* **mark, faults, naming nothing:** the reader was shown `faults` one-token faults and named the test classes that fail with each. `mark` is how well that fits what really fails (1 is all), `naming nothing` what an empty answer would get.
+  Without a fault to seed there is no mark, and the statement alone is asked.
+* **A design is held to this** before anyone reviews it: it compiles alone, every public and protected member stays, the hooks the original calls are still called, every test that passed on the original passes, the probe prints the same, closed
+  files are untouched, the designer says the behaviour is the same, and it is not a design that was withdrawn. `problems: []` means all of that held.
+* A test that already fails on the original is not held against anyone (`init` prints how many pass).
 
 ## What comes back to the designer
 

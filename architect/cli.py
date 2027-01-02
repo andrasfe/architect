@@ -752,14 +752,14 @@ def cmd_peel(args):
         if args.action == "init":
             if not args.src or not args.tests:
                 raise peel.Refused("init needs --src and --tests")
-            r = peel.init(args.dir, args.src, args.tests, args.lib, args.test_lib, args.depth, not args.no_hand)
+            r = peel.init(args.dir, args.src, args.tests, args.lib, args.test_lib, args.depth, not args.no_hand, not args.no_probe)
             return _out(args, r, f"started in {args.dir}: {r['files']} source file(s) in {len(r['layers'])} layer(s) from the top down {r['layers']}, "
                         f"{r['passing']} of {r['tests']} test(s) pass on the original; {r['depth']} layer(s) will be opened", 0)
         p = peel.Peel(args.dir)
         if args.action == "status":
             r = peel.status(p)
             return _out(args, r, f"{r['stage']} at layer {r['layer']} of {r['depth']} (round {r['round']}); understood {r['understood']}; left as they are {r['frozen']}; "
-                        f"{r['withdrawn']} design(s) withdrawn; {r['changed']} file(s) differ from the starting tree{' (the original in the agents\' hand)' if r['same_hand'] else ''}; verdict {peel_verdict(r['verdict'])}; findings {r['original']} -> {r['findings']} "
+                        f"{r['withdrawn']} design(s) withdrawn; {r['changed']} file(s) differ from the starting tree{' (the original in the agents\' hand)' if r['same_hand'] else ''}; behaviour held by the tests{' and a probe' if r['probe'] else ' ALONE'}; verdict {peel_verdict(r['verdict'])}; findings {r['original']} -> {r['findings']} "
                         f"(the owner's goal: {r['allowed']}); the tree: {r['tree']}" + (f"; STOPPED: {r['stopped']}" if r["stopped"] else ""), 0)
         if args.action == "next":
             r = peel.next_step(p)
@@ -777,10 +777,12 @@ def cmd_peel(args):
             return _out(args, r, f"{r['files']} file(s) written to {r['out']} ({len(r['added'])} new, {len(r['removed'])} gone)"
                         + ("" if r["finished"] else "; the run is NOT finished: this is the last accepted state"), 0)
         r = peel.submit(p, args.model)
-        text = {"hand": lambda: f"{r['rewritten']} of {r['parts']} part(s) rewritten" + ("; every later tree is compared with this one" if r["same_hand"] else
+        text = {"probe": lambda: f"the probe holds: {r['lines']} cases; of {r['strength']['faults']} seeded faults the suite sees {r['strength']['suite sees']}, the probe {r['strength']['probe sees']}, "
+                                 f"neither {r['strength']['neither sees']}" if r["accepted"] else "the probe was sent back: " + "; ".join(r["problems"]),
+                "hand": lambda: f"{r['rewritten']} of {r['parts']} part(s) rewritten" + ("; every later tree is compared with this one" if r["same_hand"] else
                                   "; sent back: " + "; ".join(f"part {int(i) + 1}: {w}" for i, w in r["sent_back"].items()) + "; ".join(r.get("problems", []))),
                 "verdict": lambda: "the tree against the one it started from: " + peel_verdict(r),
-                "understand": lambda: f"the reader's mark is {r['mark']} on {r['faults']} fault(s) (naming nothing would score {r['naming nothing']}): "
+                "understand": lambda: ("no exam: this layer has no token to seed a fault in, so only the statement was asked: " if not r["faults"] else f"the reader's mark is {r['mark']} on {r['faults']} fault(s) (naming nothing would score {r['naming nothing']}): ")
                                       + ("understood" if r["passed"] else "not understood" + (", and the layer is left as it is" if r.get("frozen") else "")),
                 "design": lambda: "the design goes to review" if not r["problems"] else "the design was refused before any review:\n" + "\n".join(r["problems"])
                                   + ("\nthe layer is left as it was" if r.get("gave_up") else ""),
@@ -972,6 +974,7 @@ def main(argv=None):
     s.add_argument("action", choices=["init", "next", "submit", "status", "out"])
     s.add_argument("target", nargs="?", help="out: the new directory the sources are written to")
     s.add_argument("--model", help="submit: the model the spawned agents ran on, as you know it (for the record; architect cannot check it)")
+    s.add_argument("--no-probe", action="store_true", help="init: no behaviour probe (only the original's tests then hold the behaviour)")
     s.add_argument("--no-hand", action="store_true", help="init: do not rewrite the original in the agents' hand first (the final verdict then does not count)")
     s.add_argument("--src", help="init: the original's sources")
     s.add_argument("--tests", help="init: the original's test sources (JUnit 3 or 4)")

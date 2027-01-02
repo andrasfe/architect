@@ -3911,6 +3911,11 @@ python3 -m architect peel DIR out NEW-DIRECTORY     # the sources as they stand
 * **Any model** (the owner, 2 January 2027: "The remote agent can run any LLM of choice"). No step names a model, and nothing in the flow belongs to one maker's agent. `submit --model NAME` puts on
   record what the driver says the agents ran on; architect cannot check it. What the studies found holds for the one model they asked, `claude-opus-5-6`, asked the way they asked it. With any other
   model nothing is known beforehand, and a run's own controls are all there is.
+* **Probe.** Tests hold only what somebody thought of testing. So first of all one agent writes a program that drives the public API with many inputs, malformed ones above all, and prints what comes
+  back. It counts if it prints at least 1,000 lines and the same on the original twice, the second time with one constant identity hash for all objects (HotSpot repeats its hash codes from run to run,
+  so two plain runs do not show that a probe prints them). From then on every tree has to print what the original prints; a difference is sent back with examples. Twelve seeded faults say how much
+  the suite sees, how much the probe, and how much neither; that is on record and no bar. Two tries; without a probe the run goes on and says that the tests alone hold the behaviour. A designer also
+  has to state whether the behaviour is the same, and a stated change is refused.
 * **Hand** (the step of §18.15, as spawned agents): fresh authors rewrite the original, a part of at most 800 lines each, a program proves that no declaration changed, and the gates hold each part.
   A part that fails goes back once; if one fails for good, the original stays as it was written and the final verdict does not count. `init --no-hand` leaves the step out, with the same consequence.
 * **Layers** come from bytecode, no agent: the files nothing else refers to are layer 0, a file is one level below the lowest file that refers to it, files that refer to each other in a circle
@@ -3938,7 +3943,7 @@ the bar (half) is a guess, and a model that knows a library from its training pa
 which model answered; a token in every brief only shows that an answer belongs to it. And a spawned agent is not the tested judge: see the first try below. Evidence that the final tree is
 better is still only the strict verdict, with both sides in one hand, valid controls, and a model whose verdicts were checked against people's decisions; so far that is one model.
 
-**Tried once, twice.** Neither is a study; the author of this section chose the cases.
+**Tried three times.** None is a study; the author of this section chose the cases.
 
 1. *The judge as a spawned agent.* Twelve pairs that `validation/study2f` had judged through a bare process were given to agents spawned by the driver, both orders, with the same question.
    Eleven strict verdicts came out the same (five right, both wrong ones wrong again, no verdict on both null pairs and on two undecided ones; one "right" became no verdict), and 23 of 24 single
@@ -3951,4 +3956,11 @@ better is still only the strict verdict, with both sides in one hand, valid cont
    the tests (the work of both classes moved into `ExpressionBuilder`, a class that only forwards). It passed every gate. None of three reviewers accepted it, all three said restructure from
    layer 0, the control again refused its defect, and architect took the tree back to the state before layer 0 and withdrew the design. The feedback named `ExpressionBuilder` first: three of
    three reviewers, and 69 findings where the original has 31. One thing was wrong in the flow and is changed: the reviewers had no way to say "this step is bad, what was there before is fine",
-   so a good layer 0 went with the bad step. `discard` is that answer now. Two perfect exams on a library the model knows say little about the exam. The run was not taken further. It was made before the steps *hand* and *verdict* were part of the flow.
+   so a good layer 0 went with the bad step. `discard` is that answer now. Two perfect exams on a library the model knows say little about the exam. The run was not taken further. It was made before the steps *probe*, *hand* and *verdict* were part of the flow.
+3. *The flow on nanojson 1.3, driven to the end by an agent that had only the README and the skill* (15 files, four layers of 4, 7, 2 and 2 files; the flow as in 2). It reached `done` in 12 rounds and
+   24 agents without an error. All four designs were accepted by three of three reviewers in their first round, who named several objections every time and called none blocking; the control was
+   refused four times out of four. Readers named the failing tests of all faults in three layers; the fourth had no token to seed a fault in. The analyzers' findings went from 1,073 to 969, where 269
+   are allowed. **And the behaviour had changed without any gate seeing it:** the designer of layer 1 wrote that the number scanner "now rejects a second exponent sign". On about 100,000 generated inputs,
+   each parsed in two modes, 56 of 200,044 results differ, all on malformed numbers that both versions refuse: 42 with another message, 14 with another exception class. The original's tests do not
+   ask. The step *probe* and the designer's statement were added because of this. Run through the harness, the comparison that found it refuses that tree; whether a probe written by an agent
+   would have found it is not known.

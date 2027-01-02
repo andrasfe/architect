@@ -85,8 +85,8 @@ nogoods, budgets, climb, revisit, the set of legal actions):
 
 ## Re-designing your own repository: start here
 
-This is the route for a legacy Java code base you want re-designed from the top down (`architect peel`, DESIGN.md §18.17). It has run once, on one small
-library, and not to the end: expect to find rough edges, and read "What this is not" in §18.17 before you rely on a result.
+This is the route for a legacy Java code base you want re-designed from the top down (`architect peel`, DESIGN.md §18.17). It has run to the end once, on one small
+library, before its first and last steps were added: expect rough edges, and read "What this is not" in §18.17 before you rely on a result.
 
 **You need:** Python 3.11+, a JDK 21 or later (`javac`, `javap`, `java`), network access to Maven Central (the analyzers are fetched on first use), and a coding agent
 that can start sub-agents. Nothing is installed: run `python3 -m architect` from a checkout of this repository.
@@ -94,8 +94,8 @@ that can start sub-agents. Nothing is installed: run `python3 -m architect` from
 **Your repository has to offer,** for the module you want re-designed (one module per run):
 
 * its sources in one directory, which compile alone at Java 8 language level (`javac --release 8`); newer language features are refused;
-* its tests in one directory, JUnit 3 or 4 (not 5), of which at least one passes: the tests are what holds a re-design to the behaviour, so a module without tests cannot be done;
-* the jars both need. architect does not read Maven or Gradle files; for Maven, `mvn dependency:copy-dependencies -DoutputDirectory=JARS` collects them.
+* its tests in one directory, JUnit 3 or 4 (not 5), of which at least one passes (`init` prints how many do; the others are not held against a re-design). Together with a probe the run writes first, a program that compares many inputs with the original, they hold the behaviour;
+* the jars both need (any JUnit 4 version will do). architect does not read Maven or Gradle files; for Maven, `mvn dependency:copy-dependencies -DoutputDirectory=JARS` collects them.
 
 **Steps** (the agent's side is [`skills/architect-peel/SKILL.md`](skills/architect-peel/SKILL.md); tell it to read that file first):
 
@@ -108,13 +108,13 @@ python3 -m architect peel RUN status           # where it is
 python3 -m architect peel RUN out NEW-DIR      # the re-designed sources
 ```
 
-`RUN` is a new directory outside your repository; architect never writes into your repository. When `next` says `done`, `out` writes the
+Set `ARCHITECT_CACHE` to a directory to share the downloaded analyzers and results between runs; otherwise they go under `RUN`. `RUN` is a new directory outside your repository; architect never writes into your repository. When `next` says `done`, `out` writes the
 re-designed sources to a new directory: put them in place of your module's and run your own build. The run starts by rewriting the original in the agents' own hand and ends by comparing
 the result with that, under two controls; `status` shows the verdict and whatever keeps it from counting. What is left after that is a clean-up of the analyzers' findings
 (the goal is at most a quarter of the original's; `status` shows both numbers), for now with `architect gradual` ([`skills/architect-gradual/SKILL.md`](skills/architect-gradual/SKILL.md)), which starts Claude Code itself unless `ARCHITECT_AUTHOR` and `ARCHITECT_REVIEWER` name other programs.
 
 **Limits today:** one module at a time; a layer of more than 25 files that refer to each other in a circle is opened as one piece, larger than anything tested; the reviewers'
-majority decides the flow and is no evidence of a better design; any model can be spawned, but what the studies here found about judging holds for the one they asked (`claude-opus-5-6`).
+majority decides the flow and is no evidence of a better design; the probe cannot see what it does not ask, so review the result before you rely on it; any model can be spawned, but what the studies here found about judging holds for the one they asked (`claude-opus-5-6`).
 
 ## The worked example
 
