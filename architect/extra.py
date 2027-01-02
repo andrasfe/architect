@@ -87,7 +87,7 @@ def _javac(cache, src, classes, work, libs):
 
 def _errorprone(cache, src, classes, work, libs):
     path = os.pathsep.join(hotspot.fetch(cache, TOOLS[k]) for k in ("errorprone", "errorprone-dataflow"))
-    found = _compiler("errorprone", OPEN + ["-XDcompilePolicy=simple", "--should-stop=ifError=FLOW", "-processorpath", path,
+    found = _compiler("errorprone", OPEN + ["-XDcompilePolicy=simple", "-XDaddTypeAnnotationsToSymbol=true", "--should-stop=ifError=FLOW", "-processorpath", path,
                                             "-Xplugin:ErrorProne"], src, work, libs)
     return [x for x in found if x["rule"][:1].isupper()]       # its bug patterns; the compiler's own warnings are javac's
 
