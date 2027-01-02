@@ -237,6 +237,8 @@ elif n == 2: open(p, "w").write(t.replace("? 0 : 5", "? 0 : 6")); open("STEP.txt
         self.assertIn("checkstyle:MagicNumber", read(os.path.join(d, "DUE.md")))
         self.assertIn("less for the analyzers to find", read(os.path.join(d, "STEP.md")))
         self.assertEqual(gradual.next_mode(self.g, {"design": 3, "findings": 3}, 3), None)
+        self.assertEqual(gradual.next_mode(self.g, {"design": 0, "findings": 0}, 3, bold=2), "design")       # a design step was accepted: no bold move any more
+        self.assertIn("re-design it", read(os.path.join(gradual.workspace(self.g, os.path.join(self.tmp, "ws3"), "bold"), "STEP.md")))
         # a rule that finds more than in the original comes first, until an author could not remove exactly that
         real = gradual.status
         self.addCleanup(setattr, gradual, "status", real)
@@ -292,6 +294,14 @@ open("STEP.txt", "w").write("DONE")
         gradual.attempt(self.g, self.candidate(lambda t: t.replace("Prices of a basket.", "Prices of a basket. BETTER")), "x")
         with self.assertRaises(gradual.Refused):
             gradual.hand(self.g)
+
+    def test_a_bold_move_comes_first_and_is_tried_twice_at_most(self):
+        write(os.path.join(self.tmp, "author.py"), "import sys\nsys.stdin.read()\n")          # an author that does nothing
+        old = os.environ.get("ARCHITECT_AUTHOR")
+        self.addCleanup(lambda: os.environ.pop("ARCHITECT_AUTHOR", None) if old is None else os.environ.__setitem__("ARCHITECT_AUTHOR", old))
+        os.environ["ARCHITECT_AUTHOR"] = f"{sys.executable} {os.path.join(self.tmp, 'author.py')}"
+        r = gradual.run(self.g, 4, patience=1, bold=2)
+        self.assertEqual([e["mode"] for e in r["events"]], ["bold", "bold", "design", "findings"])
 
     def test_the_command_line(self):
         args = ["gradual", self.dir]

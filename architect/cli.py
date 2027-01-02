@@ -724,7 +724,8 @@ def cmd_gradual(args):
             return _out(args, dict(r, result="rewritten"), f"the original is now in the author's hand: {r['files']} file(s) in {r['parts']} part(s), "
                         f"{round(100 * r['moved'])}% of the lines changed, no declaration changed, the tests pass. Every later tree is compared with this one", 0)
         if args.action == "run":
-            r = gradual.run(g, args.steps, args.author_model or gradual.MODEL, args.model or gradual.MODEL, say=(lambda *a: None) if args.json else (lambda *a: print(*a, flush=True)))
+            r = gradual.run(g, args.steps, args.author_model or gradual.MODEL, args.model or gradual.MODEL, say=(lambda *a: None) if args.json else (lambda *a: print(*a, flush=True)),
+                            bold=2 if args.bold else 0)
             s = r["status"]
             return _out(args, r, f"{s['accepted']} of {s['steps']} step(s) accepted so far; findings {s['findings']['original']} -> {s['findings']['now']}; "
                         + ("no anchor" if not s["anchor"] else f"anchor: {s['anchor']['verdict'] or 'no verdict'}" + ("" if s["anchor"]["valid"] else " (does not count)")), 0)
@@ -867,6 +868,7 @@ def main(argv=None):
     s.add_argument("--what", help="try: what the step does, in a sentence (for the record; the judge never sees it)")
     s.add_argument("--model", help="try, anchor, run: the judge's model (default: the one that was tested)")
     s.add_argument("--steps", type=int, default=10, help="run: how many steps at most (default 10)")
+    s.add_argument("--bold", action="store_true", help="run: the first design move is a whole re-design within the size that can be judged (tried twice at most); small steps follow")
     s.add_argument("--author-model", help="hand, run: the model of the author (default: the one that was tested)")
     s = sub.add_parser("demo", help="the commons-lang3 example end to end, in a scratch directory")
     s.add_argument("--climb", action="store_true", help="the variant where a too-weak contract is found at a leaf and climbed")

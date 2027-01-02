@@ -648,6 +648,30 @@ style or comments. A step that only tidies is refused. Do not repeat a refused s
 When you are done, write one sentence that says what the move is to `STEP.txt`. If nothing in this code is worth such a step, change
 nothing and write the single word NOTHING to `STEP.txt`. Work only inside this directory. Nobody answers questions: decide and carry on.
 """
+BOLD = """# The first move: re-design it
+
+`src/` holds a Java library that works. Re-design it so that its design is as good as you can make it in one sitting: each class with
+one clear reason to change, few and sensible dependencies, each rule in one place, helpers and state hidden where they belong, small clear
+methods without needless indirection, likely changes local. Where a class does several jobs, split it along **all** of them, not one.
+Later steps will refine what you leave; this is the move that sets the structure.
+
+It has to stay within what can be judged: at most {files} files change or are added, and at most {lines} lines in them. If the library is
+larger than that, re-design the part that needs it most.
+
+What must stay as it is:
+* every public and protected class and member, with its signature (other people's code calls them), and every call the code makes to a
+  public or protected method that a subclass could override: subclasses rely on being asked;
+* what the code does, for every input and not only for the tested ones;
+* the tests in `tests/` (do not edit them): `sh check.sh` compiles `src/` alone for Java 8 and runs them. It must end with `ALL PASS`;
+* no comment or annotation that silences an analyzer.
+
+`WEAK.md` lists where the analyzers find most and what was said about steps that were refused before. These are pointers, not goals:
+the result is judged by senior developers who see only the code before and after, never a count, and who are unmoved by layout, naming
+style or comments.
+
+When you are done, write one sentence that says what you changed to `STEP.txt`. Work only inside this directory. Nobody answers
+questions: decide and carry on.
+"""
 CLEAN = """# One step: less for the analyzers to find
 
 `src/` holds a Java library that works. `DUE.md` lists what the outside analyzers (PMD, its copy-paste detector, SpotBugs, Checkstyle)
@@ -725,11 +749,11 @@ def workspace(g, d, mode="design"):
                   if f.endswith(".java") and os.path.relpath(os.path.join(dp, f), os.path.join(d, "tests")).replace(os.sep, "/") not in skip)
     for name, text in ((".tests-sources", "\n".join(srcs)), (".tests-classes", "\n".join(passing)),
                        (".tests-known", "\n".join(k for k, v in orig["tests"].items() if v != "PASS")),
-                       ("check.sh", CHECK), ("STEP.md", STEP.format(files=FILES) if mode == "design" else CLEAN.format(
+                       ("check.sh", CHECK), ("STEP.md", STEP.format(files=FILES) if mode == "design" else BOLD.format(files=FILES, lines=LINES) if mode == "bold" else CLEAN.format(
                            files=FILES, which=" that it does not find in the original: new code brought them" if mode == "due" else ""))):
         with open(os.path.join(d, name), "w", encoding="utf-8") as f:
             f.write(text + "\n")
-    if mode != "design":
+    if mode not in ("design", "bold"):
         with open(os.path.join(d, "DUE.md"), "w", encoding="utf-8") as f:
             f.write(due_text(look(g, g.current())["findings"], orig["findings"], mode == "due"))
         return d
@@ -746,12 +770,15 @@ def workspace(g, d, mode="design"):
     return d
 
 
-def next_mode(g, dry, patience, stuck=None):
+def next_mode(g, dry, patience, stuck=None, bold=0):
     """What the next step is for. `due`: a rule finds more than in the original, so that comes first, unless an author
     was asked about exactly this (`stuck`) and could not remove it: some of it only a design move removes. `design`:
     a design move. `findings`: design moves have dried up and the owner's share of findings is not reached. None:
-    nothing is left to try. dry: {mode: steps of that kind in a row that were refused or not made}."""
+    nothing is left to try. dry: {mode: steps of that kind in a row that were refused or not made}. `bold`: how many
+    tries are left for a first bold re-design (validation/study3 found one go preferred to small steps); it comes first."""
     s = status(g)
+    if bold and not s["by_verdict"]:
+        return "bold"             # the move that sets the structure comes before anything else, and is tried `bold` times at most
     if s["findings"]["over"] and s["findings"]["over"] != stuck:
         return "due"
     if dry["design"] < patience:
@@ -761,9 +788,10 @@ def next_mode(g, dry, patience, stuck=None):
     return None
 
 
-def run(g, steps, author_model=MODEL, judge_model=MODEL, every=5, patience=3, say=lambda *a: None):
+def run(g, steps, author_model=MODEL, judge_model=MODEL, every=5, patience=3, say=lambda *a: None, bold=0):
     """Up to `steps` steps, each by a fresh author, in the order `next_mode` gives; an anchor after every `every`
-    accepted steps and at the end. Returns what happened."""
+    accepted steps and at the end. With `bold`, the first design move is a whole re-design within the size that can be
+    judged, tried up to that many times, and small steps follow. Returns what happened."""
     out, dry, since, stuck = [], {"design": 0, "findings": 0}, 0, None
 
     def hold():
@@ -771,7 +799,8 @@ def run(g, steps, author_model=MODEL, judge_model=MODEL, every=5, patience=3, sa
         out.append({"anchor": a["verdict"], "valid": a["valid"], "back_to": a.get("back_to")})
         say(f"anchor: {a['verdict'] or 'no verdict'} against the original" + ("" if a["valid"] else " (does not count)") + (", the tree went back" if a.get("back_to") else ""))
     for _ in range(steps):
-        mode = next_mode(g, dry, patience, stuck)
+        mode = next_mode(g, dry, patience, stuck, bold)
+        bold -= mode == "bold"
         if mode is None:
             break
         over = status(g)["findings"]["over"]
@@ -789,7 +818,7 @@ def run(g, steps, author_model=MODEL, judge_model=MODEL, every=5, patience=3, sa
         if failed or not what or what.upper().startswith("NOTHING") or digest(tree(os.path.join(d, "src"))) == digest(g.current()):
             if mode == "due":
                 stuck = over
-            else:
+            elif mode != "bold":
                 dry[mode] += 1
             out.append({"made": False, "mode": mode, "why": failed or ("the author found nothing worth a step" if what else "the author wrote no STEP.txt")})
             say(f"no {mode} step: {out[-1]['why']}")
@@ -799,9 +828,9 @@ def run(g, steps, author_model=MODEL, judge_model=MODEL, every=5, patience=3, sa
         say(f"step {rec['n']} {'ACCEPTED' if rec['accepted'] else 'refused'}: {rec['what'][:160]}")
         if mode == "due":
             stuck = None if rec["accepted"] else over
-        else:
+        elif mode != "bold":
             dry[mode] = 0 if rec["accepted"] else dry[mode] + 1
-        if rec["accepted"] and mode == "design":
+        if rec["accepted"] and mode in ("design", "bold"):
             dry["findings"] = 0                       # new code: there may be something to remove again
         since += rec["accepted"]
         if since >= every:
