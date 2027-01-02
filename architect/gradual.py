@@ -5,6 +5,7 @@ far and the record of every step that was tried. The driving agent makes a step 
 current sources with ONE design move in it. The command line accepts or refuses it and keeps the record.
 
     python3 -m architect gradual DIR init --src SRC --tests TESTS [--lib JAR]... --test-lib JAR...
+    python3 -m architect gradual DIR hand          first: the original rewritten in the author's hand, no declaration changed
     python3 -m architect gradual DIR status        where the tree stands against the owner's goal
     python3 -m architect gradual DIR weak          what the analyzers and the judge's last answers point at
     python3 -m architect gradual DIR try SRC --what TEXT
@@ -35,8 +36,10 @@ answer) and the current tree against itself with a defect planted (a verdict aga
 counts only when both controls come out right. When it names the original, the tree goes back to the last anchor
 that did not.
 
-The verdicts steer; they are no evidence that a design got better, because the judge is swayed towards code in Claude's
-own hand (validation/study2e, DESIGN.md §18.15). Nothing here makes a tree `done`: the owner's goal
+The judge is swayed towards code in Claude's own hand (validation/study2e) and agrees with maintainers when Claude wrote
+both sides (validation/study2f). So `hand` comes first: fresh authors rewrite the original in their own hand, no
+declaration changed, and every later tree is compared with that. Only then is a valid anchor evidence that the structure
+got better (DESIGN.md §18.15). Nothing here makes a tree `done`: the owner's goal
 (no rule over the original, at most a share of its findings left, and the panel of three) is shown by `status`.
 """
 import collections
@@ -56,7 +59,7 @@ VERSION = "gradual-1"
 HERE = os.path.dirname(os.path.abspath(__file__))
 QUESTION = os.path.join(HERE, "suite", "judge.md")
 PLANT = os.path.join(os.path.dirname(HERE), "validation", "Plant.java")
-MODEL = "claude-opus-5-6"       # the judge that was tested; another model is another instrument
+MODEL = "claude-opus-5-6"       # the judge, and the author, that were tested; another model is another instrument
 SURE = ("clear", "large")
 FILES, LINES = 25, 5000         # the largest pair the judge was tested on
 NEUTRAL = ("tabs", "blank", "imports")
@@ -412,7 +415,7 @@ def attempt(g, src, what, model=MODEL):
         raise Refused(f"no Java sources under {src}")
     orig, before = look(g, first), look(g, cur)
     rec = {"kind": "step", "what": " ".join(what.split())[:500], "before": digest(cur), "after": digest(cand), "accepted": False}
-    seen = {digest(first)} | {s["after"] for s in g.steps() if s.get("accepted")}
+    seen = {digest(first)} | {s["after"] for s in g.steps() if s.get("accepted") and s["kind"] in ("step", "hand")}
     if rec["after"] == rec["before"]:
         raise Refused("the candidate is the current tree: nothing to try")
     if rec["after"] in seen:
@@ -497,13 +500,15 @@ def _stands(g, files, orig):
 
 
 def anchor(g, model=MODEL):
-    """The tree accepted so far against the original, with a neutral and a planted control in the same batch."""
-    first, cur = g.original(), g.current()
+    """The tree accepted so far against the base (the original, in the author's hand if `hand` was done), with a
+    neutral and a planted control in the same batch."""
+    first, cur = base(g), g.current()
     if digest(first) == digest(cur):
-        raise Refused("the tree is the original: nothing to anchor")
-    orig = look(g, first)
+        raise Refused("no step has been accepted: nothing to anchor")
+    orig = look(g, g.original())
+    rec_hand = any(s["kind"] == "hand" for s in g.steps())
     o, c = differing(first, cur)
-    rec = {"kind": "anchor", "tree": digest(cur), "changed": {"files": len(set(o) | set(c)), "lines": [size(o), size(c)]}}
+    rec = {"kind": "anchor", "tree": digest(cur), "same_hand": rec_hand, "changed": {"files": len(set(o) | set(c)), "lines": [size(o), size(c)]}}
     rec["as_tested"] = len(set(o) | set(c)) <= FILES and max(size(o), size(c)) <= LINES
     pairs = {"design": (c, o)}
     so = shown(o)
@@ -531,6 +536,18 @@ def anchor(g, model=MODEL):
 
 # ---------------------------------------------------------------- reading the record
 
+def heavy(findings):
+    """The methods PMD calls complex, the worst first: [(decisions, class, method)]. The complexity of the worst method
+    is the one measure of the analyzers that moves the way maintainers restructure (validation/study2c: 62% of the
+    commits where it differs), so it is shown and points at what to work on. It accepts nothing."""
+    out = []
+    for x in findings:
+        m = re.search(r"cyclomatic complexity of (\d+)", x["message"]) if x["tool"] == "pmd" and x["rule"] == "CyclomaticComplexity" and x["member"] else None
+        if m:
+            out.append((int(m.group(1)), x["class"], x["member"]))
+    return sorted(out, reverse=True)
+
+
 def status(g):
     first, cur = g.original(), g.current()
     orig, now = look(g, first), look(g, cur)
@@ -545,9 +562,11 @@ def status(g):
             "by_findings": sum(s["accepted"] and s.get("verdict") != "better" for s in tried),
             "findings": {"original": len(orig["findings"]), "now": len(now["findings"]), "left": left, "allowed": allowed, "over": over},
             "analyzers_goal_met": not over and left <= allowed,
-            "anchor": {k: last.get(k) for k in ("tree", "verdict", "valid", "as_tested")} if last else None,
+            "worst_method": {"original": (heavy(orig["findings"]) or [[None]])[0][0], "now": (heavy(now["findings"]) or [[None]])[0][0]},
+            "anchor": {k: last.get(k) for k in ("tree", "verdict", "valid", "as_tested", "same_hand")} if last else None,
             "anchor_is_current": bool(last) and last["tree"] == digest(cur),
-            "differs_from_original": digest(first) != digest(cur)}
+            "same_hand": any(s["kind"] == "hand" for s in steps),
+            "differs_from_original": digest(base(g)) != digest(cur)}
 
 
 def weak(g, most=8):
@@ -562,6 +581,7 @@ def weak(g, most=8):
             if s["kind"] == "step" and not s["accepted"] and s.get("answers")][-3:]
     return {"rules": [{"rule": r, "now": n, "original": was.get(r, 0)} for r, n in by_rule.most_common(most)],
             "classes": [{"class": c, "findings": n} for c, n in by_class.most_common(most)],
+            "methods": [{"decisions": n, "class": c, "method": m} for n, c, m in heavy(now["findings"])[:most]],
             "repeated": [{"where": x["class"], "also": x.get("also", []), "message": x["message"][:200]} for x in copies[:most]],
             "refused_lately": said}
 
@@ -575,7 +595,11 @@ def check(g):
     for s in g.steps():
         if s["prev"] != (canon.digest_obj(prev)[:16] if prev else ""):
             problems.append(f"line {s['n']}: the record before it was changed")
-        if s["kind"] == "step":
+        if s["kind"] == "hand":
+            if s["before"] != at or at != g.config["original"]:
+                problems.append(f"line {s['n']}: the hand was changed after another step")
+            at = s["after"]
+        elif s["kind"] == "step":
             if s["before"] != at:
                 problems.append(f"step {s['n']} does not start at the tree accepted before it")
             if s["accepted"]:
@@ -653,7 +677,7 @@ PY
 """
 
 
-def author_command(model=None):
+def author_command(model=MODEL):
     """argv of a process that makes one step in its working directory. $ARCHITECT_AUTHOR names any program that
     reads the task on stdin; the default is Claude Code with every customisation off, working in that directory."""
     import shlex
@@ -705,7 +729,9 @@ def workspace(g, d, mode="design"):
             f.write(due_text(look(g, g.current())["findings"], orig["findings"], mode == "due"))
         return d
     w = weak(g)
-    lines = ["# Pointers (not goals)", "", "Where the analyzers find most:"] + [f"* {x['class']}: {x['findings']}" for x in w["classes"]] \
+    lines = ["# Pointers (not goals)", "", "The methods with most decisions (the one count that tends to fall when maintainers restructure):"] \
+        + [f"* {x['class']}#{x['method']}: {x['decisions']}" for x in w["methods"]] \
+        + ["", "Where the analyzers find most:"] + [f"* {x['class']}: {x['findings']}" for x in w["classes"]] \
         + ["", "Repeated code:"] + [f"* {x['where']}: {x['message']}" for x in w["repeated"]] + ["", "Refused before:"]
     for s in [s for s in g.steps() if s["kind"] == "step" and not s["accepted"]][-6:]:
         lines.append(f"* {s['what']}: " + ("; ".join(s["problems"])[:600] if s.get("problems") else s["why"] + ". "
@@ -730,7 +756,7 @@ def next_mode(g, dry, patience, stuck=None):
     return None
 
 
-def run(g, steps, author_model=None, judge_model=MODEL, every=5, patience=3, say=lambda *a: None):
+def run(g, steps, author_model=MODEL, judge_model=MODEL, every=5, patience=3, say=lambda *a: None):
     """Up to `steps` steps, each by a fresh author, in the order `next_mode` gives; an anchor after every `every`
     accepted steps and at the end. Returns what happened."""
     out, dry, since, stuck = [], {"design": 0, "findings": 0}, 0, None
@@ -781,3 +807,108 @@ def run(g, steps, author_model=None, judge_model=MODEL, every=5, patience=3, say
         hold()
     shutil.rmtree(os.path.join(g.dir, "work"), ignore_errors=True)
     return {"events": out, "status": status(g)}
+
+
+# ---------------------------------------------------------------- the same hand on both sides
+
+HAND = os.path.join(HERE, "suite", "hand.md")
+SHAPE = os.path.join(HERE, "suite", "Shape.java")
+CHUNK, MOVED = 800, 0.15        # lines one author rewrites; the share of them that has to change
+
+
+def shape(g, files):
+    """{file: its declarations, sorted} (suite/Shape.java, which only parses), or None if a file does not parse."""
+    work = tempfile.mkdtemp(prefix="architect-shape-")
+    try:
+        t = os.path.realpath(work)
+        write_tree(files, t)
+        r = subprocess.run(["java", "-cp", structure.tool(g.cache, SHAPE), "Shape"] + [os.path.join(t, f) for f in sorted(files)],
+                           capture_output=True, text=True)
+        if r.returncode:
+            return None
+        out, cur = {}, None
+        for x in r.stdout.split("\n"):
+            if x.startswith("FILE "):
+                cur = os.path.relpath(x[5:], t).replace(os.sep, "/")
+                out[cur] = []
+            elif x and cur:
+                out[cur].append(x)
+        return out if set(out) == set(files) else None
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
+def moved(a, b):
+    """The share of a's lines that b does not have in place."""
+    n = sum(len(t.split("\n")) for t in a.values())
+    same = sum(m.size for f in a for m in difflib.SequenceMatcher(None, a[f].split("\n"), b.get(f, "").split("\n"), autojunk=False).get_matching_blocks())
+    return 1 - same / n if n else 0.0
+
+
+def base(g):
+    """The tree every later tree is compared with: the original in the author's hand if that step was made, else the original."""
+    done = [s for s in g.steps() if s["kind"] == "hand"]
+    return tree(g.p("trees", done[-1]["after"])) if done else g.original()
+
+
+def hand(g, author_model=MODEL, say=lambda *a: None):
+    """The step before all others: fresh authors rewrite the original in their own hand, a part of the files each, and a
+    program proves that no declaration changed. The judge is swayed by the hand that wrote a side (validation/study2e);
+    after this step both sides of every comparison are in the same hand. Nobody judges this step: it is held to the
+    structure, the API, the tests, and to having rewritten enough."""
+    first = g.original()
+    if digest(g.current()) != digest(first) or any(s["kind"] == "hand" for s in g.steps()):
+        raise Refused("the hand is changed before any other step, and once")
+    orig, was = look(g, first), shape(g, first)
+    if was is None:
+        raise Refused("the original does not parse with this Java: its structure cannot be compared")
+    groups, cur, n = [], [], 0
+    for f in sorted(first):
+        k = first[f].count("\n") + 1
+        if cur and n + k > CHUNK:
+            groups.append(cur)
+            cur, n = [], 0
+        cur.append(f)
+        n += k
+    groups.append(cur)
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDECODE", "CLAUDE_CODE_", "ARCHITECT_RUN"))
+           or k in ("CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX")}
+
+    def one(i):
+        files, why = groups[i], None
+        for _ in range(2):
+            d = workspace(g, os.path.join(g.dir, "work", f"hand{i}"))
+            task = canon.read_text(HAND) + "".join(f"* `src/{f}`\n" for f in files) + (f"\nA first try was sent back: {why}\n" if why else "")
+            try:
+                r = subprocess.run(author_command(author_model), input=task, capture_output=True, text=True, cwd=d, env=env, timeout=AUTHOR_TIMEOUT)
+                why = f"the author failed (exit {r.returncode})" if r.returncode else None
+            except subprocess.TimeoutExpired:
+                why = "the author did not finish in time"
+            got = tree(os.path.join(d, "src"))
+            new = {f: got.get(f, "") for f in files}
+            if not why:
+                now = shape(g, new)
+                why = ("a listed file is gone or no longer parses" if now is None else
+                       "the structure differs in " + ", ".join(f for f in files if now[f] != was[f])[:300] if any(now[f] != was[f] for f in files) else
+                       "hardly anything was rewritten" if moved({f: first[f] for f in files}, new) < MOVED else None)
+            if not why and not _stands(g, dict(first, **new), orig):
+                why = "with these files rewritten the code no longer compiles or a test that passed fails"
+            if not why:
+                return new
+            say(f"part {i + 1} of {len(groups)} sent back: {why}")
+        raise Refused(f"part {i + 1} of {len(groups)} could not be rewritten: {why}")
+    with concurrent.futures.ThreadPoolExecutor(min(6, len(groups))) as ex:
+        parts = list(ex.map(one, range(len(groups))))
+    shutil.rmtree(os.path.join(g.dir, "work"), ignore_errors=True)
+    new = dict(first)
+    for part in parts:
+        new.update(part)
+    c, problems = gates(g, new, orig)
+    if shape(g, new) != was:
+        problems.append("the structure differs from the original's")
+    if problems:
+        raise Refused("the parts do not stand together: " + "; ".join(problems))
+    rec = g.add({"kind": "hand", "before": digest(first), "after": digest(new), "accepted": True, "files": len(new), "parts": len(groups),
+                 "moved": round(moved(first, new), 3), "findings": {"before": len(orig["findings"]), "after": len(c["findings"])}})
+    g.accept(new)
+    return rec

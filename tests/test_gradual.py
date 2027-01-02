@@ -248,6 +248,51 @@ elif n == 2: open(p, "w").write(t.replace("? 0 : 5", "? 0 : 6")); open("STEP.txt
         self.assertFalse(os.path.exists(self.g.p("work")))
         self.assertEqual(gradual.check(self.g), [])
 
+    def test_the_original_in_the_authors_hand(self):
+        # an author that renames a local everywhere in the listed files; with ADD set it also adds a method
+        write(os.path.join(self.tmp, "hand.py"), """
+import os, re, sys
+task = sys.stdin.read()
+for f in re.findall(r"^\\* `(src/[^`]+)`", task, re.M):
+    t = open(f).read().replace("sum", "total")
+    if os.environ.get("ADD"): t = t.replace("    private Price() {", "    static int extra() { return 1; }\\n\\n    private Price() {")
+    open(f, "w").write(t)
+open("STEP.txt", "w").write("DONE")
+""")
+        old = {k: os.environ.get(k) for k in ("ARCHITECT_AUTHOR", "ADD")}
+        self.addCleanup(lambda: [os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v) for k, v in old.items()])
+        os.environ["ARCHITECT_AUTHOR"] = f"{sys.executable} {os.path.join(self.tmp, 'hand.py')}"
+        os.environ["ADD"] = "1"
+        with self.assertRaises(gradual.Refused) as x:                                      # a declaration more: not the same structure
+            gradual.hand(self.g)
+        self.assertIn("the structure differs", str(x.exception))
+        self.assertEqual(self.g.steps(), [])
+        os.environ.pop("ADD")
+        r = gradual.hand(self.g)
+        self.assertEqual((r["kind"], r["accepted"], r["files"], r["parts"]), ("hand", True, 1, 1))
+        self.assertGreater(r["moved"], gradual.MOVED)
+        self.assertIn("int total = 0;", self.g.current()["shop/Price.java"])
+        self.assertEqual(gradual.digest(gradual.base(self.g)), gradual.digest(self.g.current()))
+        self.assertNotEqual(gradual.digest(gradual.base(self.g)), gradual.digest(self.g.original()))
+        self.assertEqual(self.asked(), 0)                                                  # nobody judges the hand
+        with self.assertRaises(gradual.Refused):
+            gradual.hand(self.g)                                                           # once
+        with self.assertRaises(gradual.Refused):
+            gradual.anchor(self.g)                                                         # nothing but the hand has changed
+        gradual.attempt(self.g, self.candidate(lambda t: t.replace("Prices of a basket.", "Prices of a basket. BETTER")), "x")
+        self.addCleanup(setattr, gradual, "planted_control", gradual.planted_control)
+        gradual.planted_control = lambda g, files, orig: ("a mark", {p: t + "// WORSE\n" for p, t in files.items()})
+        a = gradual.anchor(self.g)
+        self.assertEqual((a["verdict"], a["valid"], a["same_hand"]), ("better", True, True))
+        self.assertTrue(gradual.status(self.g)["same_hand"])
+        self.assertEqual(gradual.check(self.g), [])
+        self.assertEqual(canon.read_text(gradual.SHAPE), canon.read_text(os.path.join(HERE, "validation", "study2e", "Shape.java")))
+
+    def test_the_hand_comes_before_any_step(self):
+        gradual.attempt(self.g, self.candidate(lambda t: t.replace("Prices of a basket.", "Prices of a basket. BETTER")), "x")
+        with self.assertRaises(gradual.Refused):
+            gradual.hand(self.g)
+
     def test_the_command_line(self):
         args = ["gradual", self.dir]
         self.assertEqual(cli.main(args + ["status", "--json"]), 0)

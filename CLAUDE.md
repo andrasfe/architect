@@ -126,7 +126,8 @@ the same rules (and, in runs begun before the third edition of the rules, DESIGN
 ## Improving a design step by step instead
 
 For working code whose design should get better gradually, without a full re-design: `python3 -m architect gradual DIR ...` (DESIGN.md §18.15,
-[`skills/architect-gradual/SKILL.md`](skills/architect-gradual/SKILL.md)). You make one small design move in a scratch copy of `DIR/current`; `try` holds it to
+[`skills/architect-gradual/SKILL.md`](skills/architect-gradual/SKILL.md)). `hand` comes first: it rewrites the original in the author's hand without changing a declaration, so that the judge
+later compares like with like. Then you make one small design move in a scratch copy of `DIR/current`; `try` holds it to
 the original's tests, its published API and the judge's strict verdict, and accepts or refuses it; `anchor` compares the tree with the original under two
 controls; `run` does the whole loop with a fresh author for each step. Never write under `DIR`, never judge your own step, and never change the judge's model,
 question or rule: they are the ones that were tested.
