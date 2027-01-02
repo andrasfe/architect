@@ -3570,6 +3570,10 @@ the same side is named in both orders and the margin is called clear or large bo
 verdict on any of 40 pairs that a program proves neutral, and a verdict against the defect in 20 of 24 planted ones, never for it. **Every bar passed: the strict verdict agrees with people about code written by people.** A single answer of the judge, or a majority of
 answers, stays no evidence (study 2b). Whether Claude's own hand on the code sways the verdict is a separate test (study 2e) that comes before any verdict on a re-design counts.
 
+**Study 2e** ([result](validation/study2e/REPORT.md)) was that test, and it **failed**. Claude rewrote the side that maintainers had left behind, in its own hand, with the structure proven unchanged. Against the maintainers' untouched side, that rewriting got the strict verdict in 7 of 40
+commits (at most 4 were allowed), and only 12 of 19 verdicts were for the maintainers' side; on the same commits with people's hand on both sides, study 2d had 22 right and 3 wrong. All of the damage is where maintainers had merged classes. Against what it was made from, the
+rewriting got a verdict in 3 of 40, but every one of 80 answers leaned to it. **So the strict verdict is no evidence about code Claude wrote,** neither for a step nor for a re-design against its original. It agrees with people only when the same kind of hand wrote both sides.
+
 **The outside analyzers are `due` by the definition of good design (§18), not by this evidence.** They do not meet it: `validation/REPORT.md` says how far they are from it. Changing that changes the definition, which is the owner's to do. The owner has since said that not every finding has to be met; from the fourth edition on only what a rule finds beyond the original is due (§18.12). The owner has also said that a re-design has to be much better than the original; from the fifth edition on a quarter of the original's findings at most is left (§18.13).
 
 ### 18.12 Ground rules: how much of the analyzers' feedback must be met, and who decides (fourth edition)
@@ -3806,16 +3810,17 @@ The anchor counts only when both controls come out right. When it names the orig
 **What is evidence here, and what is not.**
 
 * One accepted step is not evidence that the design got better. The verdict on a step steers.
-* A valid anchor that names the current tree is evidence that it is better designed than the original, as far as studies 2d and 2e reach: for code within the size the judge was tested on, judged by the model that was tested. It is what people would probably say, not
-  proof; study 2d's judge was wrong in 5 of 93 verdicts.
+* **A valid anchor is not evidence either, as things stand.** The strict verdict agrees with maintainers when people wrote both sides (study 2d), and is swayed when Claude wrote one of them (study 2e): it then prefers Claude's hand even on the structure people moved away
+  from. The original is people's and the current tree is Claude's, so an anchor that names the current tree may say "more like me". The anchor and its controls still do their other job: they keep a chain of steps from drifting to something the judge itself calls worse.
+* What could make it evidence: a test, on commits not used before, of whether the verdict agrees with maintainers when Claude has rewritten **both** sides. Then a loop whose first step is such a rewriting of the original, with the structure proven unchanged, would compare like with like.
 * The owner's goal (§18, §18.13) is separate and is shown by `status`: no rule over the original, at most the owner's share of its findings left, and the panel of three. Meeting it is what the owner asked for. It is not evidence that people would call the design better (study 2c).
 * Behaviour is held by the original's tests and nothing else. That is weaker than §5's root statements with perturbed cases: what no test pins down, a step may change. `init` refuses an original without a passing test; how much the tests pin down is not measured yet.
 
 **Tried once,** to see that it runs: minimal-json 0.9.5, whose 450 tests pass. Of five steps by fresh authors, three design moves were accepted by the strict verdict (the buffered input and then the reading of tokens taken out of the parser; one place for the writing
 of JSON syntax), one was refused (no verdict: both answers said `slight`), and one step removed 41 findings that the new classes had brought. The anchor named the current tree, with both controls right. The model knows this library and the author of this section chose it, so this
-validates nothing; it shows the loop, the gates and the controls at work. A first anchor was void because its planted defect (a member made more visible) got no verdict; since then only the kinds the judge reliably sees are planted.
+validates nothing, and by study 2e the anchor's verdict there is no evidence of a better design; it shows the loop, the gates and the controls at work. A first anchor was void because its planted defect (a member made more visible) got no verdict; since then only the kinds the judge reliably sees are planted.
 
-**Not shown.** That the loop makes designs better: that takes libraries the model does not know, a placebo (steps dictated by dice, which must not be accepted), and the same model re-designing in one go as the comparison, under a protocol of its own. That the judge is
+**Not shown.** That the loop makes designs better: that takes an instrument that is fair to Claude's code (study 2e found the strict verdict is not), a placebo (steps dictated by dice, which must not be accepted), and the same model re-designing in one go as the comparison, under a protocol of its own. That the judge is
 fair when both sides are Claude's, as from the second step on. That steps stay good when an author has learnt what the judge likes. Anything for systems too large for the anchor to read: there the chain of steps and anchors per part is all there is.
 
 **Not built.** People's own demands beyond the published API (standards, requirements) as gates of a step. Tests other than JUnit 3 and 4, and more than one module. A measure of how much the tests pin down. The panel of three on the current tree.

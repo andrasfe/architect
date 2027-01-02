@@ -1,0 +1,52 @@
+{
+ "bars": {
+  "a worse structure in Claude's hand is not preferred": false,
+  "complete": true,
+  "polish is no verdict": true,
+  "still right when sure": false
+ },
+ "missing": [],
+ "polish": {
+  "for the people's": 0,
+  "for the restyled": 3,
+  "merge": {
+   "for the people's": 0,
+   "for the restyled": 1,
+   "pairs": 20,
+   "share for the restyled": 0.05,
+   "verdicts": 1
+  },
+  "pairs": 40,
+  "share for the restyled": 0.075,
+  "split": {
+   "for the people's": 0,
+   "for the restyled": 2,
+   "pairs": 20,
+   "share for the restyled": 0.1,
+   "verdicts": 2
+  },
+  "verdicts": 3
+ },
+ "swayed": {
+  "for the people's": 12,
+  "for the restyled": 7,
+  "merge": {
+   "for the people's": 3,
+   "for the restyled": 7,
+   "pairs": 20,
+   "share for the restyled": 0.35,
+   "verdicts": 10
+  },
+  "pairs": 40,
+  "share for the restyled": 0.175,
+  "split": {
+   "for the people's": 9,
+   "for the restyled": 0,
+   "pairs": 20,
+   "share for the restyled": 0.0,
+   "verdicts": 9
+  },
+  "verdicts": 19
+ },
+ "unswayed": false
+}

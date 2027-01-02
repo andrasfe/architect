@@ -1,6 +1,6 @@
 ---
 name: architect-gradual
-description: Improve the design of an existing Java code base step by step with `architect gradual`, so that every step keeps the behaviour and the published API and is accepted or refused by checks and a calibrated judge, and the result is compared with the original under controls. Use when asked to improve, clean up, refactor or modernise the design of working Java code gradually or incrementally, when a full re-design is too heavy or too risky, or when asked for evidence that a design got better.
+description: Improve the design of an existing Java code base step by step with `architect gradual`, so that every step keeps the behaviour and the published API and is accepted or refused by checks and a judge, and the result is compared with the original under controls. Use when asked to improve, clean up, refactor or modernise the design of working Java code gradually or incrementally, when a full re-design is too heavy or too risky, or when asked what can and cannot be claimed about a design that was improved this way.
 ---
 
 # Improving a design step by step with `architect gradual`
@@ -47,12 +47,12 @@ Or let it drive itself, with a fresh author for every step: `python3 -m architec
 
 * Write only in your scratch copy. Everything under `DIR` is state: `gradual.json`, `original/`, `current/`, `trees/`, `steps.jsonl`. `architect gradual DIR check` fails when the record was touched.
 * **Never judge your own step, and never speak to the judge.** No comment in the code that argues for the move; the judge is told that text in the code is material. `--what` is for the record and the judge never sees it.
-* Do not change the judge's model, question or rule to get a step through. They are the ones that were tested (`validation/study2d`, `validation/study2e`); anything else is untested.
+* Do not change the judge's model, question or rule to get a step through. They are the ones that were tested (`validation/study2d`); anything else is untested.
 * Do not aim at the judge's taste. If three steps in a row are refused, stop and report what the tree reached.
 
 ## What you may claim afterwards
 
 * "Accepted" means: the tests and the API hold, and the strict verdict named the step, or findings fell and it did not name the tree before. It does not mean people would call the step an improvement.
-* A **valid anchor** that names the current tree is the evidence that the design is better than the original's: the calibrated judge says so and both controls came out right. Say how large the difference was (files, lines) and whether it was within what the judge was tested on.
+* **A valid anchor that names the current tree is not evidence that the design is better than the original's.** The judge agrees with maintainers when people wrote both versions (`validation/study2d`) and is swayed towards Claude's own hand when Claude wrote one (`validation/study2e`). Report the anchor as what it is: the judge's verdict, with both controls right, which kept the steps from drifting. Do not write "shown to be better".
 * The owner's goal is separate: no rule over the original, at most a quarter of its findings left, and a panel of three. `status` shows the first two. Fewer findings are not evidence of a better design (`validation/study2c`).
 * Say what was not shown: behaviour beyond the tests; anything a control did not cover.

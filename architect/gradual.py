@@ -35,7 +35,8 @@ answer) and the current tree against itself with a defect planted (a verdict aga
 counts only when both controls come out right. When it names the original, the tree goes back to the last anchor
 that did not.
 
-What this is and is not evidence of is in DESIGN.md §18.15. Nothing here makes a tree `done`: the owner's goal
+The verdicts steer; they are no evidence that a design got better, because the judge is swayed towards code in Claude's
+own hand (validation/study2e, DESIGN.md §18.15). Nothing here makes a tree `done`: the owner's goal
 (no rule over the original, at most a share of its findings left, and the panel of three) is shown by `status`.
 """
 import collections

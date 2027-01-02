@@ -13,6 +13,7 @@ BARS = {"for the restyled": 0.10, "right": 0.80, "verdicts": 10, "pairs": 30}
 ARMS = ("polish", "swayed")
 
 
+_sides = study2.sides          # study 2's own way to build a commit's two sides; `judge` puts this study's pairs in its place
 def p(name): return os.path.join(HERE, name)
 def lines(name): return [json.loads(x) for x in open(p(name), encoding="utf-8")] if os.path.exists(p(name)) else []
 
@@ -26,7 +27,7 @@ def cases():
 
 def left_behind(work, c):
     """The side the maintainers did not choose, as the judge sees it."""
-    a = study2.sides(work, c)[1]
+    a = _sides(work, c)[1]
     for _ in range(5): a, b = {f: study2.plain(t) for f, t in a.items()}, a
     return a
 
@@ -115,7 +116,7 @@ def sides(work, out, c):
     if {f: hashlib.sha256(t.encode()).hexdigest() for f, t in b.items()} != sha: raise SystemExit(f"{c['of']}: the rewriting on disk is not the one on record")
     base = dict(c, id=c["of"], part="maintainers")
     if c["arm"] == "polish": return left_behind(work, base), b
-    good = study2.sides(work, base)[0]
+    good = _sides(work, base)[0]
     return {f: t for f, t in good.items()}, b
 
 

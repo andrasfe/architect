@@ -35,7 +35,8 @@ nogoods, budgets, climb, revisit, the set of legal actions):
   What each design measure has been shown to see, and what not, is in [`validation/REPORT.md`](validation/REPORT.md).
 * **Or improve a design step by step** (`architect gradual`, §18.15, [`skills/architect-gradual/SKILL.md`](skills/architect-gradual/SKILL.md)): on a plain source tree with its tests, without contracts or proofs. Each small design move is
   held to the original's tests and published API and is accepted only when a judge that was tested against maintainers' decisions names it in both orders with a clear margin ([study 2d](validation/study2d/REPORT.md): right in 88 of 93 such verdicts, none on 40 neutral pairs),
-  or when the analyzers find less and that judge does not object. The tree is compared with the original under a neutral and a planted control. **That this loop leads to better designs has not been shown yet**; it has run once, on a library the model knows.
+  or when the analyzers find less and that judge does not object. The tree is compared with the original under a neutral and a planted control. **That this loop leads to better designs has not been shown.** The judge is swayed towards code in Claude's own hand
+  ([study 2e](validation/study2e/REPORT.md)), so its verdict on a re-design steers the loop and proves nothing; the loop has run once, on a library the model knows.
 * **The coding agent drives** ([`skills/architect/SKILL.md`](skills/architect/SKILL.md), [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md)): it does
   the creative steps as files in `nodes/<id>/work/`; `architect submit` gates them; accepted
   work is recorded and replayed. JSON output and stable exit codes; Claude Code hooks in
