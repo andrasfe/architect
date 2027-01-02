@@ -10,7 +10,7 @@ import sys
 import tempfile
 import unittest
 
-for _d in (("validation", "study1"), ("measurements", "change-cost"), ("measurements", "change-cost-2"), ("validation", "study2"), ("validation", "study2b"), ("validation", "study2c"), ("validation", "study2d"), ("validation", "study2e"), ("validation", "study2f")):
+for _d in (("validation", "study1"), ("measurements", "change-cost"), ("measurements", "change-cost-2"), ("validation", "study2"), ("validation", "study2b"), ("validation", "study2c"), ("validation", "study2d"), ("validation", "study2e"), ("validation", "study2f"), ("validation", "study3")):
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), *_d))
 import change_cost  # noqa: E402
 import change_cost2  # noqa: E402
@@ -21,6 +21,7 @@ import study2c  # noqa: E402
 import study2d  # noqa: E402
 import study2e  # noqa: E402
 import study2f  # noqa: E402
+import trial  # noqa: E402
 import neutral  # noqa: E402
 
 
@@ -399,6 +400,48 @@ class Study2f(unittest.TestCase):
         if os.path.exists(study2f.p("results.json")):
             r = study2f.analyse(study2f.pairs(), study2f.lines("judgments.jsonl"))
             self.assertEqual(json.loads(json.dumps(r)), study2f.load(study2f.p("results.json")))
+
+
+class Study3(unittest.TestCase):
+    """The trial of the gradual loop: what is counted, and who passes."""
+
+    def library(self, verdict="better", valid=True, as_tested=True, hand=True, current=True):
+        steps = ([{"kind": "hand", "accepted": True, "after": "h"}] if hand else []) + [
+            {"kind": "step", "accepted": True, "verdict": "better", "after": "a"}, {"kind": "step", "accepted": True, "verdict": None, "after": "b"},
+            {"kind": "step", "accepted": False, "verdict": None, "after": "c"},
+            {"kind": "anchor", "verdict": verdict, "valid": valid, "as_tested": as_tested, "same_hand": hand, "changed": {"files": 3, "lines": [10, 12]}}]
+        return {"steps": steps, "placebo": [], "oneshot": None, "run": {"status": {"anchor_is_current": current, "findings": {"original": 9, "now": 7, "left": 7, "allowed": 3}, "worst_method": {"original": 12, "now": 11}}}}
+
+    def dice(self, neutral_named=0, defects_in=0):
+        return [{"what": "neutral", "op": "N_reorder", "counts": True, "accepted": i < neutral_named, "verdict": "better" if i < neutral_named else None} for i in range(40)] + \
+               [{"what": "defect", "op": "D_magic", "counts": True, "accepted": i < defects_in, "verdict": None} for i in range(40)] + \
+               [{"what": "defect", "op": "D_nested", "counts": False}]
+
+    def test_who_passes_and_who_does_not(self):
+        good = {f"l{i}": self.library() for i in range(5)}
+        good["l0"]["placebo"] = self.dice(2, 3)
+        r = trial.analyse(good)
+        self.assertTrue(r["shown"], r["bars"])
+        self.assertEqual((r["named"], r["libraries"]["l1"]["by_verdict"], r["libraries"]["l1"]["by_findings"], r["defects"]["tried"]), (5, 1, 1, 40))
+        for change in (dict(valid=False), dict(as_tested=False), dict(hand=False), dict(current=False), dict(verdict=None)):
+            two = dict(good, l3=self.library(**change), l4=self.library(**change))     # two libraries whose anchor does not count
+            self.assertFalse(trial.analyse(two)["bars"]["the loop's tree is named"], change)
+        self.assertFalse(trial.analyse(dict(good, l4=self.library(verdict="worse")))["bars"]["the loop's tree is named"])
+        noisy = dict(good, l0=dict(self.library(), placebo=self.dice(5, 0)))
+        self.assertEqual((trial.analyse(noisy)["bars"]["dice are not taken for design"], trial.analyse(noisy)["shown"]), (False, False))
+        lax = dict(good, l0=dict(self.library(), placebo=self.dice(0, 5)))
+        self.assertFalse(trial.analyse(lax)["bars"]["defects are not accepted"])
+        self.assertFalse(trial.analyse({f"l{i}": self.library() for i in range(5)})["shown"])      # no dice were thrown: nothing is shown
+
+    def test_the_libraries_are_the_ones_on_record(self):
+        libs = trial.load(trial.p("libraries.json"))
+        self.assertEqual(sorted(x["name"] for x in libs["libraries"]), ["classmate", "exp4j", "json-simple", "nanojson", "semver4j"])
+        self.assertEqual(sum(x["outcome"] == "in" for x in libs["tried"]), 5)
+
+    def test_the_record_follows_from_the_records(self):
+        if os.path.exists(trial.p("results.json")):
+            r = trial.analyse({n: trial.read(n) for n in trial.libraries() if os.path.isdir(trial.p("records", n))})
+            self.assertEqual(json.loads(json.dumps(r)), trial.load(trial.p("results.json")))
 
 
 if __name__ == "__main__":

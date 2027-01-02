@@ -1,0 +1,136 @@
+{
+ "libraries": [
+  {
+   "name": "json-simple",
+   "repo": "cliftonlabs/json-simple",
+   "tag": "json-simple-3.1.1",
+   "url": "https://codeload.github.com/cliftonlabs/json-simple/tar.gz/refs/tags/json-simple-3.1.1",
+   "sha256": "5811ac8464c9bc803b2a414b70116b5d6958cb475badbe87c9852872b1c20c31",
+   "file": "cliftonlabs~json-simple.tar.gz",
+   "main": "src/main/java",
+   "tests": "src/test/java"
+  },
+  {
+   "name": "exp4j",
+   "repo": "fasseg/exp4j",
+   "tag": "exp4j-0.4.8",
+   "url": "https://codeload.github.com/fasseg/exp4j/tar.gz/refs/tags/exp4j-0.4.8",
+   "sha256": "bc4870ab5f717e5bc1fdfdc4fa5c6af7217174769d27234a5fe728f25528d37d",
+   "file": "fasseg~exp4j.tar.gz",
+   "main": "src/main/java",
+   "tests": "src/test/java"
+  },
+  {
+   "name": "classmate",
+   "repo": "FasterXML/java-classmate",
+   "tag": "classmate-1.5.1",
+   "url": "https://codeload.github.com/FasterXML/java-classmate/tar.gz/refs/tags/classmate-1.5.1",
+   "sha256": "dc4b7a40a54c16346edfcfc6179efc8b69066286c69e4adbd94896512792e245",
+   "file": "FasterXML~java-classmate.tar.gz",
+   "main": "src/main/java",
+   "tests": "src/test/java"
+  },
+  {
+   "name": "nanojson",
+   "repo": "mmastrac/nanojson",
+   "tag": "nanojson-1.3",
+   "url": "https://codeload.github.com/mmastrac/nanojson/tar.gz/refs/tags/nanojson-1.3",
+   "sha256": "82d8ccbcf1ead90976c760fbf64f849beed2011cd004e9a9f01cd2c5a4ed6397",
+   "file": "mmastrac~nanojson.tar.gz",
+   "main": "src/main/java",
+   "tests": "src/test/java"
+  },
+  {
+   "name": "semver4j",
+   "repo": "vdurmont/semver4j",
+   "tag": "v3.1.0",
+   "url": "https://codeload.github.com/vdurmont/semver4j/tar.gz/refs/tags/v3.1.0",
+   "sha256": "c41f4b6905af3f93dd9d6ffc1f3c0371622862260c4ff8377ddb371b096c60ee",
+   "file": "vdurmont~semver4j.tar.gz",
+   "main": "src/main/java",
+   "tests": "src/test/java"
+  }
+ ],
+ "tried": [
+  {
+   "repo": "cliftonlabs/json-simple",
+   "tag": "json-simple-3.1.1",
+   "outcome": "in"
+  },
+  {
+   "repo": "ezylang/EvalEx",
+   "tag": "2.7",
+   "outcome": "no test passes with JUnit 4 and Hamcrest alone"
+  },
+  {
+   "repo": "fangyidong/json-simple",
+   "tag": "tag_release_1_1_1",
+   "outcome": "2 tests pass"
+  },
+  {
+   "repo": "fasseg/exp4j",
+   "tag": "exp4j-0.4.8",
+   "outcome": "in"
+  },
+  {
+   "repo": "FasterXML/java-classmate",
+   "tag": "classmate-1.5.1",
+   "outcome": "in"
+  },
+  {
+   "repo": "java-diff-utils/java-diff-utils",
+   "tag": "java-diff-utils-parent-4.12",
+   "outcome": "no test passes with JUnit 4 and Hamcrest alone"
+  },
+  {
+   "repo": "lemire/javaewah",
+   "tag": "JavaEWAH-1.1.6",
+   "outcome": "12,553 lines"
+  },
+  {
+   "repo": "mmastrac/nanojson",
+   "tag": "nanojson-1.3",
+   "outcome": "in"
+  },
+  {
+   "repo": "ocpsoft/prettytime",
+   "tag": "4.0.6.Final",
+   "outcome": "8,656 lines"
+  },
+  {
+   "repo": "tdebatty/java-string-similarity",
+   "tag": "v2.0.0",
+   "outcome": "does not compile alone"
+  },
+  {
+   "repo": "vdurmont/semver4j",
+   "tag": "v3.1.0",
+   "outcome": "in"
+  },
+  {
+   "repo": "zafarkhaja/jsemver",
+   "tag": "v0.9.0",
+   "outcome": "an analyzer cannot read a file"
+  },
+  {
+   "repo": "jOOQ/jOOL",
+   "tag": "version-0.9.12",
+   "outcome": "124 source files: not tried"
+  },
+  {
+   "repo": "rjeschke/txtmark",
+   "tag": "txtmark-0.13",
+   "outcome": "no tests"
+  },
+  {
+   "repo": "kohsuke/args4j",
+   "tag": "args4j-site-2.33",
+   "outcome": "several modules: not tried"
+  },
+  {
+   "repo": "apache/commons-codec",
+   "tag": "rel/commons-codec-1.11",
+   "outcome": "no such tag: not fetched"
+  }
+ ]
+}
