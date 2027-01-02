@@ -736,6 +736,42 @@ def cmd_gradual(args):
         return _out(args, {"result": "error", "error": str(e)}, f"error: {e}", 1)
 
 
+def cmd_peel(args):
+    """§18.17: peel a source tree layer by layer; the flow is decided here, the driver only spawns the agents each step names."""
+    from architect import gradual, peel
+    try:
+        if args.action == "init":
+            if not args.src or not args.tests:
+                raise peel.Refused("init needs --src and --tests")
+            r = peel.init(args.dir, args.src, args.tests, args.lib, args.test_lib, args.depth)
+            return _out(args, r, f"started in {args.dir}: {r['files']} source file(s) in {len(r['layers'])} layer(s) from the top down {r['layers']}, "
+                        f"{r['passing']} of {r['tests']} test(s) pass on the original; {r['depth']} layer(s) will be opened", 0)
+        p = peel.Peel(args.dir)
+        if args.action == "status":
+            r = peel.status(p)
+            return _out(args, r, f"{r['stage']} at layer {r['layer']} of {r['depth']} (round {r['round']}); understood {r['understood']}; left as they are {r['frozen']}; "
+                        f"{r['withdrawn']} design(s) withdrawn; {r['changed']} file(s) differ from the original; findings {r['original']} -> {r['findings']} "
+                        f"(the owner's goal: {r['allowed']}); the tree: {r['tree']}" + (f"; STOPPED: {r['stopped']}" if r["stopped"] else ""), 0)
+        if args.action == "next":
+            r = peel.next_step(p)
+            if r["step"] == "done":
+                return _out(args, r, f"done: every opened layer was designed or left as it is. The tree: {r['tree']}", 0)
+            if r["step"] == "stopped":
+                return _out(args, r, f"stopped: {r['why']}", 12)
+            return _out(args, r, f"{r['step']} at layer {r['layer']} of {r['of']}: spawn {len(r['spawn'])} fresh agent(s), each with exactly its line, then `architect peel {args.dir} submit`:\n"
+                        + "\n".join(f"  [{x['role']}] {x['say']}" for x in r["spawn"]), 10)
+        r = peel.submit(p)
+        text = {"understand": lambda: f"the reader's mark is {r['mark']} on {r['faults']} fault(s) (naming nothing would score {r['naming nothing']}): "
+                                      + ("understood" if r["passed"] else "not understood" + (", and the layer is left as it is" if r.get("frozen") else "")),
+                "design": lambda: "the design goes to review" if not r["problems"] else "the design was refused before any review:\n" + "\n".join(r["problems"])
+                                  + ("\nthe layer is left as it was" if r.get("gave_up") else ""),
+                "review": lambda: f"{r['accepts']} of 3 accept, {r['restructure']} of 3 would restructure: {r['decision']}"
+                                  + (f" (back to layer {r['back to']})" if "back to" in r else "") + ("; the layer is left as it was" if r.get("gave_up") else "")}[r["kind"]]()
+        return _out(args, r, text, 0)
+    except (peel.Refused, gradual.Refused) as e:
+        return _out(args, {"result": "refused", "why": str(e)}, f"refused: {e}", 20 if args.action == "submit" else 1)
+
+
 def cmd_service(args):
     """§18.16: the validation service, and the designer's side of it."""
     from architect import gradual, service
@@ -911,6 +947,15 @@ def main(argv=None):
     s.add_argument("--steps", type=int, default=10, help="run: how many steps at most (default 10)")
     s.add_argument("--bold", action="store_true", help="run: the first design move is a whole re-design within the size that can be judged (tried twice at most); small steps follow")
     s.add_argument("--author-model", help="hand, run: the model of the author (default: the one that was tested)")
+    s = sub.add_parser("peel", help="§18.17: peel a source tree layer by layer (understand, design, review); the flow is decided here and "
+                       "the driving agent spawns the agents each step names: no model is started by architect")
+    s.add_argument("dir")
+    s.add_argument("action", choices=["init", "next", "submit", "status"])
+    s.add_argument("--src", help="init: the original's sources")
+    s.add_argument("--tests", help="init: the original's test sources (JUnit 3 or 4)")
+    s.add_argument("--lib", action="append", default=[], help="init: a jar the sources need (repeatable)")
+    s.add_argument("--test-lib", action="append", default=[], help="init: a jar the tests need, JUnit among them (repeatable)")
+    s.add_argument("--depth", type=int, help="init: how many layers to open from the top (default: all)")
     s = sub.add_parser("service", help="§18.16: the validation service (the operator's side): register a system, serve it, read its attempts")
     s.add_argument("home", help="the service's own directory; the designer never reads it")
     s.add_argument("action", choices=["register", "serve", "attempts"])
@@ -943,6 +988,8 @@ def main(argv=None):
             return cmd_demo(args)
         if args.cmd == "gradual":
             return cmd_gradual(args)
+        if args.cmd == "peel":
+            return cmd_peel(args)
         if args.cmd in ("service", "kit", "validate", "design"):
             return cmd_service(args)
         run = Run(args.run) if args.cmd != "capabilities" or os.path.exists(os.path.join(args.run, "run.json")) else None

@@ -3893,3 +3893,52 @@ findings were left where 139 are allowed, and 11 to 16 rules found more than in 
 scanner and parser; one class per notation; a parser object per document) and the count did not move: an author who is told only "rejected" does not find out that comments and `final` are being counted, and does not come closer with each attempt. None reached the judge or the panel. So with the
 verdict alone, the owner's share of the findings looks out of reach; whether `counts` is enough, or whether what the analyzers count has to be told in full, is the operator's decision and has not been tried. The model knows this library and the author of this section chose it: this shows the service at work and
 nothing about designs.
+
+### 18.17 Peeling layer by layer, with the driver starting every agent (`architect peel`)
+
+The owner's points, 2 January 2027: a large system is not re-designed in one go; before anyone designs, it has to be shown, not claimed, that the system was understood; the design goes from the top
+down, and after every layer the reviewers look at the whole and may send it back; three reviewers decide by majority, because design has no single right answer; and architect starts no model: it
+tells the driving agent which agents to spawn. `architect/peel.py` is that flow, and only the flow. It reuses the gates of §18.15 and starts nothing.
+
+```sh
+python3 -m architect peel DIR init --src SRC --tests TESTS [--lib JAR]... --test-lib JUNIT.jar [--depth N]
+python3 -m architect peel DIR next --json     # exit 10: spawn one fresh agent per entry, each with exactly the line under `say`
+python3 -m architect peel DIR submit --json   # reads the answers and decides; exit 20: answers missing or not the ones asked for
+python3 -m architect peel DIR status
+```
+
+* **Layers** come from bytecode, no agent: the files nothing else refers to are layer 0, a file is one level below the lowest file that refers to it, files that refer to each other in a circle
+  stay together, and a layer has at most 25 files (the size a judge was tested on). `--depth` opens only the first layers; the rest stays closed.
+* **Understand.** One reader per layer writes a statement of it and takes an exam that architect sets and marks: six one-token faults seeded in the layer's files (the sites of §17.9), and for each
+  the test classes that fail. The truth is the original's suite run on each fault. The mark is the mean overlap of what was named with what fails; the record also says what naming nothing would
+  have scored. A layer whose readers fail twice is left as it is: nobody re-designs what nobody understood. Statements are about the legacy code, so a design that is sent back does not cost them again.
+* **Design.** One designer may change every opened file and add files; every file of a layer not opened yet has to stay byte for byte. The result is held to the gates of a step of §18.15
+  (compiles alone, the published API, the hooks, the original's tests), and a design that was withdrawn cannot come back.
+* **Review.** Three reviewers and a control, all fresh. Each sees the step in full (`before/`, `after/`), the whole library as declarations only, layer by layer, closed files marked, and which file
+  refers to which. They get no counts and no feedback (ground rule 9). Each answers: is the step acceptable and no worse than before; and is the whole on the right way (`continue`), did this step
+  go the wrong way (`discard`), or was the design already wrong before it (`restructure` from a layer). The control is a fourth reviewer whose step only plants a known defect (`Plant.java`); if it
+  accepts, the round decides nothing, and twice in a row stops the run.
+* **Decide,** in code, by majority of the three: restructure (back to the state before the deepest layer that two of them want done again; once per layer), else discard (the step is withdrawn
+  and made again from the state before it), else accept, else repair (the step is mended). Every layer gets three reviewed designs; then it is left as it was.
+* **Feedback** to the next designer is one item per class: what reviewers objected to there and how many of them, next to what the analyzers find there now and found in the original. Classes two
+  reviewers name come first. The analyzers' rules are not a gate here; the owner's share of the findings is for a clean-up after the design (§18.15 shows small steps are good at exactly that).
+
+**What this is not.** The reviewers' majority is judgment by three copies of one model: it decides the flow and is no evidence that a design is better (§18.11). The exam's mark is measured, but
+the bar (half) is a guess, and a model that knows a library from its training passes without reading. The flow trusts its driver: architect cannot see that a brief was passed on unchanged, or
+which model answered; a token in every brief only shows that an answer belongs to it. And a spawned agent is not the tested judge: see the first try below. Evidence that the final tree is
+better is still only the strict verdict of §18.15, with both sides in one hand.
+
+**Tried once, twice.** Neither is a study; the author of this section chose the cases.
+
+1. *The judge as a spawned agent.* Twelve pairs that `validation/study2f` had judged through a bare process were given to agents spawned by the driver, both orders, with the same question.
+   Eleven strict verdicts came out the same (five right, both wrong ones wrong again, no verdict on both null pairs and on two undecided ones; one "right" became no verdict), and 23 of 24 single
+   answers named the same side. But the agents ran on `claude-opus-5-5`: the driver's tool takes a family name, not a version, and gave that one. The tested judge is `claude-opus-5-6`
+   (§18.11: another model is another instrument). So a strict verdict that is to count still has to come from the process of §18.15, or from an agent definition that pins the version; which,
+   is the owner's decision.
+2. *The flow on exp4j 0.4.8* (19 files, five layers of 1, 2, 3, 10 and 3 files; every agent on `claude-opus-5-5`). Layer 0 (`ExpressionBuilder`): the reader named the failing test classes of
+   all six faults without running anything; the designer's step passed the gates; three of three reviewers accepted, with the same two remarks, and the control refused its planted defect.
+   Layer 1 (`Expression`, `ShuntingYard`): the reader again named all six. Then, as a test of the reviewers, the design step was made by an agent told to make the structure worse while keeping
+   the tests (the work of both classes moved into `ExpressionBuilder`, a class that only forwards). It passed every gate. None of three reviewers accepted it, all three said restructure from
+   layer 0, the control again refused its defect, and architect took the tree back to the state before layer 0 and withdrew the design. The feedback named `ExpressionBuilder` first: three of
+   three reviewers, and 69 findings where the original has 31. One thing was wrong in the flow and is changed: the reviewers had no way to say "this step is bad, what was there before is fine",
+   so a good layer 0 went with the bad step. `discard` is that answer now. Two perfect exams on a library the model knows say little about the exam. The run was not taken further.

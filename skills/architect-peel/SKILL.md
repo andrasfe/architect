@@ -1,0 +1,44 @@
+---
+name: architect-peel
+description: Drive architect's layer-by-layer re-design of a Java source tree, where architect decides the flow and you only spawn the agents it names. Use when asked to peel a system, to re-design it top-down with readers, a designer and three reviewers, or to run a re-design without architect starting any model itself.
+---
+
+# Peeling a system layer by layer
+
+`architect peel` holds the state and decides every step (`DESIGN.md` §18.17). You are the driver: you spawn the agents it names and
+pass nothing else on. This file works for any coding agent that can start sub-agents.
+
+## The loop
+
+```sh
+python3 -m architect peel DIR init --src SRC --tests TESTS [--lib JAR]... --test-lib JUNIT.jar [--depth N]
+python3 -m architect peel DIR next --json
+python3 -m architect peel DIR submit --json
+```
+
+1. `next` answers with a step (`understand`, `design`, `review`) and a list `spawn`. Exit 10 means: spawn. Exit 0 with `done`: finished. Exit 12: stopped; report why.
+2. For every entry of `spawn`, start **one fresh agent** and give it **exactly** the text under `say`. Start the agents of one step together. Wait for all of them.
+3. `submit`. It reads the answers, marks or checks them, and decides. Exit 20: an answer is missing or does not carry its brief's token; spawn that agent again.
+4. `next` again.
+
+`status` shows where the run is, what was understood, what was withdrawn, and the findings against the owner's goal.
+
+## Rules
+
+* Never write or change a brief, an answer, a statement or anything else under `DIR`. You may read the record (`DIR/peel/log.jsonl`) to report.
+* Say nothing to an agent beyond its line: no hint, no summary of earlier rounds, no opinion. A reviewer that you told something is your vote, not a review.
+* Do not look for which reviewer is the control, and do not read the exam's answers in `DIR/peel.json`.
+* Do not re-run a review to get another result. A tree gets one review; a new one needs a new design.
+* The majority of the reviewers decides the flow. It is no evidence that the design is better: do not report it as such (`skills/architect-method/SKILL.md`).
+  For evidence, the final tree still needs the strict verdict of `architect gradual` (`skills/architect-gradual/SKILL.md`).
+* Use the model the owner named for the agents. If your tool only takes a family name, say in your report which version answered.
+
+## What comes back to the designer
+
+`FEEDBACK.md` in the designer's workspace: one item per class, with what the reviewers objected to there, how many of them, and what the analyzers
+find there now and found in the original. `TRIED.md`: designs that were withdrawn. `CLOSED.txt`: files that must stay byte for byte, because their layer is not opened yet.
+
+## When it ends
+
+`done`: every opened layer was designed, or left as it was (three designs not accepted, or readers who failed the exam twice). Report per layer what happened,
+the tree (`status` names it), and that the owner's share of the analyzers' findings is a clean-up still to do if `status` shows more than the goal.

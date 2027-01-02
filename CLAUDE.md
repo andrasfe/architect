@@ -132,6 +132,13 @@ the original's tests, its published API and the judge's strict verdict, and acce
 controls; `run` does the whole loop with a fresh author for each step. Never write under `DIR`, never judge your own step, and never change the judge's model,
 question or rule: they are the ones that were tested.
 
+## Re-designing top-down, layer by layer, with you spawning the agents
+
+`python3 -m architect peel DIR ...` (DESIGN.md §18.17, [`skills/architect-peel/SKILL.md`](skills/architect-peel/SKILL.md)). architect computes the layers, and for every step
+writes the briefs and names the agents to spawn: a reader who has to pass an exam on the layer, a designer, three reviewers and a control. You spawn one fresh agent per brief with
+exactly the line `next` gives, then `submit`; architect decides by majority (accept, repair, discard the step, or restructure from an earlier layer). Never write a brief or an answer,
+and tell the agents nothing else.
+
 ## Developing architect itself
 
 Before you change what architect checks, enforces or claims about design, read
